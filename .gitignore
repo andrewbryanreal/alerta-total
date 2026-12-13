@@ -1,0 +1,8 @@
+# Nunca versionar segredos nem dados de teste com CPF real
+.env
+.env.*
+*.key
+*token*
+teste_*.json
+relatorio-teste*.json
+.DS_Store
