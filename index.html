@@ -523,6 +523,20 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .amount small{font-size:20px;color:var(--muted);font-weight:800}
 .qr{width:216px;height:216px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;position:relative;margin:0 auto}
 .qr svg{width:100%;height:100%;display:block}
+.qr img{width:100%;height:100%;object-fit:contain;display:block}
+.qr .qr-wait{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:800;font-size:14px;line-height:1.5;padding:10px}
+.big-alert.info{background:linear-gradient(150deg,#0b2a5b,#1d5bbf)}
+.big-alert.info p{color:#c9dcfa}
+.big-alert.info .btn-white{color:var(--brand)}
+.vinculo-box{margin-top:14px;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:17px;padding:16px 17px}
+.vinculo-box h4{margin:0 0 5px;font-size:16px;color:#7a3a06}
+.vinculo-box p{margin:0 0 13px;color:#7a3a06;font-size:14.5px;line-height:1.6}
+.vinculo-box .row{display:flex;gap:10px;flex-wrap:wrap}
+.otp-box{background:#f2f6fd;border:1.5px solid #c9dcfa;border-radius:17px;padding:18px;margin-bottom:18px}
+.otp-box h3{margin:0 0 6px;font-size:17px;color:var(--brand)}
+.otp-box p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.otp-box input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:700;letter-spacing:.35em;text-align:center;padding:15px;border:2px solid var(--line);border-radius:14px;background:#fff;outline:none}
+.otp-box input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
 .copyrow{display:flex;gap:9px;margin-top:18px}
 .copyrow input{flex:1;min-width:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:13px;border:2px solid var(--line);border-radius:14px;background:#fbfcfe;color:var(--muted)}
 .copyrow button{flex:none;border:0;border-radius:14px;padding:0 22px;background:var(--brand);color:#fff;font-weight:900}
@@ -861,7 +875,7 @@ img,svg{max-width:100%}
         <a href="#duvidas">Dúvidas</a>
       </nav>
       <div class="top-actions">
-        <button class="btn btn-ghost btn-sm" data-nav="login" type="button">Entrar</button>
+        <button class="btn btn-ghost btn-sm" id="btn-top-login" data-nav="login" type="button">Entrar</button>
         <button class="btn btn-accent btn-sm" data-scroll="planos" type="button">Vigiar meu carro</button>
       </div>
     </div>
@@ -1079,6 +1093,16 @@ img,svg{max-width:100%}
           </form>
 
           <form id="form-cadastro" novalidate hidden>
+            <div class="otp-box" id="otp-block" hidden>
+              <h3>Digite o código de 8 dígitos enviado ao seu e-mail</h3>
+              <p>Enviamos um código de confirmação para <b id="otp-email"></b>. Digite o código para ativar sua conta e entrar.</p>
+              <div class="field">
+                <label class="f" for="cad-otp">Código de confirmação</label>
+                <input id="cad-otp" inputmode="numeric" autocomplete="one-time-code" placeholder="00000000" maxlength="8">
+              </div>
+              <button class="btn btn-accent btn-block" id="btn-otp-verify" type="button" style="padding:16px">Confirmar código e entrar</button>
+              <p class="hint" style="text-align:center;margin-top:12px">Não chegou? Confira o spam ou <button class="link-btn" id="btn-otp-resend" type="button">reenviar o código</button>.</p>
+            </div>
             <h2>Crie sua conta</h2>
             <p class="sub">Depois você escolhe o plano pelo tamanho da carteira, assina o contrato na tela e cadastra os carros comprados.</p>
             <div class="field">
@@ -1123,8 +1147,8 @@ img,svg{max-width:100%}
       </nav>
       <div class="side-plan">
         <span class="lbl">Plano atual</span>
-        <b id="side-plan-name">Plus · R$ 159,99/mês</b>
-        <p id="side-plan-usage">1 de 5 veículos monitorados</p>
+        <b id="side-plan-name">Sem plano ativo</b>
+        <p id="side-plan-usage">Assine para ligar a vigilância</p>
         <button data-tab="planos" type="button">Ver meu plano</button>
       </div>
       <div class="side-user">
@@ -1141,43 +1165,31 @@ img,svg{max-width:100%}
         <div class="page-head">
           <div>
             <h1 id="greeting">Olá, Cliente</h1>
-            <p>O processo de busca e apreensão da Aymoré CFI no TJGO (Anápolis/GO) percorreu o termômetro até o oficial ir ao endereço — e terminou com a desistência do banco, a retirada do Renajud e o arquivamento.</p>
+            <p id="painel-sub">Acompanhe o termômetro de localização de cada carro da sua carteira e os últimos sinais da procura, enquanto a quitação não sai.</p>
           </div>
           <button class="btn btn-ghost btn-sm" data-nav="consulta" type="button">Consulta avulsa por CPF — R$ 39,89</button>
         </div>
 
         <div class="stat-grid">
-          <div class="stat"><span class="lbl">Veículos na carteira</span><b id="stat-vehicles">1 de 5</b><span id="stat-vehicles-sub">4 vagas livres no plano Plus</span></div>
-          <div class="stat"><span class="lbl">Alertas novos</span><b style="color:var(--ok)">0</b><span>Caso encerrado em 21/05/2026</span></div>
-          <div class="stat"><span class="lbl">Última atualização</span><b>21/05/2026</b><span>Arquivamento · TJGO, Anápolis/GO</span></div>
-          <div class="stat"><span class="lbl">Situação do caso</span><b style="color:var(--ok)">Encerrado</b><span>Banco desistiu · Renajud retirado</span></div>
+          <div class="stat"><span class="lbl">Veículos na carteira</span><b id="stat-vehicles">0</b><span id="stat-vehicles-sub">Nenhum plano ativo</span></div>
+          <div class="stat"><span class="lbl">Alertas e atualizações</span><b id="stat-alerts">0</b><span id="stat-alerts-sub">Nenhuma atualização ainda</span></div>
+          <div class="stat"><span class="lbl">Última atualização</span><b id="stat-last">—</b><span id="stat-last-sub">Aguardando a primeira verificação</span></div>
+          <div class="stat"><span class="lbl">Situação da carteira</span><b id="stat-situation">—</b><span id="stat-situation-sub">Cadastre um carro para vigiar</span></div>
         </div>
 
-        <div class="big-alert closed">
-          <span class="tag">✓ CASO ENCERRADO · BANCO DESISTIU DO PROCESSO</span><span class="tag ok-tag">RENAJUD RETIRADO</span>
-          <h2>O banco desistiu — caso arquivado e bloqueio retirado</h2>
-          <p>A Aymoré CFI entrou com a busca e apreensão no TJGO (comarca de Anápolis/GO), o juiz autorizou a busca, o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). Depois de novas tentativas em 2026, <b>o banco desistiu em 07/05/2026</b> e, em <b>21/05/2026</b>, o <b>bloqueio Renajud foi retirado e o caso foi arquivado</b>. O termômetro abaixo guarda o histórico das etapas que a procura percorreu.</p>
-          <div class="row">
-            <button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button>
-            <button class="btn btn-outline-w" id="btn-help" type="button">Quero negociar a quitação com o banco</button>
-          </div>
-        </div>
+        <div id="painel-alert"></div>
 
-        <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
+<div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
         <div id="painel-vehicles"></div>
 
         <div class="sec-title"><h2>Últimas atualizações</h2><button class="link-btn" data-tab="alertas" type="button">Ver tudo →</button></div>
         <div class="plate-filter-wrap">
           <span class="plate-filter-label" id="painel-plate-filter-label">Filtrar pela placa</span>
-          <div class="plate-filter" id="painel-plate-filter" role="group" aria-labelledby="painel-plate-filter-label"><button data-plate-filter="all" data-plate-scope="painel" aria-pressed="true" type="button">Todas</button><button data-plate-filter="ABC1D23" data-plate-scope="painel" aria-pressed="false" type="button">Placa <span class="plate-num">ABC1D23</span></button></div>
+          <div class="plate-filter" id="painel-plate-filter" role="group" aria-labelledby="painel-plate-filter-label"><button data-plate-filter="all" data-plate-scope="painel" aria-pressed="true" type="button">Todas</button></div>
         </div>
         <div class="card">
-          <ol class="timeline" id="painel-updates">
-            <li class="good" data-plate="ABC1D23"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição judicial saiu do Detran e o processo foi arquivado. Caso encerrado.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></span></li>
-            <li class="good" data-plate="ABC1D23"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span></span></li>
-            <li class="hot" data-plate="ABC1D23"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: o oficial voltou a procurar e não localizou o veículo.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
-          </ol>
-          <p id="painel-updates-empty" hidden style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma atualização deste carro ainda. Toque em <b>Todas</b> para ver as atualizações de todos os carros.</p>
+          <ol class="timeline" id="painel-updates"></ol>
+          <p id="painel-updates-empty" style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma atualização ainda. Assim que a primeira verificação rodar, os sinais da procura aparecem aqui — com a placa de cada carro.</p>
         </div>
       </section>
 
@@ -1244,7 +1256,7 @@ img,svg{max-width:100%}
         <div class="page-head">
           <div>
             <h1>Alertas e histórico</h1>
-            <p>O histórico completo deste caso, em linguagem simples: cada movimentação do processo traduzida para o que ela significa na procura pelo veículo. Você recebe cada novidade no WhatsApp e por e-mail — aqui fica o registro.</p>
+            <p>O histórico completo da sua carteira, em linguagem simples: cada movimentação traduzida para o que ela significa na procura pelo veículo. Você recebe cada novidade no WhatsApp e por e-mail — aqui fica o registro.</p>
           </div>
         </div>
         <div class="filter-row" role="group" aria-label="Filtrar histórico">
@@ -1254,34 +1266,26 @@ img,svg{max-width:100%}
         </div>
         <div class="plate-filter-wrap">
           <span class="plate-filter-label" id="history-plate-filter-label">Filtrar pela placa</span>
-          <div class="plate-filter" id="history-plate-filter" role="group" aria-labelledby="history-plate-filter-label"><button data-plate-filter="all" data-plate-scope="history" aria-pressed="true" type="button">Todas</button><button data-plate-filter="ABC1D23" data-plate-scope="history" aria-pressed="false" type="button">Placa <span class="plate-num">ABC1D23</span></button></div>
+          <div class="plate-filter" id="history-plate-filter" role="group" aria-labelledby="history-plate-filter-label"><button data-plate-filter="all" data-plate-scope="history" aria-pressed="true" type="button">Todas</button></div>
         </div>
         <div class="card">
-          <ol class="timeline" id="history-list">
-            <li class="good" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição judicial foi retirada do Detran e o processo foi arquivado. Caso encerrado — sem oficial procurando e sem bloqueio no veículo.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></span></li>
-            <li class="good" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão. É o sinal de que a procura acabou.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span></span></li>
-            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: em 2026 o oficial voltou a procurar o veículo e, de novo, não localizou.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
-            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">02/06/2025</span><b>Veículo bloqueado no Detran (Renajud)</b><span class="desc">O juiz mandou bloquear o veículo no Detran (Renajud): ele não transfere nem licencia até resolver — sinal de que o caso esquentou. O selo RENAJUD acendeu no carro.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-renajud veh">RENAJUD ATIVO</span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
-            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">01/04/2025</span><b>Oficial foi ao endereço e não localizou o veículo</b><span class="desc">Mandado não cumprido: o oficial de justiça esteve no endereço e não encontrou o veículo. Termômetro na etapa 4 de 5 — a procura continuava.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
-            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">10/03/2025</span><b>Juiz autorizou a busca</b><span class="desc">Liminar concedida: o juiz autorizou a busca e apreensão e o mandado foi para a rua, na mão do oficial de justiça. Termômetro na etapa 3 de 5.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-warn veh">Veículo financiado · Aymoré CFI</span></span></li>
-            <li data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">26/02/2025</span><b>O banco entrou com o processo</b><span class="desc">Distribuição da Busca e Apreensão em Alienação Fiduciária no TJGO, comarca de Anápolis/GO (1ª instância). Banco autor: Aymoré CFI · valor da causa: R$ 126.608,32. Termômetro na etapa 2 de 5.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-warn veh">Veículo financiado · Aymoré CFI</span></span></li>
-          </ol>
-          <p id="history-empty" hidden style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma verificação avulsa neste caso — o histórico dele é só de movimentações do processo. Toque em <b>Tudo</b> para ver a linha do tempo completa.</p>
+          <ol class="timeline" id="history-list"></ol>
+          <p id="history-empty" style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma atualização ainda. As movimentações e verificações dos seus carros aparecem aqui, com a placa de cada um.</p>
         </div>
 
         <div class="sec-title"><h2>Como você quer ser avisado</h2></div>
         <div class="card">
           <div class="pref-row">
             <div><b>WhatsApp</b><span>Alerta assim que a verificação (a cada 2 dias) detectar um sinal de localização: mandado, bloqueio Renajud, precatória, certidão do oficial, apreensão.</span></div>
-            <button class="switch" role="switch" aria-checked="true" aria-label="Alertas no WhatsApp" data-pref="WhatsApp" type="button"></button>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Alertas no WhatsApp" data-pref="WhatsApp" data-pref-key="notify_whatsapp" type="button"></button>
           </div>
           <div class="pref-row">
             <div><b>E-mail</b><span>Mesmo alerta, com o resumo completo da movimentação, no e-mail cadastrado na sua conta.</span></div>
-            <button class="switch" role="switch" aria-checked="true" aria-label="Alertas por e-mail" data-pref="E-mail" type="button"></button>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Alertas por e-mail" data-pref="E-mail" data-pref-key="notify_email" type="button"></button>
           </div>
           <div class="pref-row">
             <div><b>Resumo de verificação limpa</b><span>Mensagem curta a cada ciclo confirmando que nenhum sinal de procura foi encontrado nos tribunais consultados.</span></div>
-            <button class="switch" role="switch" aria-checked="false" aria-label="Resumo de verificação limpa" data-pref="Resumo de verificação limpa" type="button"></button>
+            <button class="switch" role="switch" aria-checked="false" aria-label="Resumo de verificação limpa" data-pref="Resumo de verificação limpa" data-pref-key="clean_summary" type="button"></button>
           </div>
         </div>
       </section>
@@ -1298,16 +1302,16 @@ img,svg{max-width:100%}
           <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
             <div>
               <span class="chip chip-blue">PLANO ATUAL</span>
-              <h2 id="current-plan-title" style="margin:10px 0 4px;font-size:26px">Plus — R$ 159,99/mês</h2>
-              <p style="margin:0;color:var(--muted);line-height:1.55" id="current-plan-desc">Vigilância automática de até 5 carros comprados, com alertas no WhatsApp e e-mail.</p>
+              <h2 id="current-plan-title" style="margin:10px 0 4px;font-size:26px">Nenhum plano ativo</h2>
+              <p style="margin:0;color:var(--muted);line-height:1.55" id="current-plan-desc">Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.</p>
             </div>
             <div style="text-align:right">
-              <div class="kv"><div class="k">Próxima cobrança</div><div class="v">05/01/2027</div></div>
+              <div class="kv"><div class="k">Acesso até</div><div class="v" id="plan-access-until">—</div></div>
               <div class="kv" style="margin-top:10px"><div class="k">Pagamento</div><div class="v">Pix recorrente</div></div>
             </div>
           </div>
-          <div class="usage-bar"><i id="usage-fill" style="width:40%"></i></div>
-          <p style="margin:0;font-size:14.5px;color:var(--muted);font-weight:700" id="usage-text">2 de 5 vagas usadas</p>
+          <div class="usage-bar"><i id="usage-fill" style="width:0%"></i></div>
+          <p style="margin:0;font-size:14.5px;color:var(--muted);font-weight:700" id="usage-text">0 vagas usadas</p>
           <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:18px">
             <button class="btn btn-ghost btn-sm" id="btn-invoices" type="button">Ver cobranças</button>
             <button class="btn btn-ghost btn-sm" id="btn-cancel-plan" type="button" style="color:var(--bad)">Cancelar plano</button>
@@ -1390,13 +1394,14 @@ img,svg{max-width:100%}
               <button id="pay-method-card" aria-pressed="false" type="button">Cartão de crédito</button>
             </div>
             <div id="pay-panel-pix">
-              <div class="qr"><svg id="qr-svg-plan" viewBox="0 0 25 25" role="img" aria-label="QR code Pix"></svg></div>
+              <div class="qr"><img id="qr-img-plan" alt="QR code Pix do plano" hidden><div class="qr-wait" id="qr-wait-plan">Gerando seu código Pix…</div></div>
               <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera. Este código vale por <span class="mono" id="pay-pix-timer" style="color:var(--warn);font-weight:700">30:00</span>.</p>
               <div class="copyrow">
-                <input id="pay-pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136alerta-total-plano520400005303986" aria-label="Código Pix copia e cola">
+                <input id="pay-pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola">
                 <button id="btn-copy-plan" type="button">Copiar</button>
               </div>
-              <div class="waiting"><span class="spinner"></span> Aguardando o pagamento…</div>
+              <div class="waiting" id="pay-waiting"><span class="spinner"></span> Aguardando o pagamento…</div>
+              <button class="btn btn-brand btn-block" id="btn-pay-renew" type="button" hidden style="margin-top:14px;padding:15px">Gerar um novo código Pix</button>
             </div>
             <form id="pay-panel-card" novalidate hidden>
               <div class="field"><label class="f" for="card-number">Número do cartão</label><input id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19"></div>
@@ -1405,18 +1410,11 @@ img,svg{max-width:100%}
                 <div class="field"><label class="f" for="card-exp">Validade</label><input id="card-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5"></div>
                 <div class="field"><label class="f" for="card-cvv">CVV</label><input id="card-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
               </div>
+              <p class="hint" style="margin:0 0 14px">Pagamento por cartão em breve — pague no Pix para ativar seu plano agora.</p>
               <button class="btn btn-accent btn-block" type="submit" id="btn-pay-card" style="padding:16px">Pagar com cartão</button>
             </form>
             <div class="pay-error" id="pay-error" role="alert"></div>
-            <div class="outcome-box" style="margin-top:20px">
-              <h3>Já fez o pagamento?</h3>
-              <p>Assim que o banco confirmar, a vigilância começa automaticamente. Se algo der errado, você pode tentar de novo sem ser cobrado duas vezes.</p>
-              <div class="row">
-                <button class="clear" id="btn-pay-ok" type="button">Pagamento<br>confirmado</button>
-                <button class="found" id="btn-pay-fail" type="button">Não consegui<br>pagar</button>
-              </div>
-            </div>
-          </div>
+</div>
           <div class="card">
             <h2 style="margin:0 0 8px;font-size:20px">Resumo</h2>
             <div class="summary-row"><span>Plano</span><b id="pay-sum-plan">Plus</b></div>
@@ -1513,30 +1511,18 @@ img,svg{max-width:100%}
           <div class="amount" id="pix-amount"><small>R$</small> 39<small>,89</small></div>
           <div class="pix-summary" id="pix-summary"></div>
         </div>
-        <div class="qr"><svg id="qr-svg" viewBox="0 0 25 25" role="img" aria-label="QR code Pix"></svg></div>
+        <div class="qr"><img id="qr-img" alt="QR code Pix da consulta" hidden><div class="qr-wait" id="qr-wait">Gerando seu código Pix…</div></div>
         <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera.</p>
         <div class="copyrow">
-          <input id="pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136alerta-total-39-89520400005303986540539.89" aria-label="Código Pix copia e cola">
+          <input id="pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola">
           <button id="btn-copy" type="button">Copiar</button>
         </div>
         <p style="text-align:center;font-weight:800;margin:17px 0 0">Este código vale por <span class="mono" id="pix-timer" style="color:var(--warn)">30:00</span></p>
         <div class="waiting" id="consult-waiting"><span class="spinner"></span> Aguardando o pagamento…</div>
         <button class="btn btn-brand btn-block" id="btn-pix-renew" type="button" hidden style="margin-top:14px;padding:15px">Gerar um novo código Pix</button>
         <p class="hint" id="pix-after-hint" style="text-align:center;margin-top:13px">Assim que o Pix confirmar, o relatório abre sozinho nesta tela.</p>
-        <button class="btn btn-accent btn-block" id="btn-additional-paid" type="button" hidden style="margin-top:14px;padding:16px">Já paguei — ver a situação do veículo</button>
       </div>
-      <div class="outcome-box" id="consult-outcome-box">
-        <h3>Concluir a consulta</h3>
-        <p>Depois da confirmação do Pix, o relatório da varredura abre nesta tela.</p>
-        <div class="row">
-          <button class="found" data-result="found" type="button">Processo<br>encontrado</button>
-          <button class="clear" data-result="clear" type="button">Nada<br>encontrado</button>
-          <button class="multi" data-result="multi" type="button">Vários processos<br>no mesmo CPF</button>
-          <button class="partial" data-result="partial" type="button">Resultado<br>parcial</button>
-          <button class="err" data-result="error" type="button">Erro na varredura (tribunal fora do ar)</button>
-        </div>
-      </div>
-    </section>
+</section>
 
     <section id="consult-step-3" hidden>
       <div class="card" id="consult-vehicle-card" hidden style="margin-bottom:16px">
@@ -1546,135 +1532,14 @@ img,svg{max-width:100%}
           <span class="chip chip-blue">SITUAÇÃO DO VEÍCULO INCLUSA</span>
         </div>
       </div>
-      <div id="result-found">
-        <div class="paid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Pagamento confirmado · varredura concluída</div>
-        <article class="vehicle">
-          <div class="vehicle-top">
-            <div class="plate"><div class="band">BRASIL</div><div class="num">ABC1D23</div></div>
-            <div class="vehicle-info"><h3>Veículo financiado</h3><p><b style="color:var(--brand)">Caso encerrado</b> · Busca e Apreensão em Alienação Fiduciária · Financeira: Aymoré CFI</p></div>
-            <div class="vehicle-chips"><span class="chip chip-ok">● Caso encerrado</span><span class="renajud-seal off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>RENAJUD RETIRADO</span></div>
-          </div>
-        </article>
-        <div class="big-alert closed" style="margin-bottom:16px">
-          <span class="tag">✓ 1 PROCESSO ENCONTRADO · CASO ENCERRADO</span><span class="tag ok-tag">RENAJUD RETIRADO</span>
-          <h2>O banco desistiu e o caso foi arquivado</h2>
-          <p>Este CPF tinha um processo de busca e apreensão da <b>Aymoré CFI</b> no <b>TJGO (Anápolis/GO)</b>: o juiz autorizou a busca, o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). Em 2026 houve novas tentativas — até que <b>o banco desistiu (07/05/2026)</b>, o <b>bloqueio Renajud foi retirado</b> e o caso foi <b>arquivado (21/05/2026)</b>.</p>
-        </div>
-        <div class="card" style="margin-bottom:16px;padding:8px 22px 22px"><div class="thermo lv0 closed"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Caso encerrado · percorreu até a etapa 4 de 5</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização: caso encerrado, a procura percorreu até a etapa 4 de 5, oficial foi ao endereço"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on current"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span>Nada encontrado</span><span>Processo aberto</span><span>Oficial procurando</span><span class="cur">Foi ao endereço</span><span>Localizado</span></div><div class="thermo-renajud off"><span class="diamond"></span><span><b>Marco Renajud RETIRADO:</b> o bloqueio no Detran foi ativado em 02/06/2025, durante o caso, e retirado em 21/05/2026, no arquivamento.</span></div><p class="thermo-note">A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o Renajud bloqueou o carro no Detran. No fim, <b>o banco desistiu</b> — o veículo nunca foi localizado e o caso terminou arquivado, com o bloqueio retirado.</p><p class="thermo-source">Termômetro montado a partir das movimentações publicadas pelo tribunal.</p></div></div>
-        <div class="renajud-clear" style="margin:0 0 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Renajud retirado:</b> o bloqueio judicial foi ativado em 02/06/2025 (veículo bloqueado no Detran, sem transferir nem licenciar) e <b>retirado em 21/05/2026</b>, junto com o arquivamento do caso.</span></div>
-        <div class="card" style="margin-bottom:16px">
-          <h3 style="margin:0 0 16px;font-size:18px">Dados do processo</h3>
-          <div class="data-grid">
-            <div class="kv full"><div class="k">Processo</div><div class="v">Busca e Apreensão em Alienação Fiduciária</div></div>
-            <div class="kv"><div class="k">Banco autor</div><div class="v">Aymoré CFI</div></div>
-            <div class="kv"><div class="k">Valor da causa</div><div class="v">R$ 126.608,32</div></div>
-            <div class="kv"><div class="k">Tribunal</div><div class="v">TJGO</div></div>
-            <div class="kv"><div class="k">Comarca · Instância</div><div class="v">Anápolis/GO · 1ª instância</div></div>
-            <div class="kv"><div class="k">Situação final</div><div class="v" style="color:var(--ok)">Arquivado — extinto por desistência do banco</div></div>
-            <div class="kv"><div class="k">Bloqueio Renajud</div><div class="v" style="color:var(--ok)">Retirado em 21/05/2026<br><span style="color:var(--muted);font-size:13px">Foi ativado em 02/06/2025, durante o caso</span></div></div>
-          </div>
-        </div>
-        <div class="card" style="margin-bottom:16px">
-          <h3 style="margin:0 0 18px;font-size:18px">Linha do tempo do caso, em linguagem simples</h3>
-          <ol class="timeline">
-            <li><span class="pt"></span><span class="when">26/02/2025</span><b>O banco entrou com o processo</b><span class="desc">Distribuição da busca e apreensão no TJGO, comarca de Anápolis/GO. A partir daqui, o termômetro sai do verde.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
-            <li class="hot"><span class="pt"></span><span class="when">10/03/2025</span><b>Juiz autorizou a busca</b><span class="desc">Liminar concedida: o mandado vai para a rua e o oficial de justiça passa a procurar o veículo.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
-            <li class="hot"><span class="pt"></span><span class="when">01/04/2025</span><b>Oficial foi ao endereço e não localizou o veículo</b><span class="desc">Mandado não cumprido: ele esteve no endereço, não achou o carro — mas a procura continuava.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
-            <li class="hot"><span class="pt"></span><span class="when">02/06/2025</span><b>Veículo bloqueado no Detran (Renajud)</b><span class="desc">Restrição judicial ativa: o veículo não transfere nem licencia até resolver.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-renajud veh">RENAJUD ATIVO</span></span></li>
-            <li class="hot"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: novas procuras, veículo de novo não localizado.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
-            <li class="good"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
-            <li class="good"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição saiu do Detran e o processo foi arquivado. Caso encerrado.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></span></li>
-          </ol>
-        </div>
-        <div class="veh-situation-slot"></div>
-        <div class="card" style="margin-bottom:16px;background:var(--brand);border-color:var(--brand);color:#fff">
-          <h3 style="margin:0 0 8px;font-size:20px">O que isso significa para você</h3>
-          <p style="margin:0 0 18px;color:#c9dcfa;line-height:1.6">Neste caso, o desfecho foi o melhor possível: o banco desistiu, o bloqueio saiu e o veículo nunca foi localizado. Mas repare no caminho: foram mais de um ano de procura, com oficial no endereço e Renajud ativo. Com o monitoramento, cada sinal desses chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de acelerar a quitação — e você aciona a ponte com a Facilita para negociar antes da próxima tentativa.</p>
-          <button class="btn btn-accent btn-block" data-plan="essencial" type="button">Proteger meu carro — R$ 69,86/mês</button>
-        </div>
-        <button class="btn btn-pix btn-block" id="btn-help-2" type="button" style="padding:17px">Quero negociar a quitação com o banco</button>
-        <button class="btn btn-ghost btn-block" id="btn-download-report" type="button" style="margin-top:11px">Baixar relatório</button>
-      </div>
+      <div id="result-found" hidden></div>
 
-      <div id="result-clear" hidden>
-        <div class="paid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Pagamento confirmado · varredura concluída</div>
-        <div class="card success-hero" style="margin-bottom:16px">
-          <div class="big-check"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="#067647" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h2>Nenhum sinal de procura encontrado</h2>
-          <p>Boa notícia: nenhum processo de busca e apreensão foi encontrado contra o titular deste financiamento nos tribunais consultados, na varredura nacional de norte a sul. É a etapa de hoje — lembrando que movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023), sem processo, não aparece.</p>
-        </div>
-        <div class="card" style="margin-bottom:16px;padding:8px 22px 22px"><div class="thermo lv0"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Etapa 1 de 5 · Nada encontrado</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização: etapa 1 de 5, nenhum processo encontrado nos tribunais consultados"><span class="seg lv0 on current"></span><span class="seg lv1"></span><span class="seg lv2"></span><span class="seg lv3"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span class="cur">Nada encontrado</span><span class="">Processo aberto</span><span class="">Oficial procurando</span><span class="">Foi ao endereço</span><span class="">Localizado</span></div><div class="thermo-renajud off"><span class="diamond"></span><span><b>Marco Renajud:</b> nenhum bloqueio judicial detectado — sem selo Renajud neste veículo.</span></div><p class="thermo-note"><b>Fora da mira por enquanto:</b> nenhum processo, mandado ou sinal de procura encontrado nos tribunais consultados. O termômetro só sobe se o banco entrar na Justiça e a procura começar.</p></div></div>
-        <div class="stats3">
-          <div><b>0</b><span>processos encontrados</span></div>
-          <div><b>Brasil</b><span>cobertura nacional, de norte a sul</span></div>
-          <div><b id="clear-date">Hoje</b><span>data da consulta</span></div>
-        </div>
-        <div class="notice" style="margin:0 0 16px">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9.5" stroke="#b54708" stroke-width="2.2"/><path d="M12 11v5" stroke="#b54708" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="#b54708"/></svg>
-          <span><b>Importante saber</b>Este resultado é a foto de hoje, montada a partir das movimentações publicadas pelos tribunais consultados. Enquanto a quitação não sair, a procura pode começar a qualquer momento — com o monitoramento da carteira, o termômetro te avisa pelo WhatsApp assim que o oficial se mexer.</span>
-        </div>
-        <div class="veh-situation-slot"></div>
-        <button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Ativar a vigilância — R$ 69,86/mês</button>
-        <button class="btn btn-ghost btn-block" id="btn-download-clear" type="button" style="margin-top:11px">Baixar comprovante da consulta</button>
-      </div>
-      <div id="result-multi" hidden>
-        <div class="paid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Pagamento confirmado · varredura concluída</div>
-        <div class="big-alert" style="margin-bottom:16px">
-          <span class="tag">⚠ 2 PROCESSOS ENCONTRADOS NO MESMO CPF</span><span class="tag renajud-tag">RENAJUD ATIVO EM 1 DELES</span>
-          <h2>Este CPF tem mais de uma procura aberta</h2>
-          <p>Encontramos <b>2 processos de busca e apreensão</b> contra o titular. O termômetro abaixo mostra o <b>mais quente</b> dos dois — é ele que manda no risco do seu carro. Confira cada processo: pode ser outro carro do mesmo titular, mas o oficial procura pelo CPF, não pela sua intenção.</p>
-        </div>
-        <div class="card" style="margin-bottom:16px;padding:8px 22px 22px"><div class="thermo lv3"><div class="thermo-head"><span class="thermo-title">Termômetro de localização · processo mais quente</span><span class="thermo-chip">Etapa 4 de 5 · Oficial foi ao endereço (certidão)</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização: etapa 4 de 5, Oficial foi ao endereço (certidão)"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on current"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span class="">Nada encontrado</span><span class="">Processo aberto</span><span class="">Oficial procurando</span><span class="cur">Foi ao endereço</span><span class="">Localizado</span></div><div class="thermo-renajud on"><span class="diamond"></span><span><b>Marco Renajud ATIVO</b> no processo 1 — bloqueio no Detran já acendeu.</span></div><p class="thermo-note">No processo mais quente, o oficial <b>já foi ao endereço e não localizou</b> o veículo, mas continua procurando. <b>Hora de agir: acelere a quitação</b> antes que ele volte e localize o veículo.</p></div></div>
-        <div class="card" style="margin-bottom:16px">
-          <h3 style="margin:0 0 16px;font-size:18px">Processos encontrados</h3>
-          <div class="process-item hot">
-            <div class="pi-head"><h4>Processo 1</h4><span class="vehicle-chips"><span class="chip chip-warn">Oficial foi ao endereço</span><span class="renajud-seal on">RENAJUD ATIVO</span></span></div>
-            <div class="data-grid">
-              <div class="kv"><div class="k">Tribunal</div><div class="v">TJSP · São Paulo/SP</div></div>
-              <div class="kv"><div class="k">Entrou na Justiça em</div><div class="v">12/11/2026</div></div>
-              <div class="kv full"><div class="k">Número do processo</div><div class="v mono">1001234-56.2026.8.26.0100</div></div>
-            </div>
-          </div>
-          <div class="process-item">
-            <div class="pi-head"><h4>Processo 2</h4><span class="vehicle-chips"><span class="chip chip-warn">Mandado expedido</span><span class="renajud-seal off">SEM RENAJUD</span></span></div>
-            <div class="data-grid">
-              <div class="kv"><div class="k">Tribunal</div><div class="v">TJMG · Belo Horizonte/MG</div></div>
-              <div class="kv"><div class="k">Entrou na Justiça em</div><div class="v">03/12/2026</div></div>
-              <div class="kv full"><div class="k">Número do processo</div><div class="v mono">5009876-54.2026.8.13.0024</div></div>
-            </div>
-          </div>
-          <p class="hint" style="margin-top:4px">Dois bancos procurando o mesmo titular ao mesmo tempo é sinal de que a situação dele apertou. Com o monitoramento, os dois processos são vigiados a cada 2 dias e você é avisado no WhatsApp a cada sinal novo.</p>
-        </div>
-        <div class="veh-situation-slot"></div>
-        <button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Vigiar os dois processos — R$ 69,86/mês</button>
-        <button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px;margin-top:11px">Quero negociar a quitação com o banco</button>
-      </div>
+      <div id="result-clear" hidden></div>
+      <div id="result-multi" hidden></div>
 
-      <div id="result-partial" hidden>
-        <div class="paid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Pagamento confirmado · varredura parcial</div>
-        <div class="card state-hero warn">
-          <div class="big-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" stroke="#b54708" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#b54708" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#b54708"/></svg></div>
-          <h2>Resultado parcial — não é sinal verde ainda</h2>
-          <p>Conseguimos varrer <b>parte dos tribunais</b> e nada foi encontrado neles. Mas <b>alguns tribunais não responderam</b> agora, então não dá para dizer que está tudo limpo. A gente <b>refaz a varredura completa sem cobrar de novo</b> e o resultado final aparece aqui — não tome esta foto parcial como se fosse a etapa real do caso.</p>
-          <div class="stats3" style="margin:0 0 22px">
-            <div><b>Parte</b><span>dos tribunais varrida</span></div>
-            <div><b style="color:var(--warn)">Alguns</b><span>não responderam</span></div>
-            <div><b>0</b><span>processos até agora</span></div>
-          </div>
-          <button class="btn btn-brand btn-block" data-retry-consult type="button" style="padding:16px">Refazer a varredura completa (sem pagar de novo)</button>
-          <p class="hint" style="margin-top:13px">Se algum dos tribunais que faltaram tiver processo, o termômetro e o selo Renajud aparecem no resultado final.</p>
-        </div>
-      </div>
+      <div id="result-partial" hidden></div>
 
-      <div id="result-error" hidden>
-        <div class="card state-hero grey">
-          <div class="big-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#5b6b82" stroke-width="2.1"/><path d="M12 7.5V13" stroke="#5b6b82" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="#5b6b82"/></svg></div>
-          <h2>A varredura falhou — seu Pix não foi perdido</h2>
-          <p>Os tribunais não responderam desta vez e não conseguimos concluir a consulta. <b>Você não paga outra vez:</b> toque abaixo para tentar a varredura de novo com o mesmo pagamento. Se continuar falhando, o valor volta para a sua conta.</p>
-          <button class="btn btn-brand btn-block" data-retry-consult type="button" style="padding:16px">Tentar a varredura de novo</button>
-          <button class="btn btn-ghost btn-block" data-nav="landing" type="button" style="margin-top:11px">Voltar para a página inicial</button>
-        </div>
-      </div>
+      <div id="result-error" hidden></div>
 
       <button class="btn btn-ghost btn-block" id="btn-consult-again" type="button" style="margin-top:11px;border:0">Consultar outro carro (outro CPF)</button>
     </section>
@@ -1771,9 +1636,67 @@ img,svg{max-width:100%}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (function(){
 "use strict";
+/* ===== Integração com o back real (Supabase) =====
+   Os placeholders abaixo são substituídos na publicação. */
+const SUPABASE_URL = "https://xoyngackvjzzljqumntp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YhFrudv0DmKZnuKWqbNOQA_Hed7rlVu";
+var BACKEND_READY = SUPABASE_URL.indexOf("__")!==0 && SUPABASE_PUBLISHABLE_KEY.indexOf("__")!==0;
+var sb = null;
+if(BACKEND_READY && window.supabase && window.supabase.createClient){
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+}
+var ACTIVATION_MSG = "O serviço está em ativação e esta função abre em instantes. Tente de novo daqui a pouco.";
+function backendError(err,fallback){
+  if(!BACKEND_READY||!sb)return ACTIVATION_MSG;
+  var msg="";
+  if(err){
+    if(err.context && typeof err.context.json==="function"){
+      return err.context.json().then(function(b){return (b&&b.error)||fallback||"Algo deu errado. Tente de novo."},function(){return fallback||"Algo deu errado. Tente de novo."});
+    }
+    msg=err.message||String(err);
+  }
+  if(/invalid login credentials/i.test(msg))return "E-mail ou senha incorretos. Confira e tente de novo.";
+  if(/email not confirmed/i.test(msg))return "Seu e-mail ainda não foi confirmado. Use o código enviado para ele.";
+  if(/user already registered/i.test(msg))return "Este e-mail já tem conta. Toque em Entrar para acessar.";
+  if(/password should be/i.test(msg))return "A senha precisa de pelo menos 6 caracteres.";
+  if(/token has expired|invalid.*otp|otp.*invalid/i.test(msg))return "Código inválido ou expirado. Confira o código do e-mail ou peça um novo.";
+  if(/failed to fetch|network/i.test(msg))return "Sem conexão agora. Confira sua internet e tente de novo.";
+  return msg||fallback||"Algo deu errado. Tente de novo.";
+}
+/* Chama uma Edge Function; resolve com os dados ou rejeita com Error(mensagem amigável). */
+function invokeFn(name,body){
+  if(!BACKEND_READY||!sb)return Promise.reject(new Error(ACTIVATION_MSG));
+  return sb.functions.invoke(name,{body:body||{}}).then(function(res){
+    if(res.error){
+      return Promise.resolve(backendError(res.error)).then(function(m){throw new Error(m)});
+    }
+    if(res.data&&res.data.error)throw new Error(res.data.error);
+    return res.data;
+  },function(err){
+    return Promise.resolve(backendError(err)).then(function(m){throw new Error(m)});
+  });
+}
+function fmtMoney(v){
+  if(v===null||v===undefined||v==="")return "—";
+  if(typeof v==="string"&&/R\$/.test(v))return v;
+  var n=Number(v);
+  if(isNaN(n))return String(v);
+  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function fmtDateBR(v){
+  if(!v)return "—";
+  if(/^\d{2}\/\d{2}\/\d{4}$/.test(v))return v;
+  var d=new Date(v);
+  if(isNaN(d.getTime()))return String(v);
+  return d.toLocaleDateString("pt-BR");
+}
+function safeLine(html){
+  return esc(String(html==null?"":html)).replace(/&lt;(\/?b)&gt;/g,"<$1>");
+}
 var PLANS={
   essencial:{id:"essencial",name:"Essencial",price:"69,86",perVehicle:"69,86",slots:1,forText:"Para quem comprou 1 carro financiado e aguarda a quitação.",featured:false},
   plus:{id:"plus",name:"Plus",price:"159,99",perVehicle:"32,00",slots:5,forText:"Para quem compra com frequência: carteira de até 5 carros aguardando quitação.",featured:true},
@@ -1781,17 +1704,24 @@ var PLANS={
 };
 var state={
   logged:false,
+  user:null,
   userName:"Cliente",
-  plan:PLANS.plus,
+  userEmail:"",
+  profile:null,
+  subscription:null,
+  payments:[],
+  updates:[],
+  plan:null,
   pendingPlan:null,
   cancelled:false,
+  signerName:"",
   consultVehicle:null,
   consultUpsell:false,
   consultAdditional:false,
-  lastResultKind:"found",
-  vehicles:[
-    {plate:"ABC1D23",model:"Veículo financiado",details:"Anápolis/GO · 1ª instância",detailsLabel:"Comarca · Instância",fipe:"R$ 126.608,32",fipeLabel:"Valor da causa",bank:"Aymoré CFI",bankLabel:"Banco autor",cpf:"Não exibido",stage:"Caso encerrado",status:"ok",closed:true,level:3,statusText:"Caso encerrado — arquivado",situation:"Busca e Apreensão em Alienação Fiduciária no TJGO. O banco desistiu, o bloqueio Renajud foi retirado e o processo foi arquivado",thermoNote:"A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). No fim, <b>o banco desistiu</b> — o bloqueio foi retirado e o caso foi arquivado em 21/05/2026.",renajud:"removed",renajudDate:"02/06/2025",renajudRemovedDate:"21/05/2026",last:"21/05/2026",next:"—",paused:false}
-  ]
+  lastResultKind:"clear",
+  report:null,
+  reportMeta:null,
+  vehicles:[]
 };
 var toastEl=document.getElementById("toast"),toastT=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},3800)}
@@ -1800,6 +1730,10 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp
 /* ---------- navegação entre telas ---------- */
 var lastView="landing";
 function showView(name){
+  if(name==="app"&&!state.logged){
+    name="login";
+    toast("Entre na sua conta para ver sua carteira.");
+  }
   ["landing","login","app","consulta","legal"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
@@ -1817,6 +1751,7 @@ document.addEventListener("click",function(e){
   var nav=e.target.closest("[data-nav]");
   if(nav){
     e.preventDefault();
+    if(nav.dataset.nav==="login"&&state.logged){showView("app");showTab("painel");return}
     if(nav.dataset.auth)setAuthTab(nav.dataset.auth);
     if(nav.dataset.legal)setLegal(nav.dataset.legal);
     showView(nav.dataset.nav);
@@ -1863,49 +1798,86 @@ document.getElementById("modal-close").addEventListener("click",closeModal);
 modalBack.addEventListener("click",function(e){if(e.target===modalBack)closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 function openNegotiation(){
-  var opts=state.vehicles.map(function(v){return '<option>'+esc(v.model)+(v.plate&&v.plate!=="—"?" · "+esc(v.plate):" · "+esc(v.bank))+"</option>"}).join("");
+  var opts=state.vehicles.map(function(v){return '<option value="'+esc(v.id||"")+'">'+esc(v.model)+(v.plate&&v.plate!=="—"?" · "+esc(v.plate):"")+"</option>"}).join("");
   openModal('<h2 id="modal-title">Negociar a quitação com o banco</h2>'+
     '<p class="sub">Conte qual carro é e o melhor WhatsApp. A ponte com a Facilita chama você para avaliar o saldo e buscar acordo de quitação — antes que o oficial localize o veículo.</p>'+
     '<form id="form-negotiation" novalidate>'+
-    '<div class="field"><label class="f" for="neg-car">Carro</label><select id="neg-car">'+opts+'<option>Outro carro (ainda não comprei)</option></select></div>'+
+    '<div class="field"><label class="f" for="neg-car">Carro</label><select id="neg-car">'+opts+'<option value="">Outro carro (ainda não comprei)</option></select></div>'+
     '<div class="field"><label class="f" for="neg-name">Seu nome</label><input id="neg-name" autocomplete="name" value="'+esc(state.userName==="Cliente"?"":state.userName)+'"></div>'+
-    '<div class="field"><label class="f" for="neg-whats">Seu WhatsApp</label><input id="neg-whats" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></div>'+
+    '<div class="field"><label class="f" for="neg-whats">Seu WhatsApp</label><input id="neg-whats" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc((state.profile&&state.profile.whatsapp)||"")+'"></div>'+
     '<p class="hint" id="neg-hint">A negociação depende de análise e acordo com o banco, sem garantia de resultado.</p>'+
     '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Pedir contato no WhatsApp</button></form>');
   document.getElementById("form-negotiation").addEventListener("submit",function(e){
     e.preventDefault();
+    var name=document.getElementById("neg-name").value.trim();
     var whats=document.getElementById("neg-whats").value.replace(/\D/g,"");
+    var vehicleId=document.getElementById("neg-car").value||null;
     var hint=document.getElementById("neg-hint");
+    if(name.split(/\s+/).length<2){hint.classList.add("error");hint.textContent="Informe seu nome completo.";return}
     if(whats.length<10){hint.classList.add("error");hint.textContent="Confira o WhatsApp: ele precisa do DDD + número.";return}
-    closeModal();
-    toast("Pedido registrado. A Facilita vai chamar você no WhatsApp para negociar a quitação.");
+    if(!state.logged){
+      closeModal();
+      if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
+      setAuthTab("cadastro");showView("login");
+      toast("Crie sua conta para a Facilita chamar você no WhatsApp.");
+      return;
+    }
+    var btn=e.target.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent="Enviando…";
+    invokeFn("account",{action:"negotiation_lead",name:name,whatsapp:whats,vehicle_id:vehicleId}).then(function(){
+      closeModal();
+      toast("Pedido registrado. A Facilita vai chamar você no WhatsApp para negociar a quitação.");
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="Pedir contato no WhatsApp";
+      hint.classList.add("error");hint.textContent=err.message;
+    });
   });
 }
+function paymentStatusLabel(st){
+  return {approved:"pago no Pix",pending:"aguardando pagamento",in_process:"em processamento",rejected:"recusado",cancelled:"cancelado",refunded:"estornado"}[st]||st||"—";
+}
+function paymentTypeLabel(p){
+  if(p.type==="assinatura")return "Plano "+((PLANS[p.plan]||{}).name||p.plan||"");
+  if(p.type==="avulsa")return "Consulta avulsa por CPF";
+  if(p.type==="avulsa_upsell")return "Consulta avulsa + situação do veículo";
+  if(p.type==="upsell")return "Situação completa do veículo";
+  return "Pagamento";
+}
 function openInvoices(){
-  var p=state.plan;
-  openModal('<h2 id="modal-title">Cobranças do plano '+p.name+'</h2>'+
-    '<p class="sub">Suas cobranças recentes. A próxima cobrança é em <b>05/01/2027</b>, no Pix recorrente.</p>'+
-    '<div class="invoice-row"><span>05/12/2026 · Plano '+p.name+'</span><b>R$ '+p.price+' · pago no Pix</b></div>'+
-    '<div class="invoice-row"><span>05/11/2026 · Plano '+p.name+'</span><b>R$ '+p.price+' · pago no Pix</b></div>'+
-    '<div class="invoice-row"><span>05/10/2026 · Plano '+p.name+'</span><b>R$ '+p.price+' · pago no Pix</b></div>'+
+  var until=state.subscription&&state.subscription.current_period_end;
+  var rows=state.payments.length?state.payments.map(function(p){
+    return '<div class="invoice-row"><span>'+esc(fmtDateBR(p.paid_at||p.created_at))+" · "+esc(paymentTypeLabel(p))+'</span><b>'+esc(fmtMoney(p.amount))+" · "+esc(paymentStatusLabel(p.status))+"</b></div>";
+  }).join(""):'<p class="sub">Nenhuma cobrança ainda. Quando você assinar um plano, as cobranças aparecem aqui.</p>';
+  openModal('<h2 id="modal-title">Suas cobranças</h2>'+
+    '<p class="sub">'+(until&&state.plan?"Seu acesso vai até <b>"+esc(fmtDateBR(until))+"</b>.":"Suas cobranças recentes no Alerta Total.")+"</p>"+rows+
     '<button class="btn btn-brand btn-block" id="modal-ok" type="button" style="padding:15px;margin-top:20px">Entendi</button>');
   document.getElementById("modal-ok").addEventListener("click",closeModal);
 }
 function openCancel(){
+  if(!state.plan){toast("Você ainda não tem um plano ativo para cancelar.");return}
+  var until=state.subscription&&state.subscription.current_period_end;
   openModal('<h2 id="modal-title">Cancelar o plano '+state.plan.name+'?</h2>'+
-    '<p class="sub">Sem multa e sem fidelidade. O monitoramento dos carros da sua carteira continua até <b>05/01/2027</b>, fim do período já pago — depois disso, os alertas param e o termômetro deixa de atualizar. O ideal é manter a vigilância até a quitação e a transferência saírem.</p>'+
+    '<p class="sub">Sem multa e sem fidelidade. O monitoramento dos carros da sua carteira continua até <b>'+esc(fmtDateBR(until))+'</b>, fim do período já pago — depois disso, os alertas param e o termômetro deixa de atualizar. O ideal é manter a vigilância até a quitação e a transferência saírem.</p>'+
     '<div style="display:grid;gap:11px"><button class="btn btn-brand btn-block" id="modal-keep" type="button" style="padding:15px">Manter meu plano</button>'+
     '<button class="btn btn-ghost btn-block" id="modal-cancel-confirm" type="button" style="padding:15px;color:var(--bad)">Confirmar cancelamento</button></div>');
   document.getElementById("modal-keep").addEventListener("click",closeModal);
   document.getElementById("modal-cancel-confirm").addEventListener("click",function(){
-    state.cancelled=true;closeModal();refreshPlanUI();
-    toast("Cancelamento agendado: vigilância ativa até 05/01/2027.");
+    var btn=this;btn.disabled=true;btn.textContent="Cancelando…";
+    invokeFn("account",{action:"cancel_subscription"}).then(function(res){
+      state.cancelled=true;
+      if(state.subscription&&res&&res.access_until)state.subscription.current_period_end=res.access_until;
+      closeModal();refreshPlanUI();
+      toast("Cancelamento agendado: vigilância ativa até "+fmtDateBR(state.subscription&&state.subscription.current_period_end)+".");
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="Confirmar cancelamento";
+      toast(err.message);
+    });
   });
 }
 
 /* ---------- planos ---------- */
 function planCard(p,inApp){
-  var isCurrent=state.logged&&state.plan.id===p.id;
+  var isCurrent=state.logged&&state.plan&&state.plan.id===p.id&&state.subscription&&state.subscription.status==="active";
   var slotsText=p.slots===1?"1 veículo monitorado":"Até "+p.slots+" veículos monitorados";
   var btn;
   if(inApp&&isCurrent)btn='<div class="current-tag">✓ Este é o seu plano atual</div>';
@@ -1932,6 +1904,7 @@ function renderPlans(){
 }
 function choosePlan(id){
   state.pendingPlan=PLANS[id];
+  try{sessionStorage.setItem("alerta_pending_plan",id)}catch(e){}
   if(!state.logged){
     setAuthTab("cadastro");
     showView("login");
@@ -1941,7 +1914,7 @@ function choosePlan(id){
   openContract();
 }
 function openContract(){
-  var p=state.pendingPlan||state.plan;
+  var p=state.pendingPlan||state.plan||PLANS.essencial;
   document.getElementById("clause-plan").textContent=p.name;
   document.getElementById("clause-slots").textContent=p.slots+(p.slots===1?" veículo":" veículos");
   document.getElementById("clause-price").textContent="R$ "+p.price+" por mês";
@@ -1961,7 +1934,7 @@ function openContract(){
   showView("app");showTab("contrato");
 }
 document.getElementById("btn-sign").addEventListener("click",function(){
-  var p=state.pendingPlan||state.plan;
+  var p=state.pendingPlan||state.plan||PLANS.essencial;
   var name=document.getElementById("sign-name").value.trim();
   var hint=document.getElementById("sign-hint");
   if(!document.getElementById("accept-check").checked){
@@ -1972,13 +1945,21 @@ document.getElementById("btn-sign").addEventListener("click",function(){
     hint.classList.add("error");hint.textContent="Digite seu nome completo para assinar.";
     document.getElementById("sign-name").focus();return;
   }
-  state.signerName=name;
-  document.getElementById("pay-sum-plan").textContent=p.name;
-  document.getElementById("pay-sum-slots").textContent=p.slots===1?"1 veículo":"Até "+p.slots+" veículos";
-  document.getElementById("pay-sum-price").textContent="R$ "+p.price;
-  setPayMethod("pix");
-  showTab("pagamento");
-  toast("Contrato assinado. Falta só a primeira mensalidade do plano "+p.name+".");
+  var btn=this;btn.disabled=true;btn.textContent="Registrando assinatura…";
+  invokeFn("account",{action:"accept_contract",plan:p.id,signer_name:name}).then(function(){
+    state.signerName=name;
+    document.getElementById("pay-sum-plan").textContent=p.name;
+    document.getElementById("pay-sum-slots").textContent=p.slots===1?"1 veículo":"Até "+p.slots+" veículos";
+    document.getElementById("pay-sum-price").textContent="R$ "+p.price;
+    btn.disabled=false;btn.textContent="Assinar e ir para o pagamento";
+    setPayMethod("pix");
+    showTab("pagamento");
+    toast("Contrato assinado. Falta só a primeira mensalidade do plano "+p.name+".");
+    startPlanPix();
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Assinar e ir para o pagamento";
+    hint.classList.add("error");hint.textContent=err.message;
+  });
 });
 function setPayMethod(which){
   var pix=which==="pix";
@@ -1987,41 +1968,107 @@ function setPayMethod(which){
   document.getElementById("pay-panel-pix").hidden=!pix;
   document.getElementById("pay-panel-card").hidden=pix;
   document.getElementById("pay-error").classList.remove("show");
-  if(pix)startPayPixTimer();
+  if(pix&&!planPix.paymentId&&!planPix.loading)startPlanPix();
 }
 document.getElementById("pay-method-pix").addEventListener("click",function(){setPayMethod("pix")});
 document.getElementById("pay-method-card").addEventListener("click",function(){setPayMethod("card")});
-var payPixInt=null;
-function startPayPixTimer(){
-  clearInterval(payPixInt);var left=30*60,el=document.getElementById("pay-pix-timer");
-  function tick(){
-    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
-    if(left>0)left--;else{clearInterval(payPixInt);payFailed("O código Pix expirou e nada foi cobrado. Gere um novo código ou pague com cartão.")}
-  }
-  tick();payPixInt=setInterval(tick,1000);
+var planPix={paymentId:null,expiresAt:null,pollInt:null,timerInt:null,loading:false};
+function stopPlanPix(){
+  clearInterval(planPix.pollInt);clearInterval(planPix.timerInt);
+  planPix.pollInt=null;planPix.timerInt=null;
 }
+function setQrImage(imgId,waitId,base64){
+  var img=document.getElementById(imgId),wait=document.getElementById(waitId);
+  if(base64){
+    img.src=base64.indexOf("data:")===0?base64:"data:image/png;base64,"+base64;
+    img.hidden=false;if(wait)wait.hidden=true;
+  }else{
+    img.hidden=true;img.removeAttribute("src");if(wait)wait.hidden=false;
+  }
+}
+function startPlanPix(){
+  var p=state.pendingPlan||state.plan||PLANS.essencial;
+  if(planPix.loading)return;
+  planPix.loading=true;stopPlanPix();
+  var waiting=document.getElementById("pay-waiting"),renew=document.getElementById("btn-pay-renew");
+  waiting.innerHTML='<span class="spinner"></span> Gerando seu código Pix…';
+  renew.hidden=true;
+  setQrImage("qr-img-plan","qr-wait-plan",null);
+  document.getElementById("pay-pix-code").value="";
+  invokeFn("create-pix",{type:"assinatura",plan:p.id}).then(function(data){
+    planPix.loading=false;
+    planPix.paymentId=data.payment_id;
+    planPix.expiresAt=data.expires_at?new Date(data.expires_at).getTime():Date.now()+30*60*1000;
+    document.getElementById("pay-pix-code").value=data.qr_code||"";
+    setQrImage("qr-img-plan","qr-wait-plan",data.qr_code_base64);
+    waiting.innerHTML='<span class="spinner"></span> Aguardando o pagamento…';
+    startPlanPixTimer();
+    planPix.pollInt=setInterval(pollPlanPix,4000);
+  }).catch(function(err){
+    planPix.loading=false;
+    waiting.innerHTML=!BACKEND_READY?ACTIVATION_MSG:"Não conseguimos gerar o Pix agora.";
+    document.getElementById("pay-pix-timer").textContent="—";
+    document.getElementById("qr-wait-plan").textContent="Pix indisponível agora";
+    renew.hidden=false;
+    payFailed(err.message);
+  });
+}
+function startPlanPixTimer(){
+  clearInterval(planPix.timerInt);
+  var el=document.getElementById("pay-pix-timer");
+  function tick(){
+    var left=Math.max(0,Math.round((planPix.expiresAt-Date.now())/1000));
+    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
+    if(left<=0){
+      stopPlanPix();
+      document.getElementById("pay-waiting").innerHTML="Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.";
+      document.getElementById("btn-pay-renew").hidden=false;
+    }
+  }
+  tick();planPix.timerInt=setInterval(tick,1000);
+}
+function pollPlanPix(){
+  if(!planPix.paymentId)return;
+  invokeFn("check-payment",{payment_id:planPix.paymentId}).then(function(data){
+    if(data.status==="approved"){
+      stopPlanPix();
+      document.getElementById("pay-waiting").innerHTML="Pagamento confirmado · ativando seu plano…";
+      payApproved();
+    }else if(data.status==="rejected"||data.status==="cancelled"||data.status==="refunded"){
+      stopPlanPix();
+      document.getElementById("pay-waiting").innerHTML="Pagamento não confirmado e nada foi cobrado. Gere um novo código para tentar de novo.";
+      document.getElementById("btn-pay-renew").hidden=false;
+    }
+  }).catch(function(){/* polling silencioso: tenta de novo no próximo ciclo */});
+}
+document.getElementById("btn-pay-renew").addEventListener("click",function(){
+  planPix.paymentId=null;
+  startPlanPix();
+});
 function payFailed(msg){
   var err=document.getElementById("pay-error");
   err.textContent=msg;err.classList.add("show");
   err.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function payApproved(){
-  var p=state.pendingPlan||state.plan;
-  clearInterval(payPixInt);
-  state.plan=p;state.pendingPlan=null;state.cancelled=false;
-  var first=(state.signerName||state.userName).split(" ")[0];
-  document.getElementById("success-title").textContent="Plano "+p.name+" ativado, "+first+"!";
-  document.getElementById("success-text").textContent="Pagamento confirmado e contrato assinado digitalmente em "+new Date().toLocaleDateString("pt-BR")+". Vigilância ligada para até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+" enquanto aguardam a quitação, com verificação a cada 2 dias. Qualquer mudança chega no seu WhatsApp e e-mail.";
-  refreshPlanUI();renderPlans();renderVehicles();
-  showTab("sucesso");
-  toast("Pagamento confirmado. Plano "+p.name+" ativo.");
+  var p=state.pendingPlan||state.plan||PLANS.essencial;
+  loadDashboard().then(function(){
+    state.pendingPlan=null;state.cancelled=false;
+    try{sessionStorage.removeItem("alerta_pending_plan")}catch(e){}
+    planPix.paymentId=null;
+    var first=(state.signerName||state.userName).split(" ")[0];
+    document.getElementById("success-title").textContent="Plano "+p.name+" ativado, "+first+"!";
+    document.getElementById("success-text").textContent="Pagamento confirmado e contrato assinado digitalmente em "+new Date().toLocaleDateString("pt-BR")+". Vigilância ligada para até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+" enquanto aguardam a quitação, com verificação a cada 2 dias. Qualquer mudança chega no seu WhatsApp e e-mail.";
+    renderPlans();
+    showTab("sucesso");
+    toast("Pagamento confirmado. Plano "+p.name+" ativo.");
+  }).catch(function(err){
+    payFailed("Pagamento confirmado, mas não conseguimos carregar sua conta agora: "+err.message);
+  });
 }
-document.getElementById("btn-pay-ok").addEventListener("click",payApproved);
-document.getElementById("btn-pay-fail").addEventListener("click",function(){
-  payFailed("Pagamento não confirmado: o Pix expirou ou o cartão foi recusado. Nada foi cobrado — tente de novo ou troque a forma de pagamento.");
-});
 document.getElementById("btn-copy-plan").addEventListener("click",function(){
   var code=document.getElementById("pay-pix-code");
+  if(!code.value){toast("O código Pix ainda está sendo gerado.");return}
   function done(){toast("Código Pix copiado. Cole no aplicativo do seu banco.")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(code.value).then(done,function(){code.select();document.execCommand("copy");done()});
@@ -2029,34 +2076,50 @@ document.getElementById("btn-copy-plan").addEventListener("click",function(){
 });
 document.getElementById("pay-panel-card").addEventListener("submit",function(e){
   e.preventDefault();
-  var num=document.getElementById("card-number").value.replace(/\D/g,"");
-  var exp=document.getElementById("card-exp").value.trim();
-  var cvv=document.getElementById("card-cvv").value.replace(/\D/g,"");
-  if(num.length<13)return payFailed("Confira o número do cartão: faltam dígitos.");
-  if(document.getElementById("card-name").value.trim().length<3)return payFailed("Informe o nome impresso no cartão.");
-  if(!/^\d{2}\/\d{2}$/.test(exp))return payFailed("Confira a validade no formato MM/AA.");
-  if(cvv.length<3)return payFailed("Confira o CVV (3 dígitos atrás do cartão).");
-  payApproved();
+  payFailed("Pagamento por cartão em breve — pague no Pix para ativar seu plano agora. Nada foi cobrado.");
 });
 function refreshPlanUI(){
   var p=state.plan,used=state.vehicles.length;
+  var active=!!(p&&state.subscription&&state.subscription.status==="active");
+  var until=state.subscription&&state.subscription.current_period_end;
+  document.getElementById("plan-access-until").textContent=until?fmtDateBR(until):"—";
+  if(!p){
+    document.getElementById("side-plan-name").textContent="Sem plano ativo";
+    document.getElementById("side-plan-usage").textContent="Assine para ligar a vigilância";
+    document.getElementById("current-plan-title").textContent="Nenhum plano ativo";
+    document.getElementById("current-plan-desc").textContent="Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.";
+    document.getElementById("usage-fill").style.width="0%";
+    document.getElementById("usage-text").textContent=used+(used===1?" carro cadastrado":" carros cadastrados")+" · sem vigilância ativa";
+    document.getElementById("stat-vehicles").textContent=String(used);
+    document.getElementById("stat-vehicles-sub").textContent="Assine um plano para vigiar";
+    var slot0=document.getElementById("slot-free");
+    slot0.style.display="block";
+    document.getElementById("slot-title").textContent="Assine um plano para vigiar seus carros";
+    document.getElementById("slot-text").textContent="Com o plano ativo, você cadastra os carros comprados e a vigilância dos sinais de localização começa na primeira verificação.";
+    document.getElementById("btn-slot-add").textContent="Ver planos";
+    return;
+  }
   document.getElementById("side-plan-name").textContent=p.name+" · R$ "+p.price+"/mês";
-  document.getElementById("side-plan-usage").textContent=used+" de "+p.slots+(p.slots===1?" veículo monitorado":" veículos monitorados");
+  document.getElementById("side-plan-usage").textContent=used+" de "+p.slots+(p.slots===1?" veículo monitorado":" veículos monitorados")+(active?"":" · acesso vencido");
   document.getElementById("current-plan-title").textContent=p.name+" — R$ "+p.price+"/mês";
-  document.getElementById("current-plan-desc").textContent="Vigilância automática de até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+(state.cancelled?" Cancelamento agendado: vigilância ativa até 05/01/2027.":"");
+  document.getElementById("current-plan-desc").textContent="Vigilância automática de até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+
+    (state.cancelled?" Cancelamento agendado: vigilância ativa até "+fmtDateBR(until)+".":active?"":" Seu acesso venceu em "+fmtDateBR(until)+" — renove para voltar a vigiar.");
   document.getElementById("usage-fill").style.width=Math.min(100,Math.round(used/p.slots*100))+"%";
   document.getElementById("usage-text").textContent=used+" de "+p.slots+" vagas usadas";
   document.getElementById("stat-vehicles").textContent=used+" de "+p.slots;
   var free=p.slots-used;
-  document.getElementById("stat-vehicles-sub").textContent=free>0?(free+(free===1?" vaga livre":" vagas livres")+" no plano "+p.name):"Carteira cheia no plano "+p.name;
+  document.getElementById("stat-vehicles-sub").textContent=!active?"Renove o plano para vigiar":free>0?(free+(free===1?" vaga livre":" vagas livres")+" no plano "+p.name):"Carteira cheia no plano "+p.name;
   var slot=document.getElementById("slot-free");
-  if(free>0){
-    slot.style.display="block";
+  slot.style.display="block";
+  if(!active){
+    document.getElementById("slot-title").textContent="Seu acesso ao plano "+p.name+" venceu";
+    document.getElementById("slot-text").textContent="Renove para a vigilância voltar a rodar e os alertas chegarem no seu WhatsApp.";
+    document.getElementById("btn-slot-add").textContent="Renovar plano";
+  }else if(free>0){
     document.getElementById("slot-title").textContent="Você tem "+free+(free===1?" vaga livre":" vagas livres")+" no plano "+p.name;
     document.getElementById("slot-text").textContent="Comprou outro carro financiado? Adicione à carteira e ele entra na vigilância automática sem custo extra.";
     document.getElementById("btn-slot-add").textContent="Adicionar carro comprado";
   }else{
-    slot.style.display="block";
     document.getElementById("slot-title").textContent="Carteira cheia no plano "+p.name;
     document.getElementById("slot-text").textContent="Para vigiar mais carros comprados, troque para um plano maior. A mudança vale após assinar e pagar.";
     document.getElementById("btn-slot-add").textContent="Ver planos maiores";
@@ -2111,11 +2174,16 @@ function vehicleCard(v,idx,compact){
   var actions=compact
     ?'<div class="vehicle-actions"><button class="btn btn-ghost btn-sm" data-tab="alertas" type="button">Ver histórico</button></div>'
     :'<div class="vehicle-actions"><button class="btn btn-brand btn-sm" data-tab="alertas" type="button">Ver histórico e alertas</button>'+
-      '<button class="btn btn-ghost btn-sm" data-pause="'+idx+'" type="button">'+(v.paused?"Retomar monitoramento":"Pausar monitoramento")+'</button>'+
-      '<button class="btn btn-ghost btn-sm" data-remove="'+idx+'" type="button" style="color:var(--bad)">Remover da carteira</button></div>';
+      '<button class="btn btn-ghost btn-sm" data-finalize="'+idx+'" type="button" style="color:var(--bad)">Finalizar / remover da carteira</button></div>';
+  var vinculo=(v.processes||[]).filter(function(p){return p.vinculo_confirmed===false&&!p.closed}).map(function(p){
+    return '<div class="vinculo-box"><h4>Este processo é deste carro?</h4>'+
+      '<p>Encontramos um processo de busca e apreensão'+(p.tribunal?" no <b>"+esc(p.tribunal)+"</b>":"")+(p.banco_autor?" ("+esc(p.banco_autor)+")":"")+' para o CPF do titular, mas ainda não confirmamos que ele é deste veículo. Confirme para os alertas de localização dele chegarem para você.</p>'+
+      '<div class="row"><button class="btn btn-brand btn-sm" data-vinculo-sim="'+esc(p.id)+'" type="button">Sim, é deste carro</button>'+
+      '<button class="btn btn-ghost btn-sm" data-vinculo-nao="'+esc(p.id)+'" type="button">Não é deste carro</button></div></div>';
+  }).join("");
   return '<article class="vehicle"><div class="vehicle-top">'+
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(v.plate)+"</div></div>"+
-    '<div class="vehicle-info"><h3>'+esc(v.model)+"</h3><p><b style=\"color:var(--brand)\">"+esc(v.stage||"Aguardando quitação")+"</b> · "+esc(v.situation)+"</p></div>"+
+    '<div class="vehicle-info"><h3>'+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p><b style=\"color:var(--brand)\">"+esc(v.stage||"Aguardando quitação")+"</b> · "+esc(v.situation)+"</p></div>"+
     '<div class="vehicle-chips">'+chip+renajudSeal(v)+"</div></div>"+
     thermoHTML(v)+renajudBanner(v)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+esc(v.bank)+"</div></div>"+
@@ -2124,14 +2192,104 @@ function vehicleCard(v,idx,compact){
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
     '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(v.status==="bad"?"var(--bad)":v.status==="ok"?"var(--ok)":"var(--warn)")+'">'+esc(v.statusText)+"</div></div>"+
     '<div class="kv"><div class="k">Bloqueio Renajud</div><div class="v" style="color:'+(v.renajud===true?"var(--renajud)":(v.renajud===false||v.renajud==="removed")?"var(--ok)":"var(--warn)")+'">'+(v.renajud==="removed"?"Retirado em "+esc(v.renajudRemovedDate||"")+'<br><span style="color:var(--muted);font-size:13px">Foi ativado em '+esc(v.renajudDate||"")+", durante o caso</span>":v.renajud===true?"Ativo — restrição judicial no Detran"+(v.renajudDate?'<br><span style="color:var(--muted);font-size:13px">Detectado em '+esc(v.renajudDate)+"</span>":""):v.renajud===false?"Não detectado":"Verificando…")+"</div></div>"+
-    '<div class="kv"><div class="k">Última atualização</div><div class="v">'+esc(v.last)+'<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Arquivamento do processo":"Próxima verificação: "+esc(v.next))+"</span></div></div>"+
-    "</div>"+actions+"</article>";
+    '<div class="kv"><div class="k">Última atualização</div><div class="v">'+esc(v.last||"—")+'<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Arquivamento do processo":"Próxima verificação: "+esc(v.next||"—"))+"</span></div></div>"+
+    "</div>"+vinculo+actions+"</article>";
+}
+function updateItemHTML(u){
+  var tone=u.tone==="hot"?"hot":u.tone==="good"?"good":"";
+  var chips=u.plate?'<span class="chip chip-plate veh">Placa <span class="plate-num">'+esc(u.plate)+"</span></span>":"";
+  return '<li class="'+tone+'" data-kind="'+esc(u.kind||"mov")+'" data-plate="'+esc(u.plate||"")+'"><span class="pt"></span>'+
+    '<span class="when">'+esc(u.date||"")+"</span><b>"+esc(u.title||"Atualização")+"</b>"+
+    (u.desc?'<span class="desc">'+esc(u.desc)+"</span>":"")+
+    (chips?'<span class="veh-row">'+chips+"</span>":"")+"</li>";
+}
+function renderUpdates(){
+  document.getElementById("painel-updates").innerHTML=state.updates.slice(0,3).map(updateItemHTML).join("");
+  document.getElementById("history-list").innerHTML=state.updates.map(updateItemHTML).join("");
+  renderPlateFilters();
+}
+function renderPainel(){
+  var vs=state.vehicles,ups=state.updates;
+  document.getElementById("stat-alerts").textContent=String(ups.length);
+  document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
+  document.getElementById("stat-last").textContent=ups.length?(ups[0].date||"—"):"—";
+  document.getElementById("stat-last-sub").textContent=ups.length?(ups[0].title||"Atualização registrada"):"Aguardando a primeira verificação";
+  var active=vs.filter(function(v){return !v.closed});
+  var hottest=active.length?Math.max.apply(null,active.map(function(v){return typeof v.level==="number"?v.level:-1})):-1;
+  var sitEl=document.getElementById("stat-situation"),sitSub=document.getElementById("stat-situation-sub");
+  var alertBox=document.getElementById("painel-alert");
+  var planActive=!!(state.plan&&state.subscription&&state.subscription.status==="active");
+  if(!vs.length){
+    sitEl.textContent="—";sitEl.style.color="";sitSub.textContent="Cadastre um carro para vigiar";
+    document.getElementById("painel-sub").textContent="Acompanhe o termômetro de localização de cada carro da sua carteira e os últimos sinais da procura, enquanto a quitação não sai.";
+    alertBox.innerHTML=planActive
+      ?'<div class="big-alert info"><span class="tag">VIGILÂNCIA LIGADA</span><h2>Adicione seu primeiro carro comprado</h2><p>Cadastre a placa e o CPF do titular do financiamento: a primeira varredura nacional roda na hora e o termômetro mostra em que etapa a procura está.</p><div class="row"><button class="btn btn-white" data-tab="garagem" type="button">Adicionar carro à carteira</button></div></div>'
+      :'<div class="big-alert info"><span class="tag">COMECE A VIGIAR</span><h2>Assine um plano e ligue a vigilância</h2><p>Com o plano ativo, cada carro comprado entra na varredura a cada 2 dias e você é avisado no WhatsApp assim que um sinal de localização for publicado.</p><div class="row"><button class="btn btn-white" data-tab="planos" type="button">Ver planos</button></div></div>';
+    return;
+  }
+  if(hottest<0&&active.length){
+    sitEl.textContent="Verificando";sitEl.style.color="var(--warn)";sitSub.textContent="Primeira varredura em andamento";
+  }else if(!active.length){
+    sitEl.textContent="Encerrado";sitEl.style.color="var(--ok)";sitSub.textContent="Nenhuma procura ativa na carteira";
+  }else if(hottest===0){
+    sitEl.textContent="Fora da mira";sitEl.style.color="var(--ok)";sitSub.textContent="Nada encontrado nos tribunais consultados";
+  }else{
+    sitEl.textContent="Etapa "+(hottest+1)+" de 5";sitEl.style.color=hottest>=3?"var(--bad)":"var(--warn)";
+    sitSub.textContent=THERMO_FULL[hottest];
+  }
+  var hotCar=active.filter(function(v){return v.level===hottest})[0];
+  if(hottest>=1&&hotCar){
+    document.getElementById("painel-sub").textContent="A procura pelo "+hotCar.model+" (placa "+hotCar.plate+") está na etapa "+(hottest+1)+" de 5: "+THERMO_FULL[hottest].toLowerCase()+". Veja o termômetro e aja antes da próxima tentativa.";
+    alertBox.innerHTML='<div class="big-alert"><span class="tag">⚠ '+(hottest>=3?"OFICIAL NA PROCURA":"PROCESSO ENCONTRADO")+" · ETAPA "+(hottest+1)+' DE 5</span>'+(hotCar.renajud===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+
+      "<h2>"+esc(hotCar.statusText||THERMO_FULL[hottest])+" — placa "+esc(hotCar.plate)+"</h2>"+
+      "<p>"+esc(hotCar.situation||"")+" Acelere a quitação enquanto há tempo: cada sinal novo chega no seu WhatsApp assim que for publicado e detectado na varredura.</p>"+
+      '<div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button>'+
+      '<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button></div></div>';
+  }else if(!active.length){
+    document.getElementById("painel-sub").textContent="Os casos da sua carteira foram encerrados. O histórico completo continua guardado aqui.";
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ CASO ENCERRADO</span><h2>Nenhuma procura ativa na sua carteira</h2><p>Os processos acompanhados foram encerrados. Se comprar outro carro financiado, adicione à carteira e a vigilância começa na primeira verificação.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button><button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
+  }else{
+    document.getElementById("painel-sub").textContent="Nenhum sinal de procura encontrado nos tribunais consultados até agora. A varredura se repete a cada 2 dias e você é avisado no WhatsApp se o oficial se mexer.";
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ FORA DA MIRA POR ENQUANTO</span><h2>Nenhum sinal de procura nos seus carros</h2><p>Nada encontrado nos tribunais consultados — lembrando que movimentação ainda não publicada não aparece e processo em segredo de justiça sai da consulta pública. A vigilância continua até a quitação sair.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button></div></div>';
+  }
 }
 function renderVehicles(){
   var empty='<div class="slot-free" style="margin-bottom:14px"><h3>Nenhum carro na carteira ainda</h3><p>Comprou um carro financiado? Adicione ele aqui e a vigilância dos sinais de localização começa na primeira verificação, até a quitação sair.</p></div>';
   document.getElementById("garage-list").innerHTML=state.vehicles.length?state.vehicles.map(function(v,i){return vehicleCard(v,i,false)}).join(""):empty;
   document.getElementById("painel-vehicles").innerHTML=state.vehicles.length?state.vehicles.map(function(v,i){return vehicleCard(v,i,true)}).join(""):empty;
-  refreshPlanUI();renderPlateFilters();
+  refreshPlanUI();renderUpdates();renderPainel();
+}
+function openFinalize(idx){
+  var v=state.vehicles[idx];
+  if(!v)return;
+  openModal('<h2 id="modal-title">Finalizar '+esc(v.model)+" · "+esc(v.plate)+"?</h2>"+
+    '<p class="sub">O carro sai da carteira e o monitoramento dele para. A vaga libera para outro carro (1 troca por ciclo de 30 dias) e esta placa só pode voltar depois de 30 dias.</p>'+
+    '<form id="form-finalize" novalidate>'+
+    '<div class="field"><label class="f" for="fin-reason">Motivo</label><select id="fin-reason">'+
+    '<option value="quitou">Quitei o financiamento</option>'+
+    '<option value="vendeu">Vendi o carro</option>'+
+    '<option value="nao_esta_mais_com_o_carro">Não está mais comigo</option>'+
+    '<option value="outro">Outro motivo</option></select></div>'+
+    '<p class="hint" id="fin-hint">Ao confirmar, os alertas deste carro param.</p>'+
+    '<div style="display:grid;gap:11px;margin-top:14px"><button class="btn btn-brand btn-block" type="submit" style="padding:15px">Confirmar finalização</button>'+
+    '<button class="btn btn-ghost btn-block" id="fin-keep" type="button" style="padding:15px">Manter na carteira</button></div></form>');
+  document.getElementById("fin-keep").addEventListener("click",closeModal);
+  document.getElementById("form-finalize").addEventListener("submit",function(e){
+    e.preventDefault();
+    var reason=document.getElementById("fin-reason").value;
+    var btn=e.target.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent="Finalizando…";
+    invokeFn("finalize-vehicle",{vehicle_id:v.id,reason:reason}).then(function(){
+      closeModal();
+      return loadDashboard().then(function(){
+        toast(v.model+" finalizado e removido da carteira. O monitoramento dele foi encerrado.");
+      });
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="Confirmar finalização";
+      var hint=document.getElementById("fin-hint");
+      hint.classList.add("error");hint.textContent=err.message;
+    });
+  });
 }
 document.addEventListener("click",function(e){
   var rt=e.target.closest("[data-renajud-toggle]");
@@ -2143,73 +2301,63 @@ document.addEventListener("click",function(e){
       rt.setAttribute("aria-expanded",show?"true":"false");
     }
   }
-  var pb=e.target.closest("[data-pause]");
-  if(pb){
-    var v=state.vehicles[+pb.dataset.pause];
-    v.paused=!v.paused;
-    renderVehicles();
-    toast(v.paused?"Monitoramento do "+v.model+" pausado. Você não receberá alertas dele.":"Monitoramento do "+v.model+" retomado.");
-  }
-  var rb=e.target.closest("[data-remove]");
-  if(rb){
-    var removed=state.vehicles.splice(+rb.dataset.remove,1)[0];
-    renderVehicles();
-    toast(removed.model+" removido da carteira. O monitoramento dele foi encerrado.");
+  var fb=e.target.closest("[data-finalize]");
+  if(fb){openFinalize(+fb.dataset.finalize);return}
+  var vs=e.target.closest("[data-vinculo-sim]"),vn=e.target.closest("[data-vinculo-nao]");
+  if(vs||vn){
+    var pid=(vs||vn).dataset.vinculoSim||(vs||vn).dataset.vinculoNao;
+    var confirm=!!vs;
+    (vs||vn).disabled=true;
+    invokeFn("confirm-vinculo",{process_id:pid,confirm:confirm}).then(function(){
+      return loadDashboard().then(function(){
+        toast(confirm?"Vínculo confirmado: os alertas deste processo chegam para você.":"Processo desvinculado deste carro.");
+      });
+    }).catch(function(err){toast(err.message);renderVehicles()});
   }
 });
 var addCard=document.getElementById("add-form-card");
 function toggleAdd(open){
+  if(open&&(!state.plan||!state.subscription||state.subscription.status!=="active")){showTab("planos");toast("Assine um plano ativo para adicionar carros à carteira.");return}
   if(open&&state.vehicles.length>=state.plan.slots){showTab("planos");toast("Sua carteira está cheia no plano "+state.plan.name+". Escolha um plano maior para adicionar mais carros.");return}
   addCard.classList.toggle("open",open);
   if(open){addCard.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("veh-plate").focus()}
 }
 document.getElementById("btn-toggle-add").addEventListener("click",function(){toggleAdd(!addCard.classList.contains("open"))});
 document.getElementById("btn-slot-add").addEventListener("click",function(){
-  if(state.vehicles.length>=state.plan.slots)showTab("planos");else toggleAdd(true);
+  if(!state.plan||!state.subscription||state.subscription.status!=="active"||state.vehicles.length>=state.plan.slots)showTab("planos");else toggleAdd(true);
 });
 document.getElementById("btn-cancel-add").addEventListener("click",function(){toggleAdd(false)});
 
 /* ---------- preenchimento automático pela placa ---------- */
-var PLATE_DATA={
-  "BRA2E19":{brand:"Hyundai",model:"HB20 Sense 1.0",year:"2022/2023",color:"Cinza",fuel:"Flex",city:"Osasco/SP",fipe:"R$ 71.250",situation:{
-    doc:{seal:"ok",sealText:"Em dia",main:"Documento em dia",lines:["<b>Licenciamento:</b> 2026 em dia","<b>IPVA 2026:</b> quitado","<b>Multas em aberto:</b> nenhuma (R$ 0,00)"]},
-    renajud:{seal:"bad",sealText:"Consta",main:"Restrição judicial ativa (Renajud)",lines:["O veículo está <b>bloqueado no Detran</b>: não transfere nem licencia até resolver. Sinal de que o caso esquentou."]},
-    gravame:{seal:"warn",sealText:"Consta",main:"Financiado — Banco BV",lines:["<b>Alienação fiduciária ativa.</b> O carro só transfere depois da quitação e da baixa do gravame."]},
-    roubo:{seal:"ok",sealText:"Não consta",main:"Sem registro de roubo ou furto",lines:["Nada consta nas bases consultadas."]},
-    sinistro:{seal:"bad",sealText:"Consta",main:"Possui registro de sinistro",lines:["<b>Sinistro de média monta</b> registrado em 2023. Confira a estrutura do carro e o valor de revenda antes de fechar."]},
-    leilao:{seal:"ok",sealText:"Não consta",main:"Sem passagem por leilão",lines:["Nenhum registro de leilão nas bases consultadas."]}
-  }},
-  "ABC1D23":{brand:"Chevrolet",model:"Tracker Premier 1.2 Turbo",year:"2022/2023",color:"Branco",fuel:"Flex",city:"Anápolis/GO",fipe:"R$ 118.900",situation:{
-    doc:{seal:"warn",sealText:"Atenção",main:"Licenciamento atrasado",lines:["<b>Licenciamento:</b> último em 2025 — 2026 em aberto","<b>IPVA 2026 em aberto:</b> R$ 2.847,16","<b>Multas em aberto:</b> R$ 390,47 (2 multas)"]},
-    renajud:{seal:"ok",sealText:"Não consta",main:"Sem restrição judicial ativa",lines:["O Renajud foi ativado em 02/06/2025, durante o caso, e <b>retirado em 21/05/2026</b>, no arquivamento. Hoje nada consta."]},
-    gravame:{seal:"warn",sealText:"Consta",main:"Financiado — Aymoré CFI",lines:["<b>Alienação fiduciária ativa</b> em nome da Aymoré CFI, a mesma financeira do processo. O carro só transfere depois da quitação e da baixa do gravame."]},
-    roubo:{seal:"ok",sealText:"Não consta",main:"Sem registro de roubo ou furto",lines:["Nada consta nas bases consultadas."]},
-    sinistro:{seal:"ok",sealText:"Não consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro — colisão com indenização, perda total ou média monta — nas bases consultadas."]},
-    leilao:{seal:"ok",sealText:"Não consta",main:"Sem passagem por leilão",lines:["Nenhum registro de leilão nas bases consultadas."]}
-  }},
-  "XYZ9K87":{brand:"Fiat",model:"Argo Drive 1.0",year:"2022/2022",color:"Branco",fuel:"Flex",city:"Campinas/SP",fipe:"R$ 72.400",situation:{
-    doc:{seal:"warn",sealText:"Atenção",main:"Licenciamento em dia, com débitos",lines:["<b>Licenciamento:</b> 2026 em dia","<b>IPVA 2026:</b> parcelado, com parcelas em aberto","<b>Multas em aberto:</b> R$ 195,23 (1 multa)"]},
-    renajud:{seal:"ok",sealText:"Não consta",main:"Sem restrição judicial",lines:["Nenhum bloqueio judicial (Renajud) nas bases consultadas."]},
-    gravame:{seal:"warn",sealText:"Consta",main:"Financiado — Santander Financiamentos",lines:["<b>Alienação fiduciária ativa.</b> O carro só transfere depois da quitação e da baixa do gravame."]},
-    roubo:{seal:"ok",sealText:"Não consta",main:"Sem registro de roubo ou furto",lines:["Nada consta nas bases consultadas."]},
-    sinistro:{seal:"ok",sealText:"Não consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro nas bases consultadas."]},
-    leilao:{seal:"warn",sealText:"Consta",main:"Passou por leilão",lines:["<b>Leilão de financeira</b> registrado em 2024. Carro de leilão costuma valer menos na revenda e pode ter restrição em seguro."]}
-  }}
-};
-/* veículo do caso exibido no relatório: base da situação quando a placa não retorna cadastro */
-var CASE_VEHICLE=PLATE_DATA["ABC1D23"];
+/* identidade do veículo pela placa (só dados cadastrais; a situação completa
+   é o produto pago do upsell e só vem no relatório) */
+function normalizeIdentity(v,plate){
+  if(!v)return null;
+  return {
+    plate:plate||v.plate||"",
+    brand:v.brand||"",model:v.model||"",year:v.year||"",
+    color:v.color||"",fuel:v.fuel||"",city:v.city||"",
+    fipe:(v.fipe===null||v.fipe===undefined||v.fipe==="")?"":fmtMoney(v.fipe)
+  };
+}
 function cleanPlate(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7)}
 function validPlate(p){return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p)}
 function lookupPlate(plate){
-  return new Promise(function(resolve){
-    setTimeout(function(){resolve(PLATE_DATA[plate]||null)},900);
+  return invokeFn("lookup-plate",{plate:plate}).then(function(data){
+    if(!data||!data.found||!data.vehicle)return null;
+    var idn=normalizeIdentity(data.vehicle,plate);
+    return (idn.brand||idn.model)?idn:null;
   });
 }
 function plateSummaryHTML(d){
-  return '<span class="chip chip-ok">'+esc(d.brand+" "+d.model+" · "+d.year)+'</span>'+
-    '<span class="chip chip-blue">'+esc(d.color+" · "+d.fuel)+'</span>'+
-    '<span class="chip chip-blue">'+esc(d.city)+'</span>'+
-    '<span class="chip chip-blue">FIPE '+esc(d.fipe)+'</span>';
+  var chips=[];
+  var title=[d.brand,d.model,d.year].filter(Boolean).join(" ");
+  if(title)chips.push('<span class="chip chip-ok">'+esc(title)+"</span>");
+  var cf=[d.color,d.fuel].filter(Boolean).join(" · ");
+  if(cf)chips.push('<span class="chip chip-blue">'+esc(cf)+"</span>");
+  if(d.city)chips.push('<span class="chip chip-blue">'+esc(d.city)+"</span>");
+  if(d.fipe)chips.push('<span class="chip chip-blue">FIPE '+esc(d.fipe)+"</span>");
+  return chips.join("");
 }
 function wirePlateLookup(opts){
   var input=document.getElementById(opts.input),btn=document.getElementById(opts.button),
@@ -2257,6 +2405,11 @@ function wirePlateLookup(opts){
         setStatus("notfound",opts.notFoundHTML?opts.notFoundHTML(plate):"<span><b>Não encontramos essa placa.</b> Sem problema: preencha os dados do carro manualmente abaixo — o cadastro não fica travado. Se digitou errado, corrija a placa e busque de novo.</span>");
         if(opts.onNotFound)opts.onNotFound(plate);
       }
+    }).catch(function(err){
+      searching=false;btn.textContent=oldLabel;syncBtn();
+      searchedPlate="";
+      setStatus("notfound","<span><b>Não conseguimos buscar a placa agora.</b> "+esc(err.message)+" Você pode preencher os dados manualmente — o cadastro não fica travado.</span>");
+      if(opts.onNotFound)opts.onNotFound(plate);
     });
   });
   return {
@@ -2358,27 +2511,26 @@ document.getElementById("form-hero-cpf").addEventListener("submit",function(e){
 document.getElementById("form-vehicle").addEventListener("submit",function(e){
   e.preventDefault();
   var plate=cleanPlate(document.getElementById("veh-plate").value);
-  function val(id){return document.getElementById(id).value.trim()}
-  var brand=val("veh-brand"),modelOnly=val("veh-model"),year=val("veh-year"),
-      color=val("veh-color"),fuel=val("veh-fuel"),city=val("veh-city"),fipe=val("veh-fipe");
-  var bank=val("veh-bank");
   var cpfD=digits(document.getElementById("veh-cpf").value);
   var hint=document.getElementById("veh-hint");
   function fail(msg){hint.classList.add("error");hint.textContent=msg;hint.scrollIntoView({behavior:"smooth",block:"center"})}
   if(!validPlate(plate))return fail("Confira a placa: ela tem 7 caracteres, no formato ABC1D23 ou ABC1234. Você pode buscar os dados pela placa ou preencher manualmente.");
-  if(brand.length<2)return fail("Informe a marca do veículo — ou toque em “Buscar dados pela placa” para preencher automaticamente.");
-  if(modelOnly.length<2)return fail("Informe o modelo do veículo — ou toque em “Buscar dados pela placa” para preencher automaticamente.");
-  if(bank.length<3)return fail("Informe o banco do financiamento.");
   if(!validCpf(cpfD))return fail("Este CPF não parece válido. Confira os números do titular do financiamento.");
-  var owner=val("veh-owner");
-  if(owner.split(/\s+/).length<2)return fail("Informe o nome completo do titular para o cadastro do carro (a busca é pelo CPF).");
   hint.classList.remove("error");
-  var yearShort=(year.match(/\d{4}/g)||[]).pop()||"";
-  var model=(brand+" "+modelOnly+(yearShort?" "+yearShort:"")).trim();
-  var details=[color,fuel,city].filter(Boolean).join(" · ");
-  state.vehicles.push({plate:plate,model:model,details:details,fipe:fipe,bank:bank,cpf:maskedCpf(cpfD),stage:document.getElementById("veh-stage").value,status:"warn",level:-1,statusText:"Primeira verificação em andamento",situation:"Carro recém-comprado e cadastrado — a primeira varredura nacional nos tribunais de todo o Brasil já foi solicitada",thermoNote:"Primeira verificação em andamento — assim que sair, o termômetro mostra em que pé está a localização deste carro.",renajud:null,last:"Hoje",next:"14/12/2026",paused:false});
-  e.target.reset();vehLookup.reset();clearAutofillMarks();toggleAdd(false);renderVehicles();
-  toast(model+" adicionado à carteira. Vigilância da procura ligada até a quitação.");
+  hint.textContent="Cadastrando o carro e rodando a primeira verificação nos tribunais…";
+  var btn=e.target.querySelector('button[type="submit"]');
+  btn.disabled=true;btn.textContent="Salvando e verificando…";
+  invokeFn("register-vehicle",{plate:plate,cpf_titular:cpfD,nickname:null}).then(function(){
+    btn.disabled=false;btn.textContent="Salvar e começar a vigiar";
+    e.target.reset();vehLookup.reset();clearAutofillMarks();toggleAdd(false);
+    hint.textContent="Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.";
+    return loadDashboard().then(function(){
+      toast("Carro adicionado à carteira. Vigilância da procura ligada até a quitação.");
+    });
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Salvar e começar a vigiar";
+    fail(err.message);
+  });
 });
 
 /* ---------- login / cadastro ---------- */
@@ -2391,62 +2543,222 @@ function setAuthTab(which){
 }
 document.getElementById("tab-entrar").addEventListener("click",function(){setAuthTab("entrar")});
 document.getElementById("tab-cadastro").addEventListener("click",function(){setAuthTab("cadastro")});
-function enterApp(name,email){
-  state.logged=true;
-  if(email)document.getElementById("user-email").textContent=email;
-  if(name){
-    state.userName=name;
-    document.getElementById("user-name").textContent=name;
-    document.getElementById("greeting").textContent="Olá, "+name.split(" ")[0];
-    var parts=name.trim().split(/\s+/);
-    document.getElementById("user-initials").textContent=(parts[0][0]+(parts.length>1?parts[parts.length-1][0]:"")).toUpperCase();
+function normalizeVehicle(v){
+  v.stage=v.stage||"Aguardando quitação";
+  v.paused=false;
+  if(!v.thermoNote){
+    if(v.level<0)v.thermoNote="Primeira verificação em andamento — assim que sair, o termômetro mostra em que pé está a localização deste carro.";
+    else if(v.closed)v.thermoNote="Caso encerrado — a procura percorreu até a etapa "+(v.level+1)+" de 5 e terminou. O histórico completo fica guardado nos alertas.";
+    else if(v.level===0)v.thermoNote="<b>Fora da mira por enquanto:</b> nenhum processo encontrado nos tribunais consultados. A varredura se repete a cada 2 dias.";
+    else if(v.level>=3)v.thermoNote="O oficial <b>já está na procura</b> (etapa "+(v.level+1)+" de 5). <b>Hora de agir: acelere a quitação</b> antes que ele localize o veículo.";
+    else v.thermoNote="A procura está na <b>etapa "+(v.level+1)+" de 5</b>. Acelere a quitação e fique de olho nos alertas do WhatsApp.";
   }
+  return v;
+}
+function applyDashboard(data){
+  state.profile=data.profile||null;
+  state.subscription=data.subscription||null;
+  state.payments=data.payments||[];
+  state.updates=data.updates||[];
+  state.vehicles=(data.vehicles||[]).map(normalizeVehicle);
+  var planId=(data.subscription&&data.subscription.plan_id)||(state.profile&&state.profile.plan);
+  state.plan=PLANS[planId]||null;
+  state.cancelled=!!((data.subscription&&data.subscription.cancelled_at)||(state.profile&&state.profile.cancelled_at));
+  var name=(state.profile&&state.profile.full_name)||state.userName||"Cliente";
+  var email=(state.profile&&state.profile.email)||state.userEmail||"";
+  state.userName=name;state.userEmail=email;
+  document.getElementById("user-email").textContent=email;
+  document.getElementById("user-name").textContent=name;
+  document.getElementById("greeting").textContent="Olá, "+name.split(" ")[0];
+  var parts=name.trim().split(/\s+/);
+  document.getElementById("user-initials").textContent=((parts[0]||"C")[0]+(parts.length>1?parts[parts.length-1][0]:"")).toUpperCase();
+  document.querySelectorAll(".switch[data-pref-key]").forEach(function(sw){
+    var key=sw.dataset.prefKey;
+    if(state.profile&&typeof state.profile[key]==="boolean"){
+      sw.setAttribute("aria-checked",state.profile[key]?"true":"false");
+    }
+  });
   renderPlans();renderVehicles();
-  if(state.pendingPlan){openContract();return}
-  showView("app");showTab("painel");
+  if(typeof updateTopLogin==="function")updateTopLogin();
+}
+function loadDashboard(){
+  return invokeFn("dashboard",{}).then(function(data){
+    applyDashboard(data);
+    return data;
+  });
+}
+var enteringApp=null;
+function enterApp(user){
+  if(enteringApp)return enteringApp;
+  state.logged=true;
+  state.user=user||state.user;
+  if(user&&user.email)state.userEmail=user.email;
+  var meta=(user&&user.user_metadata)||{};
+  if(meta.full_name)state.userName=meta.full_name;
+  enteringApp=loadDashboard().then(function(){
+    enteringApp=null;
+    if(state.pendingPlan){openContract();return}
+    showView("app");showTab("painel");
+  }).catch(function(err){
+    enteringApp=null;
+    /* sessão válida mas dashboard falhou: entra mesmo assim e avisa */
+    renderPlans();renderVehicles();
+    if(state.pendingPlan){openContract()}
+    else{showView("app");showTab("painel")}
+    toast("Você entrou, mas não conseguimos carregar sua carteira agora: "+err.message);
+  });
+  return enteringApp;
+}
+function clearSessionUI(){
+  state.logged=false;state.user=null;state.profile=null;state.subscription=null;
+  state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;
+  stopPlanPix();planPix.paymentId=null;
+  renderPlans();renderVehicles();
+}
+function pageUrl(){return "https://alertatotal.app/"}
+var pendingOtpEmail="";
+function showOtpBlock(email){
+  pendingOtpEmail=email;
+  document.getElementById("otp-email").textContent=email;
+  document.getElementById("otp-block").hidden=false;
+  document.getElementById("cad-otp").value="";
+  document.getElementById("cad-otp").focus();
+  document.getElementById("otp-block").scrollIntoView({behavior:"smooth",block:"center"});
 }
 document.getElementById("form-login").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("login-email").value.trim();
+  var pass=document.getElementById("login-pass").value;
   var hint=document.getElementById("login-hint");
   function fail(msg){hint.classList.add("error");hint.textContent=msg}
   if(email.indexOf("@")<1)return fail("Confira o e-mail para entrar.");
-  if(document.getElementById("login-pass").value.length<1)return fail("Digite sua senha para entrar.");
-  hint.classList.remove("error");hint.textContent="";
-  enterApp(null,email);
-  toast("Bem-vindo de volta! Sua carteira está sob vigilância.");
+  if(pass.length<1)return fail("Digite sua senha para entrar.");
+  if(!BACKEND_READY||!sb)return fail(ACTIVATION_MSG);
+  hint.classList.remove("error");hint.textContent="Entrando…";
+  var btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
+  sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
+    btn.disabled=false;
+    if(res.error)return Promise.resolve(backendError(res.error)).then(fail);
+    hint.textContent="";
+    return enterApp(res.data.user).then(function(){
+      toast("Bem-vindo de volta! Sua carteira está sob vigilância.");
+    });
+  }).catch(function(err){
+    btn.disabled=false;
+    return Promise.resolve(backendError(err)).then(fail);
+  });
 });
 document.getElementById("btn-google").addEventListener("click",function(){
-  enterApp(null);toast("Entrou com Google. Sua carteira está sob vigilância.");
+  if(!BACKEND_READY||!sb){toast(ACTIVATION_MSG);return}
+  sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:pageUrl()}}).then(function(res){
+    if(res.error)return Promise.resolve(backendError(res.error)).then(function(m){toast(m)});
+  }).catch(function(err){
+    return Promise.resolve(backendError(err)).then(function(m){toast(m)});
+  });
 });
 document.getElementById("btn-forgot").addEventListener("click",function(){
   var hint=document.getElementById("login-hint");
-  hint.classList.remove("error");
-  hint.textContent="Enviamos o link de recuperação para o e-mail informado. Confira também a caixa de spam.";
-  toast("Link de recuperação enviado.");
+  var email=document.getElementById("login-email").value.trim();
+  if(email.indexOf("@")<1){
+    hint.classList.add("error");
+    hint.textContent="Digite seu e-mail acima para receber o link de recuperação.";
+    document.getElementById("login-email").focus();return;
+  }
+  if(!BACKEND_READY||!sb){hint.classList.add("error");hint.textContent=ACTIVATION_MSG;return}
+  hint.classList.remove("error");hint.textContent="Enviando o link de recuperação…";
+  sb.auth.resetPasswordForEmail(email,{redirectTo:pageUrl()}).then(function(res){
+    if(res.error)return Promise.resolve(backendError(res.error)).then(function(m){
+      hint.classList.add("error");hint.textContent=m;
+    });
+    hint.textContent="Enviamos o link de recuperação para o e-mail informado. Confira também a caixa de spam.";
+    toast("Link de recuperação enviado.");
+  }).catch(function(err){
+    return Promise.resolve(backendError(err)).then(function(m){
+      hint.classList.add("error");hint.textContent=m;
+    });
+  });
 });
 document.getElementById("form-cadastro").addEventListener("submit",function(e){
   e.preventDefault();
+  if(pendingOtpEmail&&!document.getElementById("otp-block").hidden){
+    document.getElementById("btn-otp-verify").click();return;
+  }
   var name=document.getElementById("cad-nome").value.trim();
   var email=document.getElementById("cad-email").value.trim();
+  var whats=document.getElementById("cad-whats").value.replace(/\D/g,"");
   var pass=document.getElementById("cad-pass").value;
   var hint=document.getElementById("cad-hint");
   function fail(msg){hint.classList.add("error");hint.textContent=msg}
   if(name.split(/\s+/).length<2)return fail("Informe seu nome completo.");
   if(email.indexOf("@")<1)return fail("Confira o e-mail informado.");
-  if(document.getElementById("cad-whats").value.replace(/\D/g,"").length<10)return fail("Informe seu WhatsApp com DDD — é para ele que vão os alertas.");
+  if(whats.length<10)return fail("Informe seu WhatsApp com DDD — é para ele que vão os alertas.");
   if(pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres.");
-  hint.classList.remove("error");
-  if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
-  enterApp(name,email);
-  toast("Conta criada, "+name.split(" ")[0]+"! Agora é só assinar o contrato do plano "+(state.pendingPlan||state.plan).name+".");
+  if(!BACKEND_READY||!sb)return fail(ACTIVATION_MSG);
+  hint.classList.remove("error");hint.textContent="Criando sua conta…";
+  var btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
+  sb.auth.signUp({email:email,password:pass,options:{data:{full_name:name,whatsapp:whats}}}).then(function(res){
+    btn.disabled=false;
+    if(res.error)return Promise.resolve(backendError(res.error)).then(fail);
+    if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
+    if(res.data&&res.data.session){
+      hint.textContent="Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.";
+      return enterApp(res.data.user).then(function(){
+        toast("Conta criada, "+name.split(" ")[0]+"! Agora é só assinar o contrato do plano "+(state.pendingPlan||state.plan||PLANS.essencial).name+".");
+      });
+    }
+    /* confirmação por código de 8 dígitos */
+    hint.textContent="Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.";
+    showOtpBlock(email);
+    toast("Enviamos um código de 8 dígitos para o seu e-mail.");
+  }).catch(function(err){
+    btn.disabled=false;
+    return Promise.resolve(backendError(err)).then(fail);
+  });
+});
+document.getElementById("btn-otp-verify").addEventListener("click",function(){
+  var token=document.getElementById("cad-otp").value.replace(/\D/g,"");
+  var hint=document.getElementById("cad-hint");
+  if(!pendingOtpEmail)return;
+  if(token.length!==8){
+    hint.classList.add("error");hint.textContent="Digite o código de 8 dígitos enviado ao seu e-mail.";
+    document.getElementById("cad-otp").focus();return;
+  }
+  if(!BACKEND_READY||!sb){hint.classList.add("error");hint.textContent=ACTIVATION_MSG;return}
+  var btn=this;btn.disabled=true;btn.textContent="Confirmando…";
+  sb.auth.verifyOtp({email:pendingOtpEmail,token:token,type:"signup"}).then(function(res){
+    btn.disabled=false;btn.textContent="Confirmar código e entrar";
+    if(res.error)return Promise.resolve(backendError(res.error)).then(function(m){
+      hint.classList.add("error");hint.textContent=m;
+    });
+    pendingOtpEmail="";
+    document.getElementById("otp-block").hidden=true;
+    hint.classList.remove("error");
+    if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
+    return enterApp(res.data.user).then(function(){
+      toast("Conta confirmada! Agora é só assinar o contrato do plano "+(state.pendingPlan||PLANS.essencial).name+".");
+    });
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Confirmar código e entrar";
+    return Promise.resolve(backendError(err)).then(function(m){
+      hint.classList.add("error");hint.textContent=m;
+    });
+  });
+});
+document.getElementById("btn-otp-resend").addEventListener("click",function(){
+  if(!pendingOtpEmail||!BACKEND_READY||!sb)return;
+  sb.auth.resend({type:"signup",email:pendingOtpEmail}).then(function(res){
+    if(res.error)return Promise.resolve(backendError(res.error)).then(function(m){toast(m)});
+    toast("Código reenviado para o seu e-mail.");
+  });
 });
 document.getElementById("btn-logout").addEventListener("click",function(){
-  state.logged=false;renderPlans();showView("landing");
-  toast("Você saiu. A vigilância da carteira continua ativa e os alertas seguem chegando.");
+  function done(){
+    clearSessionUI();showView("landing");
+    toast("Você saiu. A vigilância da carteira continua ativa e os alertas seguem chegando.");
+  }
+  if(BACKEND_READY&&sb){sb.auth.signOut().then(done,done)}
+  else done();
 });
-document.getElementById("btn-help").addEventListener("click",openNegotiation);
-document.getElementById("btn-help-2").addEventListener("click",openNegotiation);
 document.getElementById("btn-invoices").addEventListener("click",openInvoices);
 document.getElementById("btn-cancel-plan").addEventListener("click",openCancel);
 
@@ -2517,7 +2829,17 @@ document.querySelectorAll(".switch").forEach(function(sw){
   sw.addEventListener("click",function(){
     var on=sw.getAttribute("aria-checked")!=="true";
     sw.setAttribute("aria-checked",on?"true":"false");
-    toast(sw.dataset.pref+(on?" ativado.":" desativado."));
+    var prefs={};
+    document.querySelectorAll(".switch[data-pref-key]").forEach(function(x){
+      prefs[x.dataset.prefKey]=x.getAttribute("aria-checked")==="true";
+    });
+    invokeFn("account",Object.assign({action:"update_preferences"},prefs)).then(function(){
+      if(state.profile)Object.assign(state.profile,prefs);
+      toast(sw.dataset.pref+(on?" ativado.":" desativado."));
+    }).catch(function(err){
+      sw.setAttribute("aria-checked",on?"false":"true");
+      toast(err.message);
+    });
   });
 });
 
@@ -2531,7 +2853,6 @@ function setConsultStep(n){
     document.getElementById("dot-"+i).classList.toggle("on",i<=n);
   });
   window.scrollTo({top:0,behavior:"smooth"});
-  if(n===2)startPixTimer();
 }
 function upsellChecked(){return document.getElementById("consult-upsell-check").checked}
 function syncUpsellUI(){
@@ -2554,15 +2875,12 @@ document.getElementById("consult-upsell-check").addEventListener("change",functi
   syncUpsellUI();
   if(this.checked)document.getElementById("consult-plate").focus();
 });
-function setConsultVehicle(plate){
-  var known=PLATE_DATA[plate];
-  state.consultVehicle=known
-    ?{plate:plate,brand:known.brand,model:known.model,year:known.year,color:known.color,fuel:known.fuel,city:known.city,fipe:known.fipe}
-    :{plate:plate};
+function setConsultVehicle(plate,identity){
+  state.consultVehicle=identity?Object.assign({plate:plate},identity):{plate:plate};
 }
 function setPixMode(mode,plate){
   var amount=document.getElementById("pix-amount"),summary=document.getElementById("pix-summary"),
-      title=document.getElementById("pix-title"),code=document.getElementById("pix-code");
+      title=document.getElementById("pix-title");
   var rows="";
   if(mode==="additional"){
     title.textContent="Pague o adicional para liberar a situação do veículo";
@@ -2570,136 +2888,168 @@ function setPixMode(mode,plate){
     rows='<div class="invoice-row"><span>Situação completa do veículo · placa <b class="mono">'+esc(plate)+'</b></span><b>R$ '+PRICE_UPSELL+'</b></div>'+
          '<div class="invoice-row"><span>Consulta avulsa por CPF (já paga)</span><b>R$ '+PRICE_BASE+'</b></div>'+
          '<div class="invoice-row"><span><b>Total deste Pix (só o adicional)</b></span><b>R$ '+PRICE_UPSELL+'</b></div>';
-    code.value="00020126580014BR.GOV.BCB.PIX0136alerta-total-24-89520400005303986540524.89";
   }else if(mode==="full"){
     title.textContent="Pague para liberar a consulta";
     amount.innerHTML="<small>R$</small> 64<small>,78</small>";
     rows='<div class="invoice-row"><span>Consulta avulsa por CPF — etapa da procura</span><b>R$ '+PRICE_BASE+'</b></div>'+
          '<div class="invoice-row"><span>Situação completa do veículo · placa <b class="mono">'+esc(plate)+'</b></span><b>R$ '+PRICE_UPSELL+'</b></div>'+
          '<div class="invoice-row"><span><b>Total no Pix</b></span><b>R$ '+PRICE_TOTAL+'</b></div>';
-    code.value="00020126580014BR.GOV.BCB.PIX0136alerta-total-64-78520400005303986540564.78";
   }else{
     title.textContent="Pague para liberar a consulta";
     amount.innerHTML="<small>R$</small> 39<small>,89</small>";
     rows='<div class="invoice-row"><span>Consulta avulsa por CPF — etapa da procura</span><b>R$ '+PRICE_BASE+'</b></div>'+
          '<div class="invoice-row"><span><b>Total no Pix</b></span><b>R$ '+PRICE_BASE+'</b></div>';
-    code.value="00020126580014BR.GOV.BCB.PIX0136alerta-total-39-89520400005303986540539.89";
   }
   summary.innerHTML=rows;
-  document.getElementById("consult-outcome-box").hidden=mode==="additional";
-  document.getElementById("btn-additional-paid").hidden=mode!=="additional";
   document.getElementById("pix-after-hint").textContent=mode==="additional"
     ?"Assim que o Pix do adicional confirmar, a situação do veículo abre no seu relatório."
     :"Assim que o Pix confirmar, o relatório abre sozinho nesta tela.";
 }
-var VS_ICONS={
-  dados:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="14" r="1" fill="currentColor"/><circle cx="16.5" cy="14" r="1" fill="currentColor"/></svg>',
-  doc:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14 3v4h4M10 12h5M10 16h5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  renajud:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.1"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.1"/></svg>',
-  gravame:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3.5 20.5h17" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  roubo:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 9.5l6 6M15 9.5l-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
-  sinistro:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></svg>',
-  leilao:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m13 6 5 5M11.5 4.5l5 5-2.5 2.5-5-5 2.5-2.5ZM8 13l3 3M4 20h9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-};
-function vsCard(key,title,item,wide){
-  var chip=item.seal==="bad"?"chip-bad":item.seal==="warn"?"chip-warn":"chip-ok";
-  return '<article class="vs-card '+item.seal+(wide?" wide":"")+'">'+
-    '<div class="vs-card-top"><span class="vs-title"><span class="vs-ic">'+VS_ICONS[key]+'</span>'+esc(title)+'</span>'+
-    '<span class="chip '+chip+'">'+esc(item.sealText)+'</span></div>'+
-    '<p class="vs-main">'+esc(item.main)+'</p>'+
-    '<ul class="vs-lines">'+item.lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul></article>";
+
+/* pagamento da consulta: create-pix + polling check-payment + get-consultation */
+var consultPay={paymentId:null,consultationId:null,accessToken:null,mode:"base",plate:"",cpfDigits:"",cpfMasked:"",qrCode:"",qrBase64:"",expiresAt:null,pollInt:null,timerInt:null,loading:false,approved:false};
+function saveConsultPay(){
+  try{
+    sessionStorage.setItem("alerta_consult",JSON.stringify({
+      payment_id:consultPay.paymentId,consultation_id:consultPay.consultationId,
+      access_token:consultPay.accessToken,mode:consultPay.mode,plate:consultPay.plate,
+      cpf_masked:consultPay.cpfMasked,qr_code:consultPay.qrCode,qr_code_base64:consultPay.qrBase64,
+      expires_at:consultPay.expiresAt?new Date(consultPay.expiresAt).toISOString():null
+    }));
+  }catch(e){}
 }
-function vehicleSituationHTML(){
-  var v=state.consultVehicle;
-  if(!state.consultUpsell||!v){
-    return '<div class="vs-invite"><span class="chip chip-blue">COMPLETE SEU RELATÓRIO</span>'+
-      '<h3 style="margin-top:12px">Complete seu relatório: situação do veículo por +R$ '+PRICE_UPSELL+'</h3>'+
-      '<p>Este relatório mostra a etapa da procura pelo CPF. Adicionando a situação do carro pela placa, você vê também <b>documento</b> (licenciamento, IPVA e multas), <b>Renajud</b>, <b>gravame e banco</b>, <b>roubo e furto</b>, <b>sinistro</b>, <b>leilão</b> e a <b>FIPE</b> — cada item com selo direto: consta, não consta ou atenção.</p>'+
-      '<div class="offer-plate-row"><div class="pl-input"><label class="f">Placa do veículo</label>'+
-      '<input class="offer-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Placa do veículo"></div>'+
-      '<button class="btn btn-accent" data-add-upsell type="button">Adicionar por +R$ '+PRICE_UPSELL+'</button></div>'+
-      '<p class="hint offer-plate-hint">Informe a placa (ABC1D23 ou ABC1234) e pague só o adicional no Pix — a consulta pelo CPF já está paga.</p></div>';
+function clearConsultPay(){
+  stopConsultPolling();
+  consultPay={paymentId:null,consultationId:null,accessToken:null,mode:"base",plate:"",cpfDigits:"",cpfMasked:"",qrCode:"",qrBase64:"",expiresAt:null,pollInt:null,timerInt:null,loading:false,approved:false};
+  try{sessionStorage.removeItem("alerta_consult")}catch(e){}
+}
+function stopConsultPolling(){
+  clearInterval(consultPay.pollInt);clearInterval(consultPay.timerInt);
+  consultPay.pollInt=null;consultPay.timerInt=null;
+}
+function consultWaiting(html){
+  document.getElementById("consult-waiting").innerHTML=html;
+}
+function startConsultTimer(){
+  clearInterval(consultPay.timerInt);
+  var el=document.getElementById("pix-timer"),renew=document.getElementById("btn-pix-renew");
+  renew.hidden=true;
+  function tick(){
+    if(consultPay.approved){el.textContent="confirmado";return}
+    var left=consultPay.expiresAt?Math.max(0,Math.round((consultPay.expiresAt-Date.now())/1000)):0;
+    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
+    if(left<=0){
+      stopConsultPolling();
+      consultWaiting("Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.");
+      renew.hidden=false;
+    }
   }
-  var known=PLATE_DATA[v.plate];
-  var idn=v.brand?v:CASE_VEHICLE;
-  var sit=(known&&known.situation)||CASE_VEHICLE.situation;
-  var dados={seal:"ok",sealText:"Identificado",
-    main:idn.brand+" "+idn.model+" · "+idn.year,
-    lines:["<b>Cor:</b> "+esc(idn.color)+" · <b>Combustível:</b> "+esc(idn.fuel),
-           "<b>Município/UF:</b> "+esc(idn.city),
-           "<b>Valor FIPE:</b> "+esc(idn.fipe)]};
-  return '<div class="veh-situation"><div class="vs-head"><h3>Situação do veículo</h3>'+
-    '<span class="chip chip-plate">Placa <span class="plate-num">'+esc(v.plate)+'</span></span></div>'+
-    '<p class="vs-sub">Consulta pela placa: documento, restrições e histórico do carro, em linguagem direta.</p>'+
-    '<div class="vs-grid">'+
-    vsCard("dados","Dados do veículo",dados,true)+
-    vsCard("doc","Documento",sit.doc)+
-    vsCard("renajud","Restrição judicial (Renajud)",sit.renajud)+
-    vsCard("gravame","Gravame / financiamento",sit.gravame)+
-    vsCard("roubo","Roubo e furto",sit.roubo)+
-    vsCard("sinistro","Sinistro",sit.sinistro)+
-    vsCard("leilao","Leilão",sit.leilao)+
-    '</div><p class="vs-foot">Situação montada a partir das bases consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p></div>';
+  tick();consultPay.timerInt=setInterval(tick,1000);
 }
-function renderVehicleSituation(){
-  var html=vehicleSituationHTML();
-  document.querySelectorAll(".veh-situation-slot").forEach(function(slot){slot.innerHTML=html});
+function fillConsultPixUI(){
+  document.getElementById("pix-cpf").textContent=consultPay.cpfMasked||"•••.•••.•••-••";
+  document.getElementById("pix-plate").innerHTML=consultPay.plate
+    ?' · placa <b class="mono">'+esc(consultPay.plate)+"</b>"+(consultPay.mode==="additional"?" (adicional)":" (situação do carro inclusa)")
+    :" · sem o adicional do veículo";
+  setPixMode(consultPay.mode,consultPay.plate);
+  document.getElementById("pix-code").value=consultPay.qrCode||"";
+  setQrImage("qr-img","qr-wait",consultPay.qrBase64||null);
 }
-function situationText(){
-  var v=state.consultVehicle;
-  if(!state.consultUpsell||!v)return "\nSituação do veículo: não incluída nesta consulta (adicional de R$ "+PRICE_UPSELL+" pela placa: documento, Renajud, gravame, sinistro e leilão).\n";
-  var known=PLATE_DATA[v.plate],idn=v.brand?v:CASE_VEHICLE,sit=(known&&known.situation)||CASE_VEHICLE.situation;
-  function plain(item){return item.main+" ["+item.sealText+"] — "+item.lines.join(" ").replace(/<[^>]+>/g,"")}
-  return "\nSITUAÇÃO DO VEÍCULO · Placa "+v.plate+"\n"+
-    "Dados: "+idn.brand+" "+idn.model+" "+idn.year+" · "+idn.color+" · "+idn.city+" · FIPE "+idn.fipe+"\n"+
-    "Documento: "+plain(sit.doc)+"\n"+
-    "Renajud: "+plain(sit.renajud)+"\n"+
-    "Gravame: "+plain(sit.gravame)+"\n"+
-    "Roubo e furto: "+plain(sit.roubo)+"\n"+
-    "Sinistro: "+plain(sit.sinistro)+"\n"+
-    "Leilão: "+plain(sit.leilao)+"\n";
-}
-document.addEventListener("click",function(e){
-  var add=e.target.closest("[data-add-upsell]");
-  if(!add)return;
-  var slot=add.closest(".veh-situation-slot");
-  var input=slot?slot.querySelector(".offer-plate"):null;
-  var hint=slot?slot.querySelector(".offer-plate-hint"):null;
-  var plate=cleanPlate(input?input.value:"");
-  if(input)input.value=plate;
-  if(!validPlate(plate)){
-    if(input){input.classList.add("err");input.focus()}
-    if(hint){hint.classList.add("error");hint.textContent="Confira a placa: são 7 caracteres, no formato ABC1D23 (Mercosul) ou ABC1234 (antiga)."}
-    return;
-  }
-  setConsultVehicle(plate);
-  state.consultAdditional=true;
-  document.getElementById("consult-upsell-check").checked=true;
-  document.getElementById("consult-plate").value=plate;
-  syncUpsellUI();
-  document.getElementById("pix-plate").innerHTML=' · placa <b class="mono">'+esc(plate)+'</b> (adicional)';
-  setPixMode("additional",plate);
+function startConsultPix(body,mode,plate){
+  if(consultPay.loading)return Promise.resolve();
+  consultPay.loading=true;
+  consultPay.mode=mode;consultPay.plate=plate||"";consultPay.approved=false;
+  stopConsultPolling();
+  fillConsultPixUI();
+  document.getElementById("pix-code").value="";
+  setQrImage("qr-img","qr-wait",null);
+  consultWaiting('<span class="spinner"></span> Gerando seu código Pix…');
+  document.getElementById("btn-pix-renew").hidden=true;
   setConsultStep(2);
-});
-document.addEventListener("input",function(e){
-  if(e.target.classList&&e.target.classList.contains("offer-plate")){
-    e.target.value=cleanPlate(e.target.value);
-    e.target.classList.remove("err");
+  return invokeFn("create-pix",body).then(function(data){
+    consultPay.loading=false;
+    consultPay.paymentId=data.payment_id;
+    if(data.consultation_id)consultPay.consultationId=data.consultation_id;
+    if(data.access_token)consultPay.accessToken=data.access_token;
+    consultPay.qrCode=data.qr_code||"";
+    consultPay.qrBase64=data.qr_code_base64||"";
+    consultPay.expiresAt=data.expires_at?new Date(data.expires_at).getTime():Date.now()+30*60*1000;
+    saveConsultPay();
+    fillConsultPixUI();
+    consultWaiting('<span class="spinner"></span> Aguardando o pagamento…');
+    startConsultTimer();
+    consultPay.pollInt=setInterval(pollConsult,4000);
+    pollConsult();
+  }).catch(function(err){
+    consultPay.loading=false;
+    consultWaiting(!BACKEND_READY?ACTIVATION_MSG:"Não conseguimos gerar o Pix agora. Nada foi cobrado.");
+    document.getElementById("pix-timer").textContent="—";
+    document.getElementById("qr-wait").textContent="Pix indisponível agora";
+    document.getElementById("btn-pix-renew").hidden=false;
+    toast(err.message);
+  });
+}
+function fetchConsultation(){
+  return invokeFn("get-consultation",{consultation_id:consultPay.consultationId,access_token:consultPay.accessToken}).then(function(data){
+    if(data.status==="concluida"&&data.result){
+      var report=data.result;
+      /* upsell pós-relatório grava em result.veiculo */
+      if(!report.vehicle_situation&&report.veiculo){
+        report.vehicle_situation=vsFromPack(report.veiculo);
+      }
+      if(consultPay.mode==="additional"&&!report.vehicle_situation){
+        return false; /* situação ainda processando */
+      }
+      stopConsultPolling();
+      renderReport(report,{cpf_masked:data.cpf_masked,plate:data.plate,with_upsell:data.with_upsell,completed_at:data.completed_at});
+      return true;
+    }
+    if(data.status==="erro"){
+      stopConsultPolling();
+      renderReport({status:"error",processes:[],hottest_level:0,vehicle_situation:null},{cpf_masked:data.cpf_masked,plate:data.plate});
+      return true;
+    }
+    return false;
+  });
+}
+function pollConsult(){
+  if(!consultPay.paymentId)return;
+  invokeFn("check-payment",{payment_id:consultPay.paymentId}).then(function(data){
+    if(data.status==="approved"){
+      consultPay.approved=true;
+      consultWaiting('<span class="spinner"></span> Pagamento confirmado · varredura em andamento…');
+      document.getElementById("pix-timer").textContent="confirmado";
+      if(data.consultation_status==="erro"){
+        return fetchConsultation();
+      }
+      return fetchConsultation().then(function(done){
+        if(done)toast(consultPay.mode==="additional"?"Situação do veículo liberada no seu relatório.":"Relatório pronto.");
+      });
+    }
+    if(data.status==="rejected"||data.status==="cancelled"||data.status==="refunded"){
+      stopConsultPolling();
+      consultWaiting("Pagamento não confirmado e nada foi cobrado. Gere um novo código para tentar de novo.");
+      document.getElementById("btn-pix-renew").hidden=false;
+    }
+  }).catch(function(){/* polling silencioso */});
+}
+document.getElementById("btn-pix-renew").addEventListener("click",function(){
+  if(consultPay.mode==="additional"){
+    startConsultPix({type:"upsell",consultation_id:consultPay.consultationId,access_token:consultPay.accessToken,plate:consultPay.plate},"additional",consultPay.plate);
+  }else if(consultPay.cpfDigits){
+    startConsultPix({type:consultPay.mode==="full"?"avulsa_upsell":"avulsa",cpf:consultPay.cpfDigits,plate:consultPay.plate||undefined},consultPay.mode,consultPay.plate);
+  }else{
+    setConsultStep(1);
+    toast("Informe o CPF de novo para gerar um novo Pix.");
   }
 });
-document.getElementById("btn-additional-paid").addEventListener("click",function(){
-  state.consultUpsell=true;
-  state.consultAdditional=false;
-  showResult(state.lastResultKind);
-  toast("Situação do veículo liberada no seu relatório.");
-});
-document.getElementById("btn-consult-back").addEventListener("click",function(){
-  if(consultStep===2&&state.consultAdditional){
-    state.consultAdditional=false;
-    showResult(state.lastResultKind);
-  }
-  else if(consultStep>1)setConsultStep(consultStep-1);
-  else showView(state.logged?"app":lastView==="consulta"?"landing":lastView);
+document.getElementById("btn-copy").addEventListener("click",function(){
+  var code=document.getElementById("pix-code");
+  if(!code.value){toast("O código Pix ainda está sendo gerado.");return}
+  function done(){toast("Código Pix copiado. Cole no aplicativo do seu banco.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code.value).then(done,function(){code.select();document.execCommand("copy");done()});
+  }else{code.select();document.execCommand("copy");done()}
 });
 document.getElementById("btn-consult-go").addEventListener("click",function(){
   var input=document.getElementById("consult-cpf"),hint=document.getElementById("consult-hint");
@@ -2709,6 +3059,8 @@ document.getElementById("btn-consult-go").addEventListener("click",function(){
     hint.textContent=d.length<11?"Faltam números: o CPF tem 11 dígitos. Confira e tente de novo.":"Este CPF não parece válido. Confira os números e tente de novo.";
     input.focus();return;
   }
+  hint.classList.remove("error");
+  hint.textContent="A busca nos tribunais é só pelo CPF do titular — não é por nome. Não precisa de cadastro.";
   state.consultAdditional=false;
   var plate="";
   if(upsellChecked()){
@@ -2728,130 +3080,493 @@ document.getElementById("btn-consult-go").addEventListener("click",function(){
     state.consultUpsell=false;
     state.consultVehicle=null;
   }
-  document.getElementById("pix-cpf").textContent=maskedCpf(d);
-  document.getElementById("pix-plate").innerHTML=plate
-    ?' · placa <b class="mono">'+esc(plate)+'</b> (situação do carro inclusa)'
-    :' · sem o adicional do veículo';
-  setPixMode(plate?"full":"base",plate);
-  setConsultStep(2);
+  consultPay.cpfDigits=d;
+  consultPay.cpfMasked=maskedCpf(d);
+  var btn=this;btn.disabled=true;
+  startConsultPix(
+    {type:plate?"avulsa_upsell":"avulsa",cpf:d,plate:plate||undefined},
+    plate?"full":"base",plate
+  ).then(function(){btn.disabled=false});
 });
 syncUpsellUI();
-(function drawQr(){
-  ["qr-svg","qr-svg-plan"].forEach(function(id){drawQrInto(document.getElementById(id))});
-  function drawQrInto(svg){
-  var NS="http://www.w3.org/2000/svg",seed=42;
-  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
-  function rect(x,y,w,h,fill){var r=document.createElementNS(NS,"rect");r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",w);r.setAttribute("height",h);r.setAttribute("fill",fill||"#101828");svg.appendChild(r)}
-  function finder(x,y){rect(x,y,7,7);rect(x+1,y+1,5,5,"#fff");rect(x+2,y+2,3,3)}
-  for(var y=0;y<25;y++)for(var x=0;x<25;x++){
-    var inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
-    if(!inF&&rnd()>0.52)rect(x,y,1,1);
-  }
-  finder(0,0);finder(18,0);finder(0,18);
-  }
-})();
-var pixInt=null;
-function startPixTimer(){
-  clearInterval(pixInt);var left=30*60,el=document.getElementById("pix-timer");
-  var waiting=document.getElementById("consult-waiting"),renew=document.getElementById("btn-pix-renew");
-  waiting.innerHTML='<span class="spinner"></span> Aguardando o pagamento…';
-  renew.hidden=true;
-  function tick(){
-    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
-    if(left>0)left--;
-    else{
-      clearInterval(pixInt);
-      waiting.innerHTML="Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.";
-      renew.hidden=false;
-    }
-  }
-  tick();pixInt=setInterval(tick,1000);
+
+/* ---------- relatório (renderReport a partir do JSON do back) ---------- */
+var VS_ICONS={
+  dados:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="14" r="1" fill="currentColor"/><circle cx="16.5" cy="14" r="1" fill="currentColor"/></svg>',
+  doc:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14 3v4h4M10 12h5M10 16h5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  renajud:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.1"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.1"/></svg>',
+  gravame:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3.5 20.5h17" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  roubo:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 9.5l6 6M15 9.5l-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  sinistro:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></svg>',
+  leilao:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m13 6 5 5M11.5 4.5l5 5-2.5 2.5-5-5 2.5-2.5ZM8 13l3 3M4 20h9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function vsCard(key,title,item,wide){
+  if(!item)return "";
+  var seal=item.seal==="bad"?"bad":item.seal==="warn"?"warn":"ok";
+  var chip=seal==="bad"?"chip-bad":seal==="warn"?"chip-warn":"chip-ok";
+  var lines=Array.isArray(item.lines)?item.lines:[];
+  return '<article class="vs-card '+seal+(wide?" wide":"")+'">'+
+    '<div class="vs-card-top"><span class="vs-title"><span class="vs-ic">'+VS_ICONS[key]+'</span>'+esc(title)+'</span>'+
+    '<span class="chip '+chip+'">'+esc(item.sealText||"")+'</span></div>'+
+    '<p class="vs-main">'+esc(item.main||"")+'</p>'+
+    (lines.length?'<ul class="vs-lines">'+lines.map(function(l){return "<li>"+safeLine(l)+"</li>"}).join("")+"</ul>":"")+"</article>";
 }
-document.getElementById("btn-pix-renew").addEventListener("click",function(){
-  startPixTimer();
-  toast("Novo código Pix gerado.");
-});
-document.getElementById("btn-copy").addEventListener("click",function(){
-  var code=document.getElementById("pix-code");
-  function done(){toast("Código Pix copiado. Cole no aplicativo do seu banco.")}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(code.value).then(done,function(){code.select();document.execCommand("copy");done()});
-  }else{code.select();document.execCommand("copy");done()}
-});
-function showResult(kind){
-  state.lastResultKind=kind;
-  ["found","clear","multi","partial","error"].forEach(function(k){
-    document.getElementById("result-"+k).hidden=k!==kind;
-  });
-  var vc=document.getElementById("consult-vehicle-card"),v=state.consultVehicle;
-  if(state.consultUpsell&&v){
-    var idn=v.brand?v:CASE_VEHICLE;
-    vc.hidden=false;
-    document.getElementById("consult-vehicle-plate").textContent=v.plate;
-    document.getElementById("consult-vehicle-title").textContent=idn.brand+" "+idn.model+" · "+idn.year;
-    document.getElementById("consult-vehicle-details").textContent=idn.color+" · "+idn.fuel+" · "+idn.city+" · FIPE "+idn.fipe;
-  }else{
-    vc.hidden=true;
+function vsFromPack(pack){
+  if(!pack)return null;
+  var dados=pack.dados||null;
+  return {
+    plate:pack.plate||"",
+    identity:dados?normalizeIdentity({
+      brand:dados.marca,model:[dados.modelo,dados.versao].filter(Boolean).join(" "),
+      year:[dados.ano_fabricacao,dados.ano_modelo].filter(Boolean).join("/"),
+      color:dados.cor,fuel:dados.combustivel,
+      city:[dados.municipio,dados.uf].filter(Boolean).join("/"),
+      fipe:pack.fipe?pack.fipe.valor:null
+    },pack.plate):null,
+    situation:pack.situation||null
+  };
+}
+function reportVS(report){
+  if(!report)return null;
+  if(report.vehicle_situation){
+    var vs=report.vehicle_situation;
+    if(vs.identity)vs.identity=normalizeIdentity(vs.identity,vs.plate);
+    return vs;
   }
-  renderVehicleSituation();
+  if(report.veiculo)return vsFromPack(report.veiculo);
+  return null;
+}
+function vehicleSituationHTML(){
+  var vs=state.report?reportVS(state.report):null;
+  if(!vs||!vs.situation){
+    return '<div class="vs-invite"><span class="chip chip-blue">COMPLETE SEU RELATÓRIO</span>'+
+      '<h3 style="margin-top:12px">Complete seu relatório: situação do veículo por +R$ '+PRICE_UPSELL+'</h3>'+
+      '<p>Este relatório mostra a etapa da procura pelo CPF. Adicionando a situação do carro pela placa, você vê também <b>documento</b> (licenciamento, IPVA e multas), <b>Renajud</b>, <b>gravame e banco</b>, <b>roubo e furto</b>, <b>sinistro</b>, <b>leilão</b> e a <b>FIPE</b> — cada item com selo direto: consta, não consta ou atenção.</p>'+
+      '<div class="offer-plate-row"><div class="pl-input"><label class="f">Placa do veículo</label>'+
+      '<input class="offer-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Placa do veículo"></div>'+
+      '<button class="btn btn-accent" data-add-upsell type="button">Adicionar por +R$ '+PRICE_UPSELL+'</button></div>'+
+      '<p class="hint offer-plate-hint">Informe a placa (ABC1D23 ou ABC1234) e pague só o adicional no Pix — a consulta pelo CPF já está paga.</p></div>';
+  }
+  var idn=vs.identity||{};
+  var sit=vs.situation||{};
+  var dados=idn.brand||idn.model?{seal:"ok",sealText:"Identificado",
+    main:[idn.brand,idn.model,idn.year].filter(Boolean).join(" "),
+    lines:[
+      [idn.color?"<b>Cor:</b> "+esc(idn.color):"",idn.fuel?"<b>Combustível:</b> "+esc(idn.fuel):""].filter(Boolean).join(" · "),
+      idn.city?"<b>Município/UF:</b> "+esc(idn.city):"",
+      idn.fipe?"<b>Valor FIPE:</b> "+esc(idn.fipe):""
+    ].filter(Boolean)}:null;
+  return '<div class="veh-situation"><div class="vs-head"><h3>Situação do veículo</h3>'+
+    '<span class="chip chip-plate">Placa <span class="plate-num">'+esc(vs.plate||"")+'</span></span></div>'+
+    '<p class="vs-sub">Consulta pela placa: documento, restrições e histórico do carro, em linguagem direta.</p>'+
+    '<div class="vs-grid">'+
+    vsCard("dados","Dados do veículo",dados,true)+
+    vsCard("doc","Documento",sit.doc)+
+    vsCard("renajud","Restrição judicial (Renajud)",sit.renajud)+
+    vsCard("gravame","Gravame / financiamento",sit.gravame)+
+    vsCard("roubo","Roubo e furto",sit.roubo)+
+    vsCard("sinistro","Sinistro",sit.sinistro)+
+    vsCard("leilao","Leilão",sit.leilao)+
+    '</div><p class="vs-foot">Situação montada a partir das bases consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p></div>';
+}
+function situationText(){
+  var vs=state.report?reportVS(state.report):null;
+  if(!vs||!vs.situation)return "\nSituação do veículo: não incluída nesta consulta (adicional de R$ "+PRICE_UPSELL+" pela placa: documento, Renajud, gravame, sinistro e leilão).\n";
+  var idn=vs.identity||{},sit=vs.situation;
+  function plain(item){
+    if(!item)return "não consultado";
+    return (item.main||"")+" ["+(item.sealText||"")+"] — "+(item.lines||[]).join(" ").replace(/<[^>]+>/g,"");
+  }
+  return "\nSITUAÇÃO DO VEÍCULO · Placa "+(vs.plate||"")+"\n"+
+    (idn.brand?"Dados: "+[idn.brand,idn.model,idn.year].filter(Boolean).join(" ")+" · "+[idn.color,idn.city].filter(Boolean).join(" · ")+(idn.fipe?" · FIPE "+idn.fipe:"")+"\n":"")+
+    "Documento: "+plain(sit.doc)+"\n"+
+    "Renajud: "+plain(sit.renajud)+"\n"+
+    "Gravame: "+plain(sit.gravame)+"\n"+
+    "Roubo e furto: "+plain(sit.roubo)+"\n"+
+    "Sinistro: "+plain(sit.sinistro)+"\n"+
+    "Leilão: "+plain(sit.leilao)+"\n";
+}
+var PAID_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function paidBanner(text){
+  return '<div class="paid">'+PAID_SVG+" "+esc(text||"Pagamento confirmado · varredura concluída")+"</div>";
+}
+function cnjFmt(cnj){
+  var d=String(cnj||"").replace(/\D/g,"");
+  if(d.length!==20)return cnj||"—";
+  return d.slice(0,7)+"-"+d.slice(7,9)+"."+d.slice(9,13)+"."+d[13]+"."+d.slice(14,16)+"."+d.slice(16);
+}
+function levelChipText(p){
+  if(p.closed)return "Caso encerrado";
+  return ["Nada encontrado","Processo aberto","Mandado expedido","Oficial foi ao endereço","Localizado"][Math.min(p.level||0,4)];
+}
+function renajudOf(p){
+  var st=p&&p.renajud&&p.renajud.status;
+  if(st==="active")return true;
+  if(st==="removed")return "removed";
+  return false;
+}
+function timelineHTML(p,plate,limit){
+  var items=(p.timeline||[]).slice();
+  if(!items.length)return "";
+  var shown=limit?items.slice(0,limit):items;
+  var html='<ol class="timeline">'+shown.map(function(m){
+    var tone=m.tone==="hot"?"hot":m.tone==="good"?"good":"";
+    return '<li class="'+tone+'"><span class="pt"></span><span class="when">'+esc(m.date||"")+"</span><b>"+esc(m.title||"Movimentação do processo")+"</b>"+
+      (m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+
+      (plate?'<span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">'+esc(plate)+"</span></span></span>":"")+"</li>";
+  }).join("")+"</ol>";
+  if(items.length>shown.length){
+    html+='<p class="hint" style="margin-top:6px">+ '+(items.length-shown.length)+" movimentações no relatório baixado.</p>";
+  }
+  return html;
+}
+function processGridHTML(p){
+  var rows=[
+    ["Processo",p.classe||"Busca e Apreensão em Alienação Fiduciária",true],
+    ["Banco autor",p.banco_autor||"—"],
+    ["Valor da causa",p.valor_causa===null||p.valor_causa===undefined?"—":fmtMoney(p.valor_causa)],
+    ["Tribunal",p.tribunal||"—"],
+    ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")||"—"],
+    ["Situação",p.stage_label||levelChipText(p)],
+    ["Bloqueio Renajud",renajudOf(p)===true?"Ativo — restrição judicial no Detran":renajudOf(p)==="removed"?"Retirado":"Não detectado"],
+    ["Número do processo",cnjFmt(p.cnj),true]
+  ];
+  return '<div class="data-grid">'+rows.map(function(r){
+    return '<div class="kv'+(r[2]?" full":"")+'"><div class="k">'+esc(r[0])+'</div><div class="v'+(r[0]==="Número do processo"?" mono":"")+'">'+esc(r[1])+"</div></div>";
+  }).join("")+"</div>";
+}
+function thermoNoteFor(level,closed,renajud){
+  if(closed)return "A procura <b>chegou à etapa "+(level+1)+" de 5</b> e o caso foi encerrado. O histórico completo está na linha do tempo abaixo.";
+  if(level===0)return "<b>Fora da mira por enquanto:</b> nenhum processo, mandado ou sinal de procura encontrado nos tribunais consultados. O termômetro só sobe se o banco entrar na Justiça e a procura começar.";
+  if(level===1)return "O banco <b>entrou com o processo</b>. Ainda não há mandado na rua — é a hora de acelerar a quitação antes que a procura comece.";
+  if(level===2)return "O juiz autorizou a busca e o <b>mandado está na mão do oficial</b>. <b>Hora de agir: acelere a quitação</b> antes que ele vá ao endereço.";
+  if(level===3)return "O oficial <b>já foi ao endereço e não localizou</b> o veículo, mas continua procurando. <b>Hora de agir: acelere a quitação</b> antes que ele volte e localize o veículo.";
+  return "O veículo foi <b>localizado</b>. Fale com a Facilita agora para avaliar a negociação com o banco.";
+}
+function renderReport(report,meta){
+  report=report||{status:"error",processes:[]};
+  meta=meta||{};
+  state.report=report;
+  state.reportMeta=meta;
+  var status=report.status||"error";
+  state.lastResultKind=status;
+  var processes=Array.isArray(report.processes)?report.processes:[];
+  var hottest=typeof report.hottest_level==="number"?report.hottest_level:(processes.length?Math.max.apply(null,processes.map(function(p){return p.level||0})):0);
+  var allClosed=processes.length>0&&processes.every(function(p){return p.closed});
+  var renajudActive=processes.some(function(p){return renajudOf(p)===true});
+  var vs=reportVS(report);
+  state.consultUpsell=!!(vs&&vs.situation);
+  var plate=(vs&&vs.plate)||meta.plate||consultPay.plate||"";
+  if(plate)setConsultVehicle(plate,vs&&vs.identity?vs.identity:null);
+  /* cartão do veículo no topo */
+  var vc=document.getElementById("consult-vehicle-card");
+  if(vs&&vs.identity&&(vs.identity.brand||vs.identity.model)){
+    vc.hidden=false;
+    document.getElementById("consult-vehicle-plate").textContent=vs.plate||plate;
+    document.getElementById("consult-vehicle-title").textContent=[vs.identity.brand,vs.identity.model,vs.identity.year].filter(Boolean).join(" ");
+    document.getElementById("consult-vehicle-details").textContent=[vs.identity.color,vs.identity.fuel,vs.identity.city,vs.identity.fipe?"FIPE "+vs.identity.fipe:""].filter(Boolean).join(" · ");
+  }else vc.hidden=true;
+
+  var slot='<div class="veh-situation-slot">'+vehicleSituationHTML()+"</div>";
+  var html="";
+  if(status==="clear"){
+    var dateTxt=report.consulted_at?fmtDateBR(report.consulted_at):new Date().toLocaleDateString("pt-BR");
+    html=paidBanner()+
+      '<div class="card success-hero" style="margin-bottom:16px">'+
+      '<div class="big-check"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="#067647" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
+      "<h2>Nenhum sinal de procura encontrado</h2>"+
+      "<p>Boa notícia: nenhum processo de busca e apreensão foi encontrado contra o titular deste financiamento nos tribunais consultados, na varredura nacional de norte a sul. É a etapa de hoje — lembrando que movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023), sem processo, não aparece.</p></div>"+
+      '<div class="card" style="margin-bottom:16px;padding:8px 22px 22px">'+thermoHTML({level:0,closed:false,renajud:false,thermoNote:thermoNoteFor(0,false,false)})+"</div>"+
+      '<div class="stats3"><div><b>0</b><span>processos encontrados</span></div>'+
+      "<div><b>Brasil</b><span>cobertura nacional, de norte a sul</span></div>"+
+      "<div><b>"+esc(dateTxt)+"</b><span>data da consulta</span></div></div>"+
+      '<div class="notice" style="margin:0 0 16px">'+
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9.5" stroke="#b54708" stroke-width="2.2"/><path d="M12 11v5" stroke="#b54708" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="#b54708"/></svg>'+
+      "<span><b>Importante saber</b>Este resultado é a foto de hoje, montada a partir das movimentações publicadas pelos tribunais consultados. Enquanto a quitação não sair, a procura pode começar a qualquer momento — com o monitoramento da carteira, o termômetro te avisa pelo WhatsApp assim que o oficial se mexer.</span></div>"+
+      slot+
+      '<button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Ativar a vigilância — R$ 69,86/mês</button>'+
+      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar comprovante da consulta</button>';
+  }else if(status==="found"&&processes.length){
+    var p=processes[0];
+    var ren=renajudOf(p);
+    var title=allClosed?"O caso foi encerrado":
+      hottest>=4?"O veículo foi localizado":
+      hottest===3?"O oficial já foi ao endereço — hora de agir":
+      hottest===2?"Mandado expedido: o oficial está procurando":
+      "O banco entrou com o processo";
+    html=paidBanner()+
+      '<div class="big-alert'+(allClosed?" closed":"")+'" style="margin-bottom:16px">'+
+      '<span class="tag">'+(allClosed?"✓ 1 PROCESSO ENCONTRADO · CASO ENCERRADO":"⚠ 1 PROCESSO ENCONTRADO · ETAPA "+(hottest+1)+" DE 5")+"</span>"+
+      (ren===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':ren==="removed"?'<span class="tag ok-tag">RENAJUD RETIRADO</span>':"")+
+      "<h2>"+esc(title)+"</h2>"+
+      "<p>Encontramos um processo de busca e apreensão"+(p.banco_autor?" da <b>"+esc(p.banco_autor)+"</b>":"")+(p.tribunal?" no <b>"+esc(p.tribunal)+"</b>":"")+(p.comarca?" ("+esc([p.comarca,p.uf].filter(Boolean).join("/"))+")":"")+". "+
+      (allClosed?"O caso foi encerrado — veja o histórico completo abaixo.":"O termômetro abaixo mostra em que etapa a procura está, a partir das movimentações publicadas pelo tribunal.")+"</p></div>"+
+      '<div class="card" style="margin-bottom:16px;padding:8px 22px 22px">'+thermoHTML({level:hottest,closed:allClosed,renajud:ren,thermoNote:thermoNoteFor(hottest,allClosed,ren)})+"</div>"+
+      '<div style="margin:0 0 16px">'+renajudBanner({renajud:ren})+"</div>"+
+      '<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 16px;font-size:18px">Dados do processo</h3>'+processGridHTML(p)+"</div>"+
+      ((p.timeline||[]).length?'<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 18px;font-size:18px">Linha do tempo do caso, em linguagem simples</h3>'+timelineHTML(p,plate,15)+"</div>":"")+
+      slot+
+      '<div class="card" style="margin-bottom:16px;background:var(--brand);border-color:var(--brand);color:#fff">'+
+      '<h3 style="margin:0 0 8px;font-size:20px">O que isso significa para você</h3>'+
+      '<p style="margin:0 0 18px;color:#c9dcfa;line-height:1.6">'+(allClosed
+        ?"Este caso terminou, mas a foto de hoje não protege amanhã: enquanto a quitação não sair, um novo processo pode começar sem aviso. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura."
+        :"Esta é a foto de hoje. Amanhã o mandado pode sair, o oficial pode voltar ao endereço e você volta a ficar cego. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de acelerar a quitação e acionar a ponte com a Facilita.")+"</p>"+
+      '<button class="btn btn-accent btn-block" data-plan="essencial" type="button">Proteger meu carro — R$ 69,86/mês</button></div>'+
+      '<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px">Quero negociar a quitação com o banco</button>'+
+      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar relatório</button>';
+  }else if(status==="multi"&&processes.length){
+    var renCount=processes.filter(function(p){return renajudOf(p)===true}).length;
+    html=paidBanner()+
+      '<div class="big-alert" style="margin-bottom:16px">'+
+      '<span class="tag">⚠ '+processes.length+" PROCESSOS ENCONTRADOS NO MESMO CPF</span>"+
+      (renCount?'<span class="tag renajud-tag">RENAJUD ATIVO EM '+renCount+(renCount===1?" DELES":" DELES")+"</span>":"")+
+      "<h2>Este CPF tem mais de uma procura aberta</h2>"+
+      "<p>Encontramos <b>"+processes.length+" processos de busca e apreensão</b> contra o titular. O termômetro abaixo mostra o <b>mais quente</b> deles — é ele que manda no risco do seu carro. Confira cada processo: pode ser outro carro do mesmo titular, mas o oficial procura pelo CPF, não pela sua intenção.</p></div>"+
+      '<div class="card" style="margin-bottom:16px;padding:8px 22px 22px">'+thermoHTML({level:hottest,closed:allClosed,renajud:renajudActive,thermoNote:thermoNoteFor(hottest,allClosed,renajudActive)})+"</div>"+
+      '<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 16px;font-size:18px">Processos encontrados</h3>'+
+      processes.map(function(p,i){
+        var ren=renajudOf(p);
+        return '<div class="process-item'+((p.level||0)>=3&&!p.closed?" hot":"")+'">'+
+          '<div class="pi-head"><h4>Processo '+(i+1)+'</h4><span class="vehicle-chips"><span class="chip '+(p.closed?"chip-ok":"chip-warn")+'">'+esc(levelChipText(p))+"</span>"+
+          '<span class="renajud-seal '+(ren===true?"on":"off")+'">'+(ren===true?"RENAJUD ATIVO":ren==="removed"?"RENAJUD RETIRADO":"SEM RENAJUD")+"</span></span></div>"+
+          processGridHTML(p)+
+          ((p.timeline||[]).length?'<div style="margin-top:16px">'+timelineHTML(p,plate,8)+"</div>":"")+
+          "</div>";
+      }).join("")+
+      '<p class="hint" style="margin-top:4px">Mais de um banco procurando o mesmo titular ao mesmo tempo é sinal de que a situação dele apertou. Com o monitoramento, todos os processos são vigiados a cada 2 dias e você é avisado no WhatsApp a cada sinal novo.</p></div>'+
+      slot+
+      '<button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Vigiar todos os processos — R$ 69,86/mês</button>'+
+      '<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px;margin-top:11px">Quero negociar a quitação com o banco</button>'+
+      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar relatório</button>';
+  }else if(status==="partial"){
+    html=paidBanner("Pagamento confirmado · varredura parcial")+
+      '<div class="card state-hero warn">'+
+      '<div class="big-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" stroke="#b54708" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#b54708" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#b54708"/></svg></div>'+
+      "<h2>Resultado parcial — não é sinal verde ainda</h2>"+
+      "<p>Conseguimos varrer <b>parte dos tribunais</b> e nada foi encontrado neles. Mas <b>alguns tribunais não responderam</b> agora, então não dá para dizer que está tudo limpo. A gente <b>refaz a varredura completa sem cobrar de novo</b> e o resultado final aparece aqui — não tome esta foto parcial como se fosse a etapa real do caso.</p>"+
+      '<div class="stats3" style="margin:0 0 22px"><div><b>Parte</b><span>dos tribunais varrida</span></div>'+
+      '<div><b style="color:var(--warn)">Alguns</b><span>não responderam</span></div>'+
+      "<div><b>"+processes.length+"</b><span>processos até agora</span></div></div>"+
+      '<button class="btn btn-brand btn-block" data-retry-consult type="button" style="padding:16px">Refazer a varredura completa (sem pagar de novo)</button>'+
+      '<p class="hint" style="margin-top:13px">Se algum dos tribunais que faltaram tiver processo, o termômetro e o selo Renajud aparecem no resultado final.</p></div>'+
+      slot;
+  }else{
+    html='<div class="card state-hero grey">'+
+      '<div class="big-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#5b6b82" stroke-width="2.1"/><path d="M12 7.5V13" stroke="#5b6b82" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="#5b6b82"/></svg></div>'+
+      "<h2>A varredura falhou — seu Pix não foi perdido</h2>"+
+      "<p>Os tribunais não responderam desta vez e não conseguimos concluir a consulta. <b>Você não paga outra vez:</b> toque abaixo para tentar a varredura de novo com o mesmo pagamento. Se continuar falhando, o valor volta para a sua conta.</p>"+
+      '<button class="btn btn-brand btn-block" data-retry-consult type="button" style="padding:16px">Tentar a varredura de novo</button>'+
+      '<button class="btn btn-ghost btn-block" data-nav="landing" type="button" style="margin-top:11px">Voltar para a página inicial</button></div>';
+  }
+  ["found","clear","multi","partial","error"].forEach(function(k){
+    var el=document.getElementById("result-"+k);
+    el.hidden=k!==status;
+    if(k===status)el.innerHTML=html;
+  });
+  state.consultAdditional=false;
   setConsultStep(3);
 }
-document.querySelectorAll("[data-result]").forEach(function(b){
-  b.addEventListener("click",function(){showResult(b.dataset.result)});
-});
-document.querySelectorAll("[data-retry-consult]").forEach(function(b){
-  b.addEventListener("click",function(){
-    setConsultStep(2);
-    toast("Nova varredura solicitada com o mesmo pagamento.");
-  });
-});
-document.querySelectorAll("[data-negotiate]").forEach(function(b){
-  b.addEventListener("click",openNegotiation);
-});
-document.getElementById("btn-consult-again").addEventListener("click",function(){
-  state.consultVehicle=null;state.consultUpsell=false;state.consultAdditional=false;
-  document.getElementById("consult-upsell-check").checked=false;
-  consultLookup.reset();
-  syncUpsellUI();
-  setConsultStep(1);
-});
+function reportText(){
+  var report=state.report||{},meta=state.reportMeta||{};
+  var processes=report.processes||[];
+  var lines=["ALERTA TOTAL — RELATÓRIO DA CONSULTA AVULSA",""];
+  lines.push("CPF do titular: "+(report.cpf_masked||meta.cpf_masked||consultPay.cpfMasked||"—"));
+  lines.push("Data da consulta: "+(report.consulted_at?fmtDateBR(report.consulted_at):new Date().toLocaleDateString("pt-BR")));
+  lines.push("Cobertura nacional: tribunais estaduais e federais de todo o Brasil, de norte a sul. Busca pelo CPF do titular.");
+  lines.push("");
+  if(!processes.length){
+    lines.push("Resultado: nenhum processo encontrado nos tribunais consultados.");
+    lines.push("Termômetro de localização: etapa 1 de 5 (nenhum processo encontrado). Sem bloqueio Renajud detectado.");
+    lines.push("Lembrando: movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023) não gera registro judicial.");
+  }else{
+    lines.push("Processos de busca e apreensão encontrados: "+processes.length);
+    lines.push("Termômetro de localização (processo mais quente): etapa "+((report.hottest_level||0)+1)+" de 5.");
+    processes.forEach(function(p,i){
+      lines.push("");
+      lines.push("PROCESSO "+(i+1));
+      lines.push("Número: "+cnjFmt(p.cnj));
+      lines.push("Classe: "+(p.classe||"Busca e Apreensão em Alienação Fiduciária"));
+      lines.push("Tribunal: "+(p.tribunal||"—")+" · Comarca: "+([p.comarca,p.uf].filter(Boolean).join("/")||"—"));
+      lines.push("Banco autor: "+(p.banco_autor||"—")+" · Valor da causa: "+(p.valor_causa==null?"—":fmtMoney(p.valor_causa)));
+      lines.push("Etapa: "+(p.stage_label||levelChipText(p))+" · Renajud: "+(renajudOf(p)===true?"ativo":renajudOf(p)==="removed"?"retirado":"não detectado"));
+      if((p.timeline||[]).length){
+        lines.push("Linha do tempo:");
+        p.timeline.forEach(function(m){
+          lines.push((m.date||"")+" — "+(m.title||"Movimentação")+(m.desc?": "+m.desc:""));
+        });
+      }
+    });
+  }
+  lines.push("");
+  lines.push("Termômetro montado a partir das movimentações publicadas pelo tribunal.");
+  return lines.join("\n")+"\n"+situationText();
+}
 function download(name,text){
   var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 }
-document.getElementById("btn-download-report").addEventListener("click",function(){
-  download("relatorio-alerta-total.txt",
-    "ALERTA TOTAL — RELATÓRIO\n\n"+
-    "Veículo financiado · Financeira: Aymoré CFI\n"+
-    "Processo: Busca e Apreensão em Alienação Fiduciária\n"+
-    "Tribunal: TJGO · Comarca: Anápolis/GO · 1ª instância\n"+
-    "Banco autor: Aymoré CFI · Valor da causa: R$ 126.608,32\n"+
-    "Situação final: arquivado (extinto por desistência do banco). Renajud ativado durante o caso e retirado no fim.\n\n"+
-    "Termômetro de localização: caso encerrado — a procura percorreu até a etapa 4 de 5 (oficial foi ao endereço e não localizou o veículo).\n\n"+
-    "LINHA DO TEMPO\n"+
-    "26/02/2025 — O banco entrou com o processo (distribuição)\n"+
-    "10/03/2025 — Juiz autorizou a busca (liminar concedida)\n"+
-    "01/04/2025 — Oficial foi ao endereço e não localizou o veículo (mandado não cumprido)\n"+
-    "02/06/2025 — Veículo bloqueado no Detran (Renajud)\n"+
-    "2026 — Novas tentativas de localização (mandados expedidos e não cumpridos)\n"+
-    "07/05/2026 — O banco desistiu do processo (extinção por desistência)\n"+
-    "21/05/2026 — Bloqueio Renajud retirado e caso arquivado\n\n"+
-    "Termômetro montado a partir das movimentações publicadas pelo tribunal.\n"+situationText());
-  toast("Relatório baixado.");
+document.addEventListener("click",function(e){
+  var dl=e.target.closest("[data-download-report]");
+  if(dl){
+    var clear=state.report&&state.report.status==="clear";
+    download(clear?"comprovante-alerta-total.txt":"relatorio-alerta-total.txt",reportText());
+    toast(clear?"Comprovante baixado.":"Relatório baixado.");
+    return;
+  }
+  var rt=e.target.closest("[data-retry-consult]");
+  if(rt){
+    rt.disabled=true;rt.textContent="Refazendo a varredura…";
+    var done=function(){rt.disabled=false};
+    var check=consultPay.paymentId
+      ?invokeFn("check-payment",{payment_id:consultPay.paymentId}).catch(function(){return null})
+      :Promise.resolve(null);
+    check.then(function(){return fetchConsultation()}).then(function(rendered){
+      done();
+      if(!rendered)toast("A varredura ainda está em andamento. Aguarde um pouco e tente de novo — sem pagar outra vez.");
+    }).catch(function(err){done();toast(err.message)});
+    return;
+  }
+  var neg=e.target.closest("[data-negotiate]");
+  if(neg){openNegotiation();return}
+  var add=e.target.closest("[data-add-upsell]");
+  if(!add)return;
+  var slotEl=add.closest(".veh-situation-slot");
+  var input=slotEl?slotEl.querySelector(".offer-plate"):null;
+  var hint=slotEl?slotEl.querySelector(".offer-plate-hint"):null;
+  var plate=cleanPlate(input?input.value:"");
+  if(input)input.value=plate;
+  if(!validPlate(plate)){
+    if(input){input.classList.add("err");input.focus()}
+    if(hint){hint.classList.add("error");hint.textContent="Confira a placa: são 7 caracteres, no formato ABC1D23 (Mercosul) ou ABC1234 (antiga)."}
+    return;
+  }
+  if(!consultPay.consultationId){
+    toast("Não encontramos sua consulta paga nesta sessão. Faça uma nova consulta para adicionar a situação do veículo.");
+    return;
+  }
+  setConsultVehicle(plate);
+  state.consultAdditional=true;
+  document.getElementById("consult-upsell-check").checked=true;
+  document.getElementById("consult-plate").value=plate;
+  syncUpsellUI();
+  add.disabled=true;
+  startConsultPix({type:"upsell",consultation_id:consultPay.consultationId,access_token:consultPay.accessToken,plate:plate},"additional",plate)
+    .then(function(){add.disabled=false});
 });
-document.getElementById("btn-download-clear").addEventListener("click",function(){
-  download("comprovante-alerta-total.txt",
-    "ALERTA TOTAL — COMPROVANTE\n\n"+
-    "Consulta avulsa por CPF — Resultado: nenhum processo encontrado. Termômetro de localização: etapa 1 de 5 (nenhum processo encontrado nos tribunais consultados) — nenhum sinal de procura até agora. Sem bloqueio Renajud detectado.\n"+
-    "Cobertura nacional: tribunais estaduais e federais de todo o Brasil, de norte a sul. Busca pelo CPF do titular.\nData: "+new Date().toLocaleDateString("pt-BR")+"\n"+
-    situationText());
-  toast("Comprovante baixado.");
+document.addEventListener("input",function(e){
+  if(e.target.classList&&e.target.classList.contains("offer-plate")){
+    e.target.value=cleanPlate(e.target.value);
+    e.target.classList.remove("err");
+  }
 });
-document.getElementById("clear-date").textContent=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+document.getElementById("btn-consult-back").addEventListener("click",function(){
+  if(consultStep===2&&state.consultAdditional&&state.report){
+    stopConsultPolling();
+    state.consultAdditional=false;
+    renderReport(state.report,state.reportMeta);
+  }
+  else if(consultStep===2){stopConsultPolling();setConsultStep(1)}
+  else if(consultStep===3){showView(state.logged?"app":lastView==="consulta"?"landing":lastView)}
+  else showView(state.logged?"app":lastView==="consulta"?"landing":lastView);
+});
+document.getElementById("btn-consult-again").addEventListener("click",function(){
+  clearConsultPay();
+  state.consultVehicle=null;state.consultUpsell=false;state.consultAdditional=false;
+  state.report=null;state.reportMeta=null;
+  document.getElementById("consult-upsell-check").checked=false;
+  document.getElementById("consult-cpf").value="";
+  consultLookup.reset();
+  syncUpsellUI();
+  setConsultStep(1);
+});
 
+/* ---------- boot: sessão, plano pendente e consulta em andamento ---------- */
+function restorePendingPlan(){
+  try{
+    var id=sessionStorage.getItem("alerta_pending_plan");
+    if(id&&PLANS[id]&&!state.pendingPlan)state.pendingPlan=PLANS[id];
+  }catch(e){}
+}
+function restoreConsult(){
+  var raw=null;
+  try{raw=sessionStorage.getItem("alerta_consult")}catch(e){}
+  if(!raw||!BACKEND_READY||!sb)return;
+  var data;
+  try{data=JSON.parse(raw)}catch(e){return}
+  if(!data||!data.payment_id||!data.consultation_id)return;
+  consultPay.paymentId=data.payment_id;
+  consultPay.consultationId=data.consultation_id;
+  consultPay.accessToken=data.access_token;
+  consultPay.mode=data.mode||"base";
+  consultPay.plate=data.plate||"";
+  consultPay.cpfMasked=data.cpf_masked||"";
+  consultPay.qrCode=data.qr_code||"";
+  consultPay.qrBase64=data.qr_code_base64||"";
+  consultPay.expiresAt=data.expires_at?new Date(data.expires_at).getTime():null;
+  invokeFn("check-payment",{payment_id:consultPay.paymentId}).then(function(res){
+    if(res.status==="approved"){
+      consultPay.approved=true;
+      return fetchConsultation().then(function(done){
+        if(done){showView("consulta")}
+        else{
+          showView("consulta");fillConsultPixUI();setConsultStep(2);
+          consultWaiting('<span class="spinner"></span> Pagamento confirmado · varredura em andamento…');
+          consultPay.pollInt=setInterval(pollConsult,4000);
+        }
+      });
+    }
+    if(consultPay.expiresAt&&consultPay.expiresAt>Date.now()){
+      showView("consulta");fillConsultPixUI();setConsultStep(2);
+      consultWaiting('<span class="spinner"></span> Aguardando o pagamento…');
+      startConsultTimer();
+      consultPay.pollInt=setInterval(pollConsult,4000);
+    }else{
+      clearConsultPay();
+    }
+  }).catch(function(){/* mantém na landing */});
+}
+var authBootDone=false;
+function initAuth(){
+  restorePendingPlan();
+  if(!BACKEND_READY||!sb)return;
+  var oauthReturn=/access_token=|code=/.test(window.location.hash||"")||/[?&]code=/.test(window.location.search||"");
+  sb.auth.getSession().then(function(res){
+    var session=res.data&&res.data.session;
+    if(session&&session.user){
+      state.logged=true;state.user=session.user;state.userEmail=session.user.email||"";
+      var meta=session.user.user_metadata||{};
+      if(meta.full_name)state.userName=meta.full_name;
+      updateTopLogin();
+      if(oauthReturn||state.pendingPlan){
+        enterApp(session.user);
+      }else{
+        loadDashboard().catch(function(){});
+      }
+    }
+    authBootDone=true;
+  }).catch(function(){authBootDone=true});
+  sb.auth.onAuthStateChange(function(event,session){
+    if(event==="SIGNED_IN"&&session&&session.user){
+      if(state.logged&&state.user&&state.user.id===session.user.id)return;
+      state.logged=true;state.user=session.user;state.userEmail=session.user.email||"";
+      updateTopLogin();
+      if(authBootDone)enterApp(session.user);
+    }
+    if(event==="SIGNED_OUT"){
+      if(state.logged)clearSessionUI();
+      updateTopLogin();
+    }
+  });
+}
+function updateTopLogin(){
+  var btn=document.getElementById("btn-top-login");
+  if(btn)btn.textContent=state.logged?"Minha carteira":"Entrar";
+}
 renderPlans();renderVehicles();
+initAuth();
+restoreConsult();
 })();
 
 /* CTA fixo da home no mobile: aparece fora do topo/CTA final e leva aos planos (assinatura) */
