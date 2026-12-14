@@ -563,9 +563,25 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .process-item.hot{border-color:#f5c6c0;background:#fffafa}
 .process-item .pi-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .process-item h4{margin:0;font-size:17px}
-.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-.pay-methods button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px;font-weight:900;font-size:16px;color:var(--muted)}
+.pay-methods{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
+.pay-methods button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;text-align:left;color:var(--muted);display:block;width:100%}
 .pay-methods button[aria-pressed="true"]{border-color:var(--brand);background:#eef4ff;color:var(--brand)}
+.pay-method-title{display:block;font-weight:900;font-size:17px;line-height:1.3}
+.pay-method-sub{display:block;font-weight:600;font-size:14.5px;line-height:1.5;margin-top:4px;color:var(--muted)}
+.pay-method-badge{display:inline-block;background:var(--pix);color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:3px 9px;margin-bottom:7px}
+.pay-methods button[aria-pressed="true"] .pay-method-sub{color:#344054}
+.payer-box{background:#fbfcfe;border:1.5px solid var(--line);border-radius:17px;padding:18px;margin:16px 0 4px}
+.payer-box h3{margin:0 0 4px;font-size:16.5px;color:var(--brand)}
+.payer-box>p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.pay-steps{margin:16px 0 0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.55;color:#344054;text-align:left}
+.pay-steps b{color:var(--ink)}
+.sub-alert{display:flex;gap:13px;align-items:flex-start;border-radius:17px;padding:16px 17px;font-size:15px;line-height:1.6;margin:0 0 16px}
+.sub-alert b{display:block;margin-bottom:2px}
+.sub-alert.warn{background:var(--warn-bg);border:1.5px solid #fedf89;color:#7a3a06}
+.sub-alert.bad{background:var(--bad-bg);border:1.5px solid #f5c6c0;color:#7a271a}
+.sub-alert.info{background:#eef4ff;border:1.5px solid #c9dcfa;color:var(--brand)}
+.sub-alert .btn{margin-top:11px}
+@media(min-width:640px){.pay-methods{grid-template-columns:1fr 1fr}}
 .pay-error{display:none;background:var(--bad-bg);border:1.5px solid #f5c6c0;color:var(--bad);border-radius:15px;padding:14px 16px;font-size:14.5px;line-height:1.55;margin-top:16px;font-weight:700}
 .pay-error.show{display:block}
 @media(max-width:480px){.outcome-box .row{grid-template-columns:1fr}.outcome-box button.err{grid-column:auto}}
@@ -982,7 +998,7 @@ img,svg{max-width:100%}
     <div class="wrap">
       <div class="sec-head sec-center">
         <h2>R$ 69,86/mês para não acordar sem carro</h2>
-        <p>Compare: um mês de vigilância custa menos que um tanque de combustível. Ser pego de surpresa custa o carro, o guincho, o pátio, as custas e os honorários — e ainda pode terminar em leilão. Escolha pelo tamanho da sua carteira, sem fidelidade: quitou e regularizou, cancela.</p>
+        <p>Compare: um mês de vigilância custa menos que um tanque de combustível. Ser pego de surpresa custa o carro, o guincho, o pátio, as custas e os honorários — e ainda pode terminar em leilão. Escolha pelo tamanho da sua carteira, sem fidelidade: quitou e regularizou, cancela. A mensalidade debita sozinha: <b>Pix Automático</b> (você autoriza uma vez no app do banco) ou <b>cartão de crédito recorrente</b> — sem boleto esquecido derrubando a vigilância.</p>
       </div>
       <div class="plans" id="landing-plans"></div>
       <p class="plans-avulsa">Você já sabe que tem busca e apreensão — mas sabe em que etapa ela está? <button class="link-btn" data-nav="consulta" type="button">Descubra a etapa agora com a consulta avulsa por CPF de R$ 39,89 →</button><br>+ situação completa do veículo por R$ 59,89 (documento, Renajud, gravame, sinistro e leilão, pela placa). Mas entenda: ela mostra a foto de hoje. Amanhã o mandado pode sair, o oficial pode ir ao endereço — e sem monitoramento, você volta a ficar cego justamente quando o perigo aperta.</p>
@@ -1000,6 +1016,7 @@ img,svg{max-width:100%}
       <details><summary>Vocês rastreiam meu carro ou sabem onde ele está?</summary><p>Não — e nem queremos saber. O sistema não pede onde o carro está e não rastreia você nem o veículo: guardado, alugado ou rodando, isso é só seu. A gente vigia apenas os sinais públicos do processo nos tribunais. A consulta é sigilosa: banco, tribunal e antigo dono não são avisados.</p></details>
       <details><summary>Quais tribunais vocês cobrem?</summary><p><b>Cobertura nacional:</b> varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul. A busca é pelo CPF do titular; não fazemos busca por nome. O relatório diz “nada encontrado nos tribunais consultados” — nunca “você está seguro” — porque movimentação ainda não publicada, processo em segredo de justiça e busca extrajudicial (Lei 14.711/2023), sem processo, não aparecem na consulta pública.</p></details>
       <details><summary>Como o sistema sabe se algo mudou sem eu pesquisar?</summary><p>Nos planos, o CPF do titular fica cadastrado junto de cada carro e a varredura nos tribunais se repete a cada 2 dias. Se aparecer um sinal novo nas movimentações publicadas — mandado expedido, bloqueio Renajud, carta precatória ou certidão do oficial — você recebe o alerta no WhatsApp (e por e-mail) e o termômetro atualiza. Como a leitura depende da publicação pelo tribunal, o alerta chega assim que a movimentação for publicada e detectada na varredura — pode haver uma defasagem até ela aparecer. O sistema informa e avisa para você agir a tempo; ele não impede a apreensão por si só.</p></details>
+      <details><summary>Como pago a mensalidade? Preciso lembrar todo mês?</summary><p>Não. No <b>Pix Automático</b>, você paga a primeira mensalidade e autoriza uma vez no app do seu banco — os próximos meses debitam sozinhos, e você pode cancelar quando quiser, direto na sua conta. Se preferir, cadastre um <b>cartão de crédito recorrente</b> e a cobrança se repete todo mês no mesmo dia. Sem fidelidade: quitou e regularizou, cancela e as próximas cobranças param. Já a consulta avulsa é uma única vez, paga no Pix pelo QR code.</p></details>
       <details><summary>E se o processo entrar em segredo de justiça?</summary><p>Aí ele sai da consulta pública — e nenhuma consulta enxerga o que está em segredo. Não vamos te enganar: busca e apreensão de veículo normalmente é pública, e segredo é exceção, mas se acontecer, as movimentações somem para todo mundo de fora. É justamente por isso que o monitoramento contínuo importa: se um processo que já estava sendo acompanhado sumir da consulta pública sem ter sido encerrado — confirmado em duas varreduras seguidas, para não confundir com instabilidade do tribunal — o sistema detecta o sumiço e te avisa no WhatsApp que o caso saiu da consulta pública, sinal que pode indicar segredo de justiça, para você verificar com um advogado. A gente não promete acesso ao conteúdo sigiloso; a gente promete não deixar o sumiço passar em branco.</p></details>
     </div>
   </section>
@@ -1307,13 +1324,16 @@ img,svg{max-width:100%}
             </div>
             <div style="text-align:right">
               <div class="kv"><div class="k">Acesso até</div><div class="v" id="plan-access-until">—</div></div>
-              <div class="kv" style="margin-top:10px"><div class="k">Pagamento</div><div class="v">Pix recorrente</div></div>
+              <div class="kv" style="margin-top:10px"><div class="k">Pagamento</div><div class="v" id="plan-payment-method">—</div></div>
+              <div class="kv" style="margin-top:10px"><div class="k">Próxima cobrança</div><div class="v" id="plan-next-charge">—</div></div>
             </div>
           </div>
           <div class="usage-bar"><i id="usage-fill" style="width:0%"></i></div>
           <p style="margin:0;font-size:14.5px;color:var(--muted);font-weight:700" id="usage-text">0 vagas usadas</p>
+          <div class="sub-alert warn" id="plan-sub-alert" hidden style="margin-top:18px"><div style="flex:1"><b id="plan-sub-alert-title"></b><span id="plan-sub-alert-text"></span><br><button class="btn btn-brand btn-sm" id="btn-sub-alert-action" type="button" hidden>Trocar forma de pagamento</button></div></div>
           <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:18px">
             <button class="btn btn-ghost btn-sm" id="btn-invoices" type="button">Ver cobranças</button>
+            <button class="btn btn-ghost btn-sm" id="btn-change-method" type="button" hidden>Trocar forma de pagamento</button>
             <button class="btn btn-ghost btn-sm" id="btn-cancel-plan" type="button" style="color:var(--bad)">Cancelar plano</button>
           </div>
         </div>
@@ -1346,7 +1366,7 @@ img,svg{max-width:100%}
               <div class="clause"><span><b>Serviço.</b> Monitoramento recorrente e automático dos sinais de localização do veículo (mandado expedido, bloqueio Renajud no Detran, carta precatória, certidões do oficial de justiça e apreensão) em processos de busca e apreensão, varrendo os tribunais estaduais e federais de todo o Brasil (cobertura nacional, de norte a sul) pelo CPF do titular do financiamento de cada carro da sua carteira, com termômetro de localização por veículo — montado a partir das movimentações publicadas pelo tribunal — enquanto aguarda a quitação.</span></div>
               <div class="clause"><span><b>Alertas.</b> As verificações acontecem a cada 2 dias. Quando uma delas detectar um sinal de localização novo nas movimentações publicadas, você é avisado no WhatsApp cadastrado (e por e-mail) com a orientação de agir, o termômetro do carro é atualizado e a novidade fica registrada no histórico. Se as movimentações indicarem bloqueio Renajud (ofício ao Detran / inserção de restrição judicial), o veículo ganha o selo RENAJUD em destaque, com a explicação em linguagem simples. A busca é feita somente pelo CPF do titular do financiamento; o nome cadastrado serve apenas para organizar a sua carteira.</span></div>
               <div class="clause"><span><b>Quantidade de veículos.</b> O plano <b id="clause-plan">Plus</b> cobre até <b id="clause-slots">5 veículos</b> da sua carteira monitorados ao mesmo tempo. Carros acima do limite só entram com a troca para um plano maior; carros quitados e transferidos podem sair da carteira.</span></div>
-              <div class="clause"><span><b>Valor e cobrança.</b> <b id="clause-price">R$ 159,99 por mês</b>, cobrados de forma recorrente no Pix ou cartão cadastrado, sempre no mesmo dia do mês.</span></div>
+              <div class="clause"><span><b>Valor e cobrança.</b> <b id="clause-price">R$ 159,99 por mês</b>, cobrados todo mês, sempre no mesmo dia, no <b>Pix Automático</b> — após a sua autorização no app do seu banco — ou no <b>cartão de crédito recorrente</b> cadastrado. Se um pagamento falhar, avisamos você para trocar a forma de pagamento e manter a vigilância.</span></div>
               <div class="clause"><span><b>Sem fidelidade.</b> Você pode cancelar ou reduzir o plano quando quiser, direto na sua conta, sem multa — conforme for quitando e regularizando os carros. O monitoramento continua até o fim do período já pago.</span></div>
               <div class="clause"><span><b>Ponte para a quitação.</b> Ao detectar um processo, você pode acionar o atendimento pelo sistema para avaliar a negociação e a quitação com o banco. A negociação depende de análise e acordo com a instituição financeira, sem garantia de resultado.</span></div>
               <div class="clause"><span><b>Limites da consulta.</b> A varredura tem cobertura nacional — tribunais estaduais e federais de todo o Brasil, de norte a sul — e cobre apenas busca e apreensão de veículo financiado, pelo CPF do titular. O termômetro reflete as movimentações já publicadas pelo tribunal, e o alerta sai assim que a movimentação for publicada e detectada na varredura. Processo em segredo de justiça sai da consulta pública. A apreensão extrajudicial (Lei 14.711/2023), feita direto em cartório sem processo, não gera registro judicial e não aparece no monitoramento. O relatório diz “nada encontrado nos tribunais consultados”, nunca “você está seguro”. O serviço informa e alerta; não impede a apreensão nem garante resultado.</span></div>
@@ -1381,38 +1401,61 @@ img,svg{max-width:100%}
       <section class="app-tab" id="tab-pagamento">
         <div class="page-head">
           <div>
-            <h1>Pagamento do plano</h1>
-            <p>Contrato assinado. Falta só a primeira mensalidade para a vigilância começar — as próximas cobranças são automáticas, no mesmo dia do mês, sem fidelidade.</p>
+            <h1 id="pay-title">Pagamento do plano</h1>
+            <p id="pay-subtitle">Contrato assinado. Falta só a primeira mensalidade para a vigilância começar — as próximas cobranças são automáticas, no mesmo dia do mês, sem fidelidade.</p>
           </div>
-          <button class="btn btn-ghost btn-sm" data-tab="contrato" type="button">← Voltar ao contrato</button>
+          <button class="btn btn-ghost btn-sm" id="btn-pay-back" type="button">← Voltar ao contrato</button>
         </div>
         <div class="contract-grid">
           <div class="card">
             <h2 style="margin:0 0 8px;font-size:20px">Como você quer pagar?</h2>
+            <div class="payer-box">
+              <h3>Dados de quem paga</h3>
+              <p>São os dados da cobrança mensal. Confira se estão certos — o CPF é o de quem vai pagar.</p>
+              <div class="field"><label class="f" for="payer-name">Nome completo</label><input id="payer-name" autocomplete="name" placeholder="Seu nome completo"></div>
+              <div class="field"><label class="f" for="payer-cpf">CPF</label><input id="payer-cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></div>
+              <div class="form-grid">
+                <div class="field"><label class="f" for="payer-email">E-mail</label><input id="payer-email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+                <div class="field"><label class="f" for="payer-phone">WhatsApp / celular</label><input id="payer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" maxlength="16"></div>
+              </div>
+              <p class="hint" id="payer-hint">Usamos esses dados só para a cobrança e os avisos do plano.</p>
+            </div>
             <div class="pay-methods" role="group" aria-label="Forma de pagamento">
-              <button id="pay-method-pix" aria-pressed="true" type="button">Pix</button>
-              <button id="pay-method-card" aria-pressed="false" type="button">Cartão de crédito</button>
+              <button id="pay-method-pix" aria-pressed="true" type="button"><span class="pay-method-badge">RECOMENDADO</span><span class="pay-method-title">Pix Automático (autoriza uma vez, debita todo mês)</span><span class="pay-method-sub">Você autoriza uma vez no app do seu banco e a mensalidade debita sozinha todo mês. Sem cartão, sem lembrar de pagar.</span></button>
+              <button id="pay-method-card" aria-pressed="false" type="button"><span class="pay-method-title">Cartão de crédito recorrente</span><span class="pay-method-sub">Cadastre uma vez e a mensalidade cobra sozinha todo mês no seu cartão, sem fidelidade.</span></button>
             </div>
             <div id="pay-panel-pix">
-              <div class="qr"><img id="qr-img-plan" alt="QR code Pix do plano" hidden><div class="qr-wait" id="qr-wait-plan">Gerando seu código Pix…</div></div>
-              <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera. Este código vale por <span class="mono" id="pay-pix-timer" style="color:var(--warn);font-weight:700">30:00</span>.</p>
-              <div class="copyrow">
-                <input id="pay-pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola">
-                <button id="btn-copy-plan" type="button">Copiar</button>
+              <p class="hint" id="pay-pix-intro" style="margin:0 0 14px">Toque no botão abaixo para gerar a autorização: <b>pague este Pix e autorize no app do seu banco — os próximos meses debitam sozinhos</b>, sem você lembrar de pagar. Pode cancelar quando quiser, direto aqui na sua conta.</p>
+              <button class="btn btn-pix btn-block" id="btn-pay-pix-start" type="button" style="padding:16px;font-size:17px">Autorizar e assinar</button>
+              <div id="pay-pix-qr-wrap" hidden>
+                <p id="pay-pix-amount" style="text-align:center;font-weight:900;font-size:18px;color:var(--brand);margin:18px 0 2px"></p>
+                <div class="qr" style="margin-top:12px"><img id="qr-img-plan" alt="QR code Pix do plano" hidden><div class="qr-wait" id="qr-wait-plan">Gerando seu código Pix…</div></div>
+                <ol class="pay-steps" id="pay-pix-steps"></ol>
+                <p class="hint" style="text-align:center;margin-top:15px">Este código vale por <span class="mono" id="pay-pix-timer" style="color:var(--warn);font-weight:700">30:00</span>.</p>
+                <div class="copyrow">
+                  <input id="pay-pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola">
+                  <button id="btn-copy-plan" type="button">Copiar</button>
+                </div>
               </div>
-              <div class="waiting" id="pay-waiting"><span class="spinner"></span> Aguardando o pagamento…</div>
-              <button class="btn btn-brand btn-block" id="btn-pay-renew" type="button" hidden style="margin-top:14px;padding:15px">Gerar um novo código Pix</button>
+              <div id="pay-pix-actions" hidden style="margin-top:14px;display:grid;gap:11px">
+                <button class="btn btn-brand btn-block" id="btn-pay-renew" type="button" style="padding:15px">Gerar um novo código Pix</button>
+                <button class="btn btn-ghost btn-block" id="btn-switch-card" type="button" hidden style="padding:15px">Pagar com cartão</button>
+              </div>
             </div>
             <form id="pay-panel-card" novalidate hidden>
-              <div class="field"><label class="f" for="card-number">Número do cartão</label><input id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+              <div class="field"><label class="f" for="card-number">Número do cartão</label><input id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23"></div>
               <div class="field"><label class="f" for="card-name">Nome impresso no cartão</label><input id="card-name" autocomplete="cc-name" placeholder="Como está no cartão"></div>
               <div class="form-grid">
                 <div class="field"><label class="f" for="card-exp">Validade</label><input id="card-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5"></div>
                 <div class="field"><label class="f" for="card-cvv">CVV</label><input id="card-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
+                <div class="field"><label class="f" for="card-cpf">CPF do titular do cartão</label><input id="card-cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></div>
+                <div class="field"><label class="f" for="card-cep">CEP</label><input id="card-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></div>
+                <div class="field"><label class="f" for="card-address-number">Número do endereço</label><input id="card-address-number" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="10"></div>
               </div>
-              <p class="hint" style="margin:0 0 14px">Pagamento por cartão em breve — pague no Pix para ativar seu plano agora.</p>
-              <button class="btn btn-accent btn-block" type="submit" id="btn-pay-card" style="padding:16px">Pagar com cartão</button>
+              <p class="hint" id="card-hint" style="margin:0 0 14px">A cobrança se repete todo mês no mesmo dia, sem fidelidade. Os dados do cartão vão direto para a cobrança e não ficam salvos nesta tela.</p>
+              <button class="btn btn-accent btn-block" type="submit" id="btn-pay-card" style="padding:16px">Assinar com cartão</button>
             </form>
+            <div class="waiting" id="pay-waiting" hidden><span class="spinner"></span> Aguardando a autorização…</div>
             <div class="pay-error" id="pay-error" role="alert"></div>
 </div>
           <div class="card">
@@ -1423,7 +1466,7 @@ img,svg{max-width:100%}
             <div class="summary-row"><span>Alertas WhatsApp + e-mail</span><b>Incluso</b></div>
             <div class="summary-row summary-total"><span>Primeira mensalidade (hoje)</span><b id="pay-sum-price">R$ 159,99</b></div>
             <div class="summary-row"><span>Próximas cobranças</span><b>Automáticas, sem fidelidade</b></div>
-            <p class="hint" style="margin-top:14px">A vigilância só começa depois do pagamento confirmado. Se o Pix expirar ou o cartão recusar, nada é cobrado e você pode tentar de novo nesta tela.</p>
+            <p class="hint" style="margin-top:14px">A vigilância só começa depois da confirmação. Se a autorização não confirmar ou o cartão recusar, nada é cobrado e você pode tentar de novo nesta tela.</p>
           </div>
         </div>
       </section>
@@ -1610,7 +1653,7 @@ img,svg{max-width:100%}
         <li><b>Plus:</b> R$ 159,99/mês, até 5 veículos monitorados.</li>
         <li><b>Frota:</b> R$ 249,99/mês, até 10 veículos monitorados.</li>
       </ul>
-      <p>Os planos são mensais, sem fidelidade, com aceite do contrato dentro do sistema. Você pode trocar de plano ou cancelar quando quiser; o monitoramento continua até o fim do período já pago.</p>
+      <p>Os planos são mensais, sem fidelidade, com aceite do contrato dentro do sistema. A mensalidade é cobrada no <b>Pix Automático</b> (após a sua autorização no app do seu banco) ou no <b>cartão de crédito recorrente</b> cadastrado; a consulta avulsa é paga uma única vez no Pix. Se um pagamento falhar, avisamos você para trocar a forma de pagamento. Você pode trocar de plano ou cancelar quando quiser — ao cancelar, as próximas cobranças param e o monitoramento continua até o fim do período já pago.</p>
       <h2>4. Suas responsabilidades</h2>
       <ul>
         <li>Informar o CPF correto de quem assinou o financiamento de cada carro cadastrado;</li>
@@ -1834,7 +1877,20 @@ function openNegotiation(){
   });
 }
 function paymentStatusLabel(st){
-  return {approved:"pago no Pix",pending:"aguardando pagamento",in_process:"em processamento",rejected:"recusado",cancelled:"cancelado",refunded:"estornado"}[st]||st||"—";
+  return {approved:"pago",pending:"aguardando pagamento",in_process:"em processamento",rejected:"recusado",cancelled:"cancelado",expired:"expirado",refunded:"estornado"}[st]||st||"—";
+}
+function paymentMethodLabel(m){
+  return {pix_automatico:"Pix Automático",pix_manual:"Pix mensal manual",pix:"Pix",cartao:"Cartão recorrente",card:"Cartão recorrente",credit_card:"Cartão recorrente"}[m]||"";
+}
+function subPaymentMethodLabel(sub){
+  if(!sub)return "—";
+  var st=sub.subscription_status||sub.status;
+  if(sub.needs_new_method||st==="refused")return "Pix Automático não autorizado";
+  if(st==="pending_authorization")return "Pix Automático — aguardando autorização";
+  if(sub.payment_method==="pix_automatico")return (st==="active"||st==="past_due"||st==="suspended")?"Pix Automático ativo":"Pix Automático";
+  if(sub.payment_method==="cartao"||sub.payment_method==="card"||sub.payment_method==="credit_card")return st==="pending"?"Cartão recorrente — aguardando confirmação":"Cartão recorrente";
+  if(sub.payment_method==="pix_manual"||sub.payment_method==="pix")return "Pix mensal manual";
+  return paymentMethodLabel(sub.payment_method)||"—";
 }
 function paymentTypeLabel(p){
   if(p.type==="assinatura")return "Plano "+((PLANS[p.plan]||{}).name||p.plan||"");
@@ -1846,7 +1902,8 @@ function paymentTypeLabel(p){
 function openInvoices(){
   var until=state.subscription&&state.subscription.current_period_end;
   var rows=state.payments.length?state.payments.map(function(p){
-    return '<div class="invoice-row"><span>'+esc(fmtDateBR(p.paid_at||p.created_at))+" · "+esc(paymentTypeLabel(p))+'</span><b>'+esc(fmtMoney(p.amount))+" · "+esc(paymentStatusLabel(p.status))+"</b></div>";
+    var method=paymentMethodLabel(p.payment_method||p.method);
+    return '<div class="invoice-row"><span>'+esc(fmtDateBR(p.paid_at||p.created_at))+" · "+esc(paymentTypeLabel(p))+(method?" · "+esc(method):"")+'</span><b>'+esc(fmtMoney(p.amount))+" · "+esc(paymentStatusLabel(p.status))+"</b></div>";
   }).join(""):'<p class="sub">Nenhuma cobrança ainda. Quando você assinar um plano, as cobranças aparecem aqui.</p>';
   openModal('<h2 id="modal-title">Suas cobranças</h2>'+
     '<p class="sub">'+(until&&state.plan?"Seu acesso vai até <b>"+esc(fmtDateBR(until))+"</b>.":"Suas cobranças recentes no Alerta Total.")+"</p>"+rows+
@@ -1865,9 +1922,15 @@ function openCancel(){
     var btn=this;btn.disabled=true;btn.textContent="Cancelando…";
     invokeFn("account",{action:"cancel_subscription"}).then(function(res){
       state.cancelled=true;
-      if(state.subscription&&res&&res.access_until)state.subscription.current_period_end=res.access_until;
-      closeModal();refreshPlanUI();
-      toast("Cancelamento agendado: vigilância ativa até "+fmtDateBR(state.subscription&&state.subscription.current_period_end)+".");
+      var until2=(res&&(res.current_period_end||res.access_until))||until;
+      if(state.subscription){state.subscription.current_period_end=until2;state.subscription.cancel_at_period_end=true}
+      closeModal();
+      return loadDashboard().then(function(){
+        toast("Assinatura cancelada: vigilância ativa até "+fmtDateBR(until2)+".");
+      }).catch(function(){
+        refreshPlanUI();
+        toast("Assinatura cancelada: vigilância ativa até "+fmtDateBR(until2)+".");
+      });
     }).catch(function(err){
       btn.disabled=false;btn.textContent="Confirmar cancelamento";
       toast(err.message);
@@ -1877,10 +1940,12 @@ function openCancel(){
 
 /* ---------- planos ---------- */
 function planCard(p,inApp){
-  var isCurrent=state.logged&&state.plan&&state.plan.id===p.id&&state.subscription&&state.subscription.status==="active";
+  var isCurrent=state.logged&&state.plan&&state.plan.id===p.id&&state.subscription&&["active","past_due","suspended"].indexOf(state.subscription.subscription_status||state.subscription.status)>=0;
+  var isPendingAuth=state.logged&&state.plan&&state.plan.id===p.id&&state.subscription&&(state.subscription.subscription_status||state.subscription.status)==="pending_authorization";
   var slotsText=p.slots===1?"1 veículo monitorado":"Até "+p.slots+" veículos monitorados";
   var btn;
-  if(inApp&&isCurrent)btn='<div class="current-tag">✓ Este é o seu plano atual</div>';
+  if(inApp&&isPendingAuth)btn='<div class="current-tag">Aguardando autorização do Pix Automático no app do seu banco</div>';
+  else if(inApp&&isCurrent)btn='<div class="current-tag">✓ Este é o seu plano atual</div>';
   else if(inApp)btn='<button class="btn '+(p.featured?"btn-accent":"btn-brand")+' btn-block" data-plan="'+p.id+'" type="button">Mudar para o '+p.name+'</button>';
   else btn='<button class="btn '+(p.featured?"btn-accent":"btn-brand")+' btn-block" data-plan="'+p.id+'" type="button">Assinar e vigiar meu carro — '+p.name+'</button>';
   return '<article class="plan'+(p.featured?" featured":"")+'">'+
@@ -1952,31 +2017,135 @@ document.getElementById("btn-sign").addEventListener("click",function(){
     document.getElementById("pay-sum-slots").textContent=p.slots===1?"1 veículo":"Até "+p.slots+" veículos";
     document.getElementById("pay-sum-price").textContent="R$ "+p.price;
     btn.disabled=false;btn.textContent="Assinar e ir para o pagamento";
-    setPayMethod("pix");
-    showTab("pagamento");
+    openPayment(p,"new");
     toast("Contrato assinado. Falta só a primeira mensalidade do plano "+p.name+".");
-    startPlanPix();
   }).catch(function(err){
     btn.disabled=false;btn.textContent="Assinar e ir para o pagamento";
     hint.classList.add("error");hint.textContent=err.message;
   });
 });
+/* ---------- checkout de assinatura (Asaas: Pix Automático / cartão recorrente) ---------- */
+var planPix={paymentId:null,subscriptionId:null,method:"pix_automatico",mode:"new",manual:false,expiresAt:null,pollInt:null,timerInt:null,loading:false,startedAt:0,cardPending:false};
+function pixStartLabel(){return planPix.mode==="change"?"Autorizar Pix Automático":"Autorizar e assinar"}
+function cardBtnLabel(){return planPix.mode==="change"?"Salvar cartão recorrente":"Assinar com cartão"}
+function stopPlanPix(){
+  clearInterval(planPix.pollInt);clearInterval(planPix.timerInt);
+  planPix.pollInt=null;planPix.timerInt=null;
+}
+function resetPlanPay(mode){
+  stopPlanPix();
+  planPix={paymentId:null,subscriptionId:null,method:"pix_automatico",mode:mode||"new",manual:false,expiresAt:null,pollInt:null,timerInt:null,loading:false,startedAt:0,cardPending:false};
+  document.getElementById("pay-pix-qr-wrap").hidden=true;
+  document.getElementById("pay-pix-actions").hidden=true;
+  document.getElementById("btn-switch-card").hidden=true;
+  document.getElementById("btn-switch-card").textContent="Pagar com cartão";
+  document.getElementById("pay-pix-amount").textContent="";
+  document.getElementById("btn-pay-renew").hidden=false;
+  document.getElementById("pay-waiting").hidden=true;
+  document.getElementById("btn-pay-pix-start").hidden=false;
+  document.getElementById("btn-pay-pix-start").disabled=false;
+  document.getElementById("btn-pay-pix-start").textContent=pixStartLabel();
+  document.getElementById("btn-pay-card").disabled=false;
+  document.getElementById("btn-pay-card").textContent=cardBtnLabel();
+  document.getElementById("pay-pix-code").value="";
+  document.getElementById("pay-pix-timer").textContent="30:00";
+  document.getElementById("pay-pix-steps").innerHTML="";
+  document.getElementById("pay-error").classList.remove("show");
+  clearCardFields();
+}
+function openPayment(plan,mode){
+  var p=plan||state.pendingPlan||state.plan||PLANS.essencial;
+  resetPlanPay(mode);
+  document.getElementById("pay-sum-plan").textContent=p.name;
+  document.getElementById("pay-sum-slots").textContent=p.slots===1?"1 veículo":"Até "+p.slots+" veículos";
+  document.getElementById("pay-sum-price").textContent="R$ "+p.price;
+  if(mode==="change"){
+    document.getElementById("pay-title").textContent="Trocar forma de pagamento";
+    document.getElementById("pay-subtitle").textContent="Escolha como a mensalidade do plano "+p.name+" passa a ser cobrada. A vigilância continua sem interrupção durante a troca.";
+    document.getElementById("btn-pay-back").textContent="← Voltar ao meu plano";
+  }else{
+    document.getElementById("pay-title").textContent="Pagamento do plano";
+    document.getElementById("pay-subtitle").textContent="Contrato assinado. Falta só a primeira mensalidade para a vigilância começar — as próximas cobranças são automáticas, no mesmo dia do mês, sem fidelidade.";
+    document.getElementById("btn-pay-back").textContent="← Voltar ao contrato";
+  }
+  prefillPayer();
+  setPayMethod("pix");
+  showView("app");showTab("pagamento");
+}
+document.getElementById("btn-pay-back").addEventListener("click",function(){
+  stopPlanPix();
+  showTab(planPix.mode==="change"?"planos":"contrato");
+});
+function openChangeMethod(){
+  if(!state.plan||!state.subscription){toast("Você ainda não tem um plano ativo.");return}
+  var st=state.subscription.subscription_status||state.subscription.status;
+  if(st==="cancelled"||state.subscription.cancel_at_period_end){toast("Sua assinatura está cancelada. Para voltar, assine um plano de novo.");return}
+  openPayment(state.plan,"change");
+}
+document.getElementById("btn-change-method").addEventListener("click",openChangeMethod);
+document.getElementById("btn-sub-alert-action").addEventListener("click",openChangeMethod);
+
+/* dados de quem paga (obrigatórios para a cobrança) */
+function maskPhone(v){
+  var d=String(v||"").replace(/\D/g,"").slice(0,11);
+  if(d.length>7)return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length>2)return "("+d.slice(0,2)+") "+d.slice(2);
+  if(d.length>0)return "("+d;
+  return "";
+}
+function prefillPayer(){
+  var prof=state.profile||{};
+  var name=prof.full_name||state.signerName||(state.userName!=="Cliente"?state.userName:"")||"";
+  var email=prof.email||state.userEmail||"";
+  var phone=prof.whatsapp||prof.phone||"";
+  var n=document.getElementById("payer-name"),e=document.getElementById("payer-email"),ph=document.getElementById("payer-phone");
+  if(!n.value&&name)n.value=name;
+  if(!e.value&&email)e.value=email;
+  if(!ph.value&&phone)ph.value=maskPhone(phone);
+  var hint=document.getElementById("payer-hint");
+  hint.classList.remove("error");
+  hint.textContent="Usamos esses dados só para a cobrança e os avisos do plano.";
+}
+function payerError(msg,id){
+  var hint=document.getElementById("payer-hint");
+  hint.classList.add("error");hint.textContent=msg;
+  var el=document.getElementById(id);
+  if(el){el.classList.add("err");el.focus();if(el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"})}
+  return null;
+}
+function readPayer(){
+  var name=document.getElementById("payer-name").value.trim().replace(/\s+/g," ");
+  var cpf=digits(document.getElementById("payer-cpf").value);
+  var email=document.getElementById("payer-email").value.trim();
+  var phone=document.getElementById("payer-phone").value.replace(/\D/g,"");
+  ["payer-name","payer-cpf","payer-email","payer-phone"].forEach(function(id){document.getElementById(id).classList.remove("err")});
+  if(name.split(/\s+/).filter(Boolean).length<2)return payerError("Informe o nome completo de quem paga.","payer-name");
+  if(!validCpf(cpf))return payerError("Este CPF não parece válido. Confira os números de quem paga.","payer-cpf");
+  if(email.indexOf("@")<1||email.indexOf(".")<0)return payerError("Confira o e-mail de quem paga.","payer-email");
+  if(phone.length<10)return payerError("Informe o WhatsApp/celular com DDD (10 ou 11 números).","payer-phone");
+  var hint=document.getElementById("payer-hint");
+  hint.classList.remove("error");
+  hint.textContent="Usamos esses dados só para a cobrança e os avisos do plano.";
+  return {name:name,cpf:cpf,email:email,phone:phone};
+}
+
 function setPayMethod(which){
-  var pix=which==="pix";
+  if(planPix.cardPending)return;
+  var pix=which!=="card";
+  planPix.method=pix?"pix_automatico":"cartao";
   document.getElementById("pay-method-pix").setAttribute("aria-pressed",pix?"true":"false");
   document.getElementById("pay-method-card").setAttribute("aria-pressed",pix?"false":"true");
   document.getElementById("pay-panel-pix").hidden=!pix;
   document.getElementById("pay-panel-card").hidden=pix;
   document.getElementById("pay-error").classList.remove("show");
-  if(pix&&!planPix.paymentId&&!planPix.loading)startPlanPix();
+  if(!pix){
+    var cpfEl=document.getElementById("card-cpf");
+    if(!cpfEl.value)cpfEl.value=document.getElementById("payer-cpf").value;
+  }
 }
 document.getElementById("pay-method-pix").addEventListener("click",function(){setPayMethod("pix")});
 document.getElementById("pay-method-card").addEventListener("click",function(){setPayMethod("card")});
-var planPix={paymentId:null,expiresAt:null,pollInt:null,timerInt:null,loading:false};
-function stopPlanPix(){
-  clearInterval(planPix.pollInt);clearInterval(planPix.timerInt);
-  planPix.pollInt=null;planPix.timerInt=null;
-}
+document.getElementById("btn-switch-card").addEventListener("click",function(){setPayMethod("card")});
 function setQrImage(imgId,waitId,base64){
   var img=document.getElementById(imgId),wait=document.getElementById(waitId);
   if(base64){
@@ -1986,33 +2155,82 @@ function setQrImage(imgId,waitId,base64){
     img.hidden=true;img.removeAttribute("src");if(wait)wait.hidden=false;
   }
 }
+function payWaiting(html){
+  var w=document.getElementById("pay-waiting");
+  w.hidden=false;w.innerHTML=html;
+}
+function showPixAuthorization(data,manual){
+  planPix.manual=!!manual;
+  planPix.expiresAt=data.expires_at?new Date(data.expires_at).getTime():Date.now()+30*60*1000;
+  var planNow=state.pendingPlan||state.plan||PLANS.essencial;
+  document.getElementById("pay-pix-amount").textContent="Valor deste Pix: "+(data.amount?fmtMoney(data.amount):"R$ "+planNow.price);
+  document.getElementById("btn-pay-pix-start").hidden=true;
+  document.getElementById("pay-pix-qr-wrap").hidden=false;
+  document.getElementById("pay-pix-actions").hidden=true;
+  document.getElementById("pay-pix-code").value=data.qr_code||"";
+  setQrImage("qr-img-plan","qr-wait-plan",data.qr_code_base64);
+  var steps=document.getElementById("pay-pix-steps");
+  if(manual){
+    steps.innerHTML="<li><b>Pague este Pix</b> para ativar seu plano agora — é a primeira mensalidade.</li>"+
+      "<li><b>O Pix Automático ainda não está liberado para esta cobrança</b> — por enquanto não há débito automático. Nos próximos meses, <b>te enviamos o Pix mensal no WhatsApp/e-mail</b> para você pagar e manter a vigilância.</li>"+
+      "<li>Nada fica sem vigilância por causa disso: pagando o Pix mensal, a cobertura continua.</li>";
+    payWaiting('<span class="spinner"></span> Aguardando o pagamento do primeiro mês…');
+  }else{
+    steps.innerHTML="<li><b>Pague este Pix e autorize no app do seu banco</b> — é a primeira mensalidade e a autorização dos próximos débitos.</li>"+
+      "<li>Confira no app do banco se a autorização do débito automático ficou ativa: só depois dela <b>os próximos meses debitam sozinhos</b>.</li>"+
+      "<li>Você pode cancelar quando quiser, direto aqui na sua conta — as próximas cobranças param.</li>";
+    payWaiting('<span class="spinner"></span> Aguardando autorização — pague o Pix e confirme a autorização no app do seu banco…');
+  }
+  startPlanPixTimer();
+}
 function startPlanPix(){
-  var p=state.pendingPlan||state.plan||PLANS.essencial;
   if(planPix.loading)return;
+  var payer=readPayer();
+  if(!payer)return;
+  var p=state.pendingPlan||state.plan||PLANS.essencial;
   planPix.loading=true;stopPlanPix();
-  var waiting=document.getElementById("pay-waiting"),renew=document.getElementById("btn-pay-renew");
-  waiting.innerHTML='<span class="spinner"></span> Gerando seu código Pix…';
-  renew.hidden=true;
-  setQrImage("qr-img-plan","qr-wait-plan",null);
-  document.getElementById("pay-pix-code").value="";
-  invokeFn("create-pix",{type:"assinatura",plan:p.id}).then(function(data){
+  planPix.startedAt=Date.now();
+  var btn=document.getElementById("btn-pay-pix-start");
+  btn.disabled=true;btn.textContent="Gerando a autorização…";
+  document.getElementById("pay-error").classList.remove("show");
+  var req=planPix.mode==="change"
+    ?invokeFn("account",{action:"change_payment_method",method:"pix_automatico",payer:payer})
+    :invokeFn("create-subscription",{plan:p.id,method:"pix_automatico",payer:payer});
+  req.then(function(data){
     planPix.loading=false;
-    planPix.paymentId=data.payment_id;
-    planPix.expiresAt=data.expires_at?new Date(data.expires_at).getTime():Date.now()+30*60*1000;
-    document.getElementById("pay-pix-code").value=data.qr_code||"";
-    setQrImage("qr-img-plan","qr-wait-plan",data.qr_code_base64);
-    waiting.innerHTML='<span class="spinner"></span> Aguardando o pagamento…';
-    startPlanPixTimer();
+    btn.disabled=false;btn.textContent=pixStartLabel();
+    planPix.subscriptionId=(data&&data.subscription_id)||(state.subscription&&state.subscription.id)||null;
+    planPix.paymentId=(data&&data.payment_id)||null;
+    if(data&&data.status==="active"&&!data.qr_code){
+      if(planPix.mode==="change")methodChanged("Pix Automático");else payApproved();
+      return;
+    }
+    if(!(data&&data.qr_code)){
+      if(planPix.mode==="change"){
+        /* troca registrada sem QR na resposta: confirma no dashboard */
+        loadDashboard().then(function(){
+          showTab("planos");
+          toast("Pix Automático registrado como sua forma de pagamento. Se o banco pedir autorização, ela chega no seu WhatsApp/e-mail.");
+        }).catch(function(){showTab("planos");toast("Forma de pagamento atualizada para Pix Automático.")});
+        return;
+      }
+      payWaiting("Não conseguimos gerar a autorização agora e nada foi cobrado. Tente de novo ou pague com cartão.");
+      document.getElementById("pay-pix-actions").hidden=false;
+      document.getElementById("btn-switch-card").hidden=false;
+      return;
+    }
+    var manual=data.method==="pix_manual"||data.pix_automatico_disponivel===false;
+    showPixAuthorization(data,manual);
     planPix.pollInt=setInterval(pollPlanPix,4000);
+    pollPlanPix();
   }).catch(function(err){
     planPix.loading=false;
-    waiting.innerHTML=!BACKEND_READY?ACTIVATION_MSG:"Não conseguimos gerar o Pix agora.";
-    document.getElementById("pay-pix-timer").textContent="—";
-    document.getElementById("qr-wait-plan").textContent="Pix indisponível agora";
-    renew.hidden=false;
+    btn.disabled=false;btn.textContent=pixStartLabel();
+    payWaiting(!BACKEND_READY?ACTIVATION_MSG:"Não conseguimos gerar a autorização agora. Nada foi cobrado.");
     payFailed(err.message);
   });
 }
+document.getElementById("btn-pay-pix-start").addEventListener("click",startPlanPix);
 function startPlanPixTimer(){
   clearInterval(planPix.timerInt);
   var el=document.getElementById("pay-pix-timer");
@@ -2021,28 +2239,77 @@ function startPlanPixTimer(){
     el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
     if(left<=0){
       stopPlanPix();
-      document.getElementById("pay-waiting").innerHTML="Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.";
-      document.getElementById("btn-pay-renew").hidden=false;
+      payWaiting("Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.");
+      document.getElementById("pay-pix-actions").hidden=false;
+      document.getElementById("btn-switch-card").hidden=false;
     }
   }
   tick();planPix.timerInt=setInterval(tick,1000);
 }
+function pixTimeoutCheck(){
+  if(planPix.startedAt&&Date.now()-planPix.startedAt>10*60*1000){
+    stopPlanPix();
+    payWaiting("Ainda não vimos a autorização — se você já autorizou, aguarde um pouco; se não, tente de novo ou pague com cartão.");
+    document.getElementById("pay-pix-actions").hidden=false;
+    document.getElementById("btn-switch-card").hidden=false;
+    return true;
+  }
+  return false;
+}
 function pollPlanPix(){
-  if(!planPix.paymentId)return;
-  invokeFn("check-payment",{payment_id:planPix.paymentId}).then(function(data){
-    if(data.status==="approved"){
+  if(pixTimeoutCheck())return;
+  if(planPix.manual&&planPix.paymentId){
+    invokeFn("check-payment",{payment_id:planPix.paymentId}).then(function(data){
+      if(data.status==="approved"){
+        stopPlanPix();
+        payWaiting("Pagamento confirmado · ativando seu plano…");
+        if(planPix.mode==="change")methodChanged("Pix mensal manual");else payApproved();
+      }else if(data.status==="rejected"||data.status==="expired"||data.status==="cancelled"||data.status==="refunded"){
+        stopPlanPix();
+        payWaiting("Pagamento não confirmado e nada foi cobrado. Gere um novo código para tentar de novo.");
+        document.getElementById("pay-pix-actions").hidden=false;
+        document.getElementById("btn-switch-card").hidden=false;
+      }
+    }).catch(function(){/* polling silencioso */});
+    return;
+  }
+  if(!planPix.subscriptionId)return;
+  invokeFn("check-payment",{subscription_id:planPix.subscriptionId}).then(function(data){
+    var st=data.subscription_status||data.status;
+    if(data.needs_new_method||st==="refused"){
       stopPlanPix();
-      document.getElementById("pay-waiting").innerHTML="Pagamento confirmado · ativando seu plano…";
-      payApproved();
-    }else if(data.status==="rejected"||data.status==="cancelled"||data.status==="refunded"){
+      /* a assinatura já existe: o cartão entra como troca de método, sem duplicar */
+      planPix.mode="change";
+      document.getElementById("btn-pay-card").textContent=cardBtnLabel();
+      payWaiting(st==="active"
+        ?"Seu banco não autorizou o débito automático. Seu primeiro mês está pago e a vigilância está ativa; para os próximos meses, cadastre um cartão recorrente ou pague o Pix mensal que te enviarmos."
+        :"Seu banco não autorizou o débito automático e a autorização não foi concluída. Cadastre um cartão recorrente para ativar a cobrança automática ou gere uma nova autorização.");
+      document.getElementById("pay-pix-actions").hidden=false;
+      var swCard=document.getElementById("btn-switch-card");
+      swCard.hidden=false;swCard.textContent="Cadastrar cartão recorrente";
+      document.getElementById("btn-pay-renew").hidden=st==="active";
+    }else if(st==="active"){
       stopPlanPix();
-      document.getElementById("pay-waiting").innerHTML="Pagamento não confirmado e nada foi cobrado. Gere um novo código para tentar de novo.";
-      document.getElementById("btn-pay-renew").hidden=false;
+      payWaiting("Autorização confirmada · ativando seu plano…");
+      if(planPix.mode==="change")methodChanged("Pix Automático");else payApproved();
+    }else if(st==="past_due"||st==="suspended"){
+      stopPlanPix();
+      planPix.mode="change";
+      document.getElementById("btn-pay-card").textContent=cardBtnLabel();
+      payWaiting("Pagamento falhou: não conseguimos cobrar a mensalidade. Troque a forma de pagamento para não ficar sem vigilância.");
+      document.getElementById("pay-pix-actions").hidden=false;
+      var swCard2=document.getElementById("btn-switch-card");
+      swCard2.hidden=false;swCard2.textContent="Pagar com cartão recorrente";
+    }else if(st==="cancelled"){
+      stopPlanPix();
+      payWaiting("A assinatura foi cancelada e nada foi cobrado. Gere uma nova autorização para tentar de novo.");
+      document.getElementById("pay-pix-actions").hidden=false;
     }
-  }).catch(function(){/* polling silencioso: tenta de novo no próximo ciclo */});
+  }).catch(function(){/* polling silencioso */});
 }
 document.getElementById("btn-pay-renew").addEventListener("click",function(){
-  planPix.paymentId=null;
+  document.getElementById("pay-pix-actions").hidden=true;
+  document.getElementById("btn-pay-renew").hidden=false;
   startPlanPix();
 });
 function payFailed(msg){
@@ -2050,18 +2317,28 @@ function payFailed(msg){
   err.textContent=msg;err.classList.add("show");
   err.scrollIntoView({behavior:"smooth",block:"center"});
 }
+function methodChanged(label){
+  loadDashboard().then(function(){
+    showTab("planos");
+    toast("Forma de pagamento atualizada: "+label+". A vigilância continua sem interrupção.");
+  }).catch(function(){
+    showTab("planos");
+    toast("Forma de pagamento atualizada: "+label+".");
+  });
+}
 function payApproved(){
   var p=state.pendingPlan||state.plan||PLANS.essencial;
   loadDashboard().then(function(){
     state.pendingPlan=null;state.cancelled=false;
     try{sessionStorage.removeItem("alerta_pending_plan")}catch(e){}
-    planPix.paymentId=null;
+    stopPlanPix();
+    planPix.paymentId=null;planPix.subscriptionId=null;
     var first=(state.signerName||state.userName).split(" ")[0];
     document.getElementById("success-title").textContent="Plano "+p.name+" ativado, "+first+"!";
     document.getElementById("success-text").textContent="Pagamento confirmado e contrato assinado digitalmente em "+new Date().toLocaleDateString("pt-BR")+". Vigilância ligada para até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+" enquanto aguardam a quitação, com verificação a cada 2 dias. Qualquer mudança chega no seu WhatsApp e e-mail.";
     renderPlans();
     showTab("sucesso");
-    toast("Pagamento confirmado. Plano "+p.name+" ativo.");
+    toast("Plano "+p.name+" ativo.");
   }).catch(function(err){
     payFailed("Pagamento confirmado, mas não conseguimos carregar sua conta agora: "+err.message);
   });
@@ -2074,15 +2351,184 @@ document.getElementById("btn-copy-plan").addEventListener("click",function(){
     navigator.clipboard.writeText(code.value).then(done,function(){code.select();document.execCommand("copy");done()});
   }else{code.select();document.execCommand("copy");done()}
 });
+
+/* cartão recorrente */
+function clearCardFields(){
+  ["card-number","card-name","card-exp","card-cvv","card-cpf","card-cep","card-address-number"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.value="";
+  });
+}
+function maskCardNumber(v){
+  var d=String(v||"").replace(/\D/g,"").slice(0,19);
+  return d.replace(/(\d{4})(?=\d)/g,"$1 ");
+}
+function luhnOk(d){
+  if(d.length<13||d.length>19)return false;
+  var sum=0,alt=false;
+  for(var i=d.length-1;i>=0;i--){
+    var n=+d[i];
+    if(alt){n=n*2;if(n>9)n-=9}
+    sum+=n;alt=!alt;
+  }
+  return sum%10===0;
+}
+function cardError(msg,id){
+  var hint=document.getElementById("card-hint");
+  hint.classList.add("error");hint.textContent=msg;
+  var el=document.getElementById(id);
+  if(el){el.classList.add("err");el.focus()}
+}
+document.getElementById("card-number").addEventListener("input",function(){this.value=maskCardNumber(this.value);this.classList.remove("err")});
+document.getElementById("card-exp").addEventListener("input",function(){
+  var d=this.value.replace(/\D/g,"").slice(0,4);
+  this.value=d.length>2?d.slice(0,2)+"/"+d.slice(2):d;
+  this.classList.remove("err");
+});
+document.getElementById("card-cvv").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);this.classList.remove("err")});
+document.getElementById("card-cep").addEventListener("input",function(){
+  var d=this.value.replace(/\D/g,"").slice(0,8);
+  this.value=d.length>5?d.slice(0,5)+"-"+d.slice(5):d;
+  this.classList.remove("err");
+});
+document.getElementById("card-address-number").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,10);this.classList.remove("err")});
+function readCard(payer){
+  var number=document.getElementById("card-number").value.replace(/\D/g,"");
+  var holder=document.getElementById("card-name").value.trim().replace(/\s+/g," ");
+  var exp=document.getElementById("card-exp").value.replace(/\D/g,"");
+  var cvv=document.getElementById("card-cvv").value.replace(/\D/g,"");
+  var cpf=digits(document.getElementById("card-cpf").value)||payer.cpf;
+  var cep=document.getElementById("card-cep").value.replace(/\D/g,"");
+  var addr=document.getElementById("card-address-number").value.replace(/\D/g,"");
+  ["card-number","card-name","card-exp","card-cvv","card-cpf","card-cep","card-address-number"].forEach(function(id){document.getElementById(id).classList.remove("err")});
+  if(!luhnOk(number)){cardError("Confira o número do cartão.","card-number");return null}
+  if(holder.split(/\s+/).filter(Boolean).length<2){cardError("Informe o nome impresso no cartão.","card-name");return null}
+  var mm=exp.slice(0,2),yy=exp.slice(2,4);
+  if(exp.length!==4||+mm<1||+mm>12){cardError("Confira a validade no formato MM/AA.","card-exp");return null}
+  var now=new Date(),expDate=new Date(2000+ +yy,+mm,0);
+  if(expDate<now){cardError("Este cartão está vencido. Confira a validade ou use outro cartão.","card-exp");return null}
+  if(cvv.length<3){cardError("Confira o CVV (3 ou 4 números no verso do cartão).","card-cvv");return null}
+  if(!validCpf(cpf)){cardError("Confira o CPF do titular do cartão.","card-cpf");return null}
+  if(cep.length!==8){cardError("Confira o CEP do endereço do cartão (8 números).","card-cep");return null}
+  if(!addr){cardError("Informe o número do endereço do cartão.","card-address-number");return null}
+  var hint=document.getElementById("card-hint");
+  hint.classList.remove("error");
+  hint.textContent="A cobrança se repete todo mês no mesmo dia, sem fidelidade. Os dados do cartão vão direto para a cobrança e não ficam salvos nesta tela.";
+  return {holderName:holder,number:number,expiryMonth:mm,expiryYear:"20"+yy,ccv:cvv,postalCode:cep,addressNumber:addr,holderCpf:cpf};
+}
 document.getElementById("pay-panel-card").addEventListener("submit",function(e){
   e.preventDefault();
-  payFailed("Pagamento por cartão em breve — pague no Pix para ativar seu plano agora. Nada foi cobrado.");
+  if(planPix.loading)return;
+  var payer=readPayer();
+  if(!payer)return;
+  var card=readCard(payer);
+  if(!card)return;
+  var payerCard={name:payer.name,cpf:card.holderCpf,email:payer.email,phone:payer.phone};
+  delete card.holderCpf;
+  var p=state.pendingPlan||state.plan||PLANS.essencial;
+  planPix.loading=true;
+  var btn=document.getElementById("btn-pay-card");
+  btn.disabled=true;btn.textContent="Processando…";
+  document.getElementById("pay-error").classList.remove("show");
+  /* limpa os campos na tela assim que o envio começa: o número não fica guardado */
+  clearCardFields();
+  var req=planPix.mode==="change"
+    ?invokeFn("account",{action:"change_payment_method",method:"cartao",payer:payerCard,card:card})
+    :invokeFn("create-subscription",{plan:p.id,method:"cartao",payer:payerCard,card:card});
+  card=null;
+  req.then(function(data){
+    planPix.loading=false;
+    btn.disabled=false;btn.textContent=cardBtnLabel();
+    var cardSt=data&&(data.subscription_status||data.status);
+    if(cardSt==="refused"||cardSt==="past_due"||cardSt==="suspended"||cardSt==="cancelled"){
+      document.getElementById("pay-panel-card").hidden=false;
+      payFailed("O cartão não foi aprovado. Confira os dados ou tente o Pix Automático.");
+      return;
+    }
+    if(cardSt==="active"){
+      if(planPix.mode==="change")methodChanged("Cartão recorrente");else payApproved();
+      return;
+    }
+    if(planPix.mode==="change"&&!(data&&data.subscription_id)){
+      methodChanged("Cartão recorrente");
+      return;
+    }
+    planPix.subscriptionId=data&&data.subscription_id;
+    planPix.cardPending=true;
+    planPix.startedAt=Date.now();
+    payWaiting('<span class="spinner"></span> Pagamento em processamento — aguardando a confirmação do cartão…');
+    document.getElementById("pay-panel-pix").hidden=true;
+    document.getElementById("pay-panel-card").hidden=true;
+    planPix.pollInt=setInterval(pollCardSubscription,4000);
+    pollCardSubscription();
+  }).catch(function(err){
+    planPix.loading=false;
+    btn.disabled=false;btn.textContent=cardBtnLabel();
+    document.getElementById("pay-panel-card").hidden=false;
+    payFailed(err.message+" Confira os dados ou tente o Pix Automático.");
+  });
 });
+function pollCardSubscription(){
+  if(!planPix.subscriptionId)return;
+  if(planPix.startedAt&&Date.now()-planPix.startedAt>10*60*1000){
+    stopPlanPix();planPix.cardPending=false;
+    document.getElementById("pay-panel-card").hidden=false;
+    payFailed("Ainda não tivemos a confirmação do cartão. Se o banco aprovou, aguarde um pouco e confira em Meu plano; se não, tente de novo ou pague com Pix Automático.");
+    return;
+  }
+  invokeFn("check-payment",{subscription_id:planPix.subscriptionId}).then(function(data){
+    var st=data.subscription_status||data.status;
+    if(st==="active"){
+      stopPlanPix();planPix.cardPending=false;
+      payWaiting("Pagamento confirmado · ativando seu plano…");
+      if(planPix.mode==="change")methodChanged("Cartão recorrente");else payApproved();
+    }else if(st==="refused"||st==="past_due"||st==="suspended"||st==="cancelled"){
+      stopPlanPix();planPix.cardPending=false;
+      document.getElementById("pay-panel-card").hidden=false;
+      payFailed("O cartão não foi aprovado. Confira os dados ou tente o Pix Automático.");
+    }
+  }).catch(function(){/* polling silencioso */});
+}
+
 function refreshPlanUI(){
   var p=state.plan,used=state.vehicles.length;
-  var active=!!(p&&state.subscription&&state.subscription.status==="active");
-  var until=state.subscription&&state.subscription.current_period_end;
+  var sub=state.subscription||null;
+  var subStatus=sub?(sub.subscription_status||sub.status):null;
+  var active=!!(p&&sub&&(subStatus==="active"||subStatus==="past_due"||subStatus==="suspended"));
+  var until=sub&&sub.current_period_end;
   document.getElementById("plan-access-until").textContent=until?fmtDateBR(until):"—";
+  document.getElementById("plan-payment-method").textContent=subPaymentMethodLabel(sub);
+  document.getElementById("plan-next-charge").textContent=(sub&&until&&!sub.cancel_at_period_end&&subStatus!=="cancelled"&&subStatus!=="pending_authorization"&&!sub.needs_new_method)?fmtDateBR(until):"—";
+  document.getElementById("btn-change-method").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
+  document.getElementById("btn-cancel-plan").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
+  var alertBox=document.getElementById("plan-sub-alert"),alertTitle=document.getElementById("plan-sub-alert-title"),alertText=document.getElementById("plan-sub-alert-text"),alertBtn=document.getElementById("btn-sub-alert-action");
+  alertBox.hidden=true;alertBtn.hidden=true;
+  if(sub&&(subStatus==="cancelled"||sub.cancel_at_period_end)){
+    alertBox.className="sub-alert info";alertBox.hidden=false;
+    alertTitle.textContent="Assinatura cancelada";
+    alertText.textContent=(sub.cancel_at_period_end&&until)
+      ?"Assinatura cancelada — vigilância ativa até "+fmtDateBR(until)+". Depois dessa data, os alertas param e nenhuma cobrança nova é feita. Para voltar, é só assinar de novo."
+      :"Assinatura cancelada e vigilância encerrada. Para voltar a vigiar seus carros, assine de novo — o oficial não espera.";
+  }else if(sub&&(subStatus==="past_due"||subStatus==="suspended")){
+    alertBox.className="sub-alert bad";alertBox.hidden=false;
+    alertTitle.textContent="Pagamento falhou";
+    alertText.textContent="Não conseguimos cobrar sua mensalidade. Sua vigilância continua até "+fmtDateBR(until)+". Troque a forma de pagamento agora para não ficar sem proteção quando o período acabar.";
+    alertBtn.hidden=false;
+  }else if(sub&&sub.needs_new_method){
+    alertBox.className="sub-alert warn";alertBox.hidden=false;
+    alertTitle.textContent="Débito automático não autorizado";
+    alertText.textContent="Seu banco não autorizou o débito automático — cadastre um cartão para manter a cobrança automática.";
+    alertBtn.hidden=false;
+  }else if(sub&&subStatus==="pending_authorization"){
+    alertBox.className="sub-alert warn";alertBox.hidden=false;
+    alertTitle.textContent="Aguardando autorização";
+    alertText.textContent="Falta autorizar o Pix Automático no app do seu banco para a cobrança mensal debitar sozinha — até lá, o débito automático não está ativo. Toque em Trocar forma de pagamento para gerar a autorização de novo ou cadastrar um cartão recorrente.";
+    alertBtn.hidden=false;
+  }else if(sub&&subStatus==="refused"){
+    alertBox.className="sub-alert warn";alertBox.hidden=false;
+    alertTitle.textContent="Débito automático recusado";
+    alertText.textContent="Seu banco não autorizou o débito automático — cadastre um cartão para manter a cobrança automática.";
+    alertBtn.hidden=false;
+  }
   if(!p){
     document.getElementById("side-plan-name").textContent="Sem plano ativo";
     document.getElementById("side-plan-usage").textContent="Assine para ligar a vigilância";
@@ -2102,8 +2548,13 @@ function refreshPlanUI(){
   document.getElementById("side-plan-name").textContent=p.name+" · R$ "+p.price+"/mês";
   document.getElementById("side-plan-usage").textContent=used+" de "+p.slots+(p.slots===1?" veículo monitorado":" veículos monitorados")+(active?"":" · acesso vencido");
   document.getElementById("current-plan-title").textContent=p.name+" — R$ "+p.price+"/mês";
-  document.getElementById("current-plan-desc").textContent="Vigilância automática de até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+
-    (state.cancelled?" Cancelamento agendado: vigilância ativa até "+fmtDateBR(until)+".":active?"":" Seu acesso venceu em "+fmtDateBR(until)+" — renove para voltar a vigiar.");
+  var descSuffix="";
+  if((sub&&(subStatus==="cancelled"||sub.cancel_at_period_end))||state.cancelled)descSuffix=" Assinatura cancelada"+(until&&sub&&sub.cancel_at_period_end?" — vigilância ativa até "+fmtDateBR(until):"")+".";
+  else if(sub&&subStatus==="pending_authorization")descSuffix=" Aguardando autorização: falta confirmar o Pix Automático no app do seu banco para a cobrança mensal debitar sozinha.";
+  else if(sub&&(sub.needs_new_method||subStatus==="refused"))descSuffix=" O débito automático não foi autorizado — troque a forma de pagamento para manter a cobrança automática.";
+  else if(sub&&(subStatus==="past_due"||subStatus==="suspended"))descSuffix=" Pagamento falhou: não conseguimos cobrar a mensalidade — troque a forma de pagamento para não ficar sem vigilância.";
+  else if(!active&&sub)descSuffix=" Seu acesso venceu em "+fmtDateBR(until)+" — renove para voltar a vigiar.";
+  document.getElementById("current-plan-desc").textContent="Vigilância automática de até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+descSuffix;
   document.getElementById("usage-fill").style.width=Math.min(100,Math.round(used/p.slots*100))+"%";
   document.getElementById("usage-text").textContent=used+" de "+p.slots+" vagas usadas";
   document.getElementById("stat-vehicles").textContent=used+" de "+p.slots;
@@ -2218,7 +2669,7 @@ function renderPainel(){
   var hottest=active.length?Math.max.apply(null,active.map(function(v){return typeof v.level==="number"?v.level:-1})):-1;
   var sitEl=document.getElementById("stat-situation"),sitSub=document.getElementById("stat-situation-sub");
   var alertBox=document.getElementById("painel-alert");
-  var planActive=!!(state.plan&&state.subscription&&state.subscription.status==="active");
+  var planActive=!!(state.plan&&state.subscription&&["active","past_due","suspended"].indexOf(state.subscription.subscription_status||state.subscription.status)>=0);
   if(!vs.length){
     sitEl.textContent="—";sitEl.style.color="";sitSub.textContent="Cadastre um carro para vigiar";
     document.getElementById("painel-sub").textContent="Acompanhe o termômetro de localização de cada carro da sua carteira e os últimos sinais da procura, enquanto a quitação não sai.";
@@ -2490,6 +2941,13 @@ function bindCpfMask(input){
 bindCpfMask(document.getElementById("veh-cpf"));
 bindCpfMask(document.getElementById("consult-cpf"));
 bindCpfMask(document.getElementById("hero-cpf"));
+bindCpfMask(document.getElementById("payer-cpf"));
+bindCpfMask(document.getElementById("card-cpf"));
+document.getElementById("payer-phone").addEventListener("input",function(){this.value=maskPhone(this.value);this.classList.remove("err")});
+document.getElementById("payer-cpf").addEventListener("input",function(){
+  var cc=document.getElementById("card-cpf");
+  if(cc&&!cc.value)cc.value=this.value;
+});
 
 document.getElementById("hero-cpf").addEventListener("input",function(){
   var hint=document.getElementById("hero-cpf-hint");
@@ -2561,9 +3019,9 @@ function applyDashboard(data){
   state.payments=data.payments||[];
   state.updates=data.updates||[];
   state.vehicles=(data.vehicles||[]).map(normalizeVehicle);
-  var planId=(data.subscription&&data.subscription.plan_id)||(state.profile&&state.profile.plan);
+  var planId=(data.subscription&&(data.subscription.plan||data.subscription.plan_id))||(state.profile&&state.profile.plan);
   state.plan=PLANS[planId]||null;
-  state.cancelled=!!((data.subscription&&data.subscription.cancelled_at)||(state.profile&&state.profile.cancelled_at));
+  state.cancelled=!!((data.subscription&&(data.subscription.cancel_at_period_end||data.subscription.cancelled_at))||(state.profile&&state.profile.cancelled_at));
   var name=(state.profile&&state.profile.full_name)||state.userName||"Cliente";
   var email=(state.profile&&state.profile.email)||state.userEmail||"";
   state.userName=name;state.userEmail=email;
@@ -2612,7 +3070,7 @@ function enterApp(user){
 function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;
-  stopPlanPix();planPix.paymentId=null;
+  stopPlanPix();planPix.paymentId=null;planPix.subscriptionId=null;clearCardFields();
   renderPlans();renderVehicles();
 }
 function pageUrl(){return "https://alertatotal.app/"}
@@ -2884,13 +3342,13 @@ function setPixMode(mode,plate){
   var rows="";
   if(mode==="additional"){
     title.textContent="Pague o adicional para liberar a situação do veículo";
-    amount.innerHTML="<small>R$</small> 24<small>,89</small>";
+    amount.innerHTML="<small>R$</small> 59<small>,89</small>";
     rows='<div class="invoice-row"><span>Situação completa do veículo · placa <b class="mono">'+esc(plate)+'</b></span><b>R$ '+PRICE_UPSELL+'</b></div>'+
          '<div class="invoice-row"><span>Consulta avulsa por CPF (já paga)</span><b>R$ '+PRICE_BASE+'</b></div>'+
          '<div class="invoice-row"><span><b>Total deste Pix (só o adicional)</b></span><b>R$ '+PRICE_UPSELL+'</b></div>';
   }else if(mode==="full"){
     title.textContent="Pague para liberar a consulta";
-    amount.innerHTML="<small>R$</small> 64<small>,78</small>";
+    amount.innerHTML="<small>R$</small> 99<small>,78</small>";
     rows='<div class="invoice-row"><span>Consulta avulsa por CPF — etapa da procura</span><b>R$ '+PRICE_BASE+'</b></div>'+
          '<div class="invoice-row"><span>Situação completa do veículo · placa <b class="mono">'+esc(plate)+'</b></span><b>R$ '+PRICE_UPSELL+'</b></div>'+
          '<div class="invoice-row"><span><b>Total no Pix</b></span><b>R$ '+PRICE_TOTAL+'</b></div>';
@@ -2906,7 +3364,7 @@ function setPixMode(mode,plate){
     :"Assim que o Pix confirmar, o relatório abre sozinho nesta tela.";
 }
 
-/* pagamento da consulta: create-pix + polling check-payment + get-consultation */
+/* pagamento da consulta: create-charge + polling check-payment + get-consultation */
 var consultPay={paymentId:null,consultationId:null,accessToken:null,mode:"base",plate:"",cpfDigits:"",cpfMasked:"",qrCode:"",qrBase64:"",expiresAt:null,pollInt:null,timerInt:null,loading:false,approved:false};
 function saveConsultPay(){
   try{
@@ -2966,7 +3424,7 @@ function startConsultPix(body,mode,plate){
   consultWaiting('<span class="spinner"></span> Gerando seu código Pix…');
   document.getElementById("btn-pix-renew").hidden=true;
   setConsultStep(2);
-  return invokeFn("create-pix",body).then(function(data){
+  return invokeFn("create-charge",body).then(function(data){
     consultPay.loading=false;
     consultPay.paymentId=data.payment_id;
     if(data.consultation_id)consultPay.consultationId=data.consultation_id;
@@ -3026,7 +3484,7 @@ function pollConsult(){
         if(done)toast(consultPay.mode==="additional"?"Situação do veículo liberada no seu relatório.":"Relatório pronto.");
       });
     }
-    if(data.status==="rejected"||data.status==="cancelled"||data.status==="refunded"){
+    if(data.status==="rejected"||data.status==="expired"||data.status==="cancelled"||data.status==="refunded"){
       stopConsultPolling();
       consultWaiting("Pagamento não confirmado e nada foi cobrado. Gere um novo código para tentar de novo.");
       document.getElementById("btn-pix-renew").hidden=false;
