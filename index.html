@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{
   --brand:#0b2a5b;--brand2:#123f82;--brand3:#1d5bbf;--accent:#f5b301;--accent-ink:#3a2a00;
   --ink:#101828;--muted:#5b6b82;--line:#e2e8f2;--bg:#eef2f8;--card:#fff;
@@ -565,6 +566,50 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .stats3 div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 6px;text-align:center}
 .stats3 b{display:block;font-size:25px}
 .stats3 span{font-size:12.5px;font-weight:800;color:var(--muted);display:block;margin-top:3px;line-height:1.3}
+/* situação do veículo (consulta pela placa) */
+.veh-situation{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px}
+.vs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.vs-head h3{margin:0;font-size:20px}
+.vs-sub{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.55}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs-card{border:1.5px solid var(--line);border-radius:17px;padding:16px;background:#fbfcfe}
+.vs-card.wide{grid-column:1/-1}
+.vs-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.vs-card-top .vs-title{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15.5px;color:var(--brand)}
+.vs-ic{flex:none;width:34px;height:34px;border-radius:11px;background:#eef4ff;color:var(--brand2);display:grid;place-items:center}
+.vs-card.bad{border-color:#f5c6c0;background:#fffafa}
+.vs-card.bad .vs-ic{background:var(--bad-bg);color:var(--bad)}
+.vs-card.warn{border-color:#fedf89;background:#fffdf5}
+.vs-card.warn .vs-ic{background:var(--warn-bg);color:var(--warn)}
+.vs-card.ok .vs-ic{background:var(--ok-bg);color:var(--ok)}
+.vs-main{font-size:17px;font-weight:900;line-height:1.35;margin:0 0 5px}
+.vs-lines{margin:0;padding:0;list-style:none;display:grid;gap:4px;color:var(--muted);font-size:14.5px;line-height:1.55}
+.vs-lines b{color:var(--ink)}
+.vs-foot{margin:16px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.vs-invite{border:2px dashed #c3d2e8;border-radius:22px;padding:24px 22px;margin-bottom:16px;background:#fbfcfe;text-align:left}
+.vs-invite h3{margin:0 0 7px;font-size:19px}
+.vs-invite p{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.6}
+@media(max-width:560px){.vs-grid{grid-template-columns:1fr}.vs-card.wide{grid-column:auto}.veh-situation{padding:19px}}
+/* upsell situação do veículo */
+.plate-lookup.upsell{transition:border-color .15s,background .15s}
+.plate-lookup.upsell.on{border-color:var(--accent);background:linear-gradient(160deg,#fff8e1,#fbfcfe);box-shadow:0 14px 30px -20px rgba(245,179,1,.9)}
+.upsell-head{display:flex;align-items:flex-start;gap:13px;cursor:pointer}
+.upsell-head input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--brand);min-height:28px}
+.upsell-head .uh-txt{flex:1;min-width:0}
+.upsell-head .uh-txt b{display:block;font-size:18px;line-height:1.3;color:var(--brand)}
+.upsell-head .uh-txt span{display:block;font-size:15px;font-weight:800;color:var(--warn);margin-top:2px}
+.upsell-list{list-style:none;margin:15px 0 17px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;font-size:15px;line-height:1.45}
+.upsell-list li{display:flex;gap:9px;align-items:flex-start}
+.upsell-list .ic{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin-top:1px}
+.upsell-off .pl-row,.upsell-off .pl-status,.upsell-off .autofill-summary{opacity:.45}
+.upsell-total{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:15px;font-size:15px}
+.upsell-total span{color:var(--muted);font-weight:700}
+.upsell-total b{font-size:17px}
+.pix-summary{margin:18px 0 4px;text-align:left}
+.offer-plate-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:15px}
+.offer-plate-row .pl-input{flex:1;min-width:170px}
+.offer-plate-row .btn{flex:none}
+@media(max-width:560px){.upsell-list{grid-template-columns:1fr}.offer-plate-row{flex-direction:column}.offer-plate-row .btn{width:100%}}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:16px 24px;border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);opacity:0;transition:.3s;z-index:80;max-width:calc(100vw - 36px);text-align:center;line-height:1.45}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
@@ -839,7 +884,7 @@ img,svg{max-width:100%}
           <input class="cpf-input" id="hero-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" placeholder="000.000.000-00" maxlength="14" aria-describedby="hero-cpf-hint">
           <button class="btn btn-brand" type="submit">Descobrir em que etapa está a procura</button>
         </div>
-        <p class="hint" id="hero-cpf-hint">Consulta avulsa por CPF de <b>R$ 39,89</b>, sem cadastro, no Pix: ela mostra <b>em que etapa a procura está agora — só hoje</b>. Amanhã o mandado pode sair, o oficial pode ir ao endereço e você volta a ficar cego. Quem vigia até quitar é a <b>assinatura mensal</b>. Busca só pelo CPF, não por nome.</p>
+        <p class="hint" id="hero-cpf-hint">Consulta avulsa por CPF de <b>R$ 39,89</b>, sem cadastro, no Pix: ela mostra <b>em que etapa a procura está agora — só hoje</b>. Na consulta, você pode adicionar a <b>situação completa do veículo por +R$ 24,89</b> (documento, Renajud, gravame, sinistro e leilão, pela placa). Amanhã o mandado pode sair, o oficial pode ir ao endereço e você volta a ficar cego. Quem vigia até quitar é a <b>assinatura mensal</b>. Busca do processo só pelo CPF, não por nome.</p>
       </form>
       <div class="hero-proof hero-proof-center">
         <span><b>Todo dia sem vigiar</b>é um dia para o mandado avançar</span>
@@ -926,7 +971,7 @@ img,svg{max-width:100%}
         <p>Compare: um mês de vigilância custa menos que um tanque de combustível. Ser pego de surpresa custa o carro, o guincho, o pátio, as custas e os honorários — e ainda pode terminar em leilão. Escolha pelo tamanho da sua carteira, sem fidelidade: quitou e regularizou, cancela.</p>
       </div>
       <div class="plans" id="landing-plans"></div>
-      <p class="plans-avulsa">Você já sabe que tem busca e apreensão — mas sabe em que etapa ela está? <button class="link-btn" data-nav="consulta" type="button">Descubra a etapa agora com a consulta avulsa por CPF de R$ 39,89 →</button><br>Mas entenda: ela mostra a foto de hoje. Amanhã o mandado pode sair, o oficial pode ir ao endereço — e sem monitoramento, você volta a ficar cego justamente quando o perigo aperta.</p>
+      <p class="plans-avulsa">Você já sabe que tem busca e apreensão — mas sabe em que etapa ela está? <button class="link-btn" data-nav="consulta" type="button">Descubra a etapa agora com a consulta avulsa por CPF de R$ 39,89 →</button><br>+ situação completa do veículo por R$ 24,89 (documento, Renajud, gravame, sinistro e leilão, pela placa). Mas entenda: ela mostra a foto de hoje. Amanhã o mandado pode sair, o oficial pode ir ao endereço — e sem monitoramento, você volta a ficar cego justamente quando o perigo aperta.</p>
     </div>
   </section>
 
@@ -935,7 +980,8 @@ img,svg{max-width:100%}
     <div class="wrap faq-wrap">
       <div class="sec-head sec-center"><h2>As desculpas que custam um carro</h2></div>
       <details><summary>O banco entrou com o processo. Já perdi o carro?</summary><p>Ainda não — mas o relógio começou e ele não para. Processo aberto, sozinho, não leva carro nenhum: quem leva é a localização pelo oficial de justiça. O termômetro separa o processo que só existe no papel do oficial que já está procurando, já foi ao endereço ou já localizou o veículo. Quanto mais ele sobe, menos tempo você tem para quitar — e quem não acompanha só descobre no último estágio, com o guincho na porta, quando já não dá para negociar.</p></details>
-      <details><summary>Não basta fazer a consulta avulsa de R$ 39,89?</summary><p>Não — e essa é a armadilha. A consulta avulsa mostra a foto de hoje: ela revela em que etapa a procura está agora — sem processo, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado —, mas não vigia o amanhã. O mandado pode sair na semana que vem, o oficial pode ir ao endereço no mês que vem — e sem monitoramento você não fica sabendo de nada até o guincho aparecer. A avulsa serve para descobrir a etapa agora; quem te protege até quitar é a assinatura mensal.</p></details>
+      <details><summary>Não basta fazer a consulta avulsa de R$ 39,89?</summary><p>Não — e essa é a armadilha. A consulta avulsa mostra a foto de hoje: ela revela em que etapa a procura está agora — sem processo, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado —, mas não vigia o amanhã. O mandado pode sair na semana que vem, o oficial pode ir ao endereço no mês que vem — e sem monitoramento você não fica sabendo de nada até o guincho aparecer. A avulsa serve para descobrir a etapa agora — e você pode adicionar a situação completa do veículo por +R$ 24,89 (documento, Renajud, gravame, sinistro e leilão, pela placa); quem te protege até quitar é a assinatura mensal.</p></details>
+      <details><summary>A consulta avulsa mostra a situação do carro também?</summary><p>Mostra, como adicional: por <b>+R$ 24,89</b>, informando a placa junto do CPF, o relatório ganha o bloco <b>“Situação do veículo”</b>, com os dados do carro e a FIPE, o documento (licenciamento, IPVA e multas em aberto), a restrição judicial (Renajud), o gravame/financiamento com o nome do banco, roubo e furto, registro de sinistro e passagem por leilão — cada item com selo direto: consta, não consta ou atenção. Sem o adicional, o relatório é só a etapa da procura pelo CPF, por R$ 39,89; com ele, o total no Pix é R$ 64,78. E continua sendo a foto do momento, montada a partir das bases consultadas: registro ainda não lançado na base pode não aparecer, e “não consta” é o que as bases mostram hoje — não é garantia.</p></details>
       <details><summary>Vou esperar para ver o que acontece. Qual o problema?</summary><p>Esperar para ver é a decisão mais cara que você pode tomar — porque o que você vai “ver” é o oficial na sua porta. Enquanto você espera, o processo não espera: ele avança em silêncio, etapa por etapa, e cada etapa que passa é tempo de negociação que você joga fora. Quando o carro é localizado, acabou o tempo de se organizar: entram guincho, pátio, custas e honorários na sua conta, e o veículo pode ir a leilão. Assinar antes é o que transforma susto em prazo para quitar.</p></details>
       <details><summary>Vocês rastreiam meu carro ou sabem onde ele está?</summary><p>Não — e nem queremos saber. O sistema não pede onde o carro está e não rastreia você nem o veículo: guardado, alugado ou rodando, isso é só seu. A gente vigia apenas os sinais públicos do processo nos tribunais. A consulta é sigilosa: banco, tribunal e antigo dono não são avisados.</p></details>
       <details><summary>Quais tribunais vocês cobrem?</summary><p><b>Cobertura nacional:</b> varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul. A busca é pelo CPF do titular; não fazemos busca por nome. O relatório diz “nada encontrado nos tribunais consultados” — nunca “você está seguro” — porque movimentação ainda não publicada, processo em segredo de justiça e busca extrajudicial (Lei 14.711/2023), sem processo, não aparecem na consulta pública.</p></details>
@@ -1271,7 +1317,7 @@ img,svg{max-width:100%}
         <div class="avulsa">
           <div>
             <h3>Quer saber em que etapa está a procura de outro carro?</h3>
-            <p>Consulta avulsa por CPF de um carro fora da sua carteira, uma única vez: varredura completa pelo CPF do titular e termômetro de localização na tela — descubra o quão perto o oficial está agora.</p>
+            <p>Consulta avulsa por CPF de um carro fora da sua carteira, uma única vez: varredura completa pelo CPF do titular e termômetro de localização na tela — descubra o quão perto o oficial está agora. + situação completa do veículo por R$ 24,89 (documento, Renajud, gravame, sinistro e leilão, pela placa).</p>
           </div>
           <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
             <span class="price">R$ 39,89<small> /consulta</small></span>
@@ -1414,7 +1460,7 @@ img,svg{max-width:100%}
     <div class="wrap topbar-in">
       <a class="logo" href="#" data-nav="landing">
         <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span>Alerta <em>Total</em><small>Consulta avulsa por CPF</small></span>
+        <span>Alerta <em>Total</em><small>Consulta avulsa · CPF + placa</small></span>
       </a>
       <button class="btn btn-ghost btn-sm" id="btn-consult-back" type="button">← Voltar</button>
     </div>
@@ -1424,21 +1470,34 @@ img,svg{max-width:100%}
 
     <section id="consult-step-1">
       <div class="card" style="padding:28px">
-        <span class="chip chip-blue">CONSULTA AVULSA · COBERTURA NACIONAL</span>
+        <span class="chip chip-blue">CONSULTA AVULSA · CPF + PLACA · COBERTURA NACIONAL</span>
         <h1 style="font-size:29px;line-height:1.15;margin:16px 0 10px">Você já sabe que o banco está atrás. Descubra o quão perto o oficial está.</h1>
-        <p style="color:var(--muted);line-height:1.6;margin:0 0 22px;font-size:16px">Você já comprou sabendo que o carro tem busca e apreensão — a pergunta agora é <b>em que etapa ela está</b>. Digite o CPF de quem assinou o financiamento (o titular). Varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul, e o relatório mostra o <b>termômetro de localização</b> — sem processo, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado — montado a partir das movimentações publicadas pelo tribunal, na tela após o Pix, para você agir e quitar a tempo.</p>
+        <p style="color:var(--muted);line-height:1.6;margin:0 0 22px;font-size:16px">Você já comprou sabendo que o carro tem busca e apreensão — a pergunta agora é <b>em que etapa ela está</b>. Digite o CPF de quem assinou o financiamento (o titular). Varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul, e o relatório mostra o <b>termômetro de localização</b> — sem processo, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado — montado a partir das movimentações publicadas pelo tribunal, na tela após o Pix, para você agir e quitar a tempo. E, se quiser, adicione a <b>situação completa do veículo por +R$ 24,89</b> (pela placa): documento, Renajud, gravame, sinistro e leilão no mesmo relatório.</p>
         <label class="f" for="consult-cpf">CPF do titular do financiamento</label>
         <input class="cpf-input" id="consult-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
         <p class="hint" id="consult-hint">A busca nos tribunais é só pelo CPF do titular — não é por nome. Não precisa de cadastro.</p>
-        <div class="plate-lookup" style="margin:20px 0 4px">
-          <div class="pl-head"><h4>Placa do carro <span style="color:var(--muted);font-weight:700">(opcional)</span></h4><span class="chip chip-blue">PREENCHIMENTO AUTOMÁTICO</span></div>
-          <p class="pl-sub">Quer o relatório já identificado com o carro? Digite a placa e a gente preenche marca, modelo, ano, cor e FIPE. A placa <b>não muda a busca</b> — ela continua sendo pelo CPF acima.</p>
+        <div class="plate-lookup upsell upsell-off" id="consult-upsell" style="margin:20px 0 4px">
+          <label class="upsell-head" for="consult-upsell-check">
+            <input type="checkbox" id="consult-upsell-check">
+            <span class="uh-txt"><b>Quer a situação completa do carro?</b><span>Adicione por +R$ 24,89</span></span>
+            <span class="price-seal">+ R$ 24,89</span>
+          </label>
+          <p class="pl-sub" style="margin-top:13px">Informe a placa para ver também a situação completa do carro no mesmo relatório. A busca do processo continua sendo pelo CPF acima; a placa entra para consultar o carro.</p>
+          <ul class="upsell-list">
+            <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Documento</b> — licenciamento, IPVA e multas</span></li>
+            <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Renajud</b> — restrição judicial no Detran</span></li>
+            <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Gravame e banco</b> do financiamento</span></li>
+            <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Roubo e furto</b></span></li>
+            <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sinistro</b> — possui registro ou não</span></li>
+            <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Leilão</b> e valor <b>FIPE</b></span></li>
+          </ul>
           <div class="pl-row">
-            <div class="pl-input"><label class="f" for="consult-plate">Placa (opcional)</label><input id="consult-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="consult-plate-status"></div>
-            <button class="btn btn-brand pl-btn" id="btn-consult-plate" type="button" disabled>Buscar dados pela placa</button>
+            <div class="pl-input"><label class="f" for="consult-plate">Placa do veículo</label><input id="consult-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="consult-plate-status" disabled></div>
+            <button class="btn btn-brand pl-btn" id="btn-consult-plate" type="button" disabled>Consultar a placa</button>
           </div>
           <div class="pl-status" id="consult-plate-status" role="status" aria-live="polite"></div>
           <div class="autofill-summary" id="consult-autofill-summary" aria-live="polite"></div>
+          <div class="upsell-total"><span id="consult-total-label">Total no Pix — só a etapa pelo CPF</span><b id="consult-total-value">R$ 39,89</b></div>
         </div>
         <button class="btn btn-accent btn-block" id="btn-consult-go" type="button" style="padding:18px;font-size:18px;margin-top:8px">Descobrir a etapa agora — R$ 39,89</button>
         <p class="hint" style="text-align:center;margin-top:13px">A avulsa mostra a etapa de hoje. Para ser avisado no WhatsApp quando ela subir, enquanto a quitação não sai:<br><button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">Conheça os planos para sua carteira — a partir de R$ 69,86/mês</button></p>
@@ -1449,9 +1508,10 @@ img,svg{max-width:100%}
       <div class="card" style="padding:28px">
         <div class="pay-head">
           <span class="chip" style="background:#e6f7f1;color:#067647">PAGAMENTO NO PIX</span>
-          <h2>Pague para liberar a consulta</h2>
-          <p>CPF do titular <b class="mono" id="pix-cpf">•••.456.789-••</b> · varredura nacional nos tribunais de todo o Brasil</p>
-          <div class="amount"><small>R$</small> 39<small>,89</small></div>
+          <h2 id="pix-title">Pague para liberar a consulta</h2>
+          <p>CPF do titular <b class="mono" id="pix-cpf">•••.456.789-••</b><span id="pix-plate"></span> · varredura nacional nos tribunais de todo o Brasil</p>
+          <div class="amount" id="pix-amount"><small>R$</small> 39<small>,89</small></div>
+          <div class="pix-summary" id="pix-summary"></div>
         </div>
         <div class="qr"><svg id="qr-svg" viewBox="0 0 25 25" role="img" aria-label="QR code Pix"></svg></div>
         <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera.</p>
@@ -1462,9 +1522,10 @@ img,svg{max-width:100%}
         <p style="text-align:center;font-weight:800;margin:17px 0 0">Este código vale por <span class="mono" id="pix-timer" style="color:var(--warn)">30:00</span></p>
         <div class="waiting" id="consult-waiting"><span class="spinner"></span> Aguardando o pagamento…</div>
         <button class="btn btn-brand btn-block" id="btn-pix-renew" type="button" hidden style="margin-top:14px;padding:15px">Gerar um novo código Pix</button>
-        <p class="hint" style="text-align:center;margin-top:13px">Assim que o Pix confirmar, o relatório abre sozinho nesta tela.</p>
+        <p class="hint" id="pix-after-hint" style="text-align:center;margin-top:13px">Assim que o Pix confirmar, o relatório abre sozinho nesta tela.</p>
+        <button class="btn btn-accent btn-block" id="btn-additional-paid" type="button" hidden style="margin-top:14px;padding:16px">Já paguei — ver a situação do veículo</button>
       </div>
-      <div class="outcome-box">
+      <div class="outcome-box" id="consult-outcome-box">
         <h3>Concluir a consulta</h3>
         <p>Depois da confirmação do Pix, o relatório da varredura abre nesta tela.</p>
         <div class="row">
@@ -1482,7 +1543,7 @@ img,svg{max-width:100%}
         <div class="vehicle-top">
           <div class="plate"><div class="band">BRASIL</div><div class="num" id="consult-vehicle-plate">—</div></div>
           <div class="vehicle-info"><h3 id="consult-vehicle-title">Veículo consultado</h3><p id="consult-vehicle-details"></p></div>
-          <span class="chip chip-blue">PREENCHIDO PELA PLACA</span>
+          <span class="chip chip-blue">SITUAÇÃO DO VEÍCULO INCLUSA</span>
         </div>
       </div>
       <div id="result-found">
@@ -1525,6 +1586,7 @@ img,svg{max-width:100%}
             <li class="good"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição saiu do Detran e o processo foi arquivado. Caso encerrado.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></span></li>
           </ol>
         </div>
+        <div class="veh-situation-slot"></div>
         <div class="card" style="margin-bottom:16px;background:var(--brand);border-color:var(--brand);color:#fff">
           <h3 style="margin:0 0 8px;font-size:20px">O que isso significa para você</h3>
           <p style="margin:0 0 18px;color:#c9dcfa;line-height:1.6">Neste caso, o desfecho foi o melhor possível: o banco desistiu, o bloqueio saiu e o veículo nunca foi localizado. Mas repare no caminho: foram mais de um ano de procura, com oficial no endereço e Renajud ativo. Com o monitoramento, cada sinal desses chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de acelerar a quitação — e você aciona a ponte com a Facilita para negociar antes da próxima tentativa.</p>
@@ -1551,6 +1613,7 @@ img,svg{max-width:100%}
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9.5" stroke="#b54708" stroke-width="2.2"/><path d="M12 11v5" stroke="#b54708" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="#b54708"/></svg>
           <span><b>Importante saber</b>Este resultado é a foto de hoje, montada a partir das movimentações publicadas pelos tribunais consultados. Enquanto a quitação não sair, a procura pode começar a qualquer momento — com o monitoramento da carteira, o termômetro te avisa pelo WhatsApp assim que o oficial se mexer.</span>
         </div>
+        <div class="veh-situation-slot"></div>
         <button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Ativar a vigilância — R$ 69,86/mês</button>
         <button class="btn btn-ghost btn-block" id="btn-download-clear" type="button" style="margin-top:11px">Baixar comprovante da consulta</button>
       </div>
@@ -1582,6 +1645,7 @@ img,svg{max-width:100%}
           </div>
           <p class="hint" style="margin-top:4px">Dois bancos procurando o mesmo titular ao mesmo tempo é sinal de que a situação dele apertou. Com o monitoramento, os dois processos são vigiados a cada 2 dias e você é avisado no WhatsApp a cada sinal novo.</p>
         </div>
+        <div class="veh-situation-slot"></div>
         <button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Vigiar os dois processos — R$ 69,86/mês</button>
         <button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px;margin-top:11px">Quero negociar a quitação com o banco</button>
       </div>
@@ -1643,7 +1707,7 @@ img,svg{max-width:100%}
       <ul>
         <li><b>Conta:</b> nome, e-mail, WhatsApp e senha, para você entrar no sistema e receber os alertas.</li>
         <li><b>Carros da carteira:</b> placa, marca, modelo, ano, cor, combustível, cidade/UF, preço FIPE (preenchidos automaticamente a partir da placa e conferidos por você), banco do financiamento, etapa da quitação e o CPF e o nome do titular do financiamento. O nome serve apenas para organizar o seu cadastro; a busca nos tribunais é pelo CPF.</li>
-        <li><b>Consulta avulsa por CPF:</b> o CPF do titular informado na consulta, para gerar o relatório com a etapa da procura.</li>
+        <li><b>Consulta avulsa por CPF:</b> o CPF do titular informado na consulta, para gerar o relatório com a etapa da procura, e a placa do veículo, quando você adiciona a situação completa do veículo (+R$ 24,89), para mostrar documento, Renajud, gravame, sinistro e leilão.</li>
       </ul>
       <h2>3. O que a gente não coleta</h2>
       <p>Não rastreamos você nem o veículo e não pedimos onde o carro está — guardado, alugado ou rodando, isso é só seu. O termômetro de localização é montado apenas a partir das <b>movimentações publicadas pelo tribunal</b> no processo (mandado, bloqueio Renajud no Detran, carta precatória, certidões do oficial).</p>
@@ -1665,7 +1729,7 @@ img,svg{max-width:100%}
 
     <div class="card legal-body" id="legal-termos" style="padding:30px 28px" hidden>
       <h2>1. O serviço</h2>
-      <p>O Alerta Total oferece (a) a <b>consulta avulsa por CPF</b> do titular do financiamento, que mostra em que etapa está a procura pelo veículo, e (b) o <b>monitoramento recorrente</b> dos sinais de localização de cada carro da sua carteira, com termômetro de localização e alertas no WhatsApp e por e-mail, enquanto você aguarda a quitação.</p>
+      <p>O Alerta Total oferece (a) a <b>consulta avulsa por CPF</b> do titular do financiamento, que mostra em que etapa está a procura pelo veículo e, como adicional opcional de R$ 24,89 com a placa informada, também a situação do carro (documento, Renajud, gravame, sinistro e leilão, conforme as bases consultadas no momento), e (b) o <b>monitoramento recorrente</b> dos sinais de localização de cada carro da sua carteira, com termômetro de localização e alertas no WhatsApp e por e-mail, enquanto você aguarda a quitação.</p>
       <h2>2. Cobertura e limites — leia com atenção</h2>
       <ul>
         <li>A busca é <b>somente pelo CPF</b> do titular do financiamento. Não fazemos busca por nome.</li>
@@ -1676,7 +1740,7 @@ img,svg{max-width:100%}
       </ul>
       <h2>3. Planos e valores</h2>
       <ul>
-        <li><b>Consulta avulsa por CPF:</b> R$ 39,89, uma única vez, paga no Pix.</li>
+        <li><b>Consulta avulsa por CPF:</b> R$ 39,89, uma única vez, paga no Pix. <b>Situação completa do veículo</b> (pela placa): adicional opcional de R$ 24,89 — total de R$ 64,78 quando os dois são comprados juntos.</li>
         <li><b>Essencial:</b> R$ 69,86/mês, 1 veículo monitorado.</li>
         <li><b>Plus:</b> R$ 159,99/mês, até 5 veículos monitorados.</li>
         <li><b>Frota:</b> R$ 249,99/mês, até 10 veículos monitorados.</li>
@@ -1722,6 +1786,9 @@ var state={
   pendingPlan:null,
   cancelled:false,
   consultVehicle:null,
+  consultUpsell:false,
+  consultAdditional:false,
+  lastResultKind:"found",
   vehicles:[
     {plate:"ABC1D23",model:"Veículo financiado",details:"Anápolis/GO · 1ª instância",detailsLabel:"Comarca · Instância",fipe:"R$ 126.608,32",fipeLabel:"Valor da causa",bank:"Aymoré CFI",bankLabel:"Banco autor",cpf:"Não exibido",stage:"Caso encerrado",status:"ok",closed:true,level:3,statusText:"Caso encerrado — arquivado",situation:"Busca e Apreensão em Alienação Fiduciária no TJGO. O banco desistiu, o bloqueio Renajud foi retirado e o processo foi arquivado",thermoNote:"A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). No fim, <b>o banco desistiu</b> — o bloqueio foi retirado e o caso foi arquivado em 21/05/2026.",renajud:"removed",renajudDate:"02/06/2025",renajudRemovedDate:"21/05/2026",last:"21/05/2026",next:"—",paused:false}
   ]
@@ -2104,10 +2171,33 @@ document.getElementById("btn-cancel-add").addEventListener("click",function(){to
 
 /* ---------- preenchimento automático pela placa ---------- */
 var PLATE_DATA={
-  "BRA2E19":{brand:"Hyundai",model:"HB20 Sense 1.0",year:"2022/2023",color:"Cinza",fuel:"Flex",city:"Osasco/SP",fipe:"R$ 71.250"},
-  "ABC1D23":{brand:"Chevrolet",model:"Onix LT 1.0",year:"2021/2021",color:"Prata",fuel:"Flex",city:"São Paulo/SP",fipe:"R$ 68.900"},
-  "XYZ9K87":{brand:"Fiat",model:"Argo Drive 1.0",year:"2022/2022",color:"Branco",fuel:"Flex",city:"Campinas/SP",fipe:"R$ 72.400"}
+  "BRA2E19":{brand:"Hyundai",model:"HB20 Sense 1.0",year:"2022/2023",color:"Cinza",fuel:"Flex",city:"Osasco/SP",fipe:"R$ 71.250",situation:{
+    doc:{seal:"ok",sealText:"Em dia",main:"Documento em dia",lines:["<b>Licenciamento:</b> 2026 em dia","<b>IPVA 2026:</b> quitado","<b>Multas em aberto:</b> nenhuma (R$ 0,00)"]},
+    renajud:{seal:"bad",sealText:"Consta",main:"Restrição judicial ativa (Renajud)",lines:["O veículo está <b>bloqueado no Detran</b>: não transfere nem licencia até resolver. Sinal de que o caso esquentou."]},
+    gravame:{seal:"warn",sealText:"Consta",main:"Financiado — Banco BV",lines:["<b>Alienação fiduciária ativa.</b> O carro só transfere depois da quitação e da baixa do gravame."]},
+    roubo:{seal:"ok",sealText:"Não consta",main:"Sem registro de roubo ou furto",lines:["Nada consta nas bases consultadas."]},
+    sinistro:{seal:"bad",sealText:"Consta",main:"Possui registro de sinistro",lines:["<b>Sinistro de média monta</b> registrado em 2023. Confira a estrutura do carro e o valor de revenda antes de fechar."]},
+    leilao:{seal:"ok",sealText:"Não consta",main:"Sem passagem por leilão",lines:["Nenhum registro de leilão nas bases consultadas."]}
+  }},
+  "ABC1D23":{brand:"Chevrolet",model:"Tracker Premier 1.2 Turbo",year:"2022/2023",color:"Branco",fuel:"Flex",city:"Anápolis/GO",fipe:"R$ 118.900",situation:{
+    doc:{seal:"warn",sealText:"Atenção",main:"Licenciamento atrasado",lines:["<b>Licenciamento:</b> último em 2025 — 2026 em aberto","<b>IPVA 2026 em aberto:</b> R$ 2.847,16","<b>Multas em aberto:</b> R$ 390,47 (2 multas)"]},
+    renajud:{seal:"ok",sealText:"Não consta",main:"Sem restrição judicial ativa",lines:["O Renajud foi ativado em 02/06/2025, durante o caso, e <b>retirado em 21/05/2026</b>, no arquivamento. Hoje nada consta."]},
+    gravame:{seal:"warn",sealText:"Consta",main:"Financiado — Aymoré CFI",lines:["<b>Alienação fiduciária ativa</b> em nome da Aymoré CFI, a mesma financeira do processo. O carro só transfere depois da quitação e da baixa do gravame."]},
+    roubo:{seal:"ok",sealText:"Não consta",main:"Sem registro de roubo ou furto",lines:["Nada consta nas bases consultadas."]},
+    sinistro:{seal:"ok",sealText:"Não consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro — colisão com indenização, perda total ou média monta — nas bases consultadas."]},
+    leilao:{seal:"ok",sealText:"Não consta",main:"Sem passagem por leilão",lines:["Nenhum registro de leilão nas bases consultadas."]}
+  }},
+  "XYZ9K87":{brand:"Fiat",model:"Argo Drive 1.0",year:"2022/2022",color:"Branco",fuel:"Flex",city:"Campinas/SP",fipe:"R$ 72.400",situation:{
+    doc:{seal:"warn",sealText:"Atenção",main:"Licenciamento em dia, com débitos",lines:["<b>Licenciamento:</b> 2026 em dia","<b>IPVA 2026:</b> parcelado, com parcelas em aberto","<b>Multas em aberto:</b> R$ 195,23 (1 multa)"]},
+    renajud:{seal:"ok",sealText:"Não consta",main:"Sem restrição judicial",lines:["Nenhum bloqueio judicial (Renajud) nas bases consultadas."]},
+    gravame:{seal:"warn",sealText:"Consta",main:"Financiado — Santander Financiamentos",lines:["<b>Alienação fiduciária ativa.</b> O carro só transfere depois da quitação e da baixa do gravame."]},
+    roubo:{seal:"ok",sealText:"Não consta",main:"Sem registro de roubo ou furto",lines:["Nada consta nas bases consultadas."]},
+    sinistro:{seal:"ok",sealText:"Não consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro nas bases consultadas."]},
+    leilao:{seal:"warn",sealText:"Consta",main:"Passou por leilão",lines:["<b>Leilão de financeira</b> registrado em 2024. Carro de leilão costuma valer menos na revenda e pode ter restrição em seguro."]}
+  }}
 };
+/* veículo do caso exibido no relatório: base da situação quando a placa não retorna cadastro */
+var CASE_VEHICLE=PLATE_DATA["ABC1D23"];
 function cleanPlate(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7)}
 function validPlate(p){return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p)}
 function lookupPlate(plate){
@@ -2160,11 +2250,11 @@ function wirePlateLookup(opts){
         searchedPlate=plate;
         summary.innerHTML=plateSummaryHTML(data);
         summary.className="autofill-summary show";
-        setStatus("found","<span><b>Encontramos o carro ✓</b> Preenchemos os dados do veículo a partir da placa "+esc(plate)+". Confira e corrija o que precisar — tudo continua editável.</span>");
+        setStatus("found",opts.foundHTML?opts.foundHTML(data,plate):"<span><b>Encontramos o carro ✓</b> Preenchemos os dados do veículo a partir da placa "+esc(plate)+". Confira e corrija o que precisar — tudo continua editável.</span>");
         if(opts.onFound)opts.onFound(data,plate);
       }else{
         searchedPlate="";
-        setStatus("notfound","<span><b>Não encontramos essa placa.</b> Sem problema: preencha os dados do carro manualmente abaixo — o cadastro não fica travado. Se digitou errado, corrija a placa e busque de novo.</span>");
+        setStatus("notfound",opts.notFoundHTML?opts.notFoundHTML(plate):"<span><b>Não encontramos essa placa.</b> Sem problema: preencha os dados do carro manualmente abaixo — o cadastro não fica travado. Se digitou errado, corrija a placa e busque de novo.</span>");
         if(opts.onNotFound)opts.onNotFound(plate);
       }
     });
@@ -2210,10 +2300,16 @@ Object.keys(AUTOFILL_FIELDS).forEach(function(k){
 });
 var consultLookup=wirePlateLookup({
   input:"consult-plate",button:"btn-consult-plate",status:"consult-plate-status",summary:"consult-autofill-summary",
+  foundHTML:function(data,plate){
+    return "<span><b>Encontramos o carro ✓</b> A situação completa da placa "+esc(plate)+" — documento, Renajud, gravame, sinistro e leilão — entra no relatório após o Pix.</span>";
+  },
+  notFoundHTML:function(plate){
+    return "<span><b>Placa registrada.</b> Não retornamos os dados cadastrais da placa "+esc(plate)+" agora — confira se digitou certo (ABC1D23 ou ABC1234). A placa fica na consulta e a situação do carro entra no relatório após o Pix.</span>";
+  },
   onFound:function(data,plate){
     state.consultVehicle={plate:plate,brand:data.brand,model:data.model,year:data.year,color:data.color,fuel:data.fuel,city:data.city,fipe:data.fipe};
   },
-  onNotFound:function(){state.consultVehicle=null},
+  onNotFound:function(plate){state.consultVehicle={plate:plate}},
   onStale:function(){state.consultVehicle=null}
 });
 
@@ -2245,7 +2341,7 @@ bindCpfMask(document.getElementById("hero-cpf"));
 document.getElementById("hero-cpf").addEventListener("input",function(){
   var hint=document.getElementById("hero-cpf-hint");
   hint.classList.remove("error");
-  hint.textContent="Sem cadastro · pagamento no Pix · relatório na tela após a confirmação. A busca é só pelo CPF — não é por nome.";
+  hint.textContent="Sem cadastro · pagamento no Pix · relatório na tela após a confirmação. A busca do processo é só pelo CPF — não é por nome. Na consulta, + situação completa do veículo por R$ 24,89 (documento, Renajud, gravame, sinistro e leilão, pela placa).";
 });
 document.getElementById("form-hero-cpf").addEventListener("submit",function(e){
   e.preventDefault();
@@ -2427,6 +2523,7 @@ document.querySelectorAll(".switch").forEach(function(sw){
 
 /* ---------- consulta avulsa ---------- */
 var consultStep=1;
+var PRICE_BASE="39,89",PRICE_UPSELL="24,89",PRICE_TOTAL="64,78";
 function setConsultStep(n){
   consultStep=n;
   [1,2,3].forEach(function(i){
@@ -2436,8 +2533,172 @@ function setConsultStep(n){
   window.scrollTo({top:0,behavior:"smooth"});
   if(n===2)startPixTimer();
 }
+function upsellChecked(){return document.getElementById("consult-upsell-check").checked}
+function syncUpsellUI(){
+  var on=upsellChecked(),card=document.getElementById("consult-upsell"),
+      plate=document.getElementById("consult-plate"),btn=document.getElementById("btn-consult-plate");
+  card.classList.toggle("on",on);
+  card.classList.toggle("upsell-off",!on);
+  plate.disabled=!on;
+  if(!on)btn.disabled=true;
+  else btn.disabled=cleanPlate(plate.value).length!==7;
+  document.getElementById("consult-total-label").textContent=on
+    ?"Total no Pix — etapa pelo CPF + situação do veículo"
+    :"Total no Pix — só a etapa pelo CPF";
+  document.getElementById("consult-total-value").textContent="R$ "+(on?PRICE_TOTAL:PRICE_BASE);
+  document.getElementById("btn-consult-go").textContent=on
+    ?"Descobrir a etapa + situação do carro — R$ "+PRICE_TOTAL
+    :"Descobrir a etapa agora — R$ "+PRICE_BASE;
+}
+document.getElementById("consult-upsell-check").addEventListener("change",function(){
+  syncUpsellUI();
+  if(this.checked)document.getElementById("consult-plate").focus();
+});
+function setConsultVehicle(plate){
+  var known=PLATE_DATA[plate];
+  state.consultVehicle=known
+    ?{plate:plate,brand:known.brand,model:known.model,year:known.year,color:known.color,fuel:known.fuel,city:known.city,fipe:known.fipe}
+    :{plate:plate};
+}
+function setPixMode(mode,plate){
+  var amount=document.getElementById("pix-amount"),summary=document.getElementById("pix-summary"),
+      title=document.getElementById("pix-title"),code=document.getElementById("pix-code");
+  var rows="";
+  if(mode==="additional"){
+    title.textContent="Pague o adicional para liberar a situação do veículo";
+    amount.innerHTML="<small>R$</small> 24<small>,89</small>";
+    rows='<div class="invoice-row"><span>Situação completa do veículo · placa <b class="mono">'+esc(plate)+'</b></span><b>R$ '+PRICE_UPSELL+'</b></div>'+
+         '<div class="invoice-row"><span>Consulta avulsa por CPF (já paga)</span><b>R$ '+PRICE_BASE+'</b></div>'+
+         '<div class="invoice-row"><span><b>Total deste Pix (só o adicional)</b></span><b>R$ '+PRICE_UPSELL+'</b></div>';
+    code.value="00020126580014BR.GOV.BCB.PIX0136alerta-total-24-89520400005303986540524.89";
+  }else if(mode==="full"){
+    title.textContent="Pague para liberar a consulta";
+    amount.innerHTML="<small>R$</small> 64<small>,78</small>";
+    rows='<div class="invoice-row"><span>Consulta avulsa por CPF — etapa da procura</span><b>R$ '+PRICE_BASE+'</b></div>'+
+         '<div class="invoice-row"><span>Situação completa do veículo · placa <b class="mono">'+esc(plate)+'</b></span><b>R$ '+PRICE_UPSELL+'</b></div>'+
+         '<div class="invoice-row"><span><b>Total no Pix</b></span><b>R$ '+PRICE_TOTAL+'</b></div>';
+    code.value="00020126580014BR.GOV.BCB.PIX0136alerta-total-64-78520400005303986540564.78";
+  }else{
+    title.textContent="Pague para liberar a consulta";
+    amount.innerHTML="<small>R$</small> 39<small>,89</small>";
+    rows='<div class="invoice-row"><span>Consulta avulsa por CPF — etapa da procura</span><b>R$ '+PRICE_BASE+'</b></div>'+
+         '<div class="invoice-row"><span><b>Total no Pix</b></span><b>R$ '+PRICE_BASE+'</b></div>';
+    code.value="00020126580014BR.GOV.BCB.PIX0136alerta-total-39-89520400005303986540539.89";
+  }
+  summary.innerHTML=rows;
+  document.getElementById("consult-outcome-box").hidden=mode==="additional";
+  document.getElementById("btn-additional-paid").hidden=mode!=="additional";
+  document.getElementById("pix-after-hint").textContent=mode==="additional"
+    ?"Assim que o Pix do adicional confirmar, a situação do veículo abre no seu relatório."
+    :"Assim que o Pix confirmar, o relatório abre sozinho nesta tela.";
+}
+var VS_ICONS={
+  dados:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="14" r="1" fill="currentColor"/><circle cx="16.5" cy="14" r="1" fill="currentColor"/></svg>',
+  doc:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M14 3v4h4M10 12h5M10 16h5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  renajud:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.1"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.1"/></svg>',
+  gravame:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3.5 20.5h17" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  roubo:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 9.5l6 6M15 9.5l-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  sinistro:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></svg>',
+  leilao:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m13 6 5 5M11.5 4.5l5 5-2.5 2.5-5-5 2.5-2.5ZM8 13l3 3M4 20h9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function vsCard(key,title,item,wide){
+  var chip=item.seal==="bad"?"chip-bad":item.seal==="warn"?"chip-warn":"chip-ok";
+  return '<article class="vs-card '+item.seal+(wide?" wide":"")+'">'+
+    '<div class="vs-card-top"><span class="vs-title"><span class="vs-ic">'+VS_ICONS[key]+'</span>'+esc(title)+'</span>'+
+    '<span class="chip '+chip+'">'+esc(item.sealText)+'</span></div>'+
+    '<p class="vs-main">'+esc(item.main)+'</p>'+
+    '<ul class="vs-lines">'+item.lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul></article>";
+}
+function vehicleSituationHTML(){
+  var v=state.consultVehicle;
+  if(!state.consultUpsell||!v){
+    return '<div class="vs-invite"><span class="chip chip-blue">COMPLETE SEU RELATÓRIO</span>'+
+      '<h3 style="margin-top:12px">Complete seu relatório: situação do veículo por +R$ '+PRICE_UPSELL+'</h3>'+
+      '<p>Este relatório mostra a etapa da procura pelo CPF. Adicionando a situação do carro pela placa, você vê também <b>documento</b> (licenciamento, IPVA e multas), <b>Renajud</b>, <b>gravame e banco</b>, <b>roubo e furto</b>, <b>sinistro</b>, <b>leilão</b> e a <b>FIPE</b> — cada item com selo direto: consta, não consta ou atenção.</p>'+
+      '<div class="offer-plate-row"><div class="pl-input"><label class="f">Placa do veículo</label>'+
+      '<input class="offer-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Placa do veículo"></div>'+
+      '<button class="btn btn-accent" data-add-upsell type="button">Adicionar por +R$ '+PRICE_UPSELL+'</button></div>'+
+      '<p class="hint offer-plate-hint">Informe a placa (ABC1D23 ou ABC1234) e pague só o adicional no Pix — a consulta pelo CPF já está paga.</p></div>';
+  }
+  var known=PLATE_DATA[v.plate];
+  var idn=v.brand?v:CASE_VEHICLE;
+  var sit=(known&&known.situation)||CASE_VEHICLE.situation;
+  var dados={seal:"ok",sealText:"Identificado",
+    main:idn.brand+" "+idn.model+" · "+idn.year,
+    lines:["<b>Cor:</b> "+esc(idn.color)+" · <b>Combustível:</b> "+esc(idn.fuel),
+           "<b>Município/UF:</b> "+esc(idn.city),
+           "<b>Valor FIPE:</b> "+esc(idn.fipe)]};
+  return '<div class="veh-situation"><div class="vs-head"><h3>Situação do veículo</h3>'+
+    '<span class="chip chip-plate">Placa <span class="plate-num">'+esc(v.plate)+'</span></span></div>'+
+    '<p class="vs-sub">Consulta pela placa: documento, restrições e histórico do carro, em linguagem direta.</p>'+
+    '<div class="vs-grid">'+
+    vsCard("dados","Dados do veículo",dados,true)+
+    vsCard("doc","Documento",sit.doc)+
+    vsCard("renajud","Restrição judicial (Renajud)",sit.renajud)+
+    vsCard("gravame","Gravame / financiamento",sit.gravame)+
+    vsCard("roubo","Roubo e furto",sit.roubo)+
+    vsCard("sinistro","Sinistro",sit.sinistro)+
+    vsCard("leilao","Leilão",sit.leilao)+
+    '</div><p class="vs-foot">Situação montada a partir das bases consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p></div>';
+}
+function renderVehicleSituation(){
+  var html=vehicleSituationHTML();
+  document.querySelectorAll(".veh-situation-slot").forEach(function(slot){slot.innerHTML=html});
+}
+function situationText(){
+  var v=state.consultVehicle;
+  if(!state.consultUpsell||!v)return "\nSituação do veículo: não incluída nesta consulta (adicional de R$ "+PRICE_UPSELL+" pela placa: documento, Renajud, gravame, sinistro e leilão).\n";
+  var known=PLATE_DATA[v.plate],idn=v.brand?v:CASE_VEHICLE,sit=(known&&known.situation)||CASE_VEHICLE.situation;
+  function plain(item){return item.main+" ["+item.sealText+"] — "+item.lines.join(" ").replace(/<[^>]+>/g,"")}
+  return "\nSITUAÇÃO DO VEÍCULO · Placa "+v.plate+"\n"+
+    "Dados: "+idn.brand+" "+idn.model+" "+idn.year+" · "+idn.color+" · "+idn.city+" · FIPE "+idn.fipe+"\n"+
+    "Documento: "+plain(sit.doc)+"\n"+
+    "Renajud: "+plain(sit.renajud)+"\n"+
+    "Gravame: "+plain(sit.gravame)+"\n"+
+    "Roubo e furto: "+plain(sit.roubo)+"\n"+
+    "Sinistro: "+plain(sit.sinistro)+"\n"+
+    "Leilão: "+plain(sit.leilao)+"\n";
+}
+document.addEventListener("click",function(e){
+  var add=e.target.closest("[data-add-upsell]");
+  if(!add)return;
+  var slot=add.closest(".veh-situation-slot");
+  var input=slot?slot.querySelector(".offer-plate"):null;
+  var hint=slot?slot.querySelector(".offer-plate-hint"):null;
+  var plate=cleanPlate(input?input.value:"");
+  if(input)input.value=plate;
+  if(!validPlate(plate)){
+    if(input){input.classList.add("err");input.focus()}
+    if(hint){hint.classList.add("error");hint.textContent="Confira a placa: são 7 caracteres, no formato ABC1D23 (Mercosul) ou ABC1234 (antiga)."}
+    return;
+  }
+  setConsultVehicle(plate);
+  state.consultAdditional=true;
+  document.getElementById("consult-upsell-check").checked=true;
+  document.getElementById("consult-plate").value=plate;
+  syncUpsellUI();
+  document.getElementById("pix-plate").innerHTML=' · placa <b class="mono">'+esc(plate)+'</b> (adicional)';
+  setPixMode("additional",plate);
+  setConsultStep(2);
+});
+document.addEventListener("input",function(e){
+  if(e.target.classList&&e.target.classList.contains("offer-plate")){
+    e.target.value=cleanPlate(e.target.value);
+    e.target.classList.remove("err");
+  }
+});
+document.getElementById("btn-additional-paid").addEventListener("click",function(){
+  state.consultUpsell=true;
+  state.consultAdditional=false;
+  showResult(state.lastResultKind);
+  toast("Situação do veículo liberada no seu relatório.");
+});
 document.getElementById("btn-consult-back").addEventListener("click",function(){
-  if(consultStep>1)setConsultStep(consultStep-1);
+  if(consultStep===2&&state.consultAdditional){
+    state.consultAdditional=false;
+    showResult(state.lastResultKind);
+  }
+  else if(consultStep>1)setConsultStep(consultStep-1);
   else showView(state.logged?"app":lastView==="consulta"?"landing":lastView);
 });
 document.getElementById("btn-consult-go").addEventListener("click",function(){
@@ -2448,9 +2709,33 @@ document.getElementById("btn-consult-go").addEventListener("click",function(){
     hint.textContent=d.length<11?"Faltam números: o CPF tem 11 dígitos. Confira e tente de novo.":"Este CPF não parece válido. Confira os números e tente de novo.";
     input.focus();return;
   }
+  state.consultAdditional=false;
+  var plate="";
+  if(upsellChecked()){
+    var plateInput=document.getElementById("consult-plate");
+    plate=cleanPlate(plateInput.value);
+    plateInput.value=plate;
+    if(!validPlate(plate)){
+      plateInput.classList.add("err");
+      var status=document.getElementById("consult-plate-status");
+      status.className="pl-status show notfound";
+      status.innerHTML="<span><b>Informe a placa do veículo</b> para adicionar a situação completa do carro — 7 caracteres, no formato ABC1D23 (Mercosul) ou ABC1234 (antiga). Ou desmarque o adicional para consultar só pelo CPF.</span>";
+      plateInput.focus();return;
+    }
+    if(!state.consultVehicle||state.consultVehicle.plate!==plate)setConsultVehicle(plate);
+    state.consultUpsell=true;
+  }else{
+    state.consultUpsell=false;
+    state.consultVehicle=null;
+  }
   document.getElementById("pix-cpf").textContent=maskedCpf(d);
+  document.getElementById("pix-plate").innerHTML=plate
+    ?' · placa <b class="mono">'+esc(plate)+'</b> (situação do carro inclusa)'
+    :' · sem o adicional do veículo';
+  setPixMode(plate?"full":"base",plate);
   setConsultStep(2);
 });
+syncUpsellUI();
 (function drawQr(){
   ["qr-svg","qr-svg-plan"].forEach(function(id){drawQrInto(document.getElementById(id))});
   function drawQrInto(svg){
@@ -2494,18 +2779,21 @@ document.getElementById("btn-copy").addEventListener("click",function(){
   }else{code.select();document.execCommand("copy");done()}
 });
 function showResult(kind){
+  state.lastResultKind=kind;
   ["found","clear","multi","partial","error"].forEach(function(k){
     document.getElementById("result-"+k).hidden=k!==kind;
   });
   var vc=document.getElementById("consult-vehicle-card"),v=state.consultVehicle;
-  if(v){
+  if(state.consultUpsell&&v){
+    var idn=v.brand?v:CASE_VEHICLE;
     vc.hidden=false;
     document.getElementById("consult-vehicle-plate").textContent=v.plate;
-    document.getElementById("consult-vehicle-title").textContent=v.brand+" "+v.model+" · "+v.year;
-    document.getElementById("consult-vehicle-details").textContent=v.color+" · "+v.fuel+" · "+v.city+" · FIPE "+v.fipe;
+    document.getElementById("consult-vehicle-title").textContent=idn.brand+" "+idn.model+" · "+idn.year;
+    document.getElementById("consult-vehicle-details").textContent=idn.color+" · "+idn.fuel+" · "+idn.city+" · FIPE "+idn.fipe;
   }else{
     vc.hidden=true;
   }
+  renderVehicleSituation();
   setConsultStep(3);
 }
 document.querySelectorAll("[data-result]").forEach(function(b){
@@ -2520,7 +2808,13 @@ document.querySelectorAll("[data-retry-consult]").forEach(function(b){
 document.querySelectorAll("[data-negotiate]").forEach(function(b){
   b.addEventListener("click",openNegotiation);
 });
-document.getElementById("btn-consult-again").addEventListener("click",function(){setConsultStep(1)});
+document.getElementById("btn-consult-again").addEventListener("click",function(){
+  state.consultVehicle=null;state.consultUpsell=false;state.consultAdditional=false;
+  document.getElementById("consult-upsell-check").checked=false;
+  consultLookup.reset();
+  syncUpsellUI();
+  setConsultStep(1);
+});
 function download(name,text){
   var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
@@ -2544,15 +2838,15 @@ document.getElementById("btn-download-report").addEventListener("click",function
     "2026 — Novas tentativas de localização (mandados expedidos e não cumpridos)\n"+
     "07/05/2026 — O banco desistiu do processo (extinção por desistência)\n"+
     "21/05/2026 — Bloqueio Renajud retirado e caso arquivado\n\n"+
-    "Termômetro montado a partir das movimentações publicadas pelo tribunal.");
+    "Termômetro montado a partir das movimentações publicadas pelo tribunal.\n"+situationText());
   toast("Relatório baixado.");
 });
 document.getElementById("btn-download-clear").addEventListener("click",function(){
   download("comprovante-alerta-total.txt",
     "ALERTA TOTAL — COMPROVANTE\n\n"+
     "Consulta avulsa por CPF — Resultado: nenhum processo encontrado. Termômetro de localização: etapa 1 de 5 (nenhum processo encontrado nos tribunais consultados) — nenhum sinal de procura até agora. Sem bloqueio Renajud detectado.\n"+
-    "Cobertura nacional: tribunais estaduais e federais de todo o Brasil, de norte a sul. Busca pelo CPF do titular.\nData: "+new Date().toLocaleDateString("pt-BR")+
-    "");
+    "Cobertura nacional: tribunais estaduais e federais de todo o Brasil, de norte a sul. Busca pelo CPF do titular.\nData: "+new Date().toLocaleDateString("pt-BR")+"\n"+
+    situationText());
   toast("Comprovante baixado.");
 });
 document.getElementById("clear-date").textContent=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
