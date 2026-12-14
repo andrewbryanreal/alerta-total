@@ -434,6 +434,17 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .timeline b{display:block;font-size:16px;margin:2px 0 3px}
 .timeline span.desc{color:var(--muted);font-size:15px;line-height:1.55;display:block}
 .timeline .veh{margin-top:7px}
+.timeline .veh-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.timeline .veh-row .veh{margin-top:0}
+.chip-plate{background:var(--brand);color:#fff;border:2px solid var(--brand);font-size:13.5px;padding:6px 13px}
+.chip-plate .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14.5px;letter-spacing:.08em}
+.plate-filter-wrap{margin:0 0 12px}
+.plate-filter-label{display:block;font-size:14.5px;font-weight:900;color:var(--brand);margin-bottom:8px}
+.plate-filter{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.plate-filter::-webkit-scrollbar{display:none}
+.plate-filter button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px 19px;font-weight:900;font-size:15px;color:var(--muted);min-height:48px;white-space:nowrap}
+.plate-filter button .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:.07em}
+.plate-filter button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.7)}
 .filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
 .filter-row button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:900;font-size:14px;color:var(--muted)}
 .filter-row button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -731,6 +742,10 @@ img,svg{max-width:100%}
   .timeline li{padding-left:34px}
   .timeline b{font-size:16.5px}
   .timeline span.desc{font-size:15.5px}
+  .timeline .veh-row{gap:8px;margin-top:11px}
+  .chip-plate{font-size:14px;padding:7px 14px}
+  .chip-plate .plate-num{font-size:15px}
+  .plate-filter button{min-height:52px;padding:12px 20px;font-size:15.5px}
   .pref-row{gap:14px;padding:18px 0}
   .pref-row b{font-size:16.5px}
   .pref-row span{font-size:15px}
@@ -1106,12 +1121,17 @@ img,svg{max-width:100%}
         <div id="painel-vehicles"></div>
 
         <div class="sec-title"><h2>Últimas atualizações</h2><button class="link-btn" data-tab="alertas" type="button">Ver tudo →</button></div>
+        <div class="plate-filter-wrap">
+          <span class="plate-filter-label" id="painel-plate-filter-label">Filtrar pela placa</span>
+          <div class="plate-filter" id="painel-plate-filter" role="group" aria-labelledby="painel-plate-filter-label"><button data-plate-filter="all" data-plate-scope="painel" aria-pressed="true" type="button">Todas</button><button data-plate-filter="ABC1D23" data-plate-scope="painel" aria-pressed="false" type="button">Placa <span class="plate-num">ABC1D23</span></button></div>
+        </div>
         <div class="card">
-          <ol class="timeline">
-            <li class="good"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição judicial saiu do Detran e o processo foi arquivado. Caso encerrado.</span><span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></li>
-            <li class="good"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão.</span><span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span></li>
-            <li class="hot"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: o oficial voltou a procurar e não localizou o veículo.</span><span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></li>
+          <ol class="timeline" id="painel-updates">
+            <li class="good" data-plate="ABC1D23"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição judicial saiu do Detran e o processo foi arquivado. Caso encerrado.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></span></li>
+            <li class="good" data-plate="ABC1D23"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span></span></li>
+            <li class="hot" data-plate="ABC1D23"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: o oficial voltou a procurar e não localizou o veículo.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
           </ol>
+          <p id="painel-updates-empty" hidden style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma atualização deste carro ainda. Toque em <b>Todas</b> para ver as atualizações de todos os carros.</p>
         </div>
       </section>
 
@@ -1186,15 +1206,19 @@ img,svg{max-width:100%}
           <button data-filter="mov" aria-pressed="false" type="button">Movimentações</button>
           <button data-filter="check" aria-pressed="false" type="button">Verificações</button>
         </div>
+        <div class="plate-filter-wrap">
+          <span class="plate-filter-label" id="history-plate-filter-label">Filtrar pela placa</span>
+          <div class="plate-filter" id="history-plate-filter" role="group" aria-labelledby="history-plate-filter-label"><button data-plate-filter="all" data-plate-scope="history" aria-pressed="true" type="button">Todas</button><button data-plate-filter="ABC1D23" data-plate-scope="history" aria-pressed="false" type="button">Placa <span class="plate-num">ABC1D23</span></button></div>
+        </div>
         <div class="card">
           <ol class="timeline" id="history-list">
-            <li class="good" data-kind="mov"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição judicial foi retirada do Detran e o processo foi arquivado. Caso encerrado — sem oficial procurando e sem bloqueio no veículo.</span><span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></li>
-            <li class="good" data-kind="mov"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão. É o sinal de que a procura acabou.</span><span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span></li>
-            <li class="hot" data-kind="mov"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: em 2026 o oficial voltou a procurar o veículo e, de novo, não localizou.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></li>
-            <li class="hot" data-kind="mov"><span class="pt"></span><span class="when">02/06/2025</span><b>Veículo bloqueado no Detran (Renajud)</b><span class="desc">O juiz mandou bloquear o veículo no Detran (Renajud): ele não transfere nem licencia até resolver — sinal de que o caso esquentou. O selo RENAJUD acendeu no carro.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="chip chip-renajud veh">RENAJUD ATIVO</span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></li>
-            <li class="hot" data-kind="mov"><span class="pt"></span><span class="when">01/04/2025</span><b>Oficial foi ao endereço e não localizou o veículo</b><span class="desc">Mandado não cumprido: o oficial de justiça esteve no endereço e não encontrou o veículo. Termômetro na etapa 4 de 5 — a procura continuava.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></li>
-            <li class="hot" data-kind="mov"><span class="pt"></span><span class="when">10/03/2025</span><b>Juiz autorizou a busca</b><span class="desc">Liminar concedida: o juiz autorizou a busca e apreensão e o mandado foi para a rua, na mão do oficial de justiça. Termômetro na etapa 3 de 5.</span><span class="chip chip-warn veh">Veículo financiado · Aymoré CFI</span></li>
-            <li data-kind="mov"><span class="pt"></span><span class="when">26/02/2025</span><b>O banco entrou com o processo</b><span class="desc">Distribuição da Busca e Apreensão em Alienação Fiduciária no TJGO, comarca de Anápolis/GO (1ª instância). Banco autor: Aymoré CFI · valor da causa: R$ 126.608,32. Termômetro na etapa 2 de 5.</span><span class="chip chip-warn veh">Veículo financiado · Aymoré CFI</span></li>
+            <li class="good" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição judicial foi retirada do Detran e o processo foi arquivado. Caso encerrado — sem oficial procurando e sem bloqueio no veículo.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></span></li>
+            <li class="good" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão. É o sinal de que a procura acabou.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">Veículo financiado · Aymoré CFI</span></span></li>
+            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: em 2026 o oficial voltou a procurar o veículo e, de novo, não localizou.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
+            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">02/06/2025</span><b>Veículo bloqueado no Detran (Renajud)</b><span class="desc">O juiz mandou bloquear o veículo no Detran (Renajud): ele não transfere nem licencia até resolver — sinal de que o caso esquentou. O selo RENAJUD acendeu no carro.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-renajud veh">RENAJUD ATIVO</span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
+            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">01/04/2025</span><b>Oficial foi ao endereço e não localizou o veículo</b><span class="desc">Mandado não cumprido: o oficial de justiça esteve no endereço e não encontrou o veículo. Termômetro na etapa 4 de 5 — a procura continuava.</span><span class="act">Na época, era hora de agir: acelerar a quitação.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-bad veh">Veículo financiado · Aymoré CFI</span></span></li>
+            <li class="hot" data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">10/03/2025</span><b>Juiz autorizou a busca</b><span class="desc">Liminar concedida: o juiz autorizou a busca e apreensão e o mandado foi para a rua, na mão do oficial de justiça. Termômetro na etapa 3 de 5.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-warn veh">Veículo financiado · Aymoré CFI</span></span></li>
+            <li data-kind="mov" data-plate="ABC1D23"><span class="pt"></span><span class="when">26/02/2025</span><b>O banco entrou com o processo</b><span class="desc">Distribuição da Busca e Apreensão em Alienação Fiduciária no TJGO, comarca de Anápolis/GO (1ª instância). Banco autor: Aymoré CFI · valor da causa: R$ 126.608,32. Termômetro na etapa 2 de 5.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-warn veh">Veículo financiado · Aymoré CFI</span></span></li>
           </ol>
           <p id="history-empty" hidden style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma verificação avulsa neste caso — o histórico dele é só de movimentações do processo. Toque em <b>Tudo</b> para ver a linha do tempo completa.</p>
         </div>
@@ -1465,7 +1489,7 @@ img,svg{max-width:100%}
         <div class="paid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Pagamento confirmado · varredura concluída</div>
         <article class="vehicle">
           <div class="vehicle-top">
-            <div class="plate"><div class="band">BRASIL</div><div class="num">—</div></div>
+            <div class="plate"><div class="band">BRASIL</div><div class="num">ABC1D23</div></div>
             <div class="vehicle-info"><h3>Veículo financiado</h3><p><b style="color:var(--brand)">Caso encerrado</b> · Busca e Apreensão em Alienação Fiduciária · Financeira: Aymoré CFI</p></div>
             <div class="vehicle-chips"><span class="chip chip-ok">● Caso encerrado</span><span class="renajud-seal off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>RENAJUD RETIRADO</span></div>
           </div>
@@ -1492,13 +1516,13 @@ img,svg{max-width:100%}
         <div class="card" style="margin-bottom:16px">
           <h3 style="margin:0 0 18px;font-size:18px">Linha do tempo do caso, em linguagem simples</h3>
           <ol class="timeline">
-            <li><span class="pt"></span><span class="when">26/02/2025</span><b>O banco entrou com o processo</b><span class="desc">Distribuição da busca e apreensão no TJGO, comarca de Anápolis/GO. A partir daqui, o termômetro sai do verde.</span></li>
-            <li class="hot"><span class="pt"></span><span class="when">10/03/2025</span><b>Juiz autorizou a busca</b><span class="desc">Liminar concedida: o mandado vai para a rua e o oficial de justiça passa a procurar o veículo.</span></li>
-            <li class="hot"><span class="pt"></span><span class="when">01/04/2025</span><b>Oficial foi ao endereço e não localizou o veículo</b><span class="desc">Mandado não cumprido: ele esteve no endereço, não achou o carro — mas a procura continuava.</span></li>
-            <li class="hot"><span class="pt"></span><span class="when">02/06/2025</span><b>Veículo bloqueado no Detran (Renajud)</b><span class="desc">Restrição judicial ativa: o veículo não transfere nem licencia até resolver.</span><span class="chip chip-renajud veh">RENAJUD ATIVO</span></li>
-            <li class="hot"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: novas procuras, veículo de novo não localizado.</span></li>
-            <li class="good"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão.</span></li>
-            <li class="good"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição saiu do Detran e o processo foi arquivado. Caso encerrado.</span><span class="chip chip-ok veh">RENAJUD RETIRADO</span></li>
+            <li><span class="pt"></span><span class="when">26/02/2025</span><b>O banco entrou com o processo</b><span class="desc">Distribuição da busca e apreensão no TJGO, comarca de Anápolis/GO. A partir daqui, o termômetro sai do verde.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
+            <li class="hot"><span class="pt"></span><span class="when">10/03/2025</span><b>Juiz autorizou a busca</b><span class="desc">Liminar concedida: o mandado vai para a rua e o oficial de justiça passa a procurar o veículo.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
+            <li class="hot"><span class="pt"></span><span class="when">01/04/2025</span><b>Oficial foi ao endereço e não localizou o veículo</b><span class="desc">Mandado não cumprido: ele esteve no endereço, não achou o carro — mas a procura continuava.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
+            <li class="hot"><span class="pt"></span><span class="when">02/06/2025</span><b>Veículo bloqueado no Detran (Renajud)</b><span class="desc">Restrição judicial ativa: o veículo não transfere nem licencia até resolver.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-renajud veh">RENAJUD ATIVO</span></span></li>
+            <li class="hot"><span class="pt"></span><span class="when">2026</span><b>Novas tentativas de localização</b><span class="desc">Mandados expedidos e não cumpridos: novas procuras, veículo de novo não localizado.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
+            <li class="good"><span class="pt"></span><span class="when">07/05/2026</span><b>O banco desistiu do processo</b><span class="desc">Extinção por desistência: a Aymoré CFI desistiu da busca e apreensão.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span></span></li>
+            <li class="good"><span class="pt"></span><span class="when">21/05/2026</span><b>Bloqueio Renajud retirado e caso arquivado</b><span class="desc">A restrição saiu do Detran e o processo foi arquivado. Caso encerrado.</span><span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">ABC1D23</span></span> <span class="chip chip-ok veh">RENAJUD RETIRADO</span></span></li>
           </ol>
         </div>
         <div class="card" style="margin-bottom:16px;background:var(--brand);border-color:var(--brand);color:#fff">
@@ -1699,7 +1723,7 @@ var state={
   cancelled:false,
   consultVehicle:null,
   vehicles:[
-    {plate:"—",model:"Veículo financiado",details:"Anápolis/GO · 1ª instância",detailsLabel:"Comarca · Instância",fipe:"R$ 126.608,32",fipeLabel:"Valor da causa",bank:"Aymoré CFI",bankLabel:"Banco autor",cpf:"Não exibido",stage:"Caso encerrado",status:"ok",closed:true,level:3,statusText:"Caso encerrado — arquivado",situation:"Busca e Apreensão em Alienação Fiduciária no TJGO. O banco desistiu, o bloqueio Renajud foi retirado e o processo foi arquivado",thermoNote:"A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). No fim, <b>o banco desistiu</b> — o bloqueio foi retirado e o caso foi arquivado em 21/05/2026.",renajud:"removed",renajudDate:"02/06/2025",renajudRemovedDate:"21/05/2026",last:"21/05/2026",next:"—",paused:false}
+    {plate:"ABC1D23",model:"Veículo financiado",details:"Anápolis/GO · 1ª instância",detailsLabel:"Comarca · Instância",fipe:"R$ 126.608,32",fipeLabel:"Valor da causa",bank:"Aymoré CFI",bankLabel:"Banco autor",cpf:"Não exibido",stage:"Caso encerrado",status:"ok",closed:true,level:3,statusText:"Caso encerrado — arquivado",situation:"Busca e Apreensão em Alienação Fiduciária no TJGO. O banco desistiu, o bloqueio Renajud foi retirado e o processo foi arquivado",thermoNote:"A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). No fim, <b>o banco desistiu</b> — o bloqueio foi retirado e o caso foi arquivado em 21/05/2026.",renajud:"removed",renajudDate:"02/06/2025",renajudRemovedDate:"21/05/2026",last:"21/05/2026",next:"—",paused:false}
   ]
 };
 var toastEl=document.getElementById("toast"),toastT=null;
@@ -2040,7 +2064,7 @@ function renderVehicles(){
   var empty='<div class="slot-free" style="margin-bottom:14px"><h3>Nenhum carro na carteira ainda</h3><p>Comprou um carro financiado? Adicione ele aqui e a vigilância dos sinais de localização começa na primeira verificação, até a quitação sair.</p></div>';
   document.getElementById("garage-list").innerHTML=state.vehicles.length?state.vehicles.map(function(v,i){return vehicleCard(v,i,false)}).join(""):empty;
   document.getElementById("painel-vehicles").innerHTML=state.vehicles.length?state.vehicles.map(function(v,i){return vehicleCard(v,i,true)}).join(""):empty;
-  refreshPlanUI();
+  refreshPlanUI();renderPlateFilters();
 }
 document.addEventListener("click",function(e){
   var rt=e.target.closest("[data-renajud-toggle]");
@@ -2330,18 +2354,67 @@ document.getElementById("btn-help-2").addEventListener("click",openNegotiation);
 document.getElementById("btn-invoices").addEventListener("click",openInvoices);
 document.getElementById("btn-cancel-plan").addEventListener("click",openCancel);
 
-/* ---------- alertas: filtro e preferências ---------- */
+/* ---------- alertas: filtro por placa, filtro de tipo e preferências ---------- */
+var plateFilter={painel:"all",history:"all"};
+var historyKind="all";
+function plateFilterLabel(v){
+  var num='<span class="plate-num">'+esc(v.plate)+"</span>";
+  return v.nickname?esc(v.nickname)+" · "+num:"Placa "+num;
+}
+function renderPlateFilters(){
+  ["painel","history"].forEach(function(scope){
+    var box=document.getElementById(scope==="painel"?"painel-plate-filter":"history-plate-filter");
+    if(!box)return;
+    var cars=state.vehicles.filter(function(v){return v.plate&&v.plate!=="—"});
+    if(plateFilter[scope]!=="all"&&!cars.some(function(v){return v.plate===plateFilter[scope]}))plateFilter[scope]="all";
+    box.innerHTML='<button data-plate-filter="all" data-plate-scope="'+scope+'" aria-pressed="'+(plateFilter[scope]==="all")+'" type="button">Todas</button>'+
+      cars.map(function(v){
+        return '<button data-plate-filter="'+esc(v.plate)+'" data-plate-scope="'+scope+'" aria-pressed="'+(plateFilter[scope]===v.plate)+'" type="button">'+plateFilterLabel(v)+"</button>";
+      }).join("");
+  });
+  applyPainelPlateFilter();
+  applyHistoryFilters();
+}
+function applyPainelPlateFilter(){
+  var sel=plateFilter.painel,visible=0;
+  document.querySelectorAll("#painel-updates li").forEach(function(li){
+    var show=(sel==="all"||li.dataset.plate===sel);
+    li.style.display=show?"":"none";
+    if(show)visible++;
+  });
+  var empty=document.getElementById("painel-updates-empty");
+  if(empty)empty.hidden=visible>0;
+}
+function applyHistoryFilters(){
+  var sel=plateFilter.history,visible=0,plateVisible=0;
+  document.querySelectorAll("#history-list li").forEach(function(li){
+    var plateOk=(sel==="all"||li.dataset.plate===sel);
+    if(plateOk)plateVisible++;
+    var show=plateOk&&(historyKind==="all"||li.dataset.kind===historyKind);
+    li.style.display=show?"":"none";
+    if(show)visible++;
+  });
+  var empty=document.getElementById("history-empty");
+  if(empty){
+    empty.hidden=visible>0;
+    if(visible===0){
+      empty.innerHTML=(sel!=="all"&&plateVisible===0)
+        ?"Nenhuma atualização deste carro ainda. Toque em <b>Todas</b> para ver as atualizações de todos os carros."
+        :"Nenhuma verificação avulsa neste caso — o histórico dele é só de movimentações do processo. Toque em <b>Tudo</b> para ver a linha do tempo completa.";
+    }
+  }
+}
+document.addEventListener("click",function(e){
+  var pf=e.target.closest("[data-plate-filter]");
+  if(!pf)return;
+  plateFilter[pf.dataset.plateScope]=pf.dataset.plateFilter;
+  renderPlateFilters();
+});
 document.querySelectorAll("[data-filter]").forEach(function(b){
   b.addEventListener("click",function(){
     document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-    var f=b.dataset.filter;
-    var visible=0;
-    document.querySelectorAll("#history-list li").forEach(function(li){
-      var show=(f==="all"||li.dataset.kind===f);
-      li.style.display=show?"":"none";
-      if(show)visible++;
-    });
-    document.getElementById("history-empty").hidden=visible>0;
+    historyKind=b.dataset.filter;
+    applyHistoryFilters();
   });
 });
 document.querySelectorAll(".switch").forEach(function(sw){
