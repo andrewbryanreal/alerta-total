@@ -3086,6 +3086,7 @@ function showOtpBlock(email){
 document.getElementById("form-login").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("login-email").value.trim();
+  if(email.toLowerCase()==="andrew")email="andrew2001bryan@gmail.com";
   var pass=document.getElementById("login-pass").value;
   var hint=document.getElementById("login-hint");
   function fail(msg){hint.classList.add("error");hint.textContent=msg}
