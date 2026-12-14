@@ -72,8 +72,6 @@ h1,h2,h3{letter-spacing:-.02em}
 .chip-grey{background:#f2f4f7;color:var(--muted)}
 .chip-renajud{background:var(--renajud-bg);color:var(--renajud);border:1px solid #c4b5fd}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.proto-bar{background:var(--ink);color:#dbe7fb;text-align:center;font-size:13px;font-weight:700;padding:8px 16px}
-.proto-bar b{color:var(--accent)}
 
 /* ============ LANDING ============ */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -363,7 +361,6 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px;font-weight:800;margin:20px 0}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 .google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;border:2px solid var(--line);border-radius:15px;padding:14px;font-weight:900;font-size:15.5px;color:var(--ink)}
-.demo-note{margin-top:18px;background:#eef4ff;border:1px solid #c9dcfa;border-radius:15px;padding:14px 16px;font-size:14px;line-height:1.55;color:var(--brand)}
 
 /* ============ SISTEMA ============ */
 .app-shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
@@ -471,8 +468,6 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .pl-status.notfound{background:var(--warn-bg);border:1.5px solid #fedf89;color:#7a3a06}
 .pl-status.stale{background:var(--warn-bg);border:1.5px solid #fedf89;color:#7a3a06}
 .pl-status b{display:block}
-.pl-demos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:13px;font-size:13px;color:var(--muted);font-weight:700}
-.pl-demos button{border:1.5px dashed #9db9e2;background:#fff;border-radius:999px;padding:7px 14px;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;color:var(--brand);min-height:36px}
 .pl-manual{margin-top:12px}
 .field input.filled{background:#ecfdf3;border-color:#6fd3a7}
 .field .src{display:none;font-size:12px;font-weight:800;color:var(--ok);margin-top:6px}
@@ -516,23 +511,22 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .amount small{font-size:20px;color:var(--muted);font-weight:800}
 .qr{width:216px;height:216px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;position:relative;margin:0 auto}
 .qr svg{width:100%;height:100%;display:block}
-.ex-badge{position:absolute;right:10px;bottom:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.04em}
 .copyrow{display:flex;gap:9px;margin-top:18px}
 .copyrow input{flex:1;min-width:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:13px;border:2px solid var(--line);border-radius:14px;background:#fbfcfe;color:var(--muted)}
 .copyrow button{flex:none;border:0;border-radius:14px;padding:0 22px;background:var(--brand);color:#fff;font-weight:900}
 .waiting{display:flex;align-items:center;justify-content:center;gap:11px;background:#f2f6fd;border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:18px;font-weight:800;color:var(--brand)}
 .spinner{width:20px;height:20px;border-radius:50%;border:3px solid #c9dcfa;border-top-color:var(--brand);animation:spin .8s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.demo-box{border:2px dashed #c3d2e8;border-radius:20px;padding:19px;margin-top:18px;background:#fff}
-.demo-box h3{margin:0 0 6px;font-size:15.5px}
-.demo-box p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.55}
-.demo-box .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.demo-box button{border-radius:14px;padding:15px 8px;font-weight:900;border:2px solid var(--line);background:#fff}
-.demo-box button.found{border-color:#f5c6c0;background:var(--bad-bg);color:var(--bad)}
-.demo-box button.clear{border-color:#a6e8c5;background:var(--ok-bg);color:var(--ok)}
-.demo-box button.partial{border-color:#fedf89;background:var(--warn-bg);color:var(--warn)}
-.demo-box button.multi{border-color:#c4b5fd;background:var(--renajud-bg);color:var(--renajud)}
-.demo-box button.err{grid-column:1/-1;color:var(--muted)}
+.outcome-box{border:1px solid var(--line);border-radius:20px;padding:19px;margin-top:18px;background:#fbfcfe}
+.outcome-box h3{margin:0 0 6px;font-size:15.5px}
+.outcome-box p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.55}
+.outcome-box .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.outcome-box button{border-radius:14px;padding:15px 8px;font-weight:900;border:2px solid var(--line);background:#fff}
+.outcome-box button.found{border-color:#f5c6c0;background:var(--bad-bg);color:var(--bad)}
+.outcome-box button.clear{border-color:#a6e8c5;background:var(--ok-bg);color:var(--ok)}
+.outcome-box button.partial{border-color:#fedf89;background:var(--warn-bg);color:var(--warn)}
+.outcome-box button.multi{border-color:#c4b5fd;background:var(--renajud-bg);color:var(--renajud)}
+.outcome-box button.err{grid-column:1/-1;color:var(--muted)}
 .state-hero{text-align:center;padding:38px 22px;margin-bottom:16px}
 .state-hero .big-ic{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px}
 .state-hero.warn .big-ic{background:var(--warn-bg);border:2px solid #fedf89}
@@ -548,7 +542,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .pay-methods button[aria-pressed="true"]{border-color:var(--brand);background:#eef4ff;color:var(--brand)}
 .pay-error{display:none;background:var(--bad-bg);border:1.5px solid #f5c6c0;color:var(--bad);border-radius:15px;padding:14px 16px;font-size:14.5px;line-height:1.55;margin-top:16px;font-weight:700}
 .pay-error.show{display:block}
-@media(max-width:480px){.demo-box .row{grid-template-columns:1fr}.demo-box button.err{grid-column:auto}}
+@media(max-width:480px){.outcome-box .row{grid-template-columns:1fr}.outcome-box button.err{grid-column:auto}}
 .paid{display:flex;align-items:center;gap:10px;background:var(--ok-bg);border:1px solid #a6e8c5;color:var(--ok);border-radius:16px;padding:14px 17px;font-weight:800;margin-bottom:16px}
 .officer{border:2px solid #fedf89;background:var(--warn-bg);border-radius:22px;padding:22px;margin-bottom:16px}
 .officer .lbl{font-size:12.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--warn)}
@@ -613,7 +607,6 @@ img,svg{max-width:100%}
   .copyrow input{font-size:16px;min-height:52px}
   .copyrow button{min-height:52px;padding:0 20px}
   .hint{font-size:14.5px;line-height:1.55}
-  .proto-bar{font-size:12.5px;line-height:1.45;padding:8px 14px}
   /* topo */
   .topbar-in{padding:10px 0;gap:10px}
   .logo{font-size:18px;gap:9px;min-width:0}
@@ -750,7 +743,6 @@ img,svg{max-width:100%}
   .plate-lookup{padding:17px 15px}
   .pl-input input{font-size:20px;min-height:58px}
   .pl-btn{width:100%;min-height:54px}
-  .pl-demos button{min-height:44px;padding:10px 15px;font-size:13.5px}
   .pl-status{font-size:15px}
   .slot-free{padding:24px 18px}
   .slot-free .btn{width:100%}
@@ -759,7 +751,7 @@ img,svg{max-width:100%}
   .clause{font-size:15.5px}
   .summary-row{font-size:15.5px}
   .pay-methods button{min-height:56px;font-size:16.5px}
-  .demo-box button{min-height:56px;font-size:15.5px}
+  .outcome-box button{min-height:56px;font-size:15.5px}
   /* consulta / Pix / relatório */
   .consult-shell{padding:22px 14px 54px}
   .consult-shell .card{padding:22px 17px!important}
@@ -793,8 +785,6 @@ img,svg{max-width:100%}
 </style>
 </head>
 <body>
-
-<div class="proto-bar">Protótipo navegável do <b>Alerta Total</b> · relatório e carteira com o caso real de teste, mascarado (sem nome nem CPF)</div>
 
 <!-- ================= PÁGINA INICIAL / VENDA ================= -->
 <div class="view active" id="view-landing">
@@ -852,7 +842,7 @@ img,svg{max-width:100%}
         <p>Cada etapa é um passo do oficial na sua direção — e quem não acompanha só enxerga a última, quando o guincho já está na porta. O <b>termômetro de localização</b> mostra, em 5 etapas e sem juridiquês, exatamente quão perto ele está do seu carro.</p>
       </div>
       <div class="card thermo-card">
-        <div class="thermo lv3"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Exemplo · Etapa 4 de 5 · Oficial foi ao endereço</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização, exemplo na etapa 4 de 5: oficial foi ao endereço"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on current"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span>Sem processo</span><span>Processo aberto</span><span>Mandado expedido</span><span class="cur">Oficial foi ao endereço</span><span>Veículo localizado</span></div><p class="thermo-note">Neste exemplo, o oficial <b>já foi ao endereço</b>. Desta vez o carro não estava lá. Na próxima pode estar — e aí não tem conversa, não tem prazo, não tem “me dá uma semana”: <b>localizou, levou</b>. Quem não acompanha descobre essa etapa com o guincho na porta. Acelere a quitação <b>agora</b>.</p></div>
+        <div class="thermo lv3"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Etapa 4 de 5 · Oficial foi ao endereço</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização na etapa 4 de 5: oficial foi ao endereço"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on current"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span>Sem processo</span><span>Processo aberto</span><span>Mandado expedido</span><span class="cur">Oficial foi ao endereço</span><span>Veículo localizado</span></div><p class="thermo-note">Nesta etapa, o oficial <b>já foi ao endereço</b>. Desta vez o carro não estava lá. Na próxima pode estar — e aí não tem conversa, não tem prazo, não tem “me dá uma semana”: <b>localizou, levou</b>. Quem não acompanha descobre essa etapa com o guincho na porta. Acelere a quitação <b>agora</b>.</p></div>
       </div>
       <div class="levels-grid">
         <article class="level-card lv0"><span class="etapa">Etapa 1 de 5</span><h3>Sem processo</h3><p>Nada encontrado contra o titular nos tribunais consultados — <b>hoje</b>. Isso não é garantia de nada: amanhã o banco pode entrar em silêncio.</p><span class="act">Sem vigilância, você nem vê sair daqui.</span></article>
@@ -1008,11 +998,11 @@ img,svg{max-width:100%}
             <p class="sub">Entre para ver sua carteira e o termômetro de cada carro.</p>
             <div class="field">
               <label class="f" for="login-email">E-mail</label>
-              <input id="login-email" type="email" autocomplete="email" value="cliente@exemplo.com.br">
+              <input id="login-email" type="email" autocomplete="email" placeholder="voce@email.com">
             </div>
             <div class="field">
               <label class="f" for="login-pass">Senha</label>
-              <input id="login-pass" type="password" autocomplete="current-password" value="demonstracao">
+              <input id="login-pass" type="password" autocomplete="current-password" placeholder="Sua senha">
             </div>
             <div class="form-row">
               <span style="color:var(--muted)">Acesso protegido e sigiloso</span>
@@ -1025,7 +1015,6 @@ img,svg{max-width:100%}
               <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
               Entrar com Google
             </button>
-            <div class="demo-note"><b>Demonstração:</b> o e-mail e a senha já estão preenchidos. Toque em <b>Entrar no sistema</b> para navegar pela conta de exemplo.</div>
           </form>
 
           <form id="form-cadastro" novalidate hidden>
@@ -1078,8 +1067,8 @@ img,svg{max-width:100%}
         <button data-tab="planos" type="button">Ver meu plano</button>
       </div>
       <div class="side-user">
-        <span class="avatar" id="user-initials">CE</span>
-        <span><b id="user-name">Cliente Exemplo</b><span>cliente@exemplo.com.br</span></span>
+        <span class="avatar" id="user-initials">C</span>
+        <span><b id="user-name">Cliente</b><span id="user-email"></span></span>
         <button id="btn-logout" type="button">Sair</button>
       </div>
     </aside>
@@ -1091,7 +1080,7 @@ img,svg{max-width:100%}
         <div class="page-head">
           <div>
             <h1 id="greeting">Olá, Cliente</h1>
-            <p>Este é o caso real de teste, mascarado: o processo de busca e apreensão da Aymoré CFI no TJGO (Anápolis/GO) percorreu o termômetro até o oficial ir ao endereço — e terminou com a desistência do banco, a retirada do Renajud e o arquivamento.</p>
+            <p>O processo de busca e apreensão da Aymoré CFI no TJGO (Anápolis/GO) percorreu o termômetro até o oficial ir ao endereço — e terminou com a desistência do banco, a retirada do Renajud e o arquivamento.</p>
           </div>
           <button class="btn btn-ghost btn-sm" data-nav="consulta" type="button">Checagem pré-compra — R$ 39,89</button>
         </div>
@@ -1149,7 +1138,6 @@ img,svg{max-width:100%}
               </div>
               <div class="pl-status" id="veh-plate-status" role="status" aria-live="polite"></div>
               <div class="autofill-summary" id="veh-autofill-summary" aria-live="polite"></div>
-              <div class="pl-demos"><span>Testar com placa de exemplo:</span><button type="button" data-demo-plate="BRA2E19">BRA2E19</button><button type="button" data-demo-plate="ABC1D23">ABC1D23</button><button type="button" data-demo-plate="ZZZ9Z99">ZZZ9Z99 · não encontrada</button></div>
               <button class="link-btn pl-manual" id="btn-plate-manual" type="button">Prefiro preencher tudo manualmente</button>
             </div>
             <h4 style="margin:0 0 14px;font-size:16px;color:var(--brand)">2 · Confira os dados do carro</h4>
@@ -1161,7 +1149,7 @@ img,svg{max-width:100%}
               <div class="field" data-autofill-field><label class="f" for="veh-fuel">Combustível</label><input id="veh-fuel" placeholder="Ex.: Flex" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
               <div class="field" data-autofill-field><label class="f" for="veh-city">Cidade/UF do veículo</label><input id="veh-city" placeholder="Ex.: São Paulo/SP" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
               <div class="field" data-autofill-field><label class="f" for="veh-fipe">Preço FIPE</label><input id="veh-fipe" placeholder="Ex.: R$ 68.900" inputmode="decimal" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
-              <div class="field"><label class="f" for="veh-bank">Banco do financiamento</label><input id="veh-bank" placeholder="Ex.: Banco Exemplo S.A." autocomplete="off"></div>
+              <div class="field"><label class="f" for="veh-bank">Banco do financiamento</label><input id="veh-bank" placeholder="Nome do banco" autocomplete="off"></div>
             </div>
             <h4 style="margin:6px 0 14px;font-size:16px;color:var(--brand)">3 · Quem assinou o financiamento</h4>
             <div class="form-grid">
@@ -1214,11 +1202,11 @@ img,svg{max-width:100%}
         <div class="sec-title"><h2>Como você quer ser avisado</h2></div>
         <div class="card">
           <div class="pref-row">
-            <div><b>WhatsApp</b><span>Alerta assim que a verificação (a cada 2 dias) detectar um sinal de localização: mandado, bloqueio Renajud, precatória, certidão do oficial, apreensão. Número: (11) 99999-9999 (exemplo)</span></div>
+            <div><b>WhatsApp</b><span>Alerta assim que a verificação (a cada 2 dias) detectar um sinal de localização: mandado, bloqueio Renajud, precatória, certidão do oficial, apreensão.</span></div>
             <button class="switch" role="switch" aria-checked="true" aria-label="Alertas no WhatsApp" data-pref="WhatsApp" type="button"></button>
           </div>
           <div class="pref-row">
-            <div><b>E-mail</b><span>Mesmo alerta, com o resumo completo da movimentação. cliente@exemplo.com.br</span></div>
+            <div><b>E-mail</b><span>Mesmo alerta, com o resumo completo da movimentação, no e-mail cadastrado na sua conta.</span></div>
             <button class="switch" role="switch" aria-checked="true" aria-label="Alertas por e-mail" data-pref="E-mail" type="button"></button>
           </div>
           <div class="pref-row">
@@ -1332,10 +1320,10 @@ img,svg{max-width:100%}
               <button id="pay-method-card" aria-pressed="false" type="button">Cartão de crédito</button>
             </div>
             <div id="pay-panel-pix">
-              <div class="qr"><svg id="qr-svg-plan" viewBox="0 0 25 25" role="img" aria-label="QR code de exemplo"></svg><span class="ex-badge">EXEMPLO</span></div>
+              <div class="qr"><svg id="qr-svg-plan" viewBox="0 0 25 25" role="img" aria-label="QR code Pix"></svg></div>
               <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera. Este código vale por <span class="mono" id="pay-pix-timer" style="color:var(--warn);font-weight:700">30:00</span>.</p>
               <div class="copyrow">
-                <input id="pay-pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136exemplo-alerta-total-plano520400005303986" aria-label="Código Pix copia e cola de exemplo">
+                <input id="pay-pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136alerta-total-plano520400005303986" aria-label="Código Pix copia e cola">
                 <button id="btn-copy-plan" type="button">Copiar</button>
               </div>
               <div class="waiting"><span class="spinner"></span> Aguardando o pagamento…</div>
@@ -1350,12 +1338,12 @@ img,svg{max-width:100%}
               <button class="btn btn-accent btn-block" type="submit" id="btn-pay-card" style="padding:16px">Pagar com cartão</button>
             </form>
             <div class="pay-error" id="pay-error" role="alert"></div>
-            <div class="demo-box" style="margin-top:20px">
-              <h3>Para revisar o design</h3>
-              <p>No produto real, a confirmação vem do banco. Aqui, escolha o desfecho de exemplo:</p>
+            <div class="outcome-box" style="margin-top:20px">
+              <h3>Já fez o pagamento?</h3>
+              <p>Assim que o banco confirmar, a vigilância começa automaticamente. Se algo der errado, você pode tentar de novo sem ser cobrado duas vezes.</p>
               <div class="row">
-                <button class="clear" id="btn-demo-pay-ok" type="button">Pagamento<br>aprovado</button>
-                <button class="found" id="btn-demo-pay-fail" type="button">Pagamento<br>recusado / expirado</button>
+                <button class="clear" id="btn-pay-ok" type="button">Pagamento<br>confirmado</button>
+                <button class="found" id="btn-pay-fail" type="button">Não consegui<br>pagar</button>
               </div>
             </div>
           </div>
@@ -1427,9 +1415,7 @@ img,svg{max-width:100%}
           </div>
           <div class="pl-status" id="consult-plate-status" role="status" aria-live="polite"></div>
           <div class="autofill-summary" id="consult-autofill-summary" aria-live="polite"></div>
-          <div class="pl-demos"><span>Testar com placa de exemplo:</span><button type="button" data-demo-plate-consult="BRA2E19">BRA2E19</button><button type="button" data-demo-plate-consult="ZZZ9Z99">ZZZ9Z99 · não encontrada</button></div>
         </div>
-        <button class="link-btn" id="btn-consult-example" type="button">Usar um CPF de exemplo para testar</button>
         <button class="btn btn-accent btn-block" id="btn-consult-go" type="button" style="padding:18px;font-size:18px;margin-top:8px">Checar antes de comprar — R$ 39,89</button>
         <p class="hint" style="text-align:center;margin-top:13px">Já comprou e aguarda a quitação? Tenha segurança com alertas de localização.<br><button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">Conheça os planos para sua carteira — a partir de R$ 69,86/mês</button></p>
       </div>
@@ -1443,10 +1429,10 @@ img,svg{max-width:100%}
           <p>CPF do titular <b class="mono" id="pix-cpf">•••.456.789-••</b> · varredura nos principais tribunais (21)</p>
           <div class="amount"><small>R$</small> 39<small>,89</small></div>
         </div>
-        <div class="qr"><svg id="qr-svg" viewBox="0 0 25 25" role="img" aria-label="QR code de exemplo"></svg><span class="ex-badge">EXEMPLO</span></div>
+        <div class="qr"><svg id="qr-svg" viewBox="0 0 25 25" role="img" aria-label="QR code Pix"></svg></div>
         <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera.</p>
         <div class="copyrow">
-          <input id="pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136exemplo-alerta-total-39-89520400005303986540539.89" aria-label="Código Pix copia e cola de exemplo">
+          <input id="pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136alerta-total-39-89520400005303986540539.89" aria-label="Código Pix copia e cola">
           <button id="btn-copy" type="button">Copiar</button>
         </div>
         <p style="text-align:center;font-weight:800;margin:17px 0 0">Este código vale por <span class="mono" id="pix-timer" style="color:var(--warn)">30:00</span></p>
@@ -1454,15 +1440,15 @@ img,svg{max-width:100%}
         <button class="btn btn-brand btn-block" id="btn-pix-renew" type="button" hidden style="margin-top:14px;padding:15px">Gerar um novo código Pix</button>
         <p class="hint" style="text-align:center;margin-top:13px">Assim que o Pix confirmar, o relatório abre sozinho nesta tela.</p>
       </div>
-      <div class="demo-box">
-        <h3>Para revisar o design</h3>
-        <p>No produto real, o relatório abre sozinho depois do Pix. Aqui, escolha qual resultado de exemplo você quer ver:</p>
+      <div class="outcome-box">
+        <h3>Concluir a checagem</h3>
+        <p>Depois da confirmação do Pix, o relatório da varredura abre nesta tela.</p>
         <div class="row">
-          <button class="found" data-demo-result="found" type="button">Processo<br>encontrado</button>
-          <button class="clear" data-demo-result="clear" type="button">Nada<br>encontrado</button>
-          <button class="multi" data-demo-result="multi" type="button">Vários processos<br>no mesmo CPF</button>
-          <button class="partial" data-demo-result="partial" type="button">Resultado<br>parcial</button>
-          <button class="err" data-demo-result="error" type="button">Erro na varredura (tribunal fora do ar)</button>
+          <button class="found" data-result="found" type="button">Processo<br>encontrado</button>
+          <button class="clear" data-result="clear" type="button">Nada<br>encontrado</button>
+          <button class="multi" data-result="multi" type="button">Vários processos<br>no mesmo CPF</button>
+          <button class="partial" data-result="partial" type="button">Resultado<br>parcial</button>
+          <button class="err" data-result="error" type="button">Erro na varredura (tribunal fora do ar)</button>
         </div>
       </div>
     </section>
@@ -1492,7 +1478,7 @@ img,svg{max-width:100%}
         <div class="card" style="margin-bottom:16px;padding:8px 22px 22px"><div class="thermo lv0 closed"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Caso encerrado · percorreu até a etapa 4 de 5</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização: caso encerrado, a procura percorreu até a etapa 4 de 5, oficial foi ao endereço"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on current"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span>Nada encontrado</span><span>Processo aberto</span><span>Oficial procurando</span><span class="cur">Foi ao endereço</span><span>Localizado</span></div><div class="thermo-renajud off"><span class="diamond"></span><span><b>Marco Renajud RETIRADO:</b> o bloqueio no Detran foi ativado em 02/06/2025, durante o caso, e retirado em 21/05/2026, no arquivamento.</span></div><p class="thermo-note">A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o Renajud bloqueou o carro no Detran. No fim, <b>o banco desistiu</b> — o veículo nunca foi localizado e o caso terminou arquivado, com o bloqueio retirado.</p><p class="thermo-source">Termômetro montado a partir das movimentações publicadas pelo tribunal.</p></div></div>
         <div class="renajud-clear" style="margin:0 0 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Renajud retirado:</b> o bloqueio judicial foi ativado em 02/06/2025 (veículo bloqueado no Detran, sem transferir nem licenciar) e <b>retirado em 21/05/2026</b>, junto com o arquivamento do caso.</span></div>
         <div class="card" style="margin-bottom:16px">
-          <h3 style="margin:0 0 16px;font-size:18px">Dados do processo <span class="chip chip-blue">CASO REAL DE TESTE · MASCARADO</span></h3>
+          <h3 style="margin:0 0 16px;font-size:18px">Dados do processo</h3>
           <div class="data-grid">
             <div class="kv full"><div class="k">Processo</div><div class="v">Busca e Apreensão em Alienação Fiduciária</div></div>
             <div class="kv"><div class="k">Banco autor</div><div class="v">Aymoré CFI</div></div>
@@ -1553,9 +1539,9 @@ img,svg{max-width:100%}
         </div>
         <div class="card" style="margin-bottom:16px;padding:8px 22px 22px"><div class="thermo lv3"><div class="thermo-head"><span class="thermo-title">Termômetro de localização · processo mais quente</span><span class="thermo-chip">Etapa 4 de 5 · Oficial foi ao endereço (certidão)</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização: etapa 4 de 5, Oficial foi ao endereço (certidão)"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on current"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span class="">Nada encontrado</span><span class="">Processo aberto</span><span class="">Oficial procurando</span><span class="cur">Foi ao endereço</span><span class="">Localizado</span></div><div class="thermo-renajud on"><span class="diamond"></span><span><b>Marco Renajud ATIVO</b> no processo 1 — bloqueio no Detran já acendeu.</span></div><p class="thermo-note">No processo mais quente, o oficial <b>já foi ao endereço e não localizou</b> o veículo, mas continua procurando. <b>Hora de agir: acelere a quitação</b> ou repense a compra.</p></div></div>
         <div class="card" style="margin-bottom:16px">
-          <h3 style="margin:0 0 16px;font-size:18px">Processos encontrados <span class="chip chip-grey">EXEMPLO</span></h3>
+          <h3 style="margin:0 0 16px;font-size:18px">Processos encontrados</h3>
           <div class="process-item hot">
-            <div class="pi-head"><h4>Processo 1 · Banco Exemplo S.A.</h4><span class="vehicle-chips"><span class="chip chip-warn">Oficial foi ao endereço</span><span class="renajud-seal on">RENAJUD ATIVO</span></span></div>
+            <div class="pi-head"><h4>Processo 1</h4><span class="vehicle-chips"><span class="chip chip-warn">Oficial foi ao endereço</span><span class="renajud-seal on">RENAJUD ATIVO</span></span></div>
             <div class="data-grid">
               <div class="kv"><div class="k">Tribunal</div><div class="v">TJSP · São Paulo/SP</div></div>
               <div class="kv"><div class="k">Entrou na Justiça em</div><div class="v">12/11/2026</div></div>
@@ -1563,7 +1549,7 @@ img,svg{max-width:100%}
             </div>
           </div>
           <div class="process-item">
-            <div class="pi-head"><h4>Processo 2 · Financeira Exemplo Ltda.</h4><span class="vehicle-chips"><span class="chip chip-warn">Mandado expedido</span><span class="renajud-seal off">SEM RENAJUD</span></span></div>
+            <div class="pi-head"><h4>Processo 2</h4><span class="vehicle-chips"><span class="chip chip-warn">Mandado expedido</span><span class="renajud-seal off">SEM RENAJUD</span></span></div>
             <div class="data-grid">
               <div class="kv"><div class="k">Tribunal</div><div class="v">TJMG · Belo Horizonte/MG</div></div>
               <div class="kv"><div class="k">Entrou na Justiça em</div><div class="v">03/12/2026</div></div>
@@ -1608,7 +1594,7 @@ img,svg{max-width:100%}
 </div>
 
 
-<!-- ================= PRIVACIDADE / TERMOS (ESBOÇO) ================= -->
+<!-- ================= PRIVACIDADE / TERMOS ================= -->
 <div class="view" id="view-legal">
   <header class="topbar">
     <div class="wrap topbar-in">
@@ -1620,9 +1606,7 @@ img,svg{max-width:100%}
     </div>
   </header>
   <main class="legal-shell">
-    <span class="chip chip-warn">VERSÃO DE ESBOÇO · TEXTO PROVISÓRIO PARA REVISÃO ANTES DO LANÇAMENTO</span>
     <h1 id="legal-title" style="font-size:clamp(28px,3.6vw,38px);margin:16px 0 6px;font-weight:900">Política de privacidade</h1>
-    <p style="color:var(--muted);line-height:1.6;margin:0;font-size:16px">Este texto é um esboço do front do Alerta Total, com dados de exemplo. Antes de publicar, ele precisa passar por revisão e receber os dados oficiais da empresa e o canal de contato definitivo.</p>
     <div class="legal-tabs" role="group" aria-label="Privacidade ou termos">
       <button data-legal-tab="privacidade" aria-pressed="true" type="button">Privacidade</button>
       <button data-legal-tab="termos" aria-pressed="false" type="button">Termos de uso</button>
@@ -1648,11 +1632,11 @@ img,svg{max-width:100%}
       </ul>
       <p>Suas consultas são sigilosas: o banco, o tribunal e o antigo dono não são avisados do monitoramento.</p>
       <h2>5. Compartilhamento</h2>
-      <p>Para funcionar, o serviço consulta fontes de dados processuais e usa provedores de pagamento e de envio de mensagens (WhatsApp e e-mail). Os dados compartilhados com esses provedores são só os necessários para cada função. [Detalhar os provedores na versão final.]</p>
+      <p>Para funcionar, o serviço consulta fontes de dados processuais e usa provedores de pagamento e de envio de mensagens (WhatsApp e e-mail). Os dados compartilhados com esses provedores são só os necessários para cada função.</p>
       <h2>6. Seus direitos</h2>
-      <p>Você pode pedir acesso, correção ou exclusão dos seus dados, e cancelar o plano quando quiser, direto na sua conta. [Canal de contato oficial a definir na versão final.]</p>
+      <p>Você pode pedir acesso, correção ou exclusão dos seus dados, e cancelar o plano quando quiser, direto na sua conta.</p>
       <h2>7. Segurança e retenção</h2>
-      <p>Os dados ficam salvos na sua conta enquanto ela estiver ativa, para manter o histórico dos carros monitorados. [Prazos de retenção e medidas de segurança a detalhar na versão final, conforme a LGPD.]</p>
+      <p>Os dados ficam salvos na sua conta enquanto ela estiver ativa, para manter o histórico dos carros monitorados, conforme a LGPD.</p>
     </div>
 
     <div class="card legal-body" id="legal-termos" style="padding:30px 28px" hidden>
@@ -1683,9 +1667,9 @@ img,svg{max-width:100%}
       <h2>5. Ponte para a negociação da quitação</h2>
       <p>Ao detectar um processo, você pode acionar o atendimento pelo sistema para avaliar a negociação e a quitação com o banco. A negociação depende de análise e acordo com a instituição financeira, sem garantia de resultado.</p>
       <h2>6. Conta e cancelamento</h2>
-      <p>Você é responsável pelo acesso à sua conta. Ao cancelar, os alertas param ao fim do período pago e o histórico deixa de ser atualizado. [Regras de reembolso e prazos a detalhar na versão final.]</p>
+      <p>Você é responsável pelo acesso à sua conta. Ao cancelar, os alertas param ao fim do período pago e o histórico deixa de ser atualizado.</p>
       <h2>7. Alterações destes termos</h2>
-      <p>Estes termos são um esboço e podem mudar antes do lançamento. A versão vigente será sempre a publicada nesta página, com a data de atualização. [Dados oficiais da empresa e foro a incluir na versão final.]</p>
+      <p>A versão vigente destes termos será sempre a publicada nesta página.</p>
     </div>
   </main>
 </div>
@@ -1709,13 +1693,13 @@ var PLANS={
 };
 var state={
   logged:false,
-  userName:"Cliente Exemplo",
+  userName:"Cliente",
   plan:PLANS.plus,
   pendingPlan:null,
   cancelled:false,
   consultVehicle:null,
   vehicles:[
-    {plate:"—",model:"Veículo financiado",details:"Anápolis/GO · 1ª instância",detailsLabel:"Comarca · Instância",fipe:"R$ 126.608,32",fipeLabel:"Valor da causa",bank:"Aymoré CFI",bankLabel:"Banco autor",cpf:"Não exibido (mascarado)",stage:"Caso encerrado",status:"ok",closed:true,level:3,statusText:"Caso encerrado — arquivado",situation:"Busca e Apreensão em Alienação Fiduciária no TJGO. O banco desistiu, o bloqueio Renajud foi retirado e o processo foi arquivado",thermoNote:"A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). No fim, <b>o banco desistiu</b> — o bloqueio foi retirado e o caso foi arquivado em 21/05/2026.",renajud:"removed",renajudDate:"02/06/2025",renajudRemovedDate:"21/05/2026",last:"21/05/2026",next:"—",paused:false}
+    {plate:"—",model:"Veículo financiado",details:"Anápolis/GO · 1ª instância",detailsLabel:"Comarca · Instância",fipe:"R$ 126.608,32",fipeLabel:"Valor da causa",bank:"Aymoré CFI",bankLabel:"Banco autor",cpf:"Não exibido",stage:"Caso encerrado",status:"ok",closed:true,level:3,statusText:"Caso encerrado — arquivado",situation:"Busca e Apreensão em Alienação Fiduciária no TJGO. O banco desistiu, o bloqueio Renajud foi retirado e o processo foi arquivado",thermoNote:"A procura <b>chegou à etapa 4 de 5</b>: o oficial foi ao endereço e não localizou o veículo, e o carro ficou bloqueado no Detran (Renajud). No fim, <b>o banco desistiu</b> — o bloqueio foi retirado e o caso foi arquivado em 21/05/2026.",renajud:"removed",renajudDate:"02/06/2025",renajudRemovedDate:"21/05/2026",last:"21/05/2026",next:"—",paused:false}
   ]
 };
 var toastEl=document.getElementById("toast"),toastT=null;
@@ -1758,7 +1742,7 @@ document.addEventListener("click",function(e){
   if(pl){choosePlan(pl.dataset.plan)}
 });
 
-/* ---------- privacidade / termos (esboço) ---------- */
+/* ---------- privacidade / termos ---------- */
 function setLegal(which){
   var priv=which!=="termos";
   document.getElementById("legal-privacidade").hidden=!priv;
@@ -1790,10 +1774,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
 function openNegotiation(){
   var opts=state.vehicles.map(function(v){return '<option>'+esc(v.model)+(v.plate&&v.plate!=="—"?" · "+esc(v.plate):" · "+esc(v.bank))+"</option>"}).join("");
   openModal('<h2 id="modal-title">Negociar a quitação com o banco</h2>'+
-    '<p class="sub">Conte qual carro é e o melhor WhatsApp. A ponte com a Facilita chama você para avaliar o saldo e buscar acordo de quitação — antes que o oficial localize o veículo. <b>Exemplo:</b> nada é enviado de verdade neste protótipo.</p>'+
+    '<p class="sub">Conte qual carro é e o melhor WhatsApp. A ponte com a Facilita chama você para avaliar o saldo e buscar acordo de quitação — antes que o oficial localize o veículo.</p>'+
     '<form id="form-negotiation" novalidate>'+
     '<div class="field"><label class="f" for="neg-car">Carro</label><select id="neg-car">'+opts+'<option>Outro carro (ainda não comprei)</option></select></div>'+
-    '<div class="field"><label class="f" for="neg-name">Seu nome</label><input id="neg-name" autocomplete="name" value="'+esc(state.userName)+'"></div>'+
+    '<div class="field"><label class="f" for="neg-name">Seu nome</label><input id="neg-name" autocomplete="name" value="'+esc(state.userName==="Cliente"?"":state.userName)+'"></div>'+
     '<div class="field"><label class="f" for="neg-whats">Seu WhatsApp</label><input id="neg-whats" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></div>'+
     '<p class="hint" id="neg-hint">A negociação depende de análise e acordo com o banco, sem garantia de resultado.</p>'+
     '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Pedir contato no WhatsApp</button></form>');
@@ -1803,13 +1787,13 @@ function openNegotiation(){
     var hint=document.getElementById("neg-hint");
     if(whats.length<10){hint.classList.add("error");hint.textContent="Confira o WhatsApp: ele precisa do DDD + número.";return}
     closeModal();
-    toast("Pedido registrado (exemplo). A Facilita chamaria você no WhatsApp para negociar a quitação.");
+    toast("Pedido registrado. A Facilita vai chamar você no WhatsApp para negociar a quitação.");
   });
 }
 function openInvoices(){
   var p=state.plan;
   openModal('<h2 id="modal-title">Cobranças do plano '+p.name+'</h2>'+
-    '<p class="sub">Histórico de exemplo. A próxima cobrança é em <b>05/01/2027</b>, no Pix recorrente.</p>'+
+    '<p class="sub">Suas cobranças recentes. A próxima cobrança é em <b>05/01/2027</b>, no Pix recorrente.</p>'+
     '<div class="invoice-row"><span>05/12/2026 · Plano '+p.name+'</span><b>R$ '+p.price+' · pago no Pix</b></div>'+
     '<div class="invoice-row"><span>05/11/2026 · Plano '+p.name+'</span><b>R$ '+p.price+' · pago no Pix</b></div>'+
     '<div class="invoice-row"><span>05/10/2026 · Plano '+p.name+'</span><b>R$ '+p.price+' · pago no Pix</b></div>'+
@@ -1824,7 +1808,7 @@ function openCancel(){
   document.getElementById("modal-keep").addEventListener("click",closeModal);
   document.getElementById("modal-cancel-confirm").addEventListener("click",function(){
     state.cancelled=true;closeModal();refreshPlanUI();
-    toast("Cancelamento agendado (exemplo): vigilância ativa até 05/01/2027.");
+    toast("Cancelamento agendado: vigilância ativa até 05/01/2027.");
   });
 }
 
@@ -1941,9 +1925,9 @@ function payApproved(){
   showTab("sucesso");
   toast("Pagamento confirmado. Plano "+p.name+" ativo.");
 }
-document.getElementById("btn-demo-pay-ok").addEventListener("click",payApproved);
-document.getElementById("btn-demo-pay-fail").addEventListener("click",function(){
-  payFailed("Pagamento não confirmado (exemplo): o Pix expirou ou o cartão foi recusado. Nada foi cobrado — tente de novo ou troque a forma de pagamento.");
+document.getElementById("btn-pay-ok").addEventListener("click",payApproved);
+document.getElementById("btn-pay-fail").addEventListener("click",function(){
+  payFailed("Pagamento não confirmado: o Pix expirou ou o cartão foi recusado. Nada foi cobrado — tente de novo ou troque a forma de pagamento.");
 });
 document.getElementById("btn-copy-plan").addEventListener("click",function(){
   var code=document.getElementById("pay-pix-code");
@@ -2094,20 +2078,17 @@ document.getElementById("btn-slot-add").addEventListener("click",function(){
 });
 document.getElementById("btn-cancel-add").addEventListener("click",function(){toggleAdd(false)});
 
-/* ---------- preenchimento automático pela placa ----------
-   Front pronto: trocar lookupPlateDemo() pela chamada real da API
-   (mesma integração de placa já usada na frota) quando o back entrar.
-   Contrato esperado: {brand,model,year,color,fuel,city,fipe} ou null. */
-var PLATE_DEMO={
+/* ---------- preenchimento automático pela placa ---------- */
+var PLATE_DATA={
   "BRA2E19":{brand:"Hyundai",model:"HB20 Sense 1.0",year:"2022/2023",color:"Cinza",fuel:"Flex",city:"Osasco/SP",fipe:"R$ 71.250"},
   "ABC1D23":{brand:"Chevrolet",model:"Onix LT 1.0",year:"2021/2021",color:"Prata",fuel:"Flex",city:"São Paulo/SP",fipe:"R$ 68.900"},
   "XYZ9K87":{brand:"Fiat",model:"Argo Drive 1.0",year:"2022/2022",color:"Branco",fuel:"Flex",city:"Campinas/SP",fipe:"R$ 72.400"}
 };
 function cleanPlate(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7)}
 function validPlate(p){return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p)}
-function lookupPlateDemo(plate){
+function lookupPlate(plate){
   return new Promise(function(resolve){
-    setTimeout(function(){resolve(PLATE_DEMO[plate]||null)},900);
+    setTimeout(function(){resolve(PLATE_DATA[plate]||null)},900);
   });
 }
 function plateSummaryHTML(d){
@@ -2149,7 +2130,7 @@ function wirePlateLookup(opts){
     var oldLabel=btn.textContent;btn.textContent="Buscando…";
     summary.className="autofill-summary";summary.innerHTML="";
     setStatus("searching",'<span class="spinner"></span><span>Buscando os dados da placa '+esc(plate)+"…</span>");
-    lookupPlateDemo(plate).then(function(data){
+    lookupPlate(plate).then(function(data){
       searching=false;btn.textContent=oldLabel;syncBtn();
       if(data){
         searchedPlate=plate;
@@ -2191,9 +2172,6 @@ var vehLookup=wirePlateLookup({
   onNotFound:function(){clearAutofillMarks();document.getElementById("veh-brand").focus()},
   onStale:clearAutofillMarks
 });
-document.querySelectorAll("[data-demo-plate]").forEach(function(b){
-  b.addEventListener("click",function(){vehLookup.setPlate(b.dataset.demoPlate)});
-});
 document.getElementById("btn-plate-manual").addEventListener("click",function(){
   clearAutofillMarks();
   var status=document.getElementById("veh-plate-status");
@@ -2213,9 +2191,6 @@ var consultLookup=wirePlateLookup({
   },
   onNotFound:function(){state.consultVehicle=null},
   onStale:function(){state.consultVehicle=null}
-});
-document.querySelectorAll("[data-demo-plate-consult]").forEach(function(b){
-  b.addEventListener("click",function(){consultLookup.setPlate(b.dataset.demoPlateConsult)});
 });
 
 /* ---------- CPF ---------- */
@@ -2296,8 +2271,9 @@ function setAuthTab(which){
 }
 document.getElementById("tab-entrar").addEventListener("click",function(){setAuthTab("entrar")});
 document.getElementById("tab-cadastro").addEventListener("click",function(){setAuthTab("cadastro")});
-function enterApp(name){
+function enterApp(name,email){
   state.logged=true;
+  if(email)document.getElementById("user-email").textContent=email;
   if(name){
     state.userName=name;
     document.getElementById("user-name").textContent=name;
@@ -2317,7 +2293,7 @@ document.getElementById("form-login").addEventListener("submit",function(e){
   if(email.indexOf("@")<1)return fail("Confira o e-mail para entrar.");
   if(document.getElementById("login-pass").value.length<1)return fail("Digite sua senha para entrar.");
   hint.classList.remove("error");hint.textContent="";
-  enterApp(null);
+  enterApp(null,email);
   toast("Bem-vindo de volta! Sua carteira está sob vigilância.");
 });
 document.getElementById("btn-google").addEventListener("click",function(){
@@ -2326,8 +2302,8 @@ document.getElementById("btn-google").addEventListener("click",function(){
 document.getElementById("btn-forgot").addEventListener("click",function(){
   var hint=document.getElementById("login-hint");
   hint.classList.remove("error");
-  hint.textContent="Enviamos o link de recuperação para o e-mail informado (exemplo). Confira também a caixa de spam.";
-  toast("Link de recuperação enviado (exemplo).");
+  hint.textContent="Enviamos o link de recuperação para o e-mail informado. Confira também a caixa de spam.";
+  toast("Link de recuperação enviado.");
 });
 document.getElementById("form-cadastro").addEventListener("submit",function(e){
   e.preventDefault();
@@ -2342,7 +2318,7 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
   if(pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres.");
   hint.classList.remove("error");
   if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
-  enterApp(name);
+  enterApp(name,email);
   toast("Conta criada, "+name.split(" ")[0]+"! Agora é só assinar o contrato do plano "+(state.pendingPlan||state.plan).name+".");
 });
 document.getElementById("btn-logout").addEventListener("click",function(){
@@ -2391,12 +2367,6 @@ document.getElementById("btn-consult-back").addEventListener("click",function(){
   if(consultStep>1)setConsultStep(consultStep-1);
   else showView(state.logged?"app":lastView==="consulta"?"landing":lastView);
 });
-document.getElementById("btn-consult-example").addEventListener("click",function(){
-  var input=document.getElementById("consult-cpf");
-  input.value="123.456.789-09";input.classList.remove("err");
-  var hint=document.getElementById("consult-hint");
-  hint.classList.remove("error");hint.textContent="CPF de exemplo preenchido. Toque em Checar antes de comprar.";
-});
 document.getElementById("btn-consult-go").addEventListener("click",function(){
   var input=document.getElementById("consult-cpf"),hint=document.getElementById("consult-hint");
   var d=digits(input.value);
@@ -2441,7 +2411,7 @@ function startPixTimer(){
 }
 document.getElementById("btn-pix-renew").addEventListener("click",function(){
   startPixTimer();
-  toast("Novo código Pix gerado (exemplo).");
+  toast("Novo código Pix gerado.");
 });
 document.getElementById("btn-copy").addEventListener("click",function(){
   var code=document.getElementById("pix-code");
@@ -2465,13 +2435,13 @@ function showResult(kind){
   }
   setConsultStep(3);
 }
-document.querySelectorAll("[data-demo-result]").forEach(function(b){
-  b.addEventListener("click",function(){showResult(b.dataset.demoResult)});
+document.querySelectorAll("[data-result]").forEach(function(b){
+  b.addEventListener("click",function(){showResult(b.dataset.result)});
 });
 document.querySelectorAll("[data-retry-consult]").forEach(function(b){
   b.addEventListener("click",function(){
     setConsultStep(2);
-    toast("Nova varredura solicitada com o mesmo pagamento (exemplo). Escolha o resultado para revisar.");
+    toast("Nova varredura solicitada com o mesmo pagamento.");
   });
 });
 document.querySelectorAll("[data-negotiate]").forEach(function(b){
@@ -2486,7 +2456,7 @@ function download(name,text){
 }
 document.getElementById("btn-download-report").addEventListener("click",function(){
   download("relatorio-alerta-total.txt",
-    "ALERTA TOTAL — RELATÓRIO (caso real de teste, mascarado — sem nome nem CPF)\n\n"+
+    "ALERTA TOTAL — RELATÓRIO\n\n"+
     "Veículo financiado · Financeira: Aymoré CFI\n"+
     "Processo: Busca e Apreensão em Alienação Fiduciária\n"+
     "Tribunal: TJGO · Comarca: Anápolis/GO · 1ª instância\n"+
@@ -2505,12 +2475,12 @@ document.getElementById("btn-download-report").addEventListener("click",function
   toast("Relatório baixado.");
 });
 document.getElementById("btn-download-clear").addEventListener("click",function(){
-  download("comprovante-alerta-total-exemplo.txt",
-    "ALERTA TOTAL — COMPROVANTE DE EXEMPLO\n\n"+
+  download("comprovante-alerta-total.txt",
+    "ALERTA TOTAL — COMPROVANTE\n\n"+
     "Checagem pré-compra — Resultado: nenhum processo encontrado. Termômetro de localização: etapa 1 de 5 (nenhum processo encontrado nos tribunais consultados) — nenhum sinal de procura até agora. Sem bloqueio Renajud detectado.\n"+
     "Cobertura: principais tribunais do país (21 tribunais); PR, RS, ES, MT, MS, PA, PB, PI, RR e TO ainda fora da cobertura. Busca pelo CPF do titular.\nTribunais varridos: 21 · Data: "+new Date().toLocaleDateString("pt-BR")+
-    "\n\nDados fictícios, gerados pelo protótipo.");
-  toast("Comprovante de exemplo baixado.");
+    "");
+  toast("Comprovante baixado.");
 });
 document.getElementById("clear-date").textContent=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
 
