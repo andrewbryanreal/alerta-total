@@ -922,6 +922,9 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .radar-permission[hidden],.radar-permission-flag[hidden]{display:none}
 .radar-diagnostic{margin-top:16px;background:#fff;color:var(--ink);border:1.5px solid #d7e3f5;border-radius:18px;padding:16px 18px;text-align:left;scroll-margin-top:84px}
 .radar-diagnostic[hidden]{display:none}
+.radar-counter{margin:16px 0 0;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:13px 16px;color:#dbe7fb;font-size:15px;line-height:1.5;text-align:left}
+.radar-counter b{color:#fff}
+.radar-counter[hidden]{display:none}
 .diag-title{display:block;font-size:16.5px;color:var(--brand)}
 .diag-summary{display:block;margin-top:3px;font-size:14.5px;line-height:1.55;color:#344054;font-weight:700}
 .diag-items{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:11px}
@@ -970,6 +973,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .tag-item.stale{opacity:.55}
 .tag-item .suspect-badge{display:inline-block;background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;letter-spacing:.03em;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .tag-item .sep-badge{display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #fedf89;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.tag-item .near-badge{display:inline-block;background:#f2f4f7;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .radar-blip.stale{opacity:.3}
 @media(max-width:900px){.radar-grid{grid-template-columns:1fr}}
 @media(max-width:560px){
@@ -2032,6 +2036,8 @@ img,svg{max-width:100%}
             </div>
 
             <div class="radar-diagnostic" id="radar-diagnostic" role="status" aria-live="polite" hidden></div>
+
+            <p class="radar-counter" id="radar-counter" hidden></p>
 
             <div class="bt-test" id="bt-test" hidden>
               <b class="bt-test-title">Teste rápido do Bluetooth</b>
@@ -5551,7 +5557,8 @@ restoreConsult();
   var SOUND_SERVICES=[SVC_AIRTAG,0xFD44,SVC_FMDN,0x1802,0xFEAA,0xFCB2,0xFFE0];
   var real={scan:null,scanning:false,starting:false,gen:0,wide:false,tags:{},selected:null,startedAt:0,lastEventAt:0,
             tick:null,checklist:false,busy:false,itagChar:null,itagDevice:null,
-            removedKey:null,removedConfirmed:false,stateKind:null,retryTimer:null,retryResolve:null};
+            removedKey:null,removedConfirmed:false,stateKind:null,retryTimer:null,retryResolve:null,
+            advCount:0,advDevices:{},advSeen:false,counterTimer:null};
   /* diagnóstico pré-varredura guardado: avail=true/false/null (Bluetooth
      disponível para o navegador), perm=granted/prompt/denied/unknown/null,
      lastError=categoria da última recusa (adapter/denied/other/null),
@@ -5595,15 +5602,38 @@ restoreConsult();
   function classify(ev){
     var dev=ev.device||{},name=ev.name||dev.name||"",id=dev.id||hashStr(name+JSON.stringify(ev.uuids||[]));
     var apple=mapGet(ev.manufacturerData,0x004C);
-    if(apple&&apple.byteLength>=3&&apple.getUint8(0)===0x12){
-      var b=dvBytes(apple),status=b[2]||0,kind=(status>>4)&3,batt=(status>>6)&3;
-      var types=["apple","airtag","findmy","airpods"];
-      var labels=["Dispositivo Apple (iPhone/Mac)","AirTag","Acessório Find My","AirPods"];
-      return {key:"apple:"+hashStr(b.slice(3,25).join(",")) ,type:types[kind],label:labels[kind],
-              separated:kind!==0&&b[1]===0x19,battery:["cheia","média","baixa","crítica"][batt],
-              keyBytes:b.slice(3,7),advByte:b[1]};
+    if(apple&&apple.byteLength>=2&&apple.getUint8(0)===0x12){
+      /* Find My: comprimento 0x19+ = anúncio completo (separada do dono);
+         0x02 = anúncio curto (perto do dono) — clones baratos usam
+         categoria 0 nesse anúncio curto, então ele também é tag */
+      var b=dvBytes(apple),lenByte=b[1];
+      var separated=lenByte>=0x19?true:(lenByte===0x02?false:(apple.byteLength>=27?true:null));
+      var hasStatus=b.length>=3,status=hasStatus?b[2]:0,kind=(status>>4)&3;
+      var type,label;
+      if(kind===1){type="airtag";label="AirTag"}
+      else if(kind===2){type="findmy";label="Tag Find My"}
+      else if(kind===3){type="airpods";label="AirPods"}
+      else if(separated===false){type="findmy";label="Tag Find My"}
+      else{type="apple";label="Dispositivo Apple (iPhone/Mac)"}
+      /* separada: os bytes da chave identificam a tag; perto do dono o
+         anúncio é curto demais para isso, então usa o id do dispositivo
+         para tags diferentes não colidirem na mesma linha da lista */
+      var key=separated===true?"apple:"+hashStr(b.slice(3,25).join(","))
+                              :"apple:"+id+":"+hashStr(b.slice(3).join(","));
+      return {key:key,type:type,label:label,separated:separated,
+              battery:hasStatus?["cheia","média","baixa","crítica"][(status>>6)&3]:undefined,
+              keyBytes:(separated===true&&b.length>=7)?b.slice(3,7):undefined,advByte:lenByte};
+    }
+    if(apple&&apple.byteLength>=5&&apple.getUint8(0)===0x07&&apple.getUint8(1)===0x19){
+      /* configuração/pareamento: modelo terminado em 0x20 = fones Apple;
+         qualquer outro modelo aqui é tag Find My em pareamento */
+      if(apple.getUint8(4)===0x20)
+        return {key:"airpods:"+id,type:"airpods",label:"AirPods",separated:null};
+      return {key:"findmy-setup:"+id,type:"findmy",label:"Tag Find My",separated:false,setup:true};
     }
     var sd=ev.serviceData;
+    if(hasUuid(ev.uuids,0xFD44)||mapGet(sd,0xFD44))
+      return {key:"findmy-setup:"+id,type:"findmy",label:"Tag Find My",separated:false,setup:true};
     var smart=mapGet(sd,0xFD5A);
     if(smart)return {key:"smart:"+hashStr(dvBytes(smart).join(",")),type:"smarttag",label:"Samsung SmartTag",separated:null};
     var fmdn=mapGet(sd,0xFEAA);
@@ -5633,8 +5663,36 @@ restoreConsult();
     return {key:"unknown:"+id,type:"unknown",label:"Dispositivo Bluetooth desconhecido",separated:null,deviceName:name};
   }
 
+  /* contador bruto da varredura: separa "não recebe nada" de
+     "recebe mas não classifica" — conta antes de qualquer filtro */
+  function advIdentity(ev){
+    var dev=ev.device||{};
+    if(dev.id)return "id:"+dev.id;
+    var parts=[ev.name||dev.name||""];
+    (ev.uuids||[]).forEach(function(u){parts.push("u:"+shortUuid(u))});
+    if(ev.manufacturerData&&ev.manufacturerData.forEach)
+      ev.manufacturerData.forEach(function(v,k){parts.push("m:"+shortUuid(k)+":"+dvBytes(v).join(","))});
+    if(ev.serviceData&&ev.serviceData.forEach)
+      ev.serviceData.forEach(function(v,k){parts.push("s:"+shortUuid(k)+":"+dvBytes(v).join(","))});
+    return "fp:"+hashStr(parts.join("|"));
+  }
+  function renderCounter(){
+    var el=$("radar-counter");if(!el)return;
+    var show=radarMode==="real"&&real.advSeen;
+    el.hidden=!show;
+    if(!show)return;
+    var n=Object.keys(real.advDevices).length;
+    el.innerHTML="Anúncios Bluetooth recebidos: <b>"+real.advCount+"</b> · <b>"+n+"</b> "+
+      (n===1?"dispositivo distinto":"dispositivos distintos");
+  }
+
   function onAdvertisement(ev){
     if(radarMode!=="real"||!real.scanning)return;
+    /* contagem bruta, antes de classificar ou ignorar desconhecidos */
+    real.advCount++;
+    real.advDevices[advIdentity(ev)]=1;
+    if(!real.counterTimer)real.counterTimer=setTimeout(function(){
+      real.counterTimer=null;renderCounter()},350);
     var c=classify(ev);
     /* a chamada de varredura ouve tudo; sem a Varredura ampla, anúncio
        de dispositivo desconhecido é ignorado por completo: não entra
@@ -5644,14 +5702,14 @@ restoreConsult();
     var rssi=(typeof ev.rssi==="number")?ev.rssi:-88;
     var t=real.tags[c.key];
     if(!t){
-      t=real.tags[c.key]={key:c.key,type:c.type,label:c.label,separated:c.separated,battery:c.battery,
+      t=real.tags[c.key]={key:c.key,type:c.type,label:c.label,separated:c.separated,setup:!!c.setup,battery:c.battery,
         keyBytes:c.keyBytes,deviceName:c.deviceName,rssi:rssi,peak:rssi,firstSeen:now,lastSeen:now,
         device:ev.device,history:[{t:now,r:rssi}],angle:(parseInt(hashStr(c.key),36)%360)};
       if(navigator.vibrate)navigator.vibrate(40);
-      if(c.separated&&rssi>=-70)
+      if(c.separated&&c.type!=="apple"&&rssi>=-70)
         setStatus("Tag separada do dono por perto","Sinal forte de uma tag longe do dono dela. Toque nela na lista e comece a caçar.");
     }else{
-      t.type=c.type;t.label=c.label;
+      t.type=c.type;t.label=c.label;t.setup=!!c.setup;
       if(c.separated!==null&&c.separated!==undefined)t.separated=c.separated;
       if(c.battery)t.battery=c.battery;
       if(c.keyBytes)t.keyBytes=c.keyBytes;
@@ -5674,15 +5732,17 @@ restoreConsult();
       return b.rssi-a.rssi;
     });
   }
+  var SUSPECT_TYPES={airtag:1,findmy:1,fmdn:1,dult:1};
   function suspectKey(){
     var list=sortedRealTags();
     for(var i=0;i<list.length;i++)
-      if(list[i].separated&&list[i].rssi>=-70&&Date.now()-list[i].lastSeen<15000)return list[i].key;
+      if(SUSPECT_TYPES[list[i].type]&&list[i].separated&&list[i].rssi>=-70&&Date.now()-list[i].lastSeen<15000)return list[i].key;
     return null;
   }
 
   function renderReal(){
     if(radarMode!=="real")return;
+    renderCounter();
     var now=Date.now(),list=sortedRealTags(),sus=suspectKey();
     var box=$("tag-list");box.innerHTML="";
     list.forEach(function(t){
@@ -5692,7 +5752,10 @@ restoreConsult();
       b.className="tag-item"+(real.selected===t.key?" sel":"")+(stale?" stale":"");
       b.setAttribute("aria-pressed",real.selected===t.key?"true":"false");
       var badges=(t.key===sus?'<span class="suspect-badge">SUSPEITA Nº 1</span>':"")+
-                 (t.separated?'<span class="sep-badge">separada do dono</span>':"");
+                 (t.separated&&t.type!=="apple"?'<span class="sep-badge">separada do dono</span>'
+                  :t.setup?'<span class="near-badge">em pareamento</span>'
+                  :(t.separated===false&&(t.type==="airtag"||t.type==="findmy")
+                    ?'<span class="near-badge">perto do dono</span>':""));
       var meta=[];
       if(t.deviceName&&t.type==="unknown")meta.push(escR(t.deviceName));
       if(t.battery)meta.push("bateria "+t.battery);
@@ -5715,7 +5778,7 @@ restoreConsult();
       var r=7+(1-pctOf(t.rssi)/100)*35; /* % do raio da tela */
       var rad=t.angle*Math.PI/180;
       var d=document.createElement("div");
-      d.className="radar-blip show"+(t.key===sus||(t.separated&&t.rssi>=-70)?" hot":"")+(stale?" stale":"");
+      d.className="radar-blip show"+(t.key===sus||(t.separated&&t.type!=="apple"&&t.rssi>=-70)?" hot":"")+(stale?" stale":"");
       d.style.left=(50+Math.cos(rad)*r)+"%";
       d.style.top=(50+Math.sin(rad)*r)+"%";
       d.innerHTML='<span class="bdot"></span><small>'+escR(SHORT_LABEL[t.type]||"Tag")+"</small>";
@@ -5883,7 +5946,7 @@ restoreConsult();
       "<ul>"+
       "<li>O Bluetooth do celular está ligado?</li>"+
       '<li>A permissão <b>“Dispositivos próximos”</b> está liberada para o Chrome? (Android 11 ou anterior: a localização precisa estar ligada.)</li>'+
-      "<li>A tag está longe do celular do dono há mais de 15 minutos? Tag perto do dono quase não anuncia.</li>"+
+      "<li>Tag perto do celular do dono aparece na lista como <b>“perto do dono”</b>; longe do dono, aparece como <b>“separada do dono”</b> — essa é a suspeita. Se a tag estiver conectada ao celular do dono, ela pode não anunciar: afaste o celular do dono ou aguarde alguns minutos e varra de novo.</li>"+
       "<li>Mova o celular devagar ao redor do carro — as tags anunciam a cada ~2 segundos.</li>"+
       "</ul>"+
       "<p>Se mesmo assim nada aparecer, ligue a <b>Varredura ampla</b> aqui embaixo para enxergar qualquer dispositivo Bluetooth por perto.</p>");
@@ -6114,7 +6177,7 @@ restoreConsult();
     if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
     if(real.stateKind==="filtered")hideRealState(); /* aviso do modo de tags conhecidas só vale varrendo */
     var was=real.scanning||wasRetrying;real.scanning=false;real.checklist=false;
-    updatePermissionNotice();renderDiagnostic();
+    updatePermissionNotice();renderDiagnostic();renderCounter(); /* último valor fica visível */
     if(real.tick){clearInterval(real.tick);real.tick=null}
     if(radarMode==="real"){setScanBtnReal();renderReal()}
     if(was&&!silent&&radarMode==="real")
@@ -6206,6 +6269,9 @@ restoreConsult();
       real.scan=scan;real.scanning=true;
       diag.lastError=null;diag.lastCall=null; /* varredura ligada: limpa a última recusa */
       real.startedAt=Date.now();real.lastEventAt=0;real.checklist=false;
+      /* contador bruto zera a cada início de varredura (inclui a
+         retomada depois do apito); ao parar, o último valor fica */
+      real.advCount=0;real.advDevices={};real.advSeen=true;renderCounter();
       updatePermissionNotice();
       setScanBtnReal();
       setStatus("Varrendo o Bluetooth ao redor do carro…",
@@ -6549,7 +6615,7 @@ restoreConsult();
     $("walk-box").hidden=mode!=="demo";
     $("real-guide").hidden=mode!=="real";
     hideRealState();
-    updatePermissionNotice();renderDiagnostic();
+    updatePermissionNotice();renderDiagnostic();renderCounter(); /* contador só no modo real */
     if(mode==="real"){
       /* para a simulação e limpa os blips fictícios */
       timers.forEach(clearTimeout);timers=[];scanning=false;stopBeep();
