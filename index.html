@@ -565,15 +565,36 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .stat .lbl{font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .stat b{display:block;font-size:27px;letter-spacing:-.02em;margin:6px 0 2px}
 .stat span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+/* Cartão grande de status do Painel (verde da imagem do Andrew; o mesmo
+   desenho muda de cor e texto no laranja/vermelho conforme a etapa) */
 .big-alert{background:linear-gradient(150deg,#8a1c12,#b42318);color:#fff;border-radius:24px;padding:26px;margin-bottom:18px}
-.big-alert .tag{display:inline-block;background:rgba(255,255,255,.18);padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:900}
+.big-alert:not(.info){border-radius:28px}
+.big-alert .tag{display:inline-block;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.02em}
 .big-alert h2{font-size:25px;line-height:1.2;margin:14px 0 8px}
+.big-alert:not(.info) h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;line-height:1.14;margin:16px 0 18px;max-width:44rem}
 .big-alert p{margin:0 0 18px;color:#ffdcd6;line-height:1.6;font-size:15.5px;max-width:42rem}
 .big-alert .row{display:flex;gap:11px;flex-wrap:wrap}
-.big-alert.closed{background:linear-gradient(150deg,#054f31,#067647)}
+.big-alert.closed{background:linear-gradient(160deg,#07703d,#056231)}
 .big-alert.closed p{color:#d3f8df}
-.big-alert.closed .btn-white{color:var(--ok)}
+.big-alert.closed .btn-white{color:#067647}
 .big-alert .tag.ok-tag{background:#d3f8df;color:#054f31}
+.big-alert.warn{background:linear-gradient(150deg,#9a4a00,#c2610a)}
+.big-alert.warn p{color:#ffe8cf}
+.big-alert.warn .btn-white{color:#9a4a00}
+.big-alert h2 .hl{color:#ffb199}
+.big-alert.closed h2 .hl{color:#8ff0b3}
+.big-alert.warn h2 .hl{color:#ffe08a}
+.big-alert .ba-line{display:flex;gap:10px;margin:0 0 13px;line-height:1.55;font-size:16px;color:#ffdcd6;max-width:42rem}
+.big-alert .ba-line .ic{flex:none;font-size:17px;line-height:1.4}
+.big-alert .ba-line b{color:#fff}
+.big-alert.closed .ba-line{color:#d3f8df}
+.big-alert.warn .ba-line{color:#ffe8cf}
+.big-alert.info .ba-line{color:#c9dcfa}
+.big-alert .ba-warn{background:rgba(0,0,0,.22);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;color:#ffe8e2;margin:16px 0 18px;max-width:42rem}
+.big-alert.closed .ba-warn{color:#d3f8df}
+.big-alert.warn .ba-warn{color:#ffe8cf}
+.big-alert .ba-warn b{color:#fff}
+.big-alert .btn-main{width:100%;padding:17px 22px;font-size:17px;border-radius:18px}
 .btn-white{background:var(--card);color:var(--bad)}
 .btn-outline-w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
 .sec-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:28px 0 14px}
@@ -1375,7 +1396,9 @@ img,svg{max-width:100%}
   .stat b{font-size:24px}
   .stat span{font-size:13.5px}
   .big-alert{padding:22px 18px}
+  .big-alert:not(.info){padding:24px 20px;border-radius:26px}
   .big-alert h2{font-size:23px}
+  .big-alert:not(.info) h2{font-size:28px}
   .big-alert p{font-size:16px}
   .big-alert .row .btn{width:100%}
   .sec-title{gap:10px}
@@ -3038,7 +3061,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-7";
+const APP_VERSION = "2026-12-16-8";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4529,25 +4552,62 @@ function renderPainel(){
   var needsAttention=!!hotCar&&(isUrgentMax(hotCar)||hotLevel>=1||hotCar.renajud===true||hasPendingVinculo(hotCar));
   if(needsAttention){
     var stage=Math.min(Math.max(hotLevel,0),4);
-    var tag=isUrgentMax(hotCar)?"⚠ URGENTE NESTE CARRO"
-      :hotLevel>=1?"⚠ "+(hotLevel>=3?"OFICIAL NA PROCURA":"PROCESSO ENCONTRADO")+" · ETAPA "+(stage+1)+" DE 5"
-      :hasPendingVinculo(hotCar)?"⚠ CONFIRMAR PROCESSO DESTE CARRO"
-      :"⚠ ATENÇÃO NESTE CARRO";
+    var urgent=isUrgentMax(hotCar);
+    var secret=hotCar.secret===true||hotCar.segredo===true;
+    var pending=hasPendingVinculo(hotCar);
+    /* tom: vermelho para mandado/oficial/localizado/urgente/Renajud;
+       laranja para processo aberto e vínculo a confirmar */
+    var tone=(urgent||hotLevel>=2||hotCar.renajud===true)?"":" warn";
+    var tag=urgent?(secret?"🚨 SEGREDO DE JUSTIÇA — URGENTE":"🚨 APREENSÃO IMINENTE")
+      :hotLevel>=3?"🚨 OFICIAL NA PROCURA · ETAPA "+(stage+1)+" DE 5"
+      :hotLevel===2?"🚨 MANDADO EXPEDIDO · ETAPA 3 DE 5"
+      :hotLevel===1?"⚠️ PROCESSO ABERTO · ETAPA 2 DE 5"
+      :pending?"⚠️ CONFIRMAR PROCESSO DESTE CARRO"
+      :"⚠️ ATENÇÃO NESTE CARRO";
+    var title=urgent?(secret?'O processo <span class="hl">sumiu da consulta pública.</span>':'A apreensão pode acontecer <span class="hl">a qualquer momento.</span>')
+      :hotLevel===4?'Seu carro foi <span class="hl">localizado pelo oficial.</span>'
+      :hotLevel===3?'O oficial <span class="hl">está procurando seu carro.</span>'
+      :hotLevel===2?'O juiz já mandou <span class="hl">procurar seu carro.</span>'
+      :hotLevel===1?'O banco <span class="hl">abriu processo</span> contra seu carro.'
+      :pending?'Achamos um processo que <span class="hl">pode ser deste carro.</span>'
+      :'Um carro pede <span class="hl">sua atenção agora.</span>';
+    var line1=urgent?(secret?"<b>O processo acompanhado desapareceu da consulta pública.</b> Isso costuma acontecer quando o veículo é encontrado — tratamos como urgente e te avisamos no mesmo dia.":"<b>O caso chegou ao ponto mais perigoso da procura.</b> A apreensão pode ser cumprida a qualquer momento.")
+      :hotLevel===4?"<b>O oficial de justiça localizou o veículo.</b> O próximo passo é ele voltar com a autorização do juiz para apreender."
+      :hotLevel===3?"<b>O oficial já foi ao endereço procurar o carro.</b> A procura está ativa na rua."
+      :hotLevel===2?"<b>O juiz expediu o mandado de busca e apreensão.</b> O oficial pode sair para procurar o carro a qualquer momento."
+      :hotLevel===1?"<b>Encontramos um processo de busca e apreensão aberto.</b> O banco deu o primeiro passo — o mandado é o próximo."
+      :pending?"<b>Precisamos confirmar se esse processo é mesmo deste carro.</b> Abra o carro e confirme os dados para a vigia ficar certeira."
+      :"<b>Um sinal deste carro pede sua atenção.</b> Abra o detalhe para ver o que mudou.";
+    var line2=hotLevel>=4||urgent?"<b>Confira o carro agora:</b> se tiver rastreador ou tag escondida, retire. E acelere a quitação — cada sinal novo chega no seu WhatsApp assim que for detectado."
+      :"Acelere a quitação enquanto há tempo: <b>cada sinal novo chega no seu WhatsApp</b> assim que for publicado e detectado na varredura.";
+    var warnBox=hotCar.renajud===true?"⚠️ <b>Renajud ativo:</b> o juiz mandou bloquear este carro no Detran. Ele não pode ser transferido enquanto o bloqueio estiver ativo."
+      :hotLevel>=2?"⚠️ <b>Não baixe a guarda:</b> a partir daqui, cada movimentação do oficial conta. A gente sonda este processo todos os dias e te avisa no WhatsApp."
+      :"⚠️ <b>Fique tranquilo:</b> se o processo entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.";
     document.getElementById("painel-sub").textContent=hotLevel>=1
       ?"A procura pelo "+hotCar.model+" (placa "+hotCar.plate+") está na etapa "+(stage+1)+" de 5: "+THERMO_FULL[stage].toLowerCase()+". Veja o termômetro e aja antes da próxima tentativa."
       :"Um carro pede sua atenção agora. Toque para ver o detalhe completo na Carteira.";
-    alertBox.innerHTML='<div class="big-alert"><span class="tag">'+tag+'</span>'+(hotCar.renajud===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+
-      "<h2>"+esc(hotCar.statusText||(hotLevel>=1?THERMO_FULL[stage]:"Situação urgente neste carro"))+" — placa "+esc(hotCar.plate)+"</h2>"+
-      "<p>"+esc(hotCar.situation||"")+" Acelere a quitação enquanto há tempo: cada sinal novo chega no seu WhatsApp assim que for publicado e detectado na varredura.</p>"+
-      '<div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button>'+
-      '<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button>'+
-      ((isUrgentMax(hotCar)||hotCar.renajud===true||hasPendingVinculo(hotCar))?'<button class="btn btn-outline-w" data-vehicle-open="'+esc(plateKey(hotCar.plate))+'" type="button">Ver o carro</button>':"")+'</div></div>';
+    alertBox.innerHTML='<div class="big-alert'+tone+'"><span class="tag">'+tag+'</span>'+(hotCar.renajud===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+
+      "<h2>"+title+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(hotCar.model)+" · placa "+esc(hotCar.plate)+"</span></h2>"+
+      '<div class="ba-line"><span class="ic">🔍</span><span>'+line1+"</span></div>"+
+      '<div class="ba-line"><span class="ic">👀</span><span>'+line2+"</span></div>"+
+      '<div class="ba-warn">'+warnBox+"</div>"+
+      '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(hotCar.plate))+'" type="button">🚗 Ver o carro</button>'+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
+      '<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button></div></div>';
   }else if(!active.length){
     document.getElementById("painel-sub").textContent="Os casos da sua carteira foram encerrados. O histórico completo continua guardado aqui.";
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ CASO ENCERRADO</span><h2>Tudo sob controle: nenhuma procura ativa na sua carteira</h2><p>Os processos acompanhados foram encerrados. Se comprar outro carro financiado, adicione à carteira e a vigilância começa na primeira verificação.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button><button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ CASO ENCERRADO</span><h2>Respira. <span class="hl">Nenhuma procura ativa na sua carteira.</span> 🛡️</h2>'+
+      '<div class="ba-line"><span class="ic">🔍</span><span><b>Os processos acompanhados foram encerrados.</b> Zero busca e apreensão ativa contra seus carros.</span></div>'+
+      '<div class="ba-line"><span class="ic">👀</span><span><b>Comprou outro carro financiado?</b> Adicione à carteira e a vigilância começa na primeira verificação.</span></div>'+
+      '<button class="btn btn-white btn-main" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
   }else{
     document.getElementById("painel-sub").textContent="Procuramos em todo o Brasil: limpo nos tribunais. A varredura se repete em varreduras frequentes e você é avisado no WhatsApp se o oficial se mexer.";
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ FORA DA MIRA POR ENQUANTO</span><h2>Tudo sob controle — nenhum sinal de procura nos seus carros</h2><p>Procuramos em todo o Brasil: limpo nos tribunais. Não achamos processo de busca e apreensão contra seus carros — lembrando que movimentação ainda não publicada não aparece e processo em segredo de justiça sai da consulta pública. A vigilância continua até a quitação sair.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button></div></div>';
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ FORA DA MIRA POR ENQUANTO</span><h2>Respira. <span class="hl">Seus carros estão fora da mira.</span> 🛡️</h2>'+
+      '<div class="ba-line"><span class="ic">🔍</span><span><b>Varremos os tribunais de todo o Brasil.</b> Zero busca e apreensão contra seus carros.</span></div>'+
+      '<div class="ba-line"><span class="ic">👀</span><span><b>Hoje está limpo. Amanhã, a gente continua de olho.</b> Se o banco se mexer no tribunal, o alerta chega no seu WhatsApp.</span></div>'+
+      '<div class="ba-warn">⚠️ <b>Fique tranquilo:</b> se o processo entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.</div>'+
+      '<button class="btn btn-white btn-main" data-tab="alertas" type="button">📋 Ver histórico completo</button></div>';
   }
 }
 function renderVehicles(){
