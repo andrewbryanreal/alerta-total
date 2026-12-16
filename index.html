@@ -1435,6 +1435,130 @@ img,svg{max-width:100%}
   .top-actions .btn{height:32px;min-height:32px;padding:0 4px;font-size:12px;border-radius:10px}
 }
 @media(prefers-reduced-motion:reduce){.mobile-cta{transition:none}}
+
+/* ============ CAPIVARA DO CARRO ============ */
+.capy-ic{font-size:19px;line-height:1}
+.side-nav .capy-ic{width:20px;text-align:center;flex:none}
+.cap-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 16px}
+.cap-level{position:relative;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:20px 18px 18px;color:var(--ink);font:inherit;transition:border-color .15s,background .15s,box-shadow .15s}
+.cap-level:hover{border-color:var(--brand2)}
+.cap-level:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cap-level[aria-pressed="true"]{border-color:var(--brand);background:#eef4ff;box-shadow:var(--shadow)}
+.cap-level .cap-flag{position:absolute;top:-13px;left:16px;background:var(--accent);color:var(--accent-ink);font-size:11.5px;font-weight:900;letter-spacing:.04em;padding:6px 13px;border-radius:999px;line-height:1}
+.cap-level h3{margin:0 0 3px;font-size:19px}
+.cap-level .cap-price{font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--brand);line-height:1.1;margin:4px 0 12px}
+.cap-level .cap-price small{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:0}
+.cap-level ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.45;color:#344054}
+.cap-level li{display:flex;gap:8px;align-items:flex-start}
+.cap-level li .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:1px;background:var(--ok-bg);color:var(--ok)}
+.cap-level .cap-pick{display:block;margin-top:14px;font-weight:900;font-size:14px;color:var(--muted)}
+.cap-level[aria-pressed="true"] .cap-pick{color:var(--brand)}
+.cap-honest{display:flex;gap:11px;align-items:flex-start;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:15px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:#7a3a06;margin:0 0 18px}
+.cap-step-title{margin:22px 0 12px;font-size:16px;color:var(--brand)}
+.cap-step-title:first-of-type{margin-top:0}
+.cap-owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.cap-seal{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:900;line-height:1.3}
+.cap-seal.ok{background:var(--ok-bg);color:var(--ok);border:1.5px solid #a6e8c5}
+.cap-seal.warn{background:var(--warn-bg);color:var(--warn);border:1.5px solid #fedf89}
+.cap-seal.bad{background:var(--bad-bg);color:var(--bad);border:1.5px solid #f5c6c0}
+.cap-seal.none{background:#f2f4f7;color:var(--muted);border:1.5px dashed #c3d2e8}
+.cap-report-head{background:linear-gradient(155deg,var(--brand),var(--brand2));color:#fff;border-radius:24px;padding:24px;margin-bottom:16px}
+.cap-report-head .vehicle-top{align-items:center}
+.cap-report-head .plate{border-color:#fff}
+.cap-report-head h2{margin:0 0 4px;font-size:23px;line-height:1.25}
+.cap-report-head p{margin:0;color:#c9dcfa;font-size:14.5px;line-height:1.55}
+.cap-overall{display:flex;gap:12px;align-items:flex-start;border-radius:17px;padding:16px 18px;margin-top:18px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25)}
+.cap-overall b{display:block;font-size:16.5px;line-height:1.4}
+.cap-overall span{display:block;color:#dbe7fb;font-size:14px;line-height:1.55;margin-top:3px}
+.cap-section{background:#fff;border:1.5px solid var(--line);border-left:8px solid #cfd9e8;border-radius:18px;padding:18px;margin-bottom:12px}
+.cap-section.ok{border-left-color:#12b76a}
+.cap-section.warn{border-left-color:#f5b301;background:#fffdf5}
+.cap-section.bad{border-left-color:#d92d20;background:#fffafa}
+.cap-section.none{border-left-color:#c3d2e8;background:#fbfcfe}
+.cap-section-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.cap-section-top h3{margin:0;font-size:17px;color:var(--brand)}
+.cap-section .cap-main{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);font-weight:700}
+.cap-lines{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:#344054;font-size:14.5px;line-height:1.55}
+.cap-vinculo{background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:15px;padding:14px 16px;margin-top:13px;font-size:14.5px;line-height:1.6;color:#7a3a06}
+.cap-vinculo b{display:block;margin-bottom:3px}
+.cap-sources{background:#f7f9fc;border:1px solid var(--line);border-radius:17px;padding:16px 18px;margin:16px 0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.cap-sources b{color:var(--ink)}
+.cap-sources p{margin:0 0 8px}
+.cap-sources p:last-child{margin:0}
+.cap-cta{background:linear-gradient(155deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:24px;margin:16px 0}
+.cap-cta h3{margin:0 0 8px;font-size:21px;line-height:1.3}
+.cap-cta p{margin:0 0 18px;color:#c9dcfa;line-height:1.6;font-size:15px}
+.cap-actions{display:flex;gap:11px;flex-wrap:wrap;margin:16px 0}
+.cap-list-item{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:var(--ink);font:inherit}
+.cap-list-item .vc-main b{font-size:16px}
+.cap-list-item .cap-list-actions{display:flex;gap:9px;flex-wrap:wrap;flex-basis:100%}
+.cap-demo-note{margin:0 0 16px}
+@media(max-width:860px){
+  .cap-levels{grid-template-columns:1fr}
+  .cap-level{padding-top:22px}
+  .cap-owner-grid{grid-template-columns:1fr}
+  /* menu inferior com 7 itens: rótulo menor e ícone de 20px para caber */
+  .bottom-nav{padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav button{font-size:10.5px;padding:6px 1px;gap:2px;min-height:54px;border-radius:11px;white-space:nowrap}
+  .bottom-nav button svg{width:20px;height:20px}
+  .bottom-nav .capy-ic{font-size:19px}
+  .bottom-nav .badge{right:calc(50% - 20px)}
+}
+@media(max-width:400px){.bottom-nav button{font-size:9.5px}}
+.cap-print{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body>*{display:none!important}
+  #capivara-print{display:block!important;font-family:"Archivo",system-ui,sans-serif;color:#101828}
+  #capivara-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cap-p-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid #0b2a5b;padding-bottom:12px;margin-bottom:16px}
+  .cap-p-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:#0b2a5b}
+  .cap-p-logo .mark{width:38px;height:38px;border-radius:11px;background:#0b2a5b;display:grid;place-items:center}
+  .cap-p-logo small{display:block;font-size:10px;font-weight:700;color:#5b6b82;letter-spacing:.05em;text-transform:uppercase}
+  .cap-p-logo em{font-style:normal;color:#1d5bbf}
+  .cap-p-doc{text-align:right;font-size:12px;color:#5b6b82;line-height:1.5}
+  .cap-p-doc b{display:block;font-size:14px;color:#101828}
+  .cap-p-vehicle{display:flex;gap:16px;align-items:center;background:#eef4ff;border:1.5px solid #c9dcfa;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+  .cap-p-plate{flex:none;background:#fff;border:2.5px solid #101828;border-radius:10px;overflow:hidden;text-align:center;min-width:128px}
+  .cap-p-plate .band{background:#123f82;color:#fff;font-size:10px;font-weight:900;letter-spacing:.14em;padding:3px 0}
+  .cap-p-plate .num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:22px;letter-spacing:.06em;padding:5px 10px 7px}
+  .cap-p-vehicle h1{font-size:19px;margin:0 0 3px}
+  .cap-p-vehicle p{margin:0;font-size:12.5px;color:#344054;line-height:1.5}
+  .cap-p-overall{border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:13.5px;line-height:1.55;border:1.5px solid #cfd9e8;background:#f7f9fc}
+  .cap-p-overall.ok{background:#ecfdf3;border-color:#a6e8c5}
+  .cap-p-overall.warn{background:#fffaeb;border-color:#fedf89}
+  .cap-p-overall.bad{background:#fef3f2;border-color:#f5c6c0}
+  .cap-p-overall b{font-size:15px}
+  .cap-p-section{border:1.5px solid #e2e8f2;border-left:7px solid #cfd9e8;border-radius:12px;padding:12px 15px;margin-bottom:10px;break-inside:avoid}
+  .cap-p-section.ok{border-left-color:#12b76a}
+  .cap-p-section.warn{border-left-color:#f5b301}
+  .cap-p-section.bad{border-left-color:#d92d20}
+  .cap-p-section.none{border-left-color:#c3d2e8}
+  .cap-p-section-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .cap-p-section-top h2{font-size:15px;margin:0;color:#0b2a5b}
+  .cap-p-seal{flex:none;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:900;border:1.5px solid #cfd9e8;background:#f2f4f7;color:#5b6b82}
+  .cap-p-seal.ok{background:#ecfdf3;color:#067647;border-color:#a6e8c5}
+  .cap-p-seal.warn{background:#fffaeb;color:#b54708;border-color:#fedf89}
+  .cap-p-seal.bad{background:#fef3f2;color:#b42318;border-color:#f5c6c0}
+  .cap-p-section p{margin:0;font-size:13px;line-height:1.55;font-weight:700}
+  .cap-p-section ul{margin:7px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#344054}
+  .cap-p-thermo{margin-top:9px}
+  .cap-p-thermo-track{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .cap-p-thermo-track span{height:11px;border-radius:999px;background:#e3eaf4}
+  .cap-p-thermo-track span.on.lv0{background:#12b76a}
+  .cap-p-thermo-track span.on.lv1{background:#f5b301}
+  .cap-p-thermo-track span.on.lv2{background:#f79009}
+  .cap-p-thermo-track span.on.lv3{background:#e8590c}
+  .cap-p-thermo-track span.on.lv4{background:#d92d20}
+  .cap-p-thermo-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:5px}
+  .cap-p-thermo-labels span{font-size:9.5px;font-weight:700;color:#98a5ba;text-align:center;line-height:1.3}
+  .cap-p-thermo-labels span.cur{color:#101828;font-weight:900}
+  .cap-p-process{border:1px solid #e2e8f2;border-radius:10px;padding:10px 13px;margin-top:9px;font-size:12.5px;line-height:1.6;break-inside:avoid}
+  .cap-p-process b{font-size:13px}
+  .cap-p-foot{margin-top:16px;border-top:2px solid #e2e8f2;padding-top:11px;font-size:11px;line-height:1.6;color:#5b6b82}
+  .cap-p-foot p{margin:0 0 6px}
+  .cap-p-foot .cap-p-company{font-weight:800;color:#0b2a5b}
+}
 </style>
 </head>
 <body>
@@ -1789,6 +1913,7 @@ img,svg{max-width:100%}
             </button>
             <button class="btn btn-ghost btn-block" id="btn-demo-adm" type="button" hidden style="margin-top:14px;padding:15px">Ver área ADM (demonstração)</button>
             <button class="btn btn-brand btn-block" id="btn-demo-radar" type="button" hidden style="margin-top:11px;padding:15px">Testar o radar de tag (protótipo)</button>
+            <button class="btn btn-brand btn-block" id="btn-demo-capivara" type="button" hidden style="margin-top:11px;padding:15px">Ver a Capivara do carro (demonstração)</button>
           </form>
 
           <form id="form-cadastro" novalidate hidden>
@@ -1847,6 +1972,7 @@ img,svg{max-width:100%}
       <nav class="side-nav" aria-label="Menu do sistema">
         <button data-tab="painel" aria-current="true" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg>Painel</button>
         <button data-tab="garagem" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Minha carteira</button>
+        <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
         <button data-tab="alertas" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Alertas e histórico</button>
         <button data-tab="radar" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
         <button data-tab="planos" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="2.1"/></svg>Meu plano</button>
@@ -2333,6 +2459,116 @@ img,svg{max-width:100%}
         </div>
       </section>
 
+      <!-- CAPIVARA DO CARRO -->
+      <section class="app-tab" id="tab-capivara">
+        <div class="page-head">
+          <div>
+            <h1>🦫 Capivara do carro</h1>
+            <p>A história completa do carro antes de você fechar negócio.</p>
+            <span class="chip chip-warn" id="capivara-demo-chip" style="margin-top:11px" hidden>DEMONSTRAÇÃO · dados fictícios</span>
+          </div>
+        </div>
+
+        <div id="cap-form-view">
+          <div class="card" style="padding:28px">
+            <div class="plate-lookup" id="cap-lookup">
+              <h4 class="cap-step-title" style="margin-top:0">⚡ 1 · Digite a placa e veja o carro</h4>
+              <p class="pl-sub">A prévia é grátis: a gente mostra o carro e o preço FIPE encontrados antes de você pagar qualquer coisa.</p>
+              <div class="pl-row">
+                <div class="pl-input"><label class="f" for="cap-plate">Placa do veículo</label><input id="cap-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cap-plate-status"></div>
+                <button class="btn btn-brand pl-btn" id="btn-cap-plate" type="button" disabled>Buscar dados pela placa</button>
+              </div>
+              <div class="pl-status" id="cap-plate-status" role="status" aria-live="polite"></div>
+              <div class="autofill-summary" id="cap-autofill-summary" aria-live="polite"></div>
+            </div>
+
+            <h4 class="cap-step-title">2 · Quem é o dono no documento</h4>
+            <div class="cap-owner-grid">
+              <div class="field"><label class="f" for="cap-cpf">CPF do titular <span class="req-star" aria-hidden="true">*</span></label><input id="cap-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required aria-required="true"></div>
+              <div class="field" id="cap-owner-field"><label class="f" for="cap-owner">Nome completo do titular <span class="req-star" aria-hidden="true">*</span></label><input id="cap-owner" placeholder="Ex.: Maria da Silva Santos" autocomplete="off" required aria-required="true" aria-describedby="cap-owner-status"><span class="src">✓ Preenchido pelo CPF — pode corrigir</span><span class="cpf-name-status" id="cap-owner-status" role="status" aria-live="polite"></span></div>
+            </div>
+            <p class="hint" style="margin-top:-6px">O nome aparece sozinho quando o CPF está completo — confira e corrija se precisar. A busca de busca e apreensão é pelo CPF do titular.</p>
+
+            <h4 class="cap-step-title">3 · Escolha o tamanho da Capivara</h4>
+            <div class="cap-levels" role="group" aria-label="Nível da Capivara">
+              <button class="cap-level" data-cap-level="basica" aria-pressed="false" type="button">
+                <h3>Básica</h3>
+                <div class="cap-price"><small>R$</small> 14,90</div>
+                <ul>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dados do carro e valor FIPE</span></li>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Gravame e banco</b> do financiamento</span></li>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Renajud:</b> bloqueio judicial no Detran</span></li>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Roubo e furto</span></li>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Busca e apreensão:</b> a etapa da procura nos tribunais</span></li>
+                </ul>
+                <span class="cap-pick">Escolher a Básica</span>
+              </button>
+              <button class="cap-level" data-cap-level="completa" aria-pressed="true" type="button">
+                <span class="cap-flag">MAIS ESCOLHIDA</span>
+                <h3>Completa</h3>
+                <div class="cap-price"><small>R$</small> 29,90</div>
+                <ul>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Tudo da Básica</span></li>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Débitos do veículo:</b> licenciamento, IPVA e multas</span></li>
+                </ul>
+                <span class="cap-pick">Escolher a Completa</span>
+              </button>
+              <button class="cap-level" data-cap-level="total" aria-pressed="false" type="button">
+                <h3>Total</h3>
+                <div class="cap-price"><small>R$</small> 59,90</div>
+                <ul>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Tudo da Completa</span></li>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sinistro:</b> registro de acidente</span></li>
+                  <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Leilão:</b> passagem por leilão</span></li>
+                </ul>
+                <span class="cap-pick">Escolher a Total</span>
+              </button>
+            </div>
+            <p class="cap-honest"><span>🦫 <b>Sendo direto com você:</b> foto e histórico de KM chegam em breve — hoje a Capivara traz as bases oficiais e a etapa da busca e apreensão.</span></p>
+            <p class="hint error" id="cap-form-error" role="alert" hidden></p>
+            <button class="btn btn-accent btn-block" id="btn-cap-go" type="button" style="padding:18px;font-size:18px">Gerar minha Capivara — R$ 29,90</button>
+            <p class="hint" style="text-align:center;margin-top:13px">Pagamento no Pix, sem sair do app. O relatório abre nesta tela e fica guardado em “Minhas capivaras”, com PDF para baixar.</p>
+          </div>
+
+          <div class="sec-title"><h2>Minhas capivaras</h2><button class="link-btn" id="btn-cap-refresh" type="button">Atualizar</button></div>
+          <div id="capivara-list"></div>
+          <div class="slot-free" id="capivara-empty" hidden>
+            <h3>Nenhuma Capivara ainda 🦫</h3>
+            <p>Quando você gerar a primeira, ela fica guardada aqui — dá para abrir o relatório e baixar o PDF de novo quando quiser.</p>
+          </div>
+        </div>
+
+        <div id="cap-pay-view" hidden>
+          <div class="card" style="padding:28px">
+            <div class="pay-head">
+              <span class="chip" style="background:#e6f7f1;color:#067647">PAGAMENTO NO PIX</span>
+              <h2 id="cap-pix-title">Pague com Pix sem sair do app</h2>
+              <p id="cap-pix-sub">Capivara do carro · placa <b class="mono" id="cap-pix-plate">—</b></p>
+              <div class="amount" id="cap-pix-amount"><small>R$</small> 29<small>,90</small></div>
+              <div class="pix-summary" id="cap-pix-summary"></div>
+            </div>
+            <div class="qr"><img id="cap-qr-img" alt="QR code Pix da Capivara" hidden><div class="qr-wait" id="cap-qr-wait">Gerando seu código Pix…</div></div>
+            <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera — ou use o copia e cola abaixo.</p>
+            <div class="copyrow">
+              <input id="cap-pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola">
+              <button id="btn-cap-copy" type="button">Copiar</button>
+            </div>
+            <p style="text-align:center;font-weight:800;margin:17px 0 0">Este código vale por <span class="mono" id="cap-pix-timer" style="color:var(--warn)">30:00</span></p>
+            <div class="waiting" id="cap-waiting"><span class="spinner"></span> Aguardando o pagamento…</div>
+            <div class="verify-wait" id="cap-verify-wait" role="status" aria-live="polite" hidden></div>
+            <p class="hint error" id="cap-pay-error" role="alert" hidden style="text-align:center;margin-top:14px"></p>
+            <button class="btn btn-brand btn-block" id="btn-cap-renew" type="button" hidden style="margin-top:14px;padding:15px">Gerar um novo código Pix</button>
+            <button class="btn btn-ghost btn-block" id="btn-cap-pay-back" type="button" style="margin-top:11px;padding:15px">← Voltar e corrigir os dados</button>
+            <p class="hint" style="text-align:center;margin-top:13px">Assim que o Pix confirmar, a gente gera sua Capivara e o relatório abre sozinho nesta tela.</p>
+          </div>
+        </div>
+
+        <div id="cap-report-view" hidden>
+          <button class="btn btn-ghost btn-sm" id="btn-cap-report-back" type="button">← Voltar para a Capivara</button>
+          <div id="capivara-report" style="margin-top:14px"></div>
+        </div>
+      </section>
+
       <!-- ADM (só administrador) -->
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
@@ -2375,6 +2611,7 @@ img,svg{max-width:100%}
   <nav class="bottom-nav" aria-label="Menu do sistema">
     <button data-tab="painel" aria-current="true" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg>Painel</button>
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Carteira</button>
+    <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
     <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Alertas</button>
     <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="planos" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="2.1"/></svg>Plano</button>
@@ -2383,6 +2620,8 @@ img,svg{max-width:100%}
 </div>
 
 <!-- ================= CONSULTA AVULSA ================= -->
+<div id="capivara-print" class="cap-print" aria-hidden="true"></div>
+
 <div class="view" id="view-consulta">
   <header class="topbar">
     <div class="wrap topbar-in">
@@ -2442,7 +2681,7 @@ img,svg{max-width:100%}
           <div class="pix-summary" id="pix-summary"></div>
         </div>
         <div class="qr"><img id="qr-img" alt="QR code Pix da consulta" hidden><div class="qr-wait" id="qr-wait">Gerando seu código Pix…</div></div>
-        <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera.</p>
+        <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera. O pagamento é feito aqui mesmo, pelo Mercado Pago — você não sai desta tela.</p>
         <div class="copyrow">
           <input id="pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola">
           <button id="btn-copy" type="button">Copiar</button>
@@ -2575,7 +2814,7 @@ img,svg{max-width:100%}
   try{
     var h=window.location.hash||"";
     var route=h.indexOf("#/")===0?h.slice(2).split(/[/?&#]/)[0].toLowerCase():null;
-    var tabs={painel:"painel",carteira:"garagem","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"planos",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+    var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"planos",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
     var hint=false;
     try{hint=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
     if(!hint){
@@ -2625,7 +2864,7 @@ img,svg{max-width:100%}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-2";
+const APP_VERSION = "2026-12-16-3";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -2758,6 +2997,7 @@ var ROUTES={
   termos:{view:"legal",legal:"termos"},
   painel:{view:"app",tab:"painel"},
   carteira:{view:"app",tab:"garagem"},
+  capivara:{view:"app",tab:"capivara"},
   "adicionar-carro":{view:"app",tab:"adicionar"},
   veiculo:{view:"app",tab:"veiculo"},
   alertas:{view:"app",tab:"alertas"},
@@ -2768,11 +3008,12 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"planos",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"planos",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
 var selectedVehiclePlate=null; /* placa do detalhe aberto (#/veiculo/PLACA), sempre normalizada */
+var selectedCapivaraId=null; /* relatório aberto (#/capivara/relatorio/ID) */
 /* Placa para comparar/buscar: maiúsculas, só letras e números.
    O cartão mostra a placa formatada ("ABC-1D23") e o endereço guarda
    sem hífen ("ABC1D23") — sem normalizar, o detalhe não acha o carro. */
@@ -2787,6 +3028,10 @@ function routeFromHash(){
   if(r==="veiculo"&&parts[1]){
     var plate=plateKey(parts[1]);
     if(plate)return "veiculo/"+plate;
+  }
+  /* relatório da Capivara carrega o id no endereço: #/capivara/relatorio/ID */
+  if(r==="capivara"&&parts[1]==="relatorio"&&parts[2]){
+    return "capivara/relatorio/"+parts[2];
   }
   return ROUTES[r]?r:"__unknown__";
 }
@@ -2816,6 +3061,7 @@ function hasSessionHint(){
 }
 function currentRoute(){
   if(currentView==="app"&&currentTab==="veiculo"&&selectedVehiclePlate)return "veiculo/"+selectedVehiclePlate;
+  if(currentView==="app"&&currentTab==="capivara"&&selectedCapivaraId)return "capivara/relatorio/"+selectedCapivaraId;
   if(currentView==="app")return TAB_ROUTE[currentTab]||"painel";
   if(currentView==="login")return currentAuth==="cadastro"?"cadastro":"entrar";
   if(currentView==="legal")return currentLegal;
@@ -2895,7 +3141,7 @@ function showView(name,opts){
     return;
   }
   if(name==="app"&&!state.logged&&authBootDone){
-    requireLogin(currentTab==="veiculo"&&selectedVehiclePlate?"veiculo/"+selectedVehiclePlate:(TAB_ROUTE[currentTab]||"painel"));
+    requireLogin(currentTab==="veiculo"&&selectedVehiclePlate?"veiculo/"+selectedVehiclePlate:currentTab==="capivara"&&selectedCapivaraId?"capivara/relatorio/"+selectedCapivaraId:(TAB_ROUTE[currentTab]||"painel"));
     return;
   }
   currentView=name;
@@ -2940,7 +3186,7 @@ function showTab(tab,opts){
   currentTab=tab;
   if(!state.logged&&authBootDone&&currentView!=="app"){
     /* tela do app pedida sem login: guarda para voltar depois de entrar */
-    setPendingRoute(tab==="veiculo"&&selectedVehiclePlate?"veiculo/"+selectedVehiclePlate:TAB_ROUTE[tab]);
+    setPendingRoute(tab==="veiculo"&&selectedVehiclePlate?"veiculo/"+selectedVehiclePlate:tab==="capivara"&&selectedCapivaraId?"capivara/relatorio/"+selectedCapivaraId:TAB_ROUTE[tab]);
     return;
   }
   document.querySelectorAll(".app-tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+tab)});
@@ -2953,6 +3199,7 @@ function showTab(tab,opts){
   window.scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
   syncHash(opts.replace);
   if(tab==="adm")loadAdmin();
+  else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="planos")maybeRefreshDashboard();
   dispatchScreen();
 }
@@ -2963,6 +3210,10 @@ function applyRoute(route,opts){
   if(routeBase(route)==="veiculo"){
     if(!route.split("/")[1]){applyRoute("carteira",{replace:true,instant:opts.instant});return}
     selectedVehiclePlate=plateKey(route.split("/")[1]);
+  }
+  if(routeBase(route)==="capivara"){
+    var capParts=route.split("/");
+    selectedCapivaraId=(capParts[1]==="relatorio"&&capParts[2])?capParts[2]:null;
   }
   if(def.view==="app"){
     if(state.logged||!authBootDone){
@@ -3073,7 +3324,11 @@ document.addEventListener("click",function(e){
   var sc=e.target.closest("[data-scroll]");
   if(sc){var el2=document.getElementById(sc.dataset.scroll);if(el2)el2.scrollIntoView({behavior:"smooth"});return}
   var tb=e.target.closest("[data-tab]");
-  if(tb){showTab(tb.dataset.tab);return}
+  if(tb){
+    /* tocar em Capivara no menu volta para a tela inicial da aba */
+    if(tb.dataset.tab==="capivara"&&(tb.closest(".side-nav")||tb.closest(".bottom-nav")))selectedCapivaraId=null;
+    showTab(tb.dataset.tab);return;
+  }
   var pl=e.target.closest("[data-plan]");
   if(pl){choosePlan(pl.dataset.plan)}
 });
@@ -4345,6 +4600,7 @@ function bindCpfMask(input){
   input.addEventListener("input",function(){input.value=maskCpf(digits(input.value));input.classList.remove("err")});
 }
 bindCpfMask(document.getElementById("veh-cpf"));
+bindCpfMask(document.getElementById("cap-cpf"));
 bindCpfMask(document.getElementById("consult-cpf"));
 bindCpfMask(document.getElementById("hero-cpf"));
 bindCpfMask(document.getElementById("payer-cpf"));
@@ -4892,6 +5148,8 @@ function clearSessionUI(){
   clearLastRoute();
   try{sessionStorage.removeItem("alerta_demo")}catch(e){}
   stopPlanPix();planPix.paymentId=null;planPix.subscriptionId=null;clearCardFields();
+  stopCapivaraPolling();selectedCapivaraId=null;capivara.currentReport=null;capivara.listLoaded=false;
+  try{sessionStorage.removeItem("alerta_capivara")}catch(e){}
   renderPlans();renderVehicles();updateAdminVisibility();
 }
 function pageUrl(){return "https://alertatotal.app/"}
@@ -5251,7 +5509,7 @@ function startConsultTimer(){
     el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
     if(left<=0){
       stopConsultPolling();
-      consultWaiting("Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.");
+      consultWaiting("O QR expirou e nada foi cobrado. Toque em Gerar um novo código Pix para continuar.");
       renew.hidden=false;
     }
   }
@@ -5348,7 +5606,7 @@ document.getElementById("btn-pix-renew").addEventListener("click",function(){
   if(consultPay.mode==="additional"){
     startConsultPix({type:"upsell",consultation_id:consultPay.consultationId,access_token:consultPay.accessToken,plate:consultPay.plate},"additional",consultPay.plate);
   }else if(consultPay.cpfDigits){
-    startConsultPix({type:consultPay.mode==="full"?"avulsa_upsell":"avulsa",cpf:consultPay.cpfDigits,plate:consultPay.plate||undefined},consultPay.mode,consultPay.plate);
+    startConsultPix({type:consultPay.mode==="full"?"avulsa_upsell":"avulsa",cpf:consultPay.cpfDigits,plate:consultPay.plate||undefined,consultation_id:consultPay.consultationId,access_token:consultPay.accessToken},consultPay.mode,consultPay.plate);
   }else{
     setConsultStep(1);
     toast("Informe o CPF de novo para gerar um novo Pix.");
@@ -5800,6 +6058,845 @@ document.getElementById("btn-consult-again").addEventListener("click",function()
   setConsultStep(1);
 });
 
+/* ---------- Capivara do carro ----------
+   Prévia grátis pela placa (lookup-plate), nome pelo CPF (lookup-cpf),
+   Pix dentro do app (capivara-create + polling check-payment) e
+   relatório (capivara-get / capivara-list). Sem back ligado, a aba
+   roda em demonstração com um relatório fictício (Onix ABC1D23),
+   sem chamar nenhuma função paga. */
+var CAP_LEVELS={
+  basica:{id:"basica",name:"Básica",price:"14,90"},
+  completa:{id:"completa",name:"Completa",price:"29,90"},
+  total:{id:"total",name:"Total",price:"59,90"}
+};
+var capivara={level:"completa",vehicle:null,searchedPlate:"",reportId:null,paymentId:null,qrCode:"",qrBase64:"",amount:null,expiresAt:null,pollInt:null,timerInt:null,loading:false,approved:false,currentReport:null,listLoaded:false,genPollInt:null,genStartedAt:0};
+var capCpfNameCache={},capCpfNamePending={},capOwnerManual=false,capOwnerAutoCpf="";
+function capLevelLabel(level){return (CAP_LEVELS[level]||{}).name||level||"—"}
+function capSealNorm(seal){
+  seal=String(seal||"none").toLowerCase();
+  return seal==="ok"||seal==="warn"||seal==="bad"?seal:"none";
+}
+function capSealText(seal,sealText){
+  if(sealText)return String(sealText);
+  return {ok:"Consta: tudo certo",warn:"Atenção",bad:"Problema encontrado",none:"Não consultado agora"}[capSealNorm(seal)];
+}
+function capSealChip(seal,sealText){
+  var s=capSealNorm(seal);
+  var icon=s==="ok"?"✓ ":s==="warn"?"⚠ ":s==="bad"?"✕ ":"";
+  return '<span class="cap-seal '+s+'">'+icon+esc(capSealText(s,sealText))+"</span>";
+}
+function capFipeText(v){
+  if(v===null||v===undefined||v==="")return "";
+  if(typeof v==="string"&&/R\$/.test(v))return v;
+  var n=Number(v);
+  return isNaN(n)?String(v):fmtMoney(n);
+}
+function capShow(which){
+  document.getElementById("cap-form-view").hidden=which!=="form";
+  document.getElementById("cap-pay-view").hidden=which!=="pay";
+  document.getElementById("cap-report-view").hidden=which!=="report";
+  if(which==="form")stopVerifyWait("cap-verify-wait");
+}
+function capFormError(msg){
+  var el=document.getElementById("cap-form-error");
+  if(!msg){el.hidden=true;el.textContent="";return}
+  el.hidden=false;el.textContent=msg;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function capPayError(msg){
+  var el=document.getElementById("cap-pay-error");
+  if(!msg){el.hidden=true;el.textContent="";return}
+  el.hidden=false;el.textContent=msg;
+}
+function capWaiting(html){
+  stopVerifyWait("cap-verify-wait");
+  var w=document.getElementById("cap-waiting");
+  w.hidden=false;w.innerHTML=html;
+}
+function stopCapivaraPolling(){
+  clearInterval(capivara.pollInt);clearInterval(capivara.timerInt);clearInterval(capivara.genPollInt);
+  capivara.pollInt=null;capivara.timerInt=null;capivara.genPollInt=null;
+  stopVerifyWait("cap-verify-wait");
+}
+function capSavePending(){
+  try{
+    sessionStorage.setItem("alerta_capivara",JSON.stringify({
+      report_id:capivara.reportId,payment_id:capivara.paymentId,
+      qr_code:capivara.qrCode,qr_code_base64:capivara.qrBase64,
+      amount:capivara.amount,expires_at:capivara.expiresAt?new Date(capivara.expiresAt).toISOString():null,
+      level:capivara.level,plate:capivara.searchedPlate||cleanPlate(document.getElementById("cap-plate").value),
+      cpf:digits(document.getElementById("cap-cpf").value),nome:document.getElementById("cap-owner").value.trim()
+    }));
+  }catch(e){}
+}
+function capClearPending(){
+  try{sessionStorage.removeItem("alerta_capivara")}catch(e){}
+}
+function capReadPending(){
+  try{
+    var raw=sessionStorage.getItem("alerta_capivara");
+    return raw?JSON.parse(raw):null;
+  }catch(e){return null}
+}
+function capPrefillForm(plate,cpf,nome,level){
+  if(plate)document.getElementById("cap-plate").value=cleanPlate(plate);
+  if(cpf)document.getElementById("cap-cpf").value=maskCpf(digits(cpf));
+  if(nome){document.getElementById("cap-owner").value=nome;capOwnerManual=true}
+  if(level&&CAP_LEVELS[level])capSelectLevel(level);
+  capSyncPlateBtn();
+}
+function onCapivaraTab(){
+  document.getElementById("capivara-demo-chip").hidden=BACKEND_READY;
+  if(selectedCapivaraId){capLoadReport(selectedCapivaraId);return}
+  capShow("form");
+  capLoadList();
+  capRestorePending();
+}
+function capRestorePending(){
+  if(!BACKEND_READY||capivara.loading||capivara.pollInt)return;
+  var p=capReadPending();
+  if(!p||!p.report_id||!p.payment_id)return;
+  if(p.expires_at&&new Date(p.expires_at).getTime()<=Date.now()){
+    capClearPending();
+    capPrefillForm(p.plate,p.cpf,p.nome,p.level);
+    return;
+  }
+  capivara.reportId=p.report_id;capivara.paymentId=p.payment_id;
+  capivara.qrCode=p.qr_code||"";capivara.qrBase64=p.qr_code_base64||"";
+  capivara.amount=p.amount;capivara.level=p.level||capivara.level;
+  capivara.expiresAt=p.expires_at?new Date(p.expires_at).getTime():null;
+  capPrefillForm(p.plate,p.cpf,p.nome,p.level);
+  selectedCapivaraId=p.report_id;
+  syncHash();
+  capShowPay();
+  capPollPayment();
+}
+/* prévia grátis pela placa */
+function capSetPlateStatus(kind,html){
+  var status=document.getElementById("cap-plate-status");
+  status.className="pl-status show "+kind;
+  status.innerHTML=html;
+}
+function capSyncPlateBtn(){
+  var input=document.getElementById("cap-plate"),btn=document.getElementById("btn-cap-plate");
+  input.value=cleanPlate(input.value);
+  btn.disabled=capivara.loading||input.value.length!==7;
+  if(capivara.searchedPlate&&input.value!==capivara.searchedPlate){
+    capivara.searchedPlate="";capivara.vehicle=null;
+    var summary=document.getElementById("cap-autofill-summary");
+    summary.className="autofill-summary";summary.innerHTML="";
+    capSetPlateStatus("stale","<span><b>Placa alterada.</b> Toque em “Buscar dados pela placa” para ver a prévia da placa nova.</span>");
+  }
+}
+document.getElementById("cap-plate").addEventListener("input",function(){
+  this.classList.remove("err");capFormError("");capSyncPlateBtn();
+});
+document.getElementById("cap-plate").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();var b=document.getElementById("btn-cap-plate");if(!b.disabled)b.click()}
+});
+document.getElementById("btn-cap-plate").addEventListener("click",function(){
+  var input=document.getElementById("cap-plate"),btn=this;
+  var plate=cleanPlate(input.value);
+  if(!validPlate(plate)){
+    input.classList.add("err");input.focus();
+    capSetPlateStatus("notfound","<span><b>Confira a placa.</b> Ela tem 7 caracteres, no formato ABC1D23 (Mercosul) ou ABC1234 (antiga).</span>");
+    return;
+  }
+  var summary=document.getElementById("cap-autofill-summary");
+  summary.className="autofill-summary";summary.innerHTML="";
+  capSetPlateStatus("searching",'<span class="spinner"></span><span>Buscando os dados da placa '+esc(plate)+"…</span>");
+  btn.disabled=true;var oldLabel=btn.textContent;btn.textContent="Buscando…";
+  function done(){btn.textContent=oldLabel;capSyncPlateBtn()}
+  function found(data){
+    capivara.searchedPlate=plate;capivara.vehicle=data;
+    summary.innerHTML=plateSummaryHTML(data);
+    summary.className="autofill-summary show";
+    capSetPlateStatus("found","<span><b>Encontramos o carro ✓</b> Essa é a prévia grátis da placa "+esc(plate)+". Agora informe o CPF do titular e escolha o tamanho da Capivara.</span>");
+    document.getElementById("cap-cpf").focus();
+  }
+  if(!BACKEND_READY){
+    setTimeout(function(){
+      done();
+      if(plate==="ABC1D23")found({plate:plate,brand:"Chevrolet",model:"Onix LT 1.0",year:"2021/2021",color:"Prata",fuel:"Flex",city:"São Paulo/SP",fipe:"R$ 68.900"});
+      else{
+        capivara.searchedPlate="";capivara.vehicle=null;
+        capSetPlateStatus("notfound","<span><b>Demonstração:</b> use a placa <b>ABC1D23</b> para ver o carro de exemplo (Onix fictício).</span>");
+      }
+    },500);
+    return;
+  }
+  lookupPlate(plate).then(function(res){
+    done();
+    if(res.kind==="found")found(res.data);
+    else if(res.kind==="source_failed"){
+      capivara.searchedPlate="";capivara.vehicle=null;
+      capSetPlateStatus("stale","<span><b>A busca falhou agora.</b> Não foi a placa "+esc(plate)+" — tenta de novo em instantes. Você pode gerar a Capivara mesmo assim: a placa entra na consulta.</span>");
+    }else{
+      capivara.searchedPlate="";capivara.vehicle=null;
+      capSetPlateStatus("notfound","<span><b>Não encontramos essa placa na prévia.</b> Confira se digitou certo (ABC1D23 ou ABC1234). Você pode gerar a Capivara mesmo assim: a placa entra na consulta e os dados vêm no relatório.</span>");
+    }
+  }).catch(function(){
+    done();
+    capivara.searchedPlate="";capivara.vehicle=null;
+    capSetPlateStatus("stale","<span><b>A busca falhou agora.</b> Tenta de novo em instantes — ou gere a Capivara mesmo assim, a placa entra na consulta.</span>");
+  });
+});
+/* nome automático pelo CPF */
+function capHideCpfStatus(){
+  var el=document.getElementById("cap-owner-status");
+  el.className="cpf-name-status";el.innerHTML="";
+}
+function capApplyCpfName(cpf,name){
+  var owner=document.getElementById("cap-owner"),field=document.getElementById("cap-owner-field"),status=document.getElementById("cap-owner-status");
+  if(capOwnerManual&&owner.value.trim()!==""){capHideCpfStatus();return}
+  if(name){
+    owner.value=name;capOwnerManual=false;capOwnerAutoCpf=cpf;
+    owner.classList.add("filled");field.classList.add("has-src");
+    capHideCpfStatus();
+  }else{
+    if(capOwnerAutoCpf&&capOwnerAutoCpf!==cpf){
+      owner.value="";capOwnerAutoCpf="";
+      owner.classList.remove("filled");field.classList.remove("has-src");
+    }
+    status.textContent="Não achamos o nome — pode digitar.";
+    status.className="cpf-name-status show";
+  }
+}
+function capLookupCpfName(cpf){
+  var status=document.getElementById("cap-owner-status");
+  if(capCpfNamePending[cpf])return;
+  if(Object.prototype.hasOwnProperty.call(capCpfNameCache,cpf)){capApplyCpfName(cpf,capCpfNameCache[cpf]);return}
+  if(!BACKEND_READY){
+    capCpfNameCache[cpf]="Maria da Silva Santos";
+    capApplyCpfName(cpf,capCpfNameCache[cpf]);
+    status.textContent="Nome de exemplo da demonstração — pode editar.";
+    status.className="cpf-name-status show";
+    return;
+  }
+  capCpfNamePending[cpf]=true;
+  if(!(capOwnerManual&&document.getElementById("cap-owner").value.trim()!=="")){
+    status.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Buscando o nome...</span>';
+    status.className="cpf-name-status show";
+  }
+  invokeFn("lookup-cpf",{cpf:cpf}).then(function(data){
+    delete capCpfNamePending[cpf];
+    var name=(data&&data.found)?String(data.nome||data.name||data.full_name||data.nome_completo||"").trim():"";
+    capCpfNameCache[cpf]=name;
+    if(digits(document.getElementById("cap-cpf").value)===cpf)capApplyCpfName(cpf,name);
+  }).catch(function(){
+    delete capCpfNamePending[cpf];
+    capCpfNameCache[cpf]="";
+    if(digits(document.getElementById("cap-cpf").value)===cpf)capApplyCpfName(cpf,"");
+  });
+}
+document.getElementById("cap-cpf").addEventListener("input",function(){
+  capFormError("");
+  var d=digits(this.value);
+  if(validCpf(d))capLookupCpfName(d);else capHideCpfStatus();
+});
+document.getElementById("cap-owner").addEventListener("input",function(){
+  capFormError("");
+  capOwnerManual=this.value.trim()!=="";
+  capOwnerAutoCpf="";
+  this.classList.remove("filled");
+  if(this.value.trim()==="")document.getElementById("cap-owner-field").classList.remove("has-src");
+  if(capOwnerManual)capHideCpfStatus();
+});
+/* nível escolhido */
+function capSelectLevel(level){
+  capivara.level=level;
+  document.querySelectorAll("[data-cap-level]").forEach(function(b){
+    var on=b.dataset.capLevel===level;
+    b.setAttribute("aria-pressed",on?"true":"false");
+    var pick=b.querySelector(".cap-pick");
+    if(pick)pick.textContent=on?"✓ "+capLevelLabel(level)+" escolhida":"Escolher a "+capLevelLabel(b.dataset.capLevel);
+  });
+  var btn=document.getElementById("btn-cap-go");
+  if(!capivara.loading)btn.textContent="Gerar minha Capivara — R$ "+CAP_LEVELS[level].price;
+}
+document.querySelectorAll("[data-cap-level]").forEach(function(b){
+  b.addEventListener("click",function(){capSelectLevel(b.dataset.capLevel)});
+});
+capSelectLevel("completa");
+/* gerar: cria o Pix dentro do app */
+document.getElementById("btn-cap-go").addEventListener("click",function(){
+  var plateInput=document.getElementById("cap-plate"),cpfInput=document.getElementById("cap-cpf"),ownerInput=document.getElementById("cap-owner");
+  var plate=cleanPlate(plateInput.value),cpf=digits(cpfInput.value),nome=ownerInput.value.trim();
+  capFormError("");
+  if(!validPlate(plate)){
+    plateInput.classList.add("err");plateInput.focus();
+    capFormError("Confira a placa: ela tem 7 caracteres, no formato ABC1D23 ou ABC1234.");
+    return;
+  }
+  if(!validCpf(cpf)){
+    cpfInput.classList.add("err");cpfInput.focus();
+    capFormError(cpf.length<11?"Complete o CPF do titular — são 11 números.":"Esse CPF não confere — confira os números.");
+    return;
+  }
+  if(nome.split(/\s+/).length<2){
+    ownerInput.focus();
+    capFormError("Informe o nome completo do titular — ele aparece sozinho pelo CPF, mas pode digitar.");
+    return;
+  }
+  capivara.searchedPlate=capivara.searchedPlate||plate;
+  if(!BACKEND_READY){
+    if(plate!=="ABC1D23"){
+      capFormError("Demonstração: use a placa ABC1D23 para gerar a Capivara de exemplo (Onix fictício).");
+      return;
+    }
+    capDemoGenerate(plate);return;
+  }
+  capCreate(plate,cpf,nome);
+});
+function capCreate(plate,cpf,nome){
+  if(capivara.loading)return;
+  capivara.loading=true;capivara.approved=false;
+  var btn=document.getElementById("btn-cap-go");
+  setBtnWaiting(btn,"Gerando seu Pix…");
+  invokeFn("capivara-create",{plate:plate,cpf:cpf,nome_titular:nome,level:capivara.level}).then(function(data){
+    capivara.loading=false;
+    clearBtnWaiting(btn,"Gerar minha Capivara — R$ "+CAP_LEVELS[capivara.level].price);
+    capivara.reportId=data.report_id;capivara.paymentId=data.payment_id;
+    capivara.qrCode=data.qr_code||"";capivara.qrBase64=data.qr_code_base64||"";
+    capivara.amount=data.amount;
+    capivara.expiresAt=data.expires_at?new Date(data.expires_at).getTime():Date.now()+30*60*1000;
+    capSavePending();
+    selectedCapivaraId=data.report_id;
+    syncHash();
+    capShowPay();
+    capPollPayment();
+  }).catch(function(err){
+    capivara.loading=false;
+    clearBtnWaiting(btn,"Gerar minha Capivara — R$ "+CAP_LEVELS[capivara.level].price);
+    /* pagamento indisponível (ex.: 503): mensagem amigável do back,
+       nada cobrado e a pessoa tenta de novo no mesmo botão */
+    var msg=(err&&err.message)||"Não conseguimos gerar o Pix agora. Nada foi cobrado.";
+    if(!/nada foi cobrado/i.test(msg))msg+=" Nada foi cobrado — toque em “Gerar minha Capivara” para tentar de novo.";
+    capFormError(msg);
+    toast(msg);
+  });
+}
+function capShowPay(){
+  capShow("pay");
+  capPayError("");
+  var lvl=CAP_LEVELS[capivara.level]||CAP_LEVELS.completa;
+  document.getElementById("cap-pix-plate").textContent=capivara.searchedPlate||cleanPlate(document.getElementById("cap-plate").value)||"—";
+  var amount=capivara.amount!==null&&capivara.amount!==undefined?fmtMoney(capivara.amount):"R$ "+lvl.price;
+  document.getElementById("cap-pix-amount").innerHTML=esc(amount).replace(/^R\$\s*/,"<small>R$</small> ").replace(/,(\d{2})$/,"<small>,$1</small>");
+  document.getElementById("cap-pix-summary").innerHTML=
+    '<div class="invoice-row"><span>Capivara '+esc(lvl.name)+" · placa "+esc(capivara.searchedPlate||"—")+"</span><b>"+esc(amount)+"</b></div>"+
+    '<div class="invoice-row"><span><b>Total no Pix</b></span><b>'+esc(amount)+"</b></div>";
+  document.getElementById("cap-pix-code").value=capivara.qrCode||"";
+  setQrImage("cap-qr-img","cap-qr-wait",capivara.qrBase64||null);
+  document.getElementById("cap-qr-wait").textContent="Gerando seu código Pix…";
+  document.getElementById("btn-cap-renew").hidden=true;
+  capWaiting('<span class="spinner"></span> Aguardando o pagamento…');
+  capStartTimer();
+}
+function capStartTimer(){
+  clearInterval(capivara.timerInt);
+  var el=document.getElementById("cap-pix-timer"),renew=document.getElementById("btn-cap-renew");
+  function tick(){
+    if(capivara.approved){el.textContent="confirmado";return}
+    var left=capivara.expiresAt?Math.max(0,Math.round((capivara.expiresAt-Date.now())/1000)):0;
+    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
+    if(left<=0){
+      stopCapivaraPolling();
+      capWaiting("Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.");
+      renew.hidden=false;
+    }
+  }
+  tick();capivara.timerInt=setInterval(tick,1000);
+}
+function capStartGenerating(){
+  document.getElementById("cap-waiting").hidden=true;
+  document.getElementById("cap-pix-timer").textContent="confirmado";
+  startVerifyWait("cap-verify-wait",{
+    key:"capivara-gerando",
+    title:"Gerando sua Capivara…",
+    sub:"Verificando agora: pagamento confirmado! Estamos consultando as bases oficiais e montando seu relatório. Pode levar alguns segundos — não feche esta página, o relatório abre sozinho aqui.",
+    steps:["Pagamento confirmado","Consultando as bases oficiais","Verificando os tribunais","Montando seu relatório"],
+    startAt:1,advance:[7000,16000]
+  });
+}
+function capPollPayment(){
+  stopCapivaraPolling();
+  capStartTimer();
+  function poll(){
+    if(!capivara.paymentId)return;
+    invokeFn("check-payment",{payment_id:capivara.paymentId}).then(function(data){
+      if(data.status==="approved"){
+        if(!capivara.approved){capivara.approved=true;capStartGenerating()}
+        /* pagamento confirmado: quem acompanha agora é a geração */
+        clearInterval(capivara.pollInt);capivara.pollInt=null;
+        capFetchReport();
+        return;
+      }
+      if(data.status==="rejected"||data.status==="expired"||data.status==="cancelled"||data.status==="refunded"){
+        stopCapivaraPolling();
+        capWaiting("Pagamento não confirmado e nada foi cobrado. Gere um novo código para tentar de novo.");
+        document.getElementById("btn-cap-renew").hidden=false;
+      }
+    }).catch(function(){/* polling silencioso */});
+  }
+  capivara.pollInt=setInterval(poll,4000);
+  poll();
+}
+function capReportReady(w){
+  return !!(w&&w.report&&(w.report.sections||w.report.vehicle||w.report.overall));
+}
+function capFetchReport(){
+  if(!capivara.reportId)return;
+  if(!capivara.genStartedAt)capivara.genStartedAt=Date.now();
+  invokeFn("capivara-get",{report_id:capivara.reportId}).then(function(data){
+    var w=data&&data.report?data.report:data;
+    if(capReportReady(w)){
+      stopCapivaraPolling();capClearPending();capivara.genStartedAt=0;
+      capRenderReport(w);
+      capLoadList(true);
+      if(currentTab!=="capivara")toast("Sua Capivara ficou pronta 🦫 Abra a aba Capivara para ver.");
+      return;
+    }
+    if(w&&/erro|error|falh/i.test(String(w.status||""))){
+      stopCapivaraPolling();capClearPending();capivara.genStartedAt=0;
+      capShow("report");
+      document.getElementById("capivara-report").innerHTML=
+        '<div class="card state-hero grey"><h2>A Capivara falhou — seu Pix não foi perdido</h2>'+
+        "<p>Alguma base não respondeu desta vez e não conseguimos montar o relatório. <b>Você não paga outra vez:</b> toque abaixo para tentar de novo com o mesmo pagamento.</p>"+
+        '<button class="btn btn-brand btn-block" data-cap-retry type="button" style="padding:16px">Tentar gerar de novo</button></div>';
+      return;
+    }
+    if(Date.now()-capivara.genStartedAt>6*60*1000){
+      stopCapivaraPolling();capivara.genStartedAt=0;
+      capWaiting("Sua Capivara ainda está sendo gerada. Ela fica guardada em “Minhas capivaras” — volte em alguns minutos para abrir.");
+      document.getElementById("btn-cap-renew").hidden=true;
+      return;
+    }
+    if(!capivara.genPollInt)capivara.genPollInt=setInterval(capFetchReport,4000);
+  }).catch(function(){
+    if(!capivara.genPollInt)capivara.genPollInt=setInterval(capFetchReport,5000);
+  });
+}
+document.getElementById("btn-cap-copy").addEventListener("click",function(){
+  var code=document.getElementById("cap-pix-code");
+  if(!code.value){toast("O código Pix ainda está sendo gerado.");return}
+  function done(){toast("Código Pix copiado. Cole no aplicativo do seu banco.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code.value).then(done,function(){code.select();document.execCommand("copy");done()});
+  }else{code.select();document.execCommand("copy");done()}
+});
+document.getElementById("btn-cap-renew").addEventListener("click",function(){
+  var plate=cleanPlate(document.getElementById("cap-plate").value),cpf=digits(document.getElementById("cap-cpf").value),nome=document.getElementById("cap-owner").value.trim();
+  if(!validPlate(plate)||!validCpf(cpf)||nome.split(/\s+/).length<2){
+    capShow("form");
+    capFormError("Confira placa, CPF e nome para gerar um novo Pix.");
+    return;
+  }
+  stopCapivaraPolling();
+  capCreate(plate,cpf,nome);
+});
+document.getElementById("btn-cap-pay-back").addEventListener("click",function(){
+  stopCapivaraPolling();
+  selectedCapivaraId=null;
+  capShow("form");
+  syncHash();
+});
+document.getElementById("btn-cap-report-back").addEventListener("click",function(){
+  selectedCapivaraId=null;
+  capShow("form");
+  capLoadList(true);
+  syncHash();
+});
+document.getElementById("btn-cap-refresh").addEventListener("click",function(){capLoadList(true)});
+/* relatório */
+function capLoadReport(id){
+  if(!BACKEND_READY){capRenderReport(capDemoReport());return}
+  capShow("report");
+  document.getElementById("capivara-report").innerHTML=
+    '<div class="card"><p class="skel-note"><span class="skel-dot"></span>Abrindo sua Capivara…</p>'+
+    '<div class="skel skel-line" style="width:55%"></div><div class="skel skel-line" style="width:80%"></div><div class="skel skel-line" style="width:65%"></div></div>';
+  invokeFn("capivara-get",{report_id:id}).then(function(data){
+    var w=data&&data.report?data.report:data;
+    if(capReportReady(w)){capRenderReport(w);return}
+    if(w&&/erro|error|falh/i.test(String(w.status||""))){
+      document.getElementById("capivara-report").innerHTML=
+        '<div class="card state-hero grey"><h2>Esta Capivara falhou</h2>'+
+        "<p>Alguma base não respondeu e o relatório não foi montado. Toque abaixo para tentar de novo com o mesmo pagamento.</p>"+
+        '<button class="btn btn-brand btn-block" data-cap-retry type="button" style="padding:16px">Tentar gerar de novo</button></div>';
+      return;
+    }
+    if(w&&/aguardando|pendente|pending|unpaid/i.test(String(w.status||""))){
+      var p=capReadPending();
+      if(p&&p.report_id===id&&p.payment_id&&(!p.expires_at||new Date(p.expires_at).getTime()>Date.now())){
+        capivara.reportId=p.report_id;capivara.paymentId=p.payment_id;capivara.qrCode=p.qr_code||"";capivara.qrBase64=p.qr_code_base64||"";
+        capivara.amount=p.amount;capivara.level=p.level||w.level||capivara.level;
+        capivara.expiresAt=p.expires_at?new Date(p.expires_at).getTime():null;
+        capivara.searchedPlate=w.plate||p.plate||capivara.searchedPlate;
+        capPrefillForm(p.plate,p.cpf,p.nome,p.level);
+        capShowPay();capPollPayment();
+        return;
+      }
+      document.getElementById("capivara-report").innerHTML=
+        '<div class="card state-hero warn"><h2>Pagamento pendente</h2>'+
+        "<p>Esta Capivara ainda não foi paga, então o relatório não foi gerado. Gere um novo Pix para concluir — nada foi cobrado até aqui.</p>"+
+        '<button class="btn btn-brand btn-block" data-cap-newpix type="button" style="padding:16px">Gerar um novo Pix</button></div>';
+      capPrefillForm(w.plate,null,null,w.level);
+      return;
+    }
+    /* gerando */
+    capivara.reportId=id;capivara.approved=true;
+    capivara.searchedPlate=(w&&w.plate)||capivara.searchedPlate;
+    capShow("pay");
+    capStartGenerating();
+    capFetchReport();
+  }).catch(function(err){
+    document.getElementById("capivara-report").innerHTML=
+      '<div class="card state-hero grey"><h2>Não conseguimos abrir esta Capivara</h2><p>'+esc(err.message||"Tente de novo em instantes.")+"</p>"+
+      '<button class="btn btn-brand btn-block" data-cap-reopen type="button" style="padding:16px">Tentar de novo</button></div>';
+  });
+}
+function capVinculoHTML(p){
+  var v=p.vinculo;
+  if(v===true||v==="confirmado"||v==="confirmed")return '<p style="margin:10px 0 0"><span class="cap-seal ok">✓ Vínculo confirmado com este carro</span></p>';
+  if(v==="provavel"||v==="provável")
+    return '<div class="cap-vinculo"><b>⚠ Vínculo provável com este carro</b>Os dados batem com este veículo, mas ainda não é certeza absoluta. Confira o banco e a comarca acima antes de tratar o processo como sendo deste carro.</div>';
+  if(v===false||v==="sem_vinculo"||v==="pendente"||v==="nao_confirmado"||v==="não confirmado"||v==="unconfirmed")
+    return '<div class="cap-vinculo"><b>⚠ Este processo é deste carro?</b>Encontramos este processo para o CPF do titular, mas ainda não confirmamos que ele é deste veículo. Confira o banco e a comarca acima: se não for deste carro, trate este processo como um alerta do CPF — e o restante do relatório como a foto deste carro.</div>';
+  if(typeof v==="string"&&v)return '<p style="margin:10px 0 0;color:#344054;font-size:14px;line-height:1.55"><b>Vínculo:</b> '+esc(v)+"</p>";
+  return "";
+}
+function capProcessHTML(p,i){
+  var stage=p.stage_label||THERMO_FULL[Math.min(Math.max(p.stage||0,0),4)]||"—";
+  var rows=[
+    ["Banco",p.banco||"—"],
+    ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")||"—"],
+    ["Tribunal",p.tribunal||"—"],
+    ["Etapa da procura",stage],
+    ["Valor da causa",p.valor_causa===null||p.valor_causa===undefined?"—":fmtMoney(p.valor_causa)],
+    ["Última movimentação",p.last_movement_at?fmtDateBR(p.last_movement_at):"—"]
+  ];
+  var st=p.stage||0;
+  return '<div class="process-item'+((st>=3&&st<5)?" hot":"")+'">'+
+    '<div class="pi-head"><h4>Processo '+(i+1)+'</h4><span class="cap-seal '+(st>=5?"ok":st>=3?"bad":st>=1?"warn":"ok")+'">'+esc(stage)+"</span></div>"+
+    '<div class="data-grid">'+rows.map(function(r){
+      return '<div class="kv"><div class="k">'+esc(r[0])+'</div><div class="v">'+esc(r[1])+"</div></div>";
+    }).join("")+
+    '<div class="kv full"><div class="k">Número do processo</div><div class="v mono">'+esc(cnjFmt(p.cnj))+"</div></div></div>"+
+    (p.last_movement_text?'<p style="margin:12px 0 0;color:#344054;font-size:14.5px;line-height:1.6"><b>Última movimentação:</b> '+esc(p.last_movement_text)+"</p>":"")+
+    capVinculoHTML(p)+"</div>";
+}
+function capBAHTML(ba){
+  if(!ba)return "";
+  var rawStage=typeof ba.stage==="number"?ba.stage:0;
+  var encerrado=rawStage>=5;
+  var stage=Math.min(Math.max(rawStage,0),4);
+  if(ba.sem_processo)stage=0;
+  var note=encerrado
+    ?"<b>Caso encerrado.</b> O processo de busca e apreensão foi encerrado — a procura não está ativa neste momento. É a foto de hoje: enquanto a quitação não sair, um novo processo pode começar."
+    :ba.sem_processo||stage===0
+    ?"<b>Procuramos nos tribunais: limpo nos tribunais.</b> Não achamos processo de busca e apreensão contra o titular deste carro nesta consulta. O termômetro só sobe se o banco entrar na Justiça e a procura começar."
+    :thermoNoteFor(stage,false,false);
+  var processes=Array.isArray(ba.processes)?ba.processes:[];
+  var html=thermoHTML({level:encerrado?4:stage,closed:encerrado,renajud:false,thermoNote:note});
+  if(encerrado)html=html.replace(/Caso encerrado · percorreu até a etapa \d de 5/,"Caso encerrado");
+  if(processes.length){
+    html+='<div style="margin-top:16px">'+processes.map(capProcessHTML).join("")+"</div>";
+  }else if(!ba.sem_processo&&stage>0){
+    html+='<p style="margin:12px 0 0;color:#344054;font-size:14.5px;line-height:1.6">Há sinal de procura nos tribunais, mas os detalhes do processo não vieram nesta consulta. Gere a Capivara Total de novo mais tarde ou ligue a vigilância para acompanhar.</p>';
+  }
+  return html;
+}
+function capSectionHTML(section,ba){
+  var seal=capSealNorm(section.seal);
+  var lines=Array.isArray(section.lines)?section.lines:[];
+  var isBA=/busca|apreens/i.test(String(section.id||"")+" "+String(section.title||""));
+  return '<article class="cap-section '+seal+'">'+
+    '<div class="cap-section-top"><h3>'+esc(section.title||"Consulta")+"</h3>"+capSealChip(section.seal,section.seal_text)+"</div>"+
+    (section.main?'<p class="cap-main">'+esc(section.main)+"</p>":"")+
+    (lines.length?'<ul class="cap-lines">'+lines.map(function(l){return "<li>"+safeLine(l)+"</li>"}).join("")+"</ul>":"")+
+    (isBA&&ba?capBAHTML(ba):"")+"</article>";
+}
+function capTextBlock(value){
+  if(!value)return "";
+  if(Array.isArray(value))return value.filter(Boolean).map(function(v){return esc(v)}).join("<br>");
+  return esc(value);
+}
+function capRenderReport(w){
+  capivara.currentReport=w;
+  selectedCapivaraId=w.id||selectedCapivaraId;
+  var R=w.report||{};
+  var vehicle=R.vehicle||{};
+  var plate=R.plate||w.plate||"—";
+  var level=R.level||w.level||"completa";
+  var overall=R.overall||{seal:w.overall_seal||"none",text:""};
+  var overallSeal=capSealNorm(overall.seal||w.overall_seal);
+  var consulted=R.consulted_at||w.completed_at||w.created_at;
+  var title=[vehicle.brand,vehicle.model,vehicle.year].filter(Boolean).join(" ")||w.vehicle_model||"Veículo consultado";
+  var details=[vehicle.color,vehicle.fuel,vehicle.city,capFipeText(vehicle.fipe)?"FIPE "+capFipeText(vehicle.fipe)+(vehicle.fipe_mes?" (ref. "+vehicle.fipe_mes+")":""):""].filter(Boolean).join(" · ");
+  var sections=Array.isArray(R.sections)?R.sections:[];
+  var ba=R.ba||null;
+  var baInSections=sections.some(function(s){return /busca|apreens/i.test(String(s.id||"")+" "+String(s.title||""))});
+  var html=
+    '<div class="cap-report-head"><div class="vehicle-top">'+
+    '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(plate)+"</div></div>"+
+    '<div class="vehicle-info" style="color:#fff"><h2>'+esc(title)+"</h2><p>"+esc(details||"Dados do veículo no relatório abaixo")+"</p>"+
+    "<p>Capivara "+esc(capLevelLabel(level))+" · consultada em "+esc(consulted?fmtDateTimeBR(consulted):"—")+"</p></div>"+
+    (!BACKEND_READY?'<span class="chip chip-warn">DEMONSTRAÇÃO · dados fictícios</span>':"")+"</div>"+
+    '<div class="cap-overall"><div>'+capSealChip(overallSeal,"Selo geral")+
+    "<b style=\"margin-top:9px\">"+esc(overall.text||capSealText(overallSeal,""))+"</b>"+
+    "<span>Resumo da Capivara desta placa — os detalhes de cada base estão nas seções abaixo.</span></div></div></div>"+
+    sections.map(function(s){return capSectionHTML(s,ba)}).join("")+
+    (ba&&!baInSections?'<article class="cap-section '+((ba.stage||0)>=5?"ok":(ba.stage||0)>=3?"bad":(ba.stage||0)>=1?"warn":"ok")+'"><div class="cap-section-top"><h3>Busca e apreensão</h3>'+capSealChip((ba.stage||0)>=5?"ok":(ba.stage||0)>=3?"bad":(ba.stage||0)>=1?"warn":"ok",ba.stage_label||((ba.stage||0)>=5?"Encerrado":THERMO_LABELS[Math.min(Math.max(ba.stage||0,0),4)]))+"</div>"+capBAHTML(ba)+"</article>":"")+
+    '<div class="cap-sources">'+
+    (R.fontes?"<p><b>Fontes consultadas:</b><br>"+capTextBlock(R.fontes)+"</p>":"")+
+    (R.avisos?"<p><b>Avisos:</b><br>"+capTextBlock(R.avisos)+"</p>":"")+
+    "<p>Relatório montado a partir das bases oficiais consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia. Processo em segredo de justiça sai da consulta pública.</p></div>"+
+    '<div class="cap-actions">'+
+    '<button class="btn btn-brand" data-cap-pdf type="button">⬇ Baixar PDF</button>'+
+    '<button class="btn btn-ghost" data-cap-new type="button">Nova Capivara</button></div>'+
+    '<p class="hint" style="margin:-6px 0 4px">No celular, o PDF abre na tela de impressão: escolha <b>“Salvar como PDF”</b> para guardar o arquivo.</p>'+
+    '<div class="cap-cta"><h3>Quer ser avisado quando isso andar? Vigia esse carro</h3>'+
+    "<p>A Capivara é a foto de hoje. Com a vigilância ligada, o Alerta Total varre os tribunais em varreduras frequentes e te avisa no WhatsApp assim que a procura se mexer — antes do oficial chegar.</p>"+
+    '<button class="btn btn-accent" data-cap-vigia type="button">Vigiar esse carro</button></div>';
+  capShow("report");
+  document.getElementById("capivara-report").innerHTML=html;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+/* PDF pela visão de impressão */
+function capPrintThermo(ba){
+  var raw=ba&&typeof ba.stage==="number"?ba.stage:0;
+  var encerrado=raw>=5;
+  var stage=Math.min(Math.max(raw,0),4);
+  if(ba&&ba.sem_processo)stage=0;
+  var segs="",labels="";
+  for(var i=0;i<5;i++){
+    segs+='<span class="lv'+i+(i<=stage?" on":"")+'"></span>';
+    labels+='<span'+(!encerrado&&i===stage?' class="cur"':"")+">"+THERMO_LABELS[i]+"</span>";
+  }
+  return '<div class="cap-p-thermo"><div class="cap-p-thermo-track">'+segs+'</div><div class="cap-p-thermo-labels">'+labels+"</div>"+(encerrado?'<p style="margin-top:6px;font-weight:900;color:#067647">Caso encerrado — a procura não está ativa neste momento.</p>':"")+"</div>";
+}
+function capPrintProcess(p,i){
+  var stage=p.stage_label||THERMO_FULL[Math.min(Math.max(p.stage||0,0),4)]||"—";
+  return '<div class="cap-p-process"><b>Processo '+(i+1)+" · "+esc(stage)+"</b><br>"+
+    "Banco: "+esc(p.banco||"—")+" · Comarca: "+esc([p.comarca,p.uf].filter(Boolean).join("/")||"—")+" · Tribunal: "+esc(p.tribunal||"—")+"<br>"+
+    "Número: "+esc(cnjFmt(p.cnj))+" · Valor da causa: "+esc(p.valor_causa===null||p.valor_causa===undefined?"—":fmtMoney(p.valor_causa))+"<br>"+
+    (p.last_movement_at||p.last_movement_text?"Última movimentação: "+esc([p.last_movement_at?fmtDateBR(p.last_movement_at):"",p.last_movement_text||""].filter(Boolean).join(" — "))+"<br>":"")+
+    (p.vinculo==="provavel"||p.vinculo==="provável"?"<b>Vínculo provável:</b> os dados batem com este veículo, mas ainda não é certeza absoluta.<br>":"")+
+    (p.vinculo===false||p.vinculo==="sem_vinculo"||p.vinculo==="pendente"||p.vinculo==="nao_confirmado"?"<b>Vínculo a confirmar:</b> processo encontrado para o CPF do titular, ainda sem confirmação de que é deste veículo.<br>":"")+
+    (p.vinculo===true||p.vinculo==="confirmado"?"<b>Vínculo confirmado com este carro.</b><br>":"")+
+    "</div>";
+}
+function capPrintHTML(w){
+  var R=w.report||{};
+  var vehicle=R.vehicle||{};
+  var plate=R.plate||w.plate||"—";
+  var level=R.level||w.level||"completa";
+  var overall=R.overall||{seal:w.overall_seal||"none",text:""};
+  var overallSeal=capSealNorm(overall.seal||w.overall_seal);
+  var consulted=R.consulted_at||w.completed_at||w.created_at;
+  var title=[vehicle.brand,vehicle.model,vehicle.year].filter(Boolean).join(" ")||w.vehicle_model||"Veículo consultado";
+  var details=[vehicle.color,vehicle.fuel,vehicle.city,capFipeText(vehicle.fipe)?"FIPE "+capFipeText(vehicle.fipe)+(vehicle.fipe_mes?" (ref. "+vehicle.fipe_mes+")":""):""].filter(Boolean).join(" · ");
+  var sections=Array.isArray(R.sections)?R.sections:[];
+  var ba=R.ba||null;
+  var baInSections=sections.some(function(s){return /busca|apreens/i.test(String(s.id||"")+" "+String(s.title||""))});
+  function sectionPrint(s){
+    var seal=capSealNorm(s.seal);
+    var isBA=/busca|apreens/i.test(String(s.id||"")+" "+String(s.title||""));
+    var lines=Array.isArray(s.lines)?s.lines:[];
+    return '<div class="cap-p-section '+seal+'"><div class="cap-p-section-top"><h2>'+esc(s.title||"Consulta")+'</h2><span class="cap-p-seal '+seal+'">'+esc(capSealText(s.seal,s.seal_text))+"</span></div>"+
+      (s.main?"<p>"+esc(s.main)+"</p>":"")+
+      (lines.length?"<ul>"+lines.map(function(l){return "<li>"+safeLine(l)+"</li>"}).join("")+"</ul>":"")+
+      (isBA&&ba?capPrintThermo(ba)+(Array.isArray(ba.processes)?ba.processes.map(capPrintProcess).join(""):""):"")+"</div>";
+  }
+  return '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Capivara do carro</small></span></span>'+
+    '<span class="cap-p-doc"><b>Relatório de consulta veicular</b>Capivara '+esc(capLevelLabel(level))+" · "+esc(consulted?fmtDateTimeBR(consulted):"—")+(!BACKEND_READY?"<br>DEMONSTRAÇÃO · dados fictícios":"")+"</span></div>"+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(plate)+'</span></span><span><h1>'+esc(title)+"</h1><p>"+esc(details||"Dados do veículo nas seções abaixo")+"</p></span></div>"+
+    '<div class="cap-p-overall '+overallSeal+'"><b>Selo geral: '+esc(capSealText(overallSeal,""))+"</b>"+(overall.text?"<br>"+esc(overall.text):"")+"</div>"+
+    sections.map(sectionPrint).join("")+
+    (ba&&!baInSections?sectionPrint({id:"ba",title:"Busca e apreensão",seal:(ba.stage||0)>=5?"ok":(ba.stage||0)>=3?"bad":(ba.stage||0)>=1?"warn":"ok",seal_text:ba.stage_label||((ba.stage||0)>=5?"Encerrado":THERMO_LABELS[Math.min(Math.max(ba.stage||0,0),4)]),main:ba.sem_processo?"Procuramos nos tribunais: limpo nos tribunais.":"Etapa da procura nos tribunais:",lines:[]}):"")+
+    '<div class="cap-p-foot">'+
+    (R.fontes?"<p><b>Fontes consultadas:</b> "+capTextBlock(R.fontes)+"</p>":"")+
+    (R.avisos?"<p><b>Avisos:</b> "+capTextBlock(R.avisos)+"</p>":"")+
+    "<p>Relatório montado a partir das bases oficiais consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia. Processo em segredo de justiça sai da consulta pública.</p>"+
+    '<p class="cap-p-company">Alerta Total, uma empresa do Grupo Facilita · CNPJ 62.952.059/0001-37</p>'+
+    "<p>Gerado em "+esc(new Date().toLocaleDateString("pt-BR"))+" · alertatotal.app · Versão "+esc(APP_VERSION)+"</p></div>";
+}
+function capDownloadPdf(w){
+  w=w||capivara.currentReport;
+  if(!w||!capReportReady(w)){toast("Abra o relatório primeiro para baixar o PDF.");return}
+  document.getElementById("capivara-print").innerHTML=capPrintHTML(w);
+  var oldTitle=document.title;
+  var plate=(w.report&&w.report.plate)||w.plate||"capivara";
+  document.title="Capivara-"+plate+"-Alerta-Total";
+  function restore(){document.title=oldTitle;window.removeEventListener("afterprint",restore)}
+  window.addEventListener("afterprint",restore);
+  setTimeout(restore,4000);
+  window.print();
+}
+/* minhas capivaras */
+function capStatusLabel(status){
+  status=String(status||"").toLowerCase();
+  if(/conclu|complet|pronto|done/.test(status))return "Relatório pronto";
+  if(/erro|error|falh/.test(status))return "Falhou — toque para tentar de novo";
+  if(/aguardando|pendente|pending|unpaid/.test(status))return "Aguardando o Pix";
+  if(/gerando|processando|processing|pago/.test(status))return "Gerando…";
+  return status||"—";
+}
+function capRenderList(reports){
+  var box=document.getElementById("capivara-list"),empty=document.getElementById("capivara-empty");
+  if(!reports.length){box.innerHTML="";empty.hidden=false;return}
+  empty.hidden=true;
+  box.innerHTML=reports.map(function(r){
+    var st=String(r.status||"");
+    var ready=/conclu|complet|pronto|done/i.test(st)||(!!r.overall_seal&&!/gerando|processando|aguardando|pendente|erro|falh/i.test(st));
+    var date=r.completed_at||r.created_at;
+    return '<div class="cap-list-item">'+
+      '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(r.plate||"—")+"</span></span>"+
+      '<span class="vc-main"><b>'+esc(r.vehicle_model||"Veículo consultado")+'</b><span class="vc-next">Capivara '+esc(capLevelLabel(r.level))+" · "+esc(date?fmtDateBR(date):"—")+" · "+esc(capStatusLabel(r.status))+"</span></span>"+
+      (r.overall_seal?capSealChip(r.overall_seal,""):"")+
+      '<span class="cap-list-actions">'+
+      '<button class="btn btn-brand btn-sm" data-cap-open="'+esc(r.id)+'" type="button">'+(ready?"Abrir relatório":"Abrir")+"</button>"+
+      (ready?'<button class="btn btn-ghost btn-sm" data-cap-pdf-item="'+esc(r.id)+'" type="button">Baixar PDF</button>':"")+
+      "</span></div>";
+  }).join("");
+}
+function capLoadList(force){
+  if(!BACKEND_READY){capRenderList(capDemoList());return}
+  if(capivara.listLoaded&&!force)return;
+  var box=document.getElementById("capivara-list");
+  box.innerHTML='<p class="skel-note"><span class="skel-dot"></span>Buscando suas capivaras…</p>';
+  document.getElementById("capivara-empty").hidden=true;
+  invokeFn("capivara-list",{}).then(function(data){
+    capivara.listLoaded=true;
+    capRenderList((data&&data.reports)||[]);
+  }).catch(function(err){
+    box.innerHTML='<div class="slot-free"><h3>Não conseguimos buscar suas capivaras</h3><p>'+esc(err.message||"Tente de novo em instantes.")+'</p><button class="btn btn-brand" id="btn-cap-list-retry" type="button">Tentar de novo</button></div>';
+    var retry=document.getElementById("btn-cap-list-retry");
+    if(retry)retry.addEventListener("click",function(){capLoadList(true)});
+  });
+}
+function openCapivaraReport(id){
+  selectedCapivaraId=id;
+  if(currentView!=="app")showView("app");
+  showTab("capivara");
+}
+document.addEventListener("click",function(e){
+  var open=e.target.closest("[data-cap-open]");
+  if(open){openCapivaraReport(open.dataset.capOpen);return}
+  var pdfItem=e.target.closest("[data-cap-pdf-item]");
+  if(pdfItem){
+    var id=pdfItem.dataset.capPdfItem;
+    if(!BACKEND_READY){capDownloadPdf(capDemoReport());return}
+    var label=pdfItem.textContent;
+    setBtnWaiting(pdfItem,"Preparando…");
+    invokeFn("capivara-get",{report_id:id}).then(function(data){
+      clearBtnWaiting(pdfItem,label);
+      var w=data&&data.report?data.report:data;
+      if(capReportReady(w))capDownloadPdf(w);
+      else toast("Este relatório ainda não está pronto para o PDF.");
+    }).catch(function(err){clearBtnWaiting(pdfItem,label);toast(err.message)});
+    return;
+  }
+  if(e.target.closest("[data-cap-pdf]")){capDownloadPdf();return}
+  if(e.target.closest("[data-cap-new]")){
+    selectedCapivaraId=null;capivara.currentReport=null;
+    capShow("form");capLoadList(true);syncHash();
+    document.getElementById("cap-plate").focus({preventScroll:true});
+    return;
+  }
+  if(e.target.closest("[data-cap-vigia]")){capVigia();return}
+  if(e.target.closest("[data-cap-retry]")){
+    if(capivara.reportId||selectedCapivaraId){capivara.reportId=selectedCapivaraId||capivara.reportId;capivara.approved=true;capShow("pay");capStartGenerating();capFetchReport()}
+    return;
+  }
+  if(e.target.closest("[data-cap-reopen]")){if(selectedCapivaraId)capLoadReport(selectedCapivaraId);return}
+  if(e.target.closest("[data-cap-newpix]")){
+    selectedCapivaraId=null;capShow("form");syncHash();
+    capFormError("Gere um novo Pix para concluir esta Capivara — nada foi cobrado até aqui.");
+    return;
+  }
+});
+function capVigia(){
+  var w=capivara.currentReport||{};
+  var R=w.report||{};
+  var plate=R.plate||w.plate||cleanPlate(document.getElementById("cap-plate").value);
+  var cpf=digits(document.getElementById("cap-cpf").value);
+  var nome=document.getElementById("cap-owner").value.trim();
+  var block=addVehicleBlock();
+  if(block){
+    showTab("planos");
+    toast(block+" Com o plano ativo, você adiciona esse carro e a vigilância começa.");
+    return;
+  }
+  showTab("adicionar");
+  if(plate)vehLookup.setPlate(plate);
+  if(cpf){
+    vehCpfInput.value=maskCpf(cpf);
+    if(nome){vehOwnerInput.value=nome;ownerManual=true;ownerAutoCpf="";updateOwnerStep()}
+    else if(validCpf(cpf))lookupCpfName(cpf);
+  }
+  toast("Dados da Capivara preenchidos. Confira e toque em “Salvar e começar a vigiar”.");
+}
+/* demonstração (sem back): relatório fictício, sem chamada paga */
+function capDemoList(){
+  return [{id:"demo-1",plate:"ABC1D23",level:"total",status:"concluida",overall_seal:"warn",created_at:new Date().toISOString(),completed_at:new Date().toISOString(),vehicle_model:"Chevrolet Onix LT 1.0"}];
+}
+function capDemoReport(){
+  var lvl=capivara.level||"total";
+  var demo={
+    id:"demo-1",plate:"ABC1D23",level:lvl,status:"concluida",overall_seal:"warn",
+    created_at:new Date().toISOString(),completed_at:new Date().toISOString(),
+    report:{
+      plate:"ABC1D23",level:capivara.level||"total",consulted_at:new Date().toISOString(),
+      overall:{seal:"warn",text:"Tem ponto de atenção neste veículo — leia os itens marcados."},
+      vehicle:{brand:"Chevrolet",model:"Onix LT 1.0",year:"2021/2021",color:"Prata",fuel:"Flex",city:"São Paulo/SP",fipe:68900,fipe_mes:"dezembro/2026"},
+      sections:[
+        {id:"identificacao",title:"Identificação do veículo",seal:"ok",seal_text:"Identificado",main:"Chevrolet Onix LT 1.0 2021/2021",lines:["<b>Placa:</b> ABC-1D23","<b>Marca/modelo:</b> Chevrolet Onix LT 1.0","<b>Ano:</b> 2021/2021","<b>Cor:</b> Prata · <b>Combustível:</b> Flex","<b>Cidade da placa:</b> São Paulo/SP"]},
+        {id:"fipe",title:"Valor de mercado (FIPE)",seal:"ok",seal_text:"Tabela FIPE",main:"Vale cerca de R$ 68.900",lines:["<b>Valor FIPE:</b> R$ 68.900","<b>Mês de referência:</b> dezembro/2026","É o valor médio de mercado do modelo — o preço real depende do estado do carro."]},
+        {id:"gravame",title:"Financiamento (gravame)",seal:"warn",seal_text:"Financiado",main:"Carro financiado — alienado a Banco Exemplo S.A. (fictício)",lines:["<b>Financeira:</b> Banco Exemplo S.A. (fictício)","Carro com financiamento ativo: quem vende precisa quitar a dívida ou transferir o financiamento com o banco."]},
+        {id:"renajud",title:"Bloqueio judicial (Renajud)",seal:"ok",seal_text:"Nada consta",main:"Sem bloqueio judicial",lines:["Nenhum bloqueio Renajud ativo nas bases consultadas."]},
+        {id:"roubo",title:"Roubo e furto",seal:"ok",seal_text:"Nada consta",main:"Sem registro de roubo ou furto",lines:["Nenhuma ocorrência ativa de roubo/furto nas bases consultadas."]},
+        {id:"debitos",title:"Débitos do veículo",seal:"ok",seal_text:"Em dia",main:"Documento em dia",lines:["<b>Licenciamento:</b> em dia","<b>IPVA:</b> em dia","<b>Multas:</b> em dia"]},
+        {id:"sinistro",title:"Sinistro (acidente)",seal:"ok",seal_text:"Nada consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro nas bases consultadas. Acidente sem seguro pode não aparecer — inspeção continua valendo."]},
+        {id:"leilao",title:"Leilão",seal:"ok",seal_text:"Nada consta",main:"Sem passagem por leilão",lines:["Nenhum leilão nas bases consultadas."]},
+        {id:"busca_apreensao",title:"Busca e apreensão",seal:"ok",seal_text:"Limpo nos tribunais",main:"Nenhum processo de busca e apreensão encontrado para o titular nesta demonstração",lines:[]}
+      ],
+      ba:{stage:0,stage_label:"Limpo nos tribunais",sem_processo:true,vinculo_confirmado:false,processes:[]},
+      fontes:["Demonstração com dados fictícios — no uso real, as bases oficiais consultadas aparecem aqui."],
+      avisos:["Este é um relatório de exemplo (Onix, placa ABC1D23). Nenhum dado real foi consultado e nada foi cobrado.","Foto do momento: os dados valem para a data da consulta e podem mudar depois."]
+    }
+  };
+  /* a demonstração respeita o nível, igual ao relatório real */
+  demo.report.sections=demo.report.sections.filter(function(s){
+    if(s.id==="debitos")return lvl!=="basica";
+    if(s.id==="sinistro"||s.id==="leilao")return lvl==="total";
+    return true;
+  });
+  demo.report.level=lvl;
+  return demo;
+}
+function capDemoGenerate(plate){
+  capivara.searchedPlate=plate;
+  capivara.reportId="demo-1";
+  selectedCapivaraId="demo-1";
+  syncHash();
+  capShow("pay");
+  document.getElementById("cap-pix-plate").textContent=plate;
+  document.getElementById("cap-pix-amount").innerHTML="<small>R$</small> "+CAP_LEVELS[capivara.level].price.replace(/,(\d{2})$/,"<small>,$1</small>");
+  document.getElementById("cap-pix-summary").innerHTML='<div class="invoice-row"><span>Demonstração · sem pagamento de verdade</span><b>R$ 0,00</b></div>';
+  setQrImage("cap-qr-img","cap-qr-wait",null);
+  document.getElementById("cap-qr-wait").textContent="Demonstração: nenhum Pix é gerado aqui";
+  document.getElementById("cap-pix-code").value="";
+  document.getElementById("cap-pix-timer").textContent="demonstração";
+  capStartGenerating();
+  setTimeout(function(){
+    stopVerifyWait("cap-verify-wait");
+    capRenderReport(capDemoReport());
+    toast("Capivara de demonstração pronta 🦫");
+  },2600);
+}
+document.getElementById("btn-demo-capivara").addEventListener("click",function(){enterDemo("capivara")});
+
 /* ---------- boot: sessão, plano pendente e consulta em andamento ---------- */
 function restorePendingPlan(){
   try{
@@ -5966,6 +7063,8 @@ function updateAdminVisibility(){
   if(demoBtn)demoBtn.hidden=BACKEND_READY;
   var demoRadar=document.getElementById("btn-demo-radar");
   if(demoRadar)demoRadar.hidden=BACKEND_READY;
+  var demoCapivara=document.getElementById("btn-demo-capivara");
+  if(demoCapivara)demoCapivara.hidden=BACKEND_READY;
 }
 function fmtNum(v){
   if(v===null||v===undefined||v==="")return "—";
