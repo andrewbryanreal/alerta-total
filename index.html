@@ -2112,7 +2112,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       oficial:{cls:"",html:'<h3>🚨 ALERTA — oficial foi fazer a intimação</h3><p>O oficial de justiça esteve no endereço para fazer a intimação e <b>não localizou o carro</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Isso não encerra a procura: se não acha, ele volta com certidão negativa e a procura continua — ele pode voltar, e o banco pode indicar outro endereço. A vigilância continua e a gente te avisa de qualquer novidade.</p><span class="time">14:32</span>'},
       localizado:{cls:" urgent",html:'<h3>🚨🚨 URGENTE — veículo localizado</h3><p>O seu veículo foi <b>localizado pelo banco</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Verifique agora se há <b>localizador/rastreador</b> instalado no carro. Com o veículo localizado, o oficial pode pedir autorização ao juiz para fazer a apreensão.</p><span class="time">16:58</span>'},
       apreensao:{cls:" urgent",html:'<h3>🚨🚨🚨 URGENTE — apreensão iminente</h3><p>O oficial de justiça <b>pediu autorização ao juiz</b> para apreender o seu veículo.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>A apreensão pode acontecer <b>a qualquer momento</b>. Essa é a última etapa da procura: o guincho pode aparecer sem novo aviso.</p><span class="time">17:24</span>'},
-      "sem-processo":{cls:" good",html:'<h3>✅ Busca e apreensão finalizada</h3><p>Respira: o banco <b>desistiu daquele processo</b>, o juiz o <b>extinguiu</b> e <b>não há processo ativo no tribunal</b>. No processo anterior, o oficial foi ao endereço e <b>não localizou o carro</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>📅 03/11/2025 — banco entrou com a busca e apreensão<br>📅 18/11/2025 — liminar e mandado expedido<br>📅 09/12/2025 — oficial foi ao endereço e não localizou<br>📅 27/02/2026 — banco desistiu daquele processo<br>📅 12/03/2026 — juiz extinguiu o processo anterior</p><p>🏦 <b>Financiamento ativo · gravame existente.</b> Isso não é quitação: o banco pode abrir um processo novo. <b>🛡️ Vigilância continua</b> em pesquisas frequentes — se ele se mexer, você é avisado aqui no WhatsApp.</p><p>🔓 <b>Renajud (outra coisa):</b> bloqueio retirado pelo banco em 26/03/2026. Hoje o carro está sem bloqueio no Detran — pode regularizar a documentação e rodar.</p><span class="time">10:15</span>'}
+      "sem-processo":{cls:" good",html:'<h3>✅ Busca e apreensão finalizada</h3><p>Respira: o banco <b>desistiu daquele processo</b>, o juiz o <b>extinguiu</b> e <b>não há processo ativo no tribunal</b>. No processo anterior, o oficial foi ao endereço e <b>não localizou o carro</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>📅 03/11/2025 — banco entrou com a busca e apreensão<br>📅 18/11/2025 — liminar e mandado expedido<br>📅 09/12/2025 — oficial foi ao endereço e não localizou<br>📅 27/02/2026 — banco desistiu daquele processo<br>📅 12/03/2026 — juiz extinguiu o processo anterior</p><p>🏦 <b>Financiamento ativo.</b> Isso não é quitação: o banco pode abrir um processo novo. <b>🛡️ Vigilância continua</b> em pesquisas frequentes — se ele se mexer, você é avisado aqui no WhatsApp.</p><p>🔓 <b>Renajud (outra coisa):</b> bloqueio retirado pelo banco em 26/03/2026. Hoje o carro está sem bloqueio no Detran — pode regularizar a documentação e rodar.</p><span class="time">10:15</span>'}
     };
     var slot=document.getElementById("wa-msg-slot");
     var status=document.getElementById("wa-status");
@@ -3597,7 +3597,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-28";
+const APP_VERSION = "2026-12-16-29";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4004,9 +4004,9 @@ function supportCarAnswer(){
     var lines=vs.map(function(v){
       var nome=v.nickname?v.nickname+" · "+v.model:v.model;
       var fim=plateKey(v.plate).slice(-4);
-      var etapa=v.closed?((gravameActiveOf(v)?"<b>busca e apreensão finalizada</b> ✅ — não há processo ativo no tribunal; financiamento ativo e gravame existente, então a vigilância continua":"<b>sem processo ativo</b> ✅ — a vigia continua")+(renajudRemovedLabel(v)?" · 🔓 Renajud retirado pelo banco em "+esc(renajudRemovedLabel(v))+" (sem bloqueio no Detran hoje)":""))
+      var etapa=v.closed?((gravameActiveOf(v)?"<b>busca e apreensão finalizada</b> ✅ — não há processo ativo no tribunal; financiamento ativo, então a vigilância continua":"<b>sem processo ativo</b> ✅ — a vigia continua")+(renajudRemovedLabel(v)?" · 🔓 Renajud retirado pelo banco em "+esc(renajudRemovedLabel(v))+" (sem bloqueio no Detran hoje)":""))
         :isUrgentMax(v)?"🚨 atenção máxima — abra o Painel agora"
-        :(typeof v.level==="number"&&v.level===0)?"<b>sem processo de busca e apreensão ativo</b> ✅ — limpo nos tribunais; vamos continuar monitorando, qualquer novidade te avisamos"+(gravameActiveOf(v)?" · financiamento ativo · gravame existente":"")
+        :(typeof v.level==="number"&&v.level===0)?"<b>sem processo de busca e apreensão ativo</b> ✅ — limpo nos tribunais; vamos continuar monitorando, qualquer novidade te avisamos"+(gravameActiveOf(v)?" · financiamento ativo":"")
         :(v.secret===true||v.segredo===true)?"🚨 <b>processo em segredo de justiça</b> — verifique rastreador/tag no carro"
         :(typeof v.level==="number"&&v.level>=4)?"🚨 <b>veículo localizado — busca e apreensão iminente</b> — verifique rastreador/tag no carro"
         :(typeof v.level==="number"&&v.level>0)?"<b>"+urgencyOf(v).label+"</b>"
@@ -5374,7 +5374,7 @@ var STAGE_FULL=["Limpo nos tribunais","Processo aberto","Mandado expedido — of
    EXTINTO/finalizado é estado VERDE. Aquele processo não existe mais
    no tribunal — não é "processo aberto" (isso só vale para processo
    realmente ativo, etapas 1-4). A tag fica verde: "🟢 Busca e apreensão finalizada". Se o financiamento/gravame continua ativo, isso fica
-   bem descrito no topo (financiamento ativo, gravame existente,
+   bem descrito no topo (financiamento ativo,
    vigilância continua) e a vigia segue em pesquisas frequentes
    procurando um processo novo — sem revelar a cadência ao cliente.
    Sem gravame, o estado é só "Sem processo ativo". Carro que nunca
@@ -5419,9 +5419,7 @@ function gravameBankOf(v){
 }
 function financingBadgesHTML(v){
   if(!gravameActiveOf(v))return "";
-  var bank=gravameBankOf(v);
   return '<div class="state-badges"><span class="state-badge">Financiamento ativo</span>'+
-    '<span class="state-badge">Gravame existente'+(bank?" ("+esc(bank)+")":"")+'</span>'+
     '<span class="state-badge">🛡️ Vigilância continua</span></div>';
 }
 /* Tag de cor (sem termômetro no app logado): a cor mostra a
@@ -5739,7 +5737,7 @@ function stageChip(v){
   var u=urgencyOf(v);
   var extra="";
   if(v.closed)extra=gravameActiveOf(v)?"Vigia ativa · financiamento ativo":"Vigia ativa";
-  else if(v.level===0)extra=gravameActiveOf(v)?"Financiamento ativo · gravame existente":"Vigilância continua";
+  else if(v.level===0)extra=gravameActiveOf(v)?"Financiamento ativo":"Vigilância continua";
   else if(v.level===3)extra="Oficial foi ao endereço";
   return '<span class="urgency-tag '+u.key+'" style="font-size:13px;padding:7px 13px">'+u.label+'</span>'+
     (extra?'<span class="stage-chip '+(u.key==="ok"?"closed":"lv3")+'">● '+esc(extra)+"</span>":"");
@@ -5751,10 +5749,10 @@ function vehicleCompactCard(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var name=v.nickname?v.nickname+" · "+v.model:v.model;
   var lastMile=(!v.closed&&level>=1)?recentMilestonesOf(v,1)[0]:null;
-  var next=finishedWithFinancingOf(v)?"Financiamento ativo · gravame existente<br>🛡️ Vigilância continua — pesquisas frequentes procurando um processo novo"
+  var next=finishedWithFinancingOf(v)?"Financiamento ativo<br>🛡️ Vigilância continua — pesquisas frequentes procurando um processo novo"
     :v.closed?"Sem processo ativo · vamos continuar monitorando — qualquer novidade, te avisamos"
     :level<0?"Primeira verificação em andamento"
-    :level===0?"Sem processo de busca e apreensão ativo · vamos continuar monitorando — qualquer novidade, te avisamos"+(gravameActiveOf(v)?"<br>Financiamento ativo · gravame existente":"")
+    :level===0?"Sem processo de busca e apreensão ativo · vamos continuar monitorando — qualquer novidade, te avisamos"+(gravameActiveOf(v)?"<br>Financiamento ativo":"")
     :esc(urgencyStateTitle(v))+(lastMile?" · último marco: "+esc((lastMile.date?lastMile.date+" — ":"")+lastMile.label):"");
   var seals=stageChip(v);
   if(v.renajud===true)seals+='<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>';
@@ -5935,13 +5933,12 @@ function renderPainel(){
   }else if(finishedCar){
     var closedCar=finishedCar;
     var gravameAtivo=gravameActiveOf(closedCar);
-    var bank=gravameBankOf(closedCar);
     document.getElementById("painel-sub").textContent=painelSaudacao()+(gravameAtivo
       ?" Respira: a busca e apreensão foi finalizada e não há processo ativo no tribunal. O financiamento continua ativo, então a vigilância continua. 📲"
       :" Sem processo ativo e a vigilância continua. 📲");
     alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(closedCar).label+'</span><h2>'+(gravameAtivo?'Respira. A busca e apreensão foi <span class="hl">finalizada.</span>':'Sem processo ativo. <span class="hl">A vigilância continua.</span>')+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(closedCar.model)+" · placa "+esc(closedCar.plate)+"</span></h2>"+
       '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(closedCar)+"</span></div>"+
-      (gravameAtivo?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · Gravame existente'+(bank?" ("+esc(bank)+")":"")+' · 🛡️ Vigilância continua.</b> Isso não é quitação: vamos continuar monitorando em pesquisas frequentes e, se o banco abrir um processo novo, o alerta chega no seu WhatsApp.</span></div>'
+      (gravameAtivo?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b> Isso não é quitação: vamos continuar monitorando em pesquisas frequentes e, se o banco abrir um processo novo, o alerta chega no seu WhatsApp.</span></div>'
         :'<div class="ba-line"><span class="ic">👀</span><span><b>Vamos continuar monitorando</b> — qualquer novidade, te avisamos no WhatsApp.</span></div>')+
       '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(closedCar.plate))+'" type="button">🚗 Ver o carro e o histórico do processo anterior</button>'+
       '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
@@ -5957,11 +5954,10 @@ function renderPainel(){
       return;
     }
     var cleanGravame=gravameActiveOf(cleanCar);
-    var cleanBank=gravameBankOf(cleanCar);
     document.getElementById("painel-sub").textContent=painelSaudacao()+" Sem processo de busca e apreensão ativo. 🛡️ Vamos continuar monitorando — qualquer novidade, te avisamos pelo WhatsApp. 📲";
     alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(cleanCar).label+'</span><h2>Sem processo de busca e apreensão ativo. <span class="hl">A vigilância continua.</span>'+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(cleanCar.model)+" · placa "+esc(cleanCar.plate)+"</span></h2>"+
       '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(cleanCar)+"</span></div>"+
-      (cleanGravame?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · Gravame existente'+(cleanBank?" ("+esc(cleanBank)+")":"")+' · 🛡️ Vigilância continua.</b></span></div>':"")+
+      (cleanGravame?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b></span></div>':"")+
       '<div class="ba-warn">⚠️ <b>Fique tranquilo:</b> se um processo aparecer ou entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.</div>'+
       '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(cleanCar.plate))+'" type="button">🚗 Ver o carro</button>'+
       '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button></div></div>';
@@ -7798,7 +7794,7 @@ function reportText(){
     lines.push((allClosedTxt?"Processos anteriores de busca e apreensão encontrados: ":"Processos de busca e apreensão encontrados: ")+processes.length);
     lines.push(allClosedTxt
       ?(processes.some(gravameActiveOf)
-        ?"Hoje: busca e apreensão finalizada — não há processo ativo no tribunal. Tag: 🟢 Busca e apreensão finalizada. Financiamento ativo e gravame existente: isso não é quitação — o banco pode abrir um processo novo."
+        ?"Hoje: busca e apreensão finalizada — não há processo ativo no tribunal. Tag: 🟢 Busca e apreensão finalizada. Financiamento ativo: isso não é quitação — o banco pode abrir um processo novo."
         :"Hoje: sem processo ativo. Tag: 🟢 Busca e apreensão finalizada.")
       :"Tag (processo mais urgente): "+urgencyOf({level:report.hottest_level||0}).label+".");
     processes.forEach(function(p,i){
