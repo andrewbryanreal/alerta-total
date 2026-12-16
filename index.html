@@ -2149,7 +2149,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div class="page-head">
           <div>
             <h1 id="greeting">Olá, Cliente</h1>
-            <p id="painel-sub">Acompanhe o termômetro de localização de cada carro da sua carteira e os últimos sinais da procura, enquanto a quitação não sai.</p>
+            <p id="painel-sub">Olá 👋 Hoje seus carros estão fora da mira. ✅ Mas a vigia não dorme: se o banco se mexer, você sabe pelo WhatsApp. 📲</p>
           </div>
         </div>
 
@@ -3062,7 +3062,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-8";
+const APP_VERSION = "2026-12-16-9";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4517,6 +4517,14 @@ function renderUpdates(){
   document.getElementById("history-list").innerHTML=state.updates.map(updateItemHTML).join("");
   renderPlateFilters();
 }
+/* Saudação do subtítulo do Painel: primeiro nome de quem está logado;
+   sem nome (ou só o placeholder "Cliente"), vai só o "Olá 👋". */
+function painelSaudacao(){
+  var raw=(state.profile&&state.profile.full_name)||state.userName||"";
+  var first=String(raw).trim().split(/\s+/)[0]||"";
+  if(!first||first==="Cliente")return "Olá 👋";
+  return "Olá, "+first+" 👋";
+}
 function renderPainel(){
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
@@ -4530,7 +4538,9 @@ function renderPainel(){
   var planActive=!!(state.plan&&state.subscription&&["active","past_due","suspended"].indexOf(state.subscription.subscription_status||state.subscription.status)>=0);
   if(!vs.length){
     sitEl.textContent="—";sitEl.style.color="";sitSub.textContent="Cadastre um carro para vigiar";
-    document.getElementById("painel-sub").textContent="Acompanhe o termômetro de localização de cada carro da sua carteira e os últimos sinais da procura, enquanto a quitação não sai.";
+    document.getElementById("painel-sub").textContent=painelSaudacao()+(planActive
+      ?" A vigia está ligada: adicione seu carro para ela começar a olhar. Veja abaixo como começar. 📲"
+      :" Assine um plano para ligar a vigia nos seus carros. Veja abaixo como começar. 📲");
     alertBox.innerHTML=planActive
       ?'<div class="big-alert info"><span class="tag">VIGILÂNCIA LIGADA</span><h2>Adicione seu primeiro carro comprado</h2><p>Cadastre a placa e o CPF do titular do financiamento: a primeira varredura nacional roda na hora e o termômetro mostra em que etapa a procura está.</p><div class="row"><button class="btn btn-white" data-tab="garagem" type="button">Adicionar carro à carteira</button></div></div>'
       :'<div class="big-alert info"><span class="tag">COMECE A VIGIAR</span><h2>Assine um plano e ligue a vigilância</h2><p>Com o plano ativo, cada carro comprado entra nas varreduras frequentes e você é avisado no WhatsApp assim que um sinal de localização for publicado.</p><div class="row"><button class="btn btn-white" data-open-plano type="button">Ver planos</button></div></div>';
@@ -4584,9 +4594,16 @@ function renderPainel(){
     var warnBox=hotCar.renajud===true?"⚠️ <b>Renajud ativo:</b> o juiz mandou bloquear este carro no Detran. Ele não pode ser transferido enquanto o bloqueio estiver ativo."
       :hotLevel>=2?"⚠️ <b>Não baixe a guarda:</b> a partir daqui, cada movimentação do oficial conta. A gente sonda este processo todos os dias e te avisa no WhatsApp."
       :"⚠️ <b>Fique tranquilo:</b> se o processo entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.";
-    document.getElementById("painel-sub").textContent=hotLevel>=1
-      ?"A procura pelo "+hotCar.model+" (placa "+hotCar.plate+") está na etapa "+(stage+1)+" de 5: "+THERMO_FULL[stage].toLowerCase()+". Veja o termômetro e aja antes da próxima tentativa."
-      :"Um carro pede sua atenção agora. Toque para ver o detalhe completo na Carteira.";
+    document.getElementById("painel-sub").textContent=painelSaudacao()+(urgent
+      ?(secret?" Urgente: o processo sumiu da consulta pública. Veja abaixo o que aconteceu. 📲"
+              :" Urgente: o banco se mexeu e a apreensão pode estar perto. Veja abaixo o que aconteceu. 📲")
+      :hotLevel>=4?" Urgente: um dos seus carros foi localizado. Veja abaixo o que aconteceu. 📲"
+      :hotLevel===3?" Atenção: o oficial está na procura de um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :hotLevel===2?" Atenção: o juiz mandou procurar um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :hotLevel===1?" Atenção: o banco abriu processo contra um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :pending?" Atenção: achamos um processo que pode ser de um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :hotCar.renajud===true?" Atenção: um dos seus carros está com bloqueio Renajud. Veja abaixo o que aconteceu. 📲"
+      :" Atenção: o banco se mexeu. Veja abaixo o que aconteceu. 📲");
     alertBox.innerHTML='<div class="big-alert'+tone+'"><span class="tag">'+tag+'</span>'+(hotCar.renajud===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+
       "<h2>"+title+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(hotCar.model)+" · placa "+esc(hotCar.plate)+"</span></h2>"+
       '<div class="ba-line"><span class="ic">🔍</span><span>'+line1+"</span></div>"+
@@ -4596,14 +4613,14 @@ function renderPainel(){
       '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
       '<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button></div></div>';
   }else if(!active.length){
-    document.getElementById("painel-sub").textContent="Os casos da sua carteira foram encerrados. O histórico completo continua guardado aqui.";
+    document.getElementById("painel-sub").textContent=painelSaudacao()+" Boa notícia: os casos dos seus carros foram encerrados. ✅ Veja abaixo o que aconteceu. 📲";
     alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ CASO ENCERRADO</span><h2>Respira. <span class="hl">Nenhuma procura ativa na sua carteira.</span> 🛡️</h2>'+
       '<div class="ba-line"><span class="ic">🔍</span><span><b>Os processos acompanhados foram encerrados.</b> Zero busca e apreensão ativa contra seus carros.</span></div>'+
       '<div class="ba-line"><span class="ic">👀</span><span><b>Comprou outro carro financiado?</b> Adicione à carteira e a vigilância começa na primeira verificação.</span></div>'+
       '<button class="btn btn-white btn-main" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
       '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
   }else{
-    document.getElementById("painel-sub").textContent="Procuramos em todo o Brasil: limpo nos tribunais. A varredura se repete em varreduras frequentes e você é avisado no WhatsApp se o oficial se mexer.";
+    document.getElementById("painel-sub").textContent=painelSaudacao()+" Hoje seus carros estão fora da mira. ✅ Mas a vigia não dorme: se o banco se mexer, você sabe pelo WhatsApp. 📲";
     alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ FORA DA MIRA POR ENQUANTO</span><h2>Respira. <span class="hl">Seus carros estão fora da mira.</span> 🛡️</h2>'+
       '<div class="ba-line"><span class="ic">🔍</span><span><b>Varremos os tribunais de todo o Brasil.</b> Zero busca e apreensão contra seus carros.</span></div>'+
       '<div class="ba-line"><span class="ic">👀</span><span><b>Hoje está limpo. Amanhã, a gente continua de olho.</b> Se o banco se mexer no tribunal, o alerta chega no seu WhatsApp.</span></div>'+
@@ -7679,6 +7696,7 @@ function enterDemo(tab){
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
   document.getElementById("greeting").textContent="Olá, Andrew";
+  renderPainel();
   updateAdminVisibility();
   clearPendingRoute();
   showView("app");showTab(tab);
