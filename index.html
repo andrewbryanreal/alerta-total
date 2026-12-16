@@ -1095,15 +1095,28 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .radar-mode button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .radar-mode-note{margin:-8px 2px 16px;color:#ffd98a;font-size:13.5px;line-height:1.55;font-weight:700}
 .radar-mode[hidden],.radar-actions[hidden]{display:none}
-.page-head .radar-platform-note{margin-top:10px;color:var(--brand-ink);font-size:14.5px;font-weight:800}
-/* navegador sem Bluetooth para sites (iPhone): estado claro, sem
-   controle de varredura real — só a explicação e a Demonstração */
-.radar-unsupported{margin-bottom:18px;background:var(--warn-bg);border:1.5px solid #fedf89;color:#5c3d05;border-radius:18px;padding:18px;text-align:left}
+/* navegador sem Bluetooth para sites: estado claro no topo da tela
+   do radar, sem controle de varredura real — só a explicação e a
+   Demonstração. No iPhone/iPad, a caixa é vermelha (classe .ios). */
+.radar-unsupported{scroll-margin-top:84px;margin-bottom:18px;background:var(--warn-bg);border:1.5px solid #fedf89;color:var(--warn-ink);border-radius:18px;padding:18px;text-align:left}
 .radar-unsupported[hidden]{display:none}
 .radar-unsupported h2{margin:0 0 9px;font-size:19px;line-height:1.3;color:var(--warn-ink)}
+.radar-unsupported.ios{background:var(--bad-bg);border:2px solid #d92d20;color:var(--bad-ink)}
+.radar-unsupported.ios h2{color:var(--bad);font-size:20px}
 .radar-unsupported p{margin:0 0 10px;font-size:15px;line-height:1.6}
-.radar-unsupported .btn{width:100%;padding:16px;font-size:16px;margin-top:6px}
-.radar-unsupported .radar-unsupported-note{margin:10px 0 0;font-size:13.5px;font-weight:700;text-align:center}
+.radar-unsupported p:last-child{margin-bottom:0}
+/* oferta da demonstração: bloco separado, abaixo e fora do cartão
+   vermelho — demonstrar dentro do aviso só instiga quem está no
+   aparelho onde o radar não funciona */
+.radar-demo-offer{margin-bottom:18px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:left}
+.radar-demo-offer[hidden]{display:none}
+.radar-demo-offer h2{margin:0 0 12px;font-size:17px;line-height:1.35;color:var(--ink)}
+.radar-demo-offer .btn{width:100%;padding:16px;font-size:16px}
+.radar-demo-offer-note{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted);text-align:center}
+/* simulação discreta da tela do iPhone (só no Android / ?simular=iphone) */
+.radar-simulate-row{text-align:center;margin-top:20px}
+.radar-simulate-row[hidden]{display:none}
+.radar-simulate-link{border:0;background:none;padding:12px 16px;min-height:44px;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .radar-permission{margin:0 0 16px;background:var(--warn-bg);border:1.5px solid #fedf89;color:#5c3d05;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55;font-weight:700;scroll-margin-top:84px}
 .radar-permission b{color:var(--warn-ink)}
 .radar-permission-flag{display:block;margin-top:6px}
@@ -1599,18 +1612,15 @@ img,svg{max-width:100%}
 .config-sec-title{margin:0 0 6px;font-size:20px}
 .config-sec-sub{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.55}
 #config-plano{scroll-margin-top:84px}
-.theme-choice{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.theme-choice button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:15px 16px;color:var(--ink);font-weight:900;font-size:16px}
-.theme-choice button small{display:block;font-weight:700;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
-.theme-choice button .theme-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px}
-.theme-choice button[data-theme-choice="light"] .theme-ic{background:#fff7e0;border:1.5px solid #fedf89}
-.theme-choice button[data-theme-choice="dark"] .theme-ic{background:#0b2a5b;border:1.5px solid #2c4266}
-.theme-choice button[aria-pressed="true"]{border-color:var(--brand-ink);background:var(--blue-bg)}
-.theme-choice button[aria-pressed="true"] .theme-pick{margin-left:auto;color:var(--ok);font-size:18px}
-.theme-choice button .theme-pick{margin-left:auto;color:transparent;font-size:18px}
+.theme-item{flex-wrap:wrap;cursor:default}
+.theme-item:hover{border-color:var(--line);background:var(--card)}
+.theme-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex-basis:100%;background:var(--grey-bg);border:1.5px solid var(--line);border-radius:999px;padding:5px;margin-top:4px}
+.theme-seg button{border:0;background:transparent;border-radius:999px;padding:11px 8px;font-weight:900;font-size:15px;color:var(--muted);min-height:46px;transition:background .15s,color .15s}
+.theme-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 14px -8px rgba(245,179,1,.9)}
+.theme-seg button:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
 .pass-form{max-width:480px}
 .pass-form .field{margin-bottom:14px}
-@media(max-width:560px){.theme-choice{grid-template-columns:1fr}.config-avatar{width:56px;height:56px;font-size:21px}}
+@media(max-width:560px){.config-avatar{width:56px;height:56px;font-size:21px}}
 .avatar-grid{display:flex;flex-wrap:wrap;gap:11px;margin:4px 0 16px}
 .avatar-grid button{width:58px;height:58px;min-height:58px;border-radius:50%;border:3px solid transparent;padding:0;overflow:hidden;background:none}
 .avatar-grid button svg{width:100%;height:100%;display:block}
@@ -1618,17 +1628,40 @@ img,svg{max-width:100%}
 .avatar-actions{display:flex;gap:11px;flex-wrap:wrap}
 .top-avatar svg,.avatar svg,.config-avatar svg{width:100%;height:100%;display:block}
 
+/* Menu limpo estilo app: uma coisa por tela (Sua conta e Ajuda).
+   Tocar na fotinha abre a lista; cada item abre só a sua tela,
+   com botão de voltar — nada empilhado. */
+.acct-narrow{max-width:640px}
+.config-view,.help-view{animation:in .25s ease}
+@media(prefers-reduced-motion:reduce){.config-view,.help-view{animation:none}}
+.acct-menu{display:grid;gap:11px}
+.acct-item{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px 18px;color:var(--ink);min-height:72px;transition:border-color .15s,background .15s}
+.acct-item:hover{border-color:var(--brand2);background:var(--blue-bg)}
+.acct-item:focus-visible,.sub-back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.acct-item .ai-ic{flex:none;width:50px;height:50px;border-radius:50%;background:var(--blue-bg);display:grid;place-items:center;font-size:24px;line-height:1}
+.acct-item .ai-txt{flex:1;min-width:0}
+.acct-item .ai-txt b{display:block;font-size:17.5px;line-height:1.3}
+.acct-item .ai-txt span{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
+.acct-item .ai-arrow{flex:none;font-size:26px;font-weight:900;color:var(--muted);line-height:1}
+.acct-item .badge{flex:none;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
+.acct-item.whats{margin-top:14px}
+.acct-item.whats .ai-ic{background:var(--ok-bg)}
+.acct-item.danger{margin-top:14px}
+.acct-item.danger .ai-ic{background:var(--bad-bg)}
+.acct-item.danger .ai-txt b{color:var(--bad)}
+.sub-back{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;color:var(--brand-ink);margin-bottom:18px;min-height:46px;transition:border-color .15s,background .15s}
+.sub-back:hover{border-color:var(--brand2);background:var(--blue-bg)}
+.help-answer p{margin:0;font-size:17px;line-height:1.7;color:var(--ink2)}
+.help-answer p+p{margin-top:14px}
+.help-answer .cap-trust{margin:16px 0 0;font-size:15.5px}
+.help-answer .btn{margin-top:18px}
+@media(max-width:560px){
+  .acct-item{padding:14px 15px;min-height:68px}
+  .acct-item .ai-ic{width:46px;height:46px;font-size:22px}
+  .acct-item .ai-txt b{font-size:16.5px}
+}
+
 /* ============ AJUDA (dúvidas + WhatsApp) ============ */
-.help-entry{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:19px 20px;margin-bottom:18px;color:var(--ink);transition:border-color .15s,background .15s}
-.help-entry:hover{border-color:var(--pix);background:var(--ok-bg)}
-.help-entry .he-ic{flex:none;width:50px;height:50px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center}
-.help-entry .he-txt{flex:1;min-width:0}
-.help-entry .he-txt b{display:block;font-size:18px;line-height:1.25}
-.help-entry .he-txt span{display:block;color:var(--muted);font-size:14.5px;line-height:1.45;margin-top:2px}
-.help-entry .he-arrow{flex:none;font-size:24px;font-weight:900;color:var(--muted);line-height:1}
-.help-faq{padding:8px 22px;margin-bottom:18px}
-.help-faq summary{font-size:16.5px;padding:18px 2px}
-.help-faq details p{margin:0 2px 19px;font-size:15.5px}
 .help-contact{text-align:left}
 .help-contact h2{margin:0 0 6px;font-size:21px;line-height:1.25}
 .help-contact .hc-sub{margin:0 0 18px;color:var(--muted);font-size:15.5px;line-height:1.6}
@@ -1647,9 +1680,78 @@ img,svg{max-width:100%}
 .help-link.discreet{background:none;border:0;padding:10px 14px;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .help-link.discreet:hover{color:var(--brand-ink);background:none}
 @media(max-width:560px){
-  .help-faq{padding:4px 17px}
-  .help-entry{padding:17px}
   .help-wa-btn{font-size:17px;padding:17px 18px}
+}
+
+/* ============ SUPORTE GUIADO (atendente automático, sem IA) ============
+   Balãozinho flutuante discreto nas telas logadas do app: botão
+   redondo pequeno, só o ícone de conversa (sem texto) e pontinho
+   verde de "online" no cantinho. Fora da home pública e do login.
+   Toque abre a janelinha de conversa com respostas aprovadas. */
+.support-fab{position:fixed;right:20px;bottom:24px;z-index:60;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;background:linear-gradient(150deg,var(--brand2),var(--brand));color:var(--brand);border:1.5px solid rgba(255,255,255,.45);border-radius:50%;box-shadow:0 6px 16px -6px rgba(11,42,91,.45);transition:transform .15s,opacity .15s,bottom .2s}
+/* no relatório da Capivara o balão sobe, para não cobrir o botão
+   "Baixar PDF do relatório" do fim da tela */
+#support-widget.support-raised .support-fab{bottom:88px}
+.support-fab:hover{transform:translateY(-1px)}
+.support-fab:focus-visible,.support-close:focus-visible,.sup-chip:focus-visible,.sup-action:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.support-fab .sf-ic{display:block}
+.support-fab .sf-dot{position:absolute;top:0;right:0;width:11px;height:11px;border-radius:50%;background:#12b76a;border:2px solid #fff}
+/* aparição suave uma única vez, sem pulso chamativo */
+.support-fab.appear{animation:supAppear .45s ease both}
+@keyframes supAppear{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+#support-widget.open .support-fab{opacity:0;pointer-events:none;transform:translateY(8px)}
+.support-backdrop{position:fixed;inset:0;z-index:61;background:rgba(8,18,34,.42)}
+.support-panel{position:fixed;right:22px;bottom:24px;z-index:62;width:min(396px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 48px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 34px 74px -24px rgba(8,18,34,.65);animation:supIn .28s cubic-bezier(.2,.9,.3,1.12)}
+@keyframes supIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.support-head{display:flex;align-items:center;gap:12px;background:linear-gradient(130deg,var(--brand),var(--brand2));color:#fff;padding:16px 18px;flex:none}
+.support-head .sh-ic{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.support-head b{display:block;font-size:17px;line-height:1.25}
+.support-head span{display:block;font-size:13px;color:#c9dcfa;line-height:1.35;margin-top:1px}
+.support-close{margin-left:auto;flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:17px;font-weight:900}
+.support-close:hover{background:rgba(255,255,255,.28)}
+.support-messages{overflow-y:auto;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg);scroll-behavior:smooth}
+.sup-row{display:flex;gap:8px;align-items:flex-end;animation:supMsg .3s ease}
+@keyframes supMsg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sup-row.user{justify-content:flex-end}
+.sup-avatar{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.sup-bubble{max-width:84%;padding:12px 15px;font-size:15px;line-height:1.58;border-radius:18px;border-bottom-left-radius:5px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(11,42,91,.35)}
+.sup-bubble b{color:var(--ink)}
+.sup-row.user .sup-bubble{background:var(--brand2);border-color:var(--brand2);color:#fff;border-radius:18px;border-bottom-right-radius:5px;font-weight:700}
+.sup-typing{display:inline-flex;gap:5px;align-items:center;padding:15px 16px}
+.sup-typing i{width:8px;height:8px;border-radius:50%;background:var(--faint);animation:waTyping 1s infinite}
+.sup-typing i:nth-child(2){animation-delay:.15s}
+.sup-typing i:nth-child(3){animation-delay:.3s}
+.sup-chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:38px;animation:supMsg .3s ease}
+.sup-chip{background:var(--card);border:2px solid var(--brand2);color:var(--brand-ink);border-radius:999px;padding:10px 16px;font-weight:800;font-size:14.5px;line-height:1.35;text-align:left;min-height:44px;max-width:100%;transition:background .15s,color .15s}
+.sup-chip:hover{background:var(--brand2);color:#fff}
+.sup-chip.whats{border-color:#0e7c3e;color:#0e7c3e}
+.sup-chip.whats:hover{background:#0e7c3e;color:#fff}
+.sup-chip.ghost{border-color:var(--line);color:var(--muted)}
+.sup-chip.ghost:hover{background:var(--grey-bg);color:var(--ink)}
+.sup-actions{display:flex;flex-direction:column;gap:8px;padding-left:38px;animation:supMsg .3s ease}
+.sup-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:900;font-size:15px;line-height:1.3;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 20px -12px rgba(245,179,1,.95)}
+.sup-action.whats{background:#0e7c3e;color:#fff;box-shadow:0 10px 20px -12px rgba(14,124,62,.8)}
+.sup-action:active{transform:translateY(1px)}
+.sup-resolve{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-left:38px;animation:supMsg .3s ease}
+.sup-resolve .sr-lbl{width:100%;font-size:13.5px;font-weight:800;color:var(--muted)}
+.sup-resolve .sup-chip{padding:9px 15px;min-height:42px;font-size:14px}
+.support-form{display:flex;gap:9px;align-items:center;flex:none;padding:11px 12px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card);border-top:1px solid var(--line)}
+.support-form input{flex:1;min-width:0;min-height:48px;padding:12px 17px;border:2px solid var(--line);border-radius:999px;background:var(--grey-bg);color:var(--ink);outline:none;font-size:15.5px}
+.support-form input:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.support-send{flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;border:0;background:var(--brand2);color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px -10px rgba(18,63,130,.8)}
+.support-send:hover{background:var(--brand)}
+.support-send:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.support-send:active{transform:translateY(1px)}
+@media(max-width:960px){
+  /* acima da barra de navegação inferior, sem cobrir os botões dela */
+  .support-fab{right:14px;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #support-widget.support-raised .support-fab{bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .support-panel{right:10px;left:10px;width:auto;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:min(620px,calc(100dvh - 196px))}
+}
+@media(prefers-reduced-motion:reduce){
+  .support-fab.appear,.support-panel,.sup-row,.sup-chips,.sup-actions,.sup-resolve,.sup-typing i{animation:none}
+  .support-messages{scroll-behavior:auto}
+  .support-fab{transition:none}
 }
 
 /* ============ TEMA NOTURNO ============ */
@@ -1680,9 +1782,10 @@ html[data-theme="dark"] .side-nav button[aria-current="true"]{background:#fff;co
 html[data-theme="dark"] .switch::after{background:#fff}
 html[data-theme="dark"] .timeline .pt{background:var(--card)}
 html[data-theme="dark"] .radar-you .dot{background:#fff}
+html[data-theme="dark"] .sup-chip.whats{border-color:#2fbf71;color:#5eeaa0}
+html[data-theme="dark"] .sup-chip.whats:hover{background:#0e7c3e;color:#fff}
 html[data-theme="dark"] .wa-msg.urgent h3{color:#b42318}
 html[data-theme="dark"] .wa-msg.good h3{color:#067647}
-html[data-theme="dark"] .theme-choice button[data-theme-choice="light"] .theme-ic{background:#fff7e0}
 /* fundos sólidos com texto branco: não clareiam junto com o texto */
 html[data-theme="dark"] .renajud-seal.on{background:#6d28d9;border-color:#6d28d9}
 html[data-theme="dark"] .renajud-banner .ric,
@@ -2427,32 +2530,77 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
       </section>
 
-      <!-- PLANOS -->
+      <!-- SUA CONTA: menu limpo ao tocar na fotinha; cada item abre
+           só a sua tela (plano, avatar, ajuda, senha, ADM, sair) e o
+           Tema troca Claro/Noturno ali mesmo, sem subtela -->
       <section class="app-tab" id="tab-configuracoes">
-        <div class="page-head">
-          <div>
-            <h1>Sua conta</h1>
-            <p>Seu plano, o tema da tela e a sua senha — tudo num lugar só.</p>
+        <div class="config-view acct-narrow" data-config-view="menu">
+          <div class="page-head">
+            <div>
+              <h1>Sua conta</h1>
+              <p>Toque numa opção para abrir só ela.</p>
+            </div>
           </div>
+
+          <div class="card config-card">
+            <div class="config-account">
+              <span class="config-avatar" id="config-avatar">C</span>
+              <span class="config-account-txt"><b id="config-name">Cliente</b><span id="config-email"></span></span>
+            </div>
+          </div>
+
+          <nav class="acct-menu" aria-label="Opções da sua conta">
+            <button class="acct-item" data-config-go="plano" type="button">
+              <span class="ai-ic" aria-hidden="true">📋</span>
+              <span class="ai-txt"><b>Meu plano</b><span>Plano atual, vagas e troca de plano</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-config-go="imagem" type="button">
+              <span class="ai-ic" aria-hidden="true">🖼️</span>
+              <span class="ai-txt"><b>Mudar avatar</b><span>Desenho ou foto da bolinha do topo</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-tab="ajuda" type="button">
+              <span class="ai-ic" aria-hidden="true">🛟</span>
+              <span class="ai-txt"><b>Ajuda e suporte</b><span>Dúvidas frequentes e falar com a gente no WhatsApp</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-config-go="senha" type="button">
+              <span class="ai-ic" aria-hidden="true">🔒</span>
+              <span class="ai-txt"><b>Trocar senha</b><span>Mudar a senha da sua conta</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <div class="acct-item theme-item">
+              <span class="ai-ic" aria-hidden="true">🌙</span>
+              <span class="ai-txt"><b>Tema</b><span>Tela clara ou noturna — troca na hora</span></span>
+              <span class="theme-seg" role="group" aria-label="Tema da tela">
+                <button data-theme-choice="light" aria-pressed="true" type="button">☀️ Claro</button>
+                <button data-theme-choice="dark" aria-pressed="false" type="button">🌙 Noturno</button>
+              </span>
+            </div>
+            <button class="acct-item" data-tab="adm" data-admin-only type="button" hidden>
+              <span class="ai-ic" aria-hidden="true">🛡️</span>
+              <span class="ai-txt"><b>Painel ADM</b><span>Saldos Vigilant e getByte, clientes, pagamentos e varreduras</span></span>
+              <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item danger" id="btn-logout-config" type="button">
+              <span class="ai-ic" aria-hidden="true">🚪</span>
+              <span class="ai-txt"><b>Sair da conta</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+          </nav>
         </div>
 
-        <div class="card config-card">
-          <div class="config-account">
-            <span class="config-avatar" id="config-avatar">C</span>
-            <span class="config-account-txt"><b id="config-name">Cliente</b><span id="config-email"></span></span>
-            <button class="btn btn-ghost btn-sm" id="btn-logout-config" type="button">Sair</button>
+        <div class="config-view" data-config-view="imagem" hidden>
+          <button class="sub-back" data-config-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Mudar avatar</h1>
+              <p>Escolha um desenho ou envie a sua foto. É o que aparece na bolinha do topo da tela.</p>
+            </div>
           </div>
-        </div>
-
-        <button class="help-entry" data-tab="ajuda" type="button" aria-label="Ajuda — dúvidas frequentes e falar com a gente no WhatsApp">
-          <span class="he-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3 1-1.3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17.2v.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-          <span class="he-txt"><b>Ajuda</b><span>Dúvidas frequentes e falar com a gente no WhatsApp</span></span>
-          <span class="he-arrow" aria-hidden="true">›</span>
-        </button>
-
-        <div class="card config-card">
-          <h2 class="config-sec-title">Sua foto</h2>
-          <p class="config-sec-sub">Escolha um desenho ou envie a sua foto. É o que aparece na bolinha do topo da tela.</p>
+          <div class="card config-card acct-narrow">
           <div class="avatar-grid" id="avatar-grid" role="group" aria-label="Desenhos de avatar"></div>
           <div class="avatar-actions">
             <button class="btn btn-brand btn-sm" id="btn-avatar-upload" type="button">Enviar minha foto</button>
@@ -2460,11 +2608,18 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
           <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
           <p class="hint" id="avatar-hint">Foto em PNG, JPG ou WebP, até 2 MB.</p>
+          </div>
         </div>
 
-        <div id="config-plano">
-          <h2 class="config-sec-title">Meu plano</h2>
-          <p class="config-sec-sub">Troque de plano conforme sua carteira cresce ou você vai quitando e regularizando. A mudança vale após o aceite do contrato e a confirmação do pagamento, direto na tela.</p>
+        <div class="config-view" data-config-view="plano" hidden>
+          <button class="sub-back" data-config-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Meu plano</h1>
+              <p>Troque de plano conforme sua carteira cresce ou você vai quitando e regularizando. A mudança vale após o aceite do contrato e a confirmação do pagamento, direto na tela.</p>
+            </div>
+          </div>
+          <div id="config-plano">
         <div class="card" style="margin-bottom:22px">
           <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
             <div>
@@ -2488,26 +2643,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
         <div class="plans" id="app-plans"></div>
-        </div>
-
-        <button class="adm-entry-card" data-tab="adm" data-admin-only type="button" hidden style="margin-top:22px">
-          <span class="adm-entry-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="#f5b301" stroke-width="2.3" stroke-linecap="round"/></svg></span>
-          <span class="adm-entry-txt"><b>Painel ADM</b><span>Saldos Vigilant e getByte, clientes, pagamentos e varreduras.</span></span>
-          <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
-          <span class="adm-entry-arrow" aria-hidden="true">→</span>
-        </button>
-
-        <div class="card config-card" style="margin-top:22px">
-          <h2 class="config-sec-title">Tema da tela</h2>
-          <p class="config-sec-sub">No noturno, a tela fica escura — bom para usar à noite sem cansar a vista. A escolha fica salva neste aparelho e na sua conta.</p>
-          <div class="theme-choice" role="group" aria-label="Tema da tela">
-            <button data-theme-choice="light" aria-pressed="true" type="button"><span class="theme-ic" aria-hidden="true">☀️</span><span>Claro<small>Fundo claro, como sempre foi</small></span><span class="theme-pick" aria-hidden="true">✓</span></button>
-            <button data-theme-choice="dark" aria-pressed="false" type="button"><span class="theme-ic" aria-hidden="true">🌙</span><span>Noturno<small>Fundo escuro para a noite</small></span><span class="theme-pick" aria-hidden="true">✓</span></button>
           </div>
         </div>
 
-        <div class="card config-card">
-          <h2 class="config-sec-title">Alterar senha</h2>
+
+        <div class="config-view" data-config-view="senha" hidden>
+          <button class="sub-back" data-config-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Trocar senha</h1>
+              <p>Troque a senha que você usa para entrar na sua conta.</p>
+            </div>
+          </div>
+          <div class="card config-card acct-narrow">
           <p class="config-sec-sub" id="pass-google-note" hidden>Sua conta entra pelo Google, então não tem senha para trocar aqui. Para mudar a senha, é nas configurações da sua conta Google.</p>
           <form class="pass-form" id="form-change-pass" novalidate>
             <div class="field">
@@ -2525,47 +2673,168 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <p class="hint error" id="pass-hint" role="alert" hidden></p>
             <button class="btn btn-brand" id="btn-change-pass" type="submit" style="padding:15px 26px">Trocar senha</button>
           </form>
+          </div>
         </div>
       </section>
 
-      <!-- AJUDA: dúvidas frequentes + falar no WhatsApp (número único) -->
+      <!-- AJUDA: lista limpa de assuntos; cada dúvida abre só a sua
+           resposta e o WhatsApp fica separado no fim (número único) -->
       <section class="app-tab" id="tab-ajuda">
-        <div class="page-head">
-          <div>
-            <h1>Ajuda</h1>
-            <p>Tire sua dúvida aqui ou fale com a gente no WhatsApp.</p>
+        <div class="help-view acct-narrow" data-help-view="menu">
+          <button class="sub-back" data-tab="configuracoes" type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Ajuda</h1>
+              <p>Tire sua dúvida aqui ou fale com a gente no WhatsApp.</p>
+            </div>
+          </div>
+
+          <nav class="acct-menu" aria-label="Assuntos da ajuda">
+            <button class="acct-item" data-help-go="vigilancia" type="button">
+              <span class="ai-ic" aria-hidden="true">🛡️</span>
+              <span class="ai-txt"><b>Como funciona a vigilância?</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-help-go="alerta" type="button">
+              <span class="ai-ic" aria-hidden="true">🚨</span>
+              <span class="ai-txt"><b>Recebi um alerta. O que eu faço?</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-help-go="trocar-carro" type="button">
+              <span class="ai-ic" aria-hidden="true">🔄</span>
+              <span class="ai-txt"><b>Como troco o carro da minha carteira?</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-help-go="cancelar-plano" type="button">
+              <span class="ai-ic" aria-hidden="true">📋</span>
+              <span class="ai-txt"><b>Como cancelo meu plano?</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-help-go="relatorio" type="button">
+              <span class="ai-ic" aria-hidden="true">📄</span>
+              <span class="ai-txt"><b>Onde vejo meu relatório?</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-help-go="radar" type="button">
+              <span class="ai-ic" aria-hidden="true">📡</span>
+              <span class="ai-txt"><b>Como funciona o radar?</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-help-go="capivara" type="button">
+              <span class="ai-ic" aria-hidden="true">🦫</span>
+              <span class="ai-txt"><b>Como funciona a Capivara?</b></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item whats" data-help-go="whatsapp" type="button">
+              <span class="ai-ic" aria-hidden="true">💬</span>
+              <span class="ai-txt"><b>Falar no WhatsApp</b><span>Não achou sua dúvida? Fale com a gente aqui</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="help-view acct-narrow" data-help-view="vigilancia" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Como funciona a vigilância?</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
+            <p>A gente vigia os tribunais de todo o Brasil procurando processo de busca e apreensão do seu carro. Se algo aparecer ou mudar, o alerta chega no seu WhatsApp.</p>
           </div>
         </div>
 
-        <div class="card help-faq">
-          <details>
-            <summary>Como funciona a vigilância?</summary>
-            <p>A gente vigia os tribunais de todo o Brasil procurando processo de busca e apreensão do seu carro. Se algo aparecer ou mudar, o alerta chega no seu WhatsApp.</p>
-          </details>
-          <details>
-            <summary>Recebi um alerta. O que eu faço?</summary>
+        <div class="help-view acct-narrow" data-help-view="alerta" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Recebi um alerta. O que eu faço?</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
             <p>Abra o alerta e siga a orientação que está nele. Se o alerta disser que o veículo foi localizado, verifique se há rastreador/tag no carro e fale com a gente aqui no WhatsApp.</p>
-          </details>
-          <details>
-            <summary>Como troco o carro da minha carteira?</summary>
-            <p>Na Carteira, toque no carro e use a opção de finalizar/trocar. Você tem uma troca por ciclo, e a placa que saiu fica travada por 30 dias — ela só pode voltar depois desse prazo.</p>
-          </details>
-          <details>
-            <summary>Como cancelo meu plano?</summary>
-            <p>Em Configurações → Meu plano você cancela quando quiser, sem multa. O acesso continua até o fim do período já pago.</p>
-          </details>
-          <details>
-            <summary>Onde vejo meu relatório?</summary>
-            <p>Relatórios de consulta e Capivara ficam salvos na sua conta: consulta única no histórico e Capivara na aba Capivara, com botão para baixar o PDF.</p>
-          </details>
+          </div>
         </div>
 
-        <div class="card help-contact">
-          <h2>Não achou sua dúvida?</h2>
-          <p class="hc-sub">Fale com a gente no <b>mesmo número que envia seus alertas</b>. A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar.</p>
-          <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
-          <p class="help-wa-preview"><span class="lbl">A mensagem vai assim</span><span id="help-wa-preview">“Olá! Sou Andrew, do plano Plus. Preciso de ajuda com meu carro de placa final 1D23.”</span></p>
-          <p class="help-hours"><b>Atendimento de segunda a sábado, das 8h às 20h.</b><br>Fora desse horário, deixe sua mensagem que respondemos no próximo dia útil.</p>
+        <div class="help-view acct-narrow" data-help-view="trocar-carro" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Como troco o carro da minha carteira?</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
+            <p>Na Carteira, toque no carro e use a opção de finalizar/trocar. Você tem uma troca por ciclo, e a placa que saiu fica travada por 30 dias — ela só pode voltar depois desse prazo.</p>
+          </div>
+        </div>
+
+        <div class="help-view acct-narrow" data-help-view="cancelar-plano" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Como cancelo meu plano?</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
+            <p>Em Configurações → Meu plano você cancela quando quiser, sem multa. O acesso continua até o fim do período já pago.</p>
+          </div>
+        </div>
+
+        <div class="help-view acct-narrow" data-help-view="relatorio" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Onde vejo meu relatório?</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
+            <p>Relatórios de consulta e Capivara ficam salvos na sua conta: consulta única no histórico e Capivara na aba Capivara, com botão para baixar o PDF.</p>
+          </div>
+        </div>
+
+        <div class="help-view acct-narrow" data-help-view="radar" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>📡 Como funciona o radar?</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
+            <p>Quando o banco localiza um carro, o localizador pode colar uma <b>tag com ímã</b> escondida nele. O <b>Radar</b> procura essa tag pelo <b>Bluetooth</b> do seu celular: você anda devagar ao redor do carro, com o celular na mão, e a tela mostra a proximidade — <b>Muito perto</b>, <b>Perto</b> ou <b>Longe</b> — com o celular <b>vibrando</b> conforme você chega perto. Achou a tag, você mesmo retira, sem pagar ninguém.</p>
+            <p><b>Limites honestos:</b> por enquanto, o radar só funciona em <b>dispositivos Android</b>; estamos trabalhando para trazer uma nova versão que funcione no seu aparelho também.</p>
+            <button class="btn btn-accent btn-block" data-tab="radar" type="button">📡 Abrir o Radar</button>
+          </div>
+        </div>
+
+        <div class="help-view acct-narrow" data-help-view="capivara" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>🦫 Como funciona a Capivara?</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
+            <p>É <b>só pela placa</b>, sem precisar do CPF: você digita a placa, escolhe o tamanho — <b>Básica</b> (R$ 14,90), <b>Completa</b> (R$ 29,90) ou <b>Total</b> (R$ 59,90) —, paga no <b>Pix</b> e o relatório sai <b>na tela</b>, com <b>PDF para baixar</b>. Ele fica guardado em “Minhas capivaras”.</p>
+            <p class="cap-trust"><span>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa das <b>bases oficiais do Detran e dos órgãos de trânsito</b>, de forma legalizada — <b>100% oficiais</b>, só pela placa, em minutos.</span></p>
+            <button class="btn btn-accent btn-block" data-tab="capivara" type="button">🦫 Abrir a Capivara</button>
+          </div>
+        </div>
+
+        <div class="help-view acct-narrow" data-help-view="whatsapp" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Falar no WhatsApp</h1>
+            </div>
+          </div>
+          <div class="card help-contact">
+            <h2>Não achou sua dúvida?</h2>
+            <p class="hc-sub">Fale com a gente no <b>mesmo número que envia seus alertas</b>. A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar.</p>
+            <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
+            <p class="help-wa-preview"><span class="lbl">A mensagem vai assim</span><span id="help-wa-preview">“Olá! Sou Andrew, do plano Plus. Preciso de ajuda com meu carro de placa final 1D23.”</span></p>
+            <p class="help-hours"><b>Atendimento de segunda a sábado, das 8h às 20h.</b><br>Fora desse horário, deixe sua mensagem que respondemos no próximo dia útil.</p>
+          </div>
         </div>
 
         <p class="help-footer">Alerta Total · Grupo Facilita · CNPJ 62.952.059/0001-37</p>
@@ -2715,21 +2984,30 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div>
             <h1>Radar de tag</h1>
             <p>Quando o localizador do banco acha o carro, ele pode colar uma AirTag com ímã e voltar depois com o oficial. Aqui você varre o Bluetooth ao redor do carro, caça a tag pelo sinal e arranca você mesmo — sem pagar ninguém.</p>
-            <p class="radar-platform-note">Radar de tags: funciona no Android (Chrome); no iPhone, chega pelo aplicativo.</p>
             <span class="chip chip-warn" id="radar-mode-chip" style="margin-top:11px">DEMONSTRAÇÃO · tags simuladas</span>
           </div>
         </div>
 
+        <!-- aparelho sem Bluetooth para sites (iPhone/iPad): caixa
+             vermelha no topo, preenchida pelo script conforme o
+             aparelho detectado; no Android/Chrome ela não aparece -->
+        <div class="radar-unsupported" id="radar-unsupported" role="alert" hidden>
+          <h2 id="radar-unsupported-title">O radar de tags não funciona neste navegador</h2>
+          <p id="radar-unsupported-main">O radar procura tags usando o Bluetooth pelo navegador, e este aparelho não libera esse recurso para sites.</p>
+          <p>O resto do Alerta Total funciona normal aqui: <b>vigilância, alertas e painel</b> seguem iguais.</p>
+          <p id="radar-unsupported-android" hidden>Lembrando: se você acessar a sua conta em um celular Android, o radar funciona normalmente por lá. 📱</p>
+        </div>
+
+        <!-- demonstração fora do cartão vermelho, em bloco discreto
+             separado: é só para conhecer como funciona no Android -->
+        <div class="radar-demo-offer" id="radar-demo-offer" hidden>
+          <h2 id="radar-demo-offer-title">Quer ver como o radar funciona no Android?</h2>
+          <button class="btn btn-brand" id="btn-radar-demo-unsupported" type="button">Conhecer a demonstração do radar no Android</button>
+          <p class="radar-demo-offer-note" id="radar-unsupported-note">A demonstração mostra como a caçada funciona, com tags de exemplo.</p>
+        </div>
+
         <div class="radar-grid">
           <div class="radar-panel" id="radar-panel">
-            <div class="radar-unsupported" id="radar-unsupported" hidden>
-              <h2>O radar de tags não funciona neste navegador</h2>
-              <p>O radar procura tags usando o Bluetooth pelo navegador, e este aparelho não libera esse recurso para sites. É o caso do iPhone: nenhum navegador dele libera.</p>
-              <p>Não se preocupe: aqui, o Alerta Total vigia o seu carro normalmente — <b>painel, alertas e vigilância funcionam igual</b>.</p>
-              <p>Hoje, o radar funciona no <b>Android pelo Chrome</b>. No iPhone, ele chega pelo <b>aplicativo</b> do Alerta Total.</p>
-              <button class="btn btn-accent" id="btn-radar-demo-unsupported" type="button">Conhecer o radar na Demonstração</button>
-              <p class="radar-unsupported-note">A Demonstração mostra como a caçada funciona, com tags de exemplo, em qualquer aparelho.</p>
-            </div>
             <div class="radar-mode" id="radar-mode-toggle" role="group" aria-label="Modo do radar">
               <button type="button" id="radar-mode-real" aria-pressed="false">Varredura real (Bluetooth do celular)</button>
               <button type="button" id="radar-mode-demo" aria-pressed="true">Demonstração</button>
@@ -2825,9 +3103,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
 
             <div class="radar-note">
-              <b>Sobre a varredura real:</b> ela usa o Bluetooth do próprio celular para enxergar as tags por perto. <b>Radar de tags: funciona no Android (Chrome); no iPhone, chega pelo aplicativo.</b> No Chrome do Android, pode ser preciso ativar um recurso do navegador — a tela guia você passo a passo. A caçada é pelo sinal: medidor, cores e vibração do celular guiam você até a tag — siga até o máximo e passe a mão nos esconderijos.
+              <b>Sobre a varredura real:</b> ela usa o Bluetooth do próprio celular para enxergar as tags por perto. <b>Por enquanto, o radar só funciona em dispositivos Android</b> — estamos trabalhando para trazer uma nova versão que funcione nos outros aparelhos também. No Chrome do Android, pode ser preciso ativar um recurso do navegador — a tela guia você passo a passo. A caçada é pelo sinal: medidor, cores e vibração do celular guiam você até a tag — siga até o máximo e passe a mão nos esconderijos.
             </div>
           </div>
+        </div>
+
+        <!-- só no Android: conferir como a tela fica no iPhone -->
+        <div class="radar-simulate-row" id="radar-simulate-row" hidden>
+          <button class="radar-simulate-link" id="btn-radar-simulate-iphone" type="button" aria-pressed="false">👀 Ver como fica no iPhone</button>
         </div>
       </section>
 
@@ -2974,6 +3257,29 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
   </nav>
+
+  <!-- SUPORTE GUIADO: balãozinho flutuante discreto (só o ícone, sem
+       texto, pontinho verde de online) + conversa com respostas
+       prontas (grátis, sem IA). Nas telas logadas do app; fora da
+       home pública e do login. -->
+  <div id="support-widget" hidden>
+    <button class="support-fab" id="support-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="support-panel" aria-label="Abrir suporte" title="Suporte">
+      <svg class="sf-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" fill="#fff"/><circle cx="8.2" cy="11.5" r="1.35" fill="currentColor"/><circle cx="12" cy="11.5" r="1.35" fill="currentColor"/><circle cx="15.8" cy="11.5" r="1.35" fill="currentColor"/></svg><span class="sf-dot" aria-hidden="true"></span>
+    </button>
+    <div class="support-backdrop" id="support-backdrop" hidden></div>
+    <section class="support-panel" id="support-panel" role="dialog" aria-label="Suporte Alerta Total" hidden>
+      <div class="support-head">
+        <span class="sh-ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Suporte Alerta Total</b><span>Atendente automático · responde na hora</span></div>
+        <button class="support-close" id="support-close" type="button" aria-label="Fechar suporte">✕</button>
+      </div>
+      <div class="support-messages" id="support-messages" aria-live="polite"></div>
+      <form class="support-form" id="support-form">
+        <input id="support-input" type="text" placeholder="Escreve sua dúvida aqui…" autocomplete="off" maxlength="300" aria-label="Escreva sua dúvida para o suporte">
+        <button class="support-send" type="submit" aria-label="Enviar dúvida"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L20 4l-4.5 16-3.7-6.8L4 12Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </form>
+    </section>
+  </div>
 </div>
 
 <!-- ================= CONSULTA AVULSA ================= -->
@@ -3170,7 +3476,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
   try{
     var h=window.location.hash||"";
-    var route=h.indexOf("#/")===0?h.slice(2).split(/[/?&#]/)[0].toLowerCase():null;
+    var parts=h.indexOf("#/")===0?h.slice(2).split(/[/?&#]/):[];
+    var route=parts.length?parts[0].toLowerCase():null;
+    var sub=parts[1]?parts[1].toLowerCase():null;
     var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"configuracoes",plano:"configuracoes",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
     var hint=false;
     try{hint=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
@@ -3200,6 +3508,17 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       document.querySelectorAll(".app-tab").forEach(function(s){
         s.classList.toggle("active",s.id==="tab-"+tab);
       });
+      /* subtela de Sua conta/Ajuda já no primeiro desenho, sem piscar o menu */
+      var sub2=sub;
+      if(!route){try{var lr=sessionStorage.getItem("alerta_last_route");if(lr)sub2=(lr.split("/")[1]||"").toLowerCase()||null}catch(e){}}
+      if(tab==="configuracoes"){
+        var cs=(route==="plano"||route==="planos")?"plano":(["plano","imagem","senha"].indexOf(sub2)>=0?sub2:"menu");
+        document.querySelectorAll("[data-config-view]").forEach(function(s){s.hidden=s.dataset.configView!==cs});
+      }
+      if(tab==="ajuda"){
+        var hs=["vigilancia","alerta","trocar-carro","cancelar-plano","relatorio","radar","capivara","whatsapp"].indexOf(sub2)>=0?sub2:"menu";
+        document.querySelectorAll("[data-help-view]").forEach(function(s){s.hidden=s.dataset.helpView!==hs});
+      }
     }
     if(view==="login"&&route==="cadastro"){
       document.getElementById("form-login").hidden=true;
@@ -3221,7 +3540,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-22";
+const APP_VERSION = "2026-12-16-24";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -3363,8 +3682,8 @@ var ROUTES={
   veiculo:{view:"app",tab:"veiculo"},
   alertas:{view:"app",tab:"alertas"},
   radar:{view:"app",tab:"radar"},
-  planos:{view:"app",tab:"configuracoes",anchor:"plano"},
-  plano:{view:"app",tab:"configuracoes",anchor:"plano"},
+  planos:{view:"app",tab:"configuracoes",configSection:"plano"},
+  plano:{view:"app",tab:"configuracoes",configSection:"plano"},
   configuracoes:{view:"app",tab:"configuracoes"},
   ajuda:{view:"app",tab:"ajuda"},
   contrato:{view:"app",tab:"contrato"},
@@ -3378,6 +3697,10 @@ var currentView="landing",currentTab="painel",currentLegal="privacidade",current
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
 var selectedVehiclePlate=null; /* placa do detalhe aberto (#/veiculo/PLACA), sempre normalizada */
 var selectedCapivaraId=null; /* relatório aberto (#/capivara/relatorio/ID) */
+var configSection=null; /* subtela de Sua conta (#/configuracoes/plano etc.); null = menu */
+var helpSection=null; /* subtela da Ajuda (#/ajuda/whatsapp etc.); null = lista */
+var CONFIG_SECTIONS={plano:1,imagem:1,senha:1};
+var HELP_SECTIONS={vigilancia:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,whatsapp:1};
 /* Placa para comparar/buscar: maiúsculas, só letras e números.
    O cartão mostra a placa formatada ("ABC-1D23") e o endereço guarda
    sem hífen ("ABC1D23") — sem normalizar, o detalhe não acha o carro. */
@@ -3396,6 +3719,15 @@ function routeFromHash(){
   /* relatório da Capivara carrega o id no endereço: #/capivara/relatorio/ID */
   if(r==="capivara"&&parts[1]==="relatorio"&&parts[2]){
     return "capivara/relatorio/"+parts[2];
+  }
+  /* subtelas de Sua conta e da Ajuda: #/configuracoes/plano, #/ajuda/whatsapp... */
+  if(r==="configuracoes"){
+    var cs=(parts[1]||"").toLowerCase();
+    return CONFIG_SECTIONS[cs]?"configuracoes/"+cs:"configuracoes";
+  }
+  if(r==="ajuda"){
+    var hs=(parts[1]||"").toLowerCase();
+    return HELP_SECTIONS[hs]?"ajuda/"+hs:"ajuda";
   }
   return ROUTES[r]?r:"__unknown__";
 }
@@ -3423,10 +3755,15 @@ function hasSessionHint(){
   }catch(e){}
   return false;
 }
+function tabRoute(tab){
+  if(tab==="veiculo"&&selectedVehiclePlate)return "veiculo/"+selectedVehiclePlate;
+  if(tab==="capivara"&&selectedCapivaraId)return "capivara/relatorio/"+selectedCapivaraId;
+  if(tab==="configuracoes"&&configSection)return "configuracoes/"+configSection;
+  if(tab==="ajuda"&&helpSection)return "ajuda/"+helpSection;
+  return TAB_ROUTE[tab]||"painel";
+}
 function currentRoute(){
-  if(currentView==="app"&&currentTab==="veiculo"&&selectedVehiclePlate)return "veiculo/"+selectedVehiclePlate;
-  if(currentView==="app"&&currentTab==="capivara"&&selectedCapivaraId)return "capivara/relatorio/"+selectedCapivaraId;
-  if(currentView==="app")return TAB_ROUTE[currentTab]||"painel";
+  if(currentView==="app")return tabRoute(currentTab);
   if(currentView==="login")return currentAuth==="cadastro"?"cadastro":"entrar";
   if(currentView==="legal")return currentLegal;
   if(currentView==="consulta")return "consulta";
@@ -3487,8 +3824,9 @@ function syncHash(replace){
   });
 }
 function dispatchScreen(){
+  syncSupportWidget();
   try{
-    document.dispatchEvent(new CustomEvent("alerta:screen",{detail:{view:currentView,tab:currentTab}}));
+    document.dispatchEvent(new CustomEvent("alerta:screen",{detail:{view:currentView,tab:currentTab,configSection:configSection,helpSection:helpSection}}));
   }catch(e){}
 }
 function requireLogin(route,silent){
@@ -3505,7 +3843,7 @@ function showView(name,opts){
     return;
   }
   if(name==="app"&&!state.logged&&authBootDone){
-    requireLogin(currentTab==="veiculo"&&selectedVehiclePlate?"veiculo/"+selectedVehiclePlate:currentTab==="capivara"&&selectedCapivaraId?"capivara/relatorio/"+selectedCapivaraId:(TAB_ROUTE[currentTab]||"painel"));
+    requireLogin(tabRoute(currentTab));
     return;
   }
   currentView=name;
@@ -3528,15 +3866,24 @@ function addVehicleBlock(){
     return "Sua carteira está cheia no plano "+state.plan.name+". Escolha um plano maior para adicionar mais carros.";
   return null;
 }
-function scrollToPlano(){
-  setTimeout(function(){
-    var el=document.getElementById("config-plano");
-    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
-  },90);
+/* Sua conta e Ajuda: menu/lista primeiro, uma coisa por tela.
+   Cada subtela tem endereço próprio e botão de voltar. */
+function renderConfigView(){
+  var cur=configSection||"menu";
+  document.querySelectorAll("[data-config-view]").forEach(function(s){s.hidden=s.dataset.configView!==cur});
+}
+function renderHelpView(){
+  var cur=helpSection||"menu";
+  document.querySelectorAll("[data-help-view]").forEach(function(s){s.hidden=s.dataset.helpView!==cur});
+}
+function openConfigSection(section,opts){
+  showTab("configuracoes",Object.assign({},opts||{},{configSection:CONFIG_SECTIONS[section]?section:null}));
+}
+function openHelpSection(section,opts){
+  showTab("ajuda",Object.assign({},opts||{},{helpSection:HELP_SECTIONS[section]?section:null}));
 }
 function openPlano(opts){
-  showTab("configuracoes",opts);
-  scrollToPlano();
+  openConfigSection("plano",opts);
 }
 /* Ajuda: monta o link do WhatsApp com a mensagem já pronta (nome, plano
    e final da placa), para a pessoa só enviar e a gente já saber quem é.
@@ -3557,10 +3904,403 @@ function renderHelp(){
   var preview=document.getElementById("help-wa-preview");
   if(preview)preview.textContent="“"+msg+"”";
 }
+
+/* ---------- suporte guiado (atendente automático, grátis) ----------
+   Balãozinho flutuante discreto nas telas logadas do app + conversa
+   com respostas prontas aprovadas (as mesmas da Ajuda) e
+   reconhecimento de palavras-chave 100% local — sem IA paga, sem
+   inventar resposta. Cancelar e falar com humano NUNCA são sugeridos
+   nos chips: cancelar só aparece se a pessoa escrever pedindo, e o
+   humano só é oferecido quando ela não está conseguindo resolver
+   (2 perguntas seguidas sem reconhecimento, "Ainda preciso de
+   ajuda" ou ela mesma escrever pedindo uma pessoa). */
+var supportStarted=false,supportBusy=false,supUnknownStreak=0,supLastTypedQuestion="";
+function supportFirstName(){
+  var raw=(state.profile&&state.profile.full_name)||state.userName||"";
+  var name=String(raw).replace(/\s*\(demonstração\)\s*/i,"").trim().split(/\s+/)[0]||"";
+  return (name&&name!=="Cliente")?name:"";
+}
+/* Ciclo de aprendizado do atendente: pergunta digitada que ele não
+   reconhece (ou que não resolveu) fica registrada em
+   support_questions para revisão semanal e novas respostas.
+   Fire-and-forget: nunca trava nem atrasa a conversa e, se falhar,
+   silêncio total para o cliente. Na demonstração (sem back real
+   ou sem login de verdade) nada é registrado. */
+function logSupportQuestion(text){
+  try{
+    var q=String(text||"").trim().slice(0,500);
+    if(!q||!BACKEND_READY||!sb||!state.logged||!state.user||!state.user.id)return;
+    sb.from("support_questions").insert({
+      user_id:state.user.id,
+      question:q,
+      screen:currentRoute()
+    }).then(function(){},function(){});
+  }catch(e){}
+}
+function supportCarAnswer(){
+  var vs=state.vehicles||[];
+  if(vs.length){
+    var lines=vs.map(function(v){
+      var nome=v.nickname?v.nickname+" · "+v.model:v.model;
+      var fim=plateKey(v.plate).slice(-4);
+      var etapa=v.closed?"caso encerrado ✅"
+        :isUrgentMax(v)?"🚨 atenção máxima — abra o Painel agora"
+        :(typeof v.level==="number"&&v.level>=0)?THERMO_LABELS[v.level]+(v.level===0?" ✅":" ⚠️")
+        :"verificando…";
+      return "🚗 <b>"+esc(nome)+"</b> (placa final "+esc(fim)+"): "+etapa;
+    });
+    return {html:"Olhei aqui pra você 👀<br><br>"+lines.join("<br>")+"<br><br>A vigilância segue ativa: se algo mudar, o alerta chega no seu WhatsApp. 🛡️",
+      actions:[{label:"Ver minha carteira",go:"garagem"}]};
+  }
+  if(!BACKEND_READY){
+    return {html:"Olhei aqui pra você 👀<br><br>🚗 Seu <b>Onix</b> (placa final 1D23) está <b>limpo nos tribunais</b> ✅ — nenhum processo de busca e apreensão apareceu.<br><br>A vigilância segue ativa: se o banco se mexer, o alerta chega no seu WhatsApp. 🛡️",
+      actions:[{label:"Ver minha carteira",go:"garagem"}]};
+  }
+  return {html:"Você ainda não tem carro na carteira 🚗<br><br>Adiciona ele lá e a vigilância começa: a gente vigia os tribunais e te avisa no WhatsApp se algo aparecer. 🛡️",
+    actions:[{label:"Ir para a Carteira",go:"garagem"}]};
+}
+/* Biblioteca de intenções do atendente: cada intenção tem nome,
+   jeitos de perguntar (keys — sem acento, porque a comparação ignora
+   acento e caixa), resposta aprovada e botões de ação. Para crescer
+   a base com as dúvidas reais dos clientes, é só adicionar frases em
+   keys ou uma intenção nova nesta lista — a ordem é a prioridade
+   quando duas intenções combinam com a mesma frase. */
+var SUPPORT_INTENTS=[
+  {id:"humano",label:"💬 Falar com uma pessoa (WhatsApp)",
+   keys:["whatsapp","whatsap","watsapp","zap","humano","atendente","falar com pessoa","falar com uma pessoa","falar com alguem","falar com voces","falar com gente","pessoa de verdade","quero ligar","ligar pra voces","telefone","numero de voces","contato","suporte humano","atendimento humano"],
+   answer:function(){return{
+    html:"Claro! 💬<br><br>A gente atende pelo <b>WhatsApp, no mesmo número que envia seus alertas</b>. Te levo pra tela dele: a mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar.<br><br><b>Atendimento de segunda a sábado, das 8h às 20h.</b> Fora desse horário, deixa a mensagem que a gente responde no próximo dia útil.",
+    actions:[{label:"💬 Abrir o WhatsApp",go:"whatsapp",whats:true}]}}},
+  {id:"segredo_justica",
+   keys:["segredo de justica","segredo","sigilo","sigiloso","processo sumiu","sumiu o processo","processo desapareceu","nao acho o processo","nao aparece o processo","sumiu da consulta"],
+   answer:function(){return{
+    html:"Isso é sério, presta atenção 🔒<br><br>Quando um processo entra em <b>segredo de justiça</b>, ele sai da consulta pública — e ninguém de fora enxerga o conteúdo sigiloso. A gente não promete acesso ao sigiloso.<br><br>Mas o sumiço não passa em branco: se um processo que a gente acompanhava sumir sem ter sido encerrado, re-consultamos na hora e te avisamos com <b>alerta urgente no mesmo dia</b> — porque o veículo pode ter sido encontrado.",
+    actions:[{label:"Ver meus alertas",go:"alertas"}]}}},
+  {id:"capivara_problema",
+   keys:["paguei a capivara","paguei capivara","capivara nao saiu","nao saiu meu relatorio","nao saiu o relatorio","relatorio nao saiu","meu relatorio nao saiu","paguei e nao saiu","paguei e nao liberou","pix da capivara"],
+   answer:function(){return{
+    html:"Vamos conferir 🦫<br><br>Com o <b>Pix da Capivara confirmado</b>, o relatório abre sozinho na tela e fica guardado em <b>“Minhas capivaras”</b>, com <b>PDF para baixar</b> — confere lá primeiro.<br><br>Se você pagou e ele ainda não apareceu, aguarda um minutinho e atualiza a aba Capivara: a consulta nas bases oficiais pode levar alguns segundos.",
+    actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
+  {id:"capivara",
+   keys:["capivara","consultar placa","consultar pela placa","consulta pela placa","consultar uma placa","como compro","quero a ficha do carro","ficha do carro","ficha completa","de onde vem os dados","de onde veem os dados","origem dos dados","dados oficiais","bases oficiais","e confiavel","confiavel","e legal","legalizado","legalizada","dados do detran"],
+   answer:function(){return{
+    html:"A <b>Capivara</b> é a ficha do carro, <b>só pela placa</b> 🦫<br><br>Funciona assim:<br>1️⃣ Digita a <b>placa</b><br>2️⃣ Escolhe o tamanho — <b>Básica</b> R$ 14,90, <b>Completa</b> R$ 29,90 ou <b>Total</b> R$ 59,90<br>3️⃣ Paga no <b>Pix</b>, sem sair do app<br>4️⃣ O <b>relatório sai na tela</b>, com <b>PDF para baixar</b>, e fica guardado em “Minhas capivaras”<br><br>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa de forma <b>legalizada das bases oficiais do Detran e dos órgãos de trânsito — 100% oficiais</b>.",
+    actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
+  {id:"renajud",
+   keys:["renajud","bloqueio","bloqueado","bloquearam","detran","nao consigo transferir","nao transfere","nao licencia","restricao judicial"],
+   answer:function(){return{
+    html:"O <b>Renajud</b> é o bloqueio que o juiz manda colocar no veículo lá no Detran 🔒<br><br>Com ele ativo, o carro <b>não transfere nem licencia</b> até resolver — é sinal de que o caso esquentou. Quando ele aparece nas movimentações, o selo <b>RENAJUD</b> acende no seu carro aqui no app e a gente te avisa no WhatsApp.",
+    actions:[{label:"Ver minha carteira",go:"garagem"},{label:"Ver meus alertas",go:"alertas"}]}}},
+  {id:"rastreador",
+   keys:["rastreador","localizador"," tag ","radar","tem algo escondido no meu carro","tem algo no meu carro","algo escondido","escondido no carro","como acho a tag","achar a tag","procurar a tag","cacar a tag","grampo","gps no carro","colaram no carro","ima no carro","sinal no carro","bluetooth"],
+   answer:function(){return{
+    html:"Boa pergunta 📡<br><br>Quando o banco localiza um carro, o localizador pode colar uma <b>tag com ímã</b> escondida nele. O <b>Radar</b> procura essa tag pelo <b>Bluetooth</b>: você anda devagar ao redor do carro com o celular na mão e a tela mostra a proximidade — <b>Muito perto</b>, <b>Perto</b> ou <b>Longe</b> — com o celular <b>vibrando</b> conforme você chega perto. Achou a tag, você mesmo retira, sem pagar ninguém.<br><br>Limites honestos: por enquanto, o radar só funciona em <b>dispositivos Android</b>; estamos trabalhando para trazer uma nova versão que funcione no seu aparelho também.",
+    actions:[{label:"📡 Abrir o Radar",go:"radar"}]}}},
+  {id:"alerta",label:"🚨 Recebi um alerta. E agora?",
+   keys:["alerta","alertta","recebi","chegou mensagem","chegou um aviso","oficial veio","oficial de justica","oficial","mandado","localizaram","localizado","acharam meu carro","encontraram meu carro","vao levar","levar meu carro","apreens","guincho","to com medo","estou com medo","medo","desesperado","preocupado","o que eu faco","que eu faco agora","e agora","urgente","vieram aqui","bateu na porta","intimacao","precatoria","certidao"],
+   answer:function(){return{
+    html:"Calma, respira 🛡️<br><br>Abra o alerta e siga a orientação que está nele — ela muda conforme a etapa da procura.<br><br>Se o alerta disser que o <b>veículo foi localizado</b>, verifique se há <b>rastreador/tag</b> escondido no carro. O Radar te ajuda a caçar esse sinal. 📡",
+    actions:[{label:"Ver meus alertas",go:"alertas"},{label:"📡 Abrir o Radar",go:"radar"}]}}},
+  {id:"login_senha",
+   keys:["senha","senhha","esqueci","nao consigo entrar","nao entra","login","logar","acesso a conta","minha conta nao abre","trocar a senha","mudar a senha","redefinir"],
+   answer:function(){return{
+    html:"Vamos resolver 🔑<br><br>Pra <b>trocar a senha</b> logado: toca na sua fotinha → <b>Trocar senha</b>.<br><br>Se você <b>esqueceu a senha</b> e não consegue entrar, na tela de entrar usa a opção de recuperar senha com seu e-mail — chega um link pra criar uma nova.",
+    actions:[{label:"🔒 Trocar minha senha",go:"senha"}]}}},
+  {id:"cancelar",label:"❌ Quero cancelar meu plano",
+   keys:["cancelar","canselar","cancelamento","quero sair","sair do plano","parar de pagar","nao quero mais","encerrar o plano","encerrar meu plano","desistir","parar a assinatura","cancelar a assinatura"],
+   answer:function(){return{
+    html:"Posso te mostrar o caminho, sem pegadinha 🙂<br><br>Só pensa comigo antes: é a vigilância que fica de olho nos tribunais por você e te avisa no WhatsApp se o banco se mexer — mandado, Renajud, oficial na rua. <b>Sem o plano, ninguém te avisa</b>, e a procura pode andar nas suas costas até o carro ser levado de surpresa. 🛡️<br><br>Se mesmo assim quiser cancelar: em <b>Meu plano</b> você cancela quando quiser, <b>sem multa e sem fidelidade</b>. As próximas cobranças param e a vigilância continua até o <b>fim do período já pago</b>.",
+    actions:[{label:"Ir para Meu plano",go:"plano"}]}}},
+  {id:"consulta_unica",
+   keys:["consulta unica","consulta avulsa","consultar um carro","consultar outro carro","quero so conferir","so conferir","sem mensalidade","sem assinar","uma consulta so","consultar pelo cpf","consulta pelo cpf","descobrir a etapa"],
+   answer:function(){return{
+    html:"Tem a <b>consulta única veicular</b> 🔍<br><br>Por <b>R$ 29,89</b>, uma única vez, a gente varre pelo CPF do titular e te mostra <b>em que etapa está a procura</b> daquele carro. Com a placa, dá pra somar a situação completa do veículo por +R$ 59,89.<br><br>Só lembra: ela mostra a foto de hoje — <b>não vigia o amanhã</b>. Pra ser avisado se a procura andar, é o plano mensal. 🛡️",
+    actions:[{label:"🔍 Consultar agora — R$ 29,89",go:"consulta"},{label:"Ver os planos mensais",go:"plano"}]}}},
+  {id:"pagamento",label:"💳 Problema com pagamento",
+   keys:["pagamento","pagamneto","pix nao caiu","pix","nao liberou","paguei","cobranca","cartao recusou","cartao","boleto","quanto custa","preco","valor","mensalidade","debito","cobrou","cobraram","forma de pagamento","trocar forma","nao debitou","recusou","vencimento","fatura"],
+   answer:function(){return{
+    html:"Vamos por partes 💳<br><br>A mensalidade debita sozinha: <b>Pix Automático</b> (você autoriza uma vez no app do seu banco) ou <b>cartão de crédito recorrente</b>. A consulta avulsa é uma única vez, paga no Pix pelo QR code.<br><br>Se um pagamento falhar, a gente te avisa para trocar a forma de pagamento e manter a vigilância. Em <b>Meu plano</b> você vê suas cobranças e troca a forma de pagamento.",
+    actions:[{label:"Ver meu plano",go:"plano"}]}}},
+  {id:"plano_vagas",
+   keys:["meu plano","quantos carros posso","quantos carros","vagas","vaga","acabaram minhas vagas","quero mais vagas","upgrade","plano maior","aumentar o plano","trocar de plano","mudar de plano","limite de carros","carteira cheia","plano essencial","plano plus","plano frota"],
+   answer:function(){
+    var atual=state.plan?("Seu plano atual é o <b>"+esc(state.plan.name)+"</b>, com até <b>"+state.plan.slots+(state.plan.slots===1?" carro":" carros")+"</b> na carteira.<br><br>")
+      :(!BACKEND_READY?"Na demonstração, seu plano é o <b>Plus</b>, com até <b>5 carros</b> na carteira.<br><br>":"");
+    return{
+    html:atual+"Os planos são por tamanho de carteira 📋<br><br>• <b>Essencial</b> — 1 carro · R$ 69,86/mês<br>• <b>Plus</b> — até 5 carros · R$ 159,99/mês<br>• <b>Frota</b> — até 10 carros · R$ 249,99/mês<br><br>Acabaram suas vagas? Em <b>Meu plano</b> você troca para um plano maior.",
+    actions:[{label:"Ver meu plano",go:"plano"},{label:"Ver minha carteira",go:"garagem"}]}}},
+  {id:"adicionar_carro",
+   keys:["adicionar carro","adicionar outro","cadastrar carro","cadastrar outro","colocar outro carro","colocar um carro","como cadastro","como adiciono","incluir carro","novo carro","mais um carro","por outro carro"],
+   answer:function(){return{
+    html:"Fácil 🚗<br><br>Na <b>Carteira</b>, toca em <b>Adicionar carro</b> e informa a <b>placa</b> e o <b>CPF do titular do financiamento</b> (quem assinou). Ele entra na vigilância automática, sem custo extra dentro das suas vagas. 🛡️",
+    actions:[{label:"🚗 Adicionar carro agora",go:"adicionar"},{label:"Ir para a Carteira",go:"garagem"}]}}},
+  {id:"trocar",label:"🔄 Quero trocar de carro",
+   keys:["trocar de carro","trocar o carro","trocar carro","quero trocar","troca de carro","vendi o carro","vendi","vender o carro","comprei outro","quero mudar o carro","mudar o carro","tirei o carro","finalizar o carro","remover o carro","tirar o carro","quitei o carro","quitaram","nao estou mais com o carro","placa travada","30 dias"],
+   answer:function(){return{
+    html:"Dá pra trocar sim 🔄<br><br>Na Carteira, toque no carro e use a opção de <b>finalizar/trocar</b>. Você tem <b>uma troca por ciclo</b>, e a <b>placa que saiu fica travada por 30 dias</b> — ela só pode voltar depois desse prazo. A vaga libera para o outro carro.",
+    actions:[{label:"Ir para a Carteira",go:"garagem"}]}}},
+  {id:"relatorio",label:"📄 Onde vejo meu relatório?",
+   keys:["relatorio","relatori","pdf","resultado da consulta","resultado","quero baixar","baixar","cade o","onde vejo","documento do carro","sinistro","leilao","gravame"],
+   answer:function(){return{
+    html:"Tá tudo guardado na sua conta 📄<br><br>Os relatórios da <b>Capivara</b> ficam salvos na aba Capivara, com botão para baixar o <b>PDF</b>. E a <b>consulta única</b> fica no histórico da sua conta.",
+    actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
+  {id:"carro",label:"🚗 Como está meu carro?",
+   keys:["como esta meu carro","como ta meu carro","meu carro","ta limpo","esta limpo","limpo","tem processo","processo","tao procurando","procurando meu carro","banco achou","situacao","como esta","como ta","status","vigilancia ativa","ta vigiando","estao vigiando","alguma novidade","novidade","etapa"],
+   answer:supportCarAnswer},
+  {id:"como_funciona",
+   keys:["como funciona","o que e isso","que e isso","voces vigiam como","vigiam como","como voces vigiam","e seguro","funciona mesmo","funciona","o que voces fazem","pra que serve","para que serve","termometro","como voces sabem","voces rastreiam","sabem onde esta","onde meu carro esta"],
+   answer:function(){return{
+    html:"Funciona assim 🛡️<br><br>A gente <b>vigia os tribunais de todo o Brasil</b> procurando processo de busca e apreensão do seu carro, pelo CPF do titular do financiamento. O <b>termômetro de localização</b> mostra em que etapa a procura está, e se algo aparecer ou mudar, o <b>alerta chega no seu WhatsApp</b>.<br><br>A gente não rastreia seu carro nem sabe onde ele está: vigiamos o processo, não você.",
+    actions:[{label:"Ver minha carteira",go:"garagem"}]}}},
+  {id:"horario",
+   keys:["horario de atendimento","horario","atendem domingo","atende domingo","que horas","quando atendem","atendimento","domingo","feriado","madrugada"],
+   answer:function(){return{
+    html:"Nosso atendimento humano é de <b>segunda a sábado, das 8h às 20h</b> 🕗<br><br>E eu, o atendente automático, fico aqui te ajudando a qualquer hora. 🤖 Me escreve sua dúvida que eu tento resolver na hora.",
+    actions:[]}}},
+  {id:"despedida",
+   keys:["obrigado","obrigada","valeu","tchau","ate mais","brigado","brigada","show","top","perfeito","entendi"],
+   answer:function(){return{html:"Por nada! 😊 A vigilância segue de olho no seu carro — qualquer novidade, o alerta chega no seu WhatsApp. 🛡️",actions:[]}}},
+  {id:"saudacao",
+   keys:[" oi "," ola ","bom dia","boa tarde","boa noite"," e ai "," opa ","alo ","salve "],
+   answer:function(){return{html:"",actions:[]}}}
+];
+/* os chips da conversa são as intenções principais, na ordem da tela */
+var SUPPORT_ORDER=["alerta","carro","trocar","relatorio","pagamento"];
+var SUPPORT_FLOWS={};
+SUPPORT_INTENTS.forEach(function(it){SUPPORT_FLOWS[it.id]=it});
+function supEl(html){
+  var d=document.createElement("div");
+  d.innerHTML=html;
+  return d.firstElementChild;
+}
+function supScroll(){
+  var box=document.getElementById("support-messages");
+  if(box)box.scrollTop=box.scrollHeight;
+}
+var SUP_AVATAR='<span class="sup-avatar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+function supBot(html){
+  var row=supEl('<div class="sup-row bot">'+SUP_AVATAR+'<div class="sup-bubble">'+html+"</div></div>");
+  document.getElementById("support-messages").appendChild(row);
+  supScroll();
+  return row;
+}
+function supUser(text){
+  var row=supEl('<div class="sup-row user"><div class="sup-bubble"></div></div>');
+  row.querySelector(".sup-bubble").textContent=text;
+  document.getElementById("support-messages").appendChild(row);
+  supScroll();
+}
+function supChips(){
+  var box=supEl('<div class="sup-chips">'+SUPPORT_ORDER.map(function(k){
+    return '<button class="sup-chip'+(k==="humano"?" whats":"")+'" data-sup-flow="'+k+'" type="button">'+SUPPORT_FLOWS[k].label+"</button>";
+  }).join("")+"</div>");
+  document.getElementById("support-messages").appendChild(box);
+  supScroll();
+}
+function supActions(actions){
+  if(!actions||!actions.length)return;
+  var box=supEl('<div class="sup-actions">'+actions.map(function(a){
+    return '<button class="sup-action'+(a.whats?" whats":"")+'" data-sup-go="'+a.go+'" type="button">'+a.label+"</button>";
+  }).join("")+"</div>");
+  document.getElementById("support-messages").appendChild(box);
+  supScroll();
+}
+function supResolve(){
+  var box=supEl('<div class="sup-resolve"><span class="sr-lbl">Isso resolveu?</span>'+
+    '<button class="sup-chip" data-sup-resolve="sim" type="button">Resolveu ✅</button>'+
+    '<button class="sup-chip" data-sup-resolve="nao" type="button">Ainda preciso de ajuda</button>'+
+    '<button class="sup-chip ghost" data-sup-options type="button">↩️ Voltar às opções</button></div>');
+  document.getElementById("support-messages").appendChild(box);
+  supScroll();
+}
+/* "digitando…" breve antes da resposta, pra conversa parecer viva */
+function supTyping(done){
+  supportBusy=true;
+  var row=supEl('<div class="sup-row bot" aria-hidden="true">'+SUP_AVATAR+'<div class="sup-bubble sup-typing"><i></i><i></i><i></i></div></div>');
+  document.getElementById("support-messages").appendChild(row);
+  supScroll();
+  setTimeout(function(){
+    row.remove();
+    supportBusy=false;
+    done();
+  },620);
+}
+function supAnswer(flowKey){
+  var flow=SUPPORT_FLOWS[flowKey];
+  if(!flow||supportBusy)return;
+  supUnknownStreak=0;
+  supLastTypedQuestion="";
+  supUser(flow.label);
+  supTyping(function(){
+    var r=flow.answer();
+    supBot(r.html);
+    supActions(r.actions);
+    supResolve();
+  });
+}
+function supGreeting(){
+  var nome=supportFirstName();
+  supBot((nome?"Oi, "+esc(nome)+"! 👋":"Oi! 👋")+" Sou o atendente automático do Alerta Total. Toca numa opção — ou escreve sua dúvida aqui embaixo — que eu te ajudo na hora 👇");
+  supChips();
+}
+/* humano só entra quando a pessoa não está conseguindo resolver */
+function supOfferHuman(){
+  supBot("Parece que não consegui resolver por aqui 😅<br><br>Quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬");
+  supActions([{label:"💬 Falar com um humano no WhatsApp",go:"whatsapp",whats:true}]);
+  supChips();
+}
+function supUnknown(text){
+  logSupportQuestion(text);
+  supLastTypedQuestion="";
+  supUnknownStreak++;
+  if(supUnknownStreak>=2){
+    supUnknownStreak=0;
+    supOfferHuman();
+    return;
+  }
+  supBot("Não entendi direitinho 😅 Toca numa dessas opções que eu te ajudo — ou escreve de outro jeito:");
+  supChips();
+}
+/* reconhecimento por palavras-chave: sem acento, sem caixa,
+   tolerante a variações simples (radicais). Nada fora dos fluxos. */
+function supNormalize(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function supMatchFlow(text){
+  var t=" "+supNormalize(text).replace(/[^a-z0-9 ]/g," ")+" ";
+  for(var i=0;i<SUPPORT_INTENTS.length;i++){
+    var keys=SUPPORT_INTENTS[i].keys;
+    for(var j=0;j<keys.length;j++){
+      if(t.indexOf(keys[j])>=0)return SUPPORT_INTENTS[i].id;
+    }
+  }
+  return null;
+}
+function supGo(go){
+  closeSupport(false);
+  if(go==="plano"){openPlano();return}
+  if(go==="whatsapp"){openHelpSection("whatsapp");return}
+  if(go==="senha"){openConfigSection("senha");return}
+  if(go==="consulta"){showView("consulta");return}
+  if(go==="capivara")selectedCapivaraId=null;
+  showTab(go);
+}
+function openSupport(){
+  var w=document.getElementById("support-widget");
+  if(!w||w.hidden)return;
+  w.classList.add("open");
+  document.getElementById("support-panel").hidden=false;
+  document.getElementById("support-backdrop").hidden=false;
+  document.getElementById("support-fab").setAttribute("aria-expanded","true");
+  if(!supportStarted){
+    supportStarted=true;supGreeting();
+    /* primeira abertura: começa do topo, pra ler a saudação */
+    document.getElementById("support-messages").scrollTop=0;
+  }else supScroll();
+  document.getElementById("support-close").focus();
+}
+function closeSupport(refocus){
+  var w=document.getElementById("support-widget");
+  if(!w)return;
+  var wasOpen=w.classList.contains("open");
+  w.classList.remove("open");
+  document.getElementById("support-panel").hidden=true;
+  document.getElementById("support-backdrop").hidden=true;
+  document.getElementById("support-fab").setAttribute("aria-expanded","false");
+  if(refocus&&wasOpen&&!w.hidden)document.getElementById("support-fab").focus();
+}
+/* O balãozinho flutuante fica nas telas logadas do app (Painel,
+   Carteira, Alertas, Radar, Capivara, Configurações e subteclas,
+   Ajuda) — discreto, só o ícone. Fora da home pública e do login;
+   se a janelinha estiver aberta e a pessoa sair do app, ela fecha
+   junto. */
+function syncSupportWidget(){
+  var w=document.getElementById("support-widget");
+  if(!w)return;
+  var show=currentView==="app";
+  if(!show)closeSupport(false);
+  w.hidden=!show;
+  /* no relatório da Capivara, o balão sobe para não cobrir os
+     botões "Baixar PDF do relatório" */
+  var report=document.getElementById("cap-report-view");
+  w.classList.toggle("support-raised",show&&currentTab==="capivara"&&!!report&&!report.hidden);
+  if(show&&!w.dataset.seen){
+    w.dataset.seen="1";
+    document.getElementById("support-fab").classList.add("appear");
+  }
+}
+document.getElementById("support-fab").addEventListener("click",openSupport);
+document.getElementById("support-close").addEventListener("click",function(){closeSupport(true)});
+document.getElementById("support-backdrop").addEventListener("click",function(){closeSupport(true)});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeSupport(true);
+});
+document.getElementById("support-messages").addEventListener("click",function(e){
+  var f=e.target.closest("[data-sup-flow]");
+  if(f){supAnswer(f.dataset.supFlow);return}
+  var g=e.target.closest("[data-sup-go]");
+  if(g){supGo(g.dataset.supGo);return}
+  if(e.target.closest("[data-sup-options]")){
+    if(supportBusy)return;
+    supTyping(function(){supBot("Claro! O que você precisa? 👇");supChips()});
+    return;
+  }
+  var r=e.target.closest("[data-sup-resolve]");
+  if(r){
+    if(supportBusy)return;
+    if(r.dataset.supResolve==="sim"){
+      supUnknownStreak=0;
+      supLastTypedQuestion="";
+      supUser("Resolveu ✅");
+      supTyping(function(){
+        supBot("Que bom! 🎉 A vigilância segue de olho no seu carro — qualquer novidade, o alerta chega no seu WhatsApp. Precisando, é só tocar no Suporte. 🛡️");
+        var box=supEl('<div class="sup-chips"><button class="sup-chip ghost" data-sup-options type="button">↩️ Voltar às opções</button></div>');
+        document.getElementById("support-messages").appendChild(box);
+        supScroll();
+      });
+    }else{
+      if(supLastTypedQuestion)logSupportQuestion(supLastTypedQuestion);
+      supLastTypedQuestion="";
+      supUser("Ainda preciso de ajuda");
+      supTyping(function(){supOfferHuman()});
+    }
+  }
+});
+document.getElementById("support-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=document.getElementById("support-input");
+  var text=input.value.trim();
+  if(!text||supportBusy)return;
+  input.value="";
+  supLastTypedQuestion=text;
+  supUser(text);
+  var flow=supMatchFlow(text);
+  supTyping(function(){
+    if(flow)supUnknownStreak=0;
+    if(flow==="saudacao"){supGreeting();return}
+    if(flow==="despedida"){
+      supBot(SUPPORT_FLOWS.despedida.answer().html);
+      var box=supEl('<div class="sup-chips"><button class="sup-chip ghost" data-sup-options type="button">↩️ Voltar às opções</button></div>');
+      document.getElementById("support-messages").appendChild(box);
+      supScroll();
+      return;
+    }
+    if(flow&&SUPPORT_FLOWS[flow]){
+      var r=SUPPORT_FLOWS[flow].answer();
+      supBot(r.html);
+      supActions(r.actions);
+      supResolve();
+      return;
+    }
+    supUnknown(text);
+  });
+});
 function showTab(tab,opts){
   opts=opts||{};
-  if(tab==="planos"){openPlano(opts);return}
+  if(tab==="planos"||tab==="plano"){openPlano(opts);return}
   if(!document.getElementById("tab-"+tab))tab="painel";
+  if(tab==="configuracoes")configSection=CONFIG_SECTIONS[opts.configSection]?opts.configSection:null;
+  if(tab==="ajuda")helpSection=HELP_SECTIONS[opts.helpSection]?opts.helpSection:null;
   if(tab==="adm"&&BACKEND_READY&&profileLoaded&&!profileIsAdmin(state.profile)){
     toast("Área ADM só para o administrador.");
     tab="painel";
@@ -3580,7 +4320,7 @@ function showTab(tab,opts){
   currentTab=tab;
   if(!state.logged&&authBootDone&&currentView!=="app"){
     /* tela do app pedida sem login: guarda para voltar depois de entrar */
-    setPendingRoute(tab==="veiculo"&&selectedVehiclePlate?"veiculo/"+selectedVehiclePlate:tab==="capivara"&&selectedCapivaraId?"capivara/relatorio/"+selectedCapivaraId:TAB_ROUTE[tab]);
+    setPendingRoute(tabRoute(tab));
     return;
   }
   document.querySelectorAll(".app-tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+tab)});
@@ -3595,8 +4335,8 @@ function showTab(tab,opts){
   if(tab==="adm")loadAdmin();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="configuracoes")maybeRefreshDashboard();
-  if(tab==="configuracoes")renderConfig();
-  if(tab==="ajuda")renderHelp();
+  if(tab==="configuracoes"){renderConfigView();renderConfig()}
+  if(tab==="ajuda"){renderHelpView();renderHelp()}
   dispatchScreen();
 }
 function applyRoute(route,opts){
@@ -3615,9 +4355,13 @@ function applyRoute(route,opts){
     if(state.logged||!authBootDone){
       /* sem pista de sessão, mostra entrar enquanto confirma a sessão */
       if(!state.logged&&!hasSessionHint()&&opts.initial){requireLogin(route,true);return}
-      showView("app",opts);showTab(def.tab,opts);
+      var tabOpts=Object.assign({},opts);
+      var sub=route.split("/")[1]||null;
+      if(def.tab==="configuracoes")tabOpts.configSection=def.configSection||(CONFIG_SECTIONS[sub]?sub:null);
+      if(def.tab==="ajuda")tabOpts.helpSection=HELP_SECTIONS[sub]?sub:null;
+      if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
+      showView("app",tabOpts);showTab(def.tab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
-      if(def.anchor==="plano")scrollToPlano();
       return;
     }
     requireLogin(route);
@@ -3720,6 +4464,12 @@ document.addEventListener("click",function(e){
   }
   var sc=e.target.closest("[data-scroll]");
   if(sc){var el2=document.getElementById(sc.dataset.scroll);if(el2)el2.scrollIntoView({behavior:"smooth"});return}
+  var cg=e.target.closest("[data-config-go]");
+  if(cg){openConfigSection(cg.dataset.configGo);return}
+  if(e.target.closest("[data-config-back]")){openConfigSection(null);return}
+  var hg=e.target.closest("[data-help-go]");
+  if(hg){openHelpSection(hg.dataset.helpGo);return}
+  if(e.target.closest("[data-help-back]")){openHelpSection(null);return}
   if(e.target.closest("[data-open-plano]")){openPlano();return}
   var tb=e.target.closest("[data-tab]");
   if(tb){
@@ -6793,6 +7543,9 @@ function capShow(which){
   document.getElementById("cap-pay-view").hidden=which!=="pay";
   document.getElementById("cap-report-view").hidden=which!=="report";
   if(which==="form")stopVerifyWait("cap-verify-wait");
+  /* relatório aberto: o balão de suporte sobe para não cobrir o
+     botão de baixar o PDF; nas outras telas da Capivara volta */
+  syncSupportWidget();
 }
 function capFormError(msg){
   var el=document.getElementById("cap-form-error");
@@ -7657,13 +8410,13 @@ function handleNoSession(oauthReturn){
     return;
   }
   if(currentView==="app"){
-    if(bootRoute&&ROUTES[bootRoute]&&ROUTES[bootRoute].view==="app"){
+    if(bootRoute&&ROUTES[routeBase(bootRoute)]&&ROUTES[routeBase(bootRoute)].view==="app"){
       requireLogin(bootRoute);
     }else if(bootRoute==="entrar"||bootRoute==="cadastro"){
       setAuthTab(ROUTES[bootRoute].auth);
       showView("login",{replace:true});
     }else{
-      requireLogin(TAB_ROUTE[currentTab]||"painel");
+      requireLogin(tabRoute(currentTab));
     }
     return;
   }
@@ -7676,7 +8429,7 @@ function initAuth(){
   if(!BACKEND_READY||!sb){
     authBootDone=true;
     if(currentView==="app"&&!state.logged)
-      requireLogin(currentTab==="veiculo"&&selectedVehiclePlate?"veiculo/"+selectedVehiclePlate:(TAB_ROUTE[currentTab]||"painel"));
+      requireLogin(tabRoute(currentTab));
     return;
   }
   var oauthReturn=isAuthReturnHash();
@@ -8066,6 +8819,21 @@ restoreConsult();
   /* sem Bluetooth para sites é o caso do iPhone (Safari e Chrome dele)
      e de outros navegadores sem esse recurso: nada de varredura real */
   var bluetoothWeb=("bluetooth" in navigator)&&!!navigator.bluetooth;
+  /* aparelho Apple (iPhone/iPad/iPod; iPad novo se apresenta como Mac
+     com tela de toque): ganha a caixa vermelha no topo do radar */
+  var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||"")||
+    (/Macintosh/.test(navigator.userAgent||"")&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/i.test(navigator.userAgent||"");
+  /* Simulação visual da tela do iPhone, para conferir no Android:
+     liga pelo link discreto no fim do Radar ou direto pelo endereço
+     ?simular=iphone (antes do #/radar). Não muda a detecção real:
+     iPhone de verdade vê a caixa vermelha sem tocar em nada. */
+  var simulatingIOS=false;
+  try{
+    simulatingIOS=!isIOS&&
+      (new URLSearchParams(window.location.search||"").get("simular")||"").toLowerCase()==="iphone";
+  }catch(e){}
+  function effectiveIOS(){return isIOS||simulatingIOS}
   var timers=[],walkTimer=null,audioCtx=null,beepTimer=null,lastProx=null;
   var $=function(id){return document.getElementById(id)};
   var walk=$("radar-walk"),scanBtn=$("btn-radar-scan"),beepBtn=$("btn-radar-beep"),
@@ -8946,7 +9714,7 @@ restoreConsult();
     else if(cap==="insecure")items+=diagItem("bad","✗","Recurso de varredura do Chrome","precisa de conexão segura",
       "Abra o Alerta Total pelo endereço oficial e tente de novo.");
     else items+=diagItem("bad","✗","Recurso de varredura do Chrome","este navegador não libera o Bluetooth para sites",
-      "Radar de tags: funciona no Android (Chrome); no iPhone, chega pelo aplicativo. Enquanto isso, conheça o radar na Demonstração.");
+      "Por enquanto, o radar só funciona em dispositivos Android; estamos trabalhando para trazer uma nova versão que funcione no seu aparelho também. Enquanto isso, conheça o radar na demonstração.");
     if(cap!=="ok"){
       items+=diagItem("","…","Bluetooth para o navegador","não dá para conferir ainda");
       items+=diagItem("","…","Permissão de varredura","não dá para conferir ainda");
@@ -9550,16 +10318,38 @@ restoreConsult();
     renderReal();
   }
 
-  /* ---------- navegador sem Bluetooth para sites (iPhone) ----------
+  /* ---------- navegador sem Bluetooth para sites ----------
      Abre direto na explicação, sem deixar a pessoa tentar varrer e
      falhar: some o alternador de modo, o botão de varredura, a
      ativação rápida e o diagnóstico. Só a Demonstração, que funciona
-     em qualquer aparelho. O item Radar do menu continua visível. */
+     em qualquer aparelho. O item Radar do menu continua visível.
+     No iPhone/iPad a caixa do topo fica vermelha, com o recado de
+     que por enquanto o radar só funciona no Android. */
   function showUnsupportedState(){
     radarMode="unsupported";
     stopRealScan(true);
     panel.classList.remove("scanning");
-    $("radar-unsupported").hidden=false;
+    var box=$("radar-unsupported");
+    if(effectiveIOS()){
+      box.classList.add("ios");
+      $("radar-unsupported-title").textContent="🔴 Infelizmente, o radar só funciona em dispositivos Android por enquanto.";
+      $("radar-unsupported-main").textContent="Estamos trabalhando para atualizar e trazer uma nova versão que funcione no seu dispositivo também.";
+      $("radar-unsupported-android").hidden=false;
+    }else{
+      box.classList.remove("ios");
+      $("radar-unsupported-android").hidden=true;
+      $("radar-unsupported-title").textContent="O radar de tags não funciona neste navegador";
+      $("radar-unsupported-main").textContent="O radar procura tags usando o Bluetooth pelo navegador, e este aparelho não libera esse recurso para sites.";
+    }
+    /* a demonstração fica fora do cartão, no bloco discreto abaixo */
+    $("radar-demo-offer-title").textContent=effectiveIOS()
+      ?"Quer ver como o radar funciona no Android?"
+      :"Quer ver como a caçada funciona?";
+    $("btn-radar-demo-unsupported").textContent=effectiveIOS()
+      ?"Conhecer a demonstração do radar no Android"
+      :"Conhecer o radar na demonstração";
+    $("radar-demo-offer").hidden=false;
+    box.hidden=false;
     $("radar-mode-toggle").hidden=true;
     $("radar-mode-real").setAttribute("aria-pressed","false");
     $("radar-mode-demo").setAttribute("aria-pressed","false");
@@ -9575,13 +10365,20 @@ restoreConsult();
     $("real-guide").hidden=true;
     $("walk-box").hidden=true;
     var chip=$("radar-mode-chip");
-    chip.textContent="SEM VARREDURA NESTE NAVEGADOR";
-    chip.className="chip chip-warn";
-    $("radar-empty").innerHTML="A varredura de verdade não funciona neste navegador. Toque em <b>“Conhecer o radar na Demonstração”</b> para ver como a caçada funciona, com tags de exemplo.";
+    chip.textContent=effectiveIOS()?"SEM VARREDURA NESTE APARELHO":"SEM VARREDURA NESTE NAVEGADOR";
+    chip.className="chip "+(effectiveIOS()?"chip-bad":"chip-warn");
+    $("radar-empty").innerHTML=effectiveIOS()
+      ?"A varredura de verdade não funciona neste aparelho. Toque em <b>“Conhecer a demonstração do radar no Android”</b>, logo acima, para ver como a caçada funciona por lá, com tags de exemplo."
+      :"A varredura de verdade não funciona neste aparelho. Toque em <b>“Conhecer o radar na demonstração”</b>, logo acima, para ver como a caçada funciona, com tags de exemplo.";
     $("radar-empty").style.display="block";
   }
   function enterDemoFromUnsupported(){
-    $("radar-unsupported").hidden=true;
+    /* no iPhone/iPad a caixa vermelha continua no topo durante a
+       demonstração (o recado segue valendo); só o bloco da oferta some */
+    $("radar-demo-offer").hidden=true;
+    if(!effectiveIOS()){
+      $("radar-unsupported").hidden=true;
+    }
     $("radar-status").hidden=false;
     $("signal-box").hidden=false;
     $("radar-actions").hidden=false;
@@ -9592,7 +10389,7 @@ restoreConsult();
 
   /* ---------- troca de modo: real x demonstração ---------- */
   function setRadarMode(mode){
-    if(mode==="real"&&!bluetoothWeb){showUnsupportedState();return}
+    if(mode==="real"&&(simulatingIOS||!bluetoothWeb)){showUnsupportedState();return}
     if(mode===radarMode&&mode==="real"){refreshDiagnostic(true);return}
     if(mode!=="real")stopRealScan(true);
     radarMode=mode;
@@ -9724,13 +10521,69 @@ restoreConsult();
     stopRealScan(true);
   });
 
+  /* ---------- simulação da tela do iPhone (conferência) ----------
+     Link discreto no fim do Radar, só no Android (ou quando a
+     simulação veio ligada pelo endereço, para poder voltar).
+     Ligada, a tela se comporta como iPhone: caixa vermelha no
+     topo, sem varredura real, só a Demonstração. Desligada, volta
+     ao comportamento normal do aparelho. */
+  function syncSimulateLink(){
+    var row=$("radar-simulate-row"),btn=$("btn-radar-simulate-iphone");
+    if(!row||!btn)return;
+    row.hidden=isIOS||!(isAndroid||simulatingIOS);
+    btn.textContent=simulatingIOS?"↩️ Voltar ao modo Android":"👀 Ver como fica no iPhone";
+    btn.setAttribute("aria-pressed",simulatingIOS?"true":"false");
+  }
+  function syncSimulateUrl(){
+    try{
+      var params=new URLSearchParams(window.location.search||"");
+      if(simulatingIOS)params.set("simular","iphone");
+      else params.delete("simular");
+      var qs=params.toString();
+      history.replaceState(null,"",window.location.pathname+(qs?"?"+qs:"")+(window.location.hash||""));
+    }catch(e){}
+  }
+  function setSimulatingIOS(on,scroll){
+    simulatingIOS=!!on&&!isIOS;
+    syncSimulateLink();syncSimulateUrl();
+    if(simulatingIOS){
+      /* para qualquer simulação/varredura em andamento */
+      timers.forEach(clearTimeout);timers=[];scanning=false;stopBeep();
+      if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro"}
+      panel.classList.remove("scanning");
+      showUnsupportedState();
+      if(scroll){
+        var box=$("radar-unsupported");
+        if(box&&box.scrollIntoView)box.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    }else{
+      /* volta ao Android: desfaz o estado de aparelho sem varredura */
+      var box2=$("radar-unsupported");
+      box2.hidden=true;box2.classList.remove("ios");
+      $("radar-demo-offer").hidden=true;
+      $("radar-mode-toggle").hidden=false;
+      $("radar-status").hidden=false;
+      $("signal-box").hidden=false;
+      $("radar-actions").hidden=false;
+      $("radar-empty").innerHTML="Nenhuma varredura ainda. Toque em <b>“Iniciar varredura”</b> e as tags Bluetooth ao redor do carro aparecem aqui.";
+      if(bluetoothWeb)setRadarMode("real");
+      else showUnsupportedState();
+    }
+  }
+  var simulateBtn=$("btn-radar-simulate-iphone");
+  if(simulateBtn)simulateBtn.addEventListener("click",function(){
+    setSimulatingIOS(!simulatingIOS,true);
+  });
+  syncSimulateLink();
+
   /* padrão: varredura real se o navegador libera o Bluetooth para
      sites; sem esse recurso (iPhone), estado próprio com a
-     explicação e a oferta da Demonstração */
-  if(bluetoothWeb){
-    setRadarMode("real");
-  }else{
+     explicação e a oferta da Demonstração. Com ?simular=iphone,
+     abre direto na tela simulada do iPhone. */
+  if(simulatingIOS||!bluetoothWeb){
     showUnsupportedState();
+  }else{
+    setRadarMode("real");
   }
 })();
 
