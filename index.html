@@ -722,11 +722,13 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .owner-step-head h4{margin:0;font-size:16px;color:var(--brand)}
 .owner-badge{background:#dc2626;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.06em}
 .owner-step.is-complete .owner-badge{background:var(--ok)}
-.owner-step .req-star{color:#dc2626;font-weight:900}
+.owner-step .req-star{color:#dc2626;font-weight:900;font-size:1.2em;line-height:1}
 .owner-step:not(.is-complete) .field input{border-color:#f79009;background:#fff}
 .owner-step:not(.is-complete) .field input:focus{border-color:#ea580c;box-shadow:0 0 0 4px rgba(234,88,12,.18)}
 .owner-warning{margin:2px 0 0;background:#fff;border:2px solid #f79009;border-radius:14px;padding:13px 15px;font-size:15.5px;font-weight:800;line-height:1.5;color:#7a2e0e}
-#veh-save-btn[disabled]{background:#98a5ba;color:#fff;cursor:not-allowed;box-shadow:none}
+.owner-warning[hidden]{display:none}
+/* bloqueado, mas clicável: o toque em salvar é o que revela o aviso do passo 3 */
+#veh-save-btn[disabled],#veh-save-btn[aria-disabled="true"]{background:#98a5ba;color:#fff;cursor:not-allowed;box-shadow:none}
 @media(max-width:560px){.owner-step{padding:17px 15px}}
 .autofill-summary{display:none;flex-wrap:wrap;gap:8px;margin-top:13px}
 .autofill-summary.show{display:flex}
@@ -1960,15 +1962,15 @@ img,svg{max-width:100%}
                 <span class="owner-badge" id="veh-owner-badge">OBRIGATÓRIO</span>
               </div>
               <div class="form-grid">
-                <div class="field"><label class="f" for="veh-cpf">CPF do titular do financiamento (antigo dono) <span class="req-star" aria-hidden="true">*</span></label><input id="veh-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required aria-required="true" aria-describedby="veh-owner-warning"></div>
-                <div class="field" id="veh-owner-field"><label class="f" for="veh-owner">Nome completo do titular (só cadastro — a busca é pelo CPF) <span class="req-star" aria-hidden="true">*</span></label><input id="veh-owner" placeholder="Ex.: Maria da Silva Santos" autocomplete="off" required aria-required="true" aria-describedby="veh-owner-status veh-owner-warning"><span class="src">✓ Preenchido pelo CPF — pode corrigir</span><span class="cpf-name-status" id="veh-owner-status" role="status" aria-live="polite"></span></div>
+                <div class="field"><label class="f" for="veh-cpf">CPF do titular do financiamento <span class="req-star" aria-hidden="true">*</span> (antigo dono)</label><input id="veh-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required aria-required="true" aria-describedby="veh-owner-warning"></div>
+                <div class="field" id="veh-owner-field"><label class="f" for="veh-owner">Nome completo do titular <span class="req-star" aria-hidden="true">*</span> (só cadastro — a busca é pelo CPF)</label><input id="veh-owner" placeholder="Ex.: Maria da Silva Santos" autocomplete="off" required aria-required="true" aria-describedby="veh-owner-status veh-owner-warning"><span class="src">✓ Preenchido pelo CPF — pode corrigir</span><span class="cpf-name-status" id="veh-owner-status" role="status" aria-live="polite"></span></div>
               </div>
-              <p class="owner-warning" id="veh-owner-warning" role="status" aria-live="polite">Falta o CPF de quem assinou o financiamento — sem ele não dá pra vigiar.</p>
+              <p class="owner-warning" id="veh-owner-warning" role="status" aria-live="polite" hidden></p>
             </div>
             <p class="hint" id="veh-hint">Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.</p>
             <div class="verify-wait" id="veh-verify-wait" role="status" aria-live="polite" hidden></div>
             <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:16px">
-              <button class="btn btn-brand" id="veh-save-btn" type="submit" disabled aria-describedby="veh-owner-warning">Salvar e começar a vigiar</button>
+              <button class="btn btn-brand" id="veh-save-btn" type="submit" aria-disabled="true" aria-describedby="veh-owner-warning">Salvar e começar a vigiar</button>
               <button class="btn btn-ghost" id="btn-cancel-add" type="button">Cancelar</button>
             </div>
           </form>
@@ -4297,6 +4299,7 @@ var vehCpfInput=document.getElementById("veh-cpf"),
     vehOwnerWarning=document.getElementById("veh-owner-warning"),
     vehSaveBtn=document.getElementById("veh-save-btn"),
     vehSaving=false, /* salvando: o salvar não religa no meio da espera */
+    ownerWarningTouched=false, /* aviso de falta só depois de esquecer: sair do campo vazio ou tentar salvar */
     cpfNameCache={},   /* cpf -> nome encontrado ("" = não achou/falhou) */
     cpfNamePending={}, /* cpf -> true enquanto a chamada está no ar */
     ownerManual=false, /* nome atual foi digitado/editado na mão */
@@ -4306,8 +4309,10 @@ function hideCpfNameStatus(){
   vehOwnerStatus.innerHTML="";
 }
 /* passo 3 é obrigatório: sem CPF válido (checksum) E nome do titular,
-   o salvar fica bloqueado, o cartão fica laranja com o selo OBRIGATÓRIO
-   e o aviso diz o que falta. Com os dois, borda verde e botão liberado. */
+   o salvar fica bloqueado e o cartão fica laranja com o selo OBRIGATÓRIO.
+   O aviso do que falta NÃO aparece na abertura — só depois que a pessoa
+   esquece: sai do campo deixando vazio ou tenta salvar incompleto.
+   Com os dois, borda verde, aviso some e botão liberado. */
 function ownerStepState(){
   var cpfD=digits(vehCpfInput.value),nome=vehOwnerInput.value.trim();
   if(cpfD.length===0)return{complete:false,msg:"Falta o CPF de quem assinou o financiamento — sem ele não dá pra vigiar."};
@@ -4322,10 +4327,18 @@ function updateOwnerStep(){
   vehOwnerStep.classList.toggle("is-complete",st.complete);
   vehOwnerBadge.textContent=st.complete?"✓ PREENCHIDO":"OBRIGATÓRIO";
   vehCpfInput.classList.toggle("filled",validCpf(digits(vehCpfInput.value)));
-  vehOwnerWarning.hidden=st.complete;
-  if(!st.complete)vehOwnerWarning.textContent=st.msg;
-  vehSaveBtn.disabled=vehSaving||!st.complete;
+  var showWarning=ownerWarningTouched&&!st.complete;
+  vehOwnerWarning.hidden=!showWarning;
+  vehOwnerWarning.textContent=showWarning?st.msg:"";
+  /* bloqueado via aria-disabled (não disabled): o toque em salvar precisa
+     chegar ao formulário para revelar o aviso; salvar de verdade, nunca */
+  vehSaveBtn.disabled=vehSaving;
+  vehSaveBtn.setAttribute("aria-disabled",(vehSaving||!st.complete)?"true":"false");
   return st;
+}
+function revealOwnerWarning(){
+  ownerWarningTouched=true;
+  return updateOwnerStep();
 }
 function showCpfNameSearching(){
   if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();return}
@@ -4389,7 +4402,16 @@ vehOwnerInput.addEventListener("input",function(){
   if(ownerManual)hideCpfNameStatus();
   updateOwnerStep();
 });
+/* esqueceu de preencher: saiu do CPF sem CPF válido, ou do nome sem nome,
+   o aviso do que falta aparece. CPF válido indo pro nome não é esquecimento. */
+vehCpfInput.addEventListener("blur",function(){
+  if(!validCpf(digits(vehCpfInput.value)))revealOwnerWarning();
+});
+vehOwnerInput.addEventListener("blur",function(){
+  if(vehOwnerInput.value.trim()==="")revealOwnerWarning();
+});
 function resetCpfNameAutofill(){
+  ownerWarningTouched=false;
   ownerManual=false;
   ownerAutoCpf="";
   vehOwnerInput.classList.remove("filled");
@@ -4476,9 +4498,11 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
   var nomeTitular=vehOwnerInput.value.trim();
   var hint=document.getElementById("veh-hint");
   function fail(msg){hint.hidden=false;hint.classList.add("error");hint.textContent=msg;hint.scrollIntoView({behavior:"smooth",block:"center"})}
+  /* tentou salvar com o passo 3 incompleto: agora sim o aviso aparece */
+  var ownerSt=ownerStepState().complete?updateOwnerStep():revealOwnerWarning();
   if(!validPlate(plate))return fail("Confira a placa: ela tem 7 caracteres, no formato ABC1D23 ou ABC1234. Você pode buscar os dados pela placa ou preencher manualmente.");
   /* passo 3 obrigatório também aqui (Enter no teclado não escapa da trava) */
-  if(!updateOwnerStep().complete){
+  if(!ownerSt.complete){
     vehOwnerStep.scrollIntoView({behavior:"smooth",block:"center"});
     (validCpf(cpfD)?vehOwnerInput:vehCpfInput).focus({preventScroll:true});
     return;
