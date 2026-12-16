@@ -1618,6 +1618,40 @@ img,svg{max-width:100%}
 .avatar-actions{display:flex;gap:11px;flex-wrap:wrap}
 .top-avatar svg,.avatar svg,.config-avatar svg{width:100%;height:100%;display:block}
 
+/* ============ AJUDA (dúvidas + WhatsApp) ============ */
+.help-entry{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:19px 20px;margin-bottom:18px;color:var(--ink);transition:border-color .15s,background .15s}
+.help-entry:hover{border-color:var(--pix);background:var(--ok-bg)}
+.help-entry .he-ic{flex:none;width:50px;height:50px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center}
+.help-entry .he-txt{flex:1;min-width:0}
+.help-entry .he-txt b{display:block;font-size:18px;line-height:1.25}
+.help-entry .he-txt span{display:block;color:var(--muted);font-size:14.5px;line-height:1.45;margin-top:2px}
+.help-entry .he-arrow{flex:none;font-size:24px;font-weight:900;color:var(--muted);line-height:1}
+.help-faq{padding:8px 22px;margin-bottom:18px}
+.help-faq summary{font-size:16.5px;padding:18px 2px}
+.help-faq details p{margin:0 2px 19px;font-size:15.5px}
+.help-contact{text-align:left}
+.help-contact h2{margin:0 0 6px;font-size:21px;line-height:1.25}
+.help-contact .hc-sub{margin:0 0 18px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.help-contact .hc-sub b{color:var(--ink)}
+.help-wa-btn{display:flex;width:100%;background:#0e7c3e;color:#fff;padding:18px 22px;font-size:18px;border-radius:16px;box-shadow:0 12px 24px -12px rgba(14,124,62,.8)}
+.help-wa-btn:hover{background:#0b6a34}
+.help-wa-preview{margin:16px 0 0;background:var(--ok-bg);border:1px solid var(--line);border-radius:15px;padding:14px 16px;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.help-wa-preview .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--ok);margin-bottom:5px}
+.help-hours{margin:16px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6;text-align:center}
+.help-hours b{color:var(--ink)}
+.help-footer{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted);font-weight:700}
+.help-link-row{display:flex;justify-content:center;margin-top:24px}
+.help-link{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:13px 22px;font-weight:900;font-size:15.5px;color:var(--brand-ink);transition:border-color .15s,background .15s}
+.help-link:hover{border-color:var(--pix);background:var(--ok-bg)}
+.help-link .hl-ic{color:var(--ok);display:grid;place-items:center}
+.help-link.discreet{background:none;border:0;padding:10px 14px;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.help-link.discreet:hover{color:var(--brand-ink);background:none}
+@media(max-width:560px){
+  .help-faq{padding:4px 17px}
+  .help-entry{padding:17px}
+  .help-wa-btn{font-size:17px;padding:17px 18px}
+}
+
 /* ============ TEMA NOTURNO ============ */
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -2249,6 +2283,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
         <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
         <div id="painel-vehicles"></div>
+
+        <div class="help-link-row">
+          <button class="help-link" data-tab="ajuda" type="button"><span class="hl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3 1-1.3 2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M12 17.2v.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Precisa de ajuda?</button>
+        </div>
       </section>
 
       <!-- GARAGEM -->
@@ -2339,6 +2377,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
           </form>
         </div>
+        <div class="help-link-row">
+          <button class="help-link discreet" data-tab="ajuda" type="button">Precisa de ajuda? Fale com a gente</button>
+        </div>
       </section>
 
       <!-- DETALHE DO VEÍCULO: tela própria, aberta ao tocar no cartão compacto -->
@@ -2402,6 +2443,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <button class="btn btn-ghost btn-sm" id="btn-logout-config" type="button">Sair</button>
           </div>
         </div>
+
+        <button class="help-entry" data-tab="ajuda" type="button" aria-label="Ajuda — dúvidas frequentes e falar com a gente no WhatsApp">
+          <span class="he-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3 1-1.3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17.2v.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="he-txt"><b>Ajuda</b><span>Dúvidas frequentes e falar com a gente no WhatsApp</span></span>
+          <span class="he-arrow" aria-hidden="true">›</span>
+        </button>
 
         <div class="card config-card">
           <h2 class="config-sec-title">Sua foto</h2>
@@ -2489,6 +2536,49 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <button class="btn btn-brand" id="btn-change-pass" type="submit" style="padding:15px 26px">Trocar senha</button>
           </form>
         </div>
+      </section>
+
+      <!-- AJUDA: dúvidas frequentes + falar no WhatsApp (número único) -->
+      <section class="app-tab" id="tab-ajuda">
+        <div class="page-head">
+          <div>
+            <h1>Ajuda</h1>
+            <p>Tire sua dúvida aqui ou fale com a gente no WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="card help-faq">
+          <details>
+            <summary>Como funciona a vigilância?</summary>
+            <p>A gente vigia os tribunais de todo o Brasil procurando processo de busca e apreensão do seu carro. Se algo aparecer ou mudar, o alerta chega no seu WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Recebi um alerta. O que eu faço?</summary>
+            <p>Abra o alerta e siga a orientação que está nele. Se o alerta disser que o veículo foi localizado, verifique se há rastreador/tag no carro e fale com a gente aqui no WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Como troco o carro da minha carteira?</summary>
+            <p>Na Carteira, toque no carro e use a opção de finalizar/trocar. Você tem uma troca por ciclo, e a placa que saiu fica travada por 30 dias — ela só pode voltar depois desse prazo.</p>
+          </details>
+          <details>
+            <summary>Como cancelo meu plano?</summary>
+            <p>Em Configurações → Meu plano você cancela quando quiser, sem multa. O acesso continua até o fim do período já pago.</p>
+          </details>
+          <details>
+            <summary>Onde vejo meu relatório?</summary>
+            <p>Relatórios de consulta e Capivara ficam salvos na sua conta: consulta única no histórico e Capivara na aba Capivara, com botão para baixar o PDF.</p>
+          </details>
+        </div>
+
+        <div class="card help-contact">
+          <h2>Não achou sua dúvida?</h2>
+          <p class="hc-sub">Fale com a gente no <b>mesmo número que envia seus alertas</b>. A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar.</p>
+          <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
+          <p class="help-wa-preview"><span class="lbl">A mensagem vai assim</span><span id="help-wa-preview">“Olá! Sou Andrew, do plano Plus. Preciso de ajuda com meu carro de placa final 1D23.”</span></p>
+          <p class="help-hours"><b>Atendimento de segunda a sábado, das 8h às 20h.</b><br>Fora desse horário, deixe sua mensagem que respondemos no próximo dia útil.</p>
+        </div>
+
+        <p class="help-footer">Alerta Total · Grupo Facilita · CNPJ 62.952.059/0001-37</p>
       </section>
 
       <!-- CONTRATO -->
@@ -2609,6 +2699,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="summary-row"><span>Próximas cobranças</span><b>Automáticas, sem fidelidade</b></div>
             <p class="hint" style="margin-top:14px">A vigilância só começa depois da confirmação. Se a autorização não confirmar ou o cartão recusar, nada é cobrado e você pode tentar de novo nesta tela.</p>
           </div>
+        </div>
+        <div class="help-link-row">
+          <button class="help-link discreet" data-tab="ajuda" type="button">Precisa de ajuda? Fale com a gente</button>
         </div>
       </section>
 
@@ -3088,7 +3181,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   try{
     var h=window.location.hash||"";
     var route=h.indexOf("#/")===0?h.slice(2).split(/[/?&#]/)[0].toLowerCase():null;
-    var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"configuracoes",plano:"configuracoes",configuracoes:"configuracoes",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+    var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"configuracoes",plano:"configuracoes",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
     var hint=false;
     try{hint=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
     if(!hint){
@@ -3138,7 +3231,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-20";
+const APP_VERSION = "2026-12-16-21";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -3210,6 +3303,10 @@ function fmtDateBR(v){
 function safeLine(html){
   return esc(String(html==null?"":html)).replace(/&lt;(\/?b)&gt;/g,"<$1>");
 }
+/* Número único do WhatsApp: o mesmo que envia os alertas é o da ajuda.
+   Na demonstração vai um número fictício — trocar aqui pelo número real
+   quando o chip estiver ativo (só este lugar muda). */
+var SUPPORT_WHATSAPP="5511999999999";
 var PLANS={
   essencial:{id:"essencial",name:"Essencial",price:"69,86",perVehicle:"69,86",slots:1,forText:"Para quem comprou 1 carro financiado e aguarda a quitação.",featured:false},
   plus:{id:"plus",name:"Plus",price:"159,99",perVehicle:"32,00",slots:5,forText:"Para quem compra com frequência: carteira de até 5 carros aguardando quitação.",featured:true},
@@ -3279,12 +3376,13 @@ var ROUTES={
   planos:{view:"app",tab:"configuracoes",anchor:"plano"},
   plano:{view:"app",tab:"configuracoes",anchor:"plano"},
   configuracoes:{view:"app",tab:"configuracoes"},
+  ajuda:{view:"app",tab:"ajuda"},
   contrato:{view:"app",tab:"contrato"},
   pagamento:{view:"app",tab:"pagamento"},
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",radar:"radar",configuracoes:"configuracoes",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -3450,6 +3548,25 @@ function openPlano(opts){
   showTab("configuracoes",opts);
   scrollToPlano();
 }
+/* Ajuda: monta o link do WhatsApp com a mensagem já pronta (nome, plano
+   e final da placa), para a pessoa só enviar e a gente já saber quem é.
+   Na demonstração usa os dados fictícios (Andrew, plano Plus, Onix de
+   placa ABC1D23); logado de verdade, usa os dados da conta. */
+function renderHelp(){
+  var btn=document.getElementById("help-whatsapp");
+  if(!btn)return;
+  var raw=(state.profile&&state.profile.full_name)||state.userName||"";
+  var name=String(raw).replace(/\s*\(demonstração\)\s*/i,"").trim().split(/\s+/)[0]||"";
+  var intro=(name&&name!=="Cliente")?"Olá! Sou "+name:"Olá!";
+  var plan=(state.plan&&state.plan.name)?state.plan.name:(!BACKEND_READY?"Plus":null);
+  if(plan)intro+=", do plano "+plan;
+  intro+=".";
+  var plate=(state.vehicles&&state.vehicles.length)?plateKey(state.vehicles[0].plate):(!BACKEND_READY?"ABC1D23":"");
+  var msg=intro+(plate?" Preciso de ajuda com meu carro de placa final "+plate.slice(-4)+".":" Preciso de ajuda com minha conta.");
+  btn.href="https://wa.me/"+SUPPORT_WHATSAPP+"?text="+encodeURIComponent(msg);
+  var preview=document.getElementById("help-wa-preview");
+  if(preview)preview.textContent="“"+msg+"”";
+}
 function showTab(tab,opts){
   opts=opts||{};
   if(tab==="planos"){openPlano(opts);return}
@@ -3489,6 +3606,7 @@ function showTab(tab,opts){
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="configuracoes")maybeRefreshDashboard();
   if(tab==="configuracoes")renderConfig();
+  if(tab==="ajuda")renderHelp();
   dispatchScreen();
 }
 function applyRoute(route,opts){
