@@ -750,7 +750,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .pl-input input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--card);outline:none;color:var(--ink)}
 .pl-input input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(18,63,130,.15)}
 .pl-input input.err{border-color:var(--bad)}
-.pl-btn{flex:none;padding:15px 24px}
+.pl-btn{flex:none;padding:15px 24px;touch-action:manipulation}
 .pl-btn[disabled]{opacity:.45;cursor:not-allowed}
 .pl-status{display:none;gap:11px;align-items:flex-start;border-radius:14px;padding:13px 15px;margin-top:14px;font-size:14.5px;line-height:1.55}
 .pl-status.show{display:flex}
@@ -3597,7 +3597,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-31";
+const APP_VERSION = "2026-12-16-32";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6085,13 +6085,14 @@ function plateSummaryHTML(d){
 function wirePlateLookup(opts){
   var input=document.getElementById(opts.input),btn=document.getElementById(opts.button),
       status=document.getElementById(opts.status),summary=document.getElementById(opts.summary),
-      searchedPlate="",searching=false;
+      searchedPlate="",searching=false,armedPointer=null,lastPointerRun=0;
   function setStatus(kind,html){
     status.className="pl-status show "+kind;
     status.innerHTML=html;
   }
   function syncBtn(){
-    input.value=cleanPlate(input.value);
+    var cleaned=cleanPlate(input.value);
+    if(input.value!==cleaned)input.value=cleaned;
     btn.disabled=searching||input.value.length!==7;
     if(searchedPlate&&input.value!==searchedPlate){
       searchedPlate="";
@@ -6101,10 +6102,14 @@ function wirePlateLookup(opts){
     }
   }
   input.addEventListener("input",function(){input.classList.remove("err");syncBtn()});
+  /* placa colada/preenchida pelo teclado pode não disparar "input":
+     o "change" (ao sair do campo) também acerta o botão */
+  input.addEventListener("change",syncBtn);
   input.addEventListener("keydown",function(e){
     if(e.key==="Enter"){e.preventDefault();if(!btn.disabled)btn.click()}
   });
-  btn.addEventListener("click",function(){
+  function runSearch(){
+    if(searching)return;
     var plate=cleanPlate(input.value);
     if(!validPlate(plate)){
       input.classList.add("err");input.focus();
@@ -6139,6 +6144,31 @@ function wirePlateLookup(opts){
       setStatus("stale",opts.failedHTML?opts.failedHTML(plate):"<span><b>A busca falhou agora.</b> Tenta de novo em instantes — ou preenche na mão, o cadastro não trava.</span>");
       if(opts.onNotFound)opts.onNotFound(plate);
     });
+  }
+  /* Um toque só busca (celular): com o teclado aberto, tocar no botão
+     tirava o foco da placa, o teclado fechava e a tela pulava no meio
+     do toque — o clique se perdia e só o segundo toque buscava.
+     Agora o toque não tira o foco (teclado e tela parados) e a busca
+     dispara ao levantar o dedo sobre o botão; o clique que vem logo
+     depois do mesmo toque é ignorado para não buscar duas vezes.
+     Teclado (Enter/Espaço no botão, Enter na placa) segue pelo clique. */
+  btn.addEventListener("pointerdown",function(e){
+    if(btn.disabled||searching||e.button>0)return;
+    armedPointer=e.pointerId;
+    e.preventDefault();
+  });
+  btn.addEventListener("pointerup",function(e){
+    if(armedPointer!==e.pointerId)return;
+    armedPointer=null;
+    var r=btn.getBoundingClientRect();
+    if(e.clientX<r.left-12||e.clientX>r.right+12||e.clientY<r.top-12||e.clientY>r.bottom+12)return;
+    lastPointerRun=Date.now();
+    runSearch();
+  });
+  btn.addEventListener("pointercancel",function(){armedPointer=null});
+  btn.addEventListener("click",function(){
+    if(Date.now()-lastPointerRun<700)return;
+    runSearch();
   });
   return {
     setPlate:function(p){input.value=cleanPlate(p);input.classList.remove("err");syncBtn();if(!btn.disabled)btn.click()},
