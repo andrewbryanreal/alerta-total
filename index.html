@@ -681,7 +681,8 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 /* passo 1 do cadastro: título, selo e linhas de tranquilidade (linguagem povão) */
 #veh-lookup{padding:22px}
 #veh-lookup .pl-step-title{margin:0 0 14px;font-size:clamp(22px,4.5vw,27px);font-weight:900;line-height:1.2;letter-spacing:-.02em;color:var(--brand)}
-#veh-lookup .pl-badge{background:#dbe7fb;color:var(--brand);font-size:13.5px;font-weight:900;letter-spacing:.04em;padding:8px 16px}
+#veh-lookup .pl-badge{display:inline-flex;justify-content:center;width:fit-content;max-width:100%;white-space:nowrap;text-align:center;background:#dbe7fb;color:var(--brand);font-size:13.5px;font-weight:900;letter-spacing:.04em;padding:8px 16px}
+@media(max-width:400px){#veh-lookup .pl-badge{font-size:12px;letter-spacing:.02em;padding:7px 12px}}
 #veh-lookup .pl-lines{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:10px}
 #veh-lookup .pl-lines li{font-size:17px;line-height:1.45;color:var(--muted)}
 #veh-lookup .pl-lines b{color:var(--ink)}
@@ -709,6 +710,10 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .field input.filled{background:#ecfdf3;border-color:#6fd3a7}
 .field .src{display:none;font-size:12px;font-weight:800;color:var(--ok);margin-top:6px}
 .field.has-src .src{display:block}
+/* nome automático pelo CPF: aviso discreto perto do campo (buscando / não achou) */
+.field .cpf-name-status{display:none;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted);margin-top:7px}
+.field .cpf-name-status.show{display:flex}
+.field .cpf-name-status .spinner{width:15px;height:15px;border-width:2.5px}
 .autofill-summary{display:none;flex-wrap:wrap;gap:8px;margin-top:13px}
 .autofill-summary.show{display:flex}
 .autofill-summary .chip{font-size:13px;padding:7px 13px}
@@ -1906,15 +1911,16 @@ img,svg{max-width:100%}
       <section class="app-tab" id="tab-adicionar">
         <div class="card" id="add-form-card">
           <h1 class="add-car-title">🚗 Adicione o carro que você comprou</h1>
-          <p class="add-note warn" style="margin-bottom:20px">🔍 <b>A vigia é pelo CPF de quem financiou,</b> em todos os tribunais do Brasil, de norte a sul. 🇧🇷</p>
+          <p class="add-note warn">🔍 <b>A vigia é pelo CPF de quem financiou,</b> em todos os tribunais do Brasil, de norte a sul. 🇧🇷</p>
+          <p class="add-note warn" style="margin-bottom:20px">🏦 <b>A busca do banco é automática pelo gravame</b> — você não precisa digitar nada.</p>
           <form id="form-vehicle" novalidate>
             <div class="plate-lookup" id="veh-lookup">
               <h4 class="pl-step-title">⚡ 1 · Digite a placa e pronto</h4>
-              <span class="chip chip-blue pl-badge">✨ PREENCHIMENTO AUTOMÁTICO</span>
+              <span class="chip chip-blue pl-badge">PREENCHIMENTO AUTOMÁTICO</span>
               <ul class="pl-lines">
-                <li>✅ Marca, modelo, ano, cor, combustível, cidade e FIPE <b>já vêm prontos.</b></li>
-                <li>✏️ Algo errado? <b>É só editar.</b></li>
-                <li>🔍 Placa não encontrada? Preencha na mão, <b>o cadastro não trava.</b></li>
+                <li>Marca, modelo, ano, cor, combustível, cidade e FIPE <b>já vêm prontos.</b></li>
+                <li>Algo errado? <b>É só editar.</b></li>
+                <li>Placa não encontrada? Preencha na mão, <b>o cadastro não trava.</b></li>
               </ul>
               <div class="pl-row">
                 <div class="pl-input"><label class="f" for="veh-plate">Placa do veículo</label><input id="veh-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="veh-plate-status"></div>
@@ -1933,12 +1939,11 @@ img,svg{max-width:100%}
               <div class="field" data-autofill-field><label class="f" for="veh-fuel">Combustível</label><input id="veh-fuel" placeholder="Ex.: Flex" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
               <div class="field" data-autofill-field><label class="f" for="veh-city">Cidade/UF do veículo</label><input id="veh-city" placeholder="Ex.: São Paulo/SP" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
               <div class="field" data-autofill-field><label class="f" for="veh-fipe">Preço FIPE</label><input id="veh-fipe" placeholder="Ex.: R$ 68.900" inputmode="decimal" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
-              <p class="add-note warn full" style="margin-bottom:16px">🏦 <b>A busca do banco é automática pelo gravame</b> — você não precisa digitar nada.</p>
             </div>
             <h4 style="margin:6px 0 14px;font-size:16px;color:var(--brand)">3 · Quem assinou o financiamento</h4>
             <div class="form-grid">
               <div class="field"><label class="f" for="veh-cpf">CPF do titular do financiamento (antigo dono)</label><input id="veh-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" placeholder="000.000.000-00" maxlength="14" autocomplete="off"></div>
-              <div class="field"><label class="f" for="veh-owner">Nome completo do titular (só cadastro — a busca é pelo CPF)</label><input id="veh-owner" placeholder="Ex.: Maria da Silva Santos" autocomplete="off"></div>
+              <div class="field" id="veh-owner-field"><label class="f" for="veh-owner">Nome completo do titular (só cadastro — a busca é pelo CPF)</label><input id="veh-owner" placeholder="Ex.: Maria da Silva Santos" autocomplete="off" aria-describedby="veh-owner-status"><span class="src">✓ Preenchido pelo CPF — pode corrigir</span><span class="cpf-name-status" id="veh-owner-status" role="status" aria-live="polite"></span></div>
             </div>
             <p class="hint" id="veh-hint">Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.</p>
             <div class="verify-wait" id="veh-verify-wait" role="status" aria-live="polite" hidden></div>
@@ -4254,6 +4259,90 @@ bindCpfMask(document.getElementById("consult-cpf"));
 bindCpfMask(document.getElementById("hero-cpf"));
 bindCpfMask(document.getElementById("payer-cpf"));
 bindCpfMask(document.getElementById("card-cpf"));
+
+/* ---------- nome automático pelo CPF (passo 3 do cadastro) ----------
+   CPF completo e válido dispara UMA chamada à Edge Function
+   "lookup-cpf" por CPF: o resultado (achou ou não) fica guardado na
+   página, então apagar e redigitar o mesmo CPF não chama de novo —
+   reaproveita o que já veio. CPF diferente e válido chama de novo.
+   Nome digitado na mão nunca é sobrescrito; nome que veio automático
+   de outro CPF é trocado (ou limpo, se o novo CPF não achar nome),
+   para o cadastro não ficar com nome de outra pessoa. */
+var vehCpfInput=document.getElementById("veh-cpf"),
+    vehOwnerInput=document.getElementById("veh-owner"),
+    vehOwnerField=document.getElementById("veh-owner-field"),
+    vehOwnerStatus=document.getElementById("veh-owner-status"),
+    cpfNameCache={},   /* cpf -> nome encontrado ("" = não achou/falhou) */
+    cpfNamePending={}, /* cpf -> true enquanto a chamada está no ar */
+    ownerManual=false, /* nome atual foi digitado/editado na mão */
+    ownerAutoCpf="";   /* CPF que preencheu o nome atual ("" = nenhum) */
+function hideCpfNameStatus(){
+  vehOwnerStatus.className="cpf-name-status";
+  vehOwnerStatus.innerHTML="";
+}
+function showCpfNameSearching(){
+  if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();return}
+  vehOwnerStatus.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Buscando o nome...</span>';
+  vehOwnerStatus.className="cpf-name-status show";
+}
+function applyCpfNameResult(cpf,name){
+  if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();return}
+  if(name){
+    vehOwnerInput.value=name;
+    ownerManual=false;
+    ownerAutoCpf=cpf;
+    vehOwnerInput.classList.add("filled");
+    vehOwnerField.classList.add("has-src");
+    hideCpfNameStatus();
+  }else{
+    if(ownerAutoCpf&&ownerAutoCpf!==cpf){
+      vehOwnerInput.value="";
+      ownerAutoCpf="";
+      vehOwnerInput.classList.remove("filled");
+      vehOwnerField.classList.remove("has-src");
+    }
+    vehOwnerStatus.textContent="Não achamos o nome — pode digitar.";
+    vehOwnerStatus.className="cpf-name-status show";
+  }
+}
+function lookupCpfName(cpf){
+  if(cpfNamePending[cpf]){showCpfNameSearching();return}
+  if(Object.prototype.hasOwnProperty.call(cpfNameCache,cpf)){
+    applyCpfNameResult(cpf,cpfNameCache[cpf]);
+    return;
+  }
+  cpfNamePending[cpf]=true;
+  showCpfNameSearching();
+  invokeFn("lookup-cpf",{cpf:cpf}).then(function(data){
+    delete cpfNamePending[cpf];
+    var name=(data&&data.found)?String(data.nome||data.name||data.full_name||data.nome_completo||"").trim():"";
+    cpfNameCache[cpf]=name;
+    if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,name);
+  }).catch(function(){
+    delete cpfNamePending[cpf];
+    cpfNameCache[cpf]="";
+    if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,"");
+  });
+}
+vehCpfInput.addEventListener("input",function(){
+  var d=digits(vehCpfInput.value);
+  if(validCpf(d))lookupCpfName(d);
+  else hideCpfNameStatus();
+});
+vehOwnerInput.addEventListener("input",function(){
+  ownerManual=vehOwnerInput.value.trim()!=="";
+  ownerAutoCpf="";
+  vehOwnerInput.classList.remove("filled");
+  if(vehOwnerInput.value.trim()==="")vehOwnerField.classList.remove("has-src");
+  if(ownerManual)hideCpfNameStatus();
+});
+function resetCpfNameAutofill(){
+  ownerManual=false;
+  ownerAutoCpf="";
+  vehOwnerInput.classList.remove("filled");
+  vehOwnerField.classList.remove("has-src");
+  hideCpfNameStatus();
+}
 document.getElementById("payer-phone").addEventListener("input",function(){this.value=maskPhone(this.value);this.classList.remove("err")});
 document.getElementById("payer-cpf").addEventListener("input",function(){
   var cc=document.getElementById("card-cpf");
@@ -4348,7 +4437,7 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     stopVerifyWait("veh-verify-wait");
     clearBtnWaiting(btn,"Salvar e começar a vigiar");
     hint.hidden=false;
-    e.target.reset();vehLookup.reset();clearAutofillMarks();toggleAdd(false);
+    e.target.reset();vehLookup.reset();clearAutofillMarks();resetCpfNameAutofill();toggleAdd(false);
     hint.textContent="Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.";
     return loadDashboard({force:true}).then(function(){
       toast("Carro adicionado à carteira. Vigilância da procura ligada até a quitação.");
