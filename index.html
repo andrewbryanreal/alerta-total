@@ -949,18 +949,6 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .diag-items li.warn .diag-state{color:#b54708}
 .diag-items li.bad .diag-state{color:#b42318}
 .diag-fix{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:#344054;background:#fff7e0;border:1px solid #fedf89;border-radius:12px;padding:10px 12px}
-/* teste decisivo do Bluetooth do navegador (só no modo real) */
-.bt-test{margin-top:16px;background:#fff;color:var(--ink);border:1.5px solid #d7e3f5;border-radius:18px;padding:16px 18px;text-align:left}
-.bt-test[hidden]{display:none}
-.bt-test-title{display:block;font-size:16.5px;color:var(--brand)}
-.bt-test p{margin:5px 0 13px;font-size:14.5px;line-height:1.55;color:#344054}
-.bt-test .btn{width:100%;padding:14px;font-size:15.5px}
-.bt-test .btn[disabled]{opacity:.45;cursor:not-allowed}
-.bt-test-result{margin:13px 0 0!important;border-radius:12px;padding:11px 13px;font-weight:700}
-.bt-test-result[hidden]{display:none}
-.bt-test-result.ok{background:#dcfae6;color:#067647}
-.bt-test-result.bad{background:#fee4e2;color:#b42318}
-.bt-test-result.warn{background:#fef0c7;color:#b54708}
 .real-guide{margin-top:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:16px}
 .real-guide .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#f5b301;margin-bottom:4px}
 .real-guide p{margin:0 0 10px;color:#dbe7fb;font-size:14.5px;line-height:1.6}
@@ -1006,7 +994,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .signal-box.far{background:rgba(18,183,106,.18);border-color:rgba(18,183,106,.6)}
 .signal-box.far .signal-bars i.on{background:#12b76a}
 .signal-box.far .signal-pct{color:#a6e8c5}
-/* ativação rápida em 2 toques (primeira varredura neste aparelho) */
+/* cartão de destrave em 2 toques (só após recusa da varredura) */
 .activation-card{margin-top:16px;background:#fff;color:var(--ink);border:2px solid var(--accent);border-radius:18px;padding:16px 18px;text-align:left}
 .activation-card[hidden]{display:none}
 .activation-title{display:block;font-size:17.5px;color:var(--brand)}
@@ -2092,13 +2080,6 @@ img,svg{max-width:100%}
             <div class="radar-diagnostic" id="radar-diagnostic" role="status" aria-live="polite" hidden></div>
 
             <p class="radar-counter" id="radar-counter" hidden></p>
-
-            <div class="bt-test" id="bt-test" hidden>
-              <b class="bt-test-title">Teste rápido do Bluetooth</b>
-              <p>É um teste rápido: se abrir a lista de dispositivos do navegador, o Bluetooth do navegador funciona. Pode fechar a lista sem escolher nada.</p>
-              <button class="btn btn-brand" id="btn-bt-test" type="button">Testar o Bluetooth do navegador</button>
-              <p class="bt-test-result" id="bt-test-result" role="status" aria-live="polite" hidden></p>
-            </div>
 
             <div class="real-state" id="real-state" hidden></div>
 
@@ -5628,10 +5609,8 @@ restoreConsult();
   /* diagnóstico pré-varredura guardado: avail=true/false/null (Bluetooth
      disponível para o navegador), perm=granted/prompt/denied/unknown/null,
      lastError=categoria da última recusa (adapter/denied/other/null),
-     lastCall=qual chamada recusou (ampla/filtros/null),
-     btTest=resultado do teste do Bluetooth do navegador
-     (opened/denied/adapter/other/null = ainda não testado) */
-  var diag={avail:null,perm:null,checked:false,lastError:null,lastCall:null,btTest:null,btTesting:false};
+     lastCall=qual chamada recusou (ampla/filtros/null) */
+  var diag={avail:null,perm:null,checked:false,lastError:null,lastCall:null};
   var SHORT_LABEL={airtag:"AirTag",findmy:"Find My",airpods:"AirPods",smarttag:"SmartTag",tile:"Tile",
                    fmdn:"Tag Google",dult:"Tag DULT",chipolo:"Chipolo",pebblebee:"Pebblebee",
                    itag:"iTag",apple:"Apple",unknown:"Bluetooth"};
@@ -6303,7 +6282,6 @@ restoreConsult();
     var el=$("radar-diagnostic");if(!el)return;
     var show=radarMode==="real"&&!real.scanning;
     el.hidden=!show;
-    updateBtTest(); /* o teste acompanha o diagnóstico: só no modo real */
     if(!show)return;
     var cap=capability(),items="",summary;
     if(cap==="ok")items+=diagItem("ok","✓","Recurso de varredura do Chrome","pronto");
@@ -6330,12 +6308,6 @@ restoreConsult();
         "Toque em iniciar normalmente. Se o navegador recusar, a tela mostra o passo a passo para liberar.");
       else items+=diagItem("","…","Permissão de varredura","conferindo…");
     }
-    /* resultado do teste decisivo, junto do resto para fotografar a tela */
-    if(diag.btTest==="opened")items+=diagItem("ok","✓","Teste do Bluetooth do navegador","seletor abriu");
-    else if(diag.btTest==="denied")items+=diagItem("bad","✗","Teste do Bluetooth do navegador","permissão negada");
-    else if(diag.btTest==="adapter")items+=diagItem("bad","✗","Teste do Bluetooth do navegador","Bluetooth indisponível");
-    else if(diag.btTest==="other")items+=diagItem("warn","!","Teste do Bluetooth do navegador","não conseguiu abrir o seletor");
-    else items+=diagItem("","…","Teste do Bluetooth do navegador",diag.btTesting?"testando…":"ainda não testado");
     /* versão do navegador, para saber em qual Chrome a recusa acontece */
     var ua=navigator.userAgent||"",bm,browserLabel="Navegador",browserText="não identificado";
     if(bm=ua.match(/Edg(?:A|iOS)?\/(\d+)/))browserText="Microsoft Edge "+bm[1];
@@ -6408,34 +6380,36 @@ restoreConsult();
     });
   }
 
-  /* ---------- ativação rápida em 2 toques ----------
-     No aparelho real, o pedido de permissão da varredura nunca apareceu
-     sozinho, mas o seletor de dispositivos abriu na hora — e depois
-     dessa interação a varredura destravou. Enquanto nunca houve uma
-     varredura bem-sucedida neste aparelho, o cartão "Ativar o radar"
-     encurta o caminho: 1) mostrar o Bluetooth do navegador (abrir o
-     seletor e cancelar), 2) começar a varredura. Sucesso fica gravado
-     no navegador e o cartão some nas próximas visitas; se uma
-     varredura futura recusar por permissão, o cartão volta como
-     caminho principal dentro da caixa de recusa. */
+  /* ---------- cartão de destrave em 2 toques ----------
+     Varredura primeiro: quem nunca varreu vê direto o botão normal de
+     iniciar, e a varredura tenta sozinha (ampla → repete → filtros).
+     O cartão "Ativar o radar" NÃO é o caminho padrão: ele só aparece
+     como destrave quando a varredura recusa sem o navegador mostrar o
+     pedido de permissão (recusa por indisponibilidade/permissão após
+     as tentativas) e ainda não houve varredura bem-sucedida neste
+     aparelho. 1) abrir o teste de permissão do Chrome (o seletor de
+     dispositivos abre; tocar em Cancelar conclui o passo, sem parear
+     com nada), 2) começar a varredura. O sucesso fica gravado no
+     navegador: quem já varreu com sucesso não vê o cartão, e após
+     destravar e varrer com sucesso o cartão some. */
   var ACTIVATION_KEY="alerta-total-radar-varredura-ok";
-  var activation={needed:true,forced:false,step1Done:false,msg:null,msgKind:null};
+  var activation={needed:true,forced:false,step1Done:false,msg:null,msgKind:null,opening:false};
   try{activation.needed=localStorage.getItem(ACTIVATION_KEY)!=="1"}catch(e){}
   function markScanSuccess(){
     try{localStorage.setItem(ACTIVATION_KEY,"1")}catch(e){}
     activation.needed=false;activation.forced=false;
-    activation.step1Done=false;activation.msg=null;
+    activation.step1Done=false;activation.msg=null;activation.opening=false;
     updateActivationCard();
   }
   function activationFlowHtml(prefix){
     return '<b class="activation-title">Ativar o radar</b>'+
-      "<p>Dois toques para liberar a varredura neste aparelho:</p>"+
+      "<p>A varredura foi recusada sem o navegador pedir permissão. Dois toques para destravar neste aparelho:</p>"+
       '<div class="activation-step" id="'+prefix+'-step1">'+
-        '<button class="btn btn-brand" id="'+prefix+'-btn-step1" type="button">1 · Mostrar o Bluetooth do navegador</button>'+
-        "<p>Vai abrir a lista de dispositivos do Chrome. Toque em <b>Cancelar</b> — não precisa escolher nada.</p>"+
+        '<button class="btn btn-brand" id="'+prefix+'-btn-step1" type="button">1 · Abrir o teste de permissão do Chrome</button>'+
+        "<p>O Chrome vai mostrar uma lista de dispositivos. É só o teste de permissão do navegador: toque em <b>Cancelar</b>. Você não vai parear com nada.</p>"+
       "</div>"+
       '<div class="activation-step activation-step2" id="'+prefix+'-step2" hidden>'+
-        '<p class="activation-done">✓ Passo 1 feito — o navegador já reconhece o Bluetooth.</p>'+
+        '<p class="activation-done">✓ Passo 1 feito — agora comece a varredura.</p>'+
         '<button class="btn btn-accent" id="'+prefix+'-btn-step2" type="button">2 · Começar a varredura</button>'+
         "<p>Se o navegador pedir permissão, toque em <b>Permitir</b>.</p>"+
       "</div>"+
@@ -6447,11 +6421,11 @@ restoreConsult();
           step2=$(prefix+"-step2"),msg=$(prefix+"-msg");
       if(!step1||!btn1)return;
       step1.classList.toggle("done",activation.step1Done);
-      btn1.disabled=activation.step1Done||diag.btTesting;
+      btn1.disabled=activation.step1Done||activation.opening;
       btn1.textContent=activation.step1Done
-        ?"1 · Bluetooth do navegador mostrado ✓"
-        :diag.btTesting?"Abrindo a lista de dispositivos…"
-        :"1 · Mostrar o Bluetooth do navegador";
+        ?"1 · Teste de permissão feito ✓"
+        :activation.opening?"Abrindo a lista de dispositivos…"
+        :"1 · Abrir o teste de permissão do Chrome";
       if(step2)step2.hidden=!activation.step1Done;
       if(msg){
         msg.hidden=!activation.msg;
@@ -6463,22 +6437,23 @@ restoreConsult();
     });
   }
   function activationCardVisible(){
-    return radarMode==="real"&&(activation.needed||activation.forced)&&
+    /* só como destrave: depois de uma recusa (forced) e só para quem
+       ainda não varreu com sucesso neste aparelho (needed) */
+    return radarMode==="real"&&activation.needed&&activation.forced&&
       capability()==="ok"&&!real.scanning&&!real.starting&&!real.waitUntil&&
       !real.stateKind;
   }
   function updateActivationCard(){
     var card=$("activation-card");
     if(card)card.hidden=!activationCardVisible();
-    /* com o cartão ativo, ele é o caminho principal: o botão normal
-       de iniciar fica oculto até a primeira varredura dar certo */
-    scanBtn.hidden=activationCardVisible();
+    /* o botão normal de iniciar fica sempre visível: varredura primeiro */
+    scanBtn.hidden=false;
     updateActivationUi();
   }
   function wireActivation(prefix){
     var btn1=$(prefix+"-btn-step1"),btn2=$(prefix+"-btn-step2");
     if(btn1)btn1.addEventListener("click",function(){
-      if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.waitUntil)return;
+      if(radarMode!=="real"||activation.opening||real.scanning||real.starting||real.waitUntil)return;
       /* chamada síncrona no toque, sem espera no meio */
       requestBluetoothSelector(function(kind){
         if(kind==="opened"){
@@ -6494,11 +6469,11 @@ restoreConsult();
           activation.msg="Não consegui abrir a lista de dispositivos agora. Toque no passo 1 para tentar de novo.";
         }
         updateActivationUi();
-      },true);
+      });
     });
     if(btn2)btn2.addEventListener("click",function(){
       if(real.stateKind)hideRealState(); /* saiu da caixa de recusa */
-      startRealScan({activation:true});
+      startRealScan();
     });
   }
   /* cartão principal montado uma vez; o da caixa de recusa é gerado
@@ -6508,55 +6483,24 @@ restoreConsult();
     if(card){card.innerHTML=activationFlowHtml("act");wireActivation("act")}
   })();
 
-  /* ---------- teste decisivo do Bluetooth do navegador ----------
-     Separa problema de permissão/adaptador de problema específico da
-     varredura contínua: abre o seletor de dispositivos do próprio
-     navegador. É só teste de permissão — não conecta em dispositivo
-     nenhum e o resultado não entra na varredura. Só no modo real,
-     junto do diagnóstico; nunca na Demonstração. */
-  var BT_TEST_MESSAGES={
-    opened:"O seletor abriu — o Bluetooth do navegador funciona. O problema está na varredura contínua; siga o passo a passo da tela.",
-    denied:"A permissão foi negada — siga o passo a passo para liberar o site.",
-    adapter:"O navegador respondeu que o Bluetooth está indisponível — confira Bluetooth e Localização ligados e o interruptor Busca por Bluetooth nos Serviços de localização.",
-    other:"O teste não conseguiu abrir o seletor agora — tente de novo."
-  };
-  function updateBtTest(){
-    var box=$("bt-test");if(!box)return;
-    box.hidden=!(radarMode==="real"&&!real.scanning);
-    var btn=$("btn-bt-test");
-    if(btn){
-      btn.disabled=!!(diag.btTesting||real.starting||real.retryTimer||real.scanning);
-      btn.textContent=diag.btTesting?"Testando…":"Testar o Bluetooth do navegador";
-    }
-  }
-  function showBtTestResult(kind,fromActivation){
-    diag.btTest=kind;diag.btTesting=false;
-    var r=$("bt-test-result");
-    if(r){
-      r.hidden=false;
-      r.className="bt-test-result "+(kind==="opened"?"ok":kind==="other"?"warn":"bad");
-      r.textContent=(fromActivation&&kind==="opened")
-        ?"O seletor abriu — o Bluetooth do navegador funciona. Agora toque no passo 2 do cartão “Ativar o radar” para começar a varredura."
-        :BT_TEST_MESSAGES[kind];
-    }
-    renderDiagnostic(); /* registra o resultado como item do diagnóstico */
-    refreshDiagnostic(); /* a permissão pode ter mudado com o teste */
-  }
-  /* abre o seletor de dispositivos do navegador; usado pelo teste do
-     diagnóstico e pelo passo 1 da ativação rápida. A chamada é direta
-     no toque, de forma síncrona e sem nenhuma espera antes — espera
-     no meio pode consumir a ativação do clique e o Chrome recusa sem
-     mostrar nada. Abrir e cancelar (ou escolher algo) é sucesso. */
-  function requestBluetoothSelector(done,fromActivation){
+  /* Abre o seletor de dispositivos do navegador — só pelo passo 1 do
+     cartão de destrave, depois de uma recusa da varredura. É só teste
+     de permissão: não conecta em dispositivo nenhum e o resultado não
+     entra na varredura. A chamada é direta no toque, de forma síncrona
+     e sem nenhuma espera antes — espera no meio pode consumir a
+     ativação do clique e o Chrome recusa sem mostrar nada. Abrir e
+     cancelar (ou escolher algo) conta como passo 1 concluído. */
+  function requestBluetoothSelector(done){
     var attempt;
     try{attempt=navigator.bluetooth.requestDevice({acceptAllDevices:true})}
     catch(err){attempt=Promise.reject(err)}
-    diag.btTesting=true;updateBtTest();updateActivationUi();
+    activation.opening=true;updateActivationUi();
     function finish(kind){
-      if(kind==="opened")activation.step1Done=true; /* seletor abriu: passo 1 feito */
-      showBtTestResult(kind,fromActivation);
+      activation.opening=false;
+      if(kind==="opened")activation.step1Done=true; /* abriu e cancelou/escolheu: passo 1 feito */
       if(done)done(kind);
       updateActivationUi();
+      refreshDiagnostic(); /* a permissão pode ter mudado com o teste */
     }
     attempt.then(function(){
       /* escolheu um dispositivo: o seletor abriu. Não conecta nele. */
@@ -6575,11 +6519,6 @@ restoreConsult();
         finish("other");
     });
   }
-  $("btn-bt-test").addEventListener("click",function(){
-    if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.retryTimer)return;
-    requestBluetoothSelector(null,false);
-  });
-
   function waitCountdownText(){
     var secs=Math.max(0,Math.ceil((real.waitUntil-Date.now())/1000));
     return "Retomando em "+secs+"s…";
@@ -6589,14 +6528,14 @@ restoreConsult();
     if(real.waitUntil){ /* espera do limite do Android: botão mostra a contagem */
       scanBtn.disabled=false;
       scanBtn.textContent=waitCountdownText();
-      updateBtTest();updateActivationCard();
+      updateActivationCard();
       return;
     }
     scanBtn.disabled=false;
     scanBtn.textContent=real.scanning?"Parar varredura"
       :real.stateKind==="resume"?"Retomar a varredura"
       :"Iniciar varredura real (Bluetooth)";
-    updateBtTest();updateActivationCard();
+    updateActivationCard();
   }
   function stopRealScan(silent){
     real.gen++;real.starting=false;
@@ -6626,35 +6565,6 @@ restoreConsult();
       return;
     }
     startRealScan();
-  }
-
-  /* Diagnóstico apontou bloqueio (permissão negada ou Bluetooth
-     indisponível): confere de novo — a pessoa pode ter resolvido nas
-     configurações — e só libera o próximo toque, sem varrer às cegas
-     e sem gastar o gesto numa chamada que o Chrome recusaria. */
-  function conferBeforeScan(){
-    scanBtn.disabled=true;scanBtn.textContent="Conferindo antes de varrer…";
-    return refreshDiagnostic().then(function(){
-      var f=diagFailure();
-      /* permissão negada conhecida: o cartão de ativação rápida volta
-         como caminho principal, em vez de só o passo a passo longo */
-      if(f==="permissao")activation.forced=true;
-      setScanBtnReal();renderDiagnostic();
-      if(f==="permissao"){
-        setStatus("Permissão do Bluetooth negada","Use o cartão “Ativar o radar” aqui em cima: dois toques para liberar a varredura de novo neste aparelho.");
-        var card=$("activation-card");
-        if(card&&!card.hidden){
-          var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          setTimeout(function(){card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},90);
-        }else scrollToDiagnostic();
-      }else if(f==="bluetooth"){
-        setStatus("Bluetooth indisponível para o navegador","Veja o diagnóstico: confira Bluetooth e Localização e, se já estiverem ligados, aguarde alguns minutos antes de tentar uma única vez.");
-        scrollToDiagnostic();
-      }else{
-        setStatus("Agora está pronto para varrer","Toque em iniciar — quando o navegador pedir permissão, toque em Permitir.");
-      }
-      return false;
-    });
   }
 
   /* Retomada recusada sem toque (o navegador exige um toque para
@@ -6745,15 +6655,14 @@ restoreConsult();
     }
     if(cap==="unsupported"){showUnsupported();return Promise.resolve(false)}
     if(cap==="noflag"){showFlagGuide();return Promise.resolve(false)}
-    /* bloqueio já conhecido pelo diagnóstico: não tenta às cegas.
-       Na retomada, tenta mesmo assim: o diagnóstico pode estar velho
-       (a pessoa voltou das configurações) e a recusa real decide. */
-    if(!opts.resume&&!opts.auto&&!opts.activation&&(diag.perm==="denied"||diag.avail===false))return conferBeforeScan();
+    /* varredura primeiro: o toque tenta iniciar direto, com a cadeia
+       de tentativas automática. O cartão de destrave só aparece se a
+       varredura recusar (ver a recusa em attemptRealScan). */
     if(!opts.keepState)hideRealState();
     /* encerra qualquer varredura anterior antes de começar outra */
     if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
     var gen=++real.gen;real.starting=true;
-    updatePermissionNotice();updateBtTest();updateActivationCard();
+    updatePermissionNotice();updateActivationCard();
     scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
     /* Chamada direta no gesto do usuário: attemptRealScan dispara a
        varredura de forma síncrona, ainda dentro do toque — nenhuma
@@ -6900,17 +6809,21 @@ restoreConsult();
       }
       setScanBtnReal();
       if(err&&err.name==="NotAllowedError"){
-        /* recusa por permissão: cartão de ativação rápida volta como
-           caminho principal, antes da lista longa de configurações */
-        activation.forced=true;
+        /* recusa por permissão: se ainda não houve varredura bem-sucedida
+           neste aparelho, o cartão de destrave aparece aqui, antes da
+           lista longa de configurações */
+        var showUnlock=activation.needed;
+        if(showUnlock)activation.forced=true;
         showRealState("denied","<h3>Permissão do Bluetooth negada</h3>"+
-          "<p>Primeiro tente o caminho curto, em dois toques:</p>"+
-          '<div class="activation-card">'+activationFlowHtml("rs-act")+"</div>"+
-          "<p>Se ainda não for, siga o passo a passo completo:</p>"+
+          (showUnlock
+            ?"<p>Primeiro tente o caminho curto, em dois toques:</p>"+
+              '<div class="activation-card">'+activationFlowHtml("rs-act")+"</div>"+
+              "<p>Se ainda não for, siga o passo a passo completo:</p>"
+            :"<p>Siga o passo a passo para liberar:</p>")+
           scanRefusedStepsHtml()+
           '<div class="state-actions">'+stateBtn("rs-retry3","Tentar de novo","btn-accent")+
           stateBtn("rs-demo4","Usar a Demonstração","btn-ghost")+"</div>");
-        wireActivation("rs-act");updateActivationUi();
+        if(showUnlock){wireActivation("rs-act");updateActivationUi()}
         wireStateBtn("rs-retry3",function(){hideRealState();startRealScan()});
         wireStateBtn("rs-demo4",function(){setRadarMode("demo")});
       }else if(err&&err.name==="NotFoundError"){
@@ -6920,18 +6833,21 @@ restoreConsult();
            Com o Bluetooth disponível no diagnóstico, a causa mais
            provável é a permissão do site negada antes: a redefinição
            vira o passo nº 1. */
-        if(diag.avail===true)activation.forced=true;
+        var unlockAdapter=diag.avail===true&&activation.needed;
+        if(unlockAdapter)activation.forced=true;
         showRealState("adapter","<h3>Não consegui ligar a varredura</h3>"+
           (diag.avail===true
-            ?"<p>Primeiro tente o caminho curto, em dois toques:</p>"+
-              '<div class="activation-card">'+activationFlowHtml("rs-act")+"</div>"+
+            ?(unlockAdapter
+              ?"<p>Primeiro tente o caminho curto, em dois toques:</p>"+
+                '<div class="activation-card">'+activationFlowHtml("rs-act")+"</div>"
+              :"")+
               scanRefusedResetFirstHtml()
             :"<p>O navegador recusou a varredura. Siga o passo a passo, na ordem:</p>"+
               scanRefusedStepsHtml()+
               "<p>Se Bluetooth, Localização e permissões já estiverem corretos, <b>aguarde alguns minutos sem tentar de novo</b> — o Android limita varreduras repetidas seguidas — e depois toque em <b>Tentar de novo</b> uma única vez. O diagnóstico aqui em cima mostra qual item está falhando.</p>")+
           '<div class="state-actions">'+stateBtn("rs-retry4","Tentar de novo","btn-accent")+
           stateBtn("rs-demo3","Usar a Demonstração","btn-ghost")+"</div>");
-        if(diag.avail===true){wireActivation("rs-act");updateActivationUi()}
+        if(unlockAdapter){wireActivation("rs-act");updateActivationUi()}
         wireStateBtn("rs-retry4",function(){hideRealState();startRealScan()});
         wireStateBtn("rs-demo3",function(){setRadarMode("demo")});
       }else{
