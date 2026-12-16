@@ -3199,17 +3199,39 @@ function openCancel(){
 }
 
 /* ---------- planos ---------- */
+function accessUntilTime(v){
+  if(!v)return NaN;
+  var m=String(v).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if(m)return new Date(+m[3],+m[2]-1,+m[1]).getTime();
+  return new Date(v).getTime();
+}
 function currentPlan(){
-  if(!state.logged||!state.plan||!state.subscription)return null;
-  var st=state.subscription.subscription_status||state.subscription.status;
-  if(["active","past_due","suspended","pending_authorization"].indexOf(st)<0)return null;
-  return PLANS[state.plan.id]||null;
+  if(!state.logged||!state.plan)return null;
+  var plan=PLANS[state.plan.id]||null;
+  if(!plan)return null;
+  var sub=state.subscription;
+  if(sub){
+    var st=sub.subscription_status||sub.status;
+    if(["active","past_due","suspended","pending_authorization"].indexOf(st)>=0)return plan;
+    /* cancelou mas ainda está no período pago: o plano atual continua
+       marcado até o fim do acesso; vencido o acesso, volta a ser escolha nova */
+    var until=sub.current_period_end||(state.profile&&state.profile.access_until);
+    if((st==="cancelled"||sub.cancel_at_period_end)&&accessUntilTime(until)>Date.now())return plan;
+    return null;
+  }
+  /* sem linha de assinatura, o plano gravado no perfil vale como vigente
+     quando o acesso está no futuro (ex.: Frota do administrador até 2031);
+     sem data de acesso, só o administrador com plano definido conta */
+  var prof=state.profile;
+  if(!prof||!prof.plan||!PLANS[prof.plan])return null;
+  if(prof.access_until)return accessUntilTime(prof.access_until)>Date.now()?plan:null;
+  return profileIsAdmin(prof)?plan:null;
 }
 function planCard(p,inApp){
   var cur=inApp?currentPlan():null;
   var st=state.subscription&&(state.subscription.subscription_status||state.subscription.status);
-  var isCurrent=!!cur&&cur.id===p.id&&st!=="pending_authorization";
   var isPendingAuth=!!cur&&cur.id===p.id&&st==="pending_authorization";
+  var isCurrent=!!cur&&cur.id===p.id&&!isPendingAuth;
   var isTop=p.slots>=Math.max(PLANS.essencial.slots,PLANS.plus.slots,PLANS.frota.slots);
   var topNote=isTop?'<p class="top-note">Você já está no plano mais completo.</p>':"";
   var slotsText=p.slots===1?"1 veículo monitorado":"Até "+p.slots+" veículos monitorados";
