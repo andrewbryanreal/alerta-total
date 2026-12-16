@@ -678,6 +678,19 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .add-note.warn{background:#fff8db;border:2px solid var(--accent)}
 .add-note.warn b{color:#8a5a00}
 .plate-lookup .pl-sub{margin:0 0 15px;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:34rem}
+/* passo 1 do cadastro: título, selo e linhas de tranquilidade (linguagem povão) */
+#veh-lookup{padding:22px}
+#veh-lookup .pl-step-title{margin:0 0 14px;font-size:clamp(22px,4.5vw,27px);font-weight:900;line-height:1.2;letter-spacing:-.02em;color:var(--brand)}
+#veh-lookup .pl-badge{background:#dbe7fb;color:var(--brand);font-size:13.5px;font-weight:900;letter-spacing:.04em;padding:8px 16px}
+#veh-lookup .pl-lines{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:10px}
+#veh-lookup .pl-lines li{font-size:17px;line-height:1.45;color:var(--muted)}
+#veh-lookup .pl-lines b{color:var(--ink)}
+#veh-lookup label.f{font-size:17px;font-weight:900;margin:0 0 9px}
+#veh-lookup .pl-row{flex-direction:column}
+#veh-lookup .pl-input input{text-align:left;padding:16px 18px;border-color:var(--brand);border-radius:16px}
+#veh-lookup .pl-input input::placeholder{color:#b6c0cf;font-weight:600;letter-spacing:.18em}
+#veh-lookup .pl-btn{width:100%}
+@media(max-width:560px){#veh-lookup{padding:18px 16px}}
 .pl-row{display:flex;gap:11px;flex-wrap:wrap}
 .pl-row .pl-input{flex:1;min-width:190px}
 .pl-input input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;outline:none;color:var(--ink)}
@@ -1893,12 +1906,16 @@ img,svg{max-width:100%}
       <section class="app-tab" id="tab-adicionar">
         <div class="card" id="add-form-card">
           <h1 class="add-car-title">🚗 Adicione o carro que você comprou</h1>
-          <p class="add-note">1️⃣ <b>Digite a placa:</b> a gente preenche o resto pra você.</p>
           <p class="add-note warn" style="margin-bottom:20px">🔍 <b>A vigia é pelo CPF de quem financiou,</b> em todos os tribunais do Brasil, de norte a sul. 🇧🇷</p>
           <form id="form-vehicle" novalidate>
             <div class="plate-lookup" id="veh-lookup">
-              <div class="pl-head" style="justify-content:flex-end;margin-bottom:8px"><span class="chip chip-blue">PREENCHIMENTO AUTOMÁTICO</span></div>
-              <p class="pl-sub">Marca, modelo, ano, cor, combustível, cidade e preço FIPE vêm preenchidos. Confira e corrija o que precisar — <b>tudo continua editável</b>. Se a placa não for encontrada, você preenche na mão, sem travar o cadastro.</p>
+              <h4 class="pl-step-title">⚡ 1 · Digite a placa e pronto</h4>
+              <span class="chip chip-blue pl-badge">✨ PREENCHIMENTO AUTOMÁTICO</span>
+              <ul class="pl-lines">
+                <li>✅ Marca, modelo, ano, cor, combustível, cidade e FIPE <b>já vêm prontos.</b></li>
+                <li>✏️ Algo errado? <b>É só editar.</b></li>
+                <li>🔍 Placa não encontrada? Preencha na mão, <b>o cadastro não trava.</b></li>
+              </ul>
               <div class="pl-row">
                 <div class="pl-input"><label class="f" for="veh-plate">Placa do veículo</label><input id="veh-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="veh-plate-status"></div>
                 <button class="btn btn-brand pl-btn" id="btn-plate-lookup" type="button" disabled>Buscar dados pela placa</button>
