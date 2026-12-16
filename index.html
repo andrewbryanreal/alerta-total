@@ -257,6 +257,26 @@ button.renajud-seal:hover{background:#4c1d95}
 .avulsa p{margin:0;color:#c9dcfa;line-height:1.55;font-size:15.5px;max-width:38rem}
 .avulsa .price{font-size:36px;font-weight:900;white-space:nowrap}
 .avulsa .price small{font-size:15px;color:#c9dcfa;font-weight:800}
+/* Cartão Consulta única veicular (Carteira) — azul-marinho nos dois temas */
+.consulta-card{margin-top:18px;background:linear-gradient(160deg,#0d3572 0%,#0a2a5e 55%,#08234f 100%);color:#fff;border-radius:28px;padding:28px;box-shadow:0 18px 40px rgba(8,35,79,.28)}
+.cc-seal{display:inline-block;background:#ffb800;color:#08234f;font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:7px 14px;border-radius:999px}
+.cc-title{margin:16px 0 0;font-size:clamp(26px,4.6vw,34px);font-weight:900;line-height:1.14;letter-spacing:-.02em}
+.cc-title em{font-style:normal;color:#ffb800}
+.cc-sub{margin:14px 0 0;color:#b9cdf2;font-size:16px;line-height:1.55;max-width:34rem}
+.cc-sub b{color:#fff}
+.cc-points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font-size:15.5px;font-weight:700;color:#eaf1ff}
+.cc-price{display:flex;align-items:baseline;gap:12px;margin-top:22px;flex-wrap:wrap}
+.cc-price strong{font-size:clamp(40px,7vw,54px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.cc-price span{color:#ffb800;font-weight:900;font-size:16px}
+.cc-btn{display:block;width:100%;margin-top:18px;background:#ffb800;color:#08234f;border:0;border-radius:16px;padding:17px 20px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(255,184,0,.28)}
+.cc-btn:hover{background:#ffc233}
+.cc-btn:active{transform:translateY(1px)}
+.cc-upsell{margin:16px 0 0;text-align:center;color:#b9cdf2;font-size:15px}
+.cc-upsell b{color:#fff}
+.cc-plus{color:#8fa8cf;font-weight:900;margin-right:4px}
+.cc-warn{margin-top:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;color:#dbe7fb;font-size:14.5px;line-height:1.55}
+.cc-warn b{color:#ff9d8a}
+@media (max-width:640px){.consulta-card{padding:22px 18px;border-radius:24px}.cc-btn{font-size:17px;padding:16px}}
 details{border-top:1px solid var(--line)}
 details:first-of-type{border-top:0}
 summary{font-weight:800;font-size:16.5px;padding:17px 2px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:42px}
@@ -1744,7 +1764,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <form class="cpf-form" id="form-hero-cpf" novalidate>
           <div class="cpf-form-head">
             <label class="f" for="hero-cpf">CPF do titular do financiamento</label>
-            <span class="price-seal">Uma vez só · R$ 39,89</span>
+            <span class="price-seal">Uma vez só · R$ 19,89</span>
           </div>
           <div class="cpf-form-row">
             <input class="cpf-input" id="hero-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" placeholder="000.000.000-00" maxlength="14" aria-describedby="hero-cpf-hint">
@@ -1893,7 +1913,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <p>Três passos. Você não pesquisa processo nenhum — a vigilância trabalha enquanto você vive sua vida. Quem não assina, aposta a sorte todo dia.</p>
       </div>
       <div class="steps3">
-        <div class="auto-step"><span class="n">1</span><div><h3>Assine e cadastre o carro hoje</h3><p>Informe a placa e o <b>CPF do titular do financiamento</b> (quem assinou). A partir daí, o carro entra na sua carteira vigiada. Quer saber em que etapa a procura já está? Comece com a consulta avulsa por CPF de <b>R$ 39,89</b> para descobrir a etapa agora — e assine em seguida, porque ela sozinha não vigia o amanhã.</p></div></div>
+        <div class="auto-step"><span class="n">1</span><div><h3>Assine e cadastre o carro hoje</h3><p>Informe a placa e o <b>CPF do titular do financiamento</b> (quem assinou). A partir daí, o carro entra na sua carteira vigiada. Quer saber em que etapa a procura já está? Comece com a consulta avulsa por CPF de <b>R$ 19,89</b> para descobrir a etapa agora — e assine em seguida, porque ela sozinha não vigia o amanhã.</p></div></div>
         <div class="auto-step"><span class="n">2</span><div><h3>Veja quão perto ele está</h3><p>O termômetro mostra a etapa da procura, o banco, o tribunal e o selo Renajud, em linguagem simples — sem você abrir site de tribunal nenhum.</p></div></div>
         <div class="auto-step"><span class="n">3</span><div><h3>Seja avisado e aja antes de perder</h3><p>A varredura se repete <b>em varreduras frequentes</b>. Se aparecer sinal novo — mandado, Renajud, precatória, certidão do oficial — o alerta chega <b>no seu WhatsApp</b> assim que a movimentação for publicada e detectada, com ponte para negociar a quitação antes da localização.</p></div></div>
       </div>
@@ -1908,7 +1928,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <p>Compare: um mês de vigilância custa menos que um tanque de combustível. Ser pego de surpresa custa o carro, o guincho, o pátio, as custas e os honorários — e ainda pode terminar em leilão. Escolha pelo tamanho da sua carteira, sem fidelidade: quitou e regularizou, cancela. A mensalidade debita sozinha: <b>Pix Automático</b> (você autoriza uma vez no app do banco) ou <b>cartão de crédito recorrente</b> — sem boleto esquecido derrubando a vigilância.</p>
       </div>
       <div class="plans" id="landing-plans"></div>
-      <p class="plans-avulsa">Você já sabe que tem busca e apreensão — mas sabe em que etapa ela está? <button class="link-btn" data-nav="consulta" type="button">Descubra a etapa agora com a consulta avulsa por CPF de R$ 39,89 →</button><br>+ situação completa do veículo por R$ 59,89 (documento, Renajud, gravame, sinistro e leilão, pela placa). Mas entenda: ela mostra a foto de hoje. Amanhã o mandado pode sair, o oficial pode ir ao endereço — e sem monitoramento, você volta a ficar cego justamente quando o perigo aperta.</p>
+      <p class="plans-avulsa">Você já sabe que tem busca e apreensão — mas sabe em que etapa ela está? <button class="link-btn" data-nav="consulta" type="button">Descubra a etapa agora com a consulta avulsa por CPF de R$ 19,89 →</button><br>+ situação completa do veículo por R$ 59,89 (documento, Renajud, gravame, sinistro e leilão, pela placa). Mas entenda: ela mostra a foto de hoje. Amanhã o mandado pode sair, o oficial pode ir ao endereço — e sem monitoramento, você volta a ficar cego justamente quando o perigo aperta.</p>
     </div>
   </section>
 
@@ -1917,8 +1937,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     <div class="wrap faq-wrap">
       <div class="sec-head sec-center"><h2>As desculpas que custam um carro</h2></div>
       <details><summary>O banco entrou com o processo. Já perdi o carro?</summary><p>Ainda não — mas o relógio começou e ele não para. Processo aberto, sozinho, não leva carro nenhum: quem leva é a localização pelo oficial de justiça. O termômetro separa o processo que só existe no papel do oficial que já está procurando, já foi ao endereço ou já localizou o veículo. Quanto mais ele sobe, menos tempo você tem para quitar — e quem não acompanha só descobre no último estágio, com o guincho na porta, quando já não dá para negociar.</p></details>
-      <details><summary>Não basta fazer a consulta avulsa de R$ 39,89?</summary><p>Não — e essa é a armadilha. A consulta avulsa mostra a foto de hoje: ela revela em que etapa a procura está agora — limpo nos tribunais, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado —, mas não vigia o amanhã. O mandado pode sair na semana que vem, o oficial pode ir ao endereço no mês que vem — e sem monitoramento você não fica sabendo de nada até o guincho aparecer. A avulsa serve para descobrir a etapa agora — e você pode adicionar a situação completa do veículo por +R$ 59,89 (documento, Renajud, gravame, sinistro e leilão, pela placa); quem te protege até quitar é a assinatura mensal.</p></details>
-      <details><summary>A consulta avulsa mostra a situação do carro também?</summary><p>Mostra, como adicional: por <b>+R$ 59,89</b>, informando a placa junto do CPF, o relatório ganha o bloco <b>“Situação do veículo”</b>, com os dados do carro e a FIPE, o documento (licenciamento, IPVA e multas em aberto), a restrição judicial (Renajud), o gravame/financiamento com o nome do banco, roubo e furto, registro de sinistro e passagem por leilão — cada item com selo direto: consta, não consta ou atenção. Sem o adicional, o relatório é só a etapa da procura pelo CPF, por R$ 39,89; com ele, o total no Pix é R$ 99,78. E continua sendo a foto do momento, montada a partir das bases consultadas: registro ainda não lançado na base pode não aparecer, e “não consta” é o que as bases mostram hoje — não é garantia.</p></details>
+      <details><summary>Não basta fazer a consulta avulsa de R$ 19,89?</summary><p>Não — e essa é a armadilha. A consulta avulsa mostra a foto de hoje: ela revela em que etapa a procura está agora — limpo nos tribunais, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado —, mas não vigia o amanhã. O mandado pode sair na semana que vem, o oficial pode ir ao endereço no mês que vem — e sem monitoramento você não fica sabendo de nada até o guincho aparecer. A avulsa serve para descobrir a etapa agora — e você pode adicionar a situação completa do veículo por +R$ 59,89 (documento, Renajud, gravame, sinistro e leilão, pela placa); quem te protege até quitar é a assinatura mensal.</p></details>
+      <details><summary>A consulta avulsa mostra a situação do carro também?</summary><p>Mostra, como adicional: por <b>+R$ 59,89</b>, informando a placa junto do CPF, o relatório ganha o bloco <b>“Situação do veículo”</b>, com os dados do carro e a FIPE, o documento (licenciamento, IPVA e multas em aberto), a restrição judicial (Renajud), o gravame/financiamento com o nome do banco, roubo e furto, registro de sinistro e passagem por leilão — cada item com selo direto: consta, não consta ou atenção. Sem o adicional, o relatório é só a etapa da procura pelo CPF, por R$ 19,89; com ele, o total no Pix é R$ 79,78. E continua sendo a foto do momento, montada a partir das bases consultadas: registro ainda não lançado na base pode não aparecer, e “não consta” é o que as bases mostram hoje — não é garantia.</p></details>
       <details><summary>Vou esperar para ver o que acontece. Qual o problema?</summary><p>Esperar para ver é a decisão mais cara que você pode tomar — porque o que você vai “ver” é o oficial na sua porta. Enquanto você espera, o processo não espera: ele avança em silêncio, etapa por etapa, e cada etapa que passa é tempo de negociação que você joga fora. Quando o carro é localizado, acabou o tempo de se organizar: entram guincho, pátio, custas e honorários na sua conta, e o veículo pode ir a leilão. Assinar antes é o que transforma susto em prazo para quitar.</p></details>
       <details><summary>Vocês rastreiam meu carro ou sabem onde ele está?</summary><p>Não — e nem queremos saber. O sistema não pede onde o carro está e não rastreia você nem o veículo: guardado, alugado ou rodando, isso é só seu. A gente vigia apenas os sinais públicos do processo nos tribunais. A consulta é sigilosa: banco, tribunal e antigo dono não são avisados.</p></details>
       <details><summary>Quais tribunais vocês cobrem?</summary><p><b>Cobertura nacional:</b> varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul. A busca é pelo CPF do titular; não fazemos busca por nome. O relatório diz “Limpo nos tribunais” — nunca “você está seguro” — porque movimentação ainda não publicada, processo em segredo de justiça e busca extrajudicial (Lei 14.711/2023), sem processo, não aparecem na consulta pública.</p></details>
@@ -1934,7 +1954,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <h2>Não espere o oficial bater na sua porta para descobrir.</h2>
       <p>Enquanto você lê isto, o processo pode já estar andando — e o banco não vai te avisar. Cada dia sem acompanhar é um dia em que o mandado pode avançar nas suas costas. Assine o monitoramento, veja o termômetro do seu carro e seja alertado no WhatsApp assim que a movimentação for publicada e detectada na varredura. Descubra antes dele — ou descubra pelo guincho.</p>
       <button class="btn btn-accent" data-scroll="planos" type="button">Não quero perder meu carro — a partir de R$ 69,86/mês</button>
-      <span class="final-cta-note">Sem fidelidade · cancele quando quitar<br>Quer descobrir em que etapa a procura está agora? <button class="link-btn" data-nav="consulta" type="button" style="color:#fff">Consulta avulsa por CPF — R$ 39,89 →</button></span>
+      <span class="final-cta-note">Sem fidelidade · cancele quando quitar<br>Quer descobrir em que etapa a procura está agora? <button class="link-btn" data-nav="consulta" type="button" style="color:#fff">Consulta avulsa por CPF — R$ 19,89 →</button></span>
     </div>
   </section>
 
@@ -1950,7 +1970,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div>
         <p style="margin-top:0"><b style="color:#fff">Acesso rápido</b></p>
         <p><button class="link-btn" data-scroll="planos" type="button" style="color:#c9dcfa">Assinar o monitoramento — a partir de R$ 69,86/mês</button><br>
-        <button class="link-btn" data-nav="consulta" type="button" style="color:#c9dcfa">Começar com a consulta de R$ 39,89</button><br>
+        <button class="link-btn" data-nav="consulta" type="button" style="color:#c9dcfa">Começar com a consulta de R$ 19,89</button><br>
         <button class="link-btn" data-nav="login" type="button" style="color:#c9dcfa">Entrar na minha conta</button><br>
         <button class="link-btn" data-nav="legal" data-legal="privacidade" type="button" style="color:#c9dcfa">Privacidade</button> ·
         <button class="link-btn" data-nav="legal" data-legal="termos" type="button" style="color:#c9dcfa">Termos de uso</button></p>
@@ -2151,15 +2171,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <p id="slot-text">Comprou outro carro financiado? Adicione à carteira e ele entra na vigilância automática sem custo extra.</p>
           <button class="btn btn-brand" id="btn-slot-add" type="button">Adicionar carro comprado</button>
         </div>
-        <div class="avulsa">
-          <div>
-            <h3>Consulta única veicular</h3>
-            <p>Quer saber de um carro só, sem mensalidade? A gente consulta os tribunais do Brasil pelo CPF de quem assinou o financiamento e te mostra em que etapa está a busca e apreensão desse carro: limpo nos tribunais, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado. Você paga uma vez só no Pix e o relatório aparece na tela. Se quiser, dá pra adicionar a situação completa do veículo por +R$ 59,89.</p>
-          </div>
-          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-            <span class="price">R$ 39,89<small> uma vez só</small></span>
-            <button class="btn btn-accent" data-nav="consulta" type="button">Fazer a consulta única — R$ 39,89</button>
-          </div>
+        <div class="consulta-card">
+          <span class="cc-seal">🔍 CONSULTA ÚNICA VEICULAR</span>
+          <h3 class="cc-title">Quer saber se algum carro já está <em>sendo procurado?</em></h3>
+          <p class="cc-sub"><b>Uma consulta, paga uma vez só, sem mensalidade.</b> A gente busca pelo CPF de quem financiou.</p>
+          <ul class="cc-points">
+            <li>⚡ Pagamento no Pix</li>
+            <li>🇧🇷 Tribunais de todo o Brasil</li>
+            <li>📄 Relatório direto na sua tela</li>
+          </ul>
+          <div class="cc-price"><strong>R$ 19,89</strong><span>uma vez só</span></div>
+          <button class="cc-btn" data-nav="consulta" type="button">🔍 Consultar agora</button>
+          <p class="cc-upsell"><span class="cc-plus" aria-hidden="true">+</span> Quer a <b>ficha completa do veículo</b>? <b>+R$ 59,89</b></p>
+          <div class="cc-warn">⚠️ Mostra <b>só o hoje</b>. Se a busca começar amanhã, ninguém te avisa. Pra isso existe o plano mensal.</div>
         </div>
       </section>
 
@@ -2323,7 +2347,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <p>Consulta única veicular de um carro fora da sua carteira, uma única vez: varredura completa pelo CPF do titular e termômetro de localização na tela — descubra o quão perto o oficial está agora. + situação completa do veículo por R$ 59,89 (documento, Renajud, gravame, sinistro e leilão, pela placa).</p>
           </div>
           <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-            <span class="price">R$ 39,89<small> /consulta</small></span>
+            <span class="price">R$ 19,89<small> /consulta</small></span>
             <button class="btn btn-accent" data-nav="consulta" type="button">Descobrir a etapa agora</button>
           </div>
         </div>
@@ -2814,9 +2838,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
           <div class="pl-status" id="consult-plate-status" role="status" aria-live="polite"></div>
           <div class="autofill-summary" id="consult-autofill-summary" aria-live="polite"></div>
-          <div class="upsell-total"><span id="consult-total-label">Total no Pix — só a etapa pelo CPF</span><b id="consult-total-value">R$ 39,89</b></div>
+          <div class="upsell-total"><span id="consult-total-label">Total no Pix — só a etapa pelo CPF</span><b id="consult-total-value">R$ 19,89</b></div>
         </div>
-        <button class="btn btn-accent btn-block" id="btn-consult-go" type="button" style="padding:18px;font-size:18px;margin-top:8px">Descobrir a etapa agora — R$ 39,89</button>
+        <button class="btn btn-accent btn-block" id="btn-consult-go" type="button" style="padding:18px;font-size:18px;margin-top:8px">Descobrir a etapa agora — R$ 19,89</button>
         <p class="hint" style="text-align:center;margin-top:13px">A consulta única mostra a etapa de hoje. Para ser avisado no WhatsApp quando ela subir, enquanto a quitação não sai:<br><button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">Conheça os planos para sua carteira — a partir de R$ 69,86/mês</button></p>
       </div>
     </section>
@@ -2827,7 +2851,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <span class="chip" style="background:#e6f7f1;color:#067647">PAGAMENTO NO PIX</span>
           <h2 id="pix-title">Pague para liberar a consulta</h2>
           <p>CPF do titular <b class="mono" id="pix-cpf">•••.456.789-••</b><span id="pix-plate"></span> · varredura nacional nos tribunais de todo o Brasil</p>
-          <div class="amount" id="pix-amount"><small>R$</small> 39<small>,89</small></div>
+          <div class="amount" id="pix-amount"><small>R$</small> 19<small>,89</small></div>
           <div class="pix-summary" id="pix-summary"></div>
         </div>
         <div class="qr"><img id="qr-img" alt="QR code Pix da consulta" hidden><div class="qr-wait" id="qr-wait">Gerando seu código Pix…</div></div>
@@ -2925,7 +2949,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       </ul>
       <h2>3. Planos e valores</h2>
       <ul>
-        <li><b>Consulta avulsa por CPF:</b> R$ 39,89, uma única vez, paga no Pix. <b>Situação completa do veículo</b> (pela placa): adicional opcional de R$ 59,89 — total de R$ 99,78 quando os dois são comprados juntos.</li>
+        <li><b>Consulta avulsa por CPF:</b> R$ 19,89, uma única vez, paga no Pix. <b>Situação completa do veículo</b> (pela placa): adicional opcional de R$ 59,89 — total de R$ 79,78 quando os dois são comprados juntos.</li>
         <li><b>Essencial:</b> R$ 69,86/mês, 1 veículo monitorado.</li>
         <li><b>Plus:</b> R$ 159,99/mês, até 5 veículos monitorados.</li>
         <li><b>Frota:</b> R$ 249,99/mês, até 10 veículos monitorados.</li>
@@ -3014,7 +3038,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-5";
+const APP_VERSION = "2026-12-16-6";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5797,7 +5821,7 @@ document.querySelectorAll(".switch").forEach(function(sw){
 
 /* ---------- consulta avulsa ---------- */
 var consultStep=1;
-var PRICE_BASE="39,89",PRICE_UPSELL="59,89",PRICE_TOTAL="99,78";
+var PRICE_BASE="19,89",PRICE_UPSELL="59,89",PRICE_TOTAL="79,78";
 function setConsultStep(n){
   consultStep=n;
   [1,2,3].forEach(function(i){
@@ -5842,13 +5866,13 @@ function setPixMode(mode,plate){
          '<div class="invoice-row"><span><b>Total deste Pix (só o adicional)</b></span><b>R$ '+PRICE_UPSELL+'</b></div>';
   }else if(mode==="full"){
     title.textContent="Pague para liberar a consulta";
-    amount.innerHTML="<small>R$</small> 99<small>,78</small>";
+    amount.innerHTML="<small>R$</small> 79<small>,78</small>";
     rows='<div class="invoice-row"><span>Consulta única veicular — etapa da procura</span><b>R$ '+PRICE_BASE+'</b></div>'+
          '<div class="invoice-row"><span>Situação completa do veículo · placa <b class="mono">'+esc(plate)+'</b></span><b>R$ '+PRICE_UPSELL+'</b></div>'+
          '<div class="invoice-row"><span><b>Total no Pix</b></span><b>R$ '+PRICE_TOTAL+'</b></div>';
   }else{
     title.textContent="Pague para liberar a consulta";
-    amount.innerHTML="<small>R$</small> 39<small>,89</small>";
+    amount.innerHTML="<small>R$</small> 19<small>,89</small>";
     rows='<div class="invoice-row"><span>Consulta única veicular — etapa da procura</span><b>R$ '+PRICE_BASE+'</b></div>'+
          '<div class="invoice-row"><span><b>Total no Pix</b></span><b>R$ '+PRICE_BASE+'</b></div>';
   }
