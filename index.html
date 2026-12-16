@@ -3138,7 +3138,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-19";
+const APP_VERSION = "2026-12-16-20";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6439,7 +6439,7 @@ function renderReport(report,meta){
       "<h2>Procuramos em todo o Brasil: limpo nos tribunais</h2>"+
       "<p>Boa notícia: procuramos em todo o Brasil, de norte a sul, e não achamos processo de busca e apreensão contra o titular deste financiamento. É a etapa de hoje — lembrando que movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023), sem processo, não aparece.</p></div>"+
       '<div class="card" style="margin-bottom:16px;padding:8px 22px 22px">'+thermoHTML({level:0,closed:false,renajud:false,thermoNote:thermoNoteFor(0,false,false)})+"</div>"+
-      '<div style="margin:0 0 16px"><div class="renajud-clear ok" style="margin-top:0">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro.<span style="display:block;margin-top:4px;font-size:13px;color:var(--muted)">Verificado em '+esc(dateTxt)+'</span></span></div></div>'+
+      '<div style="margin:0 0 16px"><div class="renajud-clear ok" style="margin-top:0">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro.</span></div></div>'+
       '<div class="stats3"><div><b>0</b><span>processos encontrados</span></div>'+
       "<div><b>Brasil</b><span>cobertura nacional, de norte a sul</span></div>"+
       "<div><b>"+esc(dateTxt)+"</b><span>data da consulta</span></div></div>"+
