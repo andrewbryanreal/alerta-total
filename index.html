@@ -135,7 +135,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .thermo-note b{color:var(--ink)}
 .thermo.mini{margin-top:12px;padding:12px 13px}
 .thermo.mini .thermo-note{font-size:13.5px}
-/* selo e marco Renajud */
+/* selo Renajud */
 .vehicle-chips{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none}
 .renajud-seal{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:900;letter-spacing:.05em;line-height:1.25;text-align:center}
 .renajud-seal.on{background:var(--renajud);color:#fff;border:2px solid var(--renajud);box-shadow:0 8px 18px -10px rgba(91,33,182,.85)}
@@ -143,15 +143,7 @@ button.renajud-seal{min-height:36px}
 button.renajud-seal:hover{background:#4c1d95}
 .renajud-seal.off{background:#fff;color:var(--muted);border:2px dashed #c3d2e8;box-shadow:none}
 .renajud-seal.checking{background:#f2f4f7;color:var(--muted);border:2px solid var(--line)}
-.thermo-renajud{display:flex;gap:9px;align-items:flex-start;margin-top:12px;border-radius:13px;padding:10px 13px;font-size:13.5px;line-height:1.5;font-weight:700}
-.thermo-renajud .diamond{flex:none;width:11px;height:11px;margin-top:4px;transform:rotate(45deg);border-radius:2.5px}
-.thermo-renajud.on{background:var(--renajud-bg);border:1.5px solid #c4b5fd;color:#3b1478}
-.thermo-renajud.on .diamond{background:var(--renajud);box-shadow:0 0 0 3px #ddd0fb}
-.thermo-renajud.off{background:#fbfcfe;border:1.5px dashed #c3d2e8;color:var(--muted)}
-.thermo-renajud.off .diamond{background:#fff;border:2px solid #b9cbe6}
-/* sem bloqueio Renajud: pontilhado verde claro e fundo verdinho suave */
-.thermo-renajud.off.ok{background:#f2fbf5;border:1.5px dashed #7fd6ae;color:#2f5d46}
-.thermo-renajud.off.ok .diamond{background:#ecfdf3;border:2px solid #12b76a}
+/* caixa única do Renajud (sem bloqueio: pontilhado verde claro) */
 .renajud-banner{display:flex;gap:13px;align-items:flex-start;margin-top:14px;background:#fef3f2;border:1.5px solid #f0a49c;border-radius:17px;padding:16px 17px}
 .renajud-banner .ric{flex:none;width:40px;height:40px;border-radius:13px;background:var(--bad);color:#fff;display:grid;place-items:center}
 .renajud-banner h4{margin:1px 0 4px;font-size:16px;color:#7a271a}
@@ -2683,7 +2675,11 @@ var TAB_ROUTE={painel:"painel",garagem:"carteira",adicionar:"adicionar-carro",ve
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
-var selectedVehiclePlate=null; /* placa do detalhe aberto (#/veiculo/PLACA) */
+var selectedVehiclePlate=null; /* placa do detalhe aberto (#/veiculo/PLACA), sempre normalizada */
+/* Placa para comparar/buscar: maiúsculas, só letras e números.
+   O cartão mostra a placa formatada ("ABC-1D23") e o endereço guarda
+   sem hífen ("ABC1D23") — sem normalizar, o detalhe não acha o carro. */
+function plateKey(p){return String(p||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7)}
 var hashSyncQueued=false,hashSyncReplace=false;
 
 function routeFromHash(){
@@ -2692,7 +2688,7 @@ function routeFromHash(){
   var parts=h.slice(2).split(/[/?&#]/),r=parts[0].toLowerCase();
   /* detalhe do veículo carrega a placa no endereço: #/veiculo/ABC1D23 */
   if(r==="veiculo"&&parts[1]){
-    var plate=parts[1].toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7);
+    var plate=plateKey(parts[1]);
     if(plate)return "veiculo/"+plate;
   }
   return ROUTES[r]?r:"__unknown__";
@@ -2839,7 +2835,7 @@ function showTab(tab,opts){
     opts={replace:true,instant:opts.instant};
   }
   if(tab==="veiculo"&&BACKEND_READY&&profileLoaded&&
-     !state.vehicles.filter(function(v){return v.plate===selectedVehiclePlate}).length){
+     !state.vehicles.filter(function(v){return plateKey(v.plate)===plateKey(selectedVehiclePlate)}).length){
     toast("Este carro não está mais na carteira.");
     tab="garagem";
     opts={replace:true,instant:opts.instant};
@@ -2868,7 +2864,7 @@ function applyRoute(route,opts){
   var def=ROUTES[routeBase(route)];
   if(routeBase(route)==="veiculo"){
     if(!route.split("/")[1]){applyRoute("carteira",{replace:true,instant:opts.instant});return}
-    selectedVehiclePlate=route.split("/")[1];
+    selectedVehiclePlate=plateKey(route.split("/")[1]);
   }
   if(def.view==="app"){
     if(state.logged||!authBootDone){
@@ -3763,7 +3759,7 @@ function refreshPlanUI(){
 /* ---------- veículos / garagem ---------- */
 var THERMO_LABELS=["Nada encontrado","Processo aberto","Oficial procurando","Foi ao endereço","Localizado"];
 var THERMO_FULL=["Nenhum processo encontrado nos tribunais consultados","Processo aberto","Mandado expedido — oficial procurando","Oficial foi ao endereço (certidão)","Veículo localizado / apreendido"];
-function thermoHTML(v,hideMarco){
+function thermoHTML(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var segs="",labels="",i;
   for(i=0;i<5;i++){
@@ -3771,27 +3767,22 @@ function thermoHTML(v,hideMarco){
     labels+='<span'+(i===level?' class="cur"':"")+">"+THERMO_LABELS[i]+"</span>";
   }
   var chip=level<0?"Verificando…":v.closed?"Caso encerrado · percorreu até a etapa "+(level+1)+" de 5":"Etapa "+(level+1)+" de 5 · "+THERMO_FULL[level];
-  var marco=hideMarco?"":v.renajud==="removed"
-    ?'<div class="thermo-renajud off ok"><span class="diamond"></span><span><b>Marco Renajud RETIRADO:</b> o bloqueio no Detran foi ativado em '+esc(v.renajudDate||"")+', durante o caso, e retirado em '+esc(v.renajudRemovedDate||"")+', no arquivamento.</span></div>'
-    :v.renajud===true
-    ?'<div class="thermo-renajud on"><span class="diamond"></span><span><b>Marco Renajud ATIVO</b> — entre o mandado expedido e a localização, o bloqueio no Detran já acendeu neste carro.</span></div>'
-    :v.renajud===false
-    ?'<div class="thermo-renajud off ok"><span class="diamond"></span><span><b>Marco Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro.</span></div>'
-    :'<div class="thermo-renajud off"><span class="diamond"></span><span><b>Marco Renajud:</b> verificando nas movimentações se há bloqueio judicial no Detran…</span></div>';
+  /* O Renajud não entra no termômetro: ele tem caixa única própria
+     (renajudBanner), para a frase do bloqueio não aparecer duas vezes. */
   return '<div class="thermo lv'+(v.closed?0:level)+(v.closed?" closed":"")+'"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span>'+
     '<span class="thermo-chip">'+chip+'</span></div>'+
     '<div class="thermo-track" role="img" aria-label="Termômetro de localização: '+chip+'">'+segs+'</div>'+
-    '<div class="thermo-labels">'+labels+'</div>'+marco+
+    '<div class="thermo-labels">'+labels+'</div>'+
     (v.thermoNote?'<p class="thermo-note">'+v.thermoNote+'</p>':"")+
     '<p class="thermo-source">Termômetro montado a partir das movimentações publicadas pelo tribunal.</p></div>';
 }
 var LOCK_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.4"/></svg>';
 var SHIELD_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renajudBanner(v){
-  if(v.renajud==="removed")return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Renajud retirado 😊 — sem bloqueio:</b> foi ativado em '+esc(v.renajudDate||"")+' e <b>retirado em '+esc(v.renajudRemovedDate||"")+'</b>, junto com o arquivamento do caso. O veículo voltou a transferir e licenciar.</span></div>';
+  if(v.renajud==="removed")return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Bloqueio Renajud retirado 😊 — sem bloqueio:</b> '+(v.renajudDate?'foi ativado em '+esc(v.renajudDate)+' e ':'')+'<b>retirado'+(v.renajudRemovedDate?' em '+esc(v.renajudRemovedDate):"")+'</b>, junto com o arquivamento do caso. O veículo voltou a transferir e licenciar.</span></div>';
   if(v.renajud===true)return '<div class="renajud-banner"><span class="ric"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.2"/></svg></span><div><h4>Bloqueio Renajud ativo — veículo bloqueado no Detran</h4><p>O juiz mandou bloquear o veículo no Detran (Renajud): ele não transfere nem licencia até resolver — sinal de que o caso esquentou.</p><p>Detectado nas movimentações do processo'+(v.renajudDate?' em '+esc(v.renajudDate):'')+': ofício ao Detran para inserção de restrição judicial. <b>Hora de agir: acelere a quitação.</b></p></div></div>';
   if(v.renajud===false)return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro. Se o juiz mandar bloquear no Detran, o selo RENAJUD acende aqui e nós te avisamos no WhatsApp.'+(v.last&&v.last!=="—"?'<span style="display:block;margin-top:4px;font-size:13px;color:var(--muted)">Verificado em '+esc(v.last)+'</span>':'')+'</span></div>';
-  return '<div class="renajud-clear">'+SHIELD_SVG+'<span><b>Renajud:</b> verificando nas movimentações se há bloqueio judicial no Detran para este carro…</span></div>';
+  return '<div class="renajud-clear">'+SHIELD_SVG+'<span><b>Renajud:</b> Verificando… nas movimentações se há bloqueio judicial no Detran para este carro.</span></div>';
 }
 function vehicleCard(v,idx,compact){
   var chip=v.closed?'<span class="chip chip-ok">● Caso encerrado</span>'
@@ -3813,7 +3804,7 @@ function vehicleCard(v,idx,compact){
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(v.plate)+"</div></div>"+
     '<div class="vehicle-info"><h3>'+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+esc(v.situation)+"</p></div>"+
     '<div class="vehicle-chips">'+chip+"</div></div>"+
-    thermoHTML(v,true)+renajudBanner(v)+'<div class="vehicle-meta">'+
+    thermoHTML(v)+renajudBanner(v)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+esc(v.bank)+"</div></div>"+
     (v.details?'<div class="kv"><div class="k">'+esc(v.detailsLabel||"Cor · Combustível · Cidade")+'</div><div class="v">'+esc(v.details)+"</div></div>":"")+
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
@@ -3849,7 +3840,7 @@ function vehicleCompactCard(v){
   if(hasPendingVinculo(v))seals+='<span class="chip chip-warn">⚠ Confirmar processo deste carro</span>';
   if(v.paused)seals+='<span class="chip chip-grey">Monitoramento pausado</span>';
   var tone=v.closed?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
-  return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(v.plate)+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+'">'+
+  return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
     '<span class="vc-main"><b>'+esc(name)+'</b><span class="vc-next">'+next+"</span></span>"+
     '<span class="vc-chevron" aria-hidden="true">›</span>'+
@@ -3879,7 +3870,7 @@ function sortedVehicles(){
   }).map(function(x){return x.v});
 }
 function openVehicleDetail(plate){
-  selectedVehiclePlate=plate;
+  selectedVehiclePlate=plateKey(plate);
   showTab("veiculo");
   renderVehicleDetail();
 }
@@ -3887,7 +3878,7 @@ function renderVehicleDetail(){
   var box=document.getElementById("vehicle-detail");
   if(!box)return;
   var idx=-1;
-  state.vehicles.forEach(function(v,i){if(v.plate===selectedVehiclePlate)idx=i});
+  state.vehicles.forEach(function(v,i){if(plateKey(v.plate)===plateKey(selectedVehiclePlate))idx=i});
   if(idx<0){
     box.innerHTML=profileLoaded
       ?'<div class="slot-free"><h3>Este carro não está mais na carteira</h3><p>Volte para a carteira para ver os carros que estão sob vigilância.</p></div>'
@@ -4371,7 +4362,7 @@ function applyDashboard(data){
   }
   /* detalhe de carro que saiu da carteira (ex.: finalizou): volta à lista */
   if(currentView==="app"&&currentTab==="veiculo"&&BACKEND_READY&&
-     !state.vehicles.filter(function(v){return v.plate===selectedVehiclePlate}).length){
+     !state.vehicles.filter(function(v){return plateKey(v.plate)===plateKey(selectedVehiclePlate)}).length){
     showTab("garagem",{replace:true});
   }
 }
@@ -5125,6 +5116,7 @@ function renderReport(report,meta){
       "<h2>Nenhum sinal de procura encontrado</h2>"+
       "<p>Boa notícia: nenhum processo de busca e apreensão foi encontrado contra o titular deste financiamento nos tribunais consultados, na varredura nacional de norte a sul. É a etapa de hoje — lembrando que movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023), sem processo, não aparece.</p></div>"+
       '<div class="card" style="margin-bottom:16px;padding:8px 22px 22px">'+thermoHTML({level:0,closed:false,renajud:false,thermoNote:thermoNoteFor(0,false,false)})+"</div>"+
+      '<div style="margin:0 0 16px"><div class="renajud-clear ok" style="margin-top:0">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro.<span style="display:block;margin-top:4px;font-size:13px;color:var(--muted)">Verificado em '+esc(dateTxt)+'</span></span></div></div>'+
       '<div class="stats3"><div><b>0</b><span>processos encontrados</span></div>'+
       "<div><b>Brasil</b><span>cobertura nacional, de norte a sul</span></div>"+
       "<div><b>"+esc(dateTxt)+"</b><span>data da consulta</span></div></div>"+
