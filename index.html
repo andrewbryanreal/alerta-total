@@ -3620,7 +3620,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-33";
+const APP_VERSION = "2026-12-16-34";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5562,7 +5562,7 @@ function mandadoAddressOf(v){
 function urgencyExplanationHTML(v){
   var level=(v&&typeof v.level==="number")?v.level:-1;
   var monitoring=v&&v.monitoring===true;
-  if(paidOffOf(v))return "O <b>gravame está baixado no sistema nacional</b> — o financiamento consta <b>quitado</b> e <b>não há busca e apreensão possível</b> sobre esse carro. <b>Você pode liberar esta vaga para outro carro quando quiser.</b>";
+  if(paidOffOf(v))return "<b>Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional.</b> <b>Não há busca e apreensão possível</b> sobre esse carro. <b>Você pode liberar esta vaga para outro carro quando quiser.</b>";
   if(v&&v.closed)return historicalNote(v);
   if(level<0)return "A primeira verificação deste carro está em andamento. Assim que sair, aqui aparece a situação dele e a gente te avisa no WhatsApp se houver processo.";
   if(level===0){
@@ -5721,8 +5721,8 @@ function closureBlockHTML(v,monitoring){
   var warn;
   if(paidOffOf(v))
     warn=renajudActiveOf(v)
-      ?'<div class="closure-warn">🔒 <b>Financiamento quitado, Renajud pendente:</b> o gravame está baixado, mas o bloqueio ainda consta no Detran — o banco quitou e não retirou. Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud.</div>'
-      :'<div class="closure-warn">✅ <b>Financiamento quitado:</b> o gravame está baixado no sistema nacional e não há busca e apreensão possível sobre esse carro. Vigilância encerrada — você pode liberar esta vaga para outro carro quando quiser.</div>';
+      ?'<div class="closure-warn">🔒 <b>Renajud pendente:</b> Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional. Mas o bloqueio ainda consta no Detran — o banco quitou e não retirou. Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud.</div>'
+      :'<div class="closure-warn">✅ <b>Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional.</b> Não há busca e apreensão possível sobre esse carro. Vigilância encerrada — você pode liberar esta vaga para outro carro quando quiser.</div>';
   else
   if(ativo&&monitoring!==false)
     warn='<div class="closure-warn">🛡️ <b>Vigilância continua — isso não é quitação:</b> o financiamento segue ativo e o gravame continua existindo. Vamos continuar monitorando em pesquisas frequentes: se o banco abrir um processo novo, você é avisado no WhatsApp.</div>';
@@ -7892,7 +7892,7 @@ function renderReport(report,meta){
       (ren===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':ren==="removed"?'<span class="tag ok-tag">RENAJUD RETIRADO</span>':"")+
       "<h2>"+esc(title)+"</h2>"+
       "<p>"+(allClosed?"Encontramos um <b>processo anterior</b> de busca e apreensão":"Encontramos um processo de busca e apreensão")+(p.banco_autor?" da <b>"+esc(p.banco_autor)+"</b>":"")+(p.tribunal?" no <b>"+esc(p.tribunal)+"</b>":"")+(p.comarca?" ("+esc([p.comarca,p.uf].filter(Boolean).join("/"))+")":"")+". "+
-      ((paidOffOf(p)||paidOffOf(report))?"<b>O gravame está baixado no sistema nacional</b> — o financiamento consta quitado e não há busca e apreensão possível sobre esse carro. Veja o processo anterior e o histórico completo abaixo."
+      ((paidOffOf(p)||paidOffOf(report))?"<b>Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional.</b> Não há busca e apreensão possível sobre esse carro. Veja o processo anterior e o histórico completo abaixo."
         :allClosed?(gravameActiveOf(p)?"<b>Não há processo ativo no tribunal.</b> O financiamento segue ativo e o gravame continua existindo — isso não é quitação, e o banco pode abrir um processo novo. Veja o processo anterior e o histórico completo abaixo.":"<b>Hoje não há processo ativo</b> — veja o processo anterior e o histórico completo abaixo."):"A tag abaixo mostra o grau de urgência, a partir das movimentações publicadas pelo tribunal.")+"</p></div>"+
       '<div style="margin-bottom:16px">'+urgencyBlockHTML({level:hottest,closed:allClosed,paidOff:paidOffOf(p)||paidOffOf(report),renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajudVerifiedAt:p.renajudVerifiedAt||report.renajudVerifiedAt,peakStage:p.peakStage,peak_stage:p.peak_stage,closure:p.closure,gravameActive:p.gravameActive,bank:p.banco_autor,situation:p.situation||"",secret:p.secret,segredo:p.segredo,processes:processes})+"</div>"+
       '<div style="margin:0 0 16px">'+renajudBlockHTML({paidOff:paidOffOf(p)||paidOffOf(report),renajud:ren,renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajudVerifiedAt:p.renajudVerifiedAt||report.renajudVerifiedAt,renajudIncludedAt:p.renajudIncludedAt||p.renajud_included_at,renajudDate:p.renajudDate,closure:p.closure,renajudRemovedAt:p.renajudRemovedAt||p.renajud_removed_at,processes:processes})+"</div>"+(allClosed?'<div style="margin:0 0 16px">'+closureBlockHTML({closed:true,paidOff:paidOffOf(p)||paidOffOf(report),renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajud:p.renajud,gravameActive:p.gravameActive,closure:p.closure,closureText:p.closureText,processes:processes},false)+"</div>":"")+((p.milestones||[]).length?'<div class="card" style="margin-bottom:16px">'+processHistoryHTML({closed:allClosed,processes:[p]})+"</div>":"")+
@@ -7903,7 +7903,7 @@ function renderReport(report,meta){
       '<h3 style="margin:0 0 8px;font-size:20px">O que isso significa para você</h3>'+
       '<p style="margin:0 0 18px;color:#c9dcfa;line-height:1.6">'+((paidOffOf(p)||paidOffOf(report))
         ?(ren===true?"O financiamento está quitado, mas o bloqueio Renajud ainda consta no Detran — o banco quitou e não retirou. Vale cobrar a retirada dele: sem isso o carro não transfere e pode ser apreendido em blitz. Com a vigilância ligada só no bloqueio, avisamos quando o banco retirar o Renajud."
-          :"O gravame está baixado e não há busca e apreensão possível sobre esse carro. Você pode liberar a vaga para outro carro quando quiser.")
+          :"Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional. Não há busca e apreensão possível sobre esse carro. Você pode liberar a vaga para outro carro quando quiser.")
         :allClosed
         ?(gravameActiveOf(p)?"A busca e apreensão foi finalizada, mas isso não é quitação: o financiamento continua ativo e um novo processo pode começar sem aviso. Com a vigilância ligada, as pesquisas frequentes avisam você no WhatsApp se isso acontecer.":"Hoje não há processo ativo, mas a foto de hoje não protege amanhã: um novo processo pode começar sem aviso. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura.")
         :hottest>=4?"Verifique agora se há rastreador/tag escondido no carro e retire se achar. Com o monitoramento, cada sinal novo chega no seu WhatsApp assim que for detectado."
@@ -7976,14 +7976,14 @@ function reportText(){
   if(!processes.length){
     lines.push("Resultado: sem processo de busca e apreensão ativo. Procuramos em todo o Brasil e não achamos processo de busca e apreensão.");
     lines.push(paidOffOf(report)
-      ?"Tag: 🟢 Financiamento quitado. O gravame está baixado no sistema nacional — não há busca e apreensão possível sobre esse carro. Renajud: "+(renajudOf(report)===true?"ativo no Detran — o banco quitou e não retirou o bloqueio; vale cobrar a retirada.":"sem bloqueio no Detran"+(renajudVerifiedLabel(report)?" (conferido no Detran em "+renajudVerifiedLabel(report)+")":"")+".")
+      ?"Tag: 🟢 Financiamento quitado. Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional. Não há busca e apreensão possível sobre esse carro. Renajud: "+(renajudOf(report)===true?"ativo no Detran — o banco quitou e não retirou o bloqueio; vale cobrar a retirada.":"sem bloqueio no Detran"+(renajudVerifiedLabel(report)?" (conferido no Detran em "+renajudVerifiedLabel(report)+")":"")+".")
       :"Tag: 🟢 Sem processo de busca e apreensão ativo. Renajud: "+(renajudOf(report)===true?"ativo — bloqueio no Detran.":renajudDetranState(report)===false?"sem bloqueio no Detran"+(renajudVerifiedLabel(report)?" (conferido no Detran em "+renajudVerifiedLabel(report)+")":"")+".":"não detectado."));
     lines.push("Lembrando: movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023) não gera registro judicial.");
   }else{
     var allClosedTxt=processes.every(function(p){return p.closed});
     lines.push((allClosedTxt?"Processos anteriores de busca e apreensão encontrados: ":"Processos de busca e apreensão encontrados: ")+processes.length);
     lines.push((paidOffOf(report)||processes.some(paidOffOf))
-      ?"Hoje: financiamento quitado — o gravame está baixado no sistema nacional e não há busca e apreensão possível sobre esse carro. Tag: 🟢 Financiamento quitado."
+      ?"Hoje: Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional. Não há busca e apreensão possível sobre esse carro. Tag: 🟢 Financiamento quitado."
       :allClosedTxt
       ?(processes.some(gravameActiveOf)
         ?"Hoje: busca e apreensão finalizada — não há processo ativo no tribunal. Tag: 🟢 Busca e apreensão finalizada. Financiamento ativo: isso não é quitação — o banco pode abrir um processo novo."
