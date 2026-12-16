@@ -9,6 +9,8 @@
 <title>Alerta Total — Seu carro pode ser levado amanhã. Descubra antes do oficial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://xoyngackvjzzljqumntp.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -600,6 +602,32 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .app-main:has(#tab-adicionar.active) .app-credit{display:none}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .form-grid .full{grid-column:1/-1}
+/* esqueleto de carregamento: a estrutura da tela aparece de imediato,
+   com blocos pulsantes, enquanto os dados reais chegam */
+.skel{background:#dde6f2;border-radius:10px;animation:skel-pulse 1.25s ease-in-out infinite}
+@keyframes skel-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.skel-note{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:800;font-size:15px;margin:0 0 14px}
+.skel-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;animation:skel-pulse 1.25s ease-in-out infinite}
+.skel-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:14px}
+.skel-alert{border-radius:24px;padding:26px;margin-bottom:18px}
+.skel-compact{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.skel-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.skel-grow{flex:1;min-width:140px}
+.skel-plate{width:132px;height:64px;border-radius:12px;flex:none}
+.skel-compact .skel-plate{width:108px;height:56px}
+.skel-line{height:15px;margin:9px 0}
+.skel-chip{width:118px;height:28px;border-radius:999px;margin-bottom:14px;flex:none}
+.skel-btn{width:190px;max-width:100%;height:48px;border-radius:15px;margin-top:16px}
+.skel-btn-block{width:100%}
+.skel-track{height:14px;border-radius:999px;margin:20px 0 12px}
+.skel-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;margin-top:14px}
+.skel-amount{width:62%;height:46px;margin:18px 0 8px}
+.skel-stat{height:32px;width:55%;margin:8px 0 6px}
+#tab-painel.skel-on .stat b,#tab-painel.skel-on .stat span:not(.lbl){color:transparent;background:#dde6f2;border-radius:8px;animation:skel-pulse 1.25s ease-in-out infinite}
+#tab-painel.skel-on .stat b{width:55%;min-height:32px}
+#tab-painel.skel-on .stat span:not(.lbl){width:85%;min-height:19px;margin-top:5px}
+.adm-balances .skel-note{grid-column:1/-1;margin-bottom:2px}
+@media(prefers-reduced-motion:reduce){.skel,.skel-dot,#tab-painel.skel-on .stat b,#tab-painel.skel-on .stat span:not(.lbl){animation:none}}
 .timeline{list-style:none;margin:0;padding:0;position:relative}
 .timeline::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .timeline li{position:relative;padding:0 0 22px 38px}
@@ -643,6 +671,12 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .plate-lookup{background:linear-gradient(160deg,#eef4ff,#fbfcfe);border:2px solid #c9dcfa;border-radius:19px;padding:19px;margin-bottom:20px}
 .plate-lookup .pl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:5px}
 .plate-lookup h4{margin:0;font-size:17px;color:var(--brand)}
+/* tela dedicada de cadastro: título e blocos de explicação no topo */
+.add-car-title{margin:0 0 18px;font-size:clamp(26px,5vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+.add-note{background:#f4f6fa;border-radius:16px;padding:16px 18px;margin:0 0 12px;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.add-note b{color:var(--ink)}
+.add-note.warn{background:#fff8db;border:2px solid var(--accent)}
+.add-note.warn b{color:#8a5a00}
 .plate-lookup .pl-sub{margin:0 0 15px;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:34rem}
 .pl-row{display:flex;gap:11px;flex-wrap:wrap}
 .pl-row .pl-input{flex:1;min-width:190px}
@@ -1858,11 +1892,13 @@ img,svg{max-width:100%}
       <!-- ADICIONAR CARRO: tela dedicada, só o cadastro do veículo -->
       <section class="app-tab" id="tab-adicionar">
         <div class="card" id="add-form-card">
-          <h1 style="margin:0 0 4px;font-size:24px">Adicionar carro comprado à carteira</h1>
-          <p style="color:var(--muted);margin:0 0 20px;line-height:1.55;font-size:15px">Comece pela placa: a gente preenche os dados do carro para você. A busca nos tribunais é só pelo CPF de quem assinou o financiamento (o antigo dono), nos tribunais estaduais e federais de todo o Brasil (cobertura nacional, de norte a sul). Nome do titular, placa e modelo servem apenas para o seu cadastro e para identificar o carro nos alertas.</p>
+          <h1 class="add-car-title">🚗 Adicione o carro que você comprou</h1>
+          <p class="add-note">1️⃣ <b>Digite a placa:</b> a gente preenche o resto pra você.</p>
+          <p class="add-note warn">🔍 <b>A vigia é pelo CPF de quem financiou,</b> em todos os tribunais do Brasil, de norte a sul. 🇧🇷</p>
+          <p class="add-note" style="margin-bottom:20px">🏷️ Nome, placa e modelo servem só pra você <b>reconhecer o carro nos alertas.</b></p>
           <form id="form-vehicle" novalidate>
             <div class="plate-lookup" id="veh-lookup">
-              <div class="pl-head"><h4>1 · Digite a placa e a gente preenche o resto</h4><span class="chip chip-blue">PREENCHIMENTO AUTOMÁTICO</span></div>
+              <div class="pl-head" style="justify-content:flex-end;margin-bottom:8px"><span class="chip chip-blue">PREENCHIMENTO AUTOMÁTICO</span></div>
               <p class="pl-sub">Marca, modelo, ano, cor, combustível, cidade e preço FIPE vêm preenchidos. Confira e corrija o que precisar — <b>tudo continua editável</b>. Se a placa não for encontrada, você preenche na mão, sem travar o cadastro.</p>
               <div class="pl-row">
                 <div class="pl-input"><label class="f" for="veh-plate">Placa do veículo</label><input id="veh-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="veh-plate-status"></div>
@@ -2530,7 +2566,7 @@ img,svg{max-width:100%}
   }catch(e){}
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <script>
 (function(){
 "use strict";
@@ -2635,6 +2671,13 @@ var state={
   adminLoading:false,
   vehicles:[]
 };
+/* Memória curta de carregamento (só nesta aba, nada guardado no aparelho):
+   dashboard e ADM valem por 20 segundos — trocar de aba e voltar dentro
+   do prazo reaproveita sem nova chamada; ação que muda dados força busca
+   nova; sair da conta limpa tudo. */
+var CACHE_TTL_MS=20000;
+var dashCache={data:null,at:0,inflight:null,skeleton:false,failed:false};
+var adminCache={data:null,at:0,inflight:null,skeleton:false,prefetchTimer:null};
 /* Administrador: aceita is_admin (back) e, defensivamente, isAdmin.
    Só o booleano true conta — nada de valor "truthy" solto. */
 function profileIsAdmin(profile){
@@ -2856,6 +2899,7 @@ function showTab(tab,opts){
   window.scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
   syncHash(opts.replace);
   if(tab==="adm")loadAdmin();
+  else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="planos")maybeRefreshDashboard();
   dispatchScreen();
 }
 function applyRoute(route,opts){
@@ -3096,7 +3140,7 @@ function openCancel(){
       var until2=(res&&(res.current_period_end||res.access_until))||until;
       if(state.subscription){state.subscription.current_period_end=until2;state.subscription.cancel_at_period_end=true}
       closeModal();
-      return loadDashboard().then(function(){
+      return loadDashboard({force:true}).then(function(){
         toast("Assinatura cancelada: vigilância ativa até "+fmtDateBR(until2)+".");
       }).catch(function(){
         refreshPlanUI();
@@ -3387,7 +3431,7 @@ function startPlanPix(){
     if(!(data&&data.qr_code)){
       if(planPix.mode==="change"){
         /* troca registrada sem QR na resposta: confirma no dashboard */
-        loadDashboard().then(function(){
+        loadDashboard({force:true}).then(function(){
           showTab("planos");
           toast("Pix Automático registrado como sua forma de pagamento. Se o banco pedir autorização, ela chega no seu WhatsApp/e-mail.");
         }).catch(function(){showTab("planos");toast("Forma de pagamento atualizada para Pix Automático.")});
@@ -3497,7 +3541,7 @@ function payFailed(msg){
   err.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function methodChanged(label){
-  loadDashboard().then(function(){
+  loadDashboard({force:true}).then(function(){
     showTab("planos");
     toast("Forma de pagamento atualizada: "+label+". A vigilância continua sem interrupção.");
   }).catch(function(){
@@ -3507,7 +3551,7 @@ function methodChanged(label){
 }
 function payApproved(){
   var p=state.pendingPlan||state.plan||PLANS.essencial;
-  loadDashboard().then(function(){
+  loadDashboard({force:true}).then(function(){
     state.pendingPlan=null;state.cancelled=false;
     try{sessionStorage.removeItem("alerta_pending_plan")}catch(e){}
     stopPlanPix();
@@ -3880,6 +3924,7 @@ function renderVehicleDetail(){
   var idx=-1;
   state.vehicles.forEach(function(v,i){if(plateKey(v.plate)===plateKey(selectedVehiclePlate))idx=i});
   if(idx<0){
+    if(BACKEND_READY&&!profileLoaded&&!dashCache.failed){box.innerHTML=vehicleDetailSkel();return}
     box.innerHTML=profileLoaded
       ?'<div class="slot-free"><h3>Este carro não está mais na carteira</h3><p>Volte para a carteira para ver os carros que estão sob vigilância.</p></div>'
       :'<div class="slot-free"><h3>Carregando o detalhe do carro…</h3><p>Um instante: estamos buscando os dados deste veículo.</p></div>';
@@ -3946,6 +3991,11 @@ function renderPainel(){
   }
 }
 function renderVehicles(){
+  /* dados reais ainda a caminho: estrutura montando, sem estado vazio falso */
+  if(BACKEND_READY&&!profileLoaded&&!dashCache.failed&&(state.logged||hasSessionHint())){
+    showDashboardSkeleton();
+    return;
+  }
   var empty='<div class="slot-free" style="margin-bottom:14px"><h3>Nenhum carro na carteira ainda</h3><p>Comprou um carro financiado? Adicione ele aqui e a vigilância dos sinais de localização começa na primeira verificação, até a quitação sair.</p></div>';
   var hint=state.vehicles.length>1
     ?'<p class="list-hint">Do mais urgente para o mais tranquilo — a cor do cartão mostra a etapa da procura. Toque num carro para ver o detalhe completo.</p>'
@@ -3979,7 +4029,7 @@ function openFinalize(idx){
     btn.disabled=true;btn.textContent="Finalizando…";
     invokeFn("finalize-vehicle",{vehicle_id:v.id,reason:reason}).then(function(){
       closeModal();
-      return loadDashboard().then(function(){
+      return loadDashboard({force:true}).then(function(){
         toast(v.model+" finalizado e removido da carteira. O monitoramento dele foi encerrado.");
       });
     }).catch(function(err){
@@ -4001,7 +4051,7 @@ document.addEventListener("click",function(e){
     var confirm=!!vs;
     (vs||vn).disabled=true;
     invokeFn("confirm-vinculo",{process_id:pid,confirm:confirm}).then(function(){
-      return loadDashboard().then(function(){
+      return loadDashboard({force:true}).then(function(){
         toast(confirm?"Vínculo confirmado: os alertas deste processo chegam para você.":"Processo desvinculado deste carro.");
       });
     }).catch(function(err){toast(err.message);renderVehicles()});
@@ -4284,7 +4334,7 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     hint.hidden=false;
     e.target.reset();vehLookup.reset();clearAutofillMarks();toggleAdd(false);
     hint.textContent="Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.";
-    return loadDashboard().then(function(){
+    return loadDashboard({force:true}).then(function(){
       toast("Carro adicionado à carteira. Vigilância da procura ligada até a quitação.");
     });
   }).catch(function(err){
@@ -4318,6 +4368,8 @@ function normalizeVehicle(v){
   return v;
 }
 function applyDashboard(data){
+  dashCache.data=data;dashCache.at=Date.now();dashCache.failed=false;
+  endDashboardSkeleton();
   state.profile=data.profile||null;
   /* normaliza a flag: daqui em diante is_admin é sempre true/false */
   if(state.profile)state.profile.is_admin=profileIsAdmin(state.profile);
@@ -4345,7 +4397,12 @@ function applyDashboard(data){
   profileLoaded=true;
   renderPlans();renderVehicles();
   updateAdminVisibility();
-  if(profileIsAdmin(state.profile))loadAdmin();
+  if(profileIsAdmin(state.profile)){
+    /* na ADM, busca já; fora dela, o selo de recarga espera o tempo ocioso
+       para não disputar rede com o Painel */
+    if(currentTab==="adm")loadAdmin();
+    else scheduleAdminPrefetch();
+  }
   if(typeof updateTopLogin==="function")updateTopLogin();
   /* atualizou direto numa tela de fluxo: resumo com o plano certo */
   if(currentView==="app"&&currentTab==="contrato")fillContractSummary();
@@ -4366,11 +4423,134 @@ function applyDashboard(data){
     showTab("garagem",{replace:true});
   }
 }
-function loadDashboard(){
-  return invokeFn("dashboard",{}).then(function(data){
-    applyDashboard(data);
-    return data;
+/* ---------- carregamento rápido: esqueleto + memória curta ----------
+   Enquanto os dados reais não chegam, Painel, Carteira, detalhe do
+   veículo e ADM mostram a estrutura montando (blocos pulsantes e texto
+   curto), nunca tela parada nem estado vazio falso. Chegou a resposta
+   ou o erro, o esqueleto sai e o conteúdo/erro de sempre aparece. */
+function cacheFresh(c){return !!(c.data&&Date.now()-c.at<CACHE_TTL_MS)}
+function dashSkeletonOn(){return !!dashCache.skeleton}
+function skelNote(text){
+  return '<p class="skel-note" role="status"><span class="skel-dot" aria-hidden="true"></span>'+esc(text)+'</p>';
+}
+function skelLines(widths){
+  return widths.map(function(w){return '<div class="skel skel-line" style="width:'+w+'%" aria-hidden="true"></div>'}).join("");
+}
+function vehicleSkelCard(compact){
+  if(compact)return '<div class="skel-card skel-compact" aria-hidden="true"><div class="skel skel-plate"></div><div class="skel-grow">'+skelLines([72,46])+'</div></div>';
+  return '<div class="skel-card" aria-hidden="true"><div class="skel-row"><div class="skel skel-plate"></div><div class="skel-grow">'+skelLines([64,42])+'</div></div><div class="skel skel-track"></div>'+skelLines([88,58])+'</div>';
+}
+function vehicleDetailSkel(){
+  return skelNote("Carregando o detalhe do carro…")+
+    '<div class="skel-card" aria-hidden="true"><div class="skel-row"><div class="skel skel-plate"></div><div class="skel-grow">'+skelLines([70,44])+'</div></div>'+
+    '<div class="skel skel-track"></div>'+skelLines([90,62,78])+
+    '<div class="skel-meta">'+skelLines([80,65,72,58])+'</div></div>';
+}
+function timelineSkel(){
+  var item='<li aria-hidden="true"><span class="pt"></span>'+skelLines([34,76,52])+'</li>';
+  return item+item+item;
+}
+function showDashboardSkeleton(){
+  if(!BACKEND_READY||dashCache.skeleton)return;
+  dashCache.skeleton=true;
+  var painel=document.getElementById("tab-painel");
+  painel.classList.add("skel-on");
+  painel.setAttribute("aria-busy","true");
+  painel.querySelectorAll(".stat b,.stat span:not(.lbl)").forEach(function(el){el.setAttribute("aria-hidden","true")});
+  document.getElementById("painel-alert").innerHTML=skelNote("Carregando seu painel…")+
+    '<div class="skel-card skel-alert" aria-hidden="true"><div class="skel skel-chip"></div>'+skelLines([68,92,54])+'<div class="skel skel-btn"></div></div>';
+  document.getElementById("painel-vehicles").innerHTML=vehicleSkelCard(false)+vehicleSkelCard(false);
+  document.getElementById("painel-updates").innerHTML=timelineSkel();
+  document.getElementById("painel-updates-empty").hidden=true;
+  document.getElementById("tab-garagem").setAttribute("aria-busy","true");
+  document.getElementById("garage-list").innerHTML=skelNote("Carregando sua carteira…")+
+    vehicleSkelCard(true)+vehicleSkelCard(true)+vehicleSkelCard(true);
+  document.getElementById("slot-free").hidden=true;
+  document.getElementById("tab-veiculo").setAttribute("aria-busy","true");
+  document.getElementById("vehicle-detail").innerHTML=vehicleDetailSkel();
+  document.getElementById("tab-alertas").setAttribute("aria-busy","true");
+  document.getElementById("history-list").innerHTML=timelineSkel();
+  document.getElementById("history-empty").hidden=true;
+}
+function endDashboardSkeleton(){
+  dashCache.skeleton=false;
+  ["tab-painel","tab-garagem","tab-veiculo","tab-alertas"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.removeAttribute("aria-busy");
   });
+  var painel=document.getElementById("tab-painel");
+  painel.classList.remove("skel-on");
+  painel.querySelectorAll(".stat b,.stat span:not(.lbl)").forEach(function(el){el.removeAttribute("aria-hidden")});
+  document.getElementById("slot-free").hidden=false;
+}
+function admBalanceSkel(title,sub){
+  return '<article class="adm-balance" aria-hidden="true"><div class="adm-balance-top"><div><h3>'+esc(title)+'</h3><p class="adm-sub">'+esc(sub)+'</p></div><span class="skel skel-chip"></span></div>'+
+    '<div class="skel skel-amount"></div>'+skelLines([52,38])+'<div class="skel skel-btn skel-btn-block"></div></article>';
+}
+function admRowsSkel(){
+  var row='<li class="adm-row" aria-hidden="true"><div class="skel-grow">'+skelLines([66,44])+'</div><div class="skel skel-chip" style="margin-bottom:0"></div></li>';
+  return row+row+row;
+}
+function showAdminSkeleton(){
+  if(!BACKEND_READY||state.admin||adminCache.skeleton)return;
+  adminCache.skeleton=true;
+  document.getElementById("tab-adm").setAttribute("aria-busy","true");
+  document.getElementById("adm-balances").innerHTML=skelNote("Carregando saldos e operação…")+
+    admBalanceSkel("Vigilant","Varreduras nos tribunais cobertos")+
+    admBalanceSkel("getByte","Descoberta nacional e situação do veículo");
+  document.getElementById("adm-totals").innerHTML=
+    ["Clientes","Assinaturas ativas","Veículos vigiados","Consultas · 30 dias"].map(function(lbl){
+      return '<div class="stat" aria-hidden="true"><span class="lbl">'+esc(lbl)+'</span><div class="skel skel-stat"></div>'+skelLines([70])+'</div>';
+    }).join("");
+  document.getElementById("adm-queue-chips").innerHTML=
+    '<span class="skel skel-chip" style="margin-bottom:0" aria-hidden="true"></span><span class="skel skel-chip" style="margin-bottom:0" aria-hidden="true"></span>';
+  document.getElementById("adm-queue").innerHTML=admRowsSkel();
+  document.getElementById("adm-payments").innerHTML=admRowsSkel();
+  document.getElementById("adm-sweeps").innerHTML=admRowsSkel();
+}
+function clearAdminSkeleton(){
+  adminCache.skeleton=false;
+  document.getElementById("tab-adm").removeAttribute("aria-busy");
+  if(state.admin)return;
+  ["adm-balances","adm-totals","adm-queue-chips","adm-queue","adm-payments","adm-sweeps"].forEach(function(id){
+    document.getElementById(id).innerHTML="";
+  });
+}
+/* Dashboard com memória curta: dentro de 20s reaproveita sem chamar o
+   back; chamadas simultâneas viram uma só. opts.force (ação que muda
+   dados) ignora a memória e busca de novo. */
+function loadDashboard(opts){
+  opts=opts||{};
+  if(!opts.force&&cacheFresh(dashCache))return Promise.resolve(dashCache.data);
+  if(dashCache.inflight){
+    if(!opts.force)return dashCache.inflight;
+    /* mutação durante uma busca em andamento: espera ela terminar e
+       busca de novo, para não guardar dado de antes da mudança */
+    return dashCache.inflight.catch(function(){}).then(function(){return loadDashboard({force:true})});
+  }
+  dashCache.failed=false;
+  if(BACKEND_READY&&!profileLoaded)showDashboardSkeleton();
+  var p=invokeFn("dashboard",{}).then(function(data){
+    dashCache.inflight=null;
+    if(state.logged)applyDashboard(data);
+    else{dashCache.data=null;dashCache.at=0;endDashboardSkeleton()}
+    return data;
+  },function(err){
+    dashCache.inflight=null;
+    if(!profileLoaded)dashCache.failed=true;
+    throw err;
+  });
+  dashCache.inflight=p;
+  return p;
+}
+/* Troca de aba: memória válida, nada a fazer; vencida, atualiza em
+   segundo plano mantendo os dados atuais na tela (sem esqueleto por
+   cima de dado já carregado). */
+function maybeRefreshDashboard(){
+  if(!BACKEND_READY||!state.logged||dashCache.inflight)return;
+  if(cacheFresh(dashCache))return;
+  if(!profileLoaded){loadDashboard().catch(function(){});return}
+  loadDashboard().catch(function(){dashCache.at=Date.now()});
 }
 var enteringApp=null;
 /* Depois de entrar: plano pendente manda para o contrato; senão fica
@@ -4402,12 +4582,16 @@ function enterApp(user){
   if(user&&user.email)state.userEmail=user.email;
   var meta=(user&&user.user_metadata)||{};
   if(meta.full_name)state.userName=meta.full_name;
+  /* abrindo direto na ADM: saldos e dashboard andam em paralelo; se a
+     conta não for administradora, a busca é ignorada em silêncio */
+  if(BACKEND_READY&&(currentTab==="adm"||pendingRoute==="adm"))loadAdmin({speculative:true});
   enteringApp=loadDashboard().then(function(){
     enteringApp=null;
     navigateAfterLogin();
   }).catch(function(err){
     enteringApp=null;
     /* sessão válida mas carteira falhou: entra mesmo assim e avisa */
+    endDashboardSkeleton();
     renderPlans();renderVehicles();
     navigateAfterLogin();
     toast("Não conseguimos carregar sua carteira agora: "+err.message);
@@ -4418,6 +4602,15 @@ function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;state.admin=null;
   profileLoaded=false;
+  /* sair da conta limpa as memórias curtas e os esqueletos */
+  dashCache.data=null;dashCache.at=0;dashCache.inflight=null;dashCache.failed=false;
+  adminCache.data=null;adminCache.at=0;adminCache.inflight=null;
+  if(adminCache.prefetchTimer){
+    if(window.cancelIdleCallback)cancelIdleCallback(adminCache.prefetchTimer);
+    clearTimeout(adminCache.prefetchTimer);
+    adminCache.prefetchTimer=null;
+  }
+  endDashboardSkeleton();clearAdminSkeleton();
   clearLastRoute();
   try{sessionStorage.removeItem("alerta_demo")}catch(e){}
   stopPlanPix();planPix.paymentId=null;planPix.subscriptionId=null;clearCardFields();
@@ -4593,6 +4786,7 @@ function renderPlateFilters(){
   applyHistoryFilters();
 }
 function applyPainelPlateFilter(){
+  if(dashSkeletonOn())return;
   var sel=plateFilter.painel,visible=0;
   document.querySelectorAll("#painel-updates li").forEach(function(li){
     var show=(sel==="all"||li.dataset.plate===sel);
@@ -4603,6 +4797,7 @@ function applyPainelPlateFilter(){
   if(empty)empty.hidden=visible>0;
 }
 function applyHistoryFilters(){
+  if(dashSkeletonOn())return;
   var sel=plateFilter.history,visible=0,plateVisible=0;
   document.querySelectorAll("#history-list li").forEach(function(li){
     var plateOk=(sel==="all"||li.dataset.plate===sel);
@@ -5549,6 +5744,8 @@ function admPriorityChip(p){
 }
 function renderAdmin(data){
   state.admin=data;
+  adminCache.data=data;adminCache.at=Date.now();adminCache.skeleton=false;
+  document.getElementById("tab-adm").removeAttribute("aria-busy");
   var bal=(data&&data.balances)||{};
   var vig=bal.vigilant||{},gb=bal.getbyte||{};
   document.getElementById("adm-balances").innerHTML=
@@ -5609,28 +5806,66 @@ function adminFetch(method,body){
     throw new Error(friendlyMessage(err&&err.message,"Não conseguimos carregar a área ADM agora."));
   });
 }
-function loadAdmin(){
-  if(!isAdminUser()||state.adminLoading)return;
+/* ADM com a mesma memória curta de 20s e deduplicação. opts.force
+   (botão Atualizar, recarga) busca de novo; opts.speculative anda em
+   paralelo com o dashboard ao abrir direto na ADM e some em silêncio
+   se a conta não for administradora; opts.prefetch aquece o selo de
+   recarga em tempo ocioso, sem bloquear o Painel. */
+function loadAdmin(opts){
+  opts=opts||{};
   if(!BACKEND_READY){
     admSetStatus("","");
     renderAdmin(state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN)));
-    return;
+    return Promise.resolve(state.admin);
   }
+  if(!opts.force&&cacheFresh(adminCache))return Promise.resolve(adminCache.data);
+  if(adminCache.inflight){
+    if(!opts.force)return adminCache.inflight;
+    return adminCache.inflight.catch(function(){}).then(function(){return loadAdmin({force:true})});
+  }
+  if(profileLoaded&&!profileIsAdmin(state.profile))return Promise.resolve(null);
+  if(!profileLoaded&&!opts.speculative){
+    /* ainda confirmando quem entrou: estrutura montando na tela; a busca
+       sai em paralelo (especulativa) ou logo depois do dashboard */
+    showAdminSkeleton();
+    return Promise.resolve(null);
+  }
+  showAdminSkeleton();
   state.adminLoading=true;
-  if(!state.admin){
-    document.getElementById("adm-balances").innerHTML=
-      admBalanceCard("vigilant","Vigilant","Varreduras nos tribunais cobertos","…",{status:"desconhecido",loading:true})+
-      admBalanceCard("getbyte","getByte","Descoberta nacional e situação do veículo","…",{status:"desconhecido",loading:true});
-  }
-  admSetStatus("Carregando saldos e operação…","");
-  adminFetch("GET").then(function(data){
-    state.adminLoading=false;
+  admSetStatus(state.admin?"Carregando saldos e operação…":"","");
+  var p=adminFetch("GET").then(function(data){
+    adminCache.inflight=null;state.adminLoading=false;
+    if(!state.logged)return data;
     admSetStatus("","");
     renderAdmin(data);
-  }).catch(function(err){
-    state.adminLoading=false;
+    return data;
+  },function(err){
+    adminCache.inflight=null;state.adminLoading=false;
+    var silent=(opts.speculative&&!profileIsAdmin(state.profile))||(opts.prefetch&&currentTab!=="adm");
+    if(silent){
+      /* especulativa/prefetch que falhou não vira erro na tela:
+         abrir a ADM tenta de novo */
+      if(currentTab!=="adm")clearAdminSkeleton();
+      return null;
+    }
+    clearAdminSkeleton();
     admSetStatus("Não carregou agora. ",err.message+" Toque em Atualizar para tentar de novo.");
+    return null;
   });
+  adminCache.inflight=p;
+  return p;
+}
+/* Fora da ADM, o prefetch do selo de recarga espera o navegador ficar
+   ocioso — o Painel carrega primeiro, sem disputa de rede. */
+function scheduleAdminPrefetch(){
+  if(!BACKEND_READY||adminCache.prefetchTimer)return;
+  if(cacheFresh(adminCache)||adminCache.inflight)return;
+  var run=function(){
+    adminCache.prefetchTimer=null;
+    if(state.logged&&profileIsAdmin(state.profile)&&currentTab!=="adm")loadAdmin({prefetch:true});
+  };
+  if(window.requestIdleCallback)adminCache.prefetchTimer=requestIdleCallback(run,{timeout:4000});
+  else adminCache.prefetchTimer=setTimeout(run,1500);
 }
 function openRecharge(provider){
   var isVig=provider==="vigilant";
@@ -5677,8 +5912,16 @@ function openRecharge(provider){
       return;
     }
     adminFetch("POST",{action:"register-purchase",provider:provider,credits:credits,amountBrl:amountBrl}).then(function(data){
-      if(data&&(data.balances||data.totals)){renderAdmin(data);done("Recarga registrada. Saldo atualizado.");}
-      else{done("Recarga registrada. Atualizando os saldos…");loadAdmin();}
+      if(data&&(data.balances||data.totals)){
+        /* atualiza os saldos sem apagar resumo/fila/pagamentos/varreduras
+           já carregados, mesmo se a resposta vier só com os saldos */
+        var merged=Object.assign({},state.admin||{},data);
+        if(data.balances&&state.admin&&state.admin.balances)
+          merged.balances=Object.assign({},state.admin.balances,data.balances);
+        renderAdmin(merged);
+        done("Recarga registrada. Saldo atualizado.");
+      }
+      else{done("Recarga registrada. Atualizando os saldos…");loadAdmin({force:true});}
     }).catch(function(err){
       btn.disabled=false;btn.textContent="Salvar recarga";
       hint.classList.add("error");hint.textContent=err.message;
@@ -5691,7 +5934,7 @@ document.getElementById("adm-balances").addEventListener("click",function(e){
 });
 document.getElementById("btn-adm-refresh").addEventListener("click",function(){
   if(!BACKEND_READY){state.admin=null}
-  loadAdmin();
+  loadAdmin({force:true});
   toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
 });
 function enterDemo(tab){
