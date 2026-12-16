@@ -2235,7 +2235,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div class="stat-grid painel-stats">
           <div class="stat"><span class="lbl">Veículos na carteira</span><b id="stat-vehicles">0</b><span id="stat-vehicles-sub">Nenhum plano ativo</span></div>
           <div class="stat"><span class="lbl">Alertas e atualizações</span><b id="stat-alerts">0</b><span id="stat-alerts-sub">Nenhuma atualização ainda</span></div>
-          <div class="stat"><span class="lbl">Última atualização</span><b id="stat-last">—</b><span id="stat-last-sub">Aguardando a primeira verificação</span></div>
+          <div class="stat"><span class="lbl">Vigilância</span><b id="stat-vigilancia">🛡️ Ativa</b><span id="stat-vigilancia-sub">Seus carros estão sendo vigiados nos tribunais de todo o Brasil.</span></div>
           <div class="stat"><span class="lbl">Situação da carteira</span><b id="stat-situation">—</b><span id="stat-situation-sub">Cadastre um carro para vigiar</span></div>
         </div>
 
@@ -2380,7 +2380,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <button class="switch" role="switch" aria-checked="true" aria-label="Alertas por e-mail" data-pref="E-mail" data-pref-key="notify_email" type="button"></button>
           </div>
           <div class="pref-row">
-            <div><b>Resumo de verificação limpa</b><span>Mensagem curta a cada ciclo confirmando que o carro segue limpo nos tribunais.</span></div>
+            <div><b>Resumo de verificação limpa</b><span>Mensagem curta confirmando que o carro segue limpo nos tribunais.</span></div>
             <button class="switch" role="switch" aria-checked="false" aria-label="Resumo de verificação limpa" data-pref="Resumo de verificação limpa" data-pref-key="clean_summary" type="button"></button>
           </div>
         </div>
@@ -2603,7 +2603,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <h2 style="margin:0 0 8px;font-size:20px">Resumo</h2>
             <div class="summary-row"><span>Plano</span><b id="pay-sum-plan">Plus</b></div>
             <div class="summary-row"><span>Carros da carteira monitorados</span><b id="pay-sum-slots">Até 5 veículos</b></div>
-            <div class="summary-row"><span>Verificação nos tribunais</span><b>A cada 2 dias</b></div>
+            <div class="summary-row"><span>Verificação nos tribunais</span><b>Varreduras frequentes</b></div>
             <div class="summary-row"><span>Alertas WhatsApp + e-mail</span><b>Incluso</b></div>
             <div class="summary-row summary-total"><span>Primeira mensalidade (hoje)</span><b id="pay-sum-price">R$ 159,99</b></div>
             <div class="summary-row"><span>Próximas cobranças</span><b>Automáticas, sem fidelidade</b></div>
@@ -3138,7 +3138,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-18";
+const APP_VERSION = "2026-12-16-19";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4461,7 +4461,7 @@ var SHIELD_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria
 function renajudBanner(v){
   if(v.renajud==="removed")return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Bloqueio Renajud retirado 😊 — sem bloqueio:</b> '+(v.renajudDate?'foi ativado em '+esc(v.renajudDate)+' e ':'')+'<b>retirado'+(v.renajudRemovedDate?' em '+esc(v.renajudRemovedDate):"")+'</b>, junto com o arquivamento do caso. O veículo voltou a transferir e licenciar.</span></div>';
   if(v.renajud===true)return '<div class="renajud-banner"><span class="ric"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.2"/></svg></span><div><h4>Bloqueio Renajud ativo — veículo bloqueado no Detran</h4><p>O juiz mandou bloquear o veículo no Detran (Renajud): ele não transfere nem licencia até resolver — sinal de que o caso esquentou.</p><p>Detectado nas movimentações do processo'+(v.renajudDate?' em '+esc(v.renajudDate):'')+': ofício ao Detran para inserção de restrição judicial. <b>Hora de agir: acelere a quitação.</b></p></div></div>';
-  if(v.renajud===false)return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro. Se o juiz mandar bloquear no Detran, o selo RENAJUD acende aqui e nós te avisamos no WhatsApp.'+(v.last&&v.last!=="—"?'<span style="display:block;margin-top:4px;font-size:13px;color:var(--muted)">Verificado em '+esc(v.last)+'</span>':'')+'</span></div>';
+  if(v.renajud===false)return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro. Se o juiz mandar bloquear no Detran, o selo RENAJUD acende aqui e nós te avisamos no WhatsApp.</span></div>';
   return '<div class="renajud-clear">'+SHIELD_SVG+'<span><b>Renajud:</b> Verificando… nas movimentações se há bloqueio judicial no Detran para este carro.</span></div>';
 }
 function vehicleCard(v,idx,compact){
@@ -4490,11 +4490,11 @@ function vehicleCard(v,idx,compact){
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
     '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(v.status==="bad"?"var(--bad)":v.status==="ok"?"var(--ok)":"var(--warn)")+'">'+esc(v.statusText)+"</div></div>"+
-    '<div class="kv"><div class="k">Última atualização</div><div class="v">'+esc(v.last||"—")+'<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Arquivamento do processo":"Vigilância ativa")+"</span></div></div>"+
+    '<div class="kv"><div class="k">Vigilância</div><div class="v">'+(v.closed?"Caso encerrado":"🛡️ Ativa")+'<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Histórico guardado nos alertas":"Vigiando os tribunais de todo o Brasil")+"</span></div></div>"+
     "</div>"+vinculo+actions+"</article>";
 }
 /* Cartão compacto da lista da Carteira: placa, modelo, etapa da procura,
-   última verificação e selos de alerta. Toque abre o detalhe completo. */
+   vigilância e selos de alerta. Toque abre o detalhe completo. */
 function isUrgentMax(v){
   return !v.closed&&((typeof v.level==="number"&&v.level>=5)||v.secret===true||v.segredo===true||v.imminent===true);
 }
@@ -4513,7 +4513,6 @@ function vehicleCompactCard(v){
   var name=v.nickname?v.nickname+" · "+v.model:v.model;
   var next=v.closed?"Caso encerrado — histórico guardado nos alertas"
     :level<0?"Primeira verificação em andamento"
-    :(v.last&&v.last!=="—")?"Última verificação: <b>"+esc(v.last)+"</b>"
     :"Vigilância ativa";
   var seals=stageChip(v);
   if(v.renajud===true)seals+='<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>';
@@ -4527,7 +4526,7 @@ function vehicleCompactCard(v){
     '<span class="vc-chips">'+seals+"</span></button>";
 }
 /* Urgência primeiro: etapa mais grave no topo; empate, quem tem alerta
-   (vínculo a confirmar, Renajud) e depois a próxima verificação mais perto.
+   (vínculo a confirmar, Renajud) e depois a varredura mais perto.
    Encerrado vai para o fim. */
 function parseDateBR(s){
   var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s||""));
@@ -4605,13 +4604,14 @@ function renderPainel(){
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
   document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
-  document.getElementById("stat-last").textContent=ups.length?(ups[0].date||"—"):"—";
-  document.getElementById("stat-last-sub").textContent=ups.length?((ups[0].plate?"Placa "+ups[0].plate+" · ":"")+(ups[0].title||"Atualização registrada")):"Aguardando a primeira verificação";
   var active=vs.filter(function(v){return !v.closed});
   var hottest=active.length?Math.max.apply(null,active.map(function(v){return typeof v.level==="number"?v.level:-1})):-1;
   var sitEl=document.getElementById("stat-situation"),sitSub=document.getElementById("stat-situation-sub");
   var alertBox=document.getElementById("painel-alert");
   var planActive=!!(state.plan&&state.subscription&&["active","past_due","suspended"].indexOf(state.subscription.subscription_status||state.subscription.status)>=0);
+  var vigEl=document.getElementById("stat-vigilancia"),vigSub=document.getElementById("stat-vigilancia-sub");
+  if(!vs.length||!planActive){vigEl.textContent="Pronta para vigiar";vigSub.textContent="Cadastre um carro e a vigia começa.";}
+  else{vigEl.textContent="🛡️ Ativa";vigSub.textContent="Seus carros estão sendo vigiados nos tribunais de todo o Brasil.";}
   if(!vs.length){
     sitEl.textContent="—";sitEl.style.color="";sitSub.textContent="Cadastre um carro para vigiar";
     document.getElementById("painel-sub").textContent=painelSaudacao()+(planActive
