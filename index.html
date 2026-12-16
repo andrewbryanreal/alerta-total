@@ -4030,7 +4030,7 @@ function renderPainel(){
     alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ CASO ENCERRADO</span><h2>Nenhuma procura ativa na sua carteira</h2><p>Os processos acompanhados foram encerrados. Se comprar outro carro financiado, adicione à carteira e a vigilância começa na primeira verificação.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button><button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
   }else{
     document.getElementById("painel-sub").textContent="Procuramos em todo o Brasil: limpo nos tribunais. A varredura se repete em varreduras frequentes e você é avisado no WhatsApp se o oficial se mexer.";
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ FORA DA MIRA POR ENQUANTO</span><h2>Nenhum sinal de procura nos seus carros</h2><p>Procuramos em todo o Brasil e não achamos processo de busca e apreensão contra seus carros — lembrando que movimentação ainda não publicada não aparece e processo em segredo de justiça sai da consulta pública. A vigilância continua até a quitação sair.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button></div></div>';
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ FORA DA MIRA POR ENQUANTO</span><h2>Nenhum sinal de procura nos seus carros</h2><p>Procuramos em todo o Brasil: limpo nos tribunais. Não achamos processo de busca e apreensão contra seus carros — lembrando que movimentação ainda não publicada não aparece e processo em segredo de justiça sai da consulta pública. A vigilância continua até a quitação sair.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button></div></div>';
   }
 }
 function renderVehicles(){
@@ -4591,7 +4591,7 @@ function normalizeVehicle(v){
   if(!v.thermoNote){
     if(v.level<0)v.thermoNote="Primeira verificação em andamento — assim que sair, o termômetro mostra em que pé está a localização deste carro.";
     else if(v.closed)v.thermoNote="Caso encerrado — a procura percorreu até a etapa "+(v.level+1)+" de 5 e terminou. O histórico completo fica guardado nos alertas.";
-    else if(v.level===0)v.thermoNote="<b>Limpo nos tribunais:</b> procuramos em todo o Brasil e não achamos processo de busca e apreensão contra esse carro. A varredura se repete em varreduras frequentes.";
+    else if(v.level===0)v.thermoNote="<b>Procuramos em todo o Brasil: limpo nos tribunais.</b> Não achamos processo de busca e apreensão contra esse carro. A varredura se repete em varreduras frequentes.";
     else if(v.level>=3)v.thermoNote="O oficial <b>já está na procura</b> (etapa "+(v.level+1)+" de 5). <b>Hora de agir: acelere a quitação</b> antes que ele localize o veículo.";
     else v.thermoNote="A procura está na <b>etapa "+(v.level+1)+" de 5</b>. Acelere a quitação e fique de olho nos alertas do WhatsApp.";
   }
@@ -5504,7 +5504,7 @@ function processGridHTML(p){
 }
 function thermoNoteFor(level,closed,renajud){
   if(closed)return "A procura <b>chegou à etapa "+(level+1)+" de 5</b> e o caso foi encerrado. O histórico completo está na linha do tempo abaixo.";
-  if(level===0)return "<b>Limpo nos tribunais:</b> procuramos em todo o Brasil e não achamos processo, mandado nem sinal de procura contra esse carro. O termômetro só sobe se o banco entrar na Justiça e a procura começar.";
+  if(level===0)return "<b>Procuramos em todo o Brasil: limpo nos tribunais.</b> Não achamos processo, mandado nem sinal de procura contra esse carro. O termômetro só sobe se o banco entrar na Justiça e a procura começar.";
   if(level===1)return "O banco <b>entrou com o processo</b>. Ainda não há mandado na rua — é a hora de acelerar a quitação antes que a procura comece.";
   if(level===2)return "O juiz autorizou a busca e o <b>mandado está na mão do oficial</b>. <b>Hora de agir: acelere a quitação</b> antes que ele vá ao endereço.";
   if(level===3)return "O oficial <b>já foi ao endereço e não localizou</b> o veículo, mas continua procurando. <b>Hora de agir: acelere a quitação</b> antes que ele volte e localize o veículo.";
@@ -5541,7 +5541,7 @@ function renderReport(report,meta){
     html=paidBanner()+
       '<div class="card success-hero" style="margin-bottom:16px">'+
       '<div class="big-check"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="#067647" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
-      "<h2>Limpo nos tribunais</h2>"+
+      "<h2>Procuramos em todo o Brasil: limpo nos tribunais</h2>"+
       "<p>Boa notícia: procuramos em todo o Brasil, de norte a sul, e não achamos processo de busca e apreensão contra o titular deste financiamento. É a etapa de hoje — lembrando que movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023), sem processo, não aparece.</p></div>"+
       '<div class="card" style="margin-bottom:16px;padding:8px 22px 22px">'+thermoHTML({level:0,closed:false,renajud:false,thermoNote:thermoNoteFor(0,false,false)})+"</div>"+
       '<div style="margin:0 0 16px"><div class="renajud-clear ok" style="margin-top:0">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro.<span style="display:block;margin-top:4px;font-size:13px;color:var(--muted)">Verificado em '+esc(dateTxt)+'</span></span></div></div>'+
@@ -5643,7 +5643,7 @@ function reportText(){
   lines.push("Cobertura nacional: tribunais estaduais e federais de todo o Brasil, de norte a sul. Busca pelo CPF do titular.");
   lines.push("");
   if(!processes.length){
-    lines.push("Resultado: limpo nos tribunais — procuramos em todo o Brasil e não achamos processo de busca e apreensão.");
+    lines.push("Resultado: procuramos em todo o Brasil: limpo nos tribunais. Não achamos processo de busca e apreensão.");
     lines.push("Termômetro de localização: etapa 1 de 5 (limpo nos tribunais). Sem bloqueio Renajud detectado.");
     lines.push("Lembrando: movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023) não gera registro judicial.");
   }else{
