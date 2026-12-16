@@ -3597,7 +3597,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-29";
+const APP_VERSION = "2026-12-16-30";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5725,7 +5725,7 @@ function vehicleCard(v,idx,compact){
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
     '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(urgencyOf(v).key==="ok"?"var(--ok)":urgencyOf(v).key==="warn"?"var(--warn)":urgencyOf(v).key==="checking"?"var(--muted)":"var(--bad)")+'">'+esc(urgencyOf(v).label)+"</div></div>"+
-    '<div class="kv"><div class="k">Vigilância</div><div class="v">🛡️ Ativa<br><span style="color:var(--muted);font-size:13px">'+(finishedWithFinancingOf(v)?"Busca e apreensão finalizada — pesquisas frequentes procurando um processo novo":v.closed||v.level===0?"Sem processo ativo — vamos continuar monitorando":"Vigiando os tribunais de todo o Brasil")+"</span></div></div>"+
+    '<div class="kv"><div class="k">Vigilância</div><div class="v">🛡️ Ativa<br><span style="color:var(--muted);font-size:13px">Pesquisando novos processos todos os dias. Se houver um novo processo, te avisaremos no WhatsApp.</span></div></div>'+
     "</div>"+vinculo+actions+"</article>";
 }
 /* Cartão compacto da lista da Carteira: placa, modelo, etapa da procura,
