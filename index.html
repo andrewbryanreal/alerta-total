@@ -916,10 +916,26 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .radar-mode button{border:0;background:none;border-radius:12px;padding:12px 8px;font-weight:900;font-size:14.5px;line-height:1.3;color:#c9dcfa;min-height:52px}
 .radar-mode button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .radar-mode-note{margin:-8px 2px 16px;color:#ffd98a;font-size:13.5px;line-height:1.55;font-weight:700}
-.radar-permission{margin:0 0 16px;background:#fff7e0;border:1.5px solid #fedf89;color:#5c3d05;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55;font-weight:700}
+.radar-permission{margin:0 0 16px;background:#fff7e0;border:1.5px solid #fedf89;color:#5c3d05;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55;font-weight:700;scroll-margin-top:84px}
 .radar-permission b{color:#7a4a08}
 .radar-permission-flag{display:block;margin-top:6px}
 .radar-permission[hidden],.radar-permission-flag[hidden]{display:none}
+.radar-diagnostic{margin-top:16px;background:#fff;color:var(--ink);border:1.5px solid #d7e3f5;border-radius:18px;padding:16px 18px;text-align:left;scroll-margin-top:84px}
+.radar-diagnostic[hidden]{display:none}
+.diag-title{display:block;font-size:16.5px;color:var(--brand)}
+.diag-summary{display:block;margin-top:3px;font-size:14.5px;line-height:1.55;color:#344054;font-weight:700}
+.diag-items{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:11px}
+.diag-items li{display:flex;gap:11px;align-items:flex-start}
+.diag-ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:#eef2f8;color:#667085}
+.diag-items li.ok .diag-ic{background:#dcfae6;color:#067647}
+.diag-items li.warn .diag-ic{background:#fef0c7;color:#b54708}
+.diag-items li.bad .diag-ic{background:#fee4e2;color:#b42318}
+.diag-items b{font-size:15px}
+.diag-items .diag-state{font-weight:800}
+.diag-items li.ok .diag-state{color:#067647}
+.diag-items li.warn .diag-state{color:#b54708}
+.diag-items li.bad .diag-state{color:#b42318}
+.diag-fix{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:#344054;background:#fff7e0;border:1px solid #fedf89;border-radius:12px;padding:10px 12px}
 .real-guide{margin-top:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:16px}
 .real-guide .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#f5b301;margin-bottom:4px}
 .real-guide p{margin:0 0 10px;color:#dbe7fb;font-size:14.5px;line-height:1.6}
@@ -929,7 +945,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .wide-row .winfo{flex:1;min-width:0}
 .wide-row b{display:block;font-size:15px}
 .wide-row span{display:block;color:#c9dcfa;font-size:13.5px;line-height:1.5;margin-top:2px}
-.real-state{margin-top:16px;background:#fff7e0;border:1.5px solid #fedf89;color:#5c3d05;border-radius:18px;padding:17px 18px;font-size:15px;line-height:1.6;text-align:left}
+.real-state{margin-top:16px;background:#fff7e0;border:1.5px solid #fedf89;color:#5c3d05;border-radius:18px;padding:17px 18px;font-size:15px;line-height:1.6;text-align:left;scroll-margin-top:84px}
 .real-state h3{margin:0 0 8px;font-size:17.5px;color:#7a4a08}
 .real-state p{margin:0 0 10px}
 .real-state p:last-child{margin-bottom:0}
@@ -2003,6 +2019,8 @@ img,svg{max-width:100%}
               <span id="radar-status-sub">Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.</span>
             </div>
 
+            <div class="radar-diagnostic" id="radar-diagnostic" role="status" aria-live="polite" hidden></div>
+
             <div class="real-state" id="real-state" hidden></div>
 
             <div class="signal-box" id="signal-box">
@@ -2304,6 +2322,59 @@ img,svg{max-width:100%}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* Tela certa já no primeiro desenho (antes do programa principal carregar):
+   lê o endereço #/tela e a pista de sessão salva, para atualizar a página
+   sem piscar a home. O roteador principal confirma tudo em seguida. */
+(function(){
+  try{
+    var h=window.location.hash||"";
+    var route=h.indexOf("#/")===0?h.slice(2).split(/[/?&#]/)[0].toLowerCase():null;
+    var tabs={painel:"painel",carteira:"garagem",alertas:"alertas",radar:"radar",planos:"planos",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+    var hint=false;
+    try{hint=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
+    if(!hint){
+      try{
+        for(var i=0;i<localStorage.length;i++){
+          var k=localStorage.key(i);
+          if(k&&/^sb-.*-auth-token$/.test(k)&&(localStorage.getItem(k)||"").indexOf("access_token")>=0){hint=true;break}
+        }
+      }catch(e){}
+    }
+    var view="landing",tab=null;
+    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route]}
+    else if(route==="entrar"||route==="cadastro"){view=hint?"app":"login";tab=hint?"painel":null}
+    else if(route==="consulta")view="consulta";
+    else if(route==="privacidade"||route==="termos")view="legal";
+    else if(hint&&!/access_token=|code=/.test(h)){
+      var last=null;
+      try{last=sessionStorage.getItem("alerta_last_route")}catch(e){}
+      view="app";tab=(!route&&last&&tabs[last])?tabs[last]:"painel";
+    }
+    ["landing","login","app","consulta","legal"].forEach(function(v){
+      var el=document.getElementById("view-"+v);
+      if(el)el.classList.toggle("active",v===view);
+    });
+    if(tab){
+      document.querySelectorAll(".app-tab").forEach(function(s){
+        s.classList.toggle("active",s.id==="tab-"+tab);
+      });
+    }
+    if(view==="login"&&route==="cadastro"){
+      document.getElementById("form-login").hidden=true;
+      document.getElementById("form-cadastro").hidden=false;
+      document.getElementById("tab-entrar").setAttribute("aria-current","false");
+      document.getElementById("tab-cadastro").setAttribute("aria-current","true");
+    }
+    if(view==="legal"){
+      var termos=route==="termos";
+      document.getElementById("legal-privacidade").hidden=termos;
+      document.getElementById("legal-termos").hidden=!termos;
+      document.getElementById("legal-title").textContent=termos?"Termos de uso":"Política de privacidade";
+    }
+  }catch(e){}
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (function(){
@@ -2321,12 +2392,25 @@ if(BACKEND_READY && window.supabase && window.supabase.createClient){
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 }
 var ACTIVATION_MSG = "O serviço está em ativação e esta função abre em instantes. Tente de novo daqui a pouco.";
+/* Mensagem para a pessoa: sempre português simples. Nome técnico de erro
+   fica só no console, nunca na tela. */
+function friendlyMessage(msg,fallback){
+  msg=String(msg||"").trim();
+  if(!msg)return fallback||"Algo deu errado. Tente de novo.";
+  if(/failed to fetch|network|timeout|timed out/i.test(msg))
+    return "Sem conexão agora. Confira sua internet e tente de novo.";
+  if(/\b\w*Error\b|\bException\b|\bJWT\b|\bfetch\b|\bundefined\b|\bnull\b|status code|HTTP \d|invalid|expired|unauthorized|forbidden|not found|bad request|internal server/i.test(msg)){
+    if(window.console&&console.warn)console.warn("[alerta] detalhe técnico do erro:",msg);
+    return fallback||"Algo deu errado. Tente de novo.";
+  }
+  return msg;
+}
 function backendError(err,fallback){
   if(!BACKEND_READY||!sb)return ACTIVATION_MSG;
   var msg="";
   if(err){
     if(err.context && typeof err.context.json==="function"){
-      return err.context.json().then(function(b){return (b&&b.error)||fallback||"Algo deu errado. Tente de novo."},function(){return fallback||"Algo deu errado. Tente de novo."});
+      return err.context.json().then(function(b){return friendlyMessage(b&&b.error,fallback)},function(){return fallback||"Algo deu errado. Tente de novo."});
     }
     msg=err.message||String(err);
   }
@@ -2336,7 +2420,7 @@ function backendError(err,fallback){
   if(/password should be/i.test(msg))return "A senha precisa de pelo menos 6 caracteres.";
   if(/token has expired|invalid.*otp|otp.*invalid/i.test(msg))return "Código inválido ou expirado. Confira o código do e-mail ou peça um novo.";
   if(/failed to fetch|network/i.test(msg))return "Sem conexão agora. Confira sua internet e tente de novo.";
-  return msg||fallback||"Algo deu errado. Tente de novo.";
+  return friendlyMessage(msg,fallback);
 }
 /* Chama uma Edge Function; resolve com os dados ou rejeita com Error(mensagem amigável). */
 function invokeFn(name,body){
@@ -2345,7 +2429,7 @@ function invokeFn(name,body){
     if(res.error){
       return Promise.resolve(backendError(res.error)).then(function(m){throw new Error(m)});
     }
-    if(res.data&&res.data.error)throw new Error(res.data.error);
+    if(res.data&&res.data.error)throw new Error(friendlyMessage(res.data.error));
     return res.data;
   },function(err){
     return Promise.resolve(backendError(err)).then(function(m){throw new Error(m)});
@@ -2400,43 +2484,285 @@ var toastEl=document.getElementById("toast"),toastT=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},3800)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
-/* ---------- navegação entre telas ---------- */
+/* ---------- navegação entre telas (roteamento por hash) ----------
+   Cada tela tem um endereço estável (#/inicio, #/entrar, #/painel,
+   #/carteira, #/alertas, #/planos, #/radar, #/adm...): atualizar a
+   página mantém a pessoa onde ela está e voltar/avançar funcionam.
+   Logado não vê a home (página de venda): cai no Painel ou na tela
+   do endereço. Sem login, tela do app pede entrar e, depois do
+   login, volta para a tela pedida. O código de acesso da consulta
+   avulsa nunca vai para o endereço. */
+var ROUTES={
+  inicio:{view:"landing"},
+  entrar:{view:"login",auth:"entrar"},
+  cadastro:{view:"login",auth:"cadastro"},
+  consulta:{view:"consulta"},
+  privacidade:{view:"legal",legal:"privacidade"},
+  termos:{view:"legal",legal:"termos"},
+  painel:{view:"app",tab:"painel"},
+  carteira:{view:"app",tab:"garagem"},
+  alertas:{view:"app",tab:"alertas"},
+  radar:{view:"app",tab:"radar"},
+  planos:{view:"app",tab:"planos"},
+  contrato:{view:"app",tab:"contrato"},
+  pagamento:{view:"app",tab:"pagamento"},
+  sucesso:{view:"app",tab:"sucesso"},
+  adm:{view:"app",tab:"adm"}
+};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",alertas:"alertas",radar:"radar",planos:"planos",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
-function showView(name){
-  if(name==="app"&&!state.logged){
-    name="login";
-    toast("Entre na sua conta para ver sua carteira.");
+var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
+var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
+var hashSyncQueued=false,hashSyncReplace=false;
+
+function routeFromHash(){
+  var h=window.location.hash||"";
+  if(h.indexOf("#/")!==0)return null;
+  var r=h.slice(2).split(/[/?&#]/)[0].toLowerCase();
+  return ROUTES[r]?r:"__unknown__";
+}
+function isAuthReturnHash(){
+  return /access_token=|code=|type=recovery/.test(window.location.hash||"")||/[?&]code=/.test(window.location.search||"");
+}
+/* Pista rápida de sessão salva, só para escolher a primeira tela sem
+   piscar a home; quem confirma o login de verdade é a sessão abaixo. */
+function hasSessionHint(){
+  try{
+    if(!BACKEND_READY&&sessionStorage.getItem("alerta_demo")==="1")return true;
+  }catch(e){}
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&/^sb-.*-auth-token$/.test(k)&&(localStorage.getItem(k)||"").indexOf("access_token")>=0)return true;
+    }
+  }catch(e){}
+  return false;
+}
+function currentRoute(){
+  if(currentView==="app")return TAB_ROUTE[currentTab]||"painel";
+  if(currentView==="login")return currentAuth==="cadastro"?"cadastro":"entrar";
+  if(currentView==="legal")return currentLegal;
+  if(currentView==="consulta")return "consulta";
+  return "inicio";
+}
+function setPendingRoute(route){
+  pendingRoute=(route&&ROUTES[route]&&ROUTES[route].view==="app")?route:null;
+  try{
+    if(pendingRoute)sessionStorage.setItem("alerta_pending_route",pendingRoute);
+    else sessionStorage.removeItem("alerta_pending_route");
+  }catch(e){}
+}
+function clearPendingRoute(){setPendingRoute(null)}
+function restorePendingRoute(){
+  if(pendingRoute)return;
+  var route=null;
+  try{route=sessionStorage.getItem("alerta_pending_route")}catch(e){}
+  if(route&&ROUTES[route]&&ROUTES[route].view==="app")pendingRoute=route;
+}
+/* Última tela do app aberta nesta aba. O endereço #/tela manda quando
+   ele vem; mas há navegadores/webviews que ao atualizar a página
+   descartam o fragmento do endereço — aí é esta memória que mantém a
+   pessoa onde ela estava (ex.: Radar), em vez de cair no Painel.
+   Guarda só o nome da tela; código de acesso nunca entra aqui. */
+function rememberRoute(route){
+  try{
+    if(route&&ROUTES[route]&&ROUTES[route].view==="app")
+      sessionStorage.setItem("alerta_last_route",route);
+  }catch(e){}
+}
+function readLastRoute(){
+  var route=null;
+  try{route=sessionStorage.getItem("alerta_last_route")}catch(e){}
+  return (route&&ROUTES[route]&&ROUTES[route].view==="app")?route:null;
+}
+function clearLastRoute(){
+  try{sessionStorage.removeItem("alerta_last_route")}catch(e){}
+}
+/* Escreve o endereço da tela atual uma vez por toque (showView+showTab
+   juntos viram um passo só no histórico). */
+function syncHash(replace){
+  if(replace)hashSyncReplace=true;
+  if(hashSyncQueued)return;
+  hashSyncQueued=true;
+  Promise.resolve().then(function(){
+    hashSyncQueued=false;
+    var rep=hashSyncReplace;hashSyncReplace=false;
+    /* enquanto pede login, o endereço continua sendo a tela pedida */
+    if(pendingRoute&&currentView==="login")return;
+    /* não apaga o retorno do login com Google antes de confirmar */
+    if(!authBootDone&&isAuthReturnHash())return;
+    var target="#/"+currentRoute();
+    if(window.location.hash===target)return;
+    if(rep){
+      try{history.replaceState(null,"",target);return}catch(e){}
+    }
+    window.location.hash=target;
+  });
+}
+function dispatchScreen(){
+  try{
+    document.dispatchEvent(new CustomEvent("alerta:screen",{detail:{view:currentView,tab:currentTab}}));
+  }catch(e){}
+}
+function requireLogin(route,silent){
+  setPendingRoute(route);
+  showView("login");
+  if(!silent)toast("Entre na sua conta para ver sua carteira.");
+}
+function showView(name,opts){
+  opts=opts||{};
+  if(name==="landing"&&state.logged){showView("app",opts);showTab("painel",opts);return}
+  if(name==="login"&&state.logged){
+    showView("app",opts);
+    showTab(pendingRoute?ROUTES[pendingRoute].tab:"painel",opts);
+    return;
   }
+  if(name==="app"&&!state.logged&&authBootDone){
+    requireLogin(TAB_ROUTE[currentTab]||"painel");
+    return;
+  }
+  currentView=name;
   ["landing","login","app","consulta","legal"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
   if(name!=="consulta"&&name!=="legal")lastView=name;
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="app")rememberRoute(TAB_ROUTE[currentTab]);
+  if(name==="landing"&&!opts.keepPending)clearPendingRoute();
+  window.scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
+  syncHash(opts.replace);
+  dispatchScreen();
 }
-function showTab(tab){
-  if(tab==="adm"&&BACKEND_READY&&!(state.profile&&state.profile.is_admin)){
+function showTab(tab,opts){
+  opts=opts||{};
+  if(!document.getElementById("tab-"+tab))tab="painel";
+  if(tab==="adm"&&BACKEND_READY&&profileLoaded&&!(state.profile&&state.profile.is_admin)){
     toast("Área ADM só para o administrador.");
     tab="painel";
+    opts={replace:true,instant:opts.instant};
+  }
+  currentTab=tab;
+  if(!state.logged&&authBootDone&&currentView!=="app"){
+    /* tela do app pedida sem login: guarda para voltar depois de entrar */
+    setPendingRoute(TAB_ROUTE[tab]);
+    return;
   }
   document.querySelectorAll(".app-tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+tab)});
   document.querySelectorAll("[data-tab]").forEach(function(b){
     if(b.closest(".side-nav")||b.closest(".bottom-nav"))b.setAttribute("aria-current",b.dataset.tab===tab?"true":"false");
   });
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(currentView==="app")rememberRoute(TAB_ROUTE[tab]);
+  window.scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
+  syncHash(opts.replace);
   if(tab==="adm")loadAdmin();
+  dispatchScreen();
 }
+function applyRoute(route,opts){
+  opts=opts||{};
+  if(!route||route==="__unknown__")route="inicio";
+  var def=ROUTES[route];
+  if(def.view==="app"){
+    if(state.logged||!authBootDone){
+      /* sem pista de sessão, mostra entrar enquanto confirma a sessão */
+      if(!state.logged&&!hasSessionHint()&&opts.initial){requireLogin(route,true);return}
+      showView("app",opts);showTab(def.tab,opts);return;
+    }
+    requireLogin(route);
+    return;
+  }
+  if(def.view==="landing"){
+    if(state.logged){
+      showView("app",{replace:true,instant:opts.instant});
+      showTab("painel",{replace:true,instant:opts.instant});
+      return;
+    }
+    showView("landing",opts);
+    return;
+  }
+  if(def.view==="login"){
+    if(state.logged){
+      showView("app",{replace:true,instant:opts.instant});
+      showTab("painel",{replace:true,instant:opts.instant});
+      return;
+    }
+    setAuthTab(def.auth);
+    showView("login",opts);
+    return;
+  }
+  if(def.view==="legal")setLegal(def.legal);
+  showView(def.view,opts);
+}
+function applyInitialRoute(){
+  bootRoute=routeFromHash();
+  if(isAuthReturnHash()){currentView="landing";return}
+  if(!bootRoute){
+    if(state.logged||hasSessionHint()){
+      /* Logado (ou sessão salva) sem tela no endereço: volta para a
+         última tela do app desta aba — atualizar a página mantém a
+         pessoa onde ela estava mesmo se o navegador descartar o
+         #/tela ao recarregar. Sem última tela (aba nova), Painel. */
+      var destRoute=pendingRoute||readLastRoute();
+      if(destRoute)clearPendingRoute();
+      showView("app",{replace:true,instant:true});
+      showTab(destRoute?ROUTES[destRoute].tab:"painel",{replace:true,instant:true});
+      return;
+    }
+    if(pendingRoute){
+      /* estava pedindo login para uma tela do app: continua pedindo */
+      requireLogin(pendingRoute,true);
+      return;
+    }
+    /* home sem escrever o endereço: preserva âncora tipo #planos */
+    currentView="landing";
+    return;
+  }
+  if(bootRoute==="__unknown__"){
+    applyRoute("inicio",{replace:true,instant:true});
+    return;
+  }
+  applyRoute(bootRoute,{initial:true,instant:true,replace:true});
+}
+window.addEventListener("hashchange",function(){
+  if(isAuthReturnHash())return;
+  var route=routeFromHash();
+  if(!route){
+    var h=window.location.hash||"";
+    if(h===""||h==="#"){applyRoute("inicio");return}
+    /* âncora de seção da home (#planos, #duvidas...), não é tela */
+    if(currentView!=="landing"){
+      if(state.logged){applyRoute("inicio");return}
+      showView("landing",{keepPending:true});
+      var el=document.getElementById(h.slice(1));
+      if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth"})},80);
+    }
+    return;
+  }
+  if(route==="__unknown__"){applyRoute("inicio",{replace:true});return}
+  if(route===currentRoute()&&!(pendingRoute&&currentView==="login"))return;
+  applyRoute(route);
+});
 document.addEventListener("click",function(e){
   var nav=e.target.closest("[data-nav]");
   if(nav){
     e.preventDefault();
     if(nav.dataset.nav==="login"&&state.logged){showView("app");showTab("painel");return}
+    if(nav.dataset.nav==="landing"&&state.logged&&nav.dataset.scrollAfter==="planos"){
+      showView("app");showTab("planos");return;
+    }
     if(nav.dataset.auth)setAuthTab(nav.dataset.auth);
     if(nav.dataset.legal)setLegal(nav.dataset.legal);
     showView(nav.dataset.nav);
-    if(nav.dataset.scrollAfter){
+    if(nav.dataset.scrollAfter&&!state.logged){
       setTimeout(function(){var el=document.getElementById(nav.dataset.scrollAfter);if(el)el.scrollIntoView({behavior:"smooth"})},80);
     }
     return;
+  }
+  var anchor=e.target.closest('a[href^="#"]');
+  if(anchor){
+    var href=anchor.getAttribute("href")||"";
+    if(href.length>1&&href.indexOf("#/")!==0){
+      var target=document.getElementById(href.slice(1));
+      if(target){e.preventDefault();target.scrollIntoView({behavior:"smooth"});return}
+    }
   }
   var sc=e.target.closest("[data-scroll]");
   if(sc){var el2=document.getElementById(sc.dataset.scroll);if(el2)el2.scrollIntoView({behavior:"smooth"});return}
@@ -2449,12 +2775,14 @@ document.addEventListener("click",function(e){
 /* ---------- privacidade / termos ---------- */
 function setLegal(which){
   var priv=which!=="termos";
+  currentLegal=priv?"privacidade":"termos";
   document.getElementById("legal-privacidade").hidden=!priv;
   document.getElementById("legal-termos").hidden=priv;
   document.getElementById("legal-title").textContent=priv?"Política de privacidade":"Termos de uso";
   document.querySelectorAll("[data-legal-tab]").forEach(function(b){
     b.setAttribute("aria-pressed",b.dataset.legalTab===which?"true":"false");
   });
+  if(currentView==="legal")syncHash();
 }
 document.querySelectorAll("[data-legal-tab]").forEach(function(b){
   b.addEventListener("click",function(){setLegal(b.dataset.legalTab)});
@@ -2613,7 +2941,7 @@ function choosePlan(id){
   }
   openContract();
 }
-function openContract(){
+function fillContractSummary(){
   var p=state.pendingPlan||state.plan||PLANS.essencial;
   document.getElementById("clause-plan").textContent=p.name;
   document.getElementById("clause-slots").textContent=p.slots+(p.slots===1?" veículo":" veículos");
@@ -2626,12 +2954,15 @@ function openContract(){
     warn.textContent="Atenção: sua carteira tem "+state.vehicles.length+" carros e o plano "+p.name+" cobre "+p.slots+". Ao ativar, os carros acima do limite saem da vigilância — remova carros da carteira ou escolha um plano maior.";
     warn.classList.add("show");
   }else{warn.classList.remove("show");warn.textContent=""}
+}
+function openContract(opts){
+  fillContractSummary();
   document.getElementById("accept-check").checked=false;
   document.getElementById("sign-name").value="";
   var hint=document.getElementById("sign-hint");
   hint.classList.remove("error");
   hint.textContent="A assinatura digital vale como aceite do contrato, com data e hora registradas.";
-  showView("app");showTab("contrato");
+  showView("app",opts);showTab("contrato",opts);
 }
 document.getElementById("btn-sign").addEventListener("click",function(){
   var p=state.pendingPlan||state.plan||PLANS.essencial;
@@ -2688,12 +3019,17 @@ function resetPlanPay(mode){
   document.getElementById("pay-error").classList.remove("show");
   clearCardFields();
 }
-function openPayment(plan,mode){
+function fillPaySummary(plan){
   var p=plan||state.pendingPlan||state.plan||PLANS.essencial;
-  resetPlanPay(mode);
   document.getElementById("pay-sum-plan").textContent=p.name;
   document.getElementById("pay-sum-slots").textContent=p.slots===1?"1 veículo":"Até "+p.slots+" veículos";
   document.getElementById("pay-sum-price").textContent="R$ "+p.price;
+  return p;
+}
+function openPayment(plan,mode){
+  var p=plan||state.pendingPlan||state.plan||PLANS.essencial;
+  resetPlanPay(mode);
+  fillPaySummary(p);
   if(mode==="change"){
     document.getElementById("pay-title").textContent="Trocar forma de pagamento";
     document.getElementById("pay-subtitle").textContent="Escolha como a mensalidade do plano "+p.name+" passa a ser cobrada. A vigilância continua sem interrupção durante a troca.";
@@ -3628,10 +3964,12 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
 /* ---------- login / cadastro ---------- */
 function setAuthTab(which){
   var login=which==="entrar";
+  currentAuth=login?"entrar":"cadastro";
   document.getElementById("tab-entrar").setAttribute("aria-current",login?"true":"false");
   document.getElementById("tab-cadastro").setAttribute("aria-current",login?"false":"true");
   document.getElementById("form-login").hidden=!login;
   document.getElementById("form-cadastro").hidden=login;
+  if(currentView==="login")syncHash();
 }
 document.getElementById("tab-entrar").addEventListener("click",function(){setAuthTab("entrar")});
 document.getElementById("tab-cadastro").addEventListener("click",function(){setAuthTab("cadastro")});
@@ -3670,10 +4008,19 @@ function applyDashboard(data){
       sw.setAttribute("aria-checked",state.profile[key]?"true":"false");
     }
   });
+  profileLoaded=true;
   renderPlans();renderVehicles();
   updateAdminVisibility();
   if(state.profile&&state.profile.is_admin)loadAdmin();
   if(typeof updateTopLogin==="function")updateTopLogin();
+  /* atualizou direto numa tela de fluxo: resumo com o plano certo */
+  if(currentView==="app"&&currentTab==="contrato")fillContractSummary();
+  if(currentView==="app"&&currentTab==="pagamento"&&!planPix.paymentId&&!planPix.cardPending)fillPaySummary();
+  /* atualizou em #/adm sem ser administrador: volta ao Painel */
+  if(currentView==="app"&&currentTab==="adm"&&BACKEND_READY&&!(state.profile&&state.profile.is_admin)){
+    toast("Área ADM só para o administrador.");
+    showTab("painel",{replace:true});
+  }
 }
 function loadDashboard(){
   return invokeFn("dashboard",{}).then(function(data){
@@ -3682,6 +4029,28 @@ function loadDashboard(){
   });
 }
 var enteringApp=null;
+/* Depois de entrar: plano pendente manda para o contrato; senão fica
+   na tela do app já aberta, volta para a tela pedida antes do login,
+   ou cai no Painel. Nunca volta para a home logado. Consulta avulsa
+   e termos/privacidade abertos não são interrompidos. */
+function navigateAfterLogin(){
+  if(state.pendingPlan){clearPendingRoute();openContract({replace:true});return}
+  if(currentView==="app"){clearPendingRoute();syncHash(true);return}
+  if(currentView==="consulta"||currentView==="legal"){clearPendingRoute();syncHash(true);return}
+  if(pendingRoute&&ROUTES[pendingRoute]){
+    var tab=ROUTES[pendingRoute].tab;
+    clearPendingRoute();
+    showView("app",{replace:true});showTab(tab,{replace:true});
+    return;
+  }
+  var last=readLastRoute();
+  if(last){
+    /* sessão restaurada depois do carregamento: fica na última tela */
+    showView("app",{replace:true});showTab(ROUTES[last].tab,{replace:true});
+    return;
+  }
+  showView("app",{replace:true});showTab("painel",{replace:true});
+}
 function enterApp(user){
   if(enteringApp)return enteringApp;
   state.logged=true;
@@ -3691,21 +4060,22 @@ function enterApp(user){
   if(meta.full_name)state.userName=meta.full_name;
   enteringApp=loadDashboard().then(function(){
     enteringApp=null;
-    if(state.pendingPlan){openContract();return}
-    showView("app");showTab("painel");
+    navigateAfterLogin();
   }).catch(function(err){
     enteringApp=null;
-    /* sessão válida mas dashboard falhou: entra mesmo assim e avisa */
+    /* sessão válida mas carteira falhou: entra mesmo assim e avisa */
     renderPlans();renderVehicles();
-    if(state.pendingPlan){openContract()}
-    else{showView("app");showTab("painel")}
-    toast("Você entrou, mas não conseguimos carregar sua carteira agora: "+err.message);
+    navigateAfterLogin();
+    toast("Não conseguimos carregar sua carteira agora: "+err.message);
   });
   return enteringApp;
 }
 function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;state.admin=null;
+  profileLoaded=false;
+  clearLastRoute();
+  try{sessionStorage.removeItem("alerta_demo")}catch(e){}
   stopPlanPix();planPix.paymentId=null;planPix.subscriptionId=null;clearCardFields();
   renderPlans();renderVehicles();updateAdminVisibility();
 }
@@ -3947,7 +4317,7 @@ function setConsultStep(n){
     document.getElementById("consult-step-"+i).hidden=i!==n;
     document.getElementById("dot-"+i).classList.toggle("on",i<=n);
   });
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(currentView==="consulta")window.scrollTo({top:0,behavior:"smooth"});
 }
 function upsellChecked(){return document.getElementById("consult-upsell-check").checked}
 function syncUpsellUI(){
@@ -4600,48 +4970,84 @@ function restoreConsult(){
   consultPay.qrCode=data.qr_code||"";
   consultPay.qrBase64=data.qr_code_base64||"";
   consultPay.expiresAt=data.expires_at?new Date(data.expires_at).getTime():null;
+  /* Só abre a consulta sozinha se a pessoa está na home, em entrar ou
+     já na consulta. Se atualizou numa tela do app (ex.: #/radar), fica
+     onde está e o relatório espera na tela da consulta. */
+  function canOpenConsult(){
+    return currentView==="landing"||currentView==="login"||currentView==="consulta";
+  }
   invokeFn("check-payment",{payment_id:consultPay.paymentId}).then(function(res){
     if(res.status==="approved"){
       consultPay.approved=true;
       return fetchConsultation().then(function(done){
-        if(done){showView("consulta")}
+        if(done){if(canOpenConsult())showView("consulta",{replace:true})}
         else{
-          showView("consulta");fillConsultPixUI();setConsultStep(2);
+          if(canOpenConsult())showView("consulta",{replace:true});
+          fillConsultPixUI();setConsultStep(2);
           consultWaiting('<span class="spinner"></span> Pagamento confirmado · varredura em andamento…');
           consultPay.pollInt=setInterval(pollConsult,4000);
         }
       });
     }
     if(consultPay.expiresAt&&consultPay.expiresAt>Date.now()){
-      showView("consulta");fillConsultPixUI();setConsultStep(2);
+      if(canOpenConsult())showView("consulta",{replace:true});
+      fillConsultPixUI();setConsultStep(2);
       consultWaiting('<span class="spinner"></span> Aguardando o pagamento…');
       startConsultTimer();
       consultPay.pollInt=setInterval(pollConsult,4000);
     }else{
       clearConsultPay();
     }
-  }).catch(function(){/* mantém na landing */});
+  }).catch(function(){/* mantém a tela atual */});
 }
-var authBootDone=false;
+function handleNoSession(oauthReturn){
+  if(oauthReturn){
+    /* retorno do login com Google sem sessão: limpa o endereço e
+       mostra a home */
+    clearPendingRoute();
+    showView("landing",{replace:true});
+    return;
+  }
+  if(currentView==="app"){
+    if(bootRoute&&ROUTES[bootRoute]&&ROUTES[bootRoute].view==="app"){
+      requireLogin(bootRoute);
+    }else if(bootRoute==="entrar"||bootRoute==="cadastro"){
+      setAuthTab(ROUTES[bootRoute].auth);
+      showView("login",{replace:true});
+    }else{
+      requireLogin(TAB_ROUTE[currentTab]||"painel");
+    }
+    return;
+  }
+  if(currentView==="login"&&pendingRoute)
+    toast("Entre na sua conta para ver sua carteira.");
+}
 function initAuth(){
   restorePendingPlan();
-  if(!BACKEND_READY||!sb)return;
-  var oauthReturn=/access_token=|code=/.test(window.location.hash||"")||/[?&]code=/.test(window.location.search||"");
+  restorePendingRoute();
+  if(!BACKEND_READY||!sb){
+    authBootDone=true;
+    if(currentView==="app"&&!state.logged)
+      requireLogin(TAB_ROUTE[currentTab]||"painel");
+    return;
+  }
+  var oauthReturn=isAuthReturnHash();
   sb.auth.getSession().then(function(res){
     var session=res.data&&res.data.session;
+    authBootDone=true;
     if(session&&session.user){
       state.logged=true;state.user=session.user;state.userEmail=session.user.email||"";
       var meta=session.user.user_metadata||{};
       if(meta.full_name)state.userName=meta.full_name;
       updateTopLogin();
-      if(oauthReturn||state.pendingPlan){
-        enterApp(session.user);
-      }else{
-        loadDashboard().catch(function(){});
-      }
+      enterApp(session.user);
+    }else{
+      handleNoSession(oauthReturn);
     }
+  }).catch(function(){
     authBootDone=true;
-  }).catch(function(){authBootDone=true});
+    if(!state.logged)handleNoSession(oauthReturn);
+  });
   sb.auth.onAuthStateChange(function(event,session){
     if(event==="SIGNED_IN"&&session&&session.user){
       if(state.logged&&state.user&&state.user.id===session.user.id)return;
@@ -4649,9 +5055,11 @@ function initAuth(){
       updateTopLogin();
       if(authBootDone)enterApp(session.user);
     }
-    if(event==="SIGNED_OUT"){
+    if(event==="SIGNED_OUT"&&authBootDone){
       if(state.logged)clearSessionUI();
+      clearPendingRoute();clearLastRoute();
       updateTopLogin();
+      if(currentView==="app")showView("landing",{replace:true});
     }
   });
 }
@@ -4804,9 +5212,11 @@ function adminFetch(method,body){
     });
   }).then(function(r){
     return r.json().catch(function(){return{}}).then(function(data){
-      if(!r.ok)throw new Error((data&&data.error)||"Não conseguimos carregar a área ADM agora.");
+      if(!r.ok)throw new Error(friendlyMessage(data&&data.error,"Não conseguimos carregar a área ADM agora."));
       return data;
     });
+  }).catch(function(err){
+    throw new Error(friendlyMessage(err&&err.message,"Não conseguimos carregar a área ADM agora."));
   });
 }
 function loadAdmin(){
@@ -4887,22 +5297,33 @@ document.getElementById("btn-adm-refresh").addEventListener("click",function(){
   loadAdmin();
   toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
 });
-document.getElementById("btn-demo-adm").addEventListener("click",function(){
+function enterDemo(tab){
   state.logged=true;state.userName="Andrew (demonstração)";
+  try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
   document.getElementById("user-name").textContent=state.userName;
   document.getElementById("user-initials").textContent="A";
   document.getElementById("greeting").textContent="Olá, Andrew";
   updateAdminVisibility();
-  showView("app");showTab("adm");
-});
-document.getElementById("btn-demo-radar").addEventListener("click",function(){
+  clearPendingRoute();
+  showView("app");showTab(tab);
+}
+document.getElementById("btn-demo-adm").addEventListener("click",function(){enterDemo("adm")});
+document.getElementById("btn-demo-radar").addEventListener("click",function(){enterDemo("radar")});
+/* Sem o serviço ligado (demonstração do desenho), atualizar a página
+   também fica na tela: a entrada de demonstração dura a aba aberta. */
+function restoreDemoSession(){
+  if(BACKEND_READY)return;
+  var demo=false;
+  try{demo=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
+  if(!demo)return;
   state.logged=true;state.userName="Andrew (demonstração)";
   document.getElementById("user-name").textContent=state.userName;
   document.getElementById("user-initials").textContent="A";
   document.getElementById("greeting").textContent="Olá, Andrew";
-  updateAdminVisibility();
-  showView("app");showTab("radar");
-});
+}
+restoreDemoSession();
+restorePendingRoute();
+applyInitialRoute();
 updateAdminVisibility();
 if(!BACKEND_READY)renderAdmin(JSON.parse(JSON.stringify(DEMO_ADMIN)));
 
@@ -5109,9 +5530,12 @@ restoreConsult();
   var CHR_FINDMY="4f860003-943b-49ef-bed4-2f730304427a";
   var SVC_FMDN="15190001-12f4-c226-88ed-2ac5579f2a85",CHR_FMDN="8e0c0001-1d68-fb92-bf61-48377421680e";
   var SOUND_SERVICES=[SVC_AIRTAG,0xFD44,SVC_FMDN,0x1802,0xFEAA,0xFCB2,0xFFE0];
-  var real={scan:null,scanning:false,wide:false,tags:{},selected:null,startedAt:0,lastEventAt:0,
+  var real={scan:null,scanning:false,starting:false,gen:0,wide:false,tags:{},selected:null,startedAt:0,lastEventAt:0,
             tick:null,checklist:false,busy:false,itagChar:null,itagDevice:null,
             removedKey:null,removedConfirmed:false,stateKind:null};
+  /* diagnóstico pré-varredura guardado: avail=true/false/null (Bluetooth
+     disponível para o navegador), perm=granted/prompt/denied/unknown/null */
+  var diag={avail:null,perm:null,checked:false};
   var BEEPABLE={airtag:1,findmy:1,airpods:1,fmdn:1,dult:1,itag:1};
   var SHORT_LABEL={airtag:"AirTag",findmy:"Find My",airpods:"AirPods",smarttag:"SmartTag",tile:"Tile",
                    fmdn:"Tag Google",dult:"Tag DULT",chipolo:"Chipolo",pebblebee:"Pebblebee",
@@ -5321,15 +5745,45 @@ restoreConsult();
   }
 
   /* caixa de orientação/estado do modo real */
+  var REAL_STATE_SCROLL={flag:1,unsupported:1,insecure:1,denied:1,adapter:1,error:1};
+  /* A caixa amarela nasce abaixo da dobra no celular: rola até ela
+     para a pessoa ver o aviso e o passo a passo sem procurar. */
+  function scrollToRealGuide(){
+    var s=$("real-state");
+    if(!s||s.hidden)return;
+    var tab=document.getElementById("tab-radar");
+    if(!tab||!tab.classList.contains("active"))return;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function(){
+      var t=document.getElementById("tab-radar");
+      if(!t||!t.classList.contains("active")||s.hidden)return;
+      s.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    },90);
+  }
   function showRealState(kind,html){
     real.stateKind=kind;
     var s=$("real-state");s.innerHTML=html;s.hidden=false;
+    if(REAL_STATE_SCROLL[kind])scrollToRealGuide();
   }
   function hideRealState(){real.stateKind=null;$("real-state").hidden=true;$("real-state").innerHTML=""}
   function stateBtn(id,label,cls){
     return '<button class="btn '+(cls||"btn-brand")+'" id="'+id+'" type="button">'+label+"</button>";
   }
   function wireStateBtn(id,fn){var b=$(id);if(b)b.addEventListener("click",fn)}
+
+  /* Passo a passo quando o navegador recusa a varredura mesmo com
+     Bluetooth e Localização ligados: quase sempre é a permissão do
+     site negada antes, sem o Chrome mostrar o pedido de novo. */
+  function scanRefusedStepsHtml(){
+    return "<ol>"+
+      "<li>Confira se o <b>Bluetooth</b> e a <b>Localização</b> do celular estão ligados.</li>"+
+      "<li>Libere o site: abra o <b>alertatotal.app</b> no Chrome, toque no <b>ícone ao lado do endereço</b> (o cadeado) → <b>Permissões</b> → <b>Bluetooth</b> → <b>Permitir</b>.</li>"+
+      "<li>Confira a lista de bloqueados: <b>Configurações do Chrome</b> → <b>Configurações do site</b> → <b>Busca por Bluetooth</b>. Se o <b>alertatotal.app</b> estiver na lista de bloqueados, remova o bloqueio.</li>"+
+      "<li>Se o pedido não aparecer mais: <b>Configurações do Chrome</b> → <b>Configurações do site</b> → <b>alertatotal.app</b> → <b>Limpar e redefinir</b>. Depois volte ao site e tente varrer de novo — o navegador volta a pedir a permissão.</li>"+
+      "<li>Se ainda não for: desligue o <b>Bluetooth</b> do celular, espere alguns segundos, ligue de novo, feche o Chrome por completo (remova dos recentes), abra de novo e tente varrer outra vez.</li>"+
+      "</ol>"+
+      "<p>Se a permissão <b>“Dispositivos por perto”</b> (em alguns celulares, <b>“Dispositivos próximos”</b>) estiver negada para o Chrome, libere também: <b>Configurações do celular</b> → <b>Aplicativos</b> → <b>Chrome</b> → <b>Permissões</b> → <b>Dispositivos por perto</b> → <b>Permitir</b>.</p>";
+  }
 
   function showUnsupported(){
     showRealState("unsupported",
@@ -5345,8 +5799,8 @@ restoreConsult();
       "<ol>"+
       "<li>Copie este endereço e abra no Chrome:"+
         '<span class="addr"><code>'+FLAG_ADDR+'</code><button type="button" id="rs-copy">Copiar</button></span></li>'+
-      '<li>Na opção <b>“Experimental Web Platform features”</b>, escolha <b>“Enabled”</b>.</li>'+
-      '<li>Toque em <b>“Relaunch”</b> e volte aqui.</li>'+
+      '<li>Na opção <b>“Experimental Web Platform features”</b> (recursos experimentais), escolha <b>“Enabled”</b> (ativado).</li>'+
+      '<li>Toque em <b>“Relaunch”</b> (reiniciar o Chrome) e volte aqui.</li>'+
       "</ol>"+
       '<div class="state-actions">'+
       stateBtn("rs-retry","Já ativei, tentar de novo","btn-accent")+
@@ -5398,10 +5852,113 @@ restoreConsult();
   function updatePermissionNotice(){
     var el=$("radar-permission");if(!el)return;
     var cap=radarMode==="real"?capability():"demo";
-    var show=radarMode==="real"&&!real.scanning&&!real.busy&&(cap==="ok"||cap==="noflag");
+    var show=radarMode==="real"&&!real.scanning&&!real.starting&&!real.busy&&(cap==="ok"||cap==="noflag");
     el.hidden=!show;
     $("radar-permission-flag").hidden=!(show&&cap==="noflag");
   }
+  /* ---------- diagnóstico antes de varrer (português simples) ----------
+     Confere recurso do Chrome, Bluetooth disponível para o navegador
+     e permissão de varredura. Roda ao entrar no modo real, ao voltar
+     para a tela e ao tocar para varrer; o resultado fica guardado
+     para o toque disparar a varredura sem espera no meio. */
+  function diagFailure(){
+    if(radarMode!=="real")return null;
+    if(capability()!=="ok")return "recurso";
+    if(diag.avail===false)return "bluetooth";
+    if(diag.perm==="denied")return "permissao";
+    return null;
+  }
+  function scrollToDiagnostic(){
+    var s=$("radar-diagnostic");
+    if(!s||s.hidden)return;
+    var tab=document.getElementById("tab-radar");
+    if(!tab||!tab.classList.contains("active"))return;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function(){
+      var t=document.getElementById("tab-radar");
+      if(!t||!t.classList.contains("active")||s.hidden)return;
+      s.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    },90);
+  }
+  function diagItem(cls,icon,label,state,fix){
+    return '<li class="'+cls+'"><span class="diag-ic" aria-hidden="true">'+icon+"</span><span><b>"+label+':</b> <span class="diag-state">'+state+"</span>"+
+      (fix?'<span class="diag-fix">'+fix+"</span>":"")+"</span></li>";
+  }
+  function renderDiagnostic(){
+    var el=$("radar-diagnostic");if(!el)return;
+    var show=radarMode==="real"&&!real.scanning&&!real.busy;
+    el.hidden=!show;
+    if(!show)return;
+    var cap=capability(),items="",summary;
+    if(cap==="ok")items+=diagItem("ok","✓","Recurso de varredura do Chrome","pronto");
+    else if(cap==="noflag")items+=diagItem("bad","✗","Recurso de varredura do Chrome","falta ativar",
+      "Siga o passo a passo aqui embaixo para ativar o recurso do Chrome uma única vez, volte para esta tela e toque em iniciar.");
+    else if(cap==="insecure")items+=diagItem("bad","✗","Recurso de varredura do Chrome","precisa de conexão segura",
+      "Abra o Alerta Total pelo endereço oficial e tente de novo.");
+    else items+=diagItem("bad","✗","Recurso de varredura do Chrome","este navegador não tem Bluetooth pela web",
+      "Use o Chrome no Android. No iPhone, o Bluetooth pela web não funciona — só com o Alerta Total instalado como aplicativo da loja. Enquanto isso, use a Demonstração.");
+    if(cap!=="ok"){
+      items+=diagItem("","…","Bluetooth para o navegador","não dá para conferir ainda");
+      items+=diagItem("","…","Permissão de varredura","não dá para conferir ainda");
+    }else{
+      if(diag.avail===true)items+=diagItem("ok","✓","Bluetooth para o navegador","disponível");
+      else if(diag.avail===false)items+=diagItem("bad","✗","Bluetooth para o navegador","indisponível",
+        "Confira se o <b>Bluetooth</b> e a <b>Localização</b> do celular estão ligados e se a permissão <b>“Dispositivos por perto”</b> está liberada para o Chrome. Se já estiver tudo ligado, <b>aguarde alguns minutos sem tocar para varrer</b> — o Android limita varreduras repetidas seguidas — e depois tente <b>uma única vez</b>.");
+      else items+=diagItem("","…","Bluetooth para o navegador",diag.checked?"não foi possível conferir automaticamente":"conferindo…");
+      if(diag.perm==="granted")items+=diagItem("ok","✓","Permissão de varredura","permitida");
+      else if(diag.perm==="prompt")items+=diagItem("warn","!","Permissão de varredura","vai pedir permissão",
+        "Quando você tocar em iniciar, o navegador vai pedir permissão para usar o Bluetooth — toque em <b>Permitir</b>.");
+      else if(diag.perm==="denied")items+=diagItem("bad","✗","Permissão de varredura","negada",
+        "Libere o site: toque no <b>ícone ao lado do endereço</b> (o cadeado) → <b>Permissões</b> → <b>Bluetooth</b> → <b>Permitir</b>. Se o pedido não voltar a aparecer: <b>Configurações do Chrome</b> → <b>Configurações do site</b> → <b>alertatotal.app</b> → <b>Limpar e redefinir</b>, volte aqui e tente de novo.");
+      else if(diag.perm==="unknown")items+=diagItem("","…","Permissão de varredura","não foi possível conferir automaticamente",
+        "Toque em iniciar normalmente. Se o navegador recusar, a tela mostra o passo a passo para liberar.");
+      else items+=diagItem("","…","Permissão de varredura","conferindo…");
+    }
+    var fail=diagFailure();
+    if(fail)summary="Falta resolver o item marcado em vermelho antes de varrer — o passo para resolver está logo abaixo dele.";
+    else if(cap==="ok"&&diag.avail===true&&(diag.perm==="granted"||diag.perm==="prompt"))
+      summary="Tudo pronto para varrer."+(diag.perm==="prompt"?" Ao tocar em iniciar, aceite a permissão que o navegador vai pedir.":"");
+    else if(cap==="ok"&&diag.checked)summary="Parece pronto para varrer — toque em iniciar.";
+    else summary="Conferindo as condições da varredura…";
+    el.innerHTML='<b class="diag-title">Diagnóstico antes de varrer</b><span class="diag-summary">'+summary+'</span><ul class="diag-items">'+items+"</ul>";
+  }
+  function refreshDiagnostic(scrollOnFailure){
+    renderDiagnostic();
+    if(radarMode!=="real")return Promise.resolve(diag);
+    var jobs=[];
+    if(navigator.bluetooth&&navigator.bluetooth.getAvailability){
+      jobs.push(navigator.bluetooth.getAvailability().then(function(on){
+        diag.avail=!!on;
+      },function(err){
+        if(window.console&&console.warn)console.warn("[radar] não consegui conferir o Bluetooth:",err&&err.name);
+        diag.avail=null;
+      }));
+    }else diag.avail=null;
+    if(navigator.permissions&&navigator.permissions.query){
+      try{
+        jobs.push(navigator.permissions.query({name:"bluetooth-le-scan"}).then(function(st){
+          diag.perm=st.state;
+          st.onchange=function(){diag.perm=st.state;renderDiagnostic()};
+        },function(err){
+          if(window.console&&console.warn)console.warn("[radar] não consegui conferir a permissão:",err&&err.name);
+          diag.perm="unknown";
+        }));
+      }catch(err){
+        if(window.console&&console.warn)console.warn("[radar] consulta de permissão não suportada:",err&&err.name);
+        diag.perm="unknown";
+      }
+    }else diag.perm="unknown";
+    return Promise.all(jobs).then(function(){
+      diag.checked=true;
+      renderDiagnostic();
+      if(scrollOnFailure){
+        var f=diagFailure();
+        if(f==="bluetooth"||f==="permissao")scrollToDiagnostic();
+      }
+      return diag;
+    });
+  }
+
   function scanFilters(){
     return [
       {manufacturerData:[{companyIdentifier:0x004C,dataPrefix:new Uint8Array([0x12])}]},
@@ -5418,9 +5975,10 @@ restoreConsult();
     panel.classList.toggle("scanning",real.scanning);
   }
   function stopRealScan(silent){
+    real.gen++;real.starting=false;
     if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
     var was=real.scanning;real.scanning=false;real.checklist=false;
-    updatePermissionNotice();
+    updatePermissionNotice();renderDiagnostic();
     if(real.tick){clearInterval(real.tick);real.tick=null}
     if(radarMode==="real"){setScanBtnReal();renderReal()}
     if(was&&!silent&&radarMode==="real")
@@ -5431,64 +5989,111 @@ restoreConsult();
     startRealScan();
   }
 
+  /* Diagnóstico apontou bloqueio (permissão negada ou Bluetooth
+     indisponível): confere de novo — a pessoa pode ter resolvido nas
+     configurações — e só libera o próximo toque, sem varrer às cegas
+     e sem gastar o gesto numa chamada que o Chrome recusaria. */
+  function conferBeforeScan(){
+    scanBtn.disabled=true;scanBtn.textContent="Conferindo antes de varrer…";
+    return refreshDiagnostic().then(function(){
+      setScanBtnReal();renderDiagnostic();
+      var f=diagFailure();
+      if(f==="permissao"){
+        setStatus("Permissão do Bluetooth negada","Siga o passo a passo do diagnóstico para liberar o site e toque em iniciar de novo.");
+        scrollToDiagnostic();
+      }else if(f==="bluetooth"){
+        setStatus("Bluetooth indisponível para o navegador","Veja o diagnóstico: confira Bluetooth e Localização e, se já estiverem ligados, aguarde alguns minutos antes de tentar uma única vez.");
+        scrollToDiagnostic();
+      }else{
+        setStatus("Agora está pronto para varrer","Toque em iniciar — quando o navegador pedir permissão, toque em Permitir.");
+      }
+      return false;
+    });
+  }
+
   function startRealScan(keepState){
-    if(radarMode!=="real"||real.scanning||real.busy)return Promise.resolve(false);
+    /* trava contra chamada dupla: abertura em voo não empilha outra */
+    if(radarMode!=="real"||real.scanning||real.starting||real.busy)return Promise.resolve(false);
     var cap=capability();
-    updatePermissionNotice();
+    updatePermissionNotice();renderDiagnostic();
     if(cap==="insecure"){
       showRealState("insecure","<h3>Conexão segura necessária</h3>"+
-        "<p>A varredura real só funciona em conexão segura (https). Abra o Alerta Total pelo endereço oficial e tente de novo.</p>"+
+        "<p>A varredura real só funciona em conexão segura. Abra o Alerta Total pelo endereço oficial e tente de novo.</p>"+
         '<div class="state-actions">'+stateBtn("rs-demo2","Usar a Demonstração","btn-accent")+"</div>");
       wireStateBtn("rs-demo2",function(){setRadarMode("demo")});
       return Promise.resolve(false);
     }
     if(cap==="unsupported"){showUnsupported();return Promise.resolve(false)}
     if(cap==="noflag"){showFlagGuide();return Promise.resolve(false)}
+    /* bloqueio já conhecido pelo diagnóstico: não tenta às cegas */
+    if(diag.perm==="denied"||diag.avail===false)return conferBeforeScan();
     if(!keepState)hideRealState();
+    /* encerra qualquer varredura anterior antes de começar outra */
+    if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
+    var gen=++real.gen;real.starting=true;
+    updatePermissionNotice();
     scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
-    var avail=navigator.bluetooth.getAvailability
-      ?navigator.bluetooth.getAvailability():Promise.resolve(true);
-    return avail.then(function(on){
-      if(!on){
-        setScanBtnReal();
-        showRealState("off","<h3>Bluetooth desligado</h3>"+
-          "<p>O Bluetooth está desligado. Ligue o Bluetooth do celular e tente de novo.</p>"+
-          '<div class="state-actions">'+stateBtn("rs-retry2","Tentar de novo","btn-accent")+"</div>");
-        wireStateBtn("rs-retry2",function(){hideRealState();startRealScan()});
-        return false;
-      }
-      var opts=real.wide
-        ?{acceptAllAdvertisements:true,keepRepeatedDevices:true}
-        :{filters:scanFilters(),keepRepeatedDevices:true};
-      return navigator.bluetooth.requestLEScan(opts).then(function(scan){
-        real.scan=scan;real.scanning=true;
-        real.startedAt=Date.now();real.lastEventAt=0;real.checklist=false;
-        updatePermissionNotice();
-        setScanBtnReal();
-        setStatus("Varrendo o Bluetooth ao redor do carro…",
-          "Ande devagar ao redor do carro com o celular na mão. Tag separada do dono com sinal forte é a suspeita.");
-        if(real.tick)clearInterval(real.tick);
-        real.tick=setInterval(realTick,1000);
-        renderReal();
-        return true;
-      });
+    var opts=real.wide
+      ?{acceptAllAdvertisements:true,keepRepeatedDevices:true}
+      :{filters:scanFilters(),keepRepeatedDevices:true};
+    /* Chamada direta no gesto do usuário: nenhuma espera entre o toque
+       e o início da varredura. As conferências rodam antes (diagnóstico
+       guardado) ou depois, nunca no meio — espera no meio pode consumir
+       a ativação do clique e o Chrome recusa sem mostrar o pedido. */
+    var attempt;
+    try{attempt=navigator.bluetooth.requestLEScan(opts)}
+    catch(err){attempt=Promise.reject(err)}
+    return attempt.then(function(scan){
+      if(gen!==real.gen){try{scan.stop()}catch(e){}return false}
+      real.scan=scan;real.scanning=true;
+      real.startedAt=Date.now();real.lastEventAt=0;real.checklist=false;
+      updatePermissionNotice();
+      setScanBtnReal();
+      setStatus("Varrendo o Bluetooth ao redor do carro…",
+        "Ande devagar ao redor do carro com o celular na mão. Tag separada do dono com sinal forte é a suspeita.");
+      if(real.tick)clearInterval(real.tick);
+      real.tick=setInterval(realTick,1000);
+      renderReal();
+      return true;
     }).catch(function(err){
+      if(gen!==real.gen)return false;
       real.scanning=false;real.scan=null;updatePermissionNotice();setScanBtnReal();
+      /* detalhe técnico só no console; na tela, português simples.
+         A orientação vem do erro real desta chamada de varredura. */
+      if(window.console&&console.warn)console.warn("[radar] falha ao iniciar a varredura:",err&&err.name,err&&err.message);
       if(err&&err.name==="NotAllowedError"){
-        showRealState("denied","<h3>Permissão recusada</h3>"+
-          "<p>Você recusou a permissão de varredura. Toque em tentar de novo e aceite; se o aviso não aparecer, libere nas configurações do site no Chrome.</p>"+
-          '<div class="state-actions">'+stateBtn("rs-retry3","Tentar de novo","btn-accent")+"</div>");
+        showRealState("denied","<h3>Permissão do Bluetooth negada</h3>"+
+          "<p>Toque em <b>Tentar de novo</b> e, quando o navegador pedir, toque em <b>Permitir</b>. Se o pedido não aparecer, a permissão já foi negada antes — siga o passo a passo:</p>"+
+          scanRefusedStepsHtml()+
+          '<div class="state-actions">'+stateBtn("rs-retry3","Tentar de novo","btn-accent")+
+          stateBtn("rs-demo4","Usar a Demonstração","btn-ghost")+"</div>");
         wireStateBtn("rs-retry3",function(){hideRealState();startRealScan()});
-      }else{
-        showRealState("error","<h3>Não consegui iniciar a varredura</h3>"+
-          "<p>O navegador recusou a varredura Bluetooth"+(err&&err.name?" ("+escR(err.name)+")":"")+
-          ". Confira se o Bluetooth está ligado e tente de novo; se continuar, use a Demonstração para conhecer o fluxo.</p>"+
+        wireStateBtn("rs-demo4",function(){setRadarMode("demo")});
+      }else if(err&&err.name==="NotFoundError"){
+        /* recurso existe e a chamada recusou: adaptador indisponível
+           para o navegador (desligado, sem Localização, permissão do
+           aparelho ou limite de varreduras repetidas do Android) */
+        showRealState("adapter","<h3>Não consegui ligar a varredura</h3>"+
+          "<p>O navegador recusou a varredura. Siga o passo a passo, na ordem:</p>"+
+          scanRefusedStepsHtml()+
+          "<p>Se Bluetooth, Localização e permissões já estiverem corretos, <b>aguarde alguns minutos sem tentar de novo</b> — o Android limita varreduras repetidas seguidas — e depois toque em <b>Tentar de novo</b> uma única vez. O diagnóstico aqui em cima mostra qual item está falhando.</p>"+
           '<div class="state-actions">'+stateBtn("rs-retry4","Tentar de novo","btn-accent")+
           stateBtn("rs-demo3","Usar a Demonstração","btn-ghost")+"</div>");
         wireStateBtn("rs-retry4",function(){hideRealState();startRealScan()});
         wireStateBtn("rs-demo3",function(){setRadarMode("demo")});
+      }else{
+        showRealState("error","<h3>Não consegui iniciar a varredura</h3>"+
+          "<p>Algo impediu a varredura agora. Confira se o <b>Bluetooth</b> e a <b>Localização</b> do celular estão ligados e toque em <b>Tentar de novo</b>. Se continuar, use a Demonstração para conhecer o fluxo.</p>"+
+          '<div class="state-actions">'+stateBtn("rs-retry6","Tentar de novo","btn-accent")+
+          stateBtn("rs-demo5","Usar a Demonstração","btn-ghost")+"</div>");
+        wireStateBtn("rs-retry6",function(){hideRealState();startRealScan()});
+        wireStateBtn("rs-demo5",function(){setRadarMode("demo")});
       }
       return false;
+    }).then(function(ok){
+      if(gen===real.gen)real.starting=false;
+      updatePermissionNotice();renderDiagnostic();refreshDiagnostic();
+      return ok;
     });
   }
 
@@ -5522,7 +6127,15 @@ restoreConsult();
     if(t.type==="itag")return {services:[0xFFE0]};
     return {services:[0xFEAA]};
   }
-  function beepMessage(html){showRealState("beep",html)}
+  function beepMessage(html,scroll){
+    showRealState("beep",html);
+    if(scroll)scrollToRealGuide();
+  }
+  function beepDeniedMessage(){
+    beepMessage("<h3>Permissão do Bluetooth negada</h3>"+
+      "<p>Toque em <b>Fazer a tag apitar</b> de novo e, quando o navegador pedir, toque em <b>Permitir</b>. Se o pedido não aparecer, a permissão já foi negada antes — siga o passo a passo:</p>"+
+      scanRefusedStepsHtml(),true);
+  }
 
   /* envia o comando de som conforme o tipo; resolve com texto de resultado */
   function sendBeepCommand(device,type){
@@ -5641,13 +6254,17 @@ restoreConsult();
     attempt.then(function(out){
       finishBeep(out.r,t.type,out.device);
     }).catch(function(err){
-      if(err&&err.name==="NotFoundError"){
-        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>");
+      if(window.console&&console.warn)console.warn("[radar] falha ao apitar:",err&&err.name,err&&err.message);
+      if(err&&err.name==="NotAllowedError"){
+        beepDeniedMessage();
+        setStatus("Permissão do Bluetooth negada","Libere o Bluetooth para o site e tente de novo.");
+      }else if(err&&err.name==="NotFoundError"){
+        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>",true);
         setStatus("Nenhuma tag escolhida","Aproxime o celular do carro e tente de novo.");
       }else{
         var tip=t.type==="airtag"
           ?"<p>Se ela não apitar pelo botão, ande com o carro alguns metros: AirTag longe do dono apita sozinha em movimento.</p>":"";
-        beepMessage("<h3>Não consegui conectar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo.</p>"+tip);
+        beepMessage("<h3>Não consegui conectar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo.</p>"+tip,true);
         setStatus("Não consegui conectar na tag","Chegue mais perto, com o sinal bem forte, e tente de novo.");
       }
     }).then(function(){return resumeScanAfterBeep(wasScanning)});
@@ -5687,10 +6304,13 @@ restoreConsult();
       }
       return next();
     }).catch(function(err){
-      if(err&&err.name==="NotFoundError"){
-        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>");
+      if(window.console&&console.warn)console.warn("[radar] falha ao apitar sem varredura:",err&&err.name,err&&err.message);
+      if(err&&err.name==="NotAllowedError"){
+        beepDeniedMessage();
+      }else if(err&&err.name==="NotFoundError"){
+        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>",true);
       }else{
-        beepMessage("<h3>Não consegui fazer apitar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo. SmartTag e Tile não aceitam apito de outro celular.</p>");
+        beepMessage("<h3>Não consegui fazer apitar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo. SmartTag e Tile não aceitam apito de outro celular.</p>",true);
       }
       setStatus("Apito não saiu","Chegue mais perto do carro e tente de novo.");
     }).then(function(){real.busy=false;renderRealSignal()});
@@ -5729,7 +6349,7 @@ restoreConsult();
 
   /* ---------- troca de modo: real x demonstração ---------- */
   function setRadarMode(mode){
-    if(mode===radarMode&&mode==="real")return;
+    if(mode===radarMode&&mode==="real"){refreshDiagnostic(true);return}
     if(mode!=="real")stopRealScan(true);
     radarMode=mode;
     $("radar-mode-real").setAttribute("aria-pressed",mode==="real"?"true":"false");
@@ -5742,7 +6362,7 @@ restoreConsult();
     $("walk-box").hidden=mode!=="demo";
     $("real-guide").hidden=mode!=="real";
     hideRealState();
-    updatePermissionNotice();
+    updatePermissionNotice();renderDiagnostic();
     if(mode==="real"){
       /* para a simulação e limpa os blips fictícios */
       timers.forEach(clearTimeout);timers=[];scanning=false;stopBeep();
@@ -5754,21 +6374,14 @@ restoreConsult();
       setStatus("Pronto para varrer de verdade",
         "Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.");
       renderReal();
-      /* mostra de cara o que falta, se faltar algo */
+      /* mostra de cara o que falta, se faltar algo: guia de ativação
+         quando falta o recurso; diagnóstico apontando o item falho
+         nos demais casos, rolando até ele no celular */
       var cap=capability();
       if(cap==="unsupported")showUnsupported();
       else if(cap==="noflag")showFlagGuide();
       else if(cap==="insecure")startRealScan();
-      else if(navigator.bluetooth.getAvailability){
-        navigator.bluetooth.getAvailability().then(function(on){
-          if(!on&&radarMode==="real"&&!real.scanning){
-            showRealState("off","<h3>Bluetooth desligado</h3>"+
-              "<p>O Bluetooth está desligado. Ligue o Bluetooth do celular e tente de novo.</p>"+
-              '<div class="state-actions">'+stateBtn("rs-retry5","Tentar de novo","btn-accent")+"</div>");
-            wireStateBtn("rs-retry5",function(){hideRealState();startRealScan()});
-          }
-        }).catch(function(){});
-      }
+      refreshDiagnostic(true);
     }else{
       $("real-blips").innerHTML="";
       beepBtn.hidden=false;
@@ -5788,17 +6401,36 @@ restoreConsult();
     if(real.scanning){stopRealScan(true);startRealScan()}
   });
 
-  if("bluetooth" in navigator&&navigator.bluetooth&&navigator.bluetooth.addEventListener)
+  if("bluetooth" in navigator&&navigator.bluetooth&&navigator.bluetooth.addEventListener){
     navigator.bluetooth.addEventListener("advertisementreceived",onAdvertisement);
+    navigator.bluetooth.addEventListener("availabilitychanged",function(e){
+      diag.avail=!!e.value;renderDiagnostic();
+    });
+  }
+  /* voltou das configurações do celular/Chrome: reconfere sem rolar a tela */
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&radarMode==="real"&&!real.scanning)refreshDiagnostic();
+  });
+  window.addEventListener("focus",function(){
+    if(radarMode==="real"&&!real.scanning)refreshDiagnostic();
+  });
 
-  /* sair da aba para o apito, a simulação e a varredura real */
-  document.addEventListener("click",function(e){
-    var tb=e.target.closest("[data-tab]");
-    if(tb&&tb.dataset.tab!=="radar"){
-      stopBeep();
-      if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro"}
-      stopRealScan(true);
+  /* Entrou no radar com guia/erro do modo real aberto: rola até a
+     caixa amarela. Saiu do radar (toque, voltar do navegador ou
+     outra tela): para apito, simulação e varredura real. */
+  document.addEventListener("alerta:screen",function(e){
+    var d=e.detail||{};
+    if(d.view==="app"&&d.tab==="radar"){
+      if(radarMode==="real"){
+        var guideOpen=real.stateKind&&REAL_STATE_SCROLL[real.stateKind];
+        refreshDiagnostic(!guideOpen);
+        if(guideOpen)scrollToRealGuide();
+      }
+      return;
     }
+    stopBeep();
+    if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro"}
+    stopRealScan(true);
   });
 
   /* padrão: varredura real se o navegador tem Web Bluetooth; senão, demonstração com aviso */
