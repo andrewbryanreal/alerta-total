@@ -1602,8 +1602,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .painel-status .ps-txt{flex:1;min-width:200px}
 .painel-status h2{margin:0 0 3px;font-size:22px;line-height:1.25}
 .painel-status p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-.painel-stats{grid-template-columns:repeat(3,1fr)}
-@media(max-width:560px){.painel-stats{gap:9px}.painel-stats .stat{padding:13px 11px}.painel-stats .stat b{font-size:20px}}
 .painel-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px}
 .painel-shortcuts button{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 8px;font-weight:900;font-size:14.5px;color:var(--brand-ink)}
 .painel-shortcuts button .sc-ic{font-size:24px;line-height:1}
@@ -2107,7 +2105,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div class="page-head">
           <div>
             <h1 id="greeting">Olá, Cliente</h1>
-            <p id="painel-sub">O resumo da sua carteira num olhar só. O detalhe de cada carro fica na Carteira.</p>
+            <p id="painel-sub">Acompanhe o termômetro de localização de cada carro da sua carteira e os últimos sinais da procura, enquanto a quitação não sai.</p>
           </div>
         </div>
 
@@ -2118,13 +2116,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <span class="adm-entry-arrow" aria-hidden="true">→</span>
         </button>
 
-        <div id="painel-alert"></div>
-
         <div class="stat-grid painel-stats">
-          <div class="stat"><span class="lbl">Carros sob vigilância</span><b id="stat-vehicles">0</b><span id="stat-vehicles-sub">Nenhum plano ativo</span></div>
-          <div class="stat"><span class="lbl">Próxima verificação</span><b id="stat-next">—</b><span id="stat-next-sub">Aguardando a primeira verificação</span></div>
-          <div class="stat"><span class="lbl">Último alerta</span><b id="stat-last">—</b><span id="stat-last-sub">Nenhum alerta ainda</span></div>
+          <div class="stat"><span class="lbl">Veículos na carteira</span><b id="stat-vehicles">0</b><span id="stat-vehicles-sub">Nenhum plano ativo</span></div>
+          <div class="stat"><span class="lbl">Alertas e atualizações</span><b id="stat-alerts">0</b><span id="stat-alerts-sub">Nenhuma atualização ainda</span></div>
+          <div class="stat"><span class="lbl">Última atualização</span><b id="stat-last">—</b><span id="stat-last-sub">Aguardando a primeira verificação</span></div>
+          <div class="stat"><span class="lbl">Situação da carteira</span><b id="stat-situation">—</b><span id="stat-situation-sub">Cadastre um carro para vigiar</span></div>
         </div>
+
+        <div id="painel-alert"></div>
 
         <div class="painel-shortcuts" role="group" aria-label="Atalhos rápidos">
           <button data-tab="adicionar" type="button"><span class="sc-ic" aria-hidden="true">➕</span>Adicionar carro</button>
@@ -2132,7 +2131,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <button data-tab="radar" type="button"><span class="sc-ic" aria-hidden="true">🎯</span>Radar de tag</button>
         </div>
 
-        <div class="sec-title"><h2>Seus carros</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
+        <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
         <div id="painel-vehicles"></div>
       </section>
 
@@ -3015,7 +3014,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-4";
+const APP_VERSION = "2026-12-16-5";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4367,11 +4366,11 @@ function vehicleCard(v,idx,compact){
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
     '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(v.status==="bad"?"var(--bad)":v.status==="ok"?"var(--ok)":"var(--warn)")+'">'+esc(v.statusText)+"</div></div>"+
-    '<div class="kv"><div class="k">Última atualização</div><div class="v">'+esc(v.last||"—")+'<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Arquivamento do processo":"Próxima verificação: "+esc(v.next||"—"))+"</span></div></div>"+
+    '<div class="kv"><div class="k">Última atualização</div><div class="v">'+esc(v.last||"—")+'<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Arquivamento do processo":"Vigilância ativa")+"</span></div></div>"+
     "</div>"+vinculo+actions+"</article>";
 }
 /* Cartão compacto da lista da Carteira: placa, modelo, etapa da procura,
-   próxima verificação e selos de alerta. Toque abre o detalhe completo. */
+   última verificação e selos de alerta. Toque abre o detalhe completo. */
 function isUrgentMax(v){
   return !v.closed&&((typeof v.level==="number"&&v.level>=5)||v.secret===true||v.segredo===true||v.imminent===true);
 }
@@ -4389,9 +4388,9 @@ function vehicleCompactCard(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var name=v.nickname?v.nickname+" · "+v.model:v.model;
   var next=v.closed?"Caso encerrado — histórico guardado nos alertas"
-    :(v.next&&v.next!=="—")?"Próxima verificação: <b>"+esc(v.next)+"</b>"
     :level<0?"Primeira verificação em andamento"
-    :"Aguardando a próxima verificação";
+    :(v.last&&v.last!=="—")?"Última verificação: <b>"+esc(v.last)+"</b>"
+    :"Vigilância ativa";
   var seals=stageChip(v);
   if(v.renajud===true)seals+='<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>';
   if(hasPendingVinculo(v))seals+='<span class="chip chip-warn">⚠ Confirmar processo deste carro</span>';
@@ -4472,48 +4471,59 @@ function renderUpdates(){
 }
 function renderPainel(){
   var vs=state.vehicles,ups=state.updates;
+  document.getElementById("stat-alerts").textContent=String(ups.length);
+  document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
+  document.getElementById("stat-last").textContent=ups.length?(ups[0].date||"—"):"—";
+  document.getElementById("stat-last-sub").textContent=ups.length?((ups[0].plate?"Placa "+ups[0].plate+" · ":"")+(ups[0].title||"Atualização registrada")):"Aguardando a primeira verificação";
   var active=vs.filter(function(v){return !v.closed});
+  var hottest=active.length?Math.max.apply(null,active.map(function(v){return typeof v.level==="number"?v.level:-1})):-1;
+  var sitEl=document.getElementById("stat-situation"),sitSub=document.getElementById("stat-situation-sub");
   var alertBox=document.getElementById("painel-alert");
   var planActive=!!(state.plan&&state.subscription&&["active","past_due","suspended"].indexOf(state.subscription.subscription_status||state.subscription.status)>=0);
-  /* próxima verificação: a data mais próxima entre os carros ativos */
-  var nextDates=active.map(function(v){return v.next}).filter(function(d){return d&&d!=="—"&&parseDateBR(d)!==Infinity})
-    .sort(function(a,b){return parseDateBR(a)-parseDateBR(b)});
-  document.getElementById("stat-next").textContent=nextDates.length?nextDates[0].slice(0,5):"—";
-  document.getElementById("stat-next-sub").textContent=nextDates.length
-    ?"Próxima verificação: "+nextDates[0]
-    :active.length?"Primeira verificação em andamento":"Aguardando a primeira verificação";
-  /* último alerta, curto */
-  document.getElementById("stat-last").textContent=ups.length?(ups[0].date||"—"):"—";
-  document.getElementById("stat-last-sub").textContent=ups.length
-    ?((ups[0].plate?"Placa "+ups[0].plate+" · ":"")+(ups[0].title||"Atualização registrada"))
-    :"Nenhum alerta ainda";
   if(!vs.length){
-    document.getElementById("painel-sub").textContent="O resumo da sua carteira num olhar só. O detalhe de cada carro fica na Carteira.";
+    sitEl.textContent="—";sitEl.style.color="";sitSub.textContent="Cadastre um carro para vigiar";
+    document.getElementById("painel-sub").textContent="Acompanhe o termômetro de localização de cada carro da sua carteira e os últimos sinais da procura, enquanto a quitação não sai.";
     alertBox.innerHTML=planActive
-      ?'<div class="painel-status info"><span class="ps-ic" aria-hidden="true">🚗</span><span class="ps-txt"><h2>Adicione seu primeiro carro comprado</h2><p>Cadastre a placa e o CPF do titular do financiamento: a primeira varredura nacional roda na hora.</p></span><button class="btn btn-brand btn-sm" data-tab="garagem" type="button">Adicionar carro</button></div>'
-      :'<div class="painel-status info"><span class="ps-ic" aria-hidden="true">🛡️</span><span class="ps-txt"><h2>Assine um plano e ligue a vigilância</h2><p>Com o plano ativo, cada carro comprado entra nas varreduras frequentes e você é avisado no WhatsApp se o oficial se mexer.</p></span><button class="btn btn-brand btn-sm" data-open-plano type="button">Ver planos</button></div>';
+      ?'<div class="big-alert info"><span class="tag">VIGILÂNCIA LIGADA</span><h2>Adicione seu primeiro carro comprado</h2><p>Cadastre a placa e o CPF do titular do financiamento: a primeira varredura nacional roda na hora e o termômetro mostra em que etapa a procura está.</p><div class="row"><button class="btn btn-white" data-tab="garagem" type="button">Adicionar carro à carteira</button></div></div>'
+      :'<div class="big-alert info"><span class="tag">COMECE A VIGIAR</span><h2>Assine um plano e ligue a vigilância</h2><p>Com o plano ativo, cada carro comprado entra nas varreduras frequentes e você é avisado no WhatsApp assim que um sinal de localização for publicado.</p><div class="row"><button class="btn btn-white" data-open-plano type="button">Ver planos</button></div></div>';
     return;
   }
-  /* carro que mais pede atenção: etapa mais avançada (urgência primeiro) */
-  var hot=sortedVehicles().filter(function(v){return !v.closed})[0]||null;
-  var hotLevel=hot&&typeof hot.level==="number"?hot.level:-1;
-  var needsAttention=!!hot&&(isUrgentMax(hot)||hotLevel>=1||hot.renajud===true||hasPendingVinculo(hot));
-  if(needsAttention){
-    var urgent=isUrgentMax(hot)||hotLevel>=3;
-    document.getElementById("painel-sub").textContent="Um carro pede sua atenção agora. Toque para ver o detalhe completo na Carteira.";
-    alertBox.innerHTML='<div class="painel-status '+(urgent?"bad":"warn")+'"><span class="ps-ic" aria-hidden="true">'+(urgent?"🚨":"⚠️")+'</span>'+
-      '<span class="ps-txt"><h2>'+esc(hot.model)+" · placa "+esc(hot.plate)+"</h2>"+
-      "<p>"+esc(isUrgentMax(hot)?"Situação urgente neste carro.":THERMO_LABELS[Math.min(Math.max(hotLevel,0),4)]+(hot.renajud===true?" · Renajud ativo":""))+" Veja o detalhe e aja antes da próxima tentativa.</p></span>"+
-      '<button class="btn btn-brand btn-sm" data-vehicle-open="'+esc(plateKey(hot.plate))+'" type="button">Ver o carro</button></div>';
+  if(hottest<0&&active.length){
+    sitEl.textContent="Verificando";sitEl.style.color="var(--warn)";sitSub.textContent="Primeira varredura em andamento";
   }else if(!active.length){
-    document.getElementById("painel-sub").textContent="Nenhuma procura ativa na sua carteira.";
-    alertBox.innerHTML='<div class="painel-status"><span class="ps-ic" aria-hidden="true">✅</span><span class="ps-txt"><h2>Tudo sob controle</h2><p>Os casos acompanhados foram encerrados. O histórico completo fica nos Alertas.</p></span><button class="btn btn-ghost btn-sm" data-tab="alertas" type="button">Ver histórico</button></div>';
-  }else if(hotLevel<0){
-    document.getElementById("painel-sub").textContent="A primeira varredura dos seus carros está em andamento.";
-    alertBox.innerHTML='<div class="painel-status info"><span class="ps-ic" aria-hidden="true">🔎</span><span class="ps-txt"><h2>Verificando seus carros…</h2><p>Assim que a primeira varredura terminar, o resumo aparece aqui e qualquer sinal chega no seu WhatsApp.</p></span></div>';
+    sitEl.textContent="Encerrado";sitEl.style.color="var(--ok)";sitSub.textContent="Nenhuma procura ativa na carteira";
+  }else if(hottest===0){
+    sitEl.textContent="Fora da mira";sitEl.style.color="var(--ok)";sitSub.textContent="Procuramos em todo o Brasil: limpo nos tribunais.";
   }else{
-    document.getElementById("painel-sub").textContent="Nenhum sinal de procura nos seus carros. A vigilância continua até a quitação sair.";
-    alertBox.innerHTML='<div class="painel-status"><span class="ps-ic" aria-hidden="true">✅</span><span class="ps-txt"><h2>Tudo sob controle</h2><p>Procuramos em todo o Brasil: limpo nos tribunais. Se o oficial se mexer, você é avisado no WhatsApp.</p></span></div>';
+    sitEl.textContent="Etapa "+(Math.min(hottest,4)+1)+" de 5";sitEl.style.color=hottest>=3?"var(--bad)":"var(--warn)";
+    sitSub.textContent=THERMO_FULL[Math.min(hottest,4)];
+  }
+  /* carro que mais pede atenção: urgência máxima, Renajud ou vínculo
+     pendente também acendem o bloco vermelho, mesmo em etapa 0 */
+  var hotCar=sortedVehicles().filter(function(v){return !v.closed})[0]||null;
+  var hotLevel=hotCar&&typeof hotCar.level==="number"?hotCar.level:-1;
+  var needsAttention=!!hotCar&&(isUrgentMax(hotCar)||hotLevel>=1||hotCar.renajud===true||hasPendingVinculo(hotCar));
+  if(needsAttention){
+    var stage=Math.min(Math.max(hotLevel,0),4);
+    var tag=isUrgentMax(hotCar)?"⚠ URGENTE NESTE CARRO"
+      :hotLevel>=1?"⚠ "+(hotLevel>=3?"OFICIAL NA PROCURA":"PROCESSO ENCONTRADO")+" · ETAPA "+(stage+1)+" DE 5"
+      :hasPendingVinculo(hotCar)?"⚠ CONFIRMAR PROCESSO DESTE CARRO"
+      :"⚠ ATENÇÃO NESTE CARRO";
+    document.getElementById("painel-sub").textContent=hotLevel>=1
+      ?"A procura pelo "+hotCar.model+" (placa "+hotCar.plate+") está na etapa "+(stage+1)+" de 5: "+THERMO_FULL[stage].toLowerCase()+". Veja o termômetro e aja antes da próxima tentativa."
+      :"Um carro pede sua atenção agora. Toque para ver o detalhe completo na Carteira.";
+    alertBox.innerHTML='<div class="big-alert"><span class="tag">'+tag+'</span>'+(hotCar.renajud===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+
+      "<h2>"+esc(hotCar.statusText||(hotLevel>=1?THERMO_FULL[stage]:"Situação urgente neste carro"))+" — placa "+esc(hotCar.plate)+"</h2>"+
+      "<p>"+esc(hotCar.situation||"")+" Acelere a quitação enquanto há tempo: cada sinal novo chega no seu WhatsApp assim que for publicado e detectado na varredura.</p>"+
+      '<div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button>'+
+      '<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button>'+
+      ((isUrgentMax(hotCar)||hotCar.renajud===true||hasPendingVinculo(hotCar))?'<button class="btn btn-outline-w" data-vehicle-open="'+esc(plateKey(hotCar.plate))+'" type="button">Ver o carro</button>':"")+'</div></div>';
+  }else if(!active.length){
+    document.getElementById("painel-sub").textContent="Os casos da sua carteira foram encerrados. O histórico completo continua guardado aqui.";
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ CASO ENCERRADO</span><h2>Tudo sob controle: nenhuma procura ativa na sua carteira</h2><p>Os processos acompanhados foram encerrados. Se comprar outro carro financiado, adicione à carteira e a vigilância começa na primeira verificação.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button><button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
+  }else{
+    document.getElementById("painel-sub").textContent="Procuramos em todo o Brasil: limpo nos tribunais. A varredura se repete em varreduras frequentes e você é avisado no WhatsApp se o oficial se mexer.";
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✓ FORA DA MIRA POR ENQUANTO</span><h2>Tudo sob controle — nenhum sinal de procura nos seus carros</h2><p>Procuramos em todo o Brasil: limpo nos tribunais. Não achamos processo de busca e apreensão contra seus carros — lembrando que movimentação ainda não publicada não aparece e processo em segredo de justiça sai da consulta pública. A vigilância continua até a quitação sair.</p><div class="row"><button class="btn btn-white" data-tab="alertas" type="button">Ver histórico completo</button></div></div>';
   }
 }
 function renderVehicles(){
@@ -5039,7 +5049,7 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     hint.textContent="Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.";
     return loadDashboard({force:true}).then(function(){
       if(data&&data.identity_pending){
-        toast("Carro adicionado e vigia ligada! A busca dos dados do carro falhou agora — os dados entram automaticamente na próxima verificação.");
+        toast("Carro adicionado e vigia ligada! A busca dos dados do carro falhou agora — os dados entram automaticamente.");
       }else if(data&&data.identity_outcome==="source_failed"){
         toast("Carro adicionado e vigia ligada! A busca automática dos dados falhou agora — ficou valendo o que você preencheu na mão.");
       }else if(data&&data.identity_outcome==="not_found"&&!(data.vehicle&&(data.vehicle.brand||data.vehicle.model))){
