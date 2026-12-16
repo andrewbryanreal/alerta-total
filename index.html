@@ -76,12 +76,15 @@ h1,h2,h3{letter-spacing:-.02em}
 
 /* ============ LANDING ============ */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
 .topnav{display:flex;gap:26px;font-weight:700;font-size:15px}
 .topnav a{color:var(--ink);text-decoration:none}
 .topnav a:hover{color:var(--brand2)}
-.top-actions{display:flex;gap:10px;align-items:center}
-.top-cta-short{display:none}
+.top-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+/* botões gêmeos do topo: Entrar e Monitorar com a mesma largura e altura (mark do logo, 40px), texto centralizado */
+.top-actions .btn{width:100%;height:40px;min-height:40px;padding:0 8px;font-size:13.5px;line-height:1;border-radius:12px;white-space:nowrap;text-align:center;justify-content:center}
+.top-actions .btn-ghost{border-width:1.5px}
+.top-actions .btn-accent{box-shadow:0 6px 14px -8px rgba(245,179,1,.9)}
 .hero{background:linear-gradient(155deg,var(--brand) 0%,var(--brand2) 62%,#1a4d99 100%);color:#fff;position:relative;overflow:hidden}
 .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding:64px 0 72px;position:relative;z-index:1;align-items:center}
 .hero .tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800}
@@ -292,6 +295,89 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .sec-center{margin-left:auto;margin-right:auto;text-align:center}
 .thermo-card{padding:26px;max-width:860px;margin:0 auto}
 .thermo-card .thermo{margin-top:0;border:0;padding:0;background:none}
+/* seção do termômetro da home (referência do Andrew) */
+#termometro .sec-head{max-width:52rem;margin-bottom:30px}
+#termometro .sec-head h2{color:var(--brand);font-size:clamp(31px,4.2vw,44px);line-height:1.14}
+#termometro .sec-head h2 .orange{color:#e8590c}
+#termometro .sec-head p{max-width:46rem;margin:0 auto}
+#termometro .sec-head p b{color:var(--ink)}
+#termometro .thermo-card{border-radius:24px;padding:26px 28px}
+#termometro .thermo-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:16px}
+#termometro .thermo-title{font-size:13px;letter-spacing:.07em}
+#termometro .thermo-chip{font-size:15px;padding:9px 17px;line-height:1.3}
+#termometro .thermo-track{grid-template-columns:repeat(6,1fr);gap:7px}
+#termometro .thermo .seg.lv4{background:#d92d20;opacity:.35}
+#termometro .thermo .seg.lv4.on{opacity:1}
+#termometro .thermo .seg.lv5{background:#912018;opacity:.35}
+#termometro .thermo .seg{height:17px}
+#termometro .thermo-labels{grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}
+#termometro .thermo-labels span{font-size:12.5px}
+.thermo-alert{margin:18px 0 0;background:#fef3f2;border:1px solid #f8d7d2;border-radius:15px;padding:15px 17px;font-size:15.5px;line-height:1.55;color:#7a271a}
+.thermo-alert .red{color:var(--bad);font-weight:900}
+@media(max-width:560px){
+  #termometro .sec-head{margin-bottom:24px}
+  #termometro .thermo-card{padding:20px 16px;border-radius:22px}
+  #termometro .thermo-chip{font-size:14.5px;padding:8px 15px}
+  #termometro .thermo-track,#termometro .thermo-labels{gap:5px}
+  #termometro .thermo .seg{height:15px}
+  #termometro .thermo-labels span{font-size:10.5px}
+  .thermo-alert{font-size:15px;padding:14px 15px}
+}
+/* modelos de aviso no WhatsApp (abaixo do termômetro) */
+.wa-section .sec-head{margin-bottom:28px}
+.wa-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:880px;margin:0 auto 32px}
+.wa-tab{display:inline-flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:12px 19px;font-weight:900;font-size:15px;color:var(--brand);min-height:48px;transition:background .15s,border-color .15s,color .15s}
+.wa-tab .dot{width:11px;height:11px;border-radius:50%;flex:none}
+.wa-tab[data-wa="processo"] .dot{background:#f5b301}
+.wa-tab[data-wa="mandado"] .dot{background:#f79009}
+.wa-tab[data-wa="oficial"] .dot{background:#e8590c}
+.wa-tab[data-wa="localizado"] .dot{background:#d92d20}
+.wa-tab[data-wa="apreensao"] .dot{background:#912018}
+.wa-tab[data-wa="encerrado"] .dot{background:#12b76a}
+.wa-tab:hover{border-color:var(--brand2)}
+.wa-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wa-tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -14px rgba(11,42,91,.8)}
+.wa-tab.urgent{color:var(--bad);border-color:#f5c6c0}
+.wa-tab.urgent[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 12px 24px -14px rgba(180,35,24,.85)}
+.wa-phone{max-width:402px;margin:0 auto;background:#0b141a;border-radius:42px;padding:11px;box-shadow:0 34px 64px -28px rgba(11,42,91,.55)}
+.wa-screen{border-radius:32px;overflow:hidden;background:#ece5dd}
+.wa-head{display:flex;align-items:center;gap:11px;background:#075e54;color:#fff;padding:13px 16px}
+.wa-avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.wa-head b{display:block;font-size:16.5px;line-height:1.2}
+.wa-status{display:block;font-size:12.5px;color:#bfe3da;line-height:1.3}
+.wa-head .wa-head-icons{margin-left:auto;display:flex;gap:19px;color:#d9f2ec}
+.wa-chat{padding:18px 16px 22px 23px;min-height:402px;background-color:#ece5dd;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px);background-size:22px 22px}
+.wa-day{display:table;margin:0 auto 16px;background:rgba(255,255,255,.88);border-radius:8px;padding:5px 13px;font-size:12px;font-weight:700;color:#54656f;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wa-msg{position:relative;background:#dcf8c6;color:#111b21;border-radius:12px;border-top-left-radius:2px;padding:13px 15px 9px;font-size:15px;line-height:1.55;box-shadow:0 1px 1px rgba(0,0,0,.14)}
+.wa-msg::before{content:"";position:absolute;left:-7px;top:0;border:8px solid transparent;border-top-color:#dcf8c6;border-right-color:#dcf8c6}
+.wa-msg h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+.wa-msg p{margin:0 0 9px}
+.wa-msg .veh{display:block;background:rgba(255,255,255,.55);border-radius:9px;padding:8px 11px;font-weight:900;margin:0 0 9px}
+.wa-msg .addr{display:block;font-weight:800;margin:0 0 9px}
+.wa-msg .time{display:block;text-align:right;font-size:11.5px;color:#667781}
+.wa-msg.urgent{background:#ffe9e6;border:1.5px solid #f2a49c}
+.wa-msg.urgent::before{border-top-color:#ffe9e6;border-right-color:#ffe9e6}
+.wa-msg.urgent h3{color:var(--bad)}
+.wa-msg.good h3{color:var(--ok)}
+.wa-msg.pop{animation:waPop .38s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes waPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.wa-typing{display:inline-flex;gap:5px;background:#fff;border-radius:12px;border-top-left-radius:2px;padding:15px 16px;box-shadow:0 1px 1px rgba(0,0,0,.14)}
+.wa-typing i{width:8px;height:8px;border-radius:50%;background:#8696a0;animation:waTyping 1s infinite}
+.wa-typing i:nth-child(2){animation-delay:.15s}
+.wa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes waTyping{0%,60%,100%{transform:none;opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+.wa-inputbar{display:flex;align-items:center;gap:9px;padding:10px 12px 13px;background:#ece5dd}
+.wa-inputbar .fake-input{flex:1;background:#fff;border-radius:999px;padding:12px 17px;color:#8696a0;font-size:15px}
+.wa-inputbar .mic{flex:none;width:46px;height:46px;border-radius:50%;background:#00a884;color:#fff;display:grid;place-items:center}
+.wa-note{text-align:center;color:var(--muted);font-size:14px;line-height:1.6;max-width:35rem;margin:24px auto 0}
+@media(max-width:560px){
+  .wa-tabs{gap:8px;margin-bottom:26px}
+  .wa-tab{padding:11px 15px;font-size:14px;min-height:46px}
+  .wa-phone{border-radius:34px;padding:8px}
+  .wa-screen{border-radius:27px}
+  .wa-chat{min-height:432px;padding:16px 13px 20px 20px}
+}
+@media(prefers-reduced-motion:reduce){.wa-msg.pop{animation:none}.wa-typing i{animation:none}}
 .renajud-line{display:flex;gap:14px;align-items:center;max-width:860px;margin:24px auto 0;background:var(--renajud-bg);border:1.5px solid #c4b5fd;border-radius:17px;padding:16px 18px;font-size:15px;line-height:1.6;color:#4a2b7a}
 .renajud-line .renajud-seal{flex:none}
 .coverage-line{max-width:860px;margin:18px auto 0;font-size:13.5px;line-height:1.65;color:var(--muted);text-align:center}
@@ -318,24 +404,40 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .hero-monthly h2{font-size:25px;line-height:1.2;margin:2px 0 8px;font-weight:900}
 .hero-monthly .sub{color:var(--muted);font-size:15.5px;line-height:1.6;margin:0 0 20px}
 .hero-monthly .sub b{color:var(--ink)}
-.plan-rows{display:grid;gap:10px}
-.plan-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#f7f9fc;border:2px solid var(--line);border-radius:17px;padding:15px 17px;color:var(--ink);transition:border-color .15s,background .15s}
-.plan-row:hover{border-color:var(--brand2);background:#eef4ff}
-.plan-row.main{border-color:var(--brand);background:#eef4ff}
+.plan-rows{display:grid;gap:16px;margin-top:26px}
+.plan-row{position:relative;display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);transition:border-color .15s,background .15s}
+.plan-row:hover{border-color:var(--brand2);background:#f7faff}
+.plan-row.main{border-color:var(--brand);background:#eef4ff;padding-top:24px}
+.plan-row .p-flag{position:absolute;top:-13px;left:16px;background:var(--brand);color:var(--accent);font-size:11.5px;font-weight:900;letter-spacing:.06em;line-height:1;padding:7px 13px;border-radius:999px}
+.plan-row .p-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .plan-row .p-info{flex:1;min-width:0}
-.plan-row .p-info b{display:block;font-size:17px;line-height:1.25}
-.plan-row .p-info span{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:2px}
-.plan-row .p-price{flex:none;text-align:right;font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--brand);line-height:1.15}
-.plan-row .p-price small{display:block;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:0}
-.plan-row .p-go{flex:none;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:14.5px;padding:11px 17px;border-radius:12px;white-space:nowrap}
-.hero-monthly .foot{font-size:13.5px;color:var(--muted);text-align:center;margin:16px 0 0;line-height:1.55}
-.hero-avulsa{max-width:560px;margin:42px auto 0;text-align:center}
-.hero-avulsa h2{font-size:20px;line-height:1.25;margin:0 0 7px;font-weight:900;color:#fff}
-.hero-avulsa>p{color:#c9dcfa;font-size:15px;line-height:1.58;margin:0 auto 15px;max-width:31rem}
+.plan-row .p-info b{display:block;font-size:20px;line-height:1.2;font-weight:900}
+.plan-row .p-info span{display:block;color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:3px}
+.plan-row .p-price{flex:none;text-align:right;font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--brand);line-height:1.1;white-space:nowrap}
+.plan-row .p-price .p-cur{font-size:15px;font-weight:900;letter-spacing:0}
+.plan-row .p-price .p-per{font-size:15px;font-weight:900;letter-spacing:0}
+.plan-row .p-price small{display:block;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:4px}
+.plan-row .p-chip{display:inline-block;margin-top:14px;background:#fdf0c2;color:#7a5b00;font-size:13.5px;font-weight:800;line-height:1.4;padding:7px 11px;border-radius:9px}
+.plan-row .p-go{display:block;width:100%;text-align:center;margin-top:14px;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:16.5px;line-height:1.25;padding:15px 18px;border-radius:13px;box-shadow:0 10px 20px -12px rgba(245,179,1,.95)}
+.hero-monthly .foot{font-size:14px;color:var(--muted);text-align:center;margin:18px 0 0;line-height:1.6}
+.hero-monthly{scroll-margin-top:84px}
+.hero-avulsa{max-width:640px;margin:52px auto 0;text-align:left}
+.hero-avulsa h2{font-size:clamp(28px,4vw,36px);line-height:1.15;margin:0 0 12px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.hero-avulsa>p{color:#c9dcfa;font-size:17px;line-height:1.6;margin:0 0 20px}
 .hero-avulsa>p b{color:#fff}
-.hero-avulsa .cpf-form{padding:19px 20px;border-radius:21px;box-shadow:0 22px 44px -26px rgba(0,0,0,.5)}
-.hero-avulsa .cpf-input{font-size:20px;padding:15px}
-.hero-avulsa .cpf-form-row .btn{padding:14px 22px;font-size:16px}
+.hero-avulsa .cpf-form{max-width:none;padding:24px 22px;border-radius:24px;box-shadow:0 22px 44px -26px rgba(0,0,0,.5)}
+.hero-avulsa .cpf-form-head{flex-direction:column;align-items:flex-start;gap:11px;margin-bottom:16px}
+.hero-avulsa .cpf-form-head label.f{font-size:18px;margin:0}
+.hero-avulsa .price-seal{font-size:15px;padding:9px 18px}
+.hero-avulsa .cpf-form-row{flex-direction:column;gap:12px}
+.hero-avulsa .cpf-input{font-size:21px;padding:16px;background:#f7f9fc}
+.hero-avulsa .cpf-form-row .btn{width:100%;padding:17px 22px;font-size:17.5px;border-radius:15px}
+.avulsa-warn{margin-top:16px;background:#fef3f2;border:1.5px solid #f5c6c0;border-radius:16px;padding:16px 18px;color:#7a271a;font-size:15.5px;line-height:1.58}
+.avulsa-warn p{margin:0}
+.avulsa-warn .red{color:var(--bad);font-weight:900}
+.avulsa-warn .warn-link{display:block;margin-top:12px;color:var(--brand);font-weight:900;text-decoration:none;line-height:1.45}
+.avulsa-warn .warn-link:hover{text-decoration:underline;text-underline-offset:3px}
+.hero-avulsa .hint{text-align:left;margin-top:12px}
 .risk-section{background:linear-gradient(165deg,#2b0a08,#5c130d 58%,#7a1a10);color:#fff}
 .risk-section .sec-head h2{color:#fff}
 .risk-section .sec-head p{color:#ffdcd6}
@@ -711,7 +813,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
   .app-main{padding:20px 16px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .stat-grid{grid-template-columns:1fr 1fr}
   .vehicle-meta{grid-template-columns:1fr 1fr}
-  .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav button{background:none;border:0;border-radius:13px;padding:8px 2px;font-size:12.5px;font-weight:900;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
   .bottom-nav button[aria-current="true"]{color:var(--brand);background:#eef4ff}
   .bottom-nav .badge{position:absolute;top:4px;right:calc(50% - 24px);background:var(--bad);color:#fff;font-size:11px;font-weight:900;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
@@ -727,6 +829,163 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
   .vehicle-top{flex-direction:column}
   .login-card{padding:26px 20px}
   .card{padding:19px}
+}
+
+
+/* ============ RADAR DE TAG (protótipo) ============ */
+.radar-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.radar-panel{background:linear-gradient(160deg,var(--brand),#081f42);color:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+.radar-screen{position:relative;aspect-ratio:1;max-height:430px;margin:0 auto;border-radius:50%;overflow:hidden;
+  background:
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 50% 0/100% 50% no-repeat,
+    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 50%/50% 100% no-repeat,
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 52px,rgba(126,166,224,.35) 52px 54px),
+    radial-gradient(circle at 50% 50%,#123f82 0%,#0b2a5b 62%,#071c3d 100%);
+  border:2px solid rgba(126,166,224,.45)}
+.radar-sweep{position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .3s;
+  background:conic-gradient(from 0deg,rgba(245,179,1,.45),rgba(245,179,1,.08) 55deg,transparent 80deg)}
+.radar-panel.scanning .radar-sweep{opacity:1;animation:radarSpin 2.6s linear infinite}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+.radar-you{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:3}
+.radar-you .dot{display:block;width:16px;height:16px;margin:0 auto;border-radius:50%;background:#fff;border:4px solid var(--accent);box-shadow:0 0 0 6px rgba(245,179,1,.25)}
+.radar-you span{display:block;margin-top:6px;font-size:11px;font-weight:900;letter-spacing:.06em;color:#c9dcfa}
+.radar-blip{position:absolute;z-index:2;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .4s}
+.radar-blip.show{opacity:1}
+.radar-blip .bdot{display:block;width:15px;height:15px;margin:0 auto;border-radius:50%;background:#7ea6e0;box-shadow:0 0 0 5px rgba(126,166,224,.25)}
+.radar-blip small{display:block;margin-top:4px;font-size:11px;font-weight:800;color:#c9dcfa;white-space:nowrap}
+.radar-blip.hot .bdot{background:#d92d20;box-shadow:0 0 0 5px rgba(217,45,32,.3);animation:blipPulse 1.1s ease-in-out infinite}
+.radar-blip.hot small{color:#ffb4a6}
+.radar-blip.gone{opacity:.25}
+.radar-blip.gone .bdot{background:#12b76a;box-shadow:none;animation:none}
+@keyframes blipPulse{50%{box-shadow:0 0 0 11px rgba(217,45,32,.12)}}
+.radar-status{text-align:center;margin:20px 0 4px}
+.radar-status b{display:block;font-size:21px;line-height:1.3}
+.radar-status span{display:block;color:#c9dcfa;font-size:14.5px;line-height:1.55;margin-top:5px}
+.signal-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;margin-top:16px}
+.signal-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.signal-top .lbl{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#9db9e2}
+.signal-pct{font-size:30px;font-weight:900;line-height:1}
+.signal-dist{font-size:14px;font-weight:800;color:#c9dcfa}
+.signal-bars{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 10px}
+.signal-bars i{height:16px;border-radius:4px;background:rgba(255,255,255,.16)}
+.signal-bars i.on{background:#7ea6e0}
+.signal-box.lv-mid .signal-bars i.on{background:var(--accent)}
+.signal-box.lv-high .signal-bars i.on{background:#f79009}
+.signal-box.lv-max .signal-bars i.on{background:#ff5a4d}
+.signal-heat{font-size:15px;font-weight:900;line-height:1.4}
+.signal-heat small{display:block;font-weight:700;color:#c9dcfa;font-size:13.5px;margin-top:2px}
+.radar-actions{display:grid;gap:10px;margin-top:16px}
+.radar-actions .btn{width:100%;padding:16px;font-size:16.5px}
+.radar-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-beep{background:#fff;color:var(--bad)}
+.btn-beep.apitando{background:var(--bad);color:#fff}
+.walk-box{margin-top:16px;background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.3);border-radius:18px;padding:16px}
+.walk-box .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#f5b301;margin-bottom:4px}
+.walk-box p{margin:0 0 12px;color:#c9dcfa;font-size:14px;line-height:1.55}
+.walk-box input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:pointer}
+.walk-box input[type=range][disabled]{opacity:.4;cursor:not-allowed}
+.walk-ends{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#9db9e2;margin-top:2px}
+.walk-auto{width:100%;margin-top:12px;background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:13px;padding:12px;font-weight:900;font-size:14.5px}
+.walk-auto[disabled]{opacity:.45;cursor:not-allowed}
+.tag-list{display:grid;gap:11px}
+.tag-item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:17px;padding:15px 16px;color:var(--ink)}
+.tag-item.sel{border-color:var(--bad);background:#fffafa}
+.tag-item.removed{opacity:.55}
+.tag-item .tic{flex:none;width:44px;height:44px;border-radius:50%;background:#eef4ff;color:var(--brand);display:grid;place-items:center}
+.tag-item.sel .tic{background:var(--bad-bg);color:var(--bad)}
+.tag-item .tinfo{flex:1;min-width:0}
+.tag-item .tinfo b{display:block;font-size:16px;line-height:1.3}
+.tag-item .tinfo span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.tag-item .tsig{flex:none;text-align:right}
+.tag-item .tsig b{display:block;font-size:17px}
+.tag-item .tsig span{font-size:12px;font-weight:800;color:var(--muted)}
+.radar-empty{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.radar-steps{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.radar-steps li{display:flex;gap:13px;font-size:15px;line-height:1.55;color:#344054}
+.radar-steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.radar-steps b{color:var(--ink)}
+.hide-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hide-chips span{background:#f2f6fd;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:800;color:var(--brand)}
+.radar-success{display:none;gap:13px;align-items:flex-start;background:var(--ok-bg);border:1.5px solid #a6e8c5;border-radius:18px;padding:18px;margin-top:18px;font-size:15px;line-height:1.6}
+.radar-success.show{display:flex}
+.radar-success b{display:block;font-size:16.5px;color:var(--ok)}
+.radar-note{margin-top:18px;background:var(--warn-bg);border:1px solid #fedf89;border-radius:18px;padding:17px 18px;font-size:14.5px;line-height:1.65;color:#7a4a08}
+.radar-note b{color:#93370d}
+/* radar: modo real (Web Bluetooth) x demonstração */
+.radar-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px;margin-bottom:18px}
+.radar-mode button{border:0;background:none;border-radius:12px;padding:12px 8px;font-weight:900;font-size:14.5px;line-height:1.3;color:#c9dcfa;min-height:52px}
+.radar-mode button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.radar-mode-note{margin:-8px 2px 16px;color:#ffd98a;font-size:13.5px;line-height:1.55;font-weight:700}
+.real-guide{margin-top:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:16px}
+.real-guide .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#f5b301;margin-bottom:4px}
+.real-guide p{margin:0 0 10px;color:#dbe7fb;font-size:14.5px;line-height:1.6}
+.real-guide p:last-child{margin-bottom:0}
+.real-guide .honest{color:#9db9e2;font-size:13.5px}
+.wide-row{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+.wide-row .winfo{flex:1;min-width:0}
+.wide-row b{display:block;font-size:15px}
+.wide-row span{display:block;color:#c9dcfa;font-size:13.5px;line-height:1.5;margin-top:2px}
+.real-state{margin-top:16px;background:#fff7e0;border:1.5px solid #fedf89;color:#5c3d05;border-radius:18px;padding:17px 18px;font-size:15px;line-height:1.6;text-align:left}
+.real-state h3{margin:0 0 8px;font-size:17.5px;color:#7a4a08}
+.real-state p{margin:0 0 10px}
+.real-state p:last-child{margin-bottom:0}
+.real-state ol,.real-state ul{margin:0 0 12px;padding-left:22px;display:grid;gap:8px}
+.real-state .addr{display:flex;gap:9px;align-items:stretch;margin:10px 0 12px}
+.real-state .addr code{flex:1;min-width:0;background:#fff;border:1.5px solid #e8d9ae;border-radius:11px;padding:11px 13px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;word-break:break-all;line-height:1.45}
+.real-state .addr button{flex:none;background:var(--brand);color:#fff;border:0;border-radius:11px;padding:0 18px;font-weight:900;font-size:14.5px}
+.real-state .state-actions{display:grid;gap:9px;margin-top:13px}
+.real-state .state-actions .btn{width:100%;padding:14px;font-size:15.5px}
+.tag-item.stale{opacity:.55}
+.tag-item .suspect-badge{display:inline-block;background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;letter-spacing:.03em;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.tag-item .sep-badge{display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #fedf89;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.radar-blip.stale{opacity:.3}
+@media(max-width:900px){.radar-grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .radar-panel{padding:18px 16px}
+  .bottom-nav button{font-size:12px;padding:7px 1px}
+}
+@media(prefers-reduced-motion:reduce){.radar-panel.scanning .radar-sweep{animation:none}.radar-blip.hot .bdot{animation:none}}
+
+/* ============ ÁREA ADM ============ */
+.adm-balances{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.adm-balance{background:#fff;border:1px solid var(--line);border-top:8px solid #cfd9e8;border-radius:22px;padding:22px;display:flex;flex-direction:column}
+.adm-balance.st-ok{border-top-color:#12b76a}
+.adm-balance.st-baixo{border-top-color:#f5b301;background:#fffdf5}
+.adm-balance.st-critico{border-top-color:#d92d20;background:#fffafa}
+.adm-balance-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.adm-balance h3{margin:0;font-size:20px}
+.adm-balance .adm-sub{color:var(--muted);font-size:14px;line-height:1.45;margin:3px 0 0}
+.adm-seal{flex:none;display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:900;line-height:1.25}
+.adm-seal.st-ok{background:var(--ok-bg);color:var(--ok)}
+.adm-seal.st-baixo{background:#fef6d8;color:#8a6100}
+.adm-seal.st-critico{background:var(--bad-bg);color:var(--bad)}
+.adm-seal.st-desconhecido{background:#f2f4f7;color:var(--muted)}
+.adm-amount{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:18px 0 2px}
+.adm-amount small{font-size:17px;font-weight:800;color:var(--muted);letter-spacing:0}
+.adm-days{font-size:16.5px;font-weight:800;color:var(--brand);margin:0 0 4px}
+.adm-source{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.45}
+.adm-recharge{border-radius:14px;padding:13px 15px;font-size:15px;line-height:1.5;font-weight:800;margin:0 0 16px}
+.adm-recharge.st-baixo{background:var(--warn-bg);border:1.5px solid #fedf89;color:#7a3a06}
+.adm-recharge.st-critico{background:var(--bad-bg);border:1.5px solid #f5c6c0;color:#7a271a}
+.adm-balance .btn{margin-top:auto;width:100%}
+.adm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.adm-list{list-style:none;margin:0;padding:0}
+.adm-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.adm-row:first-child{border-top:0;padding-top:2px}
+.adm-row:last-child{padding-bottom:2px}
+.adm-row b{display:block;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.adm-row span{color:var(--muted);font-size:14px;line-height:1.5;display:block;overflow-wrap:anywhere}
+.adm-row .adm-right{text-align:right;flex:none}
+.adm-row .adm-right b{white-space:nowrap}
+.adm-empty{color:var(--muted);font-size:15px;line-height:1.55;margin:4px 0 2px}
+.adm-queue-chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.adm-demo-chip{margin-top:10px}
+@media(max-width:860px){.adm-balances,.adm-two{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .adm-balance{padding:19px 17px}
+  .adm-amount{font-size:38px}
+  .adm-row{gap:10px}
+  .adm-row .adm-right b{white-space:normal}
 }
 
 /* ============ FOCO MOBILE (360–430px primeiro) ============ */
@@ -746,17 +1005,15 @@ img,svg{max-width:100%}
   .copyrow button{min-height:52px;padding:0 20px}
   .hint{font-size:14.5px;line-height:1.55}
   /* topo */
-  .topbar-in{padding:10px 0;gap:8px}
+  .topbar .topbar-in{padding:9px 16px;gap:8px}
   .logo{font-size:17px;gap:8px;min-width:0}
   .logo .mark{width:38px;height:38px;border-radius:12px}
   .logo small{font-size:10px;white-space:nowrap}
   .topbar .logo{white-space:nowrap;flex:none}
   .topbar .logo small{display:none}
-  .top-actions{flex:none;gap:7px}
-  .top-actions .btn{padding:11px 14px;font-size:14.5px;border-radius:13px;white-space:nowrap}
-  .top-actions #btn-top-login{padding:11px 13px}
-  .top-cta-full{display:none}
-  .top-cta-short{display:inline}
+  .top-actions{flex:none;gap:6px}
+  /* botões gêmeos: mesma largura/altura, altura alinhada ao mark do logo (38px) */
+  .top-actions .btn{height:38px;min-height:38px;padding:0 5px;font-size:13px;border-radius:11px;white-space:nowrap}
   /* hero: respiro no topo (selo longe do cabeçalho) + título+campo+botão na 1ª tela */
   .hero .hero-lean{padding:40px 16px 50px;text-align:left}
   .hero-lean .tag{font-size:11.5px;line-height:1.4;padding:7px 12px}
@@ -770,12 +1027,24 @@ img,svg{max-width:100%}
   .hero-monthly .flag-main{left:18px;font-size:12px;padding:6px 14px}
   .hero-monthly h2{font-size:22px}
   .hero-monthly .sub{font-size:15.5px}
-  .plan-row{gap:11px;padding:14px 15px;flex-wrap:wrap}
-  .plan-row .p-info{flex:1 1 8.5rem}
-  .plan-row .p-price{font-size:19px}
-  .plan-row .p-go{padding:11px 15px}
-  .hero-avulsa{margin-top:38px;text-align:left}
-  .hero-avulsa>p{margin-left:0}
+  .plan-rows{gap:15px}
+  .plan-row{padding:16px 15px;border-radius:17px}
+  .plan-row.main{padding-top:22px}
+  .plan-row .p-top{gap:10px}
+  .plan-row .p-info b{font-size:18px}
+  .plan-row .p-info span{font-size:13.5px}
+  .plan-row .p-price{font-size:23px}
+  .plan-row .p-price .p-cur,.plan-row .p-price .p-per{font-size:13.5px}
+  .plan-row .p-price small{font-size:12px}
+  .plan-row .p-chip{font-size:13px}
+  .plan-row .p-go{padding:14px 15px;font-size:16px}
+  .hero-avulsa{margin-top:42px;text-align:left}
+  .hero-avulsa h2{font-size:29px}
+  .hero-avulsa>p{margin-left:0;font-size:16.5px}
+  .hero-avulsa .cpf-form{padding:20px 18px;border-radius:22px}
+  .hero-avulsa .cpf-form-head label.f{font-size:17px}
+  .hero-avulsa .cpf-form-row .btn{font-size:clamp(15px,4.4vw,17px);padding:16px 10px;white-space:nowrap}
+  .avulsa-warn{padding:15px 16px;font-size:15px}
   .hero-price{text-align:center}
   .hero-or{margin-top:32px}
   .hero-lean .lead{font-size:16.5px;line-height:1.58;margin:0 0 22px}
@@ -940,8 +1209,7 @@ img,svg{max-width:100%}
 @media(max-width:380px){
   .topbar .logo{font-size:16px;gap:7px}
   .topbar .logo .mark{width:34px;height:34px}
-  .top-actions .btn{padding:10px 11px;font-size:14px}
-  .top-actions #btn-top-login{padding:10px 11px}
+  .top-actions .btn{height:34px;min-height:34px;padding:0 5px;font-size:12.5px;border-radius:10px}
   .hero-lean h1{font-size:32px}
   .logo small{display:none}
   .mobile-cta-txt{display:none}
@@ -953,8 +1221,7 @@ img,svg{max-width:100%}
   .topbar .logo{font-size:15px;gap:6px}
   .topbar .logo .mark{width:32px;height:32px}
   .top-actions{gap:5px}
-  .top-actions .btn{padding:9px 10px;font-size:13.5px}
-  .top-actions #btn-top-login{padding:9px 10px}
+  .top-actions .btn{height:32px;min-height:32px;padding:0 4px;font-size:12px;border-radius:10px}
 }
 @media(prefers-reduced-motion:reduce){.mobile-cta{transition:none}}
 </style>
@@ -977,7 +1244,7 @@ img,svg{max-width:100%}
       </nav>
       <div class="top-actions">
         <button class="btn btn-ghost btn-sm" id="btn-top-login" data-nav="login" type="button">Entrar</button>
-        <button class="btn btn-accent btn-sm" data-scroll="planos" type="button"><span class="top-cta-full">Vigiar meu carro</span><span class="top-cta-short">Vigiar</span></button>
+        <button class="btn btn-accent btn-sm" data-scroll="planos" type="button">Vigiar</button>
       </div>
     </div>
   </header>
@@ -992,7 +1259,7 @@ img,svg{max-width:100%}
       </div>
       <p class="hero-closing">Não espere descobrir que seu carro está sendo procurado quando o oficial bater à sua porta. <b>Quem é avisado antes tem mais tempo para agir. Não deixe para descobrir tarde demais.</b></p>
 
-      <div class="hero-monthly">
+      <div class="hero-monthly" id="mensal">
         <span class="flag-main">O PRINCIPAL · TODO MÊS</span>
         <h2>🚨 Seu carro vigiado todos os dias. Não seja pego de surpresa!</h2>
         <div class="monthly-copy">
@@ -1001,28 +1268,38 @@ img,svg{max-width:100%}
           <p class="monthly-close">🛡️ Com o Alerta Total, você nunca fica no escuro.</p>
         </div>
         <div class="plan-rows">
-          <button class="plan-row main" data-plan="essencial" type="button">
-            <span class="p-info"><b>Essencial</b><span>1 carro vigiado</span></span>
-            <span class="p-price">R$ 69,86<small>por mês</small></span>
-            <span class="p-go">Assinar</span>
+          <button class="plan-row" data-plan="essencial" type="button">
+            <span class="p-top">
+              <span class="p-info"><b>Essencial</b><span>1 carro sob vigia</span></span>
+              <span class="p-price"><span class="p-cur">R$</span> 69,86<span class="p-per">/mês</span><small>só R$ 2,33 por dia</small></span>
+            </span>
+            <span class="p-chip">⚠ Trabalhe, alugue, rode sem medo do guincho.</span>
+            <span class="p-go">Vigiar meu carro</span>
           </button>
-          <button class="plan-row" data-plan="plus" type="button">
-            <span class="p-info"><b>Plus</b><span>Até 5 carros vigiados</span></span>
-            <span class="p-price">R$ 159,99<small>por mês</small></span>
-            <span class="p-go">Assinar</span>
+          <button class="plan-row main" data-plan="plus" type="button">
+            <span class="p-flag">MAIS ESCOLHIDO</span>
+            <span class="p-top">
+              <span class="p-info"><b>Plus</b><span>Até 5 carros sob vigia</span></span>
+              <span class="p-price"><span class="p-cur">R$</span> 159,99<span class="p-per">/mês</span><small>só R$ 1,07 por dia por carro</small></span>
+            </span>
+            <span class="p-chip">⚠ A mensalidade não é nada perto de perder o carro e continuar devendo ao banco.</span>
+            <span class="p-go">Vigiar meus carros</span>
           </button>
           <button class="plan-row" data-plan="frota" type="button">
-            <span class="p-info"><b>Frota</b><span>Até 10 carros vigiados</span></span>
-            <span class="p-price">R$ 249,99<small>por mês</small></span>
-            <span class="p-go">Assinar</span>
+            <span class="p-top">
+              <span class="p-info"><b>Frota</b><span>Até 10 carros sob vigia</span></span>
+              <span class="p-price"><span class="p-cur">R$</span> 249,99<span class="p-per">/mês</span><small>só R$ 0,83 por dia por carro</small></span>
+            </span>
+            <span class="p-chip">⚠ A mensalidade não é nem 0,1% do valor que você perde se levarem seus carros</span>
+            <span class="p-go">Proteger a frota</span>
           </button>
         </div>
-        <p class="foot">Sem fidelidade: quitou, cancela. Pix Automático ou cartão recorrente — debita sozinho, sem você precisar lembrar todo mês.</p>
+        <p class="foot">Sem fidelidade. Quitou, cancelou.<br>Débito automático: você esquece, a vigia não.</p>
       </div>
 
       <div class="hero-avulsa">
-        <h2>Só quer saber a etapa de hoje?</h2>
-        <p>Então é a <b>consulta avulsa</b>: uma consulta <b>única</b>, sem assinatura. Ela mostra como a procura está hoje — e só hoje.</p>
+        <h2>O banco já está atrás do seu carro?</h2>
+        <p>Descubra <b>hoje</b> em que etapa está a busca: processo aberto, mandado expedido ou oficial já na rua. <b>Uma consulta só</b>, sem assinatura.</p>
         <form class="cpf-form" id="form-hero-cpf" novalidate>
           <div class="cpf-form-head">
             <label class="f" for="hero-cpf">CPF do titular do financiamento</label>
@@ -1030,9 +1307,13 @@ img,svg{max-width:100%}
           </div>
           <div class="cpf-form-row">
             <input class="cpf-input" id="hero-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" placeholder="000.000.000-00" maxlength="14" aria-describedby="hero-cpf-hint">
-            <button class="btn btn-brand" type="submit">Descobrir a etapa</button>
+            <button class="btn btn-brand" type="submit">Ver se estão atrás do meu carro</button>
           </div>
-          <p class="hint" id="hero-cpf-hint">Sem cadastro, no Pix. Atenção: é a <b>foto de hoje</b>. Se o mandado sair amanhã, a avulsa não te avisa — quem vigia o amanhã é a <b>mensal</b> aqui em cima.</p>
+          <p class="hint" id="hero-cpf-hint" hidden></p>
+          <div class="avulsa-warn">
+            <p>⚠ <span class="red">Atenção:</span> a avulsa mostra <span class="red">só hoje</span>. Ela <span class="red">não vigia</span> seu carro. Se o mandado sair amanhã, <span class="red">ninguém vai te avisar</span> — e você descobre quando o guincho chegar.</p>
+            <a class="warn-link" href="#mensal">Quer ser avisado antes? Vigie com o plano mensal ↑</a>
+          </div>
         </form>
       </div>
     </div>
@@ -1042,23 +1323,94 @@ img,svg{max-width:100%}
   <section class="section alt" id="termometro">
     <div class="wrap">
       <div class="sec-head sec-center">
-        <h2>Você não perde o carro quando o processo abre. Perde quando ele é localizado. E esse dia não vem com aviso.</h2>
-        <p>Cada etapa é um passo do oficial na sua direção — e quem não acompanha só enxerga a última, quando o guincho já está na porta. O <b>termômetro de localização</b> mostra, em 5 etapas e sem juridiquês, exatamente quão perto ele está do seu carro.</p>
+        <h2>O processo não leva seu carro. O oficial leva. <span class="orange">E ele não avisa quando vem.</span></h2>
+        <p>Cada etapa é o oficial <b>um passo mais perto da sua porta</b>. Quem não acompanha só descobre na última, com o guincho já na frente de casa. O <b>termômetro de localização</b> mostra, em 6 etapas e sem juridiquês, <b>quão perto ele está</b>.</p>
       </div>
       <div class="card thermo-card">
-        <div class="thermo lv3"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Etapa 4 de 5 · Oficial foi ao endereço</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização na etapa 4 de 5: oficial foi ao endereço"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on current"></span><span class="seg lv4"></span></div><div class="thermo-labels"><span>Sem processo</span><span>Processo aberto</span><span>Mandado expedido</span><span class="cur">Oficial foi ao endereço</span><span>Veículo localizado</span></div><p class="thermo-note">Nesta etapa, o oficial <b>já foi ao endereço</b>. Desta vez o carro não estava lá. Na próxima pode estar — e aí não tem conversa, não tem prazo, não tem “me dá uma semana”: <b>localizou, levou</b>. Quem não acompanha descobre essa etapa com o guincho na porta. Acelere a quitação <b>agora</b>.</p></div>
+        <div class="thermo lv4"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Etapa 5 de 6 · Veículo localizado</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização na etapa 5 de 6: veículo localizado"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on"></span><span class="seg lv4 on current"></span><span class="seg lv5"></span></div><div class="thermo-labels"><span>Sem processo</span><span>Processo aberto</span><span>Mandado expedido</span><span>Oficial na intimação</span><span class="cur">Veículo localizado</span><span>Apreensão iminente</span></div><p class="thermo-alert">🚨 <span class="red">Etapa 5:</span> o veículo foi localizado. O oficial pede autorização ao juiz — <span class="red">a apreensão é a próxima.</span></p></div>
       </div>
-      <div class="levels-grid">
-        <article class="level-card lv0"><span class="etapa">Etapa 1 de 5</span><h3>Sem processo</h3><p>Nada encontrado contra o titular nos tribunais consultados — <b>hoje</b>. Isso não é garantia de nada: amanhã o banco pode entrar em silêncio.</p><span class="act">Sem vigilância, você nem vê sair daqui.</span></article>
-        <article class="level-card lv1"><span class="etapa">Etapa 2 de 5</span><h3>Processo aberto</h3><p>O banco já entrou na Justiça contra o titular. Você ainda tem o carro — mas agora existe uma procura com o seu nome nela.</p><span class="act">O relógio começou. Negocie já.</span></article>
-        <article class="level-card lv2"><span class="etapa">Etapa 3 de 5</span><h3>Mandado expedido</h3><p>O juiz autorizou a apreensão. Não é ameaça nem cobrança: é um oficial autorizado a procurar e levar o seu carro.</p><span class="act">Perigo real. Acelere a quitação.</span></article>
-        <article class="level-card lv3"><span class="etapa">Etapa 4 de 5</span><h3>Oficial foi ao endereço</h3><p>Ele já esteve lá. Se não achou desta vez, pode voltar a qualquer momento — na sua casa, no trabalho, na casa da família, na frente de quem estiver.</p><span class="act">A próxima visita pode ser a última.</span></article>
-        <article class="level-card lv4"><span class="etapa">Etapa 5 de 5</span><h3>Veículo localizado</h3><p>Veículo localizado = <b>acabou o tempo de se organizar</b>. O carro vai para o guincho e recuperar depois custa muito mais — se ainda der.</p><span class="act">Não espere chegar aqui para agir.</span></article>
-      </div>
-      <p class="renajud-line"><span class="renajud-seal on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.4"/></svg>RENAJUD ATIVO</span><span>Se as movimentações mostrarem o <b>bloqueio do veículo no Detran (Renajud)</b> — ele não transfere nem licencia até resolver — o selo acende no carro: sinal de que o banco está fechando o cerco e o caso esquentou de verdade.</span></p>
-      <p class="coverage-line">* <b>Cobertura nacional:</b> varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul. E o termômetro lê o que o tribunal já publicou: movimentação ainda não publicada ainda não aparece. Processo em segredo de justiça sai da consulta pública, e a busca extrajudicial (Lei 14.711/2023), sem processo, não aparece.</p>
     </div>
   </section>
+
+  <!-- 2b · MODELOS DE AVISO NO WHATSAPP -->
+  <section class="section wa-section" id="avisos-whatsapp">
+    <div class="wrap">
+      <div class="sec-head sec-center">
+        <h2>Veja como o aviso chega no seu WhatsApp</h2>
+        <p>Você não precisa estar dentro do site todos os dias — a gente te avisa antes de qualquer coisa acontecer. Toque em cada situação e veja a mensagem que chega no seu celular.</p>
+      </div>
+      <div class="wa-tabs" role="group" aria-label="Situações de aviso no WhatsApp">
+        <button class="wa-tab" type="button" data-wa="processo" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Processo aberto</button>
+        <button class="wa-tab" type="button" data-wa="mandado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Mandado expedido</button>
+        <button class="wa-tab" type="button" data-wa="oficial" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Oficial na intimação</button>
+        <button class="wa-tab urgent" type="button" data-wa="localizado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Veículo localizado 🚨</button>
+        <button class="wa-tab urgent" type="button" data-wa="apreensao" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Apreensão iminente 🚨</button>
+        <button class="wa-tab" type="button" data-wa="encerrado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Caso encerrado</button>
+      </div>
+      <div class="wa-phone">
+        <div class="wa-screen">
+          <div class="wa-head">
+            <span class="wa-avatar" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.6C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 11.6l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>Alerta Total</b><span class="wa-status" id="wa-status">online</span></span>
+            <span class="wa-head-icons" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+            </span>
+          </div>
+          <div class="wa-chat">
+            <span class="wa-day">HOJE</span>
+            <div id="wa-msg-slot" aria-live="polite">
+              <div class="wa-msg">
+                <h3>🚨 ALERTA — oficial foi fazer a intimação</h3>
+                <p>O oficial de justiça esteve no endereço para fazer a intimação e <b>não localizou o carro</b>.</p>
+                <span class="veh">🚗 Onix · placa final 3B21</span>
+                <p>Isso não encerra a procura: se não acha, ele volta com certidão negativa e a procura continua — ele pode voltar, e o banco pode indicar outro endereço. A vigilância continua e a gente te avisa de qualquer novidade.</p>
+                <span class="time">14:32</span>
+              </div>
+            </div>
+          </div>
+          <div class="wa-inputbar" aria-hidden="true">
+            <span class="fake-input">Mensagem</span>
+            <span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <p class="wa-note">São <b>exemplos</b> de como o aviso chega: o texto muda conforme a movimentação detectada no seu caso, sempre identificando o carro pelo modelo e pelo final da placa.</p>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var msgs={
+      processo:{cls:"",html:'<h3>⚠️ Alerta Total — processo aberto</h3><p>Detectamos que o banco entrou com a <b>busca e apreensão</b> do seu veículo.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>O monitoramento já está ativo: a gente vigia o processo por você e te avisa aqui no WhatsApp a cada movimentação importante. Fique de olho — o próximo passo pode ser o mandado.</p><span class="time">09:41</span>'},
+      mandado:{cls:"",html:'<h3>🚨 ALERTA — mandado expedido</h3><p>O juiz expediu o <b>mandado de busca e apreensão</b>. O oficial já está autorizado a procurar o seu carro.</p><span class="veh">🚗 Onix · placa final 3B21</span><span class="addr">📍 Endereço do mandado: R. das Palmeiras, 450 — Centro</span><p>Ele pode ir até esse endereço a qualquer momento. A procura entrou na fase mais perigosa.</p><span class="time">11:07</span>'},
+      oficial:{cls:"",html:'<h3>🚨 ALERTA — oficial foi fazer a intimação</h3><p>O oficial de justiça esteve no endereço para fazer a intimação e <b>não localizou o carro</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Isso não encerra a procura: se não acha, ele volta com certidão negativa e a procura continua — ele pode voltar, e o banco pode indicar outro endereço. A vigilância continua e a gente te avisa de qualquer novidade.</p><span class="time">14:32</span>'},
+      localizado:{cls:" urgent",html:'<h3>🚨🚨 URGENTE — veículo localizado</h3><p>O seu veículo foi <b>localizado pelo banco</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Verifique agora se há <b>localizador/rastreador</b> instalado no carro. Com o veículo localizado, o oficial pode pedir autorização ao juiz para fazer a apreensão.</p><span class="time">16:58</span>'},
+      apreensao:{cls:" urgent",html:'<h3>🚨🚨🚨 URGENTE — apreensão iminente</h3><p>O oficial de justiça <b>pediu autorização ao juiz</b> para apreender o seu veículo.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>A apreensão pode acontecer <b>a qualquer momento</b>. Essa é a última etapa da procura: o guincho pode aparecer sem novo aviso.</p><span class="time">17:24</span>'},
+      encerrado:{cls:" good",html:'<h3>✅ Notícia boa — caso encerrado</h3><p>O processo de busca e apreensão foi <b>encerrado</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>O carro saiu da mira do banco nesse processo. A vigilância segue ativa e, se aparecer qualquer processo novo, você é avisado aqui.</p><span class="time">10:15</span>'}
+    };
+    var slot=document.getElementById("wa-msg-slot");
+    var status=document.getElementById("wa-status");
+    var tabs=document.querySelectorAll(".wa-tab[data-wa]");
+    var timer=null;
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function show(key){
+      var m=msgs[key];if(!m)return;
+      slot.innerHTML='<div class="wa-msg pop'+m.cls+'">'+m.html+'</div>';
+      status.textContent="online";
+    }
+    tabs.forEach(function(tab){
+      tab.addEventListener("click",function(){
+        if(tab.getAttribute("aria-pressed")==="true")return;
+        tabs.forEach(function(t){t.setAttribute("aria-pressed",t===tab?"true":"false")});
+        if(timer)clearTimeout(timer);
+        if(reduced){show(tab.dataset.wa);return;}
+        status.textContent="digitando…";
+        slot.innerHTML='<div class="wa-typing" aria-hidden="true"><i></i><i></i><i></i></div>';
+        timer=setTimeout(function(){show(tab.dataset.wa)},520);
+      });
+    });
+  })();
+  </script>
 
   <!-- 3 · O QUE ACONTECE SE NÃO ACOMPANHAR -->
   <section class="section risk-section">
@@ -1131,7 +1483,7 @@ img,svg{max-width:100%}
       <details><summary>Quais tribunais vocês cobrem?</summary><p><b>Cobertura nacional:</b> varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul. A busca é pelo CPF do titular; não fazemos busca por nome. O relatório diz “nada encontrado nos tribunais consultados” — nunca “você está seguro” — porque movimentação ainda não publicada, processo em segredo de justiça e busca extrajudicial (Lei 14.711/2023), sem processo, não aparecem na consulta pública.</p></details>
       <details><summary>Como o sistema sabe se algo mudou sem eu pesquisar?</summary><p>Nos planos, o CPF do titular fica cadastrado junto de cada carro e a varredura nos tribunais se repete em varreduras frequentes. Se aparecer um sinal novo nas movimentações publicadas — mandado expedido, bloqueio Renajud, carta precatória ou certidão do oficial — você recebe o alerta no WhatsApp (e por e-mail) e o termômetro atualiza. Como a leitura depende da publicação pelo tribunal, o alerta chega assim que a movimentação for publicada e detectada na varredura — pode haver uma defasagem até ela aparecer. O sistema informa e avisa para você agir a tempo; ele não impede a apreensão por si só.</p></details>
       <details><summary>Como pago a mensalidade? Preciso lembrar todo mês?</summary><p>Não. No <b>Pix Automático</b>, você paga a primeira mensalidade e autoriza uma vez no app do seu banco — os próximos meses debitam sozinhos, e você pode cancelar quando quiser, direto na sua conta. Se preferir, cadastre um <b>cartão de crédito recorrente</b> e a cobrança se repete todo mês no mesmo dia. Sem fidelidade: quitou e regularizou, cancela e as próximas cobranças param. Já a consulta avulsa é uma única vez, paga no Pix pelo QR code.</p></details>
-      <details><summary>E se o processo entrar em segredo de justiça?</summary><p>Aí ele sai da consulta pública — e nenhuma consulta enxerga o que está em segredo. Não vamos te enganar: busca e apreensão de veículo normalmente é pública, e segredo é exceção, mas se acontecer, as movimentações somem para todo mundo de fora. É justamente por isso que o monitoramento contínuo importa: se um processo que já estava sendo acompanhado sumir da consulta pública sem ter sido encerrado — confirmado em duas varreduras seguidas, para não confundir com instabilidade do tribunal — o sistema detecta o sumiço e te avisa no WhatsApp que o caso saiu da consulta pública, sinal que pode indicar segredo de justiça, com alerta urgente no mesmo dia: o veículo pode ter sido encontrado. A gente não promete acesso ao conteúdo sigiloso; a gente promete não deixar o sumiço passar em branco.</p></details>
+      <details><summary>E se o processo entrar em segredo de justiça?</summary><p>Aí ele sai da consulta pública — e nenhuma consulta enxerga o que está em segredo. Não vamos te enganar: busca e apreensão de veículo normalmente é pública, e segredo é exceção, mas se acontecer, as movimentações somem para todo mundo de fora. É justamente por isso que o monitoramento contínuo importa: se um processo que já estava sendo acompanhado sumir da consulta pública sem ter sido encerrado — o sistema re-consulta na hora para confirmar — sem esperar a próxima varredura, para não confundir com instabilidade do tribunal — e, se continuar fora, te avisa no WhatsApp no mesmo dia, com alerta urgente: o veículo pode ter sido encontrado, movimentação para segredo de justiça pelo banco. Se o processo voltar a aparecer na consulta pública, você recebe outra atualização avisando. A gente não promete acesso ao conteúdo sigiloso; a gente promete não deixar o sumiço passar em branco.</p></details>
     </div>
   </section>
 
@@ -1169,7 +1521,7 @@ img,svg{max-width:100%}
     </div>
   </footer>
   <div class="mobile-cta" id="mobile-cta">
-    <div class="mobile-cta-txt"><b>Amanhã pode ser tarde</b><span>vigilância · R$ 69,86/mês</span></div>
+    <div class="mobile-cta-txt"><b>Amanhã pode ser tarde.</b><span>Vigilância por R$ 2,33/dia</span></div>
     <button class="btn btn-accent" id="btn-mobile-cta" type="button">Não quero perder meu carro</button>
   </div>
 </div>
@@ -1224,6 +1576,8 @@ img,svg{max-width:100%}
               <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
               Entrar com Google
             </button>
+            <button class="btn btn-ghost btn-block" id="btn-demo-adm" type="button" hidden style="margin-top:14px;padding:15px">Ver área ADM (demonstração)</button>
+            <button class="btn btn-brand btn-block" id="btn-demo-radar" type="button" hidden style="margin-top:11px;padding:15px">Testar o radar de tag (protótipo)</button>
           </form>
 
           <form id="form-cadastro" novalidate hidden>
@@ -1283,7 +1637,9 @@ img,svg{max-width:100%}
         <button data-tab="painel" aria-current="true" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg>Painel</button>
         <button data-tab="garagem" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Minha carteira</button>
         <button data-tab="alertas" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Alertas e histórico</button>
+        <button data-tab="radar" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
         <button data-tab="planos" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="2.1"/></svg>Meu plano</button>
+        <button data-tab="adm" data-admin-only aria-current="false" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>ADM<span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span></button>
       </nav>
       <div class="side-plan">
         <span class="lbl">Plano atual</span>
@@ -1607,6 +1963,141 @@ img,svg{max-width:100%}
         </div>
       </section>
 
+
+      <!-- RADAR DE TAG (protótipo) -->
+      <section class="app-tab" id="tab-radar">
+        <div class="page-head">
+          <div>
+            <h1>Radar de tag</h1>
+            <p>Quando o localizador do banco acha o carro, ele pode colar uma AirTag com ímã e voltar depois com o oficial. Aqui você varre o Bluetooth ao redor do carro, caça a tag pelo sinal, faz ela apitar e arranca você mesmo — sem pagar ninguém.</p>
+            <span class="chip chip-warn" id="radar-mode-chip" style="margin-top:11px">DEMONSTRAÇÃO · tags simuladas</span>
+          </div>
+        </div>
+
+        <div class="radar-grid">
+          <div class="radar-panel" id="radar-panel">
+            <div class="radar-mode" role="group" aria-label="Modo do radar">
+              <button type="button" id="radar-mode-real" aria-pressed="false">Varredura real (Bluetooth do celular)</button>
+              <button type="button" id="radar-mode-demo" aria-pressed="true">Demonstração</button>
+            </div>
+            <p class="radar-mode-note" id="radar-mode-note" hidden></p>
+            <div class="radar-screen" aria-hidden="true">
+              <div class="radar-sweep"></div>
+              <div class="radar-blip" id="blip-airtag" style="left:69%;top:29%"><span class="bdot"></span><small>AirTag</small></div>
+              <div class="radar-blip" id="blip-smarttag" style="left:25%;top:63%"><span class="bdot"></span><small>SmartTag</small></div>
+              <div class="radar-blip" id="blip-tile" style="left:79%;top:76%"><span class="bdot"></span><small>Tile</small></div>
+              <div id="real-blips"></div>
+              <div class="radar-you"><span class="dot"></span><span>VOCÊ + CARRO</span></div>
+            </div>
+
+            <div class="radar-status" role="status" aria-live="polite">
+              <b id="radar-status-title">Pronto para varrer</b>
+              <span id="radar-status-sub">Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.</span>
+            </div>
+
+            <div class="real-state" id="real-state" hidden></div>
+
+            <div class="signal-box" id="signal-box">
+              <div class="signal-top">
+                <span class="lbl" id="signal-label">Sinal da tag</span>
+                <span><span class="signal-pct mono" id="signal-pct">—</span> <span class="signal-dist" id="signal-dist"></span></span>
+              </div>
+              <div class="signal-bars" id="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="signal-heat" id="signal-heat">Nenhuma tag selecionada<small>Depois da varredura, toque numa tag da lista para caçar.</small></div>
+            </div>
+
+            <div class="radar-actions">
+              <button class="btn btn-accent" id="btn-radar-scan" type="button">Iniciar varredura ao redor do carro</button>
+              <button class="btn btn-beep" id="btn-radar-beep" type="button" disabled>Fazer a tag apitar</button>
+              <button class="btn btn-white" id="btn-radar-removed" type="button" hidden>Achei e arranquei a tag</button>
+            </div>
+
+            <div class="real-guide" id="real-guide" hidden>
+              <span class="lbl">Caçada de verdade</span>
+              <p><b>Ande ao redor do carro com o celular na mão, devagar, olhando o sinal.</b> Esquentou, você está chegando; esfriou, volte. O radar mostra a distância aproximada da tag (o anel), não a direção dela.</p>
+              <p class="honest">O sinal indica proximidade aproximada. Metal, bancos e o seu corpo afetam a leitura. Mantenha a tela ligada e o app aberto — a varredura pausa se você trocar de aplicativo.</p>
+              <div class="wide-row">
+                <div class="winfo"><b>Varredura ampla</b><span>Mostra também dispositivos Bluetooth desconhecidos, não só tags conhecidas. Use se a varredura normal não achar nada.</span></div>
+                <button class="switch" id="radar-wide" type="button" role="switch" aria-checked="false" aria-label="Varredura ampla"></button>
+              </div>
+            </div>
+
+            <div class="walk-box" id="walk-box">
+              <span class="lbl">Simulação do protótipo</span>
+              <p>Na versão real, o sinal muda conforme você anda ao redor do carro com o celular na mão. Aqui, arraste a barra para simular essa caminhada — ou toque no botão e veja sozinho.</p>
+              <input type="range" id="radar-walk" min="0" max="100" value="18" disabled aria-label="Simular andar ao redor do carro: longe até encostado na tag">
+              <div class="walk-ends"><span>Longe da tag</span><span>Encostado nela</span></div>
+              <button class="walk-auto" id="btn-radar-walk" type="button" disabled>Simular andando ao redor do carro</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="sec-title" style="margin-top:0"><h2>Tags por perto</h2></div>
+              <p class="radar-empty" id="radar-empty">Nenhuma varredura ainda. Toque em <b>“Iniciar varredura”</b> e as tags Bluetooth ao redor do carro aparecem aqui.</p>
+              <div class="tag-list" id="tag-list"></div>
+              <div class="radar-success" id="radar-success">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.6l2.8 2.8L16.4 9.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div id="radar-success-text"><b>Carrapato arrancado.</b>Não deixe a tag perto de casa nem do carro: leve longe, tire a bateria ou destrua. Se ela estava colada, o banco já sabe onde o carro estava — mude o carro de lugar hoje mesmo.</div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <div class="sec-title" style="margin-top:0"><h2>Como caçar, passo a passo</h2></div>
+              <ol class="radar-steps">
+                <li><span class="n">1</span><span><b>Varra ao lado do carro.</b> Tag desconhecida com sinal forte é suspeita — a sua ou a do vizinho costuma ficar longe.</span></li>
+                <li><span class="n">2</span><span><b>Ande devagar ao redor do carro</b> olhando o sinal: esquentou, você está chegando; esfriou, volte.</span></li>
+                <li><span class="n">3</span><span><b>Perto o bastante, tente fazer apitar</b> — AirTag e tags Google aceitam; SmartTag e Tile, não: siga o sinal até o máximo e passe a mão nos esconderijos abaixo.</span></li>
+                <li><span class="n">4</span><span><b>Arrancou, suma com ela</b> e mude o carro de lugar no mesmo dia.</span></li>
+              </ol>
+              <div class="hide-chips" aria-label="Esconderijos mais usados">
+                <span>Para-choque</span><span>Caixa de roda</span><span>Chassi</span><span>Atrás da placa</span><span>Porta-malas</span><span>Sob o banco</span><span>Entrada OBD</span><span>Grade da frente</span>
+              </div>
+            </div>
+
+            <div class="radar-note">
+              <b>Sobre a varredura real:</b> ela usa o Bluetooth do próprio celular para enxergar as tags por perto. No Chrome Android, é preciso ativar um recurso experimental do navegador — a tela guia você passo a passo. No iPhone, o Bluetooth pela web não funciona: só com o Alerta Total instalado como aplicativo da loja. O apito pelo botão funciona em AirTag e tags Google separadas do dono, sem garantia total; SmartTag e Tile não aceitam apito de outro celular — nesses casos, siga o sinal até o máximo.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADM (só administrador) -->
+      <section class="app-tab" id="tab-adm">
+        <div class="page-head">
+          <div>
+            <h1>Área ADM</h1>
+            <p>Crédito da Vigilant e da getByte sempre à vista, para nunca deixar faltar — mais clientes, fila de alertas, pagamentos e varreduras.</p>
+            <span class="chip chip-warn adm-demo-chip" id="adm-demo-chip" hidden>DEMONSTRAÇÃO · dados fictícios</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-adm-refresh" type="button">Atualizar</button>
+        </div>
+        <div class="sub-alert info" id="adm-status" hidden><div style="flex:1"><b id="adm-status-title"></b><span id="adm-status-text"></span></div></div>
+
+        <div class="sec-title"><h2>Créditos disponíveis — não deixe faltar</h2></div>
+        <div class="adm-balances" id="adm-balances"></div>
+
+        <div class="sec-title"><h2>Resumo</h2></div>
+        <div class="stat-grid" id="adm-totals"></div>
+
+        <div class="sec-title"><h2>Fila de alertas</h2></div>
+        <div class="card">
+          <div class="adm-queue-chips" id="adm-queue-chips"></div>
+          <ul class="adm-list" id="adm-queue"></ul>
+        </div>
+
+        <div class="adm-two">
+          <div>
+            <div class="sec-title"><h2>Pagamentos recentes</h2></div>
+            <div class="card"><ul class="adm-list" id="adm-payments"></ul></div>
+          </div>
+          <div>
+            <div class="sec-title"><h2>Últimas varreduras</h2></div>
+            <div class="card"><ul class="adm-list" id="adm-sweeps"></ul></div>
+          </div>
+        </div>
+      </section>
+
       <footer class="app-credit"><span class="credit-company">Alerta Total, uma empresa do Grupo Facilita · CNPJ 62.952.059/0001-37</span><span class="credit-version">Alerta Total · Versão <span class="app-version">2026-12-15</span> · Criado por <a href="https://wa.me/5511959387047" target="_blank" rel="noopener noreferrer" aria-label="Falar com Andrew no WhatsApp">Andrew</a></span></footer>
     </main>
   </div>
@@ -1615,7 +2106,9 @@ img,svg{max-width:100%}
     <button data-tab="painel" aria-current="true" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg>Painel</button>
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Carteira</button>
     <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Alertas</button>
+    <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="planos" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="2.1"/></svg>Plano</button>
+    <button data-tab="adm" data-admin-only aria-current="false" type="button" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>ADM<span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span></button>
   </nav>
 </div>
 
@@ -1808,7 +2301,7 @@ img,svg{max-width:100%}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-15";
+const APP_VERSION = "2026-12-16";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -1891,6 +2384,8 @@ var state={
   lastResultKind:"clear",
   report:null,
   reportMeta:null,
+  admin:null,
+  adminLoading:false,
   vehicles:[]
 };
 var toastEl=document.getElementById("toast"),toastT=null;
@@ -1911,11 +2406,16 @@ function showView(name){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function showTab(tab){
+  if(tab==="adm"&&BACKEND_READY&&!(state.profile&&state.profile.is_admin)){
+    toast("Área ADM só para o administrador.");
+    tab="painel";
+  }
   document.querySelectorAll(".app-tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+tab)});
   document.querySelectorAll("[data-tab]").forEach(function(b){
     if(b.closest(".side-nav")||b.closest(".bottom-nav"))b.setAttribute("aria-current",b.dataset.tab===tab?"true":"false");
   });
   window.scrollTo({top:0,behavior:"smooth"});
+  if(tab==="adm")loadAdmin();
 }
 document.addEventListener("click",function(e){
   var nav=e.target.closest("[data-nav]");
@@ -3078,18 +3578,17 @@ document.getElementById("payer-cpf").addEventListener("input",function(){
 
 document.getElementById("hero-cpf").addEventListener("input",function(){
   var hint=document.getElementById("hero-cpf-hint");
-  hint.classList.remove("error");
-  hint.textContent="Sem cadastro · pagamento no Pix · relatório na tela após a confirmação. A busca é só pelo CPF, não por nome.";
+  hint.classList.remove("error");hint.hidden=true;hint.textContent="";
 });
 document.getElementById("form-hero-cpf").addEventListener("submit",function(e){
   e.preventDefault();
   var input=document.getElementById("hero-cpf"),hint=document.getElementById("hero-cpf-hint");
   if(!validCpf(digits(input.value))){
-    input.classList.add("err");hint.classList.add("error");
+    input.classList.add("err");hint.classList.add("error");hint.hidden=false;
     hint.textContent="Confira o CPF do titular do financiamento: são 11 números.";
     input.focus();return;
   }
-  hint.classList.remove("error");
+  hint.classList.remove("error");hint.hidden=true;
   document.getElementById("consult-cpf").value=input.value;
   showView("consulta");
 });
@@ -3164,6 +3663,8 @@ function applyDashboard(data){
     }
   });
   renderPlans();renderVehicles();
+  updateAdminVisibility();
+  if(state.profile&&state.profile.is_admin)loadAdmin();
   if(typeof updateTopLogin==="function")updateTopLogin();
 }
 function loadDashboard(){
@@ -3196,9 +3697,9 @@ function enterApp(user){
 }
 function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
-  state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;
+  state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;state.admin=null;
   stopPlanPix();planPix.paymentId=null;planPix.subscriptionId=null;clearCardFields();
-  renderPlans();renderVehicles();
+  renderPlans();renderVehicles();updateAdminVisibility();
 }
 function pageUrl(){return "https://alertatotal.app/"}
 var pendingOtpEmail="";
@@ -4151,9 +4652,1149 @@ function updateTopLogin(){
   if(btn)btn.textContent=state.logged?(window.matchMedia("(max-width:760px)").matches?"Carteira":"Minha carteira"):"Entrar";
 }
 if(window.matchMedia){var topLoginMq=window.matchMedia("(max-width:760px)");if(topLoginMq.addEventListener)topLoginMq.addEventListener("change",updateTopLogin);}
+
+/* ---------- área ADM (saldos Vigilant/getByte + operação) ----------
+   No design (sem back) usa dados fictícios de demonstração.
+   Com back, consome a Edge Function admin-overview:
+   GET  -> {balances, totals, recentPayments, recentSweeps, alertsQueue}
+   POST {action:"register-purchase", provider, credits, amountBrl} */
+var DEMO_ADMIN={
+  balances:{
+    vigilant:{credits:84,estDays:11,status:"baixo",source:"demonstração fictícia"},
+    getbyte:{balanceBrl:186.40,estDays:31,status:"ok",source:"demonstração fictícia"}
+  },
+  totals:{users:128,subscriptionsActive:96,byPlan:{essencial:54,plus:31,frota:11},vehiclesMonitored:187,alertsPendingWhatsapp:3,alertsPendingEmail:1,consultations30d:214},
+  alertsQueue:[
+    {createdAt:"2026-12-15T09:42:00-03:00",channel:"whatsapp",priority:"urgente",status:"pendente",vehicleLabel:"Onix · placa final 3B21"},
+    {createdAt:"2026-12-15T09:18:00-03:00",channel:"whatsapp",priority:"alta",status:"pendente",vehicleLabel:"HB20 · placa final 7K08"},
+    {createdAt:"2026-12-15T08:57:00-03:00",channel:"email",priority:"media",status:"pendente",vehicleLabel:"Argo · placa final 2F44"},
+    {createdAt:"2026-12-15T08:31:00-03:00",channel:"whatsapp",priority:"media",status:"pendente",vehicleLabel:"Cronos · placa final 9D17"}
+  ],
+  recentPayments:[
+    {createdAt:"2026-12-15T09:05:00-03:00",amountBrl:159.99,status:"approved",kind:"assinatura",customerEmail:"cliente1@exemplo.com"},
+    {createdAt:"2026-12-15T08:44:00-03:00",amountBrl:39.89,status:"approved",kind:"avulsa",customerEmail:"cliente2@exemplo.com"},
+    {createdAt:"2026-12-14T21:12:00-03:00",amountBrl:99.78,status:"approved",kind:"avulsa_upsell",customerEmail:"cliente3@exemplo.com"},
+    {createdAt:"2026-12-14T18:03:00-03:00",amountBrl:69.86,status:"pending",kind:"assinatura",customerEmail:"cliente4@exemplo.com"}
+  ],
+  recentSweeps:[
+    {startedAt:"2026-12-15T09:30:00-03:00",source:"Vigilant",vehiclesChecked:42,alertsCreated:3,costBrl:4.20},
+    {startedAt:"2026-12-15T06:00:00-03:00",source:"getByte",vehiclesChecked:18,alertsCreated:1,costBrl:14.22},
+    {startedAt:"2026-12-14T21:30:00-03:00",source:"Vigilant",vehiclesChecked:37,alertsCreated:0,costBrl:3.70},
+    {startedAt:"2026-12-14T18:00:00-03:00",source:"getByte",vehiclesChecked:12,alertsCreated:2,costBrl:9.48}
+  ]
+};
+function isAdminUser(){
+  /* no design, sem back, a tela fica acessível para testar o layout */
+  return !BACKEND_READY||!!(state.profile&&state.profile.is_admin);
+}
+function updateAdminVisibility(){
+  var show=isAdminUser()&&state.logged;
+  if(!BACKEND_READY)show=true;
+  document.querySelectorAll("[data-admin-only]").forEach(function(b){b.hidden=!show});
+  var chip=document.getElementById("adm-demo-chip");
+  if(chip)chip.hidden=BACKEND_READY;
+  var demoBtn=document.getElementById("btn-demo-adm");
+  if(demoBtn)demoBtn.hidden=BACKEND_READY;
+  var demoRadar=document.getElementById("btn-demo-radar");
+  if(demoRadar)demoRadar.hidden=BACKEND_READY;
+}
+function fmtNum(v){
+  if(v===null||v===undefined||v==="")return "—";
+  var n=Number(v);
+  return isNaN(n)?String(v):n.toLocaleString("pt-BR");
+}
+function fmtDateTimeBR(v){
+  if(!v)return "—";
+  var d=new Date(v);
+  if(isNaN(d.getTime()))return String(v);
+  return d.toLocaleDateString("pt-BR")+" · "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+function admStatusLabel(st){
+  return {ok:"● OK · tranquilo",baixo:"● BAIXO · recarregar",critico:"● CRÍTICO · recarregar agora",desconhecido:"● Sem leitura"}[st]||"● Sem leitura";
+}
+function admDaysText(days){
+  if(days===null||days===undefined||days==="")return "Sem estimativa de cobertura ainda";
+  var n=Number(days);
+  if(isNaN(n))return "≈ "+days+" dias no ritmo atual";
+  if(n<=0)return "Sem cobertura — recarregar já";
+  return "≈ "+fmtNum(Math.round(n))+(Math.round(n)===1?" dia":" dias")+" no ritmo atual";
+}
+function admBalanceCard(provider,title,sub,amountHtml,b){
+  b=b||{};
+  var st=["ok","baixo","critico"].indexOf(b.status)>=0?b.status:"desconhecido";
+  var warn="";
+  if(st==="critico")warn='<p class="adm-recharge st-critico">🚨 Recarregar agora: o crédito pode acabar e a vigilância parar.</p>';
+  else if(st==="baixo")warn='<p class="adm-recharge st-baixo">⚠ Recarregar em breve: o saldo está baixo para o ritmo atual.</p>';
+  else if(st==="desconhecido")warn='<p class="adm-recharge st-baixo">⚠ Sem leitura do saldo: confira no provedor e registre a recarga aqui.</p>';
+  return '<article class="adm-balance st-'+st+'">'+
+    '<div class="adm-balance-top"><div><h3>'+esc(title)+'</h3><p class="adm-sub">'+esc(sub)+'</p></div>'+
+    '<span class="adm-seal st-'+st+'">'+esc(admStatusLabel(st))+'</span></div>'+
+    '<p class="adm-amount">'+amountHtml+'</p>'+
+    '<p class="adm-days">'+esc(admDaysText(b.estDays))+'</p>'+
+    '<p class="adm-source">'+(b.source?"Fonte: "+esc(b.source):"Fonte: —")+'</p>'+
+    warn+
+    '<button class="btn '+(st==="ok"?"btn-ghost":"btn-accent")+'" data-adm-recharge="'+provider+'" type="button">Registrar recarga</button>'+
+    '</article>';
+}
+function admPriorityChip(p){
+  var map={urgente:["chip-bad","URGENTE"],alta:["chip-warn","ALTA"],media:["chip-blue","MÉDIA"],baixa:["chip-grey","BAIXA"]};
+  var m=map[String(p||"").toLowerCase()]||["chip-grey",String(p||"—").toUpperCase()];
+  return '<span class="chip '+m[0]+'">'+esc(m[1])+'</span>';
+}
+function renderAdmin(data){
+  state.admin=data;
+  var bal=(data&&data.balances)||{};
+  var vig=bal.vigilant||{},gb=bal.getbyte||{};
+  document.getElementById("adm-balances").innerHTML=
+    admBalanceCard("vigilant","Vigilant","Varreduras nos tribunais cobertos",
+      (vig.credits===null||vig.credits===undefined?"—":fmtNum(vig.credits))+' <small>créditos</small>',vig)+
+    admBalanceCard("getbyte","getByte","Descoberta nacional e situação do veículo",
+      (gb.balanceBrl===null||gb.balanceBrl===undefined?"—":esc(fmtMoney(gb.balanceBrl))),gb);
+  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0;
+  document.querySelectorAll("[data-adm-badge]").forEach(function(el){el.hidden=!needsRecharge});
+  var t=(data&&data.totals)||{},bp=t.byPlan||{};
+  document.getElementById("adm-totals").innerHTML=
+    '<div class="stat"><span class="lbl">Clientes</span><b>'+fmtNum(t.users)+'</b><span>contas cadastradas</span></div>'+
+    '<div class="stat"><span class="lbl">Assinaturas ativas</span><b>'+fmtNum(t.subscriptionsActive)+'</b><span>Essencial '+fmtNum(bp.essencial)+' · Plus '+fmtNum(bp.plus)+' · Frota '+fmtNum(bp.frota)+'</span></div>'+
+    '<div class="stat"><span class="lbl">Veículos vigiados</span><b>'+fmtNum(t.vehiclesMonitored)+'</b><span>nas carteiras dos clientes</span></div>'+
+    '<div class="stat"><span class="lbl">Consultas · 30 dias</span><b>'+fmtNum(t.consultations30d)+'</b><span>avulsas por CPF</span></div>';
+  document.getElementById("adm-queue-chips").innerHTML=
+    '<span class="chip '+(Number(t.alertsPendingWhatsapp)>0?"chip-warn":"chip-ok")+'">WhatsApp pendentes: '+fmtNum(t.alertsPendingWhatsapp)+'</span>'+
+    '<span class="chip '+(Number(t.alertsPendingEmail)>0?"chip-warn":"chip-ok")+'">E-mail pendentes: '+fmtNum(t.alertsPendingEmail)+'</span>';
+  var queue=(data&&data.alertsQueue)||[];
+  document.getElementById("adm-queue").innerHTML=queue.length?queue.map(function(a){
+    var channel=String(a.channel||"").toLowerCase()==="email"?"E-mail":"WhatsApp";
+    return '<li class="adm-row"><div><b>'+esc(a.vehicleLabel||"Veículo")+'</b><span>'+esc(channel)+' · '+esc(fmtDateTimeBR(a.createdAt))+' · '+esc(a.status||"pendente")+'</span></div>'+
+      '<div class="adm-right">'+admPriorityChip(a.priority)+'</div></li>';
+  }).join(""):'<li class="adm-empty">Nenhum alerta esperando envio. 🎉</li>';
+  var pays=(data&&data.recentPayments)||[];
+  document.getElementById("adm-payments").innerHTML=pays.length?pays.map(function(p){
+    return '<li class="adm-row"><div><b>'+esc(p.customerEmail||"Cliente")+'</b><span>'+esc({assinatura:'Assinatura',avulsa:'Consulta avulsa por CPF',avulsa_upsell:'Consulta avulsa + situação do veículo',upsell:'Situação completa do veículo'}[p.kind]||p.kind||'Pagamento')+' · '+esc(fmtDateTimeBR(p.createdAt))+'</span></div>'+
+      '<div class="adm-right"><b>'+esc(fmtMoney(p.amountBrl))+'</b><span>'+esc(paymentStatusLabel(p.status))+'</span></div></li>';
+  }).join(""):'<li class="adm-empty">Nenhum pagamento recente.</li>';
+  var sweeps=(data&&data.recentSweeps)||[];
+  document.getElementById("adm-sweeps").innerHTML=sweeps.length?sweeps.map(function(sw){
+    return '<li class="adm-row"><div><b>'+esc(sw.source||"Varredura")+'</b><span>'+esc(fmtDateTimeBR(sw.startedAt))+' · '+fmtNum(sw.vehiclesChecked)+' veículos checados · '+fmtNum(sw.alertsCreated)+(Number(sw.alertsCreated)===1?' alerta':' alertas')+'</span></div>'+
+      '<div class="adm-right"><b>'+esc(fmtMoney(sw.costBrl))+'</b><span>custo</span></div></li>';
+  }).join(""):'<li class="adm-empty">Nenhuma varredura registrada ainda.</li>';
+}
+function admSetStatus(title,text){
+  var box=document.getElementById("adm-status");
+  if(!title){box.hidden=true;return}
+  document.getElementById("adm-status-title").textContent=title;
+  document.getElementById("adm-status-text").textContent=text||"";
+  box.hidden=false;
+}
+function adminFetch(method,body){
+  return sb.auth.getSession().then(function(res){
+    var session=res.data&&res.data.session;
+    if(!session)throw new Error("Sessão expirada. Entre de novo.");
+    return fetch(SUPABASE_URL+"/functions/v1/admin-overview",{
+      method:method,
+      headers:{"Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"},
+      body:body?JSON.stringify(body):undefined
+    });
+  }).then(function(r){
+    return r.json().catch(function(){return{}}).then(function(data){
+      if(!r.ok)throw new Error((data&&data.error)||"Não conseguimos carregar a área ADM agora.");
+      return data;
+    });
+  });
+}
+function loadAdmin(){
+  if(!isAdminUser()||state.adminLoading)return;
+  if(!BACKEND_READY){
+    admSetStatus("","");
+    renderAdmin(state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN)));
+    return;
+  }
+  state.adminLoading=true;
+  admSetStatus("Carregando saldos e operação…","");
+  adminFetch("GET").then(function(data){
+    state.adminLoading=false;
+    admSetStatus("","");
+    renderAdmin(data);
+  }).catch(function(err){
+    state.adminLoading=false;
+    admSetStatus("Não carregou agora. ",err.message+" Toque em Atualizar para tentar de novo.");
+  });
+}
+function openRecharge(provider){
+  var isVig=provider==="vigilant";
+  openModal('<h2 id="modal-title">Registrar recarga — '+(isVig?"Vigilant":"getByte")+'</h2>'+
+    '<p class="sub">Comprou crédito? Registre aqui para o saldo e os dias de cobertura ficarem certos e nunca faltar.</p>'+
+    '<form id="form-recharge" novalidate>'+
+    '<div class="field"><label class="f" for="rec-credits">Créditos comprados'+(isVig?"":" (se houver)")+'</label><input id="rec-credits" inputmode="numeric" placeholder="Ex.: 200" autocomplete="off"></div>'+
+    '<div class="field"><label class="f" for="rec-amount">Valor pago (R$)'+(isVig?" (se quiser anotar)":"")+'</label><input id="rec-amount" inputmode="decimal" placeholder="Ex.: 20,00" autocomplete="off"></div>'+
+    '<p class="hint" id="rec-hint">Preencha créditos, valor, ou os dois.</p>'+
+    '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Salvar recarga</button></form>');
+  document.getElementById("form-recharge").addEventListener("submit",function(e){
+    e.preventDefault();
+    var creditsRaw=document.getElementById("rec-credits").value.replace(/[^\d]/g,"");
+    var amountRaw=document.getElementById("rec-amount").value.replace(/[^\d.,]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");
+    var credits=creditsRaw?parseInt(creditsRaw,10):null;
+    var amountBrl=amountRaw?parseFloat(amountRaw):null;
+    var hint=document.getElementById("rec-hint");
+    if((!credits||credits<=0)&&(!amountBrl||amountBrl<=0)){
+      hint.classList.add("error");hint.textContent="Informe os créditos comprados e/ou o valor em R$.";
+      return;
+    }
+    var btn=e.target.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent="Salvando…";
+    function done(msg){
+      closeModal();toast(msg);
+    }
+    if(!BACKEND_READY){
+      var data=state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN));
+      if(isVig){
+        var v=data.balances.vigilant;
+        v.credits=(Number(v.credits)||0)+(credits||0);
+        v.estDays=Math.max(1,Math.round(v.credits/8));
+        v.status=v.credits>=100?"ok":(v.credits>=30?"baixo":"critico");
+      }else{
+        var g=data.balances.getbyte;
+        g.balanceBrl=Math.round(((Number(g.balanceBrl)||0)+(amountBrl||0))*100)/100;
+        g.estDays=Math.max(1,Math.round(g.balanceBrl/6));
+        g.status=g.balanceBrl>=150?"ok":(g.balanceBrl>=50?"baixo":"critico");
+      }
+      renderAdmin(data);
+      done("Recarga registrada (demonstração). Saldo atualizado.");
+      return;
+    }
+    adminFetch("POST",{action:"register-purchase",provider:provider,credits:credits,amountBrl:amountBrl}).then(function(data){
+      if(data&&(data.balances||data.totals)){renderAdmin(data);done("Recarga registrada. Saldo atualizado.");}
+      else{done("Recarga registrada. Atualizando os saldos…");loadAdmin();}
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="Salvar recarga";
+      hint.classList.add("error");hint.textContent=err.message;
+    });
+  });
+}
+document.getElementById("adm-balances").addEventListener("click",function(e){
+  var b=e.target.closest("[data-adm-recharge]");
+  if(b)openRecharge(b.dataset.admRecharge);
+});
+document.getElementById("btn-adm-refresh").addEventListener("click",function(){
+  if(!BACKEND_READY){state.admin=null}
+  loadAdmin();
+  toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
+});
+document.getElementById("btn-demo-adm").addEventListener("click",function(){
+  state.logged=true;state.userName="Andrew (demonstração)";
+  document.getElementById("user-name").textContent=state.userName;
+  document.getElementById("user-initials").textContent="A";
+  document.getElementById("greeting").textContent="Olá, Andrew";
+  updateAdminVisibility();
+  showView("app");showTab("adm");
+});
+document.getElementById("btn-demo-radar").addEventListener("click",function(){
+  state.logged=true;state.userName="Andrew (demonstração)";
+  document.getElementById("user-name").textContent=state.userName;
+  document.getElementById("user-initials").textContent="A";
+  document.getElementById("greeting").textContent="Olá, Andrew";
+  updateAdminVisibility();
+  showView("app");showTab("radar");
+});
+updateAdminVisibility();
+if(!BACKEND_READY)renderAdmin(JSON.parse(JSON.stringify(DEMO_ADMIN)));
+
 renderPlans();renderVehicles();
 initAuth();
 restoreConsult();
+})();
+
+/* ---------- radar de tag (protótipo simulado) ---------- */
+(function(){
+  var panel=document.getElementById("radar-panel");
+  if(!panel)return;
+  var TAGS=[
+    {id:"airtag",name:"AirTag desconhecida",kind:"Apple AirTag",note:"Sinal forte e colado no carro — suspeita nº 1",suspect:true},
+    {id:"smarttag",name:"SmartTag por perto",kind:"Samsung SmartTag",note:"Sinal médio — pode ser de um vizinho",suspect:false},
+    {id:"tile",name:"Tile distante",kind:"Tile",note:"Sinal fraco — provavelmente outro carro da rua",suspect:false}
+  ];
+  var BASE={smarttag:34,tile:15};
+  var found={},removed={},selected=null,scanning=false,beeping=false;
+  var radarMode="demo"; /* "real" (Web Bluetooth) ou "demo" (simulação) */
+  var timers=[],walkTimer=null,audioCtx=null,beepTimer=null,lastProx=null;
+  var $=function(id){return document.getElementById(id)};
+  var walk=$("radar-walk"),scanBtn=$("btn-radar-scan"),beepBtn=$("btn-radar-beep"),
+      removedBtn=$("btn-radar-removed"),walkBtn=$("btn-radar-walk");
+
+  function prox(){return Number(walk.value)}
+  function signalOf(tag){
+    if(removed[tag.id])return 0;
+    var base=tag.id==="airtag"?prox():(BASE[tag.id]||20);
+    var jitter=Math.round((Math.random()*6)-3);
+    return Math.max(2,Math.min(100,base+jitter));
+  }
+  function distText(sig){
+    var m=Math.max(0.3,30*Math.pow(1-sig/100,2));
+    return m<1?"menos de 1 m":("≈ "+m.toFixed(m<10?1:0).replace(".",",")+" m");
+  }
+  function setStatus(t,s){$("radar-status-title").textContent=t;$("radar-status-sub").textContent=s}
+
+  function renderList(){
+    var list=$("tag-list");list.innerHTML="";
+    TAGS.forEach(function(tag){
+      if(!found[tag.id])return;
+      var sig=signalOf(tag);
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="tag-item"+(selected===tag.id?" sel":"")+(removed[tag.id]?" removed":"");
+      b.setAttribute("aria-pressed",selected===tag.id?"true":"false");
+      b.innerHTML='<span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>'+
+        '<span class="tinfo"><b>'+tag.name+'</b><span>'+(removed[tag.id]?"Removida por você":tag.kind+" · "+tag.note)+'</span></span>'+
+        '<span class="tsig"><b class="mono">'+(removed[tag.id]?"—":sig+"%")+'</b><span>'+(removed[tag.id]?"fora do carro":distText(sig))+'</span></span>';
+      b.addEventListener("click",function(){select(tag.id)});
+      list.appendChild(b);
+    });
+    $("radar-empty").style.display=Object.keys(found).length?"none":"block";
+  }
+
+  function renderSignal(){
+    var box=$("signal-box"),bars=$("signal-bars").children;
+    if(!selected||removed[selected]){
+      $("signal-label").textContent="Sinal da tag";
+      $("signal-pct").textContent="—";$("signal-dist").textContent="";
+      for(var i=0;i<bars.length;i++)bars[i].className="";
+      box.className="signal-box";
+      $("signal-heat").innerHTML=selected?"Tag removida<small>Varra de novo para conferir se sobrou outra.</small>":"Nenhuma tag selecionada<small>Depois da varredura, toque numa tag da lista para caçar.</small>";
+      beepBtn.disabled=true;beepBtn.textContent="Fazer a tag apitar";removedBtn.hidden=true;
+      return;
+    }
+    var tag=TAGS.filter(function(t){return t.id===selected})[0];
+    var sig=signalOf(tag),p=prox();
+    $("signal-label").textContent="Sinal · "+tag.name;
+    $("signal-pct").textContent=sig+"%";
+    $("signal-dist").textContent=distText(sig);
+    var on=Math.round(sig/10);
+    for(var j=0;j<bars.length;j++)bars[j].className=j<on?"on":"";
+    box.className="signal-box"+(sig>=90?" lv-max":sig>=65?" lv-high":sig>=40?" lv-mid":"");
+    var heat,sub;
+    if(sig>=92){heat="Você está encostado nela";sub="Passe a mão nos esconderijos: para-choque, caixa de roda, chassi. Faça apitar e siga o som."}
+    else if(sig>=65){heat="Quente — está bem perto";sub="Já dá para fazer apitar. Ande devagar e ouça de onde vem o som."}
+    else if(lastProx!==null&&p>lastProx+1){heat="Esquentando — você está chegando";sub="Continue nessa direção, devagar, olhando o sinal subir."}
+    else if(lastProx!==null&&p<lastProx-1){heat="Esfriando — você se afastou";sub="Volte pelo caminho que veio e tente o outro lado do carro."}
+    else if(sig>=40){heat="Morno — está por perto";sub="Dê a volta no carro devagar e veja para que lado o sinal sobe."}
+    else{heat="Frio — ainda longe dela";sub="Aproxime-se do carro e contorne devagar, um lado de cada vez."}
+    $("signal-heat").innerHTML=heat+"<small>"+sub+"</small>";
+    beepBtn.disabled=sig<65;
+    beepBtn.textContent=beeping?"Parar o apito":(sig<65?"Fazer apitar (chegue mais perto)":"Fazer a tag apitar");
+    removedBtn.hidden=sig<85;
+    var blip=$("blip-"+tag.id);
+    if(blip)blip.classList.toggle("hot",!!tag.suspect);
+  }
+
+  function select(id){
+    if(removed[id])return;
+    selected=id;lastProx=null;
+    walk.disabled=false;walkBtn.disabled=false;
+    var tag=TAGS.filter(function(t){return t.id===id})[0];
+    setStatus("Caçando: "+tag.name,"Ande ao redor do carro e siga o sinal. Esquentou, chegou; esfriou, volte.");
+    renderList();renderSignal();
+  }
+
+  function stopBeep(){
+    beeping=false;
+    if(beepTimer){clearInterval(beepTimer);beepTimer=null}
+    beepBtn.classList.remove("apitando");
+  }
+  function beepOnce(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      var t=audioCtx.currentTime;
+      [0,0.22].forEach(function(off){
+        var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+        o.type="sine";o.frequency.value=2093;
+        g.gain.setValueAtTime(0.0001,t+off);
+        g.gain.exponentialRampToValueAtTime(0.25,t+off+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.16);
+        o.connect(g);g.connect(audioCtx.destination);
+        o.start(t+off);o.stop(t+off+0.18);
+      });
+    }catch(e){}
+    if(navigator.vibrate)navigator.vibrate(60);
+  }
+  beepBtn.addEventListener("click",function(){
+    if(radarMode==="real"){realBeep();return}
+    if(beeping){stopBeep();renderSignal();return}
+    beeping=true;beepBtn.classList.add("apitando");
+    setStatus("Apitando…","Silêncio e ouvido no carro: siga o som até o esconderijo.");
+    beepOnce();
+    beepTimer=setInterval(beepOnce,1400);
+    renderSignal();
+  });
+
+  removedBtn.addEventListener("click",function(){
+    if(radarMode==="real"){realRemoved();return}
+    if(!selected)return;
+    removed[selected]=true;stopBeep();
+    var blip=$("blip-"+selected);
+    if(blip){blip.classList.remove("hot");blip.classList.add("gone")}
+    $("radar-success").classList.add("show");
+    setStatus("Tag arrancada","Varra de novo para conferir se não tem outra colada no carro.");
+    scanBtn.textContent="Varrer de novo";
+    walk.disabled=true;walkBtn.disabled=true;
+    renderList();renderSignal();
+  });
+
+  function resetScan(){
+    timers.forEach(clearTimeout);timers=[];
+    if(walkTimer){clearInterval(walkTimer);walkTimer=null}
+    stopBeep();
+    found={};removed={};selected=null;lastProx=null;
+    walk.value=18;walk.disabled=true;walkBtn.disabled=true;
+    $("radar-success").classList.remove("show");
+    TAGS.forEach(function(t){var b=$("blip-"+t.id);if(b)b.className="radar-blip"});
+    renderList();renderSignal();
+  }
+
+  scanBtn.addEventListener("click",function(){
+    if(radarMode==="real"){toggleRealScan();return}
+    if(scanning)return;
+    resetScan();
+    scanning=true;panel.classList.add("scanning");
+    scanBtn.disabled=true;scanBtn.textContent="Varrendo o Bluetooth ao redor do carro…";
+    setStatus("Procurando tags…","Segure o celular perto do carro e espere a varredura terminar.");
+    TAGS.forEach(function(tag,i){
+      timers.push(setTimeout(function(){
+        found[tag.id]=true;
+        var blip=$("blip-"+tag.id);
+        if(blip)blip.classList.add("show");
+        if(navigator.vibrate)navigator.vibrate(40);
+        renderList();
+        if(tag.suspect)setStatus("Tag desconhecida perto do carro","Uma AirTag com sinal forte apareceu. É a suspeita nº 1 — vamos caçar ela.");
+      },1300*(i+1)));
+    });
+    timers.push(setTimeout(function(){
+      scanning=false;panel.classList.remove("scanning");
+      scanBtn.disabled=false;scanBtn.textContent="Varrer de novo";
+      setStatus("3 tags por perto","A AirTag desconhecida é a suspeita. Ande ao redor do carro seguindo o sinal dela.");
+      select("airtag");
+    },1300*TAGS.length+700));
+  });
+
+  walk.addEventListener("input",function(){
+    if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro"}
+    renderSignal();renderList();
+    lastProx=prox();
+  });
+
+  walkBtn.addEventListener("click",function(){
+    if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro";return}
+    walkBtn.textContent="Parar a simulação";
+    var dir=1;
+    walkTimer=setInterval(function(){
+      var v=prox()+dir*2;
+      if(v>=97){v=97;dir=-1}
+      if(v<=14){v=14;dir=1}
+      walk.value=v;
+      renderSignal();renderList();
+      lastProx=v;
+    },260);
+  });
+
+  /* ================= RADAR REAL (Web Bluetooth, Chrome Android) ================= */
+  var FLAG_ADDR="chrome://flags/#enable-experimental-web-platform-features";
+  var SVC_AIRTAG="7dfc9000-7d1c-4951-86aa-8d9728f8d66c",CHR_AIRTAG="7dfc9001-7d1c-4951-86aa-8d9728f8d66c";
+  var CHR_FINDMY="4f860003-943b-49ef-bed4-2f730304427a";
+  var SVC_FMDN="15190001-12f4-c226-88ed-2ac5579f2a85",CHR_FMDN="8e0c0001-1d68-fb92-bf61-48377421680e";
+  var SOUND_SERVICES=[SVC_AIRTAG,0xFD44,SVC_FMDN,0x1802,0xFEAA,0xFCB2,0xFFE0];
+  var real={scan:null,scanning:false,wide:false,tags:{},selected:null,startedAt:0,lastEventAt:0,
+            tick:null,checklist:false,busy:false,itagChar:null,itagDevice:null,
+            removedKey:null,removedConfirmed:false,stateKind:null};
+  var BEEPABLE={airtag:1,findmy:1,airpods:1,fmdn:1,dult:1,itag:1};
+  var SHORT_LABEL={airtag:"AirTag",findmy:"Find My",airpods:"AirPods",smarttag:"SmartTag",tile:"Tile",
+                   fmdn:"Tag Google",dult:"Tag DULT",chipolo:"Chipolo",pebblebee:"Pebblebee",
+                   itag:"iTag",apple:"Apple",unknown:"Bluetooth"};
+
+  function escR(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function hashStr(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+  function dvBytes(dv){if(!dv)return[];var a=[];for(var i=0;i<dv.byteLength;i++)a.push(dv.getUint8(i));return a}
+  function shortUuid(u){
+    if(typeof u==="number")return u;
+    u=String(u).toLowerCase();
+    if(u.length===36&&u.slice(8)==="-0000-1000-8000-00805f9b34fb")return parseInt(u.slice(4,8),16);
+    var n=parseInt(u,16);return isNaN(n)?u:n;
+  }
+  function mapGet(map,key){ /* Map com chave numérica ou UUID completo */
+    if(!map)return undefined;
+    if(map.get&&map.has(key))return map.get(key);
+    var foundVal;
+    if(map.forEach)map.forEach(function(v,k){if(shortUuid(k)===key)foundVal=v});
+    return foundVal;
+  }
+  function hasUuid(uuids,short){
+    if(!uuids)return false;
+    for(var i=0;i<uuids.length;i++)if(shortUuid(uuids[i])===short)return true;
+    return false;
+  }
+  function zoneOf(rssi){return rssi>-55?"Muito perto":rssi>=-70?"Perto":rssi>=-85?"Médio":"Longe"}
+  function coarseDist(rssi){return rssi>-55?"menos de 1 m":rssi>=-70?"poucos metros":rssi>=-85?"vários metros":"muitos metros"}
+  function pctOf(rssi){return Math.max(0,Math.min(100,Math.round((rssi+100)/60*100)))}
+  function agoText(ms){var s=Math.max(0,Math.round(ms/1000));return s<2?"agora":"há "+s+"s"}
+
+  /* classificação de um anúncio Bluetooth */
+  function classify(ev){
+    var dev=ev.device||{},name=ev.name||dev.name||"",id=dev.id||hashStr(name+JSON.stringify(ev.uuids||[]));
+    var apple=mapGet(ev.manufacturerData,0x004C);
+    if(apple&&apple.byteLength>=3&&apple.getUint8(0)===0x12){
+      var b=dvBytes(apple),status=b[2]||0,kind=(status>>4)&3,batt=(status>>6)&3;
+      var types=["apple","airtag","findmy","airpods"];
+      var labels=["Dispositivo Apple (iPhone/Mac)","AirTag","Acessório Find My","AirPods"];
+      return {key:"apple:"+hashStr(b.slice(3,25).join(",")) ,type:types[kind],label:labels[kind],
+              separated:kind!==0&&b[1]===0x19,battery:["cheia","média","baixa","crítica"][batt],
+              keyBytes:b.slice(3,7),advByte:b[1]};
+    }
+    var sd=ev.serviceData;
+    var smart=mapGet(sd,0xFD5A);
+    if(smart)return {key:"smart:"+hashStr(dvBytes(smart).join(",")),type:"smarttag",label:"Samsung SmartTag",separated:null};
+    var fmdn=mapGet(sd,0xFEAA);
+    if(fmdn&&fmdn.byteLength>=1){
+      var fb=fmdn.getUint8(0);
+      return {key:"fmdn:"+id,type:"fmdn",label:"Tag Google Find Hub (Chipolo/Pebblebee/eufy/Motorola)",
+              separated:fb===0x41?true:(fb===0x40?false:null)};
+    }
+    var dult=mapGet(sd,0xFCB2);
+    if(dult){
+      var db=dvBytes(dult),near=null;
+      /* byte de rede/flags: bit menos significativo = perto do dono, quando disponível */
+      if(db.length>=2)near=(db[1]&1)===1;else if(db.length===1)near=(db[0]&1)===1;
+      return {key:"dult:"+id,type:"dult",label:"Tag compatível DULT",separated:near===null?null:!near};
+    }
+    var tileUuid=[0xFEED,0xFEEC,0xFD84].filter(function(u){return hasUuid(ev.uuids,u)||mapGet(sd,u)})[0];
+    if(tileUuid){
+      var td=mapGet(sd,tileUuid);
+      return {key:"tile:"+id+":"+hashStr(td?dvBytes(td).join(","):""),type:"tile",label:"Tile",separated:null};
+    }
+    if(hasUuid(ev.uuids,0xFE33)||mapGet(sd,0xFE33)||hasUuid(ev.uuids,0xFE65)||mapGet(sd,0xFE65))
+      return {key:"chipolo:"+id,type:"chipolo",label:"Chipolo",separated:null};
+    if(hasUuid(ev.uuids,0xFA25)||mapGet(sd,0xFA25))
+      return {key:"pebblebee:"+id,type:"pebblebee",label:"Pebblebee",separated:null};
+    if(hasUuid(ev.uuids,0xFFE0)||mapGet(sd,0xFFE0)||/^itag/i.test(name))
+      return {key:"itag:"+id,type:"itag",label:"Tag genérica (iTag)",separated:null,deviceName:name};
+    return {key:"unknown:"+id,type:"unknown",label:"Dispositivo Bluetooth desconhecido",separated:null,deviceName:name};
+  }
+
+  function onAdvertisement(ev){
+    if(radarMode!=="real"||!real.scanning)return;
+    var now=Date.now();real.lastEventAt=now;
+    var c=classify(ev),rssi=(typeof ev.rssi==="number")?ev.rssi:-88;
+    var t=real.tags[c.key];
+    if(!t){
+      t=real.tags[c.key]={key:c.key,type:c.type,label:c.label,separated:c.separated,battery:c.battery,
+        keyBytes:c.keyBytes,deviceName:c.deviceName,rssi:rssi,peak:rssi,firstSeen:now,lastSeen:now,
+        device:ev.device,history:[{t:now,r:rssi}],angle:(parseInt(hashStr(c.key),36)%360)};
+      if(navigator.vibrate)navigator.vibrate(40);
+      if(c.separated&&rssi>=-70)
+        setStatus("Tag separada do dono por perto","Sinal forte de uma tag longe do dono dela. Toque nela na lista e comece a caçar.");
+    }else{
+      t.type=c.type;t.label=c.label;
+      if(c.separated!==null&&c.separated!==undefined)t.separated=c.separated;
+      if(c.battery)t.battery=c.battery;
+      if(c.keyBytes)t.keyBytes=c.keyBytes;
+      if(ev.device)t.device=ev.device;
+      t.rssi=t.rssi+0.3*(rssi-t.rssi); /* EMA alpha 0.3 */
+      if(rssi>t.peak)t.peak=rssi;
+      t.lastSeen=now;
+      t.history.push({t:now,r:t.rssi});
+      while(t.history.length&&now-t.history[0].t>15000)t.history.shift();
+    }
+    if(real.checklist){real.checklist=false;hideRealState()}
+    if(!real.renderTimer)real.renderTimer=setTimeout(function(){
+      real.renderTimer=null;renderReal()},350);
+  }
+
+  function sortedRealTags(){
+    return Object.keys(real.tags).map(function(k){return real.tags[k]}).sort(function(a,b){
+      var sa=a.separated?0:1,sb=b.separated?0:1;
+      if(sa!==sb)return sa-sb;
+      return b.rssi-a.rssi;
+    });
+  }
+  function suspectKey(){
+    var list=sortedRealTags();
+    for(var i=0;i<list.length;i++)
+      if(list[i].separated&&list[i].rssi>=-70&&Date.now()-list[i].lastSeen<15000)return list[i].key;
+    return null;
+  }
+
+  function renderReal(){
+    if(radarMode!=="real")return;
+    var now=Date.now(),list=sortedRealTags(),sus=suspectKey();
+    var box=$("tag-list");box.innerHTML="";
+    list.forEach(function(t){
+      var stale=now-t.lastSeen>15000;
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="tag-item"+(real.selected===t.key?" sel":"")+(stale?" stale":"");
+      b.setAttribute("aria-pressed",real.selected===t.key?"true":"false");
+      var badges=(t.key===sus?'<span class="suspect-badge">SUSPEITA Nº 1</span>':"")+
+                 (t.separated?'<span class="sep-badge">separada do dono</span>':"");
+      var meta=[];
+      if(t.deviceName&&t.type==="unknown")meta.push(escR(t.deviceName));
+      if(t.battery)meta.push("bateria "+t.battery);
+      meta.push(stale?"sinal sumiu "+agoText(now-t.lastSeen):"vista "+agoText(now-t.lastSeen));
+      b.innerHTML='<span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>'+
+        '<span class="tinfo"><b>'+escR(t.label)+badges+'</b><span>'+meta.join(" · ")+'</span></span>'+
+        '<span class="tsig"><b class="mono">'+Math.round(t.rssi)+' dBm</b><span>'+zoneOf(t.rssi)+'</span></span>';
+      b.addEventListener("click",function(){selectReal(t.key)});
+      box.appendChild(b);
+    });
+    var empty=$("radar-empty");
+    empty.style.display=list.length?"none":"block";
+    if(!list.length)empty.innerHTML=real.scanning
+      ?"Varrendo o Bluetooth ao redor do carro… as tags que aparecerem entram aqui, com a força do sinal."
+      :"Nenhuma varredura ainda. Toque em <b>“Iniciar varredura real”</b> ao lado do carro e as tags Bluetooth por perto aparecem aqui.";
+    /* blips: anel = distância aproximada (RSSI), ângulo fixo só para separar os pontos */
+    var blips=$("real-blips");blips.innerHTML="";
+    list.forEach(function(t){
+      var stale=now-t.lastSeen>15000;
+      var r=7+(1-pctOf(t.rssi)/100)*35; /* % do raio da tela */
+      var rad=t.angle*Math.PI/180;
+      var d=document.createElement("div");
+      d.className="radar-blip show"+(t.key===sus||(t.separated&&t.rssi>=-70)?" hot":"")+(stale?" stale":"");
+      d.style.left=(50+Math.cos(rad)*r)+"%";
+      d.style.top=(50+Math.sin(rad)*r)+"%";
+      d.innerHTML='<span class="bdot"></span><small>'+escR(SHORT_LABEL[t.type]||"Tag")+"</small>";
+      blips.appendChild(d);
+    });
+    renderRealSignal();
+  }
+
+  function renderRealSignal(){
+    var box=$("signal-box"),bars=$("signal-bars").children;
+    var t=real.selected?real.tags[real.selected]:null;
+    if(!t){
+      $("signal-label").textContent="Sinal da tag";
+      $("signal-pct").textContent="—";$("signal-dist").textContent="";
+      for(var i=0;i<bars.length;i++)bars[i].className="";
+      box.className="signal-box";
+      $("signal-heat").innerHTML="Nenhuma tag selecionada<small>Depois que a varredura achar tags, toque numa da lista para caçar.</small>";
+      beepBtn.hidden=true;removedBtn.hidden=true;
+      return;
+    }
+    var now=Date.now(),pct=pctOf(t.rssi),stale=now-t.lastSeen>15000;
+    $("signal-label").textContent="Sinal · "+t.label;
+    $("signal-pct").textContent=pct+"%";
+    $("signal-dist").textContent=Math.round(t.rssi)+" dBm · "+coarseDist(t.rssi);
+    var on=Math.round(pct/10);
+    for(var j=0;j<bars.length;j++)bars[j].className=j<on?"on":"";
+    box.className="signal-box"+(pct>=90?" lv-max":pct>=65?" lv-high":pct>=40?" lv-mid":"");
+    /* tendência quente/frio: RSSI suavizado agora x ~5s atrás */
+    var past=null;
+    for(var k=t.history.length-1;k>=0;k--){if(now-t.history[k].t>=4000){past=t.history[k].r;break}}
+    var trend="";
+    if(past!==null&&t.rssi-past>=3)trend="Esquentando — você está chegando. ";
+    else if(past!==null&&past-t.rssi>=3)trend="Esfriando — você se afastou. ";
+    var heat=stale?"Sinal sumiu "+agoText(now-t.lastSeen):zoneOf(t.rssi)+(t.rssi>-55?" — você está encostado nela":"");
+    $("signal-heat").innerHTML=escR(heat)+"<small>"+escR(trend+
+      "Pico da sessão: "+Math.round(t.peak)+" dBm · vista "+agoText(now-t.lastSeen)+
+      ". Ande devagar ao redor do carro olhando o sinal.")+"</small>";
+    if(BEEPABLE[t.type]){
+      beepBtn.hidden=false;beepBtn.disabled=real.busy;
+      beepBtn.textContent=(t.type==="itag"&&real.itagChar)?"Parar o apito":"Fazer a tag apitar";
+      beepBtn.classList.toggle("apitando",!!(t.type==="itag"&&real.itagChar));
+    }else{
+      beepBtn.hidden=true;
+    }
+    removedBtn.hidden=false;
+  }
+
+  function selectReal(key){
+    real.selected=key;
+    var t=real.tags[key];
+    if(t)setStatus("Caçando: "+t.label,"Ande ao redor do carro com o celular na mão, devagar, olhando o sinal. Esquentou, chegou; esfriou, volte.");
+    if(t&&!BEEPABLE[t.type]&&t.type!=="unknown"&&t.type!=="apple")showNoBeep(t);
+    else if(real.stateKind==="nobeep")hideRealState();
+    renderReal();
+  }
+
+  /* caixa de orientação/estado do modo real */
+  function showRealState(kind,html){
+    real.stateKind=kind;
+    var s=$("real-state");s.innerHTML=html;s.hidden=false;
+  }
+  function hideRealState(){real.stateKind=null;$("real-state").hidden=true;$("real-state").innerHTML=""}
+  function stateBtn(id,label,cls){
+    return '<button class="btn '+(cls||"btn-brand")+'" id="'+id+'" type="button">'+label+"</button>";
+  }
+  function wireStateBtn(id,fn){var b=$(id);if(b)b.addEventListener("click",fn)}
+
+  function showUnsupported(){
+    showRealState("unsupported",
+      "<h3>Bluetooth pela web não funciona aqui</h3>"+
+      "<p>Este navegador não suporta Bluetooth pela web. Use o Chrome no Android. No iPhone, o Bluetooth pela web não funciona — só com o Alerta Total instalado como aplicativo da loja.</p>"+
+      '<div class="state-actions">'+stateBtn("rs-demo","Usar a Demonstração","btn-accent")+"</div>");
+    wireStateBtn("rs-demo",function(){setRadarMode("demo")});
+  }
+  function showFlagGuide(){
+    showRealState("flag",
+      "<h3>Falta ativar um recurso do Chrome</h3>"+
+      "<p>A varredura de tags usa um recurso experimental do Chrome que vem desligado. Ative uma vez só:</p>"+
+      "<ol>"+
+      "<li>Copie este endereço e abra no Chrome:"+
+        '<span class="addr"><code>'+FLAG_ADDR+'</code><button type="button" id="rs-copy">Copiar</button></span></li>'+
+      '<li>Na opção <b>“Experimental Web Platform features”</b>, escolha <b>“Enabled”</b>.</li>'+
+      '<li>Toque em <b>“Relaunch”</b> e volte aqui.</li>'+
+      "</ol>"+
+      '<div class="state-actions">'+
+      stateBtn("rs-retry","Já ativei, tentar de novo","btn-accent")+
+      stateBtn("rs-beep-noscan","Tentar apitar uma tag sem a varredura","btn-ghost")+
+      "</div>");
+    wireStateBtn("rs-retry",function(){hideRealState();startRealScan()});
+    wireStateBtn("rs-beep-noscan",function(){beepWithoutScan()});
+    wireStateBtn("rs-copy",function(){
+      var btn=$("rs-copy");
+      function done(){btn.textContent="Copiado!"}
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(FLAG_ADDR).then(done,function(){fallbackCopy()});
+      else fallbackCopy();
+      function fallbackCopy(){
+        var ta=document.createElement("textarea");ta.value=FLAG_ADDR;
+        ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+        ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="Selecione e copie"}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  function showNoBeep(t){
+    showRealState("nobeep",
+      "<h3>Esta tag não apita por outro celular</h3>"+
+      "<p>Esta tag não aceita apito de outro celular. Use o radar até o sinal ficar no máximo e procure nesse ponto — passe a mão nos esconderijos: para-choque, caixa de roda, chassi, atrás da placa.</p>");
+  }
+  function showChecklist(){
+    real.checklist=true;
+    showRealState("checklist",
+      "<h3>Nenhuma tag apareceu ainda</h3>"+
+      "<p>A varredura está rodando e nada foi ouvido. Confira:</p>"+
+      "<ul>"+
+      "<li>O Bluetooth do celular está ligado?</li>"+
+      '<li>A permissão <b>“Dispositivos próximos”</b> está liberada para o Chrome? (Android 11 ou anterior: a localização precisa estar ligada.)</li>'+
+      "<li>A tag está longe do celular do dono há mais de 15 minutos? Tag perto do dono quase não anuncia.</li>"+
+      "<li>Mova o celular devagar ao redor do carro — as tags anunciam a cada ~2 segundos.</li>"+
+      "</ul>"+
+      "<p>Se mesmo assim nada aparecer, ligue a <b>Varredura ampla</b> aqui embaixo para enxergar qualquer dispositivo Bluetooth por perto.</p>");
+  }
+
+  /* detecção de capacidade em camadas — nunca pelo texto do erro */
+  function capability(){
+    if(!window.isSecureContext)return "insecure";
+    if(!("bluetooth" in navigator)||!navigator.bluetooth)return "unsupported";
+    if(typeof navigator.bluetooth.requestLEScan!=="function")return "noflag";
+    return "ok";
+  }
+  function scanFilters(){
+    return [
+      {manufacturerData:[{companyIdentifier:0x004C,dataPrefix:new Uint8Array([0x12])}]},
+      {services:[0xFD5A]},{services:[0xFEED]},{services:[0xFEEC]},{services:[0xFD84]},
+      {services:[0xFEAA]},{services:[0xFE33]},{services:[0xFE65]},{services:[0xFCB2]},
+      {services:[0xFA25]},{services:[0xFFE0]},
+      {namePrefix:"iTAG"},{namePrefix:"iTag"}
+    ];
+  }
+
+  function setScanBtnReal(){
+    scanBtn.disabled=false;
+    scanBtn.textContent=real.scanning?"Parar varredura":"Iniciar varredura real (Bluetooth)";
+    panel.classList.toggle("scanning",real.scanning);
+  }
+  function stopRealScan(silent){
+    if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
+    var was=real.scanning;real.scanning=false;real.checklist=false;
+    if(real.tick){clearInterval(real.tick);real.tick=null}
+    if(radarMode==="real"){setScanBtnReal();renderReal()}
+    if(was&&!silent&&radarMode==="real")
+      setStatus("Varredura parada","As tags achadas continuam na lista. Toque em iniciar para varrer de novo.");
+  }
+  function toggleRealScan(){
+    if(real.scanning){stopRealScan();return}
+    startRealScan();
+  }
+
+  function startRealScan(keepState){
+    if(radarMode!=="real"||real.scanning||real.busy)return Promise.resolve(false);
+    var cap=capability();
+    if(cap==="insecure"){
+      showRealState("insecure","<h3>Conexão segura necessária</h3>"+
+        "<p>A varredura real só funciona em conexão segura (https). Abra o Alerta Total pelo endereço oficial e tente de novo.</p>"+
+        '<div class="state-actions">'+stateBtn("rs-demo2","Usar a Demonstração","btn-accent")+"</div>");
+      wireStateBtn("rs-demo2",function(){setRadarMode("demo")});
+      return Promise.resolve(false);
+    }
+    if(cap==="unsupported"){showUnsupported();return Promise.resolve(false)}
+    if(cap==="noflag"){showFlagGuide();return Promise.resolve(false)}
+    if(!keepState)hideRealState();
+    scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
+    var avail=navigator.bluetooth.getAvailability
+      ?navigator.bluetooth.getAvailability():Promise.resolve(true);
+    return avail.then(function(on){
+      if(!on){
+        setScanBtnReal();
+        showRealState("off","<h3>Bluetooth desligado</h3>"+
+          "<p>O Bluetooth está desligado. Ligue o Bluetooth do celular e tente de novo.</p>"+
+          '<div class="state-actions">'+stateBtn("rs-retry2","Tentar de novo","btn-accent")+"</div>");
+        wireStateBtn("rs-retry2",function(){hideRealState();startRealScan()});
+        return false;
+      }
+      var opts=real.wide
+        ?{acceptAllAdvertisements:true,keepRepeatedDevices:true}
+        :{filters:scanFilters(),keepRepeatedDevices:true};
+      return navigator.bluetooth.requestLEScan(opts).then(function(scan){
+        real.scan=scan;real.scanning=true;
+        real.startedAt=Date.now();real.lastEventAt=0;real.checklist=false;
+        setScanBtnReal();
+        setStatus("Varrendo o Bluetooth ao redor do carro…",
+          "Ande devagar ao redor do carro com o celular na mão. Tag separada do dono com sinal forte é a suspeita.");
+        if(real.tick)clearInterval(real.tick);
+        real.tick=setInterval(realTick,1000);
+        renderReal();
+        return true;
+      });
+    }).catch(function(err){
+      real.scanning=false;real.scan=null;setScanBtnReal();
+      if(err&&err.name==="NotAllowedError"){
+        showRealState("denied","<h3>Permissão recusada</h3>"+
+          "<p>Você recusou a permissão de varredura. Toque em tentar de novo e aceite; se o aviso não aparecer, libere nas configurações do site no Chrome.</p>"+
+          '<div class="state-actions">'+stateBtn("rs-retry3","Tentar de novo","btn-accent")+"</div>");
+        wireStateBtn("rs-retry3",function(){hideRealState();startRealScan()});
+      }else{
+        showRealState("error","<h3>Não consegui iniciar a varredura</h3>"+
+          "<p>O navegador recusou a varredura Bluetooth"+(err&&err.name?" ("+escR(err.name)+")":"")+
+          ". Confira se o Bluetooth está ligado e tente de novo; se continuar, use a Demonstração para conhecer o fluxo.</p>"+
+          '<div class="state-actions">'+stateBtn("rs-retry4","Tentar de novo","btn-accent")+
+          stateBtn("rs-demo3","Usar a Demonstração","btn-ghost")+"</div>");
+        wireStateBtn("rs-retry4",function(){hideRealState();startRealScan()});
+        wireStateBtn("rs-demo3",function(){setRadarMode("demo")});
+      }
+      return false;
+    });
+  }
+
+  function realTick(){
+    if(radarMode!=="real"||!real.scanning)return;
+    var now=Date.now();
+    if(!real.lastEventAt&&now-real.startedAt>20000&&!real.checklist)showChecklist();
+    /* retirada: anúncios parados por 20s+ confirmam que sumiu do radar */
+    if(real.removedKey&&!real.removedConfirmed){
+      var t=real.tags[real.removedKey];
+      if(t&&now-t.lastSeen>=20000)confirmRemoved(t);
+    }
+    renderReal();
+  }
+
+  /* ---------- apito real (só onde existe comando público de não-dono) ---------- */
+  function withTimeout(p,ms){
+    return Promise.race([p,new Promise(function(_,rej){
+      setTimeout(function(){var e=new Error("timeout");e.name="TimeoutError";rej(e)},ms)})]);
+  }
+  function narrowFilter(t){
+    if(t.type==="airtag"||t.type==="findmy"||t.type==="airpods"){
+      if(t.keyBytes&&t.keyBytes.length===4)
+        return {manufacturerData:[{companyIdentifier:0x004C,
+          dataPrefix:new Uint8Array([0x12,0x19,0x00].concat(t.keyBytes)),
+          mask:new Uint8Array([0xFF,0xFF,0x00,0xFF,0xFF,0xFF,0xFF])}]};
+      return {manufacturerData:[{companyIdentifier:0x004C,dataPrefix:new Uint8Array([0x12])}]};
+    }
+    if(t.type==="fmdn")return {services:[0xFEAA]};
+    if(t.type==="dult")return {services:[0xFCB2]};
+    if(t.type==="itag")return {services:[0xFFE0]};
+    return {services:[0xFEAA]};
+  }
+  function beepMessage(html){showRealState("beep",html)}
+
+  /* envia o comando de som conforme o tipo; resolve com texto de resultado */
+  function sendBeepCommand(device,type){
+    return withTimeout(device.gatt.connect(),10000).then(function(server){
+      function svc(s){return withTimeout(server.getPrimaryService(s),8000)}
+      if(type==="airtag"){
+        return svc(SVC_AIRTAG).then(function(s){return s.getCharacteristic(CHR_AIRTAG)})
+          .then(function(ch){return ch.writeValue(new Uint8Array([0xAF]))})
+          .then(function(){return "sent"},function(err){
+            /* AirTag desconecta logo após aceitar: escrita interrompida = provavelmente aceito */
+            if(!device.gatt.connected)return "sent";
+            throw err;
+          });
+      }
+      if(type==="findmy"||type==="airpods"){
+        return svc(0xFD44).then(function(s){return s.getCharacteristic(CHR_FINDMY)})
+          .then(function(ch){
+            return ch.startNotifications().catch(function(){}).then(function(){
+              return ch.writeValue(new Uint8Array([0x01,0x00,0x03]))});
+          }).then(function(){return "sent"});
+      }
+      if(type==="fmdn"||type==="dult"){
+        return svc(SVC_FMDN).then(function(s){return s.getCharacteristic(CHR_FMDN)})
+          .then(function(ch){
+            return new Promise(function(resolve,reject){
+              var done=false;
+              function finish(v){if(!done){done=true;resolve(v)}}
+              ch.addEventListener("characteristicvaluechanged",function(e){
+                var v=e.target.value;
+                if(v&&v.byteLength>=2&&v.getUint8(0)===0x03&&v.getUint8(1)===0x02)finish("refused");
+                else if(v&&v.byteLength>=2&&v.getUint8(0)===0x03&&v.getUint8(1)===0x03)finish("done");
+              });
+              ch.startNotifications().catch(function(){}).then(function(){
+                return ch.writeValue(new Uint8Array([0x00,0x03]));
+              }).then(function(){
+                setTimeout(function(){finish("sent")},6000);
+              },reject);
+            });
+          });
+      }
+      if(type==="itag"){
+        return svc(0x1802).then(function(s){return s.getCharacteristic(0x2A06)})
+          .then(function(ch){
+            return ch.writeValue(new Uint8Array([0x02])).then(function(){
+              real.itagChar=ch;real.itagDevice=device;return "itag-on"});
+          });
+      }
+      return Promise.reject(new Error("tipo sem apito"));
+    });
+  }
+
+  function finishBeep(result,type,device){
+    if(result!=="itag-on"&&device&&device.gatt&&device.gatt.connected){
+      try{device.gatt.disconnect()}catch(e){}
+    }
+    if(result==="refused"){
+      beepMessage("<h3>A tag recusou apitar</h3><p>A tag recusou apitar. Isso acontece quando o celular do dono está por perto.</p>");
+      setStatus("A tag recusou apitar","Isso acontece quando o celular do dono está por perto. Siga o sinal até o máximo.");
+    }else if(result==="done"){
+      beepMessage("<h3>Som concluído</h3><p>A tag apitou e terminou. Se ainda não achou, chegue mais perto e tente de novo.</p>");
+      setStatus("A tag apitou","Siga o som até o esconderijo. Se não ouviu, tente de novo mais perto.");
+    }else{
+      var tip=type==="airtag"
+        ?"<p>Se ela não apitar pelo botão, ande com o carro alguns metros: AirTag longe do dono apita sozinha em movimento.</p>":"";
+      beepMessage("<h3>Comando enviado</h3><p>Comando enviado. Ouça com atenção por alguns segundos.</p>"+tip);
+      setStatus("Comando de apito enviado","Silêncio e ouvido no carro: siga o som até o esconderijo.");
+    }
+  }
+
+  function resumeScanAfterBeep(wasScanning){
+    real.busy=false;renderRealSignal();
+    if(!wasScanning||radarMode!=="real")return Promise.resolve();
+    return startRealScan(true).then(function(ok){
+      if(!ok&&radarMode==="real"&&!real.scanning&&real.stateKind!=="beep")
+        setStatus("Varredura pausada","Toque em “Iniciar varredura real” para continuar caçando pelo sinal.");
+    });
+  }
+
+  function realBeep(){
+    var t=real.selected?real.tags[real.selected]:null;
+    if(!t||real.busy)return;
+    /* iTag apitando: o mesmo botão para */
+    if(t.type==="itag"&&real.itagChar){
+      var ch=real.itagChar,dev=real.itagDevice;
+      real.itagChar=null;real.itagDevice=null;
+      ch.writeValue(new Uint8Array([0x00])).catch(function(){}).then(function(){
+        if(dev&&dev.gatt&&dev.gatt.connected)try{dev.gatt.disconnect()}catch(e){}
+        setStatus("Apito parado","Continue seguindo o sinal até encostar na tag.");
+        renderRealSignal();
+      });
+      return;
+    }
+    if(!BEEPABLE[t.type]){showNoBeep(t);return}
+    if(!("bluetooth" in navigator)){showUnsupported();return}
+    real.busy=true;renderRealSignal();
+    var wasScanning=real.scanning;
+    if(wasScanning)stopRealScan(true); /* pausa a varredura durante a conexão */
+    setStatus("Conectando na tag…","Chegue bem perto: o apito só funciona com o sinal forte.");
+    hideRealState();
+
+    function viaSelector(){
+      beepMessage("<h3>Escolha a tag na lista</h3><p>O navegador vai mostrar uma lista — toque na tag para conectar.</p>");
+      return navigator.bluetooth.requestDevice({
+        filters:[narrowFilter(t)],
+        optionalServices:SOUND_SERVICES,
+        optionalManufacturerData:[0x004C,0x0075]
+      }).then(function(device){
+        hideRealState();
+        return sendBeepCommand(device,t.type).then(function(r){return {r:r,device:device}});
+      });
+    }
+    var attempt=(t.device&&t.device.gatt)
+      ?sendBeepCommand(t.device,t.type).then(function(r){return {r:r,device:t.device}})
+          .catch(function(){if(t.device&&t.device.gatt&&t.device.gatt.connected)try{t.device.gatt.disconnect()}catch(e){}return viaSelector()})
+      :viaSelector();
+    attempt.then(function(out){
+      finishBeep(out.r,t.type,out.device);
+    }).catch(function(err){
+      if(err&&err.name==="NotFoundError"){
+        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>");
+        setStatus("Nenhuma tag escolhida","Aproxime o celular do carro e tente de novo.");
+      }else{
+        var tip=t.type==="airtag"
+          ?"<p>Se ela não apitar pelo botão, ande com o carro alguns metros: AirTag longe do dono apita sozinha em movimento.</p>":"";
+        beepMessage("<h3>Não consegui conectar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo.</p>"+tip);
+        setStatus("Não consegui conectar na tag","Chegue mais perto, com o sinal bem forte, e tente de novo.");
+      }
+    }).then(function(){return resumeScanAfterBeep(wasScanning)});
+  }
+
+  /* caminho sem varredura (flag desligada): escolhe a tag e tenta os comandos */
+  function beepWithoutScan(){
+    if(!("bluetooth" in navigator)){showUnsupported();return}
+    if(real.busy)return;
+    real.busy=true;
+    beepMessage("<h3>Escolha a tag na lista</h3><p>O navegador vai mostrar uma lista — toque na tag para conectar. Se ela não aparecer, chegue mais perto do carro.</p>");
+    navigator.bluetooth.requestDevice({
+      filters:[
+        {manufacturerData:[{companyIdentifier:0x004C,dataPrefix:new Uint8Array([0x12])}]},
+        {services:[0xFEAA]},{services:[0xFCB2]},{services:[0xFFE0]}
+      ],
+      optionalServices:SOUND_SERVICES,
+      optionalManufacturerData:[0x004C,0x0075]
+    }).then(function(device){
+      hideRealState();
+      setStatus("Conectando na tag…","Tentando fazer a tag escolhida apitar.");
+      var tries=["airtag","findmy","fmdn","itag"],i=0;
+      function next(){
+        if(i>=tries.length)return Promise.reject(new Error("sem comando"));
+        var type=tries[i++];
+        return sendBeepCommand(device,type).then(function(r){
+          finishBeep(r,type,device);
+          if(r==="itag-on")setTimeout(function(){
+            if(real.itagChar){var c=real.itagChar,d=real.itagDevice;real.itagChar=null;real.itagDevice=null;
+              c.writeValue(new Uint8Array([0x00])).catch(function(){}).then(function(){
+                if(d&&d.gatt&&d.gatt.connected)try{d.gatt.disconnect()}catch(e){}})}
+          },12000);
+        },function(){
+          if(device.gatt&&device.gatt.connected)try{device.gatt.disconnect()}catch(e){}
+          return next();
+        });
+      }
+      return next();
+    }).catch(function(err){
+      if(err&&err.name==="NotFoundError"){
+        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>");
+      }else{
+        beepMessage("<h3>Não consegui fazer apitar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo. SmartTag e Tile não aceitam apito de outro celular.</p>");
+      }
+      setStatus("Apito não saiu","Chegue mais perto do carro e tente de novo.");
+    }).then(function(){real.busy=false;renderRealSignal()});
+  }
+
+  /* ---------- retirada ---------- */
+  function batteryTip(t){
+    if(t.type==="airtag")return "gire a tampa de trás e tire a bateria";
+    if(t.type==="smarttag")return "abra a tampa traseira e tire a bateria";
+    return "tire a bateria ou destrua a tag";
+  }
+  function realRemoved(){
+    var t=real.selected?real.tags[real.selected]:null;
+    if(!t)return;
+    real.removedKey=t.key;real.removedConfirmed=false;
+    showRealState("removed",
+      "<h3>Você arrancou a tag</h3>"+
+      "<p>Agora <b>"+escR(batteryTip(t))+"</b> e leve a tag longe do carro e de casa. "+
+      (real.scanning
+        ?"Continuo varrendo: se os anúncios dela pararem por 20 segundos, confirmo que ela sumiu do radar."
+        :"Inicie a varredura para eu confirmar que ela sumiu do radar.")+"</p>");
+    setStatus("Tag arrancada — conferindo","Se ela sumir do radar, confirmo aqui. Se ela foi colada, mude o carro de lugar hoje mesmo.");
+    if(!real.scanning)startRealScan(true);
+  }
+  function confirmRemoved(t){
+    real.removedConfirmed=true;
+    hideRealState();
+    var s=$("radar-success-text");
+    s.innerHTML="<b>Carrapato arrancado — sumiu do radar.</b>Não deixe a tag perto de casa nem do carro: leve longe, "+
+      escR(batteryTip(t))+". Se ela estava colada, o banco já sabe onde o carro estava — mude o carro de lugar hoje mesmo.";
+    $("radar-success").classList.add("show");
+    if(navigator.vibrate)navigator.vibrate([80,60,80]);
+    setStatus("Sumiu do radar","A tag parou de anunciar. Varra ao redor do carro para conferir se não tem outra colada.");
+    renderReal();
+  }
+
+  /* ---------- troca de modo: real x demonstração ---------- */
+  function setRadarMode(mode){
+    if(mode===radarMode&&mode==="real")return;
+    if(mode!=="real")stopRealScan(true);
+    radarMode=mode;
+    $("radar-mode-real").setAttribute("aria-pressed",mode==="real"?"true":"false");
+    $("radar-mode-demo").setAttribute("aria-pressed",mode==="demo"?"true":"false");
+    var chip=$("radar-mode-chip");
+    chip.textContent=mode==="real"
+      ?"VARREDURA REAL · Bluetooth do seu celular"
+      :"DEMONSTRAÇÃO · tags simuladas";
+    chip.className="chip "+(mode==="real"?"chip-ok":"chip-warn");
+    $("walk-box").hidden=mode!=="demo";
+    $("real-guide").hidden=mode!=="real";
+    hideRealState();
+    if(mode==="real"){
+      /* para a simulação e limpa os blips fictícios */
+      timers.forEach(clearTimeout);timers=[];scanning=false;stopBeep();
+      if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro"}
+      TAGS.forEach(function(t){var b=$("blip-"+t.id);if(b)b.className="radar-blip"});
+      $("radar-success").classList.remove("show");
+      $("radar-mode-note").hidden=true;
+      setScanBtnReal();
+      setStatus("Pronto para varrer de verdade",
+        "Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.");
+      renderReal();
+      /* mostra de cara o que falta, se faltar algo */
+      var cap=capability();
+      if(cap==="unsupported")showUnsupported();
+      else if(cap==="noflag")showFlagGuide();
+      else if(cap==="insecure")startRealScan();
+      else if(navigator.bluetooth.getAvailability){
+        navigator.bluetooth.getAvailability().then(function(on){
+          if(!on&&radarMode==="real"&&!real.scanning){
+            showRealState("off","<h3>Bluetooth desligado</h3>"+
+              "<p>O Bluetooth está desligado. Ligue o Bluetooth do celular e tente de novo.</p>"+
+              '<div class="state-actions">'+stateBtn("rs-retry5","Tentar de novo","btn-accent")+"</div>");
+            wireStateBtn("rs-retry5",function(){hideRealState();startRealScan()});
+          }
+        }).catch(function(){});
+      }
+    }else{
+      $("real-blips").innerHTML="";
+      beepBtn.hidden=false;
+      resetScan();
+      scanBtn.disabled=false;
+      scanBtn.textContent="Iniciar varredura ao redor do carro";
+      panel.classList.remove("scanning");
+      setStatus("Pronto para varrer","Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.");
+      renderList();renderSignal();
+    }
+  }
+  $("radar-mode-real").addEventListener("click",function(){setRadarMode("real")});
+  $("radar-mode-demo").addEventListener("click",function(){setRadarMode("demo")});
+  $("radar-wide").addEventListener("click",function(){
+    real.wide=!real.wide;
+    this.setAttribute("aria-checked",real.wide?"true":"false");
+    if(real.scanning){stopRealScan(true);startRealScan()}
+  });
+
+  if("bluetooth" in navigator&&navigator.bluetooth&&navigator.bluetooth.addEventListener)
+    navigator.bluetooth.addEventListener("advertisementreceived",onAdvertisement);
+
+  /* sair da aba para o apito, a simulação e a varredura real */
+  document.addEventListener("click",function(e){
+    var tb=e.target.closest("[data-tab]");
+    if(tb&&tb.dataset.tab!=="radar"){
+      stopBeep();
+      if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro"}
+      stopRealScan(true);
+    }
+  });
+
+  /* padrão: varredura real se o navegador tem Web Bluetooth; senão, demonstração com aviso */
+  if("bluetooth" in navigator&&navigator.bluetooth){
+    setRadarMode("real");
+  }else{
+    radarMode="demo";
+    $("radar-mode-real").setAttribute("aria-pressed","false");
+    $("radar-mode-demo").setAttribute("aria-pressed","true");
+    $("radar-mode-chip").textContent="DEMONSTRAÇÃO · tags simuladas";
+    $("walk-box").hidden=false;$("real-guide").hidden=true;
+    var note=$("radar-mode-note");
+    note.hidden=false;
+    note.textContent="Este navegador não suporta Bluetooth pela web, então o radar abriu na Demonstração. Para caçar tags de verdade, abra no Chrome do Android.";
+    renderList();renderSignal();
+  }
 })();
 
 /* CTA fixo da home no mobile: aparece fora do topo/CTA final e leva aos planos (assinatura) */
