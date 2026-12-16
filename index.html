@@ -3138,7 +3138,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-17";
+const APP_VERSION = "2026-12-16-18";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7148,6 +7148,7 @@ function capRenderReport(w){
     '<div class="cap-overall"><div>'+capSealChip(overallSeal,"Selo geral")+
     "<b style=\"margin-top:9px\">"+esc(overall.text||capSealText(overallSeal,""))+"</b>"+
     "<span>Resumo da Capivara desta placa — os detalhes de cada base estão nas seções abaixo.</span></div></div></div>"+
+    '<button class="btn btn-accent btn-block" data-cap-pdf type="button" style="margin:0 0 16px;padding:17px;font-size:17px">⬇️ Baixar PDF do relatório</button>'+
     correctionHTML+
     sections.map(capSectionHTML).join("")+
     '<div class="cap-cta"><h3>Quer saber se esse carro tem busca e apreensão?</h3>'+
@@ -7158,12 +7159,12 @@ function capRenderReport(w){
     (R.avisos?"<p><b>Avisos:</b><br>"+capTextBlock(R.avisos)+"</p>":"")+
     "<p>Relatório montado a partir das bases oficiais consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p></div>"+
     '<div class="cap-actions">'+
-    '<button class="btn btn-brand" data-cap-pdf type="button">⬇ Baixar PDF</button>'+
     '<button class="btn btn-ghost" data-cap-new type="button">Nova Capivara</button></div>'+
-    '<p class="hint" style="margin:-6px 0 4px">O botão baixa o relatório: abra o arquivo e escolha <b>“Salvar como PDF”</b> para guardar.</p>'+
     '<div class="cap-cta"><h3>Quer ser avisado quando isso andar? Vigia esse carro</h3>'+
     "<p>A Capivara é a foto de hoje. Com a vigilância ligada, o Alerta Total varre os tribunais em varreduras frequentes e te avisa no WhatsApp assim que a procura se mexer — antes do oficial chegar.</p>"+
-    '<button class="btn btn-accent" data-cap-vigia type="button">Vigiar esse carro</button></div>';
+    '<button class="btn btn-accent" data-cap-vigia type="button">Vigiar esse carro</button></div>'+
+    '<button class="btn btn-accent btn-block" data-cap-pdf type="button" style="margin:0 0 16px;padding:17px;font-size:17px">⬇️ Baixar PDF do relatório</button>'+
+    '<p class="hint" style="margin:-6px 0 4px">O botão baixa o relatório: abra o arquivo e escolha <b>“Salvar como PDF”</b> para guardar.</p>';
   capShow("report");
   document.getElementById("capivara-report").innerHTML=html;
   window.scrollTo({top:0,behavior:"smooth"});
