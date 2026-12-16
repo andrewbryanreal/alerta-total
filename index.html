@@ -1524,6 +1524,27 @@ img,svg{max-width:100%}
 .cap-overall{display:flex;gap:12px;align-items:flex-start;border-radius:17px;padding:16px 18px;margin-top:18px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25)}
 .cap-overall b{display:block;font-size:16.5px;line-height:1.4}
 .cap-overall span{display:block;color:#dbe7fb;font-size:14px;line-height:1.55;margin-top:3px}
+.cap-photo{margin:18px 0 0}
+.cap-photo-frame{border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,255,255,.3);background:var(--brand);box-shadow:0 16px 32px -20px rgba(7,29,64,.7)}
+.cap-photo img{display:block;width:100%;height:260px;max-height:260px;object-fit:cover;background:var(--brand)}
+.cap-photo-bar{background:#0b2a5b;color:#fff;padding:12px 16px 13px}
+.cap-photo-bar b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.cap-photo-bar span{display:block;color:#c9dcfa;font-size:13.5px;font-weight:600;line-height:1.45;margin-top:2px}
+.cap-photo-credit{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:#c9dcfa}
+.cap-photo-credit a{color:#c9dcfa}
+@media(max-width:560px){.cap-photo img{height:210px;max-height:210px}}
+/* foto gratuita do modelo (Wikimedia): só o link vem do servidor,
+   a imagem carrega direto de lá — nada guardado no nosso banco */
+.veh-photo{margin:16px 0 0}
+.veh-photo-frame{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:var(--brand)}
+.veh-photo img{display:block;width:100%;height:240px;max-height:240px;object-fit:cover;background:var(--brand)}
+.veh-photo-bar{background:#0b2a5b;color:#fff;padding:12px 16px 13px}
+.veh-photo-bar b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.veh-photo-bar span{display:block;color:#c9dcfa;font-size:13.5px;font-weight:600;line-height:1.45;margin-top:2px}
+.veh-photo-credit{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.veh-photo-credit a{color:var(--muted)}
+.autofill-summary .veh-photo{flex-basis:100%;margin-top:6px}
+@media(max-width:560px){.veh-photo img{height:190px;max-height:190px}}
 .cap-section{background:var(--card);border:1.5px solid var(--line);border-left:8px solid var(--line2);border-radius:18px;padding:18px;margin-bottom:12px}
 .cap-section.ok{border-left-color:#12b76a}
 .cap-section.warn{border-left-color:#f5b301;background:var(--warn-bg)}
@@ -1689,6 +1710,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .cap-p-fipe .cap-p-fipe-label{display:block;font-size:10.5px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#f5b301}
   .cap-p-fipe .cap-p-fipe-value{display:block;font-size:27px;font-weight:900;letter-spacing:-.02em;margin:2px 0 1px}
   .cap-p-fipe .cap-p-fipe-ref{display:block;font-size:11.5px;color:#b9cbe6;font-weight:600}
+  .cap-p-photo{margin:0 0 14px;break-inside:avoid}
+  .cap-p-photo-frame{border-radius:16px;overflow:hidden;border:1.5px solid #bcd2f5;background:#0b2a5b;box-shadow:0 14px 28px -18px rgba(11,42,91,.7)}
+  .cap-p-photo img{display:block;width:100%;height:300px;max-height:300px;object-fit:cover;background:#0b2a5b}
+  .cap-p-photo-bar{background:#0b2a5b;color:#fff;padding:12px 18px 13px}
+  .cap-p-photo-bar b{display:block;font-size:19px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+  .cap-p-photo-bar span{display:block;color:#c9dcfa;font-size:13px;font-weight:600;line-height:1.45;margin-top:2px}
+  .cap-p-photo-credit{margin:7px 2px 0;font-size:7.5pt;line-height:1.5;color:#5b6b82}
+  .cap-p-photo-credit a{color:#5b6b82;text-decoration:none}
   .cap-p-overall{display:flex;gap:16px;align-items:center;border-radius:18px;padding:18px 20px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#344054,#5b6b82);box-shadow:0 16px 32px -20px rgba(16,24,40,.65);break-inside:avoid}
   .cap-p-overall.ok{background:linear-gradient(120deg,#05603a 0%,#079455 58%,#12b76a 100%)}
   .cap-p-overall.warn{background:linear-gradient(120deg,#f79009 0%,#f5b301 58%,#fdb022 100%);color:#3a2a00}
@@ -3109,7 +3138,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-14";
+const APP_VERSION = "2026-12-16-17";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4758,7 +4787,8 @@ function normalizeIdentity(v,plate){
     plate:plate||v.plate||"",
     brand:v.brand||"",model:v.model||"",year:v.year||"",
     color:v.color||"",fuel:v.fuel||"",city:v.city||"",
-    fipe:(v.fipe===null||v.fipe===undefined||v.fipe==="")?"":fmtMoney(v.fipe)
+    fipe:(v.fipe===null||v.fipe===undefined||v.fipe==="")?"":fmtMoney(v.fipe),
+    photo:pickModelPhoto(v)
   };
 }
 function cleanPlate(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7)}
@@ -4771,6 +4801,7 @@ function lookupPlate(plate){
     if(data&&data.outcome==="source_failed")return {kind:"source_failed"};
     if(data&&data.found&&data.vehicle){
       var idn=normalizeIdentity(data.vehicle,plate);
+      if(idn&&!idn.photo)idn.photo=pickModelPhoto(data);
       if(idn.brand||idn.model)return {kind:"found",data:idn};
       /* veio "found" sem marca/modelo: dado incompleto da fonte,
          não é placa inexistente — trata como busca que falhou */
@@ -6251,7 +6282,8 @@ function vsFromPack(pack){
       city:[dados.municipio,dados.uf].filter(Boolean).join("/"),
       fipe:pack.fipe?pack.fipe.valor:null
     },pack.plate):null,
-    situation:pack.situation||null
+    situation:pack.situation||null,
+    photo:pickModelPhoto(pack)||pickModelPhoto(dados)
   };
 }
 function reportVS(report){
@@ -7003,6 +7035,79 @@ function capTextBlock(value){
   if(Array.isArray(value))return value.filter(Boolean).map(function(v){return esc(v)}).join("<br>");
   return esc(value);
 }
+/* ---------- foto gratuita do modelo (Wikimedia Commons) ----------
+   O servidor guarda só texto: link da foto, autor e licença. A imagem
+   carrega direto do Wikimedia para o celular/PDF do cliente — nada de
+   arquivo guardado no nosso banco, para não pesar o servidor. Sem foto
+   para o modelo, ou com o Wikimedia fora do ar, a tela e o relatório
+   saem sem foto, sem travar. Crédito sempre em letrinha miúda. */
+function pickModelPhoto(){
+  function norm(o){
+    if(!o)return null;
+    if(typeof o==="string")o={url:o};
+    if(typeof o!=="object")return null;
+    var url=String(o.url||o.photo_url||o.thumb_url||o.thumbnail_url||o.image_url||o.foto_url||"").trim();
+    /* só foto do Wikimedia: nenhum outro servidor é contatado */
+    if(!/^https:\/\/(upload|thumb|commons)\.wikimedia\.org\/\S+$/i.test(url))return null;
+    var sourceUrl=String(o.source_url||o.sourceUrl||o.photo_source_url||o.photo_sourceUrl||o.source||o.fonte||o.url_fonte||"").trim();
+    return {
+      url:url,
+      author:String(o.author||o.photo_author||o.autor||o.credit||"").trim(),
+      license:String(o.license||o.photo_license||o.licenca||o.licença||"").trim(),
+      sourceUrl:/^https:\/\/commons\.wikimedia\.org\/\S+$/i.test(sourceUrl)?sourceUrl:""
+    };
+  }
+  for(var i=0;i<arguments.length;i++){
+    var src=arguments[i];
+    if(!src||typeof src!=="object")continue;
+    var candidates=[src.photo,src,
+      src.report&&src.report.photo,src.report,
+      src.vehicle&&src.vehicle.photo,src.vehicle,
+      src.identity&&src.identity.photo,src.identity];
+    for(var j=0;j<candidates.length;j++){
+      var photo=norm(candidates[j]);
+      if(photo)return photo;
+    }
+  }
+  return null;
+}
+function modelPhotoCreditHTML(photo){
+  var via=photo.sourceUrl?'<a href="'+esc(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">via Wikimedia Commons</a>':"via Wikimedia Commons";
+  if(photo.author&&photo.license)return "Foto fictícia do modelo · Foto: "+esc(photo.author)+", "+esc(photo.license)+", "+via;
+  if(photo.author)return "Foto fictícia do modelo · Foto: "+esc(photo.author)+", "+via;
+  if(photo.license)return "Foto fictícia do modelo · "+esc(photo.license)+", "+via;
+  return "Foto fictícia do modelo · "+via;
+}
+function modelPhotoHTML(source,opts){
+  opts=opts||{};
+  var photo=pickModelPhoto(source);
+  if(!photo)return "";
+  var cls=opts.print?"cap-p-photo":opts.cap?"cap-photo":"veh-photo";
+  var title=String(opts.title||"").trim();
+  var subtitle=String(opts.subtitle||"").trim();
+  var bar="";
+  if(title||subtitle){
+    bar='<div class="'+cls+'-bar">'+
+      "<b>"+esc(title||subtitle)+"</b>"+
+      (title&&subtitle?"<span>"+esc(subtitle)+"</span>":"")+"</div>";
+  }
+  return '<figure class="'+cls+'">'+
+    '<div class="'+cls+'-frame">'+
+    '<img src="'+esc(photo.url)+'" alt="'+esc("Foto fictícia do modelo"+(title?" "+title:""))+'" loading="'+(opts.print?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" onerror="var f=this.closest?this.closest(\'figure\'):null;if(f)f.style.display=\'none\'">'+
+    bar+"</div>"+
+    '<figcaption class="'+cls+'-credit">'+modelPhotoCreditHTML(photo)+"</figcaption></figure>";
+}
+function capPhoto(w){
+  return pickModelPhoto(w);
+}
+function capPhotoHTML(w,print){
+  var vehicle=(w&&w.report&&w.report.vehicle)||{};
+  return modelPhotoHTML(w,{
+    print:!!print,cap:true,
+    title:String([vehicle.brand,vehicle.model].filter(Boolean).join(" ")||(w&&w.vehicle_model)||"").trim(),
+    subtitle:[vehicle.year,vehicle.color,vehicle.fuel].filter(Boolean).join(" · ")
+  });
+}
 function capRenderReport(w){
   capivara.currentReport=w;
   selectedCapivaraId=w.id||selectedCapivaraId;
@@ -7039,6 +7144,7 @@ function capRenderReport(w){
     '<div class="vehicle-info" style="color:#fff"><h2>'+esc(title)+"</h2><p>"+esc(details||(notFound?"Nenhum dado voltou para esta placa — os selos abaixo mostram o que foi consultado.":"Dados do veículo no relatório abaixo"))+"</p>"+
     "<p>Capivara "+esc(capLevelLabel(level))+" · consultada em "+esc(consulted?fmtDateTimeBR(consulted):"—")+"</p></div>"+
     (!BACKEND_READY?'<span class="chip chip-warn">DEMONSTRAÇÃO · dados fictícios</span>':"")+"</div>"+
+    capPhotoHTML(w,false)+
     '<div class="cap-overall"><div>'+capSealChip(overallSeal,"Selo geral")+
     "<b style=\"margin-top:9px\">"+esc(overall.text||capSealText(overallSeal,""))+"</b>"+
     "<span>Resumo da Capivara desta placa — os detalhes de cada base estão nas seções abaixo.</span></div></div></div>"+
@@ -7177,6 +7283,7 @@ function capPrintHTML(w){
     '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Veículo consultado</span><h1>'+esc(title)+"</h1><p>"+esc(details||"Dados do veículo nas seções abaixo")+"</p></span>"+
     (fipeText?'<span class="cap-p-fipe"><span class="cap-p-fipe-label">Valor FIPE</span><span class="cap-p-fipe-value">'+esc(fipeText)+"</span>"+
       (vehicle.fipe_mes?'<span class="cap-p-fipe-ref">Referência: '+esc(vehicle.fipe_mes)+"</span>":"")+"</span>":"")+"</div>"+
+    capPhotoHTML(w,true)+
     '<div class="cap-p-overall '+overallSeal+'"><span class="cap-p-overall-icon" aria-hidden="true">'+sealIcon(overallSeal)+"</span><span>"+
     '<span class="cap-p-overall-label">Selo geral · '+overallLabel+"</span>"+
     '<div class="cap-p-overall-text">'+esc(overall.text||capSealText(overallSeal,""))+"</div>"+
@@ -7211,7 +7318,7 @@ function capDownloadPdf(w){
     "<style>body{font-family:Archivo,system-ui,sans-serif;margin:0;padding:26px 16px;color:#101828;background:#dfe8f5}"+
     "#capivara-print{display:block!important;max-width:820px;margin:0 auto}"+printCss+"</style></head>"+
     "<body><div id=\"capivara-print\">"+capPrintHTML(w)+"</div>"+
-    "<scr"+"ipt>window.onload=function(){setTimeout(function(){window[\"pr\"+\"int\"]()},350)}<\/scr"+"ipt>"+
+    "<scr"+"ipt>(function(){var done=false;function go(){if(done)return;done=true;window['pr'+'int']()}function hideBroken(im){if(im.complete&&im.naturalWidth===0){var f=im.closest?im.closest('figure'):null;if(f)f.style.display='none'}}function wait(){var imgs=[].slice.call(document.images||[]);imgs.forEach(hideBroken);var pending=imgs.filter(function(im){return !im.complete});if(!pending.length){setTimeout(go,350);return}var left=pending.length;function one(){left--;if(left<=0)setTimeout(go,150)}pending.forEach(function(im){var counted=false;function finish(){if(counted)return;counted=true;hideBroken(im);one()}if(im.complete){finish();return}im.addEventListener('load',finish);im.addEventListener('error',finish)});setTimeout(go,3000)}wait()})()<\/scr"+"ipt>"+
     "</body></html>";
   var blob=new Blob([doc],{type:"text/html;charset=utf-8"});
   var url=URL.createObjectURL(blob);
@@ -7332,9 +7439,10 @@ function capDemoReport(){
     report:{
       plate:"ABC1D23",level:capivara.level||"total",consulted_at:new Date().toISOString(),
       overall:{seal:"warn",text:"Tem ponto de atenção neste veículo — leia os itens marcados."},
-      vehicle:{brand:"Chevrolet",model:"Onix LT 1.0",year:"2021/2021",color:"Prata",fuel:"Flex",city:"São Paulo/SP",fipe:68900,fipe_mes:"dezembro/2026"},
+      vehicle:{brand:"Chevrolet",model:"Onix LT 1.0",year:"2022/2022",color:"Branco",fuel:"Flex",city:"São Paulo/SP",fipe:68900,fipe_mes:"dezembro/2026"},
+      photo:{url:"https://commons.wikimedia.org/wiki/Special:FilePath/2023_Chevrolet_Onix_1.2_Ecotec_MT.jpg?width=1100",author:"Just a Man",license:"CC BY 4.0",source_url:"https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Onix_1.2_Ecotec_MT.jpg"},
       sections:[
-        {id:"identificacao",title:"Identificação do veículo",seal:"ok",seal_text:"Identificado",main:"Chevrolet Onix LT 1.0 2021/2021",lines:["<b>Placa:</b> ABC-1D23","<b>Marca/modelo:</b> Chevrolet Onix LT 1.0","<b>Ano:</b> 2021/2021","<b>Cor:</b> Prata · <b>Combustível:</b> Flex","<b>Cidade da placa:</b> São Paulo/SP"]},
+        {id:"identificacao",title:"Identificação do veículo",seal:"ok",seal_text:"Identificado",main:"Chevrolet Onix LT 1.0 2022/2022",lines:["<b>Placa:</b> ABC-1D23","<b>Marca/modelo:</b> Chevrolet Onix LT 1.0","<b>Ano:</b> 2022/2022","<b>Cor:</b> Branco · <b>Combustível:</b> Flex","<b>Cidade da placa:</b> São Paulo/SP"]},
         {id:"fipe",title:"Valor de mercado (FIPE)",seal:"ok",seal_text:"Tabela FIPE",main:"Vale cerca de R$ 68.900",lines:["<b>Valor FIPE:</b> R$ 68.900","<b>Mês de referência:</b> dezembro/2026","É o valor médio de mercado do modelo — o preço real depende do estado do carro."]},
         {id:"gravame",title:"Financiamento (gravame)",seal:"warn",seal_text:"Financiado",main:"Carro financiado — alienado a Banco Exemplo S.A. (fictício)",lines:["<b>Financeira:</b> Banco Exemplo S.A. (fictício)","Carro com financiamento ativo: quem vende precisa quitar a dívida ou transferir o financiamento com o banco."]},
         {id:"renajud",title:"Bloqueio judicial (Renajud)",seal:"ok",seal_text:"Nada consta",main:"Sem bloqueio judicial",lines:["Nenhum bloqueio Renajud ativo nas bases consultadas."]},
