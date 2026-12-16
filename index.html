@@ -2184,11 +2184,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div class="page-head">
           <div>
             <h1>Minha carteira</h1>
-            <p>Cadastre cada carro comprado uma vez, com o CPF do titular do financiamento (o nome dele fica só no seu cadastro). Não pedimos onde o carro está: o sistema vigia os sinais de localização e te avisa no WhatsApp se o oficial se mexer.</p>
+            <p>Cadastre cada carro uma vez só, com o CPF de quem financiou. Não pedimos onde o carro está: a gente vigia os tribunais e, se algo aparecer, o alerta chega no seu WhatsApp.</p>
           </div>
           <button class="btn btn-accent btn-sm" id="btn-toggle-add" type="button">+ Adicionar carro comprado</button>
         </div>
 
+        <p class="list-hint">Seus carros aparecem do mais urgente para o mais tranquilo. A cor de cada cartão mostra em que etapa está a procura. Toque num carro para ver tudo.</p>
         <div id="garage-list"></div>
         <div class="slot-free" id="slot-free">
           <h3 id="slot-title">Você tem 4 vagas livres no plano Plus</h3>
@@ -3062,7 +3063,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-9";
+const APP_VERSION = "2026-12-16-11";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4635,12 +4636,8 @@ function renderVehicles(){
     return;
   }
   var empty='<div class="slot-free" style="margin-bottom:14px"><h3>Nenhum carro na carteira ainda</h3><p>Comprou um carro financiado? Adicione ele aqui e a vigilância dos sinais de localização começa na primeira verificação, até a quitação sair.</p></div>';
-  var hint=state.vehicles.length>1
-    ?'<p class="list-hint">Do mais urgente para o mais tranquilo — a cor do cartão mostra a etapa da procura. Toque num carro para ver o detalhe completo.</p>'
-    :state.vehicles.length===1
-    ?'<p class="list-hint">Toque no carro para ver o detalhe completo.</p>':"";
   document.getElementById("garage-list").innerHTML=state.vehicles.length
-    ?hint+sortedVehicles().map(vehicleCompactCard).join(""):empty;
+    ?sortedVehicles().map(vehicleCompactCard).join(""):empty;
   document.getElementById("painel-vehicles").innerHTML=state.vehicles.length?sortedVehicles().map(vehicleMiniCard).join(""):empty;
   renderVehicleDetail();
   refreshPlanUI();renderUpdates();renderPainel();
