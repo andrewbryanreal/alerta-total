@@ -827,6 +827,14 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .big-alert.info{background:linear-gradient(150deg,#0b2a5b,#1d5bbf)}
 .big-alert.info p{color:#c9dcfa}
 .big-alert.info .btn-white{color:var(--brand-ink)}
+.closure-box{margin-top:14px;background:var(--ok-bg);border:1.5px solid #7fd6ae;border-radius:17px;padding:16px 17px}
+.closure-box h4{margin:0 0 6px;font-size:16.5px;color:var(--ok-ink)}
+.closure-box p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ok-ink)}
+.closure-warn{margin-top:12px;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:13px;padding:12px 14px;font-size:14.5px;line-height:1.6;color:var(--warn-ink)}
+.closure-warn b{color:var(--warn-ink)}
+.history-box{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.history-box h4{margin:0 0 14px;font-size:17px}
+.history-box h5{margin:16px 0 12px;font-size:15px;color:var(--muted)}
 .vinculo-box{margin-top:14px;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:17px;padding:16px 17px}
 .vinculo-box h4{margin:0 0 5px;font-size:16px;color:var(--warn-ink)}
 .vinculo-box p{margin:0 0 13px;color:var(--warn-ink);font-size:14.5px;line-height:1.6}
@@ -2040,7 +2048,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <button class="wa-tab" type="button" data-wa="oficial" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Oficial na intimação</button>
         <button class="wa-tab urgent" type="button" data-wa="localizado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Veículo localizado 🚨</button>
         <button class="wa-tab urgent" type="button" data-wa="apreensao" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Apreensão iminente 🚨</button>
-        <button class="wa-tab" type="button" data-wa="encerrado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Caso encerrado</button>
+        <button class="wa-tab" type="button" data-wa="encerrado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Processo encerrado</button>
       </div>
       <div class="wa-phone">
         <div class="wa-screen">
@@ -2081,7 +2089,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       oficial:{cls:"",html:'<h3>🚨 ALERTA — oficial foi fazer a intimação</h3><p>O oficial de justiça esteve no endereço para fazer a intimação e <b>não localizou o carro</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Isso não encerra a procura: se não acha, ele volta com certidão negativa e a procura continua — ele pode voltar, e o banco pode indicar outro endereço. A vigilância continua e a gente te avisa de qualquer novidade.</p><span class="time">14:32</span>'},
       localizado:{cls:" urgent",html:'<h3>🚨🚨 URGENTE — veículo localizado</h3><p>O seu veículo foi <b>localizado pelo banco</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Verifique agora se há <b>localizador/rastreador</b> instalado no carro. Com o veículo localizado, o oficial pode pedir autorização ao juiz para fazer a apreensão.</p><span class="time">16:58</span>'},
       apreensao:{cls:" urgent",html:'<h3>🚨🚨🚨 URGENTE — apreensão iminente</h3><p>O oficial de justiça <b>pediu autorização ao juiz</b> para apreender o seu veículo.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>A apreensão pode acontecer <b>a qualquer momento</b>. Essa é a última etapa da procura: o guincho pode aparecer sem novo aviso.</p><span class="time">17:24</span>'},
-      encerrado:{cls:" good",html:'<h3>✅ Notícia boa — caso encerrado</h3><p>O processo de busca e apreensão foi <b>encerrado</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>O carro saiu da mira do banco nesse processo. A vigilância segue ativa e, se aparecer qualquer processo novo, você é avisado aqui.</p><span class="time">10:15</span>'}
+      encerrado:{cls:" good",html:'<h3>✅ Processo encerrado — mas atenção</h3><p>O banco <b>desistiu daquele processo</b> e o juiz o extinguiu.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>📅 03/11/2025 — banco entrou com a busca e apreensão<br>📅 18/11/2025 — liminar e mandado expedido<br>📅 09/12/2025 — oficial foi ao endereço e não localizou<br>📅 20/01/2026 — bloqueio Renajud incluído<br>📅 27/02/2026 — banco desistiu do processo<br>📅 12/03/2026 — juiz extinguiu o processo<br>📅 26/03/2026 — Renajud retirado e processo arquivado</p><p><b>Isso não é quitação:</b> o financiamento continua ativo e o banco pode abrir um processo novo. A vigia continua — se aparecer, você é avisado aqui.</p><span class="time">10:15</span>'}
     };
     var slot=document.getElementById("wa-msg-slot");
     var status=document.getElementById("wa-status");
@@ -2764,6 +2772,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
           <div class="card help-answer">
             <p>A gente vigia os tribunais de todo o Brasil procurando processo de busca e apreensão do seu carro. Se algo aparecer ou mudar, o alerta chega no seu WhatsApp.</p>
+            <p><b>Processo encerrado não é quitação.</b> Às vezes o banco desiste daquele processo, o juiz extingue, o Renajud é retirado e o processo é arquivado — mas o financiamento continua ativo (o gravame não baixou) e o banco pode abrir um processo novo. Por isso a vigia continua mesmo depois do encerramento: se aparecer processo novo, você é avisado. No detalhe do carro, o <b>Histórico do processo</b> mostra cada marco com a data.</p>
           </div>
         </div>
 
@@ -3562,7 +3571,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-25";
+const APP_VERSION = "2026-12-16-26";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -3969,7 +3978,7 @@ function supportCarAnswer(){
     var lines=vs.map(function(v){
       var nome=v.nickname?v.nickname+" · "+v.model:v.model;
       var fim=plateKey(v.plate).slice(-4);
-      var etapa=v.closed?"caso encerrado ✅"
+      var etapa=v.closed?("processo encerrado ✅"+(v.gravameActive===true?" — mas <b>não é quitação</b>: o financiamento continua ativo e a vigia segue procurando processo novo":" — a vigia continua"))
         :isUrgentMax(v)?"🚨 atenção máxima — abra o Painel agora"
         :(typeof v.level==="number"&&v.level>=0)?THERMO_LABELS[v.level]+(v.level===0?" ✅":" ⚠️")
         :"verificando…";
@@ -4012,6 +4021,11 @@ var SUPPORT_INTENTS=[
    answer:function(){return{
     html:"A <b>Capivara</b> é a ficha do carro, <b>só pela placa</b> 🦫<br><br>Funciona assim:<br>1️⃣ Digita a <b>placa</b><br>2️⃣ Escolhe o tamanho — <b>Básica</b> R$ 14,90, <b>Completa</b> R$ 29,90 ou <b>Total</b> R$ 59,90<br>3️⃣ Paga no <b>Pix</b>, sem sair do app<br>4️⃣ O <b>relatório sai na tela</b>, com <b>PDF para baixar</b>, e fica guardado em “Minhas capivaras”<br><br>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa de forma <b>legalizada das bases oficiais do Detran e dos órgãos de trânsito — 100% oficiais</b>.",
     actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
+  {id:"processo_encerrado",
+   keys:["caso encerrado","processo encerrado","processo foi encerrado","encerrado","foi quitado","esta quitado","ta quitado","quitado","desistiu","extinguiu","extinto","arquivado","arquivaram","gravame ativo","ainda tem gravame","tem gravame","baixou o gravame","nao foi quitado","nao quitou","renajud retirado","tiraram o renajud","retiraram o renajud"],
+   answer:function(){return{
+    html:"Boa pergunta — isso confunde muita gente ⚠️<br><br><b>Processo encerrado não é quitação.</b> O que costuma acontecer: o banco <b>desiste daquele processo</b>, o juiz <b>extingue</b>, o bloqueio <b>Renajud é retirado</b> e o processo é <b>arquivado</b>. Mas o <b>financiamento continua ativo</b> — o gravame não baixou — e o banco <b>pode abrir um processo novo</b>.<br><br>Por isso a <b>vigia continua</b> mesmo com o processo encerrado: se aparecer um processo novo, o alerta chega no seu WhatsApp. No detalhe do carro você vê o <b>Histórico do processo</b>, com cada marco e a data (desistência, extinção, Renajud retirado, arquivamento).",
+    actions:[{label:"Ver minha carteira",go:"garagem"},{label:"Ver meus alertas",go:"alertas"}]}}},
   {id:"renajud",
    keys:["renajud","bloqueio","bloqueado","bloquearam","detran","nao consigo transferir","nao transfere","nao licencia","restricao judicial"],
    answer:function(){return{
@@ -5326,6 +5340,95 @@ function refreshPlanUI(){
 /* ---------- veículos / garagem ---------- */
 var THERMO_LABELS=["Limpo nos tribunais","Processo aberto","Oficial procurando","Foi ao endereço","Localizado"];
 var THERMO_FULL=["Limpo nos tribunais","Processo aberto","Mandado expedido — oficial procurando","Oficial foi ao endereço (certidão)","Veículo localizado / apreendido"];
+
+/* Processo encerrado ≠ carro quitado: o banco pode desistir daquele
+   processo (juiz extingue, Renajud sai, arquiva) com o gravame ainda
+   ativo — e pode abrir um processo novo. Os textos abaixo dizem isso
+   com todas as letras, usando closure/closureText/milestones do back. */
+function gravameActiveOf(v){return !!(v&&(v.gravameActive===true||v.gravame_active===true))}
+function closureOf(x){return (x&&x.closure&&typeof x.closure==="object")?x.closure:null}
+function closureDateLabel(x){
+  if(!x)return "";
+  if(/^\d{2}\/\d{2}\/\d{4}$/.test(String(x)))return String(x);
+  var iso=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(x));
+  if(iso)return iso[3]+"/"+iso[2]+"/"+iso[1];
+  return fmtDateBR(x);
+}
+function renajudRemovedLabel(v){
+  var c=closureOf(v);
+  var raw=(v&&(v.renajudRemovedAt||v.renajud_removed_at||v.renajudRemovedDate))||(c&&(c.renajud_removed_at||c.renajudRemovedAt));
+  if(!raw&&v&&v.processes){
+    for(var i=0;i<v.processes.length;i++){
+      var pc=closureOf(v.processes[i]);
+      raw=(v.processes[i]&&(v.processes[i].renajudRemovedAt||v.processes[i].renajud_removed_at))||(pc&&pc.renajud_removed_at);
+      if(raw)break;
+    }
+  }
+  return raw?closureDateLabel(raw):"";
+}
+function closureSentence(v){
+  if(v&&v.closureText)return String(v.closureText);
+  var c=closureOf(v),parts=[];
+  if(c){
+    if(c.desistencia_at)parts.push("O banco desistiu daquele processo em "+closureDateLabel(c.desistencia_at)+".");
+    if(c.extinct_at)parts.push("O juiz extinguiu o processo em "+closureDateLabel(c.extinct_at)+".");
+    var rr=c.renajud_removed_at||(v&&v.renajudRemovedAt);
+    if(rr)parts.push("O bloqueio Renajud foi retirado em "+closureDateLabel(rr)+".");
+    if(c.archived_at)parts.push("O processo foi arquivado em "+closureDateLabel(c.archived_at)+".");
+    if(!parts.length&&c.reason){
+      var r=String(c.reason).toLowerCase();
+      if(r.indexOf("desist")>=0)parts.push("O banco desistiu daquele processo e ele foi encerrado.");
+      else if(r.indexOf("quit")>=0)parts.push("Aquele processo foi encerrado após a quitação.");
+      else if(r.indexOf("acordo")>=0)parts.push("Aquele processo foi encerrado após acordo com o banco.");
+      else parts.push("Aquele processo de busca e apreensão foi encerrado.");
+    }
+  }
+  if(!parts.length)parts.push("Aquele processo de busca e apreensão foi encerrado.");
+  return parts.join(" ");
+}
+function closureBlockHTML(v){
+  if(!v||!v.closed)return "";
+  var ativo=gravameActiveOf(v);
+  var sentence=closureSentence(v);
+  var jaExplica=/quitação/i.test(sentence)&&/processo novo/i.test(sentence);
+  var warn=ativo
+    ?(jaExplica?"":'<div class="closure-warn">⚠️ <b>Isso não é quitação</b> — o financiamento continua ativo e o banco pode abrir um processo novo. <b>A vigia continua:</b> se aparecer, você é avisado.</div>')
+    :'<div class="closure-warn">👀 <b>A vigia continua</b> enquanto este carro estiver na sua carteira: se o banco abrir um processo novo, você é avisado.</div>';
+  return '<div class="closure-box"><h4>✅ Processo encerrado'+(ativo?" — não é quitação":"")+'</h4><p>'+esc(sentence)+"</p>"+warn+"</div>";
+}
+function milestoneItemsOf(p){
+  var items=[];
+  if(p&&Array.isArray(p.milestones))items=p.milestones.map(function(m){
+    return {date:m.dateLabel||closureDateLabel(m.date),raw:m.date||m.dateLabel||"",label:m.label||m.title||"Marco do processo",desc:m.desc||m.description||"",tone:m.tone||""};
+  });
+  else if(p&&Array.isArray(p.timeline))items=p.timeline.map(function(m){
+    return {date:m.dateLabel||closureDateLabel(m.date),raw:m.date||"",label:m.title||m.label||"Movimentação do processo",desc:m.desc||"",tone:m.tone||""};
+  });
+  function ts(x){
+    var br=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(String(x.raw||x.date||""));
+    if(br)return new Date(+br[3],+br[2]-1,+br[1]).getTime();
+    var d=new Date(x.raw);return isNaN(d.getTime())?0:d.getTime();
+  }
+  return items.filter(function(m){return m.label}).sort(function(a,b){return ts(a)-ts(b)});
+}
+function processHistoryHTML(v){
+  var procs=(v&&v.processes)||[];
+  var groups=procs.map(function(p,i){return {p:p,i:i,items:milestoneItemsOf(p)}}).filter(function(g){return g.items.length});
+  if(!groups.length&&v&&Array.isArray(v.milestones)&&v.milestones.length)
+    groups=[{p:v,i:0,items:milestoneItemsOf(v)}];
+  if(!groups.length)return "";
+  var html='<div class="history-box"><h4>Histórico do processo</h4>';
+  groups.forEach(function(g){
+    if(groups.length>1)html+="<h5>Processo "+(g.i+1)+(g.p&&g.p.closed?" · encerrado":"")+"</h5>";
+    html+='<ol class="timeline">'+g.items.map(function(m){
+      var t=String(m.tone||"").toLowerCase();
+      var tone=(t==="good"||t==="ok"||t==="positivo")?"good":(t==="hot"||t==="bad"||t==="urgent"||t==="urgente")?"hot":"";
+      return '<li class="'+tone+'"><span class="pt"></span>'+(m.date?'<span class="when">'+esc(m.date)+"</span>":"")+"<b>"+esc(m.label)+"</b>"+
+        (m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+"</li>";
+    }).join("")+"</ol>";
+  });
+  return html+"</div>";
+}
 function thermoHTML(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var segs="",labels="",i;
@@ -5333,7 +5436,7 @@ function thermoHTML(v){
     segs+='<span class="seg lv'+i+(level>=0&&i<=level?" on":"")+(i===level?" current":"")+'"></span>';
     labels+='<span'+(i===level?' class="cur"':"")+">"+THERMO_LABELS[i]+"</span>";
   }
-  var chip=level<0?"Verificando…":v.closed?"Caso encerrado · percorreu até a etapa "+(level+1)+" de 5":"Etapa "+(level+1)+" de 5 · "+THERMO_FULL[level];
+  var chip=level<0?"Verificando…":v.closed?("Processo encerrado"+(gravameActiveOf(v)?" · financiamento ativo":"")+" · percorreu até a etapa "+(level+1)+" de 5"):"Etapa "+(level+1)+" de 5 · "+THERMO_FULL[level];
   /* O Renajud não entra no termômetro: ele tem caixa única própria
      (renajudBanner), para a frase do bloqueio não aparecer duas vezes. */
   return '<div class="thermo lv'+(v.closed?0:level)+(v.closed?" closed":"")+'"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span>'+
@@ -5346,13 +5449,16 @@ function thermoHTML(v){
 var LOCK_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.4"/></svg>';
 var SHIELD_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renajudBanner(v){
-  if(v.renajud==="removed")return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Bloqueio Renajud retirado 😊 — sem bloqueio:</b> '+(v.renajudDate?'foi ativado em '+esc(v.renajudDate)+' e ':'')+'<b>retirado'+(v.renajudRemovedDate?' em '+esc(v.renajudRemovedDate):"")+'</b>, junto com o arquivamento do caso. O veículo voltou a transferir e licenciar.</span></div>';
+  var removedAt=renajudRemovedLabel(v);
+  if(v.renajud!=="removed"&&v.renajud!==true&&removedAt)
+    return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Bloqueio Renajud retirado em '+esc(removedAt)+' 😊 — sem bloqueio agora:</b> o veículo voltou a transferir e licenciar. Retirar o Renajud encerra aquele bloqueio — <b>não é quitação</b> do financiamento.</span></div>';
+  if(v.renajud==="removed")return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Bloqueio Renajud retirado'+(removedAt?' em '+esc(removedAt):"")+' 😊 — sem bloqueio agora:</b> '+(v.renajudDate?'foi ativado em '+esc(v.renajudDate)+' e ':'')+'retirado com o encerramento daquele processo. O veículo voltou a transferir e licenciar — mas <b>isso não é quitação</b> do financiamento.</span></div>';
   if(v.renajud===true)return '<div class="renajud-banner"><span class="ric"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.2"/></svg></span><div><h4>Bloqueio Renajud ativo — veículo bloqueado no Detran</h4><p>O juiz mandou bloquear o veículo no Detran (Renajud): ele não transfere nem licencia até resolver — sinal de que o caso esquentou.</p><p>Detectado nas movimentações do processo'+(v.renajudDate?' em '+esc(v.renajudDate):'')+': ofício ao Detran para inserção de restrição judicial. <b>Hora de agir: acelere a quitação.</b></p></div></div>';
   if(v.renajud===false)return '<div class="renajud-clear ok">'+SHIELD_SVG+'<span><b>Sem Renajud 😊:</b> nenhum bloqueio judicial detectado nas movimentações deste carro. Se o juiz mandar bloquear no Detran, o selo RENAJUD acende aqui e nós te avisamos no WhatsApp.</span></div>';
   return '<div class="renajud-clear">'+SHIELD_SVG+'<span><b>Renajud:</b> Verificando… nas movimentações se há bloqueio judicial no Detran para este carro.</span></div>';
 }
 function vehicleCard(v,idx,compact){
-  var chip=v.closed?'<span class="chip chip-ok">● Caso encerrado</span>'
+  var chip=v.closed?'<span class="chip chip-ok">● Processo encerrado</span>'
     :v.paused?'<span class="chip chip-grey">Monitoramento pausado</span>'
     :v.status==="bad"?'<span class="chip chip-warn">● Oficial procurando</span>'
     :v.status==="warn"?'<span class="chip chip-warn">● Verificando</span>'
@@ -5371,13 +5477,13 @@ function vehicleCard(v,idx,compact){
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(v.plate)+"</div></div>"+
     '<div class="vehicle-info"><h3>'+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+esc(v.situation)+"</p></div>"+
     '<div class="vehicle-chips">'+chip+"</div></div>"+
-    thermoHTML(v)+renajudBanner(v)+'<div class="vehicle-meta">'+
+    thermoHTML(v)+renajudBanner(v)+closureBlockHTML(v)+processHistoryHTML(v)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+esc(v.bank)+"</div></div>"+
     (v.details?'<div class="kv"><div class="k">'+esc(v.detailsLabel||"Cor · Combustível · Cidade")+'</div><div class="v">'+esc(v.details)+"</div></div>":"")+
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
-    '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(v.status==="bad"?"var(--bad)":v.status==="ok"?"var(--ok)":"var(--warn)")+'">'+esc(v.statusText)+"</div></div>"+
-    '<div class="kv"><div class="k">Vigilância</div><div class="v">'+(v.closed?"Caso encerrado":"🛡️ Ativa")+'<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Histórico guardado nos alertas":"Vigiando os tribunais de todo o Brasil")+"</span></div></div>"+
+    '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(v.status==="bad"?"var(--bad)":v.status==="ok"||v.closed?"var(--ok)":"var(--warn)")+'">'+esc(v.closed?("Processo encerrado"+(gravameActiveOf(v)?" · financiamento ativo":"")):v.statusText)+"</div></div>"+
+    '<div class="kv"><div class="k">Vigilância</div><div class="v">🛡️ Ativa<br><span style="color:var(--muted);font-size:13px">'+(v.closed?"Processo encerrado — vigiando se o banco abrir um novo":"Vigiando os tribunais de todo o Brasil")+"</span></div></div>"+
     "</div>"+vinculo+actions+"</article>";
 }
 /* Cartão compacto da lista da Carteira: placa, modelo, etapa da procura,
@@ -5386,7 +5492,7 @@ function isUrgentMax(v){
   return !v.closed&&((typeof v.level==="number"&&v.level>=5)||v.secret===true||v.segredo===true||v.imminent===true);
 }
 function stageChip(v){
-  if(v.closed)return '<span class="stage-chip closed">● Caso encerrado</span>';
+  if(v.closed)return '<span class="stage-chip closed">● Processo encerrado</span>';
   if(isUrgentMax(v))return '<span class="stage-chip lv5">🚨 '+((v.secret===true||v.segredo===true)?"Segredo de justiça — urgente":"Etapa 6 de 6 · Apreensão iminente")+"</span>";
   var level=(typeof v.level==="number")?v.level:-1;
   if(level<0)return '<span class="stage-chip checking">● Verificando…</span>';
@@ -5398,7 +5504,7 @@ function hasPendingVinculo(v){
 function vehicleCompactCard(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var name=v.nickname?v.nickname+" · "+v.model:v.model;
-  var next=v.closed?"Caso encerrado — histórico guardado nos alertas"
+  var next=v.closed?(gravameActiveOf(v)?"Financiamento ativo — vigia continua procurando processo novo":"Processo encerrado — vigia continua")
     :level<0?"Primeira verificação em andamento"
     :"Vigilância ativa";
   var seals=stageChip(v);
@@ -5512,7 +5618,7 @@ function renderPainel(){
   if(hottest<0&&active.length){
     sitEl.textContent="Verificando";sitEl.style.color="var(--warn)";sitSub.textContent="Primeira varredura em andamento";
   }else if(!active.length){
-    sitEl.textContent="Encerrado";sitEl.style.color="var(--ok)";sitSub.textContent="Nenhuma procura ativa na carteira";
+    sitEl.textContent="Processo encerrado";sitEl.style.color="var(--ok)";sitSub.textContent=vs.some(gravameActiveOf)?"Financiamento ativo — vigia continua":"Nenhuma procura ativa agora — vigia continua";
   }else if(hottest===0){
     sitEl.textContent="Fora da mira";sitEl.style.color="var(--ok)";sitSub.textContent="Procuramos em todo o Brasil: limpo nos tribunais.";
   }else{
@@ -5576,12 +5682,19 @@ function renderPainel(){
       '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
       '<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button></div></div>';
   }else if(!active.length){
-    document.getElementById("painel-sub").textContent=painelSaudacao()+" Boa notícia: os casos dos seus carros foram encerrados. ✅ Veja abaixo o que aconteceu. 📲";
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ CASO ENCERRADO</span><h2>Respira. <span class="hl">Nenhuma procura ativa na sua carteira.</span> 🛡️</h2>'+
-      '<div class="ba-line"><span class="ic">🔍</span><span><b>Os processos acompanhados foram encerrados.</b> Zero busca e apreensão ativa contra seus carros.</span></div>'+
-      '<div class="ba-line"><span class="ic">👀</span><span><b>Comprou outro carro financiado?</b> Adicione à carteira e a vigilância começa na primeira verificação.</span></div>'+
-      '<button class="btn btn-white btn-main" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
-      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
+    var closedCar=vs.filter(function(v){return v.closed})[0]||vs[0];
+    var gravameAtivo=vs.some(gravameActiveOf);
+    document.getElementById("painel-sub").textContent=painelSaudacao()+(gravameAtivo
+      ?" O processo anterior terminou, mas isso não é quitação: o financiamento continua ativo. Veja abaixo o que aconteceu. 📲"
+      :" O processo anterior dos seus carros terminou e a vigia continua. Veja abaixo o que aconteceu. 📲");
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ PROCESSO ENCERRADO</span><h2>O processo anterior terminou. <span class="hl">'+(gravameAtivo?"O financiamento continua ativo.":"A vigia continua.")+'</span> 🛡️</h2>'+
+      '<div class="ba-line"><span class="ic">🔍</span><span>'+esc(closureSentence(closedCar))+"</span></div>"+
+      '<div class="ba-line"><span class="ic">👀</span><span>'+(gravameAtivo
+        ?"<b>Isso não é quitação:</b> o financiamento continua ativo — se o banco abrir um processo novo, o alerta chega no seu WhatsApp."
+        :"<b>A vigia continua:</b> se o banco abrir um processo novo, o alerta chega no seu WhatsApp.")+"</span></div>"+
+      (closedCar?'<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(closedCar.plate))+'" type="button">🚗 Ver o carro e o histórico do processo</button>':"")+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
+      '<button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
   }else{
     document.getElementById("painel-sub").textContent=painelSaudacao()+" Hoje seus carros estão fora da mira. ✅ Mas a vigia não dorme: se o banco se mexer, você sabe pelo WhatsApp. 📲";
     alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ FORA DA MIRA POR ENQUANTO</span><h2>Respira. <span class="hl">Seus carros estão fora da mira.</span> 🛡️</h2>'+
@@ -6144,9 +6257,10 @@ document.getElementById("tab-entrar").addEventListener("click",function(){setAut
 document.getElementById("tab-cadastro").addEventListener("click",function(){setAuthTab("cadastro")});
 function normalizeVehicle(v){
   v.paused=false;
-  if(!v.thermoNote){
+  if(v.closed){
+    v.thermoNote="Aquele processo terminou (percorreu até a etapa "+((typeof v.level==="number"&&v.level>=0?v.level:0)+1)+" de 5), mas <b>isso não é quitação</b>"+(gravameActiveOf(v)?": o financiamento segue ativo":"")+" e a <b>vigia continua procurando um processo novo</b>. O histórico completo, com as datas, está logo abaixo.";
+  }else if(!v.thermoNote){
     if(v.level<0)v.thermoNote="Primeira verificação em andamento — assim que sair, o termômetro mostra em que pé está a localização deste carro.";
-    else if(v.closed)v.thermoNote="Caso encerrado — a procura percorreu até a etapa "+(v.level+1)+" de 5 e terminou. O histórico completo fica guardado nos alertas.";
     else if(v.level===0)v.thermoNote="<b>Procuramos em todo o Brasil: limpo nos tribunais.</b> Não achamos processo de busca e apreensão contra esse carro. A varredura se repete em varreduras frequentes.";
     else if(v.level>=3)v.thermoNote="O oficial <b>já está na procura</b> (etapa "+(v.level+1)+" de 5). <b>Hora de agir: acelere a quitação</b> antes que ele localize o veículo.";
     else v.thermoNote="A procura está na <b>etapa "+(v.level+1)+" de 5</b>. Acelere a quitação e fique de olho nos alertas do WhatsApp.";
@@ -7245,7 +7359,7 @@ function cnjFmt(cnj){
   return d.slice(0,7)+"-"+d.slice(7,9)+"."+d.slice(9,13)+"."+d[13]+"."+d.slice(14,16)+"."+d.slice(16);
 }
 function levelChipText(p){
-  if(p.closed)return "Caso encerrado";
+  if(p.closed)return "Processo encerrado";
   return ["Limpo nos tribunais","Processo aberto","Mandado expedido","Oficial foi ao endereço","Localizado"][Math.min(p.level||0,4)];
 }
 function renajudOf(p){
@@ -7285,7 +7399,7 @@ function processGridHTML(p){
   }).join("")+"</div>";
 }
 function thermoNoteFor(level,closed,renajud){
-  if(closed)return "A procura <b>chegou à etapa "+(level+1)+" de 5</b> e o caso foi encerrado. O histórico completo está na linha do tempo abaixo.";
+  if(closed)return "Aquele processo <b>chegou à etapa "+(level+1)+" de 5</b> e foi encerrado — mas <b>isso não é quitação</b>: enquanto o financiamento estiver ativo, o banco pode abrir um processo novo. O histórico completo está na linha do tempo abaixo.";
   if(level===0)return "<b>Procuramos em todo o Brasil: limpo nos tribunais.</b> Não achamos processo, mandado nem sinal de procura contra esse carro. O termômetro só sobe se o banco entrar na Justiça e a procura começar.";
   if(level===1)return "O banco <b>entrou com o processo</b>. Ainda não há mandado na rua — é a hora de acelerar a quitação antes que a procura comece.";
   if(level===2)return "O juiz autorizou a busca e o <b>mandado está na mão do oficial</b>. <b>Hora de agir: acelere a quitação</b> antes que ele vá ao endereço.";
@@ -7339,27 +7453,27 @@ function renderReport(report,meta){
   }else if(status==="found"&&processes.length){
     var p=processes[0];
     var ren=renajudOf(p);
-    var title=allClosed?"O caso foi encerrado":
+    var title=allClosed?"O processo foi encerrado — não é quitação":
       hottest>=4?"O veículo foi localizado":
       hottest===3?"O oficial já foi ao endereço — hora de agir":
       hottest===2?"Mandado expedido: o oficial está procurando":
       "O banco entrou com o processo";
     html=paidBanner()+
       '<div class="big-alert'+(allClosed?" closed":"")+'" style="margin-bottom:16px">'+
-      '<span class="tag">'+(allClosed?"✓ 1 PROCESSO ENCONTRADO · CASO ENCERRADO":"⚠ 1 PROCESSO ENCONTRADO · ETAPA "+(hottest+1)+" DE 5")+"</span>"+
+      '<span class="tag">'+(allClosed?"✓ 1 PROCESSO ENCONTRADO · PROCESSO ENCERRADO":"⚠ 1 PROCESSO ENCONTRADO · ETAPA "+(hottest+1)+" DE 5")+"</span>"+
       (ren===true?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':ren==="removed"?'<span class="tag ok-tag">RENAJUD RETIRADO</span>':"")+
       "<h2>"+esc(title)+"</h2>"+
       "<p>Encontramos um processo de busca e apreensão"+(p.banco_autor?" da <b>"+esc(p.banco_autor)+"</b>":"")+(p.tribunal?" no <b>"+esc(p.tribunal)+"</b>":"")+(p.comarca?" ("+esc([p.comarca,p.uf].filter(Boolean).join("/"))+")":"")+". "+
-      (allClosed?"O caso foi encerrado — veja o histórico completo abaixo.":"O termômetro abaixo mostra em que etapa a procura está, a partir das movimentações publicadas pelo tribunal.")+"</p></div>"+
+      (allClosed?"Aquele processo terminou — veja o histórico completo abaixo. Isso não quita o financiamento: o banco pode abrir um processo novo enquanto o gravame estiver ativo.":"O termômetro abaixo mostra em que etapa a procura está, a partir das movimentações publicadas pelo tribunal.")+"</p></div>"+
       '<div class="card" style="margin-bottom:16px;padding:8px 22px 22px">'+thermoHTML({level:hottest,closed:allClosed,renajud:ren,thermoNote:thermoNoteFor(hottest,allClosed,ren)})+"</div>"+
-      '<div style="margin:0 0 16px">'+renajudBanner({renajud:ren})+"</div>"+
+      '<div style="margin:0 0 16px">'+renajudBanner({renajud:ren,closure:p.closure,renajudRemovedAt:p.renajudRemovedAt||p.renajud_removed_at,processes:processes})+"</div>"+(allClosed?'<div style="margin:0 0 16px">'+closureBlockHTML({closed:true,gravameActive:p.gravameActive,closure:p.closure,closureText:p.closureText})+"</div>":"")+((p.milestones||[]).length?'<div class="card" style="margin-bottom:16px">'+processHistoryHTML({processes:[p]})+"</div>":"")+
       '<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 16px;font-size:18px">Dados do processo</h3>'+processGridHTML(p)+"</div>"+
       ((p.timeline||[]).length?'<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 18px;font-size:18px">Linha do tempo do caso, em linguagem simples</h3>'+timelineHTML(p,plate,15)+"</div>":"")+
       slot+
       '<div class="card" style="margin-bottom:16px;background:var(--brand);border-color:var(--brand);color:#fff">'+
       '<h3 style="margin:0 0 8px;font-size:20px">O que isso significa para você</h3>'+
       '<p style="margin:0 0 18px;color:#c9dcfa;line-height:1.6">'+(allClosed
-        ?"Este caso terminou, mas a foto de hoje não protege amanhã: enquanto a quitação não sair, um novo processo pode começar sem aviso. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura."
+        ?"Aquele processo terminou, mas isso não é quitação e a foto de hoje não protege amanhã: enquanto a quitação não sair, um novo processo pode começar sem aviso. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura."
         :"Esta é a foto de hoje. Amanhã o mandado pode sair, o oficial pode voltar ao endereço e você volta a ficar cego. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de acelerar a quitação e acionar a ponte com a Facilita.")+"</p>"+
       '<button class="btn btn-accent btn-block" data-plan="essencial" type="button">Proteger meu carro — R$ 69,86/mês</button></div>'+
       '<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px">Quero negociar a quitação com o banco</button>'+
