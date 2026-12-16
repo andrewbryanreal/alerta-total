@@ -257,6 +257,11 @@ button.renajud-seal:hover{background:#4c1d95}
 .avulsa p{margin:0;color:#c9dcfa;line-height:1.55;font-size:15.5px;max-width:38rem}
 .avulsa .price{font-size:36px;font-weight:900;white-space:nowrap}
 .avulsa .price small{font-size:15px;color:#c9dcfa;font-weight:800}
+/* Transição vagas → consulta única (Carteira): respiro + divisor sutil */
+.consulta-transition{margin:46px 0 18px;padding-top:36px;border-top:1.5px solid var(--line2);text-align:center}
+.consulta-transition p{margin:0 auto;max-width:36rem;color:var(--ink);font-size:clamp(20px,3.4vw,26px);font-weight:900;line-height:1.35;letter-spacing:-.01em}
+#tab-garagem .consulta-card{margin-top:0}
+@media (max-width:640px){.consulta-transition{margin-top:38px;padding-top:30px}}
 /* Cartão Consulta única veicular (Carteira) — azul-marinho nos dois temas */
 .consulta-card{margin-top:18px;background:linear-gradient(160deg,#0d3572 0%,#0a2a5e 55%,#08234f 100%);color:#fff;border-radius:28px;padding:28px;box-shadow:0 18px 40px rgba(8,35,79,.28)}
 .cc-seal{display:inline-block;background:#ffb800;color:#08234f;font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:7px 14px;border-radius:999px}
@@ -1501,7 +1506,8 @@ img,svg{max-width:100%}
 .cap-level li .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:1px;background:var(--ok-bg);color:var(--ok)}
 .cap-level .cap-pick{display:block;margin-top:14px;font-weight:900;font-size:14px;color:var(--muted)}
 .cap-level[aria-pressed="true"] .cap-pick{color:var(--brand-ink)}
-.cap-honest{display:flex;gap:11px;align-items:flex-start;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:15px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--warn-ink);margin:0 0 18px}
+.cap-trust{display:flex;gap:11px;align-items:flex-start;background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:15px;padding:15px 17px;font-size:15px;line-height:1.6;color:var(--ok-ink);margin:0 0 18px}
+.cap-trust b{color:var(--ok-ink);font-weight:900}
 .cap-step-title{margin:22px 0 12px;font-size:16px;color:var(--brand-ink)}
 .cap-step-title:first-of-type{margin-top:0}
 .cap-owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -2196,6 +2202,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <p id="slot-text">Comprou outro carro financiado? Adicione à carteira e ele entra na vigilância automática sem custo extra.</p>
           <button class="btn btn-brand" id="btn-slot-add" type="button">Adicionar carro comprado</button>
         </div>
+        <div class="consulta-transition">
+          <p>Acabaram suas vagas? Ou você não quer usar uma vaga só pra conferir um carro? Então olha a oferta abaixo 👇</p>
+        </div>
         <div class="consulta-card">
           <span class="cc-seal">🔍 CONSULTA ÚNICA VEICULAR</span>
           <h3 class="cc-title">Quer saber se algum carro já está <em>sendo procurado?</em></h3>
@@ -2725,7 +2734,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
                 <span class="cap-pick">Escolher a Total</span>
               </button>
             </div>
-            <p class="cap-honest"><span>🦫 <b>Sendo direto com você:</b> foto e histórico de KM chegam em breve — hoje a Capivara traz as bases oficiais do carro, só pela placa.</span></p>
+            <p class="cap-trust"><span>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa das bases oficiais do Detran e dos órgãos de trânsito — só pela placa, em minutos.</span></p>
             <p class="hint error" id="cap-form-error" role="alert" hidden></p>
             <button class="btn btn-accent btn-block" id="btn-cap-go" type="button" style="padding:18px;font-size:18px">Gerar minha Capivara — R$ 29,90</button>
             <p class="hint" style="text-align:center;margin-top:13px">Pagamento no Pix, sem sair do app. O relatório abre nesta tela e fica guardado em “Minhas capivaras”, com PDF para baixar.</p>
@@ -3063,7 +3072,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-11";
+const APP_VERSION = "2026-12-16-13";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
