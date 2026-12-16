@@ -4125,11 +4125,23 @@ function normalizeIdentity(v,plate){
 }
 function cleanPlate(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7)}
 function validPlate(p){return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p)}
+/* Desfecho da busca: found (dados prontos), not_found (a fonte não
+   tem essa placa) e source_failed (a busca falhou agora) — falha da
+   fonte nunca vira "Não encontramos essa placa". */
 function lookupPlate(plate){
   return invokeFn("lookup-plate",{plate:plate}).then(function(data){
-    if(!data||!data.found||!data.vehicle)return null;
-    var idn=normalizeIdentity(data.vehicle,plate);
-    return (idn.brand||idn.model)?idn:null;
+    if(data&&data.outcome==="source_failed")return {kind:"source_failed"};
+    if(data&&data.found&&data.vehicle){
+      var idn=normalizeIdentity(data.vehicle,plate);
+      if(idn.brand||idn.model)return {kind:"found",data:idn};
+      /* veio "found" sem marca/modelo: dado incompleto da fonte,
+         não é placa inexistente — trata como busca que falhou */
+      return {kind:"source_failed"};
+    }
+    /* só afirma que a placa não existe quando a fonte disse isso;
+       resposta fora do combinado vira "a busca falhou agora" */
+    if(data&&data.outcome==="not_found")return {kind:"not_found"};
+    return {kind:"source_failed"};
   });
 }
 function plateSummaryHTML(d){
@@ -4175,14 +4187,19 @@ function wirePlateLookup(opts){
     var oldLabel=btn.textContent;btn.textContent="Buscando…";
     summary.className="autofill-summary";summary.innerHTML="";
     setStatus("searching",'<span class="spinner"></span><span>Buscando os dados da placa '+esc(plate)+"…</span>");
-    lookupPlate(plate).then(function(data){
+    lookupPlate(plate).then(function(res){
       searching=false;btn.textContent=oldLabel;syncBtn();
-      if(data){
+      if(res.kind==="found"){
+        var data=res.data;
         searchedPlate=plate;
         summary.innerHTML=plateSummaryHTML(data);
         summary.className="autofill-summary show";
         setStatus("found",opts.foundHTML?opts.foundHTML(data,plate):"<span><b>Encontramos o carro ✓</b> Preenchemos os dados do veículo a partir da placa "+esc(plate)+". Confira e corrija o que precisar — tudo continua editável.</span>");
         if(opts.onFound)opts.onFound(data,plate);
+      }else if(res.kind==="source_failed"){
+        searchedPlate="";
+        setStatus("stale",opts.failedHTML?opts.failedHTML(plate):"<span><b>A busca falhou agora.</b> Tenta de novo em instantes — ou preenche na mão, o cadastro não trava.</span>");
+        if(opts.onNotFound)opts.onNotFound(plate);
       }else{
         searchedPlate="";
         setStatus("notfound",opts.notFoundHTML?opts.notFoundHTML(plate):"<span><b>Não encontramos essa placa.</b> Sem problema: preencha os dados do carro manualmente abaixo — o cadastro não fica travado. Se digitou errado, corrija a placa e busque de novo.</span>");
@@ -4191,7 +4208,7 @@ function wirePlateLookup(opts){
     }).catch(function(err){
       searching=false;btn.textContent=oldLabel;syncBtn();
       searchedPlate="";
-      setStatus("notfound","<span><b>Não conseguimos buscar a placa agora.</b> "+esc(err.message)+" Você pode preencher os dados manualmente — o cadastro não fica travado.</span>");
+      setStatus("stale",opts.failedHTML?opts.failedHTML(plate):"<span><b>A busca falhou agora.</b> Tenta de novo em instantes — ou preenche na mão, o cadastro não trava.</span>");
       if(opts.onNotFound)opts.onNotFound(plate);
     });
   });
@@ -4247,6 +4264,9 @@ var consultLookup=wirePlateLookup({
   },
   notFoundHTML:function(plate){
     return "<span><b>Placa registrada.</b> Não retornamos os dados cadastrais da placa "+esc(plate)+" agora — confira se digitou certo (ABC1D23 ou ABC1234). A placa fica na consulta e a situação do carro entra no relatório após o Pix.</span>";
+  },
+  failedHTML:function(plate){
+    return "<span><b>A busca falhou agora.</b> Não foi a placa "+esc(plate)+" — tenta de novo em instantes. A placa fica na consulta e a situação do carro entra no relatório após o Pix.</span>";
   },
   onFound:function(data,plate){
     state.consultVehicle={plate:plate,brand:data.brand,model:data.model,year:data.year,color:data.color,fuel:data.fuel,city:data.city,fipe:data.fipe};
@@ -4520,7 +4540,14 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     advance:[2400,7000]
   });
   document.getElementById("veh-verify-wait").scrollIntoView({behavior:"smooth",block:"center"});
-  invokeFn("register-vehicle",{plate:plate,cpf_titular:cpfD,nome_titular:nomeTitular,nickname:null}).then(function(){
+  /* dados do passo 2 (preenchidos pela placa ou na mão) vão junto:
+     se a fonte não tiver a placa ou falhar, o cadastro guarda o que
+     a pessoa digitou — preencher na mão não trava */
+  var vehicleData={};
+  Object.keys(AUTOFILL_FIELDS).forEach(function(k){
+    vehicleData[k]=document.getElementById(AUTOFILL_FIELDS[k]).value.trim();
+  });
+  invokeFn("register-vehicle",{plate:plate,cpf_titular:cpfD,nome_titular:nomeTitular,nickname:null,vehicle_data:vehicleData}).then(function(data){
     stopVerifyWait("veh-verify-wait");
     vehSaving=false;
     clearBtnWaiting(btn,"Salvar e começar a vigiar");
@@ -4528,7 +4555,15 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     e.target.reset();vehLookup.reset();clearAutofillMarks();resetCpfNameAutofill();toggleAdd(false);
     hint.textContent="Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.";
     return loadDashboard({force:true}).then(function(){
-      toast("Carro adicionado à carteira. Vigilância da procura ligada até a quitação.");
+      if(data&&data.identity_pending){
+        toast("Carro adicionado e vigia ligada! A busca dos dados do carro falhou agora — os dados entram automaticamente na próxima verificação.");
+      }else if(data&&data.identity_outcome==="source_failed"){
+        toast("Carro adicionado e vigia ligada! A busca automática dos dados falhou agora — ficou valendo o que você preencheu na mão.");
+      }else if(data&&data.identity_outcome==="not_found"&&!(data.vehicle&&(data.vehicle.brand||data.vehicle.model))){
+        toast("Carro adicionado e vigia ligada! Não encontramos os dados dessa placa nas bases, mas a vigia pelo CPF já está valendo.");
+      }else{
+        toast("Carro adicionado à carteira. Vigilância da procura ligada até a quitação.");
+      }
     });
   }).catch(function(err){
     stopVerifyWait("veh-verify-wait");
@@ -5345,6 +5380,7 @@ function vsFromPack(pack){
   var dados=pack.dados||null;
   return {
     plate:pack.plate||"",
+    identity_status:pack.dados_status||(dados?"found":"not_found"),
     identity:dados?normalizeIdentity({
       brand:dados.marca,model:[dados.modelo,dados.versao].filter(Boolean).join(" "),
       year:[dados.ano_fabricacao,dados.ano_modelo].filter(Boolean).join("/"),
@@ -5384,7 +5420,9 @@ function vehicleSituationHTML(){
       [idn.color?"<b>Cor:</b> "+esc(idn.color):"",idn.fuel?"<b>Combustível:</b> "+esc(idn.fuel):""].filter(Boolean).join(" · "),
       idn.city?"<b>Município/UF:</b> "+esc(idn.city):"",
       idn.fipe?"<b>Valor FIPE:</b> "+esc(idn.fipe):""
-    ].filter(Boolean)}:null;
+    ].filter(Boolean)}:(vs.identity_status==="source_failed"
+      ?{seal:"warn",sealText:"Não consultado",main:"A busca dos dados do carro falhou agora",lines:["Não foi a placa — a busca falhou neste momento. Os demais itens abaixo foram consultados; tente de novo mais tarde para completar os dados do veículo."]}
+      :{seal:"warn",sealText:"Não identificado",main:"Dados do carro não encontrados nas bases",lines:["Confira se a placa está certa. Os demais itens abaixo foram consultados pela placa informada."]});
   return '<div class="veh-situation"><div class="vs-head"><h3>Situação do veículo</h3>'+
     '<span class="chip chip-plate">Placa <span class="plate-num">'+esc(vs.plate||"")+'</span></span></div>'+
     '<p class="vs-sub">Consulta pela placa: documento, restrições e histórico do carro, em linguagem direta.</p>'+
@@ -5407,7 +5445,7 @@ function situationText(){
     return (item.main||"")+" ["+(item.sealText||"")+"] — "+(item.lines||[]).join(" ").replace(/<[^>]+>/g,"");
   }
   return "\nSITUAÇÃO DO VEÍCULO · Placa "+(vs.plate||"")+"\n"+
-    (idn.brand?"Dados: "+[idn.brand,idn.model,idn.year].filter(Boolean).join(" ")+" · "+[idn.color,idn.city].filter(Boolean).join(" · ")+(idn.fipe?" · FIPE "+idn.fipe:"")+"\n":"")+
+    (idn.brand?"Dados: "+[idn.brand,idn.model,idn.year].filter(Boolean).join(" ")+" · "+[idn.color,idn.city].filter(Boolean).join(" · ")+(idn.fipe?" · FIPE "+idn.fipe:"")+"\n":(vs.identity_status==="source_failed"?"Dados: a busca dos dados do carro falhou agora — tente de novo mais tarde.\n":"Dados: não encontrados nas bases consultadas.\n"))+
     "Documento: "+plain(sit.doc)+"\n"+
     "Renajud: "+plain(sit.renajud)+"\n"+
     "Gravame: "+plain(sit.gravame)+"\n"+
