@@ -2057,7 +2057,7 @@ img,svg{max-width:100%}
         <div class="page-head">
           <div>
             <h1>Radar de tag</h1>
-            <p>Quando o localizador do banco acha o carro, ele pode colar uma AirTag com ímã e voltar depois com o oficial. Aqui você varre o Bluetooth ao redor do carro, caça a tag pelo sinal, faz ela apitar e arranca você mesmo — sem pagar ninguém.</p>
+            <p>Quando o localizador do banco acha o carro, ele pode colar uma AirTag com ímã e voltar depois com o oficial. Aqui você varre o Bluetooth ao redor do carro, caça a tag pelo sinal e arranca você mesmo — sem pagar ninguém.</p>
             <span class="chip chip-warn" id="radar-mode-chip" style="margin-top:11px">DEMONSTRAÇÃO · tags simuladas</span>
           </div>
         </div>
@@ -2157,7 +2157,7 @@ img,svg{max-width:100%}
               <ol class="radar-steps">
                 <li><span class="n">1</span><span><b>Varra ao lado do carro.</b> Tag desconhecida com sinal forte é suspeita — a sua ou a do vizinho costuma ficar longe.</span></li>
                 <li><span class="n">2</span><span><b>Ande devagar ao redor do carro</b> olhando o sinal: esquentou, você está chegando; esfriou, volte.</span></li>
-                <li><span class="n">3</span><span><b>Perto o bastante, tente fazer apitar</b> — AirTag e tags Google aceitam; SmartTag e Tile, não: siga o sinal até o máximo e passe a mão nos esconderijos abaixo.</span></li>
+                <li><span class="n">3</span><span><b>Siga o sinal até o máximo</b> — vermelho, “Muito perto”: passe a mão nos esconderijos abaixo. Tag separada do dono costuma apitar sozinha ao ser movida: mexa no carro ou ande alguns metros com ele e ouça com atenção.</span></li>
                 <li><span class="n">4</span><span><b>Arrancou, suma com ela</b> e mude o carro de lugar no mesmo dia.</span></li>
               </ol>
               <div class="hide-chips" aria-label="Esconderijos mais usados">
@@ -2166,7 +2166,7 @@ img,svg{max-width:100%}
             </div>
 
             <div class="radar-note">
-              <b>Sobre a varredura real:</b> ela usa o Bluetooth do próprio celular para enxergar as tags por perto. No Chrome Android, é preciso ativar um recurso experimental do navegador — a tela guia você passo a passo. No iPhone, o Bluetooth pela web não funciona: só com o Alerta Total instalado como aplicativo da loja. O apito pelo botão funciona em AirTag e tags Google separadas do dono, sem garantia total; SmartTag e Tile não aceitam apito de outro celular — nesses casos, siga o sinal até o máximo.
+              <b>Sobre a varredura real:</b> ela usa o Bluetooth do próprio celular para enxergar as tags por perto. No Chrome Android, é preciso ativar um recurso experimental do navegador — a tela guia você passo a passo. No iPhone, o Bluetooth pela web não funciona: só com o Alerta Total instalado como aplicativo da loja. A caçada é pelo sinal: medidor, cores e vibração do celular guiam você até a tag — siga até o máximo e passe a mão nos esconderijos.
             </div>
           </div>
         </div>
@@ -5533,7 +5533,7 @@ restoreConsult();
     if(navigator.vibrate)navigator.vibrate(60);
   }
   beepBtn.addEventListener("click",function(){
-    if(radarMode==="real"){realBeep();return}
+    if(radarMode==="real")return;
     if(beeping){stopBeep();renderSignal();return}
     beeping=true;beepBtn.classList.add("apitando");
     setStatus("Apitando…","Silêncio e ouvido no carro: siga o som até o esconderijo.");
@@ -5613,12 +5613,8 @@ restoreConsult();
 
   /* ================= RADAR REAL (Web Bluetooth, Chrome Android) ================= */
   var FLAG_ADDR="chrome://flags/#enable-experimental-web-platform-features";
-  var SVC_AIRTAG="7dfc9000-7d1c-4951-86aa-8d9728f8d66c",CHR_AIRTAG="7dfc9001-7d1c-4951-86aa-8d9728f8d66c";
-  var CHR_FINDMY="4f860003-943b-49ef-bed4-2f730304427a";
-  var SVC_FMDN="15190001-12f4-c226-88ed-2ac5579f2a85",CHR_FMDN="8e0c0001-1d68-fb92-bf61-48377421680e";
-  var SOUND_SERVICES=[SVC_AIRTAG,0xFD44,SVC_FMDN,0x1802,0xFEAA,0xFCB2,0xFFE0];
   var real={scan:null,scanning:false,starting:false,gen:0,wide:false,tags:{},selected:null,startedAt:0,lastEventAt:0,
-            tick:null,checklist:false,busy:false,itagChar:null,itagDevice:null,
+            tick:null,checklist:false,
             removedKey:null,removedConfirmed:false,stateKind:null,retryTimer:null,retryResolve:null,
             advCount:0,advDevices:{},advSeen:false,
             /* retomada automática: varredura ativa quando a página sumiu */
@@ -5636,7 +5632,6 @@ restoreConsult();
      btTest=resultado do teste do Bluetooth do navegador
      (opened/denied/adapter/other/null = ainda não testado) */
   var diag={avail:null,perm:null,checked:false,lastError:null,lastCall:null,btTest:null,btTesting:false};
-  var BEEPABLE={airtag:1,findmy:1,airpods:1,fmdn:1,dult:1,itag:1};
   var SHORT_LABEL={airtag:"AirTag",findmy:"Find My",airpods:"AirPods",smarttag:"SmartTag",tile:"Tile",
                    fmdn:"Tag Google",dult:"Tag DULT",chipolo:"Chipolo",pebblebee:"Pebblebee",
                    itag:"iTag",apple:"Apple",unknown:"Bluetooth"};
@@ -6029,13 +6024,7 @@ restoreConsult();
     $("signal-heat").innerHTML=escR(heat)+"<small>"+escR(
       "Pico da sessão: "+Math.round(t.peak)+" dBm · "+silenceText(silence)+
       ". Ande devagar ao redor do carro olhando o sinal.")+"</small>";
-    if(BEEPABLE[t.type]){
-      beepBtn.hidden=false;beepBtn.disabled=real.busy;
-      beepBtn.textContent=(t.type==="itag"&&real.itagChar)?"Parar o apito":"Fazer a tag apitar";
-      beepBtn.classList.toggle("apitando",!!(t.type==="itag"&&real.itagChar));
-    }else{
-      beepBtn.hidden=true;
-    }
+    beepBtn.hidden=true; /* apito só na Demonstração; no real, a caçada é pelo sinal */
     removedBtn.hidden=false;
   }
 
@@ -6044,7 +6033,6 @@ restoreConsult();
     if(real.selected===key){
       real.selected=null;
       stopPulses();
-      if(real.stateKind==="nobeep")hideRealState();
       setStatus("Nenhuma tag selecionada","Toque numa tag da lista para caçar pelo sinal.");
       renderReal();
       return;
@@ -6053,8 +6041,6 @@ restoreConsult();
     stopPulses(); /* troca de alvo: o alerta recomeça mirando a nova tag */
     var t=real.tags[key];
     if(t)setStatus("Caçando: "+t.label,"Ande ao redor do carro com o celular na mão, devagar, olhando o sinal. Esquentou, chegou; esfriou, volte.");
-    if(t&&!BEEPABLE[t.type]&&t.type!=="unknown"&&t.type!=="apple")showNoBeep(t);
-    else if(real.stateKind==="nobeep")hideRealState();
     ensureTick();
     renderReal();
     ensurePulses();
@@ -6240,10 +6226,8 @@ restoreConsult();
       "</ol>"+
       '<div class="state-actions">'+
       stateBtn("rs-retry","Já ativei, tentar de novo","btn-accent")+
-      stateBtn("rs-beep-noscan","Tentar apitar uma tag sem a varredura","btn-ghost")+
       "</div>");
     wireStateBtn("rs-retry",function(){hideRealState();startRealScan()});
-    wireStateBtn("rs-beep-noscan",function(){beepWithoutScan()});
     wireStateBtn("rs-copy",function(){
       var btn=$("rs-copy");
       function done(){btn.textContent="Copiado!"}
@@ -6257,11 +6241,6 @@ restoreConsult();
         document.body.removeChild(ta);
       }
     });
-  }
-  function showNoBeep(t){
-    showRealState("nobeep",
-      "<h3>Esta tag não apita por outro celular</h3>"+
-      "<p>Esta tag não aceita apito de outro celular. Use o radar até o sinal ficar no máximo e procure nesse ponto — passe a mão nos esconderijos: para-choque, caixa de roda, chassi, atrás da placa.</p>");
   }
   function showChecklist(){
     real.checklist=true;
@@ -6288,7 +6267,7 @@ restoreConsult();
   function updatePermissionNotice(){
     var el=$("radar-permission");if(!el)return;
     var cap=radarMode==="real"?capability():"demo";
-    var show=radarMode==="real"&&!real.scanning&&!real.starting&&!real.busy&&(cap==="ok"||cap==="noflag");
+    var show=radarMode==="real"&&!real.scanning&&!real.starting&&(cap==="ok"||cap==="noflag");
     el.hidden=!show;
     $("radar-permission-flag").hidden=!(show&&cap==="noflag");
   }
@@ -6322,7 +6301,7 @@ restoreConsult();
   }
   function renderDiagnostic(){
     var el=$("radar-diagnostic");if(!el)return;
-    var show=radarMode==="real"&&!real.scanning&&!real.busy;
+    var show=radarMode==="real"&&!real.scanning;
     el.hidden=!show;
     updateBtTest(); /* o teste acompanha o diagnóstico: só no modo real */
     if(!show)return;
@@ -6486,7 +6465,7 @@ restoreConsult();
   function activationCardVisible(){
     return radarMode==="real"&&(activation.needed||activation.forced)&&
       capability()==="ok"&&!real.scanning&&!real.starting&&!real.waitUntil&&
-      !real.busy&&!real.stateKind;
+      !real.stateKind;
   }
   function updateActivationCard(){
     var card=$("activation-card");
@@ -6499,7 +6478,7 @@ restoreConsult();
   function wireActivation(prefix){
     var btn1=$(prefix+"-btn-step1"),btn2=$(prefix+"-btn-step2");
     if(btn1)btn1.addEventListener("click",function(){
-      if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.busy||real.waitUntil)return;
+      if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.waitUntil)return;
       /* chamada síncrona no toque, sem espera no meio */
       requestBluetoothSelector(function(kind){
         if(kind==="opened"){
@@ -6543,10 +6522,10 @@ restoreConsult();
   };
   function updateBtTest(){
     var box=$("bt-test");if(!box)return;
-    box.hidden=!(radarMode==="real"&&!real.scanning&&!real.busy);
+    box.hidden=!(radarMode==="real"&&!real.scanning);
     var btn=$("btn-bt-test");
     if(btn){
-      btn.disabled=!!(diag.btTesting||real.starting||real.retryTimer||real.scanning||real.busy);
+      btn.disabled=!!(diag.btTesting||real.starting||real.retryTimer||real.scanning);
       btn.textContent=diag.btTesting?"Testando…":"Testar o Bluetooth do navegador";
     }
   }
@@ -6597,7 +6576,7 @@ restoreConsult();
     });
   }
   $("btn-bt-test").addEventListener("click",function(){
-    if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.busy||real.retryTimer)return;
+    if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.retryTimer)return;
     requestBluetoothSelector(null,false);
   });
 
@@ -6754,7 +6733,7 @@ restoreConsult();
   function startRealScan(arg){
     var opts=scanOptsOf(arg);
     /* trava contra chamada dupla: abertura em voo não empilha outra */
-    if(radarMode!=="real"||real.scanning||real.starting||real.busy)return Promise.resolve(false);
+    if(radarMode!=="real"||real.scanning||real.starting)return Promise.resolve(false);
     var cap=capability();
     updatePermissionNotice();renderDiagnostic();
     if(cap==="insecure"){
@@ -6789,7 +6768,7 @@ restoreConsult();
       updatePermissionNotice();renderDiagnostic();refreshDiagnostic();
       /* a página sumiu no meio da abertura e voltou antes de ela
          terminar recusada: retoma sozinho uma vez, sem exigir toque */
-      if(!ok&&real.resumePending&&!document.hidden&&radarMode==="real"&&!real.scanning&&!real.busy){
+      if(!ok&&real.resumePending&&!document.hidden&&radarMode==="real"&&!real.scanning){
         real.resumePending=false;
         return startRealScan({keepState:true,auto:true,resume:true});
       }
@@ -6967,213 +6946,6 @@ restoreConsult();
     });
   }
 
-  /* ---------- apito real (só onde existe comando público de não-dono) ---------- */
-  function withTimeout(p,ms){
-    return Promise.race([p,new Promise(function(_,rej){
-      setTimeout(function(){var e=new Error("timeout");e.name="TimeoutError";rej(e)},ms)})]);
-  }
-  function narrowFilter(t){
-    if(t.type==="airtag"||t.type==="findmy"||t.type==="airpods"){
-      if(t.keyBytes&&t.keyBytes.length===4)
-        return {manufacturerData:[{companyIdentifier:0x004C,
-          dataPrefix:new Uint8Array([0x12,0x19,0x00].concat(t.keyBytes)),
-          mask:new Uint8Array([0xFF,0xFF,0x00,0xFF,0xFF,0xFF,0xFF])}]};
-      return {manufacturerData:[{companyIdentifier:0x004C,dataPrefix:new Uint8Array([0x12])}]};
-    }
-    if(t.type==="fmdn")return {services:[0xFEAA]};
-    if(t.type==="dult")return {services:[0xFCB2]};
-    if(t.type==="itag")return {services:[0xFFE0]};
-    return {services:[0xFEAA]};
-  }
-  function beepMessage(html,scroll){
-    showRealState("beep",html);
-    if(scroll)scrollToRealGuide();
-  }
-  function beepDeniedMessage(){
-    beepMessage("<h3>Permissão do Bluetooth negada</h3>"+
-      "<p>Toque em <b>Fazer a tag apitar</b> de novo e, quando o navegador pedir, toque em <b>Permitir</b>. Se o pedido não aparecer, a permissão já foi negada antes — siga o passo a passo:</p>"+
-      scanRefusedStepsHtml(),true);
-  }
-
-  /* envia o comando de som conforme o tipo; resolve com texto de resultado */
-  function sendBeepCommand(device,type){
-    return withTimeout(device.gatt.connect(),10000).then(function(server){
-      function svc(s){return withTimeout(server.getPrimaryService(s),8000)}
-      if(type==="airtag"){
-        return svc(SVC_AIRTAG).then(function(s){return s.getCharacteristic(CHR_AIRTAG)})
-          .then(function(ch){return ch.writeValue(new Uint8Array([0xAF]))})
-          .then(function(){return "sent"},function(err){
-            /* AirTag desconecta logo após aceitar: escrita interrompida = provavelmente aceito */
-            if(!device.gatt.connected)return "sent";
-            throw err;
-          });
-      }
-      if(type==="findmy"||type==="airpods"){
-        return svc(0xFD44).then(function(s){return s.getCharacteristic(CHR_FINDMY)})
-          .then(function(ch){
-            return ch.startNotifications().catch(function(){}).then(function(){
-              return ch.writeValue(new Uint8Array([0x01,0x00,0x03]))});
-          }).then(function(){return "sent"});
-      }
-      if(type==="fmdn"||type==="dult"){
-        return svc(SVC_FMDN).then(function(s){return s.getCharacteristic(CHR_FMDN)})
-          .then(function(ch){
-            return new Promise(function(resolve,reject){
-              var done=false;
-              function finish(v){if(!done){done=true;resolve(v)}}
-              ch.addEventListener("characteristicvaluechanged",function(e){
-                var v=e.target.value;
-                if(v&&v.byteLength>=2&&v.getUint8(0)===0x03&&v.getUint8(1)===0x02)finish("refused");
-                else if(v&&v.byteLength>=2&&v.getUint8(0)===0x03&&v.getUint8(1)===0x03)finish("done");
-              });
-              ch.startNotifications().catch(function(){}).then(function(){
-                return ch.writeValue(new Uint8Array([0x00,0x03]));
-              }).then(function(){
-                setTimeout(function(){finish("sent")},6000);
-              },reject);
-            });
-          });
-      }
-      if(type==="itag"){
-        return svc(0x1802).then(function(s){return s.getCharacteristic(0x2A06)})
-          .then(function(ch){
-            return ch.writeValue(new Uint8Array([0x02])).then(function(){
-              real.itagChar=ch;real.itagDevice=device;return "itag-on"});
-          });
-      }
-      return Promise.reject(new Error("tipo sem apito"));
-    });
-  }
-
-  function finishBeep(result,type,device){
-    if(result!=="itag-on"&&device&&device.gatt&&device.gatt.connected){
-      try{device.gatt.disconnect()}catch(e){}
-    }
-    if(result==="refused"){
-      beepMessage("<h3>A tag recusou apitar</h3><p>A tag recusou apitar. Isso acontece quando o celular do dono está por perto.</p>");
-      setStatus("A tag recusou apitar","Isso acontece quando o celular do dono está por perto. Siga o sinal até o máximo.");
-    }else if(result==="done"){
-      beepMessage("<h3>Som concluído</h3><p>A tag apitou e terminou. Se ainda não achou, chegue mais perto e tente de novo.</p>");
-      setStatus("A tag apitou","Siga o som até o esconderijo. Se não ouviu, tente de novo mais perto.");
-    }else{
-      var tip=type==="airtag"
-        ?"<p>Se ela não apitar pelo botão, ande com o carro alguns metros: AirTag longe do dono apita sozinha em movimento.</p>":"";
-      beepMessage("<h3>Comando enviado</h3><p>Comando enviado. Ouça com atenção por alguns segundos.</p>"+tip);
-      setStatus("Comando de apito enviado","Silêncio e ouvido no carro: siga o som até o esconderijo.");
-    }
-  }
-
-  function resumeScanAfterBeep(wasScanning){
-    real.busy=false;renderRealSignal();updateBtTest();
-    if(!wasScanning||radarMode!=="real")return Promise.resolve();
-    return startRealScan(true).then(function(ok){
-      if(!ok&&radarMode==="real"&&!real.scanning&&real.stateKind!=="beep")
-        setStatus("Varredura pausada","Toque em “Iniciar varredura real” para continuar caçando pelo sinal.");
-    });
-  }
-
-  function realBeep(){
-    var t=real.selected?real.tags[real.selected]:null;
-    if(!t||real.busy)return;
-    /* iTag apitando: o mesmo botão para */
-    if(t.type==="itag"&&real.itagChar){
-      var ch=real.itagChar,dev=real.itagDevice;
-      real.itagChar=null;real.itagDevice=null;
-      ch.writeValue(new Uint8Array([0x00])).catch(function(){}).then(function(){
-        if(dev&&dev.gatt&&dev.gatt.connected)try{dev.gatt.disconnect()}catch(e){}
-        setStatus("Apito parado","Continue seguindo o sinal até encostar na tag.");
-        renderRealSignal();
-      });
-      return;
-    }
-    if(!BEEPABLE[t.type]){showNoBeep(t);return}
-    if(!("bluetooth" in navigator)){showUnsupported();return}
-    real.busy=true;renderRealSignal();
-    var wasScanning=real.scanning;
-    if(wasScanning)stopRealScan(true); /* pausa a varredura durante a conexão */
-    setStatus("Conectando na tag…","Chegue bem perto: o apito só funciona com o sinal forte.");
-    hideRealState();
-
-    function viaSelector(){
-      beepMessage("<h3>Escolha a tag na lista</h3><p>O navegador vai mostrar uma lista — toque na tag para conectar.</p>");
-      return navigator.bluetooth.requestDevice({
-        filters:[narrowFilter(t)],
-        optionalServices:SOUND_SERVICES,
-        optionalManufacturerData:[0x004C,0x0075]
-      }).then(function(device){
-        hideRealState();
-        return sendBeepCommand(device,t.type).then(function(r){return {r:r,device:device}});
-      });
-    }
-    var attempt=(t.device&&t.device.gatt)
-      ?sendBeepCommand(t.device,t.type).then(function(r){return {r:r,device:t.device}})
-          .catch(function(){if(t.device&&t.device.gatt&&t.device.gatt.connected)try{t.device.gatt.disconnect()}catch(e){}return viaSelector()})
-      :viaSelector();
-    attempt.then(function(out){
-      finishBeep(out.r,t.type,out.device);
-    }).catch(function(err){
-      if(window.console&&console.warn)console.warn("[radar] falha ao apitar:",err&&err.name,err&&err.message);
-      if(err&&err.name==="NotAllowedError"){
-        beepDeniedMessage();
-        setStatus("Permissão do Bluetooth negada","Libere o Bluetooth para o site e tente de novo.");
-      }else if(err&&err.name==="NotFoundError"){
-        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>",true);
-        setStatus("Nenhuma tag escolhida","Aproxime o celular do carro e tente de novo.");
-      }else{
-        var tip=t.type==="airtag"
-          ?"<p>Se ela não apitar pelo botão, ande com o carro alguns metros: AirTag longe do dono apita sozinha em movimento.</p>":"";
-        beepMessage("<h3>Não consegui conectar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo.</p>"+tip,true);
-        setStatus("Não consegui conectar na tag","Chegue mais perto, com o sinal bem forte, e tente de novo.");
-      }
-    }).then(function(){return resumeScanAfterBeep(wasScanning)});
-  }
-
-  /* caminho sem varredura (flag desligada): escolhe a tag e tenta os comandos */
-  function beepWithoutScan(){
-    if(!("bluetooth" in navigator)){showUnsupported();return}
-    if(real.busy)return;
-    real.busy=true;updateBtTest();
-    beepMessage("<h3>Escolha a tag na lista</h3><p>O navegador vai mostrar uma lista — toque na tag para conectar. Se ela não aparecer, chegue mais perto do carro.</p>");
-    navigator.bluetooth.requestDevice({
-      filters:[
-        {manufacturerData:[{companyIdentifier:0x004C,dataPrefix:new Uint8Array([0x12])}]},
-        {services:[0xFEAA]},{services:[0xFCB2]},{services:[0xFFE0]}
-      ],
-      optionalServices:SOUND_SERVICES,
-      optionalManufacturerData:[0x004C,0x0075]
-    }).then(function(device){
-      hideRealState();
-      setStatus("Conectando na tag…","Tentando fazer a tag escolhida apitar.");
-      var tries=["airtag","findmy","fmdn","itag"],i=0;
-      function next(){
-        if(i>=tries.length)return Promise.reject(new Error("sem comando"));
-        var type=tries[i++];
-        return sendBeepCommand(device,type).then(function(r){
-          finishBeep(r,type,device);
-          if(r==="itag-on")setTimeout(function(){
-            if(real.itagChar){var c=real.itagChar,d=real.itagDevice;real.itagChar=null;real.itagDevice=null;
-              c.writeValue(new Uint8Array([0x00])).catch(function(){}).then(function(){
-                if(d&&d.gatt&&d.gatt.connected)try{d.gatt.disconnect()}catch(e){}})}
-          },12000);
-        },function(){
-          if(device.gatt&&device.gatt.connected)try{device.gatt.disconnect()}catch(e){}
-          return next();
-        });
-      }
-      return next();
-    }).catch(function(err){
-      if(window.console&&console.warn)console.warn("[radar] falha ao apitar sem varredura:",err&&err.name,err&&err.message);
-      if(err&&err.name==="NotAllowedError"){
-        beepDeniedMessage();
-      }else if(err&&err.name==="NotFoundError"){
-        beepMessage("<h3>Nenhuma tag escolhida</h3><p>Nenhuma tag escolhida. Aproxime o celular e tente de novo.</p>",true);
-      }else{
-        beepMessage("<h3>Não consegui fazer apitar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo. SmartTag e Tile não aceitam apito de outro celular.</p>",true);
-      }
-      setStatus("Apito não saiu","Chegue mais perto do carro e tente de novo.");
-    }).then(function(){real.busy=false;renderRealSignal();updateBtTest()});
-  }
-
   /* ---------- retirada ---------- */
   function batteryTip(t){
     if(t.type==="airtag")return "gire a tampa de trás e tire a bateria";
@@ -7296,7 +7068,7 @@ restoreConsult();
   function resumeScanIfPending(){
     if(document.hidden||radarMode!=="real")return;
     if(real.waitCheck)real.waitCheck(); /* espera vencida fora de vista retoma já */
-    if(!real.resumePending||real.scanning||real.starting||real.busy||real.retryTimer)return;
+    if(!real.resumePending||real.scanning||real.starting||real.retryTimer)return;
     real.resumePending=false;
     startRealScan({keepState:true,auto:true,resume:true});
   }
@@ -7321,7 +7093,7 @@ restoreConsult();
 
   /* Entrou no radar com guia/erro do modo real aberto: rola até a
      caixa amarela. Saiu do radar (toque, voltar do navegador ou
-     outra tela): para apito, simulação e varredura real. */
+     outra tela): para o apito da Demonstração, a simulação e a varredura real. */
   document.addEventListener("alerta:screen",function(e){
     var d=e.detail||{};
     if(d.view==="app"&&d.tab==="radar"){
