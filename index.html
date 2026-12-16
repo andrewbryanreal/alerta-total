@@ -926,6 +926,16 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .radar-mode button{border:0;background:none;border-radius:12px;padding:12px 8px;font-weight:900;font-size:14.5px;line-height:1.3;color:#c9dcfa;min-height:52px}
 .radar-mode button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .radar-mode-note{margin:-8px 2px 16px;color:#ffd98a;font-size:13.5px;line-height:1.55;font-weight:700}
+.radar-mode[hidden],.radar-actions[hidden]{display:none}
+.page-head .radar-platform-note{margin-top:10px;color:var(--brand);font-size:14.5px;font-weight:800}
+/* navegador sem Bluetooth para sites (iPhone): estado claro, sem
+   controle de varredura real — só a explicação e a Demonstração */
+.radar-unsupported{margin-bottom:18px;background:#fff7e0;border:1.5px solid #fedf89;color:#5c3d05;border-radius:18px;padding:18px;text-align:left}
+.radar-unsupported[hidden]{display:none}
+.radar-unsupported h2{margin:0 0 9px;font-size:19px;line-height:1.3;color:#7a4a08}
+.radar-unsupported p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.radar-unsupported .btn{width:100%;padding:16px;font-size:16px;margin-top:6px}
+.radar-unsupported .radar-unsupported-note{margin:10px 0 0;font-size:13.5px;font-weight:700;text-align:center}
 .radar-permission{margin:0 0 16px;background:#fff7e0;border:1.5px solid #fedf89;color:#5c3d05;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55;font-weight:700;scroll-margin-top:84px}
 .radar-permission b{color:#7a4a08}
 .radar-permission-flag{display:block;margin-top:6px}
@@ -2046,13 +2056,22 @@ img,svg{max-width:100%}
           <div>
             <h1>Radar de tag</h1>
             <p>Quando o localizador do banco acha o carro, ele pode colar uma AirTag com ímã e voltar depois com o oficial. Aqui você varre o Bluetooth ao redor do carro, caça a tag pelo sinal e arranca você mesmo — sem pagar ninguém.</p>
+            <p class="radar-platform-note">Radar de tags: funciona no Android (Chrome); no iPhone, chega pelo aplicativo.</p>
             <span class="chip chip-warn" id="radar-mode-chip" style="margin-top:11px">DEMONSTRAÇÃO · tags simuladas</span>
           </div>
         </div>
 
         <div class="radar-grid">
           <div class="radar-panel" id="radar-panel">
-            <div class="radar-mode" role="group" aria-label="Modo do radar">
+            <div class="radar-unsupported" id="radar-unsupported" hidden>
+              <h2>O radar de tags não funciona neste navegador</h2>
+              <p>O radar procura tags usando o Bluetooth pelo navegador, e este aparelho não libera esse recurso para sites. É o caso do iPhone: nenhum navegador dele libera.</p>
+              <p>Não se preocupe: aqui, o Alerta Total vigia o seu carro normalmente — <b>painel, alertas e vigilância funcionam igual</b>.</p>
+              <p>Hoje, o radar funciona no <b>Android pelo Chrome</b>. No iPhone, ele chega pelo <b>aplicativo</b> do Alerta Total.</p>
+              <button class="btn btn-accent" id="btn-radar-demo-unsupported" type="button">Conhecer o radar na Demonstração</button>
+              <p class="radar-unsupported-note">A Demonstração mostra como a caçada funciona, com tags de exemplo, em qualquer aparelho.</p>
+            </div>
+            <div class="radar-mode" id="radar-mode-toggle" role="group" aria-label="Modo do radar">
               <button type="button" id="radar-mode-real" aria-pressed="false">Varredura real (Bluetooth do celular)</button>
               <button type="button" id="radar-mode-demo" aria-pressed="true">Demonstração</button>
             </div>
@@ -2070,7 +2089,7 @@ img,svg{max-width:100%}
               <div class="radar-you"><span class="dot"></span><span>VOCÊ + CARRO</span></div>
             </div>
 
-            <div class="radar-status" role="status" aria-live="polite">
+            <div class="radar-status" id="radar-status" role="status" aria-live="polite">
               <b id="radar-status-title">Pronto para varrer</b>
               <span id="radar-status-sub">Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.</span>
             </div>
@@ -2097,7 +2116,7 @@ img,svg{max-width:100%}
               </div>
             </div>
 
-            <div class="radar-actions">
+            <div class="radar-actions" id="radar-actions">
               <button class="btn btn-accent" id="btn-radar-scan" type="button">Iniciar varredura ao redor do carro</button>
               <button class="btn btn-beep" id="btn-radar-beep" type="button" disabled>Fazer a tag apitar</button>
               <button class="btn btn-white" id="btn-radar-removed" type="button" hidden>Achei e arranquei a tag</button>
@@ -2147,7 +2166,7 @@ img,svg{max-width:100%}
             </div>
 
             <div class="radar-note">
-              <b>Sobre a varredura real:</b> ela usa o Bluetooth do próprio celular para enxergar as tags por perto. No Chrome Android, é preciso ativar um recurso experimental do navegador — a tela guia você passo a passo. No iPhone, o Bluetooth pela web não funciona: só com o Alerta Total instalado como aplicativo da loja. A caçada é pelo sinal: medidor, cores e vibração do celular guiam você até a tag — siga até o máximo e passe a mão nos esconderijos.
+              <b>Sobre a varredura real:</b> ela usa o Bluetooth do próprio celular para enxergar as tags por perto. <b>Radar de tags: funciona no Android (Chrome); no iPhone, chega pelo aplicativo.</b> No Chrome do Android, pode ser preciso ativar um recurso do navegador — a tela guia você passo a passo. A caçada é pelo sinal: medidor, cores e vibração do celular guiam você até a tag — siga até o máximo e passe a mão nos esconderijos.
             </div>
           </div>
         </div>
@@ -5408,7 +5427,10 @@ restoreConsult();
   ];
   var BASE={smarttag:34,tile:15};
   var found={},removed={},selected=null,scanning=false,beeping=false;
-  var radarMode="demo"; /* "real" (Web Bluetooth) ou "demo" (simulação) */
+  var radarMode="demo"; /* "real" (Bluetooth do navegador), "demo" (simulação) ou "unsupported" (sem Bluetooth para sites) */
+  /* sem Bluetooth para sites é o caso do iPhone (Safari e Chrome dele)
+     e de outros navegadores sem esse recurso: nada de varredura real */
+  var bluetoothWeb=("bluetooth" in navigator)&&!!navigator.bluetooth;
   var timers=[],walkTimer=null,audioCtx=null,beepTimer=null,lastProx=null;
   var $=function(id){return document.getElementById(id)};
   var walk=$("radar-walk"),scanBtn=$("btn-radar-scan"),beepBtn=$("btn-radar-beep"),
@@ -5548,6 +5570,7 @@ restoreConsult();
   }
 
   scanBtn.addEventListener("click",function(){
+    if(radarMode==="unsupported")return;
     if(radarMode==="real"){toggleRealScan();return}
     if(scanning)return;
     resetScan();
@@ -6187,11 +6210,9 @@ restoreConsult();
   }
 
   function showUnsupported(){
-    showRealState("unsupported",
-      "<h3>Bluetooth pela web não funciona aqui</h3>"+
-      "<p>Este navegador não suporta Bluetooth pela web. Use o Chrome no Android. No iPhone, o Bluetooth pela web não funciona — só com o Alerta Total instalado como aplicativo da loja.</p>"+
-      '<div class="state-actions">'+stateBtn("rs-demo","Usar a Demonstração","btn-accent")+"</div>");
-    wireStateBtn("rs-demo",function(){setRadarMode("demo")});
+    /* defesa: sem Bluetooth para sites, o caminho é o estado próprio,
+       sem nenhum controle de varredura real */
+    showUnsupportedState();
   }
   function showFlagGuide(){
     showRealState("flag",
@@ -6289,8 +6310,8 @@ restoreConsult();
       "Siga o passo a passo aqui embaixo para ativar o recurso do Chrome uma única vez, volte para esta tela e toque em iniciar.");
     else if(cap==="insecure")items+=diagItem("bad","✗","Recurso de varredura do Chrome","precisa de conexão segura",
       "Abra o Alerta Total pelo endereço oficial e tente de novo.");
-    else items+=diagItem("bad","✗","Recurso de varredura do Chrome","este navegador não tem Bluetooth pela web",
-      "Use o Chrome no Android. No iPhone, o Bluetooth pela web não funciona — só com o Alerta Total instalado como aplicativo da loja. Enquanto isso, use a Demonstração.");
+    else items+=diagItem("bad","✗","Recurso de varredura do Chrome","este navegador não libera o Bluetooth para sites",
+      "Radar de tags: funciona no Android (Chrome); no iPhone, chega pelo aplicativo. Enquanto isso, conheça o radar na Demonstração.");
     if(cap!=="ok"){
       items+=diagItem("","…","Bluetooth para o navegador","não dá para conferir ainda");
       items+=diagItem("","…","Permissão de varredura","não dá para conferir ainda");
@@ -6894,8 +6915,49 @@ restoreConsult();
     renderReal();
   }
 
+  /* ---------- navegador sem Bluetooth para sites (iPhone) ----------
+     Abre direto na explicação, sem deixar a pessoa tentar varrer e
+     falhar: some o alternador de modo, o botão de varredura, a
+     ativação rápida e o diagnóstico. Só a Demonstração, que funciona
+     em qualquer aparelho. O item Radar do menu continua visível. */
+  function showUnsupportedState(){
+    radarMode="unsupported";
+    stopRealScan(true);
+    panel.classList.remove("scanning");
+    $("radar-unsupported").hidden=false;
+    $("radar-mode-toggle").hidden=true;
+    $("radar-mode-real").setAttribute("aria-pressed","false");
+    $("radar-mode-demo").setAttribute("aria-pressed","false");
+    $("radar-mode-note").hidden=true;
+    $("radar-permission").hidden=true;
+    $("radar-diagnostic").hidden=true;
+    $("radar-counter").hidden=true;
+    $("activation-card").hidden=true;
+    $("real-state").hidden=true;$("real-state").innerHTML="";real.stateKind=null;
+    $("radar-status").hidden=true;
+    $("signal-box").hidden=true;
+    $("radar-actions").hidden=true;
+    $("real-guide").hidden=true;
+    $("walk-box").hidden=true;
+    var chip=$("radar-mode-chip");
+    chip.textContent="SEM VARREDURA NESTE NAVEGADOR";
+    chip.className="chip chip-warn";
+    $("radar-empty").innerHTML="A varredura de verdade não funciona neste navegador. Toque em <b>“Conhecer o radar na Demonstração”</b> para ver como a caçada funciona, com tags de exemplo.";
+    $("radar-empty").style.display="block";
+  }
+  function enterDemoFromUnsupported(){
+    $("radar-unsupported").hidden=true;
+    $("radar-status").hidden=false;
+    $("signal-box").hidden=false;
+    $("radar-actions").hidden=false;
+    $("radar-empty").innerHTML="Nenhuma varredura ainda. Toque em <b>“Iniciar varredura”</b> e as tags Bluetooth ao redor do carro aparecem aqui.";
+    setRadarMode("demo");
+  }
+  $("btn-radar-demo-unsupported").addEventListener("click",enterDemoFromUnsupported);
+
   /* ---------- troca de modo: real x demonstração ---------- */
   function setRadarMode(mode){
+    if(mode==="real"&&!bluetoothWeb){showUnsupportedState();return}
     if(mode===radarMode&&mode==="real"){refreshDiagnostic(true);return}
     if(mode!=="real")stopRealScan(true);
     radarMode=mode;
@@ -7027,19 +7089,13 @@ restoreConsult();
     stopRealScan(true);
   });
 
-  /* padrão: varredura real se o navegador tem Web Bluetooth; senão, demonstração com aviso */
-  if("bluetooth" in navigator&&navigator.bluetooth){
+  /* padrão: varredura real se o navegador libera o Bluetooth para
+     sites; sem esse recurso (iPhone), estado próprio com a
+     explicação e a oferta da Demonstração */
+  if(bluetoothWeb){
     setRadarMode("real");
   }else{
-    radarMode="demo";
-    $("radar-mode-real").setAttribute("aria-pressed","false");
-    $("radar-mode-demo").setAttribute("aria-pressed","true");
-    $("radar-mode-chip").textContent="DEMONSTRAÇÃO · tags simuladas";
-    $("walk-box").hidden=false;$("real-guide").hidden=true;
-    var note=$("radar-mode-note");
-    note.hidden=false;
-    note.textContent="Este navegador não suporta Bluetooth pela web, então o radar abriu na Demonstração. Para caçar tags de verdade, abra no Chrome do Android.";
-    renderList();renderSignal();
+    showUnsupportedState();
   }
 })();
 
