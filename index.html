@@ -714,6 +714,20 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .field .cpf-name-status{display:none;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted);margin-top:7px}
 .field .cpf-name-status.show{display:flex}
 .field .cpf-name-status .spinner{width:15px;height:15px;border-width:2.5px}
+/* passo 3 obrigatório: cartão travado/marcante até CPF válido + nome;
+   completo, a borda vira verde e o salvar libera */
+.owner-step{border:3px solid #ea580c;background:#fff4e5;border-radius:19px;padding:19px;margin:6px 0 18px;transition:border-color .2s,background .2s}
+.owner-step.is-complete{border-color:#12b76a;background:var(--ok-bg)}
+.owner-step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.owner-step-head h4{margin:0;font-size:16px;color:var(--brand)}
+.owner-badge{background:#dc2626;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.06em}
+.owner-step.is-complete .owner-badge{background:var(--ok)}
+.owner-step .req-star{color:#dc2626;font-weight:900}
+.owner-step:not(.is-complete) .field input{border-color:#f79009;background:#fff}
+.owner-step:not(.is-complete) .field input:focus{border-color:#ea580c;box-shadow:0 0 0 4px rgba(234,88,12,.18)}
+.owner-warning{margin:2px 0 0;background:#fff;border:2px solid #f79009;border-radius:14px;padding:13px 15px;font-size:15.5px;font-weight:800;line-height:1.5;color:#7a2e0e}
+#veh-save-btn[disabled]{background:#98a5ba;color:#fff;cursor:not-allowed;box-shadow:none}
+@media(max-width:560px){.owner-step{padding:17px 15px}}
 .autofill-summary{display:none;flex-wrap:wrap;gap:8px;margin-top:13px}
 .autofill-summary.show{display:flex}
 .autofill-summary .chip{font-size:13px;padding:7px 13px}
@@ -1911,7 +1925,7 @@ img,svg{max-width:100%}
       <section class="app-tab" id="tab-adicionar">
         <div class="card" id="add-form-card">
           <h1 class="add-car-title">🚗 Adicione o carro que você comprou</h1>
-          <p class="add-note warn">🔍 <b>A vigia é pelo CPF de quem financiou,</b> em todos os tribunais do Brasil, de norte a sul. 🇧🇷</p>
+          <p class="add-note warn"><b>A vigia é feita em todos os tribunais do Brasil, de norte a sul</b></p>
           <p class="add-note warn" style="margin-bottom:20px">🏦 <b>A busca do banco é automática pelo gravame</b> — você não precisa digitar nada.</p>
           <form id="form-vehicle" novalidate>
             <div class="plate-lookup" id="veh-lookup">
@@ -1940,15 +1954,21 @@ img,svg{max-width:100%}
               <div class="field" data-autofill-field><label class="f" for="veh-city">Cidade/UF do veículo</label><input id="veh-city" placeholder="Ex.: São Paulo/SP" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
               <div class="field" data-autofill-field><label class="f" for="veh-fipe">Preço FIPE</label><input id="veh-fipe" placeholder="Ex.: R$ 68.900" inputmode="decimal" autocomplete="off"><span class="src">✓ Preenchido pela placa — pode corrigir</span></div>
             </div>
-            <h4 style="margin:6px 0 14px;font-size:16px;color:var(--brand)">3 · Quem assinou o financiamento</h4>
-            <div class="form-grid">
-              <div class="field"><label class="f" for="veh-cpf">CPF do titular do financiamento (antigo dono)</label><input id="veh-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" placeholder="000.000.000-00" maxlength="14" autocomplete="off"></div>
-              <div class="field" id="veh-owner-field"><label class="f" for="veh-owner">Nome completo do titular (só cadastro — a busca é pelo CPF)</label><input id="veh-owner" placeholder="Ex.: Maria da Silva Santos" autocomplete="off" aria-describedby="veh-owner-status"><span class="src">✓ Preenchido pelo CPF — pode corrigir</span><span class="cpf-name-status" id="veh-owner-status" role="status" aria-live="polite"></span></div>
+            <div class="owner-step" id="veh-owner-step">
+              <div class="owner-step-head">
+                <h4>3 · Quem assinou o financiamento</h4>
+                <span class="owner-badge" id="veh-owner-badge">OBRIGATÓRIO</span>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label class="f" for="veh-cpf">CPF do titular do financiamento (antigo dono) <span class="req-star" aria-hidden="true">*</span></label><input id="veh-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required aria-required="true" aria-describedby="veh-owner-warning"></div>
+                <div class="field" id="veh-owner-field"><label class="f" for="veh-owner">Nome completo do titular (só cadastro — a busca é pelo CPF) <span class="req-star" aria-hidden="true">*</span></label><input id="veh-owner" placeholder="Ex.: Maria da Silva Santos" autocomplete="off" required aria-required="true" aria-describedby="veh-owner-status veh-owner-warning"><span class="src">✓ Preenchido pelo CPF — pode corrigir</span><span class="cpf-name-status" id="veh-owner-status" role="status" aria-live="polite"></span></div>
+              </div>
+              <p class="owner-warning" id="veh-owner-warning" role="status" aria-live="polite">Falta o CPF de quem assinou o financiamento — sem ele não dá pra vigiar.</p>
             </div>
             <p class="hint" id="veh-hint">Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, o selo RENAJUD acende no carro automaticamente.</p>
             <div class="verify-wait" id="veh-verify-wait" role="status" aria-live="polite" hidden></div>
             <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:16px">
-              <button class="btn btn-brand" type="submit">Salvar e começar a vigiar</button>
+              <button class="btn btn-brand" id="veh-save-btn" type="submit" disabled aria-describedby="veh-owner-warning">Salvar e começar a vigiar</button>
               <button class="btn btn-ghost" id="btn-cancel-add" type="button">Cancelar</button>
             </div>
           </form>
@@ -4272,6 +4292,11 @@ var vehCpfInput=document.getElementById("veh-cpf"),
     vehOwnerInput=document.getElementById("veh-owner"),
     vehOwnerField=document.getElementById("veh-owner-field"),
     vehOwnerStatus=document.getElementById("veh-owner-status"),
+    vehOwnerStep=document.getElementById("veh-owner-step"),
+    vehOwnerBadge=document.getElementById("veh-owner-badge"),
+    vehOwnerWarning=document.getElementById("veh-owner-warning"),
+    vehSaveBtn=document.getElementById("veh-save-btn"),
+    vehSaving=false, /* salvando: o salvar não religa no meio da espera */
     cpfNameCache={},   /* cpf -> nome encontrado ("" = não achou/falhou) */
     cpfNamePending={}, /* cpf -> true enquanto a chamada está no ar */
     ownerManual=false, /* nome atual foi digitado/editado na mão */
@@ -4280,13 +4305,35 @@ function hideCpfNameStatus(){
   vehOwnerStatus.className="cpf-name-status";
   vehOwnerStatus.innerHTML="";
 }
+/* passo 3 é obrigatório: sem CPF válido (checksum) E nome do titular,
+   o salvar fica bloqueado, o cartão fica laranja com o selo OBRIGATÓRIO
+   e o aviso diz o que falta. Com os dois, borda verde e botão liberado. */
+function ownerStepState(){
+  var cpfD=digits(vehCpfInput.value),nome=vehOwnerInput.value.trim();
+  if(cpfD.length===0)return{complete:false,msg:"Falta o CPF de quem assinou o financiamento — sem ele não dá pra vigiar."};
+  if(cpfD.length<11)return{complete:false,msg:"Complete o CPF de quem assinou o financiamento — são 11 números."};
+  if(!validCpf(cpfD))return{complete:false,msg:"Esse CPF não confere — confira os números."};
+  if(!nome&&cpfNamePending[cpfD])return{complete:false,msg:"Buscando o nome pelo CPF — um instante…" };
+  if(!nome)return{complete:false,msg:"Falta o nome de quem assinou o financiamento — sem ele não dá pra vigiar."};
+  return{complete:true,msg:""};
+}
+function updateOwnerStep(){
+  var st=ownerStepState();
+  vehOwnerStep.classList.toggle("is-complete",st.complete);
+  vehOwnerBadge.textContent=st.complete?"✓ PREENCHIDO":"OBRIGATÓRIO";
+  vehCpfInput.classList.toggle("filled",validCpf(digits(vehCpfInput.value)));
+  vehOwnerWarning.hidden=st.complete;
+  if(!st.complete)vehOwnerWarning.textContent=st.msg;
+  vehSaveBtn.disabled=vehSaving||!st.complete;
+  return st;
+}
 function showCpfNameSearching(){
   if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();return}
   vehOwnerStatus.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Buscando o nome...</span>';
   vehOwnerStatus.className="cpf-name-status show";
 }
 function applyCpfNameResult(cpf,name){
-  if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();return}
+  if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();updateOwnerStep();return}
   if(name){
     vehOwnerInput.value=name;
     ownerManual=false;
@@ -4304,30 +4351,35 @@ function applyCpfNameResult(cpf,name){
     vehOwnerStatus.textContent="Não achamos o nome — pode digitar.";
     vehOwnerStatus.className="cpf-name-status show";
   }
+  updateOwnerStep();
 }
 function lookupCpfName(cpf){
-  if(cpfNamePending[cpf]){showCpfNameSearching();return}
+  if(cpfNamePending[cpf]){showCpfNameSearching();updateOwnerStep();return}
   if(Object.prototype.hasOwnProperty.call(cpfNameCache,cpf)){
     applyCpfNameResult(cpf,cpfNameCache[cpf]);
     return;
   }
   cpfNamePending[cpf]=true;
   showCpfNameSearching();
+  updateOwnerStep();
   invokeFn("lookup-cpf",{cpf:cpf}).then(function(data){
     delete cpfNamePending[cpf];
     var name=(data&&data.found)?String(data.nome||data.name||data.full_name||data.nome_completo||"").trim():"";
     cpfNameCache[cpf]=name;
     if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,name);
+    else updateOwnerStep();
   }).catch(function(){
     delete cpfNamePending[cpf];
     cpfNameCache[cpf]="";
     if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,"");
+    else updateOwnerStep();
   });
 }
 vehCpfInput.addEventListener("input",function(){
   var d=digits(vehCpfInput.value);
   if(validCpf(d))lookupCpfName(d);
   else hideCpfNameStatus();
+  updateOwnerStep();
 });
 vehOwnerInput.addEventListener("input",function(){
   ownerManual=vehOwnerInput.value.trim()!=="";
@@ -4335,6 +4387,7 @@ vehOwnerInput.addEventListener("input",function(){
   vehOwnerInput.classList.remove("filled");
   if(vehOwnerInput.value.trim()==="")vehOwnerField.classList.remove("has-src");
   if(ownerManual)hideCpfNameStatus();
+  updateOwnerStep();
 });
 function resetCpfNameAutofill(){
   ownerManual=false;
@@ -4342,7 +4395,9 @@ function resetCpfNameAutofill(){
   vehOwnerInput.classList.remove("filled");
   vehOwnerField.classList.remove("has-src");
   hideCpfNameStatus();
+  updateOwnerStep();
 }
+updateOwnerStep();
 document.getElementById("payer-phone").addEventListener("input",function(){this.value=maskPhone(this.value);this.classList.remove("err")});
 document.getElementById("payer-cpf").addEventListener("input",function(){
   var cc=document.getElementById("card-cpf");
@@ -4415,15 +4470,23 @@ function clearBtnWaiting(btn,label){
 
 document.getElementById("form-vehicle").addEventListener("submit",function(e){
   e.preventDefault();
+  if(vehSaving)return;
   var plate=cleanPlate(document.getElementById("veh-plate").value);
   var cpfD=digits(document.getElementById("veh-cpf").value);
+  var nomeTitular=vehOwnerInput.value.trim();
   var hint=document.getElementById("veh-hint");
   function fail(msg){hint.hidden=false;hint.classList.add("error");hint.textContent=msg;hint.scrollIntoView({behavior:"smooth",block:"center"})}
   if(!validPlate(plate))return fail("Confira a placa: ela tem 7 caracteres, no formato ABC1D23 ou ABC1234. Você pode buscar os dados pela placa ou preencher manualmente.");
-  if(!validCpf(cpfD))return fail("Este CPF não parece válido. Confira os números do titular do financiamento.");
+  /* passo 3 obrigatório também aqui (Enter no teclado não escapa da trava) */
+  if(!updateOwnerStep().complete){
+    vehOwnerStep.scrollIntoView({behavior:"smooth",block:"center"});
+    (validCpf(cpfD)?vehOwnerInput:vehCpfInput).focus({preventScroll:true});
+    return;
+  }
   hint.classList.remove("error");
   hint.hidden=true;
   var btn=e.target.querySelector('button[type="submit"]');
+  vehSaving=true;
   setBtnWaiting(btn,"Salvando e verificando…");
   startVerifyWait("veh-verify-wait",{
     key:"cadastro",
@@ -4433,8 +4496,9 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     advance:[2400,7000]
   });
   document.getElementById("veh-verify-wait").scrollIntoView({behavior:"smooth",block:"center"});
-  invokeFn("register-vehicle",{plate:plate,cpf_titular:cpfD,nickname:null}).then(function(){
+  invokeFn("register-vehicle",{plate:plate,cpf_titular:cpfD,nome_titular:nomeTitular,nickname:null}).then(function(){
     stopVerifyWait("veh-verify-wait");
+    vehSaving=false;
     clearBtnWaiting(btn,"Salvar e começar a vigiar");
     hint.hidden=false;
     e.target.reset();vehLookup.reset();clearAutofillMarks();resetCpfNameAutofill();toggleAdd(false);
@@ -4444,8 +4508,10 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     });
   }).catch(function(err){
     stopVerifyWait("veh-verify-wait");
+    vehSaving=false;
     clearBtnWaiting(btn,"Salvar e começar a vigiar");
-    fail(err.message);
+    updateOwnerStep(); /* destrava de novo: a pessoa corrige e tenta outra vez */
+    fail((err&&err.message)||"Não deu pra salvar agora. Confira os dados e tente de novo.");
   });
 });
 
