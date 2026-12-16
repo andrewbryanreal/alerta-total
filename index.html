@@ -936,6 +936,18 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .diag-items li.warn .diag-state{color:#b54708}
 .diag-items li.bad .diag-state{color:#b42318}
 .diag-fix{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:#344054;background:#fff7e0;border:1px solid #fedf89;border-radius:12px;padding:10px 12px}
+/* teste decisivo do Bluetooth do navegador (só no modo real) */
+.bt-test{margin-top:16px;background:#fff;color:var(--ink);border:1.5px solid #d7e3f5;border-radius:18px;padding:16px 18px;text-align:left}
+.bt-test[hidden]{display:none}
+.bt-test-title{display:block;font-size:16.5px;color:var(--brand)}
+.bt-test p{margin:5px 0 13px;font-size:14.5px;line-height:1.55;color:#344054}
+.bt-test .btn{width:100%;padding:14px;font-size:15.5px}
+.bt-test .btn[disabled]{opacity:.45;cursor:not-allowed}
+.bt-test-result{margin:13px 0 0!important;border-radius:12px;padding:11px 13px;font-weight:700}
+.bt-test-result[hidden]{display:none}
+.bt-test-result.ok{background:#dcfae6;color:#067647}
+.bt-test-result.bad{background:#fee4e2;color:#b42318}
+.bt-test-result.warn{background:#fef0c7;color:#b54708}
 .real-guide{margin-top:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:16px}
 .real-guide .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#f5b301;margin-bottom:4px}
 .real-guide p{margin:0 0 10px;color:#dbe7fb;font-size:14.5px;line-height:1.6}
@@ -2020,6 +2032,13 @@ img,svg{max-width:100%}
             </div>
 
             <div class="radar-diagnostic" id="radar-diagnostic" role="status" aria-live="polite" hidden></div>
+
+            <div class="bt-test" id="bt-test" hidden>
+              <b class="bt-test-title">Teste rápido do Bluetooth</b>
+              <p>É um teste rápido: se abrir a lista de dispositivos do navegador, o Bluetooth do navegador funciona. Pode fechar a lista sem escolher nada.</p>
+              <button class="btn btn-brand" id="btn-bt-test" type="button">Testar o Bluetooth do navegador</button>
+              <p class="bt-test-result" id="bt-test-result" role="status" aria-live="polite" hidden></p>
+            </div>
 
             <div class="real-state" id="real-state" hidden></div>
 
@@ -5532,10 +5551,14 @@ restoreConsult();
   var SOUND_SERVICES=[SVC_AIRTAG,0xFD44,SVC_FMDN,0x1802,0xFEAA,0xFCB2,0xFFE0];
   var real={scan:null,scanning:false,starting:false,gen:0,wide:false,tags:{},selected:null,startedAt:0,lastEventAt:0,
             tick:null,checklist:false,busy:false,itagChar:null,itagDevice:null,
-            removedKey:null,removedConfirmed:false,stateKind:null};
+            removedKey:null,removedConfirmed:false,stateKind:null,retryTimer:null,retryResolve:null};
   /* diagnóstico pré-varredura guardado: avail=true/false/null (Bluetooth
-     disponível para o navegador), perm=granted/prompt/denied/unknown/null */
-  var diag={avail:null,perm:null,checked:false};
+     disponível para o navegador), perm=granted/prompt/denied/unknown/null,
+     lastError=categoria da última recusa (adapter/denied/other/null),
+     lastCall=qual chamada recusou (ampla/filtros/null),
+     btTest=resultado do teste do Bluetooth do navegador
+     (opened/denied/adapter/other/null = ainda não testado) */
+  var diag={avail:null,perm:null,checked:false,lastError:null,lastCall:null,btTest:null,btTesting:false};
   var BEEPABLE={airtag:1,findmy:1,airpods:1,fmdn:1,dult:1,itag:1};
   var SHORT_LABEL={airtag:"AirTag",findmy:"Find My",airpods:"AirPods",smarttag:"SmartTag",tile:"Tile",
                    fmdn:"Tag Google",dult:"Tag DULT",chipolo:"Chipolo",pebblebee:"Pebblebee",
@@ -5612,8 +5635,13 @@ restoreConsult();
 
   function onAdvertisement(ev){
     if(radarMode!=="real"||!real.scanning)return;
+    var c=classify(ev);
+    /* a chamada de varredura ouve tudo; sem a Varredura ampla, anúncio
+       de dispositivo desconhecido é ignorado por completo: não entra
+       na lista nem conta como tag vista para o aviso de "nenhuma tag" */
+    if(!real.wide&&c.type==="unknown")return;
     var now=Date.now();real.lastEventAt=now;
-    var c=classify(ev),rssi=(typeof ev.rssi==="number")?ev.rssi:-88;
+    var rssi=(typeof ev.rssi==="number")?ev.rssi:-88;
     var t=real.tags[c.key];
     if(!t){
       t=real.tags[c.key]={key:c.key,type:c.type,label:c.label,separated:c.separated,battery:c.battery,
@@ -5777,12 +5805,32 @@ restoreConsult();
   function scanRefusedStepsHtml(){
     return "<ol>"+
       "<li>Confira se o <b>Bluetooth</b> e a <b>Localização</b> do celular estão ligados.</li>"+
+      "<li>Confira o interruptor do sistema: <b>Configurações do celular</b> → <b>Localização</b> → <b>Serviços de localização</b> → <b>Busca por Bluetooth</b> → ligue. É um interruptor do sistema, separado do Bluetooth e da Localização — desligado, ele impede a varredura Bluetooth de funcionar.</li>"+
       "<li>Libere o site: abra o <b>alertatotal.app</b> no Chrome, toque no <b>ícone ao lado do endereço</b> (o cadeado) → <b>Permissões</b> → <b>Bluetooth</b> → <b>Permitir</b>.</li>"+
       "<li>Confira a lista de bloqueados: <b>Configurações do Chrome</b> → <b>Configurações do site</b> → <b>Busca por Bluetooth</b>. Se o <b>alertatotal.app</b> estiver na lista de bloqueados, remova o bloqueio.</li>"+
       "<li>Se o pedido não aparecer mais: <b>Configurações do Chrome</b> → <b>Configurações do site</b> → <b>alertatotal.app</b> → <b>Limpar e redefinir</b>. Depois volte ao site e tente varrer de novo — o navegador volta a pedir a permissão.</li>"+
       "<li>Se ainda não for: desligue o <b>Bluetooth</b> do celular, espere alguns segundos, ligue de novo, feche o Chrome por completo (remova dos recentes), abra de novo e tente varrer outra vez.</li>"+
       "</ol>"+
       "<p>Se a permissão <b>“Dispositivos por perto”</b> (em alguns celulares, <b>“Dispositivos próximos”</b>) estiver negada para o Chrome, libere também: <b>Configurações do celular</b> → <b>Aplicativos</b> → <b>Chrome</b> → <b>Permissões</b> → <b>Dispositivos por perto</b> → <b>Permitir</b>.</p>";
+  }
+
+  /* Recusa com o Bluetooth disponível no diagnóstico: a causa mais
+     provável é a permissão de varredura do site negada numa tentativa
+     anterior — o Chrome não mostra o pedido de novo, só recusa direto.
+     Por isso a redefinição da permissão é o passo nº 1. */
+  function scanRefusedResetFirstHtml(){
+    return "<p>O Bluetooth está disponível, mas o navegador recusou a varredura sem mostrar o pedido de permissão. A causa mais provável: a <b>permissão de varredura deste site ficou negada de uma tentativa anterior</b>, e o Chrome não pede de novo. Faça primeiro isto:</p>"+
+      "<ol>"+
+      "<li><b>Redefina a permissão do site:</b> <b>Configurações do Chrome</b> → <b>Configurações do site</b> → <b>alertatotal.app</b> → <b>Limpar e redefinir</b> → volte aqui, toque em iniciar e toque em <b>Permitir</b> quando o navegador pedir.</li>"+
+      "<li>Confira o interruptor do sistema: <b>Configurações do celular</b> → <b>Localização</b> → <b>Serviços de localização</b> → <b>Busca por Bluetooth</b> → ligue. É um interruptor do sistema, separado do Bluetooth e da Localização — desligado, ele impede a varredura Bluetooth de funcionar.</li>"+
+      "<li>Se ainda recusar, libere pelo cadeado: toque no <b>ícone ao lado do endereço</b> (o cadeado) → <b>Permissões</b> → <b>Bluetooth</b> → <b>Permitir</b>.</li>"+
+      "<li>Confira a lista de bloqueados: <b>Configurações do Chrome</b> → <b>Configurações do site</b> → <b>Busca por Bluetooth</b>. Se o <b>alertatotal.app</b> estiver na lista de bloqueados, remova o bloqueio.</li>"+
+      "<li>Confira se o <b>Bluetooth</b> e a <b>Localização</b> do celular estão ligados.</li>"+
+      "<li>Desligue o <b>Bluetooth</b> do celular, espere alguns segundos, ligue de novo, feche o Chrome por completo (remova dos recentes), abra de novo e tente outra vez.</li>"+
+      "<li>Libere a permissão <b>“Dispositivos por perto”</b> para o Chrome: <b>Configurações do celular</b> → <b>Aplicativos</b> → <b>Chrome</b> → <b>Permissões</b> → <b>Dispositivos por perto</b> → <b>Permitir</b>.</li>"+
+      "<li>Se já estiver tudo certo, <b>aguarde alguns minutos sem tentar de novo</b> — o Android limita varreduras repetidas seguidas — e depois toque em <b>Tentar de novo</b> uma única vez.</li>"+
+      "</ol>"+
+      "<p>O diagnóstico aqui em cima mostra o resultado da última tentativa.</p>";
   }
 
   function showUnsupported(){
@@ -5888,6 +5936,7 @@ restoreConsult();
     var el=$("radar-diagnostic");if(!el)return;
     var show=radarMode==="real"&&!real.scanning&&!real.busy;
     el.hidden=!show;
+    updateBtTest(); /* o teste acompanha o diagnóstico: só no modo real */
     if(!show)return;
     var cap=capability(),items="",summary;
     if(cap==="ok")items+=diagItem("ok","✓","Recurso de varredura do Chrome","pronto");
@@ -5914,8 +5963,36 @@ restoreConsult();
         "Toque em iniciar normalmente. Se o navegador recusar, a tela mostra o passo a passo para liberar.");
       else items+=diagItem("","…","Permissão de varredura","conferindo…");
     }
+    /* resultado do teste decisivo, junto do resto para fotografar a tela */
+    if(diag.btTest==="opened")items+=diagItem("ok","✓","Teste do Bluetooth do navegador","seletor abriu");
+    else if(diag.btTest==="denied")items+=diagItem("bad","✗","Teste do Bluetooth do navegador","permissão negada");
+    else if(diag.btTest==="adapter")items+=diagItem("bad","✗","Teste do Bluetooth do navegador","Bluetooth indisponível");
+    else if(diag.btTest==="other")items+=diagItem("warn","!","Teste do Bluetooth do navegador","não conseguiu abrir o seletor");
+    else items+=diagItem("","…","Teste do Bluetooth do navegador",diag.btTesting?"testando…":"ainda não testado");
+    /* versão do navegador, para saber em qual Chrome a recusa acontece */
+    var ua=navigator.userAgent||"",bm,browserLabel="Navegador",browserText="não identificado";
+    if(bm=ua.match(/Edg(?:A|iOS)?\/(\d+)/))browserText="Microsoft Edge "+bm[1];
+    else if(bm=ua.match(/OPR\/(\d+)/))browserText="Opera "+bm[1];
+    else if(bm=ua.match(/SamsungBrowser\/(\d+)/))browserText="Samsung Internet "+bm[1];
+    else if(bm=ua.match(/(?:Chrome|CriOS)\/(\d+)/)){browserLabel="Versão do Chrome";browserText=bm[1]}
+    else if(bm=ua.match(/Firefox\/(\d+)/))browserText="Firefox "+bm[1];
+    else if(/Safari\//.test(ua))browserText="Safari";
+    items+=diagItem("","i",browserLabel,browserText);
+    /* última recusa traduzida, sem nome técnico de erro na tela,
+       dizendo qual chamada falhou: a ampla ou a com filtros */
+    if(diag.lastError){
+      var callText=diag.lastCall==="filtros"?"a chamada com filtros foi recusada":"a chamada ampla foi recusada";
+      var lastText=diag.lastError==="adapter"
+        ?callText+" — o navegador respondeu que o Bluetooth está indisponível para varredura"
+        :diag.lastError==="denied"
+          ?callText+" — a permissão foi negada"
+          :callText+" pelo navegador";
+      items+=diagItem("warn","!","Última tentativa",lastText);
+    }
     var fail=diagFailure();
-    if(fail)summary="Falta resolver o item marcado em vermelho antes de varrer — o passo para resolver está logo abaixo dele.";
+    if(real.retryTimer)summary="A tentativa foi recusada — tentando de novo automaticamente…";
+    else if(fail)summary="Falta resolver o item marcado em vermelho antes de varrer — o passo para resolver está logo abaixo dele.";
+    else if(diag.lastError)summary="A última tentativa foi recusada — siga o passo a passo aqui embaixo para liberar.";
     else if(cap==="ok"&&diag.avail===true&&(diag.perm==="granted"||diag.perm==="prompt"))
       summary="Tudo pronto para varrer."+(diag.perm==="prompt"?" Ao tocar em iniciar, aceite a permissão que o navegador vai pedir.":"");
     else if(cap==="ok"&&diag.checked)summary="Parece pronto para varrer — toque em iniciar.";
@@ -5935,18 +6012,22 @@ restoreConsult();
       }));
     }else diag.avail=null;
     if(navigator.permissions&&navigator.permissions.query){
-      try{
-        jobs.push(navigator.permissions.query({name:"bluetooth-le-scan"}).then(function(st){
-          diag.perm=st.state;
-          st.onchange=function(){diag.perm=st.state;renderDiagnostic()};
-        },function(err){
-          if(window.console&&console.warn)console.warn("[radar] não consegui conferir a permissão:",err&&err.name);
-          diag.perm="unknown";
-        }));
-      }catch(err){
-        if(window.console&&console.warn)console.warn("[radar] consulta de permissão não suportada:",err&&err.name);
+      /* nem todo Chrome aceita o nome específico da varredura; se ele
+         falhar, tenta o nome alternativo antes de desistir de conferir */
+      var queryPerm=function(name){
+        try{return navigator.permissions.query({name:name})}
+        catch(err){return Promise.reject(err)}
+      };
+      jobs.push(queryPerm("bluetooth-le-scan").catch(function(err){
+        if(window.console&&console.warn)console.warn("[radar] nome de permissão da varredura não aceito, tentando o alternativo:",err&&err.name);
+        return queryPerm("bluetooth");
+      }).then(function(st){
+        diag.perm=st.state;
+        st.onchange=function(){diag.perm=st.state;renderDiagnostic()};
+      },function(err){
+        if(window.console&&console.warn)console.warn("[radar] não consegui conferir a permissão:",err&&err.name);
         diag.perm="unknown";
-      }
+      }));
     }else diag.perm="unknown";
     return Promise.all(jobs).then(function(){
       diag.checked=true;
@@ -5959,25 +6040,80 @@ restoreConsult();
     });
   }
 
-  function scanFilters(){
-    return [
-      {manufacturerData:[{companyIdentifier:0x004C,dataPrefix:new Uint8Array([0x12])}]},
-      {services:[0xFD5A]},{services:[0xFEED]},{services:[0xFEEC]},{services:[0xFD84]},
-      {services:[0xFEAA]},{services:[0xFE33]},{services:[0xFE65]},{services:[0xFCB2]},
-      {services:[0xFA25]},{services:[0xFFE0]},
-      {namePrefix:"iTAG"},{namePrefix:"iTag"}
-    ];
+  /* ---------- teste decisivo do Bluetooth do navegador ----------
+     Separa problema de permissão/adaptador de problema específico da
+     varredura contínua: abre o seletor de dispositivos do próprio
+     navegador. É só teste de permissão — não conecta em dispositivo
+     nenhum e o resultado não entra na varredura. Só no modo real,
+     junto do diagnóstico; nunca na Demonstração. */
+  var BT_TEST_MESSAGES={
+    opened:"O seletor abriu — o Bluetooth do navegador funciona. O problema está na varredura contínua; siga o passo a passo da tela.",
+    denied:"A permissão foi negada — siga o passo a passo para liberar o site.",
+    adapter:"O navegador respondeu que o Bluetooth está indisponível — confira Bluetooth e Localização ligados e o interruptor Busca por Bluetooth nos Serviços de localização.",
+    other:"O teste não conseguiu abrir o seletor agora — tente de novo."
+  };
+  function updateBtTest(){
+    var box=$("bt-test");if(!box)return;
+    box.hidden=!(radarMode==="real"&&!real.scanning&&!real.busy);
+    var btn=$("btn-bt-test");
+    if(btn){
+      btn.disabled=!!(diag.btTesting||real.starting||real.retryTimer||real.scanning||real.busy);
+      btn.textContent=diag.btTesting?"Testando…":"Testar o Bluetooth do navegador";
+    }
   }
+  function showBtTestResult(kind){
+    diag.btTest=kind;diag.btTesting=false;
+    var r=$("bt-test-result");
+    if(r){
+      r.hidden=false;
+      r.className="bt-test-result "+(kind==="opened"?"ok":kind==="other"?"warn":"bad");
+      r.textContent=BT_TEST_MESSAGES[kind];
+    }
+    renderDiagnostic(); /* registra o resultado como item do diagnóstico */
+    refreshDiagnostic(); /* a permissão pode ter mudado com o teste */
+  }
+  $("btn-bt-test").addEventListener("click",function(){
+    if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.busy||real.retryTimer)return;
+    /* chamada direta no toque, de forma síncrona e sem nenhuma espera
+       antes — espera no meio pode consumir a ativação do clique e o
+       Chrome recusa sem mostrar nada */
+    var attempt;
+    try{attempt=navigator.bluetooth.requestDevice({acceptAllDevices:true})}
+    catch(err){attempt=Promise.reject(err)}
+    diag.btTesting=true;updateBtTest();
+    attempt.then(function(){
+      /* escolheu um dispositivo: o seletor abriu. Não conecta nele. */
+      showBtTestResult("opened");
+    },function(err){
+      /* detalhe técnico só no console; na tela, português simples */
+      if(window.console&&console.warn)console.warn("[radar] teste do Bluetooth do navegador:",err&&err.name,err&&err.message);
+      var name=err&&err.name,msg=String((err&&err.message)||"");
+      if(name==="AbortError"||(name==="NotFoundError"&&/cancel/i.test(msg)))
+        showBtTestResult("opened"); /* fechou o seletor sem escolher: ele abriu */
+      else if(name==="NotAllowedError")
+        showBtTestResult("denied");
+      else if(name==="NotFoundError"||/adapter|unavailable|not available/i.test(msg))
+        showBtTestResult("adapter");
+      else
+        showBtTestResult("other");
+    });
+  });
 
   function setScanBtnReal(){
     scanBtn.disabled=false;
     scanBtn.textContent=real.scanning?"Parar varredura":"Iniciar varredura real (Bluetooth)";
     panel.classList.toggle("scanning",real.scanning);
+    updateBtTest();
   }
   function stopRealScan(silent){
     real.gen++;real.starting=false;
+    /* cancela a nova tentativa automática que estiver aguardando */
+    var wasRetrying=!!real.retryTimer;
+    if(real.retryTimer){clearTimeout(real.retryTimer);real.retryTimer=null}
+    if(real.retryResolve){var resolveRetry=real.retryResolve;real.retryResolve=null;resolveRetry(false)}
     if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
-    var was=real.scanning;real.scanning=false;real.checklist=false;
+    if(real.stateKind==="filtered")hideRealState(); /* aviso do modo de tags conhecidas só vale varrendo */
+    var was=real.scanning||wasRetrying;real.scanning=false;real.checklist=false;
     updatePermissionNotice();renderDiagnostic();
     if(real.tick){clearInterval(real.tick);real.tick=null}
     if(radarMode==="real"){setScanBtnReal();renderReal()}
@@ -5985,7 +6121,8 @@ restoreConsult();
       setStatus("Varredura parada","As tags achadas continuam na lista. Toque em iniciar para varrer de novo.");
   }
   function toggleRealScan(){
-    if(real.scanning){stopRealScan();return}
+    /* varrendo, ou aguardando a nova tentativa automática: o toque para */
+    if(real.scanning||real.retryTimer){stopRealScan();return}
     startRealScan();
   }
 
@@ -6031,21 +6168,43 @@ restoreConsult();
     /* encerra qualquer varredura anterior antes de começar outra */
     if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
     var gen=++real.gen;real.starting=true;
-    updatePermissionNotice();
+    updatePermissionNotice();updateBtTest();
     scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
-    var opts=real.wide
-      ?{acceptAllAdvertisements:true,keepRepeatedDevices:true}
-      :{filters:scanFilters(),keepRepeatedDevices:true};
-    /* Chamada direta no gesto do usuário: nenhuma espera entre o toque
-       e o início da varredura. As conferências rodam antes (diagnóstico
-       guardado) ou depois, nunca no meio — espera no meio pode consumir
-       a ativação do clique e o Chrome recusa sem mostrar o pedido. */
-    var attempt;
-    try{attempt=navigator.bluetooth.requestLEScan(opts)}
-    catch(err){attempt=Promise.reject(err)}
+    /* Chamada direta no gesto do usuário: attemptRealScan dispara a
+       varredura de forma síncrona, ainda dentro do toque — nenhuma
+       espera entre o toque e o início. As conferências rodam antes
+       (diagnóstico guardado) ou depois, nunca no meio: espera no meio
+       pode consumir a ativação do clique e o Chrome recusa sem
+       mostrar o pedido de permissão. */
+    return attemptRealScan(gen,0).then(function(ok){
+      if(gen===real.gen)real.starting=false;
+      updatePermissionNotice();renderDiagnostic();refreshDiagnostic();
+      return ok;
+    });
+  }
+
+  /* Tentativas de ligar a varredura, nesta ordem e sem loop:
+     0) chamada ampla, opções mínimas (ouvir todos os anúncios, sem
+        filtros, recebendo repetições) — sem a Varredura ampla, os
+        desconhecidos são ignorados no recebimento;
+     1) se recusar por adaptador indisponível com Bluetooth disponível,
+        a ampla de novo após cerca de 1 segundo;
+     2) se recusar de novo pelo mesmo motivo, chamada com filtros
+        explícitos das tags conhecidas. */
+  function attemptRealScan(gen,stage){
+    var filtered=stage>=2,attempt;
+    try{
+      attempt=navigator.bluetooth.requestLEScan(filtered
+        ?{filters:[
+            {services:[0xFEAA]},{services:[0xFEED]},{services:[0xFD5A]},{services:[0xFCB2]},
+            {manufacturerData:[{companyIdentifier:0x004C}]}
+          ],keepRepeatedDevices:true}
+        :{acceptAllAdvertisements:true,keepRepeatedDevices:true});
+    }catch(err){attempt=Promise.reject(err)}
     return attempt.then(function(scan){
       if(gen!==real.gen){try{scan.stop()}catch(e){}return false}
       real.scan=scan;real.scanning=true;
+      diag.lastError=null;diag.lastCall=null; /* varredura ligada: limpa a última recusa */
       real.startedAt=Date.now();real.lastEventAt=0;real.checklist=false;
       updatePermissionNotice();
       setScanBtnReal();
@@ -6054,13 +6213,40 @@ restoreConsult();
       if(real.tick)clearInterval(real.tick);
       real.tick=setInterval(realTick,1000);
       renderReal();
+      if(filtered)
+        showRealState("filtered","<h3>Varredura em modo de tags conhecidas</h3>"+
+          "<p>A varredura completa foi recusada, então liguei a de <b>tags conhecidas</b> (AirTag, SmartTag, Tile e tags Google/DULT). Depois, tente de novo a varredura completa para cobrir o resto dos dispositivos.</p>");
       return true;
     }).catch(function(err){
       if(gen!==real.gen)return false;
-      real.scanning=false;real.scan=null;updatePermissionNotice();setScanBtnReal();
       /* detalhe técnico só no console; na tela, português simples.
          A orientação vem do erro real desta chamada de varredura. */
       if(window.console&&console.warn)console.warn("[radar] falha ao iniciar a varredura:",err&&err.name,err&&err.message);
+      diag.lastError=err&&err.name==="NotFoundError"?"adapter"
+        :err&&err.name==="NotAllowedError"?"denied":"other";
+      diag.lastCall=filtered?"filtros":"ampla";
+      /* Próxima tentativa automática (ampla de novo, depois a com
+         filtros): adaptador indisponível com o Bluetooth disponível
+         no diagnóstico guardado pode ser recusa passageira ou da
+         chamada ampla. Aguarda cerca de 1 segundo e tenta a próxima,
+         sem exigir novo toque. Parar, trocar de tela ou de modo
+         durante a espera cancela as próximas (stopRealScan limpa o
+         temporizador); recusando a última, cai na recusa abaixo. */
+      if(stage<2&&err&&err.name==="NotFoundError"&&diag.avail===true){
+        real.scanning=false;real.scan=null;
+        scanBtn.disabled=false;scanBtn.textContent="Tentando de novo… (toque para parar)";
+        renderDiagnostic();
+        return new Promise(function(resolve){
+          real.retryResolve=resolve;
+          real.retryTimer=setTimeout(function(){
+            real.retryTimer=null;real.retryResolve=null;
+            if(gen!==real.gen||radarMode!=="real"){resolve(false);return}
+            scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
+            resolve(attemptRealScan(gen,stage+1));
+          },1000);
+        });
+      }
+      real.scanning=false;real.scan=null;updatePermissionNotice();setScanBtnReal();
       if(err&&err.name==="NotAllowedError"){
         showRealState("denied","<h3>Permissão do Bluetooth negada</h3>"+
           "<p>Toque em <b>Tentar de novo</b> e, quando o navegador pedir, toque em <b>Permitir</b>. Se o pedido não aparecer, a permissão já foi negada antes — siga o passo a passo:</p>"+
@@ -6072,11 +6258,16 @@ restoreConsult();
       }else if(err&&err.name==="NotFoundError"){
         /* recurso existe e a chamada recusou: adaptador indisponível
            para o navegador (desligado, sem Localização, permissão do
-           aparelho ou limite de varreduras repetidas do Android) */
+           aparelho ou limite de varreduras repetidas do Android).
+           Com o Bluetooth disponível no diagnóstico, a causa mais
+           provável é a permissão do site negada antes: a redefinição
+           vira o passo nº 1. */
         showRealState("adapter","<h3>Não consegui ligar a varredura</h3>"+
-          "<p>O navegador recusou a varredura. Siga o passo a passo, na ordem:</p>"+
-          scanRefusedStepsHtml()+
-          "<p>Se Bluetooth, Localização e permissões já estiverem corretos, <b>aguarde alguns minutos sem tentar de novo</b> — o Android limita varreduras repetidas seguidas — e depois toque em <b>Tentar de novo</b> uma única vez. O diagnóstico aqui em cima mostra qual item está falhando.</p>"+
+          (diag.avail===true
+            ?scanRefusedResetFirstHtml()
+            :"<p>O navegador recusou a varredura. Siga o passo a passo, na ordem:</p>"+
+              scanRefusedStepsHtml()+
+              "<p>Se Bluetooth, Localização e permissões já estiverem corretos, <b>aguarde alguns minutos sem tentar de novo</b> — o Android limita varreduras repetidas seguidas — e depois toque em <b>Tentar de novo</b> uma única vez. O diagnóstico aqui em cima mostra qual item está falhando.</p>")+
           '<div class="state-actions">'+stateBtn("rs-retry4","Tentar de novo","btn-accent")+
           stateBtn("rs-demo3","Usar a Demonstração","btn-ghost")+"</div>");
         wireStateBtn("rs-retry4",function(){hideRealState();startRealScan()});
@@ -6090,10 +6281,6 @@ restoreConsult();
         wireStateBtn("rs-demo5",function(){setRadarMode("demo")});
       }
       return false;
-    }).then(function(ok){
-      if(gen===real.gen)real.starting=false;
-      updatePermissionNotice();renderDiagnostic();refreshDiagnostic();
-      return ok;
     });
   }
 
@@ -6206,7 +6393,7 @@ restoreConsult();
   }
 
   function resumeScanAfterBeep(wasScanning){
-    real.busy=false;renderRealSignal();
+    real.busy=false;renderRealSignal();updateBtTest();
     if(!wasScanning||radarMode!=="real")return Promise.resolve();
     return startRealScan(true).then(function(ok){
       if(!ok&&radarMode==="real"&&!real.scanning&&real.stateKind!=="beep")
@@ -6274,7 +6461,7 @@ restoreConsult();
   function beepWithoutScan(){
     if(!("bluetooth" in navigator)){showUnsupported();return}
     if(real.busy)return;
-    real.busy=true;
+    real.busy=true;updateBtTest();
     beepMessage("<h3>Escolha a tag na lista</h3><p>O navegador vai mostrar uma lista — toque na tag para conectar. Se ela não aparecer, chegue mais perto do carro.</p>");
     navigator.bluetooth.requestDevice({
       filters:[
@@ -6313,7 +6500,7 @@ restoreConsult();
         beepMessage("<h3>Não consegui fazer apitar</h3><p>Não consegui conectar na tag. Chegue mais perto (sinal bem forte) e tente de novo. SmartTag e Tile não aceitam apito de outro celular.</p>",true);
       }
       setStatus("Apito não saiu","Chegue mais perto do carro e tente de novo.");
-    }).then(function(){real.busy=false;renderRealSignal()});
+    }).then(function(){real.busy=false;renderRealSignal();updateBtTest()});
   }
 
   /* ---------- retirada ---------- */
@@ -6399,6 +6586,7 @@ restoreConsult();
     real.wide=!real.wide;
     this.setAttribute("aria-checked",real.wide?"true":"false");
     if(real.scanning){stopRealScan(true);startRealScan()}
+    else if(real.retryTimer)stopRealScan(true); /* trocou de modo: cancela a nova tentativa */
   });
 
   if("bluetooth" in navigator&&navigator.bluetooth&&navigator.bluetooth.addEventListener){
