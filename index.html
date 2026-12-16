@@ -1644,6 +1644,7 @@ img,svg{max-width:100%}
 .acct-item .ai-txt span{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
 .acct-item .ai-arrow{flex:none;font-size:26px;font-weight:900;color:var(--muted);line-height:1}
 .acct-item .badge{flex:none;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
+.avisos-entry{margin-top:22px}
 .acct-item.whats{margin-top:14px}
 .acct-item.whats .ai-ic{background:var(--ok-bg)}
 .acct-item.danger{margin-top:14px}
@@ -2513,19 +2514,40 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <p id="history-empty" style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma atualização ainda. As movimentações e verificações dos seus carros aparecem aqui, com a placa de cada um.</p>
         </div>
 
-        <div class="sec-title"><h2>Como você quer ser avisado</h2></div>
-        <div class="card">
-          <div class="pref-row">
-            <div><b>WhatsApp</b><span>Alerta assim que a verificação (varreduras frequentes) detectar um sinal de localização: mandado, bloqueio Renajud, precatória, certidão do oficial, apreensão.</span></div>
-            <button class="switch" role="switch" aria-checked="true" aria-label="Alertas no WhatsApp" data-pref="WhatsApp" data-pref-key="notify_whatsapp" type="button"></button>
+        <!-- Os interruptores de aviso moram numa página própria: aqui
+             fica só a entrada com engrenagem, para ninguém desligar
+             um aviso sem querer ao rolar o histórico. -->
+        <button class="acct-item avisos-entry" data-tab="avisos" type="button">
+          <span class="ai-ic" aria-hidden="true">⚙️</span>
+          <span class="ai-txt"><b>Como você quer ser avisado</b><span>Edite a maneira que você quer ser avisado: WhatsApp, e-mail e resumo de verificação limpa.</span></span>
+          <span class="ai-arrow" aria-hidden="true">›</span>
+        </button>
+      </section>
+
+      <!-- COMO VOCÊ QUER SER AVISADO: página própria dos interruptores,
+           aberta pela engrenagem em Alertas (#/alertas/avisos) -->
+      <section class="app-tab" id="tab-avisos">
+        <div class="acct-narrow">
+          <button class="sub-back" data-tab="alertas" type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Como você quer ser avisado</h1>
+              <p>Edite a maneira que você quer ser avisado. Toque num interruptor para ligar ou desligar — a mudança vale na hora.</p>
+            </div>
           </div>
-          <div class="pref-row">
-            <div><b>E-mail</b><span>Mesmo alerta, com o resumo completo da movimentação, no e-mail cadastrado na sua conta.</span></div>
-            <button class="switch" role="switch" aria-checked="true" aria-label="Alertas por e-mail" data-pref="E-mail" data-pref-key="notify_email" type="button"></button>
-          </div>
-          <div class="pref-row">
-            <div><b>Resumo de verificação limpa</b><span>Mensagem curta confirmando que o carro segue limpo nos tribunais.</span></div>
-            <button class="switch" role="switch" aria-checked="false" aria-label="Resumo de verificação limpa" data-pref="Resumo de verificação limpa" data-pref-key="clean_summary" type="button"></button>
+          <div class="card">
+            <div class="pref-row">
+              <div><b>WhatsApp</b><span>Alerta assim que a verificação (varreduras frequentes) detectar um sinal de localização: mandado, bloqueio Renajud, precatória, certidão do oficial, apreensão.</span></div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="Alertas no WhatsApp" data-pref="WhatsApp" data-pref-key="notify_whatsapp" type="button"></button>
+            </div>
+            <div class="pref-row">
+              <div><b>E-mail</b><span>Mesmo alerta, com o resumo completo da movimentação, no e-mail cadastrado na sua conta.</span></div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="Alertas por e-mail" data-pref="E-mail" data-pref-key="notify_email" type="button"></button>
+            </div>
+            <div class="pref-row">
+              <div><b>Resumo de verificação limpa</b><span>Mensagem curta confirmando que o carro segue limpo nos tribunais.</span></div>
+              <button class="switch" role="switch" aria-checked="false" aria-label="Resumo de verificação limpa" data-pref="Resumo de verificação limpa" data-pref-key="clean_summary" type="button"></button>
+            </div>
           </div>
         </div>
       </section>
@@ -3540,7 +3562,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-24";
+const APP_VERSION = "2026-12-16-25";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -3691,7 +3713,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -3719,6 +3741,10 @@ function routeFromHash(){
   /* relatório da Capivara carrega o id no endereço: #/capivara/relatorio/ID */
   if(r==="capivara"&&parts[1]==="relatorio"&&parts[2]){
     return "capivara/relatorio/"+parts[2];
+  }
+  /* interruptores de aviso têm página própria: #/alertas/avisos */
+  if(r==="alertas"){
+    return (parts[1]||"").toLowerCase()==="avisos"?"alertas/avisos":"alertas";
   }
   /* subtelas de Sua conta e da Ajuda: #/configuracoes/plano, #/ajuda/whatsapp... */
   if(r==="configuracoes"){
@@ -4324,8 +4350,9 @@ function showTab(tab,opts){
     return;
   }
   document.querySelectorAll(".app-tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+tab)});
-  /* cadastro e detalhe são telas próprias, mas quem fica aceso no menu é a Carteira */
-  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":tab;
+  /* cadastro e detalhe são telas próprias, mas quem fica aceso no menu é a Carteira;
+     idem a página de avisos, que acende Alertas */
+  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":tab);
   document.querySelectorAll("[data-tab]").forEach(function(b){
     if(b.closest(".side-nav")||b.closest(".bottom-nav"))b.setAttribute("aria-current",b.dataset.tab===navTab?"true":"false");
   });
@@ -4334,7 +4361,7 @@ function showTab(tab,opts){
   syncHash(opts.replace);
   if(tab==="adm")loadAdmin();
   else if(tab==="capivara")onCapivaraTab();
-  else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="configuracoes")maybeRefreshDashboard();
+  else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   if(tab==="configuracoes"){renderConfigView();renderConfig()}
   if(tab==="ajuda"){renderHelpView();renderHelp()}
   dispatchScreen();
@@ -4360,7 +4387,9 @@ function applyRoute(route,opts){
       if(def.tab==="configuracoes")tabOpts.configSection=def.configSection||(CONFIG_SECTIONS[sub]?sub:null);
       if(def.tab==="ajuda")tabOpts.helpSection=HELP_SECTIONS[sub]?sub:null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
-      showView("app",tabOpts);showTab(def.tab,tabOpts);
+      /* #/alertas/avisos é a página própria dos interruptores de aviso */
+      var routeTab=route==="alertas/avisos"?"avisos":def.tab;
+      showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
     }
