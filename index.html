@@ -874,6 +874,16 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .signal-box.lv-max .signal-bars i.on{background:#ff5a4d}
 .signal-heat{font-size:15px;font-weight:900;line-height:1.4}
 .signal-heat small{display:block;font-weight:700;color:#c9dcfa;font-size:13.5px;margin-top:2px}
+/* medidor real: esmaece aos poucos conforme o silêncio da tag cresce */
+.signal-box .signal-top,.signal-box .signal-bars,.signal-box .signal-heat,.signal-box .signal-trend{opacity:var(--sig-fade,1)}
+.signal-trend{font-size:17px;font-weight:900;line-height:1.35;margin:0 0 6px;color:#c9dcfa}
+.signal-trend[hidden]{display:none}
+.signal-trend.hot{color:#ff8a75}
+.signal-trend.cold{color:#7ea6e0}
+.hunt-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.hunt-controls[hidden]{display:none}
+.hunt-controls button{border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#c9dcfa;border-radius:12px;padding:11px 8px;font-weight:900;font-size:13.5px;line-height:1.3;min-height:48px}
+.hunt-controls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .radar-actions{display:grid;gap:10px;margin-top:16px}
 .radar-actions .btn{width:100%;padding:16px;font-size:16.5px}
 .radar-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -971,6 +981,48 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .real-state .state-actions{display:grid;gap:9px;margin-top:13px}
 .real-state .state-actions .btn{width:100%;padding:14px;font-size:15.5px}
 .tag-item.stale{opacity:.55}
+/* proximidade máxima: tag muito perto em vermelho, para diferenciar das outras */
+.tag-item.very-near{border-color:var(--bad);background:var(--bad-bg);box-shadow:0 0 0 1.5px var(--bad)}
+.tag-item.very-near .tic{background:var(--bad);color:#fff}
+.tag-item .very-near-badge{display:inline-block;background:#fff;color:var(--bad);border:1.5px solid var(--bad);border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:900;letter-spacing:.03em;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.radar-blip.very-near .bdot{width:19px;height:19px;background:#ff3b30;box-shadow:0 0 0 6px rgba(255,59,48,.35);animation:blipPulse 1.1s ease-in-out infinite}
+.radar-blip.very-near small{color:#ffb4a6}
+.signal-box.very-near{background:rgba(217,45,32,.22);border-color:rgba(255,90,77,.7)}
+.signal-box.very-near .signal-bars i.on{background:#ff5a4d}
+.signal-box.very-near .signal-pct{color:#ffb4a6}
+/* escala de cores das zonas: Perto amarelo, Longe/Muito longe verde,
+   Médio neutro. Verde é só a cor da zona distante, sem selo novo. */
+.tag-item.near{border-color:#e6a817;background:#fffaeb;box-shadow:0 0 0 1px #f5b301}
+.tag-item.near .tic{background:#fef0c7;color:#b54708}
+.tag-item.far{border-color:#12b76a;background:#ecfdf3;box-shadow:0 0 0 1px #12b76a}
+.tag-item.far .tic{background:#dcfae6;color:#067647}
+.radar-blip.near .bdot{background:#f5b301;box-shadow:0 0 0 5px rgba(245,179,1,.3);animation:none}
+.radar-blip.near small{color:#ffd98a}
+.radar-blip.far .bdot{background:#12b76a;box-shadow:0 0 0 5px rgba(18,183,106,.3);animation:none}
+.radar-blip.far small{color:#a6e8c5}
+.signal-box.near{background:rgba(245,179,1,.18);border-color:rgba(245,179,1,.65)}
+.signal-box.near .signal-bars i.on{background:#f5b301}
+.signal-box.near .signal-pct{color:#ffd98a}
+.signal-box.far{background:rgba(18,183,106,.18);border-color:rgba(18,183,106,.6)}
+.signal-box.far .signal-bars i.on{background:#12b76a}
+.signal-box.far .signal-pct{color:#a6e8c5}
+/* ativação rápida em 2 toques (primeira varredura neste aparelho) */
+.activation-card{margin-top:16px;background:#fff;color:var(--ink);border:2px solid var(--accent);border-radius:18px;padding:16px 18px;text-align:left}
+.activation-card[hidden]{display:none}
+.activation-title{display:block;font-size:17.5px;color:var(--brand)}
+.activation-card>p{margin:5px 0 13px;font-size:14.5px;line-height:1.55;color:#344054}
+.activation-step .btn{width:100%;padding:15px;font-size:16px}
+.activation-step .btn[disabled]{opacity:.55;cursor:default}
+.activation-step p{margin:7px 0 0;font-size:14px;line-height:1.55;color:#344054}
+.activation-step.done .btn{background:#dcfae6;color:#067647;border:1.5px solid #a6e8c5}
+.activation-step2{margin-top:14px}
+.activation-step2[hidden]{display:none}
+.activation-done{margin:0 0 9px;font-weight:800;color:#067647;font-size:14.5px}
+.activation-msg{margin:13px 0 0;border-radius:12px;padding:11px 13px;font-weight:700;font-size:14.5px;line-height:1.55}
+.activation-msg[hidden]{display:none}
+.activation-msg.bad{background:#fee4e2;color:#b42318}
+.activation-msg.warn{background:#fef0c7;color:#b54708}
+.real-state .activation-card{margin:0 0 14px}
 .tag-item .suspect-badge{display:inline-block;background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;letter-spacing:.03em;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .tag-item .sep-badge{display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #fedf89;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .tag-item .near-badge{display:inline-block;background:#f2f4f7;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px;white-space:nowrap}
@@ -2035,6 +2087,8 @@ img,svg{max-width:100%}
               <span id="radar-status-sub">Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.</span>
             </div>
 
+            <div class="activation-card" id="activation-card" hidden></div>
+
             <div class="radar-diagnostic" id="radar-diagnostic" role="status" aria-live="polite" hidden></div>
 
             <p class="radar-counter" id="radar-counter" hidden></p>
@@ -2054,7 +2108,12 @@ img,svg{max-width:100%}
                 <span><span class="signal-pct mono" id="signal-pct">—</span> <span class="signal-dist" id="signal-dist"></span></span>
               </div>
               <div class="signal-bars" id="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="signal-trend" id="signal-trend" hidden></p>
               <div class="signal-heat" id="signal-heat">Nenhuma tag selecionada<small>Depois da varredura, toque numa tag da lista para caçar.</small></div>
+              <div class="hunt-controls" id="hunt-controls" hidden>
+                <button type="button" id="hunt-vibrate" aria-pressed="true">Vibrar ao caçar: ligado</button>
+                <button type="button" id="hunt-sound" aria-pressed="false">Som ao caçar: desligado</button>
+              </div>
             </div>
 
             <div class="radar-actions">
@@ -2066,7 +2125,7 @@ img,svg{max-width:100%}
             <div class="real-guide" id="real-guide" hidden>
               <span class="lbl">Caçada de verdade</span>
               <p><b>Ande ao redor do carro com o celular na mão, devagar, olhando o sinal.</b> Esquentou, você está chegando; esfriou, volte. O radar mostra a distância aproximada da tag (o anel), não a direção dela.</p>
-              <p class="honest">O sinal indica proximidade aproximada. Metal, bancos e o seu corpo afetam a leitura. Mantenha a tela ligada e o app aberto — a varredura pausa se você trocar de aplicativo.</p>
+              <p class="honest">O sinal indica proximidade aproximada. Metal, bancos e o seu corpo afetam a leitura. As cores ajudam: <b>vermelho</b> é muito perto, <b>amarelo</b> é perto e <b>verde</b> é longe. Mantenha a tela ligada durante a caçada — se você trocar de aplicativo, a varredura pausa e retoma sozinha quando voltar. Com uma tag selecionada, o celular vibra cada vez mais rápido conforme você chega perto dela.</p>
               <div class="wide-row">
                 <div class="winfo"><b>Varredura ampla</b><span>Mostra também dispositivos Bluetooth desconhecidos, não só tags conhecidas. Use se a varredura normal não achar nada.</span></div>
                 <button class="switch" id="radar-wide" type="button" role="switch" aria-checked="false" aria-label="Varredura ampla"></button>
@@ -5407,6 +5466,9 @@ restoreConsult();
 
   function renderSignal(){
     var box=$("signal-box"),bars=$("signal-bars").children;
+    /* tendência e alerta de proximidade são só da varredura real */
+    box.style.setProperty("--sig-fade","1");
+    $("signal-trend").hidden=true;$("hunt-controls").hidden=true;
     if(!selected||removed[selected]){
       $("signal-label").textContent="Sinal da tag";
       $("signal-pct").textContent="—";$("signal-dist").textContent="";
@@ -5558,7 +5620,15 @@ restoreConsult();
   var real={scan:null,scanning:false,starting:false,gen:0,wide:false,tags:{},selected:null,startedAt:0,lastEventAt:0,
             tick:null,checklist:false,busy:false,itagChar:null,itagDevice:null,
             removedKey:null,removedConfirmed:false,stateKind:null,retryTimer:null,retryResolve:null,
-            advCount:0,advDevices:{},advSeen:false,counterTimer:null};
+            advCount:0,advDevices:{},advSeen:false,
+            /* retomada automática: varredura ativa quando a página sumiu */
+            resumePending:false,interruptedAt:0,
+            /* limite do Android: instantes dos inícios recentes e espera */
+            startTimes:[],waitUntil:0,waitCheck:null,
+            /* alerta de proximidade (vibração/som tipo contador Geiger) */
+            huntVibrate:true,huntSound:false,pulseTimer:null,
+            /* elementos reaproveitados da lista e dos pontos do radar */
+            listEls:{},blipEls:{}};
   /* diagnóstico pré-varredura guardado: avail=true/false/null (Bluetooth
      disponível para o navegador), perm=granted/prompt/denied/unknown/null,
      lastError=categoria da última recusa (adapter/denied/other/null),
@@ -5593,10 +5663,86 @@ restoreConsult();
     for(var i=0;i<uuids.length;i++)if(shortUuid(uuids[i])===short)return true;
     return false;
   }
-  function zoneOf(rssi){return rssi>-55?"Muito perto":rssi>=-70?"Perto":rssi>=-85?"Médio":"Longe"}
-  function coarseDist(rssi){return rssi>-55?"menos de 1 m":rssi>=-70?"poucos metros":rssi>=-85?"vários metros":"muitos metros"}
+  /* zonas finas pelo sinal suavizado; porcentagem na mesma escala
+     (0% em -100 dBm, 100% em -40 dBm) e distância coerente com a zona */
+  function zoneOf(rssi){return rssi>-50?"Muito perto":rssi>=-65?"Perto":rssi>=-78?"Médio":rssi>=-88?"Longe":"Muito longe"}
+  function coarseDist(rssi){return rssi>-50?"menos de 1 m":rssi>=-65?"1 a 3 m":rssi>=-78?"3 a 8 m":rssi>=-88?"8 a 20 m":"mais de 20 m"}
   function pctOf(rssi){return Math.max(0,Math.min(100,Math.round((rssi+100)/60*100)))}
-  function agoText(ms){var s=Math.max(0,Math.round(ms/1000));return s<2?"agora":"há "+s+"s"}
+  function agoText(ms){var s=Math.max(0,Math.floor(ms/1000));return s<2?"agora":"há "+s+"s"}
+  /* silêncio da tag: só declara "sumiu" depois de 30s sem anúncio —
+     tags anunciam em rajadas com pausas, sumir rápido seria injusto */
+  var GONE_MS=30000;
+  function silenceText(ms){
+    var s=Math.max(0,Math.floor(ms/1000));
+    if(ms>=GONE_MS)return "sinal sumiu há "+s+"s";
+    return s<2?"último sinal agora":"último sinal há "+s+"s";
+  }
+  /* esmaecimento gradual conforme o silêncio cresce (até os 30s) */
+  function fadeOf(ms){
+    if(ms>=GONE_MS)return 0.45;
+    if(ms<=5000)return 1;
+    return Math.max(0.55,1-((ms-5000)/25000)*0.45);
+  }
+  /* sinal exibido: média curta das amostras dos últimos ~2,5s —
+     não pula, mas reage em 1–2s ao movimento. Sem amostra nova na
+     janela, segura o último valor (média da janela do último anúncio) */
+  function smoothedOf(t,now){
+    if(!t.samples||!t.samples.length)return t.rssi;
+    var end=now,start=now-2500,sum=0,n=0,i;
+    for(i=t.samples.length-1;i>=0;i--){
+      if(t.samples[i].t<start)break;
+      sum+=t.samples[i].r;n++;
+    }
+    if(!n){
+      end=t.lastSeen;start=end-2500;
+      for(i=t.samples.length-1;i>=0;i--){
+        if(t.samples[i].t<start)break;
+        sum+=t.samples[i].r;n++;
+      }
+    }
+    return n?sum/n:t.rssi;
+  }
+  function pushSmoothHist(t,now,value){
+    if(!t.smoothHist)t.smoothHist=[];
+    var last=t.smoothHist[t.smoothHist.length-1];
+    if(last&&now-last.t<100){last.t=now;last.v=value}
+    else t.smoothHist.push({t:now,v:value});
+    while(t.smoothHist.length&&now-t.smoothHist[0].t>6000)t.smoothHist.shift();
+  }
+  /* tendência: sinal suavizado de agora contra o de ~2s atrás */
+  function trendOf(t,now,value){
+    var past=null;
+    if(t.smoothHist)for(var i=t.smoothHist.length-1;i>=0;i--){
+      if(t.smoothHist[i].t<=now-1900){past=t.smoothHist[i];break}
+    }
+    if(!past||now-past.t>3500)return {label:"Estável →",cls:""};
+    var diff=value-past.v;
+    if(diff>=2)return {label:"Esquentando ↑",cls:"hot"};
+    if(diff<=-2)return {label:"Esfriando ↓",cls:"cold"};
+    return {label:"Estável →",cls:""};
+  }
+  /* escala de cores das zonas sobre o sinal suavizado, com histerese:
+     Muito perto vermelho (entra acima de -50 dBm, sai abaixo de
+     -53 dBm), Perto amarelo, Médio neutro, Longe e Muito longe verde.
+     Ao enfraquecer, a cor só muda 3 dB depois da fronteira — oscilação
+     pequena não pisca. Sinal sumido há mais de 30s perde a cor e fica
+     só o esmaecimento. */
+  function zoneColorOf(t,now){
+    if(now-t.lastSeen>=GONE_MS){t.colorLevel=null;return ""}
+    var raw=t.rssi>-50?3:t.rssi>=-65?2:t.rssi>=-78?1:0;
+    if(t.colorLevel==null||raw>t.colorLevel)t.colorLevel=raw;
+    else if(raw<t.colorLevel){
+      var lower=[0,-78,-65,-50][t.colorLevel];
+      if(t.rssi<lower-3)t.colorLevel=raw;
+    }
+    return ["far","","near","very-near"][t.colorLevel];
+  }
+  /* intervalo do alerta de proximidade: ~1200ms no sinal fraco
+     (-95 dBm) até ~120ms encostado na tag (-40 dBm) */
+  function pulseIntervalOf(rssi){
+    var frac=Math.max(0,Math.min(1,(rssi+95)/55));
+    return Math.round(1200-frac*1080);
+  }
 
   /* classificação de um anúncio Bluetooth */
   function classify(ev){
@@ -5688,11 +5834,11 @@ restoreConsult();
 
   function onAdvertisement(ev){
     if(radarMode!=="real"||!real.scanning)return;
+    /* todo anúncio é processado, nenhum evento é descartado: a tela
+       atualiza em ritmo constante (4x por segundo) a partir dos dados */
     /* contagem bruta, antes de classificar ou ignorar desconhecidos */
     real.advCount++;
     real.advDevices[advIdentity(ev)]=1;
-    if(!real.counterTimer)real.counterTimer=setTimeout(function(){
-      real.counterTimer=null;renderCounter()},350);
     var c=classify(ev);
     /* a chamada de varredura ouve tudo; sem a Varredura ampla, anúncio
        de dispositivo desconhecido é ignorado por completo: não entra
@@ -5703,8 +5849,9 @@ restoreConsult();
     var t=real.tags[c.key];
     if(!t){
       t=real.tags[c.key]={key:c.key,type:c.type,label:c.label,separated:c.separated,setup:!!c.setup,battery:c.battery,
-        keyBytes:c.keyBytes,deviceName:c.deviceName,rssi:rssi,peak:rssi,firstSeen:now,lastSeen:now,
-        device:ev.device,history:[{t:now,r:rssi}],angle:(parseInt(hashStr(c.key),36)%360)};
+        keyBytes:c.keyBytes,deviceName:c.deviceName,rssi:rssi,rawRssi:rssi,peak:rssi,firstSeen:now,lastSeen:now,
+        device:ev.device,samples:[{t:now,r:rssi}],smoothHist:[{t:now,v:rssi}],
+        angle:(parseInt(hashStr(c.key),36)%360)};
       if(navigator.vibrate)navigator.vibrate(40);
       if(c.separated&&c.type!=="apple"&&rssi>=-70)
         setStatus("Tag separada do dono por perto","Sinal forte de uma tag longe do dono dela. Toque nela na lista e comece a caçar.");
@@ -5714,107 +5861,173 @@ restoreConsult();
       if(c.battery)t.battery=c.battery;
       if(c.keyBytes)t.keyBytes=c.keyBytes;
       if(ev.device)t.device=ev.device;
-      t.rssi=t.rssi+0.3*(rssi-t.rssi); /* EMA alpha 0.3 */
+      t.rawRssi=rssi; /* último valor bruto, sem suavização */
       if(rssi>t.peak)t.peak=rssi;
       t.lastSeen=now;
-      t.history.push({t:now,r:t.rssi});
-      while(t.history.length&&now-t.history[0].t>15000)t.history.shift();
+      t.samples.push({t:now,r:rssi});
+      while(t.samples.length&&(now-t.samples[0].t>12000||t.samples.length>300))t.samples.shift();
+      t.rssi=smoothedOf(t,now);
+      pushSmoothHist(t,now,t.rssi);
     }
     if(real.checklist){real.checklist=false;hideRealState()}
-    if(!real.renderTimer)real.renderTimer=setTimeout(function(){
-      real.renderTimer=null;renderReal()},350);
   }
 
-  function sortedRealTags(){
-    return Object.keys(real.tags).map(function(k){return real.tags[k]}).sort(function(a,b){
+  function sortedRealTags(now){
+    now=now||Date.now();
+    return Object.keys(real.tags).map(function(k){
+      var t=real.tags[k];t.rssi=smoothedOf(t,now);return t;
+    }).sort(function(a,b){
       var sa=a.separated?0:1,sb=b.separated?0:1;
       if(sa!==sb)return sa-sb;
       return b.rssi-a.rssi;
     });
   }
   var SUSPECT_TYPES={airtag:1,findmy:1,fmdn:1,dult:1};
-  function suspectKey(){
-    var list=sortedRealTags();
+  function suspectKey(now){
+    /* suspeita nº 1 continua exigindo sinal recente (janela de 15s) */
+    var list=sortedRealTags(now);
     for(var i=0;i<list.length;i++)
-      if(SUSPECT_TYPES[list[i].type]&&list[i].separated&&list[i].rssi>=-70&&Date.now()-list[i].lastSeen<15000)return list[i].key;
+      if(SUSPECT_TYPES[list[i].type]&&list[i].separated&&list[i].rssi>=-70&&now-list[i].lastSeen<15000)return list[i].key;
     return null;
   }
 
+  /* lista e pontos do radar reaproveitam os elementos e só atualizam
+     os textos: a tela refresca 4x por segundo sem recriar botões no
+     meio do toque da pessoa */
   function renderReal(){
     if(radarMode!=="real")return;
     renderCounter();
-    var now=Date.now(),list=sortedRealTags(),sus=suspectKey();
-    var box=$("tag-list");box.innerHTML="";
+    var now=Date.now(),list=sortedRealTags(now),sus=suspectKey(now);
+    var box=$("tag-list"),desired={};
+    list.forEach(function(t){desired[t.key]=1});
+    /* tira o que não é mais desta lista (inclusive itens da Demonstração) */
+    Array.prototype.slice.call(box.children).forEach(function(c){
+      if(!desired[c.dataset.key]||real.listEls[c.dataset.key]!==c)c.remove();
+    });
+    Object.keys(real.listEls).forEach(function(k){
+      if(!desired[k])delete real.listEls[k];
+    });
     list.forEach(function(t){
-      var stale=now-t.lastSeen>15000;
-      var b=document.createElement("button");
-      b.type="button";
-      b.className="tag-item"+(real.selected===t.key?" sel":"")+(stale?" stale":"");
+      var silence=now-t.lastSeen,gone=silence>=GONE_MS;
+      var b=real.listEls[t.key];
+      if(!b){
+        b=document.createElement("button");
+        b.type="button";b.dataset.key=t.key;
+        b.innerHTML='<span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>'+
+          '<span class="tinfo"><b></b><span></span></span>'+
+          '<span class="tsig"><b class="mono"></b><span></span></span>';
+        b._title=b.querySelector(".tinfo b");
+        b._meta=b.querySelector(".tinfo span");
+        b._sig=b.querySelector(".tsig b");
+        b._zone=b.querySelector(".tsig span");
+        (function(key){b.addEventListener("click",function(){selectReal(key)})})(t.key);
+        real.listEls[t.key]=b;
+      }
+      var zoneColor=zoneColorOf(t,now);
+      b.className="tag-item"+(real.selected===t.key?" sel":"")+(gone?" stale":"")+(zoneColor?" "+zoneColor:"");
       b.setAttribute("aria-pressed",real.selected===t.key?"true":"false");
-      var badges=(t.key===sus?'<span class="suspect-badge">SUSPEITA Nº 1</span>':"")+
+      b.style.opacity=String(fadeOf(silence));
+      var badges=(zoneColor==="very-near"?'<span class="very-near-badge">MUITO PERTO</span>':"")+
+                 (t.key===sus?'<span class="suspect-badge">SUSPEITA Nº 1</span>':"")+
                  (t.separated&&t.type!=="apple"?'<span class="sep-badge">separada do dono</span>'
                   :t.setup?'<span class="near-badge">em pareamento</span>'
                   :(t.separated===false&&(t.type==="airtag"||t.type==="findmy")
                     ?'<span class="near-badge">perto do dono</span>':""));
+      var titleHtml=escR(t.label)+badges;
+      if(b._titleHtml!==titleHtml){b._titleHtml=titleHtml;b._title.innerHTML=titleHtml}
       var meta=[];
-      if(t.deviceName&&t.type==="unknown")meta.push(escR(t.deviceName));
+      if(t.deviceName&&t.type==="unknown")meta.push(t.deviceName);
       if(t.battery)meta.push("bateria "+t.battery);
-      meta.push(stale?"sinal sumiu "+agoText(now-t.lastSeen):"vista "+agoText(now-t.lastSeen));
-      b.innerHTML='<span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>'+
-        '<span class="tinfo"><b>'+escR(t.label)+badges+'</b><span>'+meta.join(" · ")+'</span></span>'+
-        '<span class="tsig"><b class="mono">'+Math.round(t.rssi)+' dBm</b><span>'+zoneOf(t.rssi)+'</span></span>';
-      b.addEventListener("click",function(){selectReal(t.key)});
-      box.appendChild(b);
+      meta.push(silenceText(silence));
+      b._meta.textContent=meta.join(" · ");
+      b._sig.textContent=Math.round(t.rssi)+" dBm";
+      b._zone.textContent=zoneOf(t.rssi);
     });
+    /* só reordena se a ordem mudou, para não perder o foco/toque */
+    var currentKeys=Array.prototype.map.call(box.children,function(c){return c.dataset.key}).join("|");
+    var desiredKeys=list.map(function(t){return t.key}).join("|");
+    if(currentKeys!==desiredKeys)
+      list.forEach(function(t){box.appendChild(real.listEls[t.key])});
     var empty=$("radar-empty");
     empty.style.display=list.length?"none":"block";
     if(!list.length)empty.innerHTML=real.scanning
       ?"Varrendo o Bluetooth ao redor do carro… as tags que aparecerem entram aqui, com a força do sinal."
-      :"Nenhuma varredura ainda. Toque em <b>“Iniciar varredura real”</b> ao lado do carro e as tags Bluetooth por perto aparecem aqui.";
-    /* blips: anel = distância aproximada (RSSI), ângulo fixo só para separar os pontos */
-    var blips=$("real-blips");blips.innerHTML="";
+      :real.waitUntil
+        ?"Retomando a varredura em alguns segundos… as tags que aparecerem entram aqui."
+        :"Nenhuma varredura ainda. Toque em <b>“Iniciar varredura real”</b> ao lado do carro e as tags Bluetooth por perto aparecem aqui.";
+    /* blips: anel = distância aproximada (sinal suavizado), ângulo fixo só para separar os pontos */
+    var blips=$("real-blips");
+    Array.prototype.slice.call(blips.children).forEach(function(c){
+      if(!desired[c.dataset.key]||real.blipEls[c.dataset.key]!==c)c.remove();
+    });
+    Object.keys(real.blipEls).forEach(function(k){
+      if(!desired[k])delete real.blipEls[k];
+    });
     list.forEach(function(t){
-      var stale=now-t.lastSeen>15000;
+      var silence=now-t.lastSeen,gone=silence>=GONE_MS;
+      var d=real.blipEls[t.key];
+      if(!d){
+        d=document.createElement("div");
+        d.dataset.key=t.key;
+        d.innerHTML='<span class="bdot"></span><small></small>';
+        d._small=d.querySelector("small");
+        real.blipEls[t.key]=d;
+        blips.appendChild(d);
+      }
       var r=7+(1-pctOf(t.rssi)/100)*35; /* % do raio da tela */
       var rad=t.angle*Math.PI/180;
-      var d=document.createElement("div");
-      d.className="radar-blip show"+(t.key===sus||(t.separated&&t.type!=="apple"&&t.rssi>=-70)?" hot":"")+(stale?" stale":"");
+      var blipColor=zoneColorOf(t,now);
+      d.className="radar-blip show"+(t.key===sus||(t.separated&&t.type!=="apple"&&t.rssi>=-70)?" hot":"")+(gone?" stale":"")+(blipColor?" "+blipColor:"");
       d.style.left=(50+Math.cos(rad)*r)+"%";
       d.style.top=(50+Math.sin(rad)*r)+"%";
-      d.innerHTML='<span class="bdot"></span><small>'+escR(SHORT_LABEL[t.type]||"Tag")+"</small>";
-      blips.appendChild(d);
+      d.style.opacity=String(Math.max(0.25,fadeOf(silence)));
+      d._small.textContent=SHORT_LABEL[t.type]||"Tag";
     });
-    renderRealSignal();
+    renderRealSignal(now);
   }
 
-  function renderRealSignal(){
+  function renderRealSignal(now){
+    now=now||Date.now();
     var box=$("signal-box"),bars=$("signal-bars").children;
+    $("hunt-controls").hidden=false; /* controles do alerta só no modo real */
     var t=real.selected?real.tags[real.selected]:null;
     if(!t){
+      box.style.setProperty("--sig-fade","1");
       $("signal-label").textContent="Sinal da tag";
       $("signal-pct").textContent="—";$("signal-dist").textContent="";
       for(var i=0;i<bars.length;i++)bars[i].className="";
       box.className="signal-box";
+      $("signal-trend").hidden=true;
       $("signal-heat").innerHTML="Nenhuma tag selecionada<small>Depois que a varredura achar tags, toque numa da lista para caçar.</small>";
       beepBtn.hidden=true;removedBtn.hidden=true;
       return;
     }
-    var now=Date.now(),pct=pctOf(t.rssi),stale=now-t.lastSeen>15000;
+    t.rssi=smoothedOf(t,now);
+    pushSmoothHist(t,now,t.rssi);
+    var silence=now-t.lastSeen,gone=silence>=GONE_MS,pct=pctOf(t.rssi);
+    box.style.setProperty("--sig-fade",String(fadeOf(silence)));
     $("signal-label").textContent="Sinal · "+t.label;
     $("signal-pct").textContent=pct+"%";
     $("signal-dist").textContent=Math.round(t.rssi)+" dBm · "+coarseDist(t.rssi);
     var on=Math.round(pct/10);
     for(var j=0;j<bars.length;j++)bars[j].className=j<on?"on":"";
-    box.className="signal-box"+(pct>=90?" lv-max":pct>=65?" lv-high":pct>=40?" lv-mid":"");
-    /* tendência quente/frio: RSSI suavizado agora x ~5s atrás */
-    var past=null;
-    for(var k=t.history.length-1;k>=0;k--){if(now-t.history[k].t>=4000){past=t.history[k].r;break}}
-    var trend="";
-    if(past!==null&&t.rssi-past>=3)trend="Esquentando — você está chegando. ";
-    else if(past!==null&&past-t.rssi>=3)trend="Esfriando — você se afastou. ";
-    var heat=stale?"Sinal sumiu "+agoText(now-t.lastSeen):zoneOf(t.rssi)+(t.rssi>-55?" — você está encostado nela":"");
-    $("signal-heat").innerHTML=escR(heat)+"<small>"+escR(trend+
-      "Pico da sessão: "+Math.round(t.peak)+" dBm · vista "+agoText(now-t.lastSeen)+
+    var meterColor=zoneColorOf(t,now);
+    box.className="signal-box"+(pct>=90?" lv-max":pct>=65?" lv-high":pct>=40?" lv-mid":"")
+      +(meterColor?" "+meterColor:"");
+    /* tendência clara: seta + rótulo, atualizada a cada renderização */
+    var trendEl=$("signal-trend");
+    if(gone){
+      trendEl.hidden=true;
+    }else{
+      var trend=trendOf(t,now,t.rssi);
+      trendEl.hidden=false;
+      trendEl.className="signal-trend"+(trend.cls?" "+trend.cls:"");
+      trendEl.textContent=trend.label;
+    }
+    var heat=gone?"Sinal sumiu há "+Math.floor(silence/1000)+"s"
+      :zoneOf(t.rssi)+(t.rssi>-50?" — você está encostado nela":"");
+    $("signal-heat").innerHTML=escR(heat)+"<small>"+escR(
+      "Pico da sessão: "+Math.round(t.peak)+" dBm · "+silenceText(silence)+
       ". Ande devagar ao redor do carro olhando o sinal.")+"</small>";
     if(BEEPABLE[t.type]){
       beepBtn.hidden=false;beepBtn.disabled=real.busy;
@@ -5827,16 +6040,124 @@ restoreConsult();
   }
 
   function selectReal(key){
+    /* tocar de novo na tag selecionada desseleciona e para o alerta */
+    if(real.selected===key){
+      real.selected=null;
+      stopPulses();
+      if(real.stateKind==="nobeep")hideRealState();
+      setStatus("Nenhuma tag selecionada","Toque numa tag da lista para caçar pelo sinal.");
+      renderReal();
+      return;
+    }
     real.selected=key;
+    stopPulses(); /* troca de alvo: o alerta recomeça mirando a nova tag */
     var t=real.tags[key];
     if(t)setStatus("Caçando: "+t.label,"Ande ao redor do carro com o celular na mão, devagar, olhando o sinal. Esquentou, chegou; esfriou, volte.");
     if(t&&!BEEPABLE[t.type]&&t.type!=="unknown"&&t.type!=="apple")showNoBeep(t);
     else if(real.stateKind==="nobeep")hideRealState();
+    ensureTick();
     renderReal();
+    ensurePulses();
+  }
+
+  /* ---------- alerta de proximidade (tipo contador Geiger) ----------
+     Durante a caçada, pulsos de vibração (e bip, se o som estiver
+     ligado) aceleram conforme o sinal suavizado fica mais forte:
+     dá para caçar sem olhar a tela. */
+  function pulseTarget(){
+    /* sair da tela do radar para a varredura (alerta:screen), o que
+       também para os pulsos; página oculta para na hora aqui */
+    if(radarMode!=="real"||!real.scanning||document.hidden)return null;
+    if(!real.huntVibrate&&!real.huntSound)return null;
+    var t=real.selected?real.tags[real.selected]:null;
+    if(!t||real.removedKey===t.key)return null;
+    if(Date.now()-t.lastSeen>=GONE_MS)return null; /* sinal sumido: para */
+    return t;
+  }
+  function stopPulses(){
+    if(real.pulseTimer){clearTimeout(real.pulseTimer);real.pulseTimer=null}
+    if(navigator.vibrate)navigator.vibrate(0);
+  }
+  function huntBeep(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      var t0=audioCtx.currentTime;
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=1568;
+      g.gain.setValueAtTime(0.0001,t0);
+      g.gain.exponentialRampToValueAtTime(0.08,t0+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+0.06);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(t0);o.stop(t0+0.08);
+    }catch(e){}
+  }
+  function firePulse(){
+    real.pulseTimer=null;
+    var t=pulseTarget();
+    if(!t)return; /* condição caiu: pulsos param na hora */
+    if(real.huntVibrate&&navigator.vibrate)navigator.vibrate(40);
+    if(real.huntSound)huntBeep();
+    var now=Date.now();
+    real.pulseTimer=setTimeout(firePulse,pulseIntervalOf(smoothedOf(t,now)));
+  }
+  function ensurePulses(){
+    if(pulseTarget()){
+      if(!real.pulseTimer)real.pulseTimer=setTimeout(firePulse,0);
+    }else stopPulses();
+  }
+  function renderHuntControls(){
+    var v=$("hunt-vibrate"),s=$("hunt-sound");
+    v.setAttribute("aria-pressed",real.huntVibrate?"true":"false");
+    v.textContent="Vibrar ao caçar: "+(real.huntVibrate?"ligado":"desligado");
+    s.setAttribute("aria-pressed",real.huntSound?"true":"false");
+    s.textContent="Som ao caçar: "+(real.huntSound?"ligado":"desligado");
+  }
+  $("hunt-vibrate").addEventListener("click",function(){
+    real.huntVibrate=!real.huntVibrate;
+    renderHuntControls();
+    if(real.huntVibrate&&navigator.vibrate)navigator.vibrate(40);
+    ensurePulses();
+  });
+  $("hunt-sound").addEventListener("click",function(){
+    real.huntSound=!real.huntSound;
+    renderHuntControls();
+    /* ligar pelo toque libera o áudio do navegador */
+    if(real.huntSound)huntBeep();
+    ensurePulses();
+  });
+  renderHuntControls();
+
+  /* ---------- ritmo constante da tela (4x por segundo) ----------
+     Medidor, tendência, "último sinal há Xs" e lista atualizam a
+     partir dos dados enquanto varre ou há tag selecionada com sinal
+     recente; fora disso, o relógio para sozinho. */
+  function tickNeeded(){
+    if(radarMode!=="real")return false;
+    if(real.scanning||real.waitUntil)return true;
+    var t=real.selected?real.tags[real.selected]:null;
+    return !!(t&&Date.now()-t.lastSeen<GONE_MS+5000);
+  }
+  function ensureTick(){
+    if(real.tick||!tickNeeded())return;
+    real.tick=setInterval(realTick,250);
+  }
+  function realTick(){
+    if(radarMode!=="real"){if(real.tick){clearInterval(real.tick);real.tick=null}return}
+    var now=Date.now();
+    if(real.scanning&&!real.lastEventAt&&now-real.startedAt>20000&&!real.checklist)showChecklist();
+    /* retirada: anúncios parados por 20s+ confirmam que sumiu do radar */
+    if(real.scanning&&real.removedKey&&!real.removedConfirmed){
+      var t=real.tags[real.removedKey];
+      if(t&&now-t.lastSeen>=20000)confirmRemoved(t);
+    }
+    renderReal();
+    ensurePulses();
+    if(!tickNeeded()&&real.tick){clearInterval(real.tick);real.tick=null}
   }
 
   /* caixa de orientação/estado do modo real */
-  var REAL_STATE_SCROLL={flag:1,unsupported:1,insecure:1,denied:1,adapter:1,error:1};
+  var REAL_STATE_SCROLL={flag:1,unsupported:1,insecure:1,denied:1,adapter:1,error:1,resume:1};
   /* A caixa amarela nasce abaixo da dobra no celular: rola até ela
      para a pessoa ver o aviso e o passo a passo sem procurar. */
   function scrollToRealGuide(){
@@ -5854,9 +6175,13 @@ restoreConsult();
   function showRealState(kind,html){
     real.stateKind=kind;
     var s=$("real-state");s.innerHTML=html;s.hidden=false;
+    updateActivationCard(); /* caixa aberta: cartão principal sai de cena */
     if(REAL_STATE_SCROLL[kind])scrollToRealGuide();
   }
-  function hideRealState(){real.stateKind=null;$("real-state").hidden=true;$("real-state").innerHTML=""}
+  function hideRealState(){
+    real.stateKind=null;$("real-state").hidden=true;$("real-state").innerHTML="";
+    updateActivationCard();
+  }
   function stateBtn(id,label,cls){
     return '<button class="btn '+(cls||"btn-brand")+'" id="'+id+'" type="button">'+label+"</button>";
   }
@@ -6053,7 +6378,8 @@ restoreConsult();
       items+=diagItem("warn","!","Última tentativa",lastText);
     }
     var fail=diagFailure();
-    if(real.retryTimer)summary="A tentativa foi recusada — tentando de novo automaticamente…";
+    if(real.waitUntil)summary="O Android limita inícios seguidos de varredura — retomando em alguns segundos…";
+    else if(real.retryTimer)summary="A tentativa foi recusada — tentando de novo automaticamente…";
     else if(fail)summary="Falta resolver o item marcado em vermelho antes de varrer — o passo para resolver está logo abaixo dele.";
     else if(diag.lastError)summary="A última tentativa foi recusada — siga o passo a passo aqui embaixo para liberar.";
     else if(cap==="ok"&&diag.avail===true&&(diag.perm==="granted"||diag.perm==="prompt"))
@@ -6103,6 +6429,106 @@ restoreConsult();
     });
   }
 
+  /* ---------- ativação rápida em 2 toques ----------
+     No aparelho real, o pedido de permissão da varredura nunca apareceu
+     sozinho, mas o seletor de dispositivos abriu na hora — e depois
+     dessa interação a varredura destravou. Enquanto nunca houve uma
+     varredura bem-sucedida neste aparelho, o cartão "Ativar o radar"
+     encurta o caminho: 1) mostrar o Bluetooth do navegador (abrir o
+     seletor e cancelar), 2) começar a varredura. Sucesso fica gravado
+     no navegador e o cartão some nas próximas visitas; se uma
+     varredura futura recusar por permissão, o cartão volta como
+     caminho principal dentro da caixa de recusa. */
+  var ACTIVATION_KEY="alerta-total-radar-varredura-ok";
+  var activation={needed:true,forced:false,step1Done:false,msg:null,msgKind:null};
+  try{activation.needed=localStorage.getItem(ACTIVATION_KEY)!=="1"}catch(e){}
+  function markScanSuccess(){
+    try{localStorage.setItem(ACTIVATION_KEY,"1")}catch(e){}
+    activation.needed=false;activation.forced=false;
+    activation.step1Done=false;activation.msg=null;
+    updateActivationCard();
+  }
+  function activationFlowHtml(prefix){
+    return '<b class="activation-title">Ativar o radar</b>'+
+      "<p>Dois toques para liberar a varredura neste aparelho:</p>"+
+      '<div class="activation-step" id="'+prefix+'-step1">'+
+        '<button class="btn btn-brand" id="'+prefix+'-btn-step1" type="button">1 · Mostrar o Bluetooth do navegador</button>'+
+        "<p>Vai abrir a lista de dispositivos do Chrome. Toque em <b>Cancelar</b> — não precisa escolher nada.</p>"+
+      "</div>"+
+      '<div class="activation-step activation-step2" id="'+prefix+'-step2" hidden>'+
+        '<p class="activation-done">✓ Passo 1 feito — o navegador já reconhece o Bluetooth.</p>'+
+        '<button class="btn btn-accent" id="'+prefix+'-btn-step2" type="button">2 · Começar a varredura</button>'+
+        "<p>Se o navegador pedir permissão, toque em <b>Permitir</b>.</p>"+
+      "</div>"+
+      '<p class="activation-msg" id="'+prefix+'-msg" role="status" aria-live="polite" hidden></p>';
+  }
+  function updateActivationUi(){
+    ["act","rs-act"].forEach(function(prefix){
+      var step1=$(prefix+"-step1"),btn1=$(prefix+"-btn-step1"),
+          step2=$(prefix+"-step2"),msg=$(prefix+"-msg");
+      if(!step1||!btn1)return;
+      step1.classList.toggle("done",activation.step1Done);
+      btn1.disabled=activation.step1Done||diag.btTesting;
+      btn1.textContent=activation.step1Done
+        ?"1 · Bluetooth do navegador mostrado ✓"
+        :diag.btTesting?"Abrindo a lista de dispositivos…"
+        :"1 · Mostrar o Bluetooth do navegador";
+      if(step2)step2.hidden=!activation.step1Done;
+      if(msg){
+        msg.hidden=!activation.msg;
+        if(activation.msg){
+          msg.className="activation-msg "+(activation.msgKind||"warn");
+          msg.textContent=activation.msg;
+        }
+      }
+    });
+  }
+  function activationCardVisible(){
+    return radarMode==="real"&&(activation.needed||activation.forced)&&
+      capability()==="ok"&&!real.scanning&&!real.starting&&!real.waitUntil&&
+      !real.busy&&!real.stateKind;
+  }
+  function updateActivationCard(){
+    var card=$("activation-card");
+    if(card)card.hidden=!activationCardVisible();
+    /* com o cartão ativo, ele é o caminho principal: o botão normal
+       de iniciar fica oculto até a primeira varredura dar certo */
+    scanBtn.hidden=activationCardVisible();
+    updateActivationUi();
+  }
+  function wireActivation(prefix){
+    var btn1=$(prefix+"-btn-step1"),btn2=$(prefix+"-btn-step2");
+    if(btn1)btn1.addEventListener("click",function(){
+      if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.busy||real.waitUntil)return;
+      /* chamada síncrona no toque, sem espera no meio */
+      requestBluetoothSelector(function(kind){
+        if(kind==="opened"){
+          activation.step1Done=true;activation.msg=null;
+        }else if(kind==="denied"){
+          activation.msgKind="bad";
+          activation.msg="A permissão foi negada. Toque no passo 1 de novo e aceite o que o navegador pedir. Se o pedido não aparecer, siga o passo a passo da tela para liberar o site.";
+        }else if(kind==="adapter"){
+          activation.msgKind="bad";
+          activation.msg="O Bluetooth está indisponível para o navegador. Confira se o Bluetooth e a Localização do celular estão ligados e toque no passo 1 de novo.";
+        }else{
+          activation.msgKind="warn";
+          activation.msg="Não consegui abrir a lista de dispositivos agora. Toque no passo 1 para tentar de novo.";
+        }
+        updateActivationUi();
+      },true);
+    });
+    if(btn2)btn2.addEventListener("click",function(){
+      if(real.stateKind)hideRealState(); /* saiu da caixa de recusa */
+      startRealScan({activation:true});
+    });
+  }
+  /* cartão principal montado uma vez; o da caixa de recusa é gerado
+     junto da caixa, com os mesmos passos */
+  (function(){
+    var card=$("activation-card");
+    if(card){card.innerHTML=activationFlowHtml("act");wireActivation("act")}
+  })();
+
   /* ---------- teste decisivo do Bluetooth do navegador ----------
      Separa problema de permissão/adaptador de problema específico da
      varredura contínua: abre o seletor de dispositivos do próprio
@@ -6124,68 +6550,102 @@ restoreConsult();
       btn.textContent=diag.btTesting?"Testando…":"Testar o Bluetooth do navegador";
     }
   }
-  function showBtTestResult(kind){
+  function showBtTestResult(kind,fromActivation){
     diag.btTest=kind;diag.btTesting=false;
     var r=$("bt-test-result");
     if(r){
       r.hidden=false;
       r.className="bt-test-result "+(kind==="opened"?"ok":kind==="other"?"warn":"bad");
-      r.textContent=BT_TEST_MESSAGES[kind];
+      r.textContent=(fromActivation&&kind==="opened")
+        ?"O seletor abriu — o Bluetooth do navegador funciona. Agora toque no passo 2 do cartão “Ativar o radar” para começar a varredura."
+        :BT_TEST_MESSAGES[kind];
     }
     renderDiagnostic(); /* registra o resultado como item do diagnóstico */
     refreshDiagnostic(); /* a permissão pode ter mudado com o teste */
   }
-  $("btn-bt-test").addEventListener("click",function(){
-    if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.busy||real.retryTimer)return;
-    /* chamada direta no toque, de forma síncrona e sem nenhuma espera
-       antes — espera no meio pode consumir a ativação do clique e o
-       Chrome recusa sem mostrar nada */
+  /* abre o seletor de dispositivos do navegador; usado pelo teste do
+     diagnóstico e pelo passo 1 da ativação rápida. A chamada é direta
+     no toque, de forma síncrona e sem nenhuma espera antes — espera
+     no meio pode consumir a ativação do clique e o Chrome recusa sem
+     mostrar nada. Abrir e cancelar (ou escolher algo) é sucesso. */
+  function requestBluetoothSelector(done,fromActivation){
     var attempt;
     try{attempt=navigator.bluetooth.requestDevice({acceptAllDevices:true})}
     catch(err){attempt=Promise.reject(err)}
-    diag.btTesting=true;updateBtTest();
+    diag.btTesting=true;updateBtTest();updateActivationUi();
+    function finish(kind){
+      if(kind==="opened")activation.step1Done=true; /* seletor abriu: passo 1 feito */
+      showBtTestResult(kind,fromActivation);
+      if(done)done(kind);
+      updateActivationUi();
+    }
     attempt.then(function(){
       /* escolheu um dispositivo: o seletor abriu. Não conecta nele. */
-      showBtTestResult("opened");
+      finish("opened");
     },function(err){
       /* detalhe técnico só no console; na tela, português simples */
-      if(window.console&&console.warn)console.warn("[radar] teste do Bluetooth do navegador:",err&&err.name,err&&err.message);
+      if(window.console&&console.warn)console.warn("[radar] seletor do Bluetooth do navegador:",err&&err.name,err&&err.message);
       var name=err&&err.name,msg=String((err&&err.message)||"");
       if(name==="AbortError"||(name==="NotFoundError"&&/cancel/i.test(msg)))
-        showBtTestResult("opened"); /* fechou o seletor sem escolher: ele abriu */
+        finish("opened"); /* fechou o seletor sem escolher: ele abriu */
       else if(name==="NotAllowedError")
-        showBtTestResult("denied");
+        finish("denied");
       else if(name==="NotFoundError"||/adapter|unavailable|not available/i.test(msg))
-        showBtTestResult("adapter");
+        finish("adapter");
       else
-        showBtTestResult("other");
+        finish("other");
     });
+  }
+  $("btn-bt-test").addEventListener("click",function(){
+    if(radarMode!=="real"||diag.btTesting||real.scanning||real.starting||real.busy||real.retryTimer)return;
+    requestBluetoothSelector(null,false);
   });
 
+  function waitCountdownText(){
+    var secs=Math.max(0,Math.ceil((real.waitUntil-Date.now())/1000));
+    return "Retomando em "+secs+"s…";
+  }
   function setScanBtnReal(){
-    scanBtn.disabled=false;
-    scanBtn.textContent=real.scanning?"Parar varredura":"Iniciar varredura real (Bluetooth)";
     panel.classList.toggle("scanning",real.scanning);
-    updateBtTest();
+    if(real.waitUntil){ /* espera do limite do Android: botão mostra a contagem */
+      scanBtn.disabled=false;
+      scanBtn.textContent=waitCountdownText();
+      updateBtTest();updateActivationCard();
+      return;
+    }
+    scanBtn.disabled=false;
+    scanBtn.textContent=real.scanning?"Parar varredura"
+      :real.stateKind==="resume"?"Retomar a varredura"
+      :"Iniciar varredura real (Bluetooth)";
+    updateBtTest();updateActivationCard();
   }
   function stopRealScan(silent){
     real.gen++;real.starting=false;
-    /* cancela a nova tentativa automática que estiver aguardando */
+    stopPulses();
+    real.resumePending=false; /* parar/sair/trocar de modo cancela a retomada */
+    /* cancela a nova tentativa automática ou a espera que estiver aguardando */
     var wasRetrying=!!real.retryTimer;
-    if(real.retryTimer){clearTimeout(real.retryTimer);real.retryTimer=null}
+    if(real.retryTimer){clearTimeout(real.retryTimer);clearInterval(real.retryTimer);real.retryTimer=null}
+    real.waitUntil=0;real.waitCheck=null;
     if(real.retryResolve){var resolveRetry=real.retryResolve;real.retryResolve=null;resolveRetry(false)}
     if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
-    if(real.stateKind==="filtered")hideRealState(); /* aviso do modo de tags conhecidas só vale varrendo */
+    /* avisos que só valem varrendo/aguardando somem ao parar */
+    if(real.stateKind==="filtered"||real.stateKind==="wait"||real.stateKind==="resume")hideRealState();
     var was=real.scanning||wasRetrying;real.scanning=false;real.checklist=false;
     updatePermissionNotice();renderDiagnostic();renderCounter(); /* último valor fica visível */
     if(real.tick){clearInterval(real.tick);real.tick=null}
-    if(radarMode==="real"){setScanBtnReal();renderReal()}
+    if(radarMode==="real"){setScanBtnReal();renderReal();ensureTick()}
     if(was&&!silent&&radarMode==="real")
       setStatus("Varredura parada","As tags achadas continuam na lista. Toque em iniciar para varrer de novo.");
   }
   function toggleRealScan(){
-    /* varrendo, ou aguardando a nova tentativa automática: o toque para */
+    /* varrendo, aguardando nova tentativa ou na espera do Android: o toque para */
     if(real.scanning||real.retryTimer){stopRealScan();return}
+    if(real.stateKind==="resume"){ /* retomar preserva a caçada */
+      hideRealState();
+      startRealScan({keepState:true,resume:true});
+      return;
+    }
     startRealScan();
   }
 
@@ -6196,11 +6656,18 @@ restoreConsult();
   function conferBeforeScan(){
     scanBtn.disabled=true;scanBtn.textContent="Conferindo antes de varrer…";
     return refreshDiagnostic().then(function(){
-      setScanBtnReal();renderDiagnostic();
       var f=diagFailure();
+      /* permissão negada conhecida: o cartão de ativação rápida volta
+         como caminho principal, em vez de só o passo a passo longo */
+      if(f==="permissao")activation.forced=true;
+      setScanBtnReal();renderDiagnostic();
       if(f==="permissao"){
-        setStatus("Permissão do Bluetooth negada","Siga o passo a passo do diagnóstico para liberar o site e toque em iniciar de novo.");
-        scrollToDiagnostic();
+        setStatus("Permissão do Bluetooth negada","Use o cartão “Ativar o radar” aqui em cima: dois toques para liberar a varredura de novo neste aparelho.");
+        var card=$("activation-card");
+        if(card&&!card.hidden){
+          var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          setTimeout(function(){card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},90);
+        }else scrollToDiagnostic();
       }else if(f==="bluetooth"){
         setStatus("Bluetooth indisponível para o navegador","Veja o diagnóstico: confira Bluetooth e Localização e, se já estiverem ligados, aguarde alguns minutos antes de tentar uma única vez.");
         scrollToDiagnostic();
@@ -6211,7 +6678,81 @@ restoreConsult();
     });
   }
 
-  function startRealScan(keepState){
+  /* Retomada recusada sem toque (o navegador exige um toque para
+     liberar): estado em português com botão de um toque, preservando
+     tags, seleção, medidor e contadores — nada de caixa genérica. */
+  function showResumeState(){
+    showRealState("resume",
+      "<h3>A varredura pausou</h3>"+
+      "<p>Você saiu da página e o navegador pausou a varredura. Toque para retomar de onde parou — as tags achadas, o medidor e os contadores continuam aqui.</p>"+
+      '<div class="state-actions">'+stateBtn("rs-resume","Retomar a varredura","btn-accent")+
+      stateBtn("rs-demo-resume","Usar a Demonstração","btn-ghost")+"</div>");
+    wireStateBtn("rs-resume",function(){
+      hideRealState();
+      startRealScan({keepState:true,resume:true});
+    });
+    wireStateBtn("rs-demo-resume",function(){setRadarMode("demo")});
+    setStatus("Varredura pausada","Toque em “Retomar a varredura” para continuar a caçada de onde parou.");
+    setScanBtnReal();
+  }
+
+  /* ---------- limite de inícios do Android ----------
+     O Android limita inícios seguidos de varredura. Se a sequência de
+     tentativas falhar por indisponibilidade com inícios demais na
+     janela de 30s (4 ou mais) ou logo depois de uma interrupção por
+     troca de aplicativo, espera o restante da janela com contagem
+     regressiva e tenta de novo sozinho — um único ciclo por ação. */
+  function recentStartTimes(now){
+    return real.startTimes.filter(function(t){return now-t<30000});
+  }
+  function waitNeeded(now){
+    if(recentStartTimes(now).length>=4)return true;
+    return !!(real.interruptedAt&&now-real.interruptedAt<30000);
+  }
+  function waitThenRetry(gen,opts){
+    var now=Date.now(),recent=recentStartTimes(now);
+    var oldest=recent.length?recent[0]:now;
+    var waitMs=Math.max(3000,Math.min(30000,oldest+30000-now));
+    real.scanning=false;real.scan=null;
+    real.waitUntil=now+waitMs;
+    showRealState("wait",
+      "<h3>Retomando em alguns segundos…</h3>"+
+      "<p>O Android limita inícios seguidos de varredura — retomando em alguns segundos…</p>"+
+      '<p><b id="rs-wait-count">'+waitCountdownText()+"</b> Toque no botão abaixo para parar de tentar.</p>");
+    setStatus("Retomando em alguns segundos…",
+      "O Android limita inícios seguidos de varredura — retomando em alguns segundos…");
+    updatePermissionNotice();renderDiagnostic();setScanBtnReal();ensureTick();
+    return new Promise(function(resolve){
+      real.retryResolve=resolve;
+      real.waitCheck=function(){
+        if(gen!==real.gen||radarMode!=="real"){
+          if(real.retryTimer){clearInterval(real.retryTimer);real.retryTimer=null}
+          real.waitUntil=0;real.waitCheck=null;real.retryResolve=null;
+          resolve(false);return;
+        }
+        if(Date.now()>=real.waitUntil){
+          if(real.retryTimer){clearInterval(real.retryTimer);real.retryTimer=null}
+          real.waitUntil=0;real.waitCheck=null;real.retryResolve=null;
+          if(real.stateKind==="wait")hideRealState();
+          scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
+          var retryOpts={keepState:opts.keepState,resume:opts.resume,auto:opts.auto,waited:true};
+          resolve(attemptRealScan(gen,0,retryOpts));
+          return;
+        }
+        scanBtn.textContent=waitCountdownText();
+        var count=$("rs-wait-count");
+        if(count)count.textContent=waitCountdownText();
+      };
+      real.retryTimer=setInterval(real.waitCheck,250);
+    });
+  }
+
+  function scanOptsOf(arg){
+    if(arg===true)return {keepState:true};
+    return arg||{};
+  }
+  function startRealScan(arg){
+    var opts=scanOptsOf(arg);
     /* trava contra chamada dupla: abertura em voo não empilha outra */
     if(radarMode!=="real"||real.scanning||real.starting||real.busy)return Promise.resolve(false);
     var cap=capability();
@@ -6225,23 +6766,33 @@ restoreConsult();
     }
     if(cap==="unsupported"){showUnsupported();return Promise.resolve(false)}
     if(cap==="noflag"){showFlagGuide();return Promise.resolve(false)}
-    /* bloqueio já conhecido pelo diagnóstico: não tenta às cegas */
-    if(diag.perm==="denied"||diag.avail===false)return conferBeforeScan();
-    if(!keepState)hideRealState();
+    /* bloqueio já conhecido pelo diagnóstico: não tenta às cegas.
+       Na retomada, tenta mesmo assim: o diagnóstico pode estar velho
+       (a pessoa voltou das configurações) e a recusa real decide. */
+    if(!opts.resume&&!opts.auto&&!opts.activation&&(diag.perm==="denied"||diag.avail===false))return conferBeforeScan();
+    if(!opts.keepState)hideRealState();
     /* encerra qualquer varredura anterior antes de começar outra */
     if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
     var gen=++real.gen;real.starting=true;
-    updatePermissionNotice();updateBtTest();
+    updatePermissionNotice();updateBtTest();updateActivationCard();
     scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
     /* Chamada direta no gesto do usuário: attemptRealScan dispara a
        varredura de forma síncrona, ainda dentro do toque — nenhuma
        espera entre o toque e o início. As conferências rodam antes
        (diagnóstico guardado) ou depois, nunca no meio: espera no meio
        pode consumir a ativação do clique e o Chrome recusa sem
-       mostrar o pedido de permissão. */
-    return attemptRealScan(gen,0).then(function(ok){
+       mostrar o pedido de permissão. Na retomada automática não há
+       toque: se o navegador recusar por isso, cai no botão
+       “Retomar a varredura”, sem caixa genérica de erro. */
+    return attemptRealScan(gen,0,opts).then(function(ok){
       if(gen===real.gen)real.starting=false;
       updatePermissionNotice();renderDiagnostic();refreshDiagnostic();
+      /* a página sumiu no meio da abertura e voltou antes de ela
+         terminar recusada: retoma sozinho uma vez, sem exigir toque */
+      if(!ok&&real.resumePending&&!document.hidden&&radarMode==="real"&&!real.scanning&&!real.busy){
+        real.resumePending=false;
+        return startRealScan({keepState:true,auto:true,resume:true});
+      }
       return ok;
     });
   }
@@ -6253,9 +6804,15 @@ restoreConsult();
      1) se recusar por adaptador indisponível com Bluetooth disponível,
         a ampla de novo após cerca de 1 segundo;
      2) se recusar de novo pelo mesmo motivo, chamada com filtros
-        explícitos das tags conhecidas. */
-  function attemptRealScan(gen,stage){
-    var filtered=stage>=2,attempt;
+        explícitos das tags conhecidas.
+     Recusando tudo por indisponibilidade no limite do Android, entra
+     a espera com contagem e uma nova sequência (waitThenRetry). */
+  function attemptRealScan(gen,stage,opts){
+    opts=opts||{};
+    var filtered=stage>=2,attempt,now=Date.now();
+    /* guarda o instante de cada início para o limite do Android */
+    real.startTimes.push(now);
+    real.startTimes=real.startTimes.filter(function(t){return now-t<120000});
     try{
       attempt=navigator.bluetooth.requestLEScan(filtered
         ?{filters:[
@@ -6266,19 +6823,44 @@ restoreConsult();
     }catch(err){attempt=Promise.reject(err)}
     return attempt.then(function(scan){
       if(gen!==real.gen){try{scan.stop()}catch(e){}return false}
+      if(document.hidden){
+        /* ligou com a página fora de vista: o Chrome encerra a
+           varredura assim; marca para retomar ao voltar */
+        try{scan.stop()}catch(e){}
+        real.scan=null;real.scanning=false;
+        real.resumePending=true;
+        if(!real.interruptedAt)real.interruptedAt=Date.now();
+        return false;
+      }
       real.scan=scan;real.scanning=true;
+      markScanSuccess(); /* grava neste aparelho: cartão some nas próximas visitas */
+      real.resumePending=false;real.interruptedAt=0;
       diag.lastError=null;diag.lastCall=null; /* varredura ligada: limpa a última recusa */
-      real.startedAt=Date.now();real.lastEventAt=0;real.checklist=false;
-      /* contador bruto zera a cada início de varredura (inclui a
-         retomada depois do apito); ao parar, o último valor fica */
-      real.advCount=0;real.advDevices={};real.advSeen=true;renderCounter();
+      real.startedAt=Date.now();real.checklist=false;
+      if(opts.keepState){
+        /* continuação da mesma caçada: tags, seleção, medidor e
+           contadores ficam como estavam */
+        real.advSeen=true;
+      }else{
+        /* início manual a partir do parado zera os contadores, como antes */
+        real.lastEventAt=0;
+        real.advCount=0;real.advDevices={};real.advSeen=true;
+      }
+      renderCounter();
+      if(real.stateKind==="checklist"||real.stateKind==="wait"||real.stateKind==="resume")
+        hideRealState();
       updatePermissionNotice();
       setScanBtnReal();
-      setStatus("Varrendo o Bluetooth ao redor do carro…",
-        "Ande devagar ao redor do carro com o celular na mão. Tag separada do dono com sinal forte é a suspeita.");
-      if(real.tick)clearInterval(real.tick);
-      real.tick=setInterval(realTick,1000);
+      if(opts.keepState&&(real.selected||Object.keys(real.tags).length))
+        setStatus("Varredura retomada",
+          real.selected?"Continue a caçada: ande devagar ao redor do carro olhando o sinal."
+                       :"As tags achadas continuam na lista. Toque numa para caçar.");
+      else
+        setStatus("Varrendo o Bluetooth ao redor do carro…",
+          "Ande devagar ao redor do carro com o celular na mão. Tag separada do dono com sinal forte é a suspeita.");
+      ensureTick();
       renderReal();
+      ensurePulses();
       if(filtered)
         showRealState("filtered","<h3>Varredura em modo de tags conhecidas</h3>"+
           "<p>A varredura completa foi recusada, então liguei a de <b>tags conhecidas</b> (AirTag, SmartTag, Tile e tags Google/DULT). Depois, tente de novo a varredura completa para cobrir o resto dos dispositivos.</p>");
@@ -6291,6 +6873,14 @@ restoreConsult();
       diag.lastError=err&&err.name==="NotFoundError"?"adapter"
         :err&&err.name==="NotAllowedError"?"denied":"other";
       diag.lastCall=filtered?"filtros":"ampla";
+      if(document.hidden){
+        /* recusou fora de vista: não mostra erro para ninguém;
+           marca para retomar sozinho ao voltar à página */
+        real.scanning=false;real.scan=null;
+        real.resumePending=true;
+        if(!real.interruptedAt)real.interruptedAt=Date.now();
+        return false;
+      }
       /* Próxima tentativa automática (ampla de novo, depois a com
          filtros): adaptador indisponível com o Bluetooth disponível
          no diagnóstico guardado pode ser recusa passageira ou da
@@ -6308,17 +6898,40 @@ restoreConsult();
             real.retryTimer=null;real.retryResolve=null;
             if(gen!==real.gen||radarMode!=="real"){resolve(false);return}
             scanBtn.disabled=true;scanBtn.textContent="Ligando a varredura…";
-            resolve(attemptRealScan(gen,stage+1));
+            resolve(attemptRealScan(gen,stage+1,opts));
           },1000);
         });
       }
-      real.scanning=false;real.scan=null;updatePermissionNotice();setScanBtnReal();
+      /* limite do Android: espera com contagem e tenta de novo
+         sozinho antes de mostrar qualquer caixa de erro */
+      if(err&&err.name==="NotFoundError"&&!opts.waited&&waitNeeded(Date.now()))
+        return waitThenRetry(gen,opts);
+      real.scanning=false;real.scan=null;updatePermissionNotice();
+      /* retomada automática recusada por falta de toque/permissão:
+         botão “Retomar a varredura” em vez da caixa genérica */
+      if(opts.auto&&err&&err.name!=="NotFoundError"){
+        showResumeState();
+        return false;
+      }
+      /* a página sumiu no meio da abertura: a retomada automática
+         acontece ao fim desta chamada (startRealScan), sem erro na tela */
+      if(real.resumePending&&!opts.auto){
+        scanBtn.disabled=true;scanBtn.textContent="Retomando a varredura…";
+        return false;
+      }
+      setScanBtnReal();
       if(err&&err.name==="NotAllowedError"){
+        /* recusa por permissão: cartão de ativação rápida volta como
+           caminho principal, antes da lista longa de configurações */
+        activation.forced=true;
         showRealState("denied","<h3>Permissão do Bluetooth negada</h3>"+
-          "<p>Toque em <b>Tentar de novo</b> e, quando o navegador pedir, toque em <b>Permitir</b>. Se o pedido não aparecer, a permissão já foi negada antes — siga o passo a passo:</p>"+
+          "<p>Primeiro tente o caminho curto, em dois toques:</p>"+
+          '<div class="activation-card">'+activationFlowHtml("rs-act")+"</div>"+
+          "<p>Se ainda não for, siga o passo a passo completo:</p>"+
           scanRefusedStepsHtml()+
           '<div class="state-actions">'+stateBtn("rs-retry3","Tentar de novo","btn-accent")+
           stateBtn("rs-demo4","Usar a Demonstração","btn-ghost")+"</div>");
+        wireActivation("rs-act");updateActivationUi();
         wireStateBtn("rs-retry3",function(){hideRealState();startRealScan()});
         wireStateBtn("rs-demo4",function(){setRadarMode("demo")});
       }else if(err&&err.name==="NotFoundError"){
@@ -6328,14 +6941,18 @@ restoreConsult();
            Com o Bluetooth disponível no diagnóstico, a causa mais
            provável é a permissão do site negada antes: a redefinição
            vira o passo nº 1. */
+        if(diag.avail===true)activation.forced=true;
         showRealState("adapter","<h3>Não consegui ligar a varredura</h3>"+
           (diag.avail===true
-            ?scanRefusedResetFirstHtml()
+            ?"<p>Primeiro tente o caminho curto, em dois toques:</p>"+
+              '<div class="activation-card">'+activationFlowHtml("rs-act")+"</div>"+
+              scanRefusedResetFirstHtml()
             :"<p>O navegador recusou a varredura. Siga o passo a passo, na ordem:</p>"+
               scanRefusedStepsHtml()+
               "<p>Se Bluetooth, Localização e permissões já estiverem corretos, <b>aguarde alguns minutos sem tentar de novo</b> — o Android limita varreduras repetidas seguidas — e depois toque em <b>Tentar de novo</b> uma única vez. O diagnóstico aqui em cima mostra qual item está falhando.</p>")+
           '<div class="state-actions">'+stateBtn("rs-retry4","Tentar de novo","btn-accent")+
           stateBtn("rs-demo3","Usar a Demonstração","btn-ghost")+"</div>");
+        if(diag.avail===true){wireActivation("rs-act");updateActivationUi()}
         wireStateBtn("rs-retry4",function(){hideRealState();startRealScan()});
         wireStateBtn("rs-demo3",function(){setRadarMode("demo")});
       }else{
@@ -6348,18 +6965,6 @@ restoreConsult();
       }
       return false;
     });
-  }
-
-  function realTick(){
-    if(radarMode!=="real"||!real.scanning)return;
-    var now=Date.now();
-    if(!real.lastEventAt&&now-real.startedAt>20000&&!real.checklist)showChecklist();
-    /* retirada: anúncios parados por 20s+ confirmam que sumiu do radar */
-    if(real.removedKey&&!real.removedConfirmed){
-      var t=real.tags[real.removedKey];
-      if(t&&now-t.lastSeen>=20000)confirmRemoved(t);
-    }
-    renderReal();
   }
 
   /* ---------- apito real (só onde existe comando público de não-dono) ---------- */
@@ -6579,6 +7184,7 @@ restoreConsult();
     var t=real.selected?real.tags[real.selected]:null;
     if(!t)return;
     real.removedKey=t.key;real.removedConfirmed=false;
+    stopPulses(); /* arrancou: a caçada dessa tag acabou */
     showRealState("removed",
       "<h3>Você arrancou a tag</h3>"+
       "<p>Agora <b>"+escR(batteryTip(t))+"</b> e leve a tag longe do carro e de casa. "+
@@ -6626,7 +7232,7 @@ restoreConsult();
       setScanBtnReal();
       setStatus("Pronto para varrer de verdade",
         "Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.");
-      renderReal();
+      renderReal();ensureTick();
       /* mostra de cara o que falta, se faltar algo: guia de ativação
          quando falta o recurso; diagnóstico apontando o item falho
          nos demais casos, rolando até ele no celular */
@@ -6637,6 +7243,7 @@ restoreConsult();
       refreshDiagnostic(true);
     }else{
       $("real-blips").innerHTML="";
+      real.listEls={};real.blipEls={}; /* a Demonstração usa a mesma lista */
       beepBtn.hidden=false;
       resetScan();
       scanBtn.disabled=false;
@@ -6645,6 +7252,7 @@ restoreConsult();
       setStatus("Pronto para varrer","Fique ao lado do carro, com o Bluetooth do celular ligado, e toque em iniciar.");
       renderList();renderSignal();
     }
+    updateActivationCard(); /* cartão só no modo real, nunca na Demonstração */
   }
   $("radar-mode-real").addEventListener("click",function(){setRadarMode("real")});
   $("radar-mode-demo").addEventListener("click",function(){setRadarMode("demo")});
@@ -6661,12 +7269,54 @@ restoreConsult();
       diag.avail=!!e.value;renderDiagnostic();
     });
   }
-  /* voltou das configurações do celular/Chrome: reconfere sem rolar a tela */
+  /* ---------- retomada automática ao voltar à página ----------
+     O Chrome encerra a varredura quando a página sai de vista (trocar
+     de aplicativo para mandar um print, por exemplo). Registra que
+     estava varrendo e, ao voltar, reinicia sozinho preservando tags,
+     seleção, medidor e contadores — é a mesma caçada. */
+  function interruptScanForHidden(){
+    stopPulses(); /* página oculta: pulsos param na hora */
+    if(radarMode!=="real")return;
+    if(real.scanning){
+      real.resumePending=true;
+      if(!real.interruptedAt)real.interruptedAt=Date.now();
+      real.gen++; /* invalida qualquer abertura ainda em voo */
+      if(real.scan){try{real.scan.stop()}catch(e){}real.scan=null}
+      real.scanning=false;real.checklist=false;
+      if(real.tick){clearInterval(real.tick);real.tick=null}
+      panel.classList.remove("scanning");
+      setScanBtnReal();
+    }else if(real.starting){
+      /* abertura em voo: o resultado decide (sucesso/recusa fora de
+         vista marca a retomada; ver attemptRealScan) */
+      real.resumePending=true;
+      if(!real.interruptedAt)real.interruptedAt=Date.now();
+    }
+  }
+  function resumeScanIfPending(){
+    if(document.hidden||radarMode!=="real")return;
+    if(real.waitCheck)real.waitCheck(); /* espera vencida fora de vista retoma já */
+    if(!real.resumePending||real.scanning||real.starting||real.busy||real.retryTimer)return;
+    real.resumePending=false;
+    startRealScan({keepState:true,auto:true,resume:true});
+  }
   document.addEventListener("visibilitychange",function(){
-    if(!document.hidden&&radarMode==="real"&&!real.scanning)refreshDiagnostic();
+    if(document.hidden){interruptScanForHidden();return}
+    /* voltou à página: retoma a varredura se estava varrendo;
+       senão, voltou das configurações: reconfere sem rolar a tela */
+    resumeScanIfPending();
+    if(radarMode==="real"){
+      renderReal();ensureTick();ensurePulses();
+      if(!real.scanning&&!real.starting)refreshDiagnostic();
+    }
+  });
+  /* restauração da página (voltar do histórico/cache do navegador) */
+  window.addEventListener("pagehide",function(){interruptScanForHidden()});
+  window.addEventListener("pageshow",function(e){
+    if(e.persisted)resumeScanIfPending();
   });
   window.addEventListener("focus",function(){
-    if(radarMode==="real"&&!real.scanning)refreshDiagnostic();
+    if(radarMode==="real"&&!real.scanning&&!real.starting)refreshDiagnostic();
   });
 
   /* Entrou no radar com guia/erro do modo real aberto: rola até a
@@ -6676,6 +7326,8 @@ restoreConsult();
     var d=e.detail||{};
     if(d.view==="app"&&d.tab==="radar"){
       if(radarMode==="real"){
+        resumeScanIfPending();
+        renderReal();ensureTick();ensurePulses();
         var guideOpen=real.stateKind&&REAL_STATE_SCROLL[real.stateKind];
         refreshDiagnostic(!guideOpen);
         if(guideOpen)scrollToRealGuide();
