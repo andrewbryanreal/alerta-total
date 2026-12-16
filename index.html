@@ -1663,42 +1663,69 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 @media(max-width:560px){.painel-shortcuts button{font-size:13px;padding:14px 4px}}
 .cap-print{display:none}
 @media print{
-  @page{size:A4;margin:14mm}
+  @page{size:A4;margin:12mm}
   body>*{display:none!important}
-  #capivara-print{display:block!important;font-family:"Archivo",system-ui,sans-serif;color:#101828}
-  #capivara-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cap-p-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid #0b2a5b;padding-bottom:12px;margin-bottom:16px}
-  .cap-p-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:#0b2a5b}
-  .cap-p-logo .mark{width:38px;height:38px;border-radius:11px;background:#0b2a5b;display:grid;place-items:center}
-  .cap-p-logo small{display:block;font-size:10px;font-weight:700;color:#5b6b82;letter-spacing:.05em;text-transform:uppercase}
-  .cap-p-logo em{font-style:normal;color:#1d5bbf}
-  .cap-p-doc{text-align:right;font-size:12px;color:#5b6b82;line-height:1.5}
-  .cap-p-doc b{display:block;font-size:14px;color:#101828}
-  .cap-p-vehicle{display:flex;gap:16px;align-items:center;background:#eef4ff;border:1.5px solid #c9dcfa;border-radius:14px;padding:14px 16px;margin-bottom:14px}
-  .cap-p-plate{flex:none;background:#fff;border:2.5px solid #101828;border-radius:10px;overflow:hidden;text-align:center;min-width:128px}
-  .cap-p-plate .band{background:#123f82;color:#fff;font-size:10px;font-weight:900;letter-spacing:.14em;padding:3px 0}
-  .cap-p-plate .num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:22px;letter-spacing:.06em;padding:5px 10px 7px}
-  .cap-p-vehicle h1{font-size:19px;margin:0 0 3px}
-  .cap-p-vehicle p{margin:0;font-size:12.5px;color:#344054;line-height:1.5}
-  .cap-p-overall{border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:13.5px;line-height:1.55;border:1.5px solid #cfd9e8;background:#f7f9fc}
-  .cap-p-overall.ok{background:#ecfdf3;border-color:#a6e8c5}
-  .cap-p-overall.warn{background:#fffaeb;border-color:#fedf89}
-  .cap-p-overall.bad{background:#fef3f2;border-color:#f5c6c0}
-  .cap-p-overall b{font-size:15px}
-  .cap-p-section{border:1.5px solid #e2e8f2;border-left:7px solid #cfd9e8;border-radius:12px;padding:12px 15px;margin-bottom:10px;break-inside:avoid}
-  .cap-p-section.ok{border-left-color:#12b76a}
-  .cap-p-section.warn{border-left-color:#f5b301}
-  .cap-p-section.bad{border-left-color:#d92d20}
-  .cap-p-section.none{border-left-color:#c3d2e8}
-  .cap-p-section-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-  .cap-p-section-top h2{font-size:15px;margin:0;color:#0b2a5b}
-  .cap-p-seal{flex:none;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:900;border:1.5px solid #cfd9e8;background:#f2f4f7;color:#5b6b82}
-  .cap-p-seal.ok{background:#ecfdf3;color:#067647;border-color:#a6e8c5}
-  .cap-p-seal.warn{background:#fffaeb;color:#b54708;border-color:#fedf89}
-  .cap-p-seal.bad{background:#fef3f2;color:#b42318;border-color:#f5c6c0}
-  .cap-p-section p{margin:0;font-size:13px;line-height:1.55;font-weight:700}
-  .cap-p-section ul{margin:7px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#344054}
-  .cap-p-thermo{margin-top:9px}
+  #capivara-print{display:block!important;font-family:"Archivo",system-ui,-apple-system,sans-serif;color:#101828;background:linear-gradient(180deg,#f2f6fd 0%,#eaf1fb 100%);border-radius:22px;padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #capivara-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+  .cap-p-sim{background:#f5b301;color:#3a2a00;font-weight:900;text-align:center;letter-spacing:.09em;text-transform:uppercase;font-size:13px;padding:11px 14px;border:2px dashed #b54708;border-radius:13px;margin-bottom:14px;break-inside:avoid}
+  .cap-p-head{display:flex;justify-content:space-between;align-items:center;gap:18px;background:linear-gradient(120deg,#071d40 0%,#0b2a5b 55%,#123f82 100%);border-radius:18px;padding:20px 22px;margin-bottom:14px;color:#fff;box-shadow:0 16px 32px -20px rgba(7,29,64,.75);break-inside:avoid}
+  .cap-p-logo{display:flex;align-items:center;gap:13px;font-weight:900;font-size:27px;letter-spacing:-.02em;line-height:1.05;color:#fff}
+  .cap-p-logo .mark{flex:none;width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center}
+  .cap-p-logo em{font-style:normal;color:#f5b301}
+  .cap-p-logo small{display:block;font-size:10.5px;font-weight:800;color:#b9cbe6;letter-spacing:.15em;text-transform:uppercase;margin-top:4px}
+  .cap-p-doc{text-align:right;flex:none}
+  .cap-p-doc .cap-p-cap{font-size:16.5px;font-weight:900;color:#fff}
+  .cap-p-level{display:inline-block;background:#f5b301;color:#3a2a00;font-weight:900;border-radius:999px;padding:5px 14px;font-size:12.5px;margin:8px 0 7px;text-transform:uppercase;letter-spacing:.06em}
+  .cap-p-date{display:block;font-size:12px;color:#c9dcfa;font-weight:600}
+  .cap-p-vehicle{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#dfeafe 0%,#eef4ff 70%);border:1.5px solid #bcd2f5;border-radius:18px;padding:18px 20px;margin-bottom:14px;break-inside:avoid}
+  .cap-p-plate{flex:none;background:#fff;border:3px solid #101828;border-radius:12px;overflow:hidden;text-align:center;min-width:172px;box-shadow:0 10px 22px -14px rgba(16,24,40,.55)}
+  .cap-p-plate .band{display:block;background:linear-gradient(90deg,#123f82,#1d5bbf);color:#fff;font-size:11px;font-weight:900;letter-spacing:.24em;padding:5px 0 4px}
+  .cap-p-plate .num{display:block;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:30px;letter-spacing:.05em;padding:7px 14px 9px;color:#101828}
+  .cap-p-vehicle-info{flex:1;min-width:210px}
+  .cap-p-vehicle-info .cap-p-kicker{font-size:10.5px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#1d5bbf}
+  .cap-p-vehicle h1{font-size:24px;font-weight:900;letter-spacing:-.02em;color:#0b2a5b;margin:3px 0 4px;line-height:1.15}
+  .cap-p-vehicle p{margin:0;font-size:13.5px;color:#344054;line-height:1.5;font-weight:600}
+  .cap-p-fipe{margin-left:auto;background:linear-gradient(140deg,#0b2a5b,#123f82);color:#fff;border-radius:16px;padding:14px 18px;text-align:right;min-width:176px;box-shadow:0 14px 28px -18px rgba(11,42,91,.8)}
+  .cap-p-fipe .cap-p-fipe-label{display:block;font-size:10.5px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#f5b301}
+  .cap-p-fipe .cap-p-fipe-value{display:block;font-size:27px;font-weight:900;letter-spacing:-.02em;margin:2px 0 1px}
+  .cap-p-fipe .cap-p-fipe-ref{display:block;font-size:11.5px;color:#b9cbe6;font-weight:600}
+  .cap-p-overall{display:flex;gap:16px;align-items:center;border-radius:18px;padding:18px 20px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#344054,#5b6b82);box-shadow:0 16px 32px -20px rgba(16,24,40,.65);break-inside:avoid}
+  .cap-p-overall.ok{background:linear-gradient(120deg,#05603a 0%,#079455 58%,#12b76a 100%)}
+  .cap-p-overall.warn{background:linear-gradient(120deg,#f79009 0%,#f5b301 58%,#fdb022 100%);color:#3a2a00}
+  .cap-p-overall.bad{background:linear-gradient(120deg,#912018 0%,#d92d20 62%,#f04438 100%)}
+  .cap-p-overall-icon{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5)}
+  .cap-p-overall.warn .cap-p-overall-icon{background:rgba(255,255,255,.55);border-color:rgba(58,42,0,.28)}
+  .cap-p-overall-label{font-size:11px;letter-spacing:.15em;font-weight:900;text-transform:uppercase;opacity:.88}
+  .cap-p-overall-text{font-size:19.5px;font-weight:900;line-height:1.32;letter-spacing:-.01em;margin:2px 0 10px}
+  .cap-p-counts{display:flex;gap:8px;flex-wrap:wrap}
+  .cap-p-count{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800}
+  .cap-p-overall.warn .cap-p-count{background:rgba(58,42,0,.1);border-color:rgba(58,42,0,.3)}
+  .cap-p-section{background:#fff;border:1.5px solid #dbe5f3;border-top:8px solid #98a5ba;border-radius:16px;padding:16px 18px 15px;margin-bottom:12px;break-inside:avoid;box-shadow:0 12px 26px -20px rgba(11,42,91,.5)}
+  .cap-p-section.ok{border-top-color:#12b76a}
+  .cap-p-section.warn{border-top-color:#f5b301}
+  .cap-p-section.bad{border-top-color:#d92d20}
+  .cap-p-section.none{border-top-color:#98a5ba}
+  .cap-p-section-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .cap-p-section-title{display:flex;align-items:center;gap:12px;min-width:0}
+  .cap-p-section-icon{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#eef4ff;border:1.5px solid #c9dcfa}
+  .cap-p-section.ok .cap-p-section-icon{background:#ecfdf3;border-color:#a6e8c5}
+  .cap-p-section.warn .cap-p-section-icon{background:#fffaeb;border-color:#fedf89}
+  .cap-p-section.bad .cap-p-section-icon{background:#fef3f2;border-color:#f5c6c0}
+  .cap-p-section-top h2{font-size:17.5px;font-weight:900;letter-spacing:-.01em;margin:0;color:#0b2a5b;line-height:1.2}
+  .cap-p-seal{flex:none;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:900;border:1.5px solid #cfd9e8;background:#f2f4f7;color:#5b6b82}
+  .cap-p-seal.ok{background:#d3f8df;color:#05603a;border-color:#75e0a7}
+  .cap-p-seal.warn{background:#fef0c7;color:#93370d;border-color:#fec84b}
+  .cap-p-seal.bad{background:#fee4e2;color:#912018;border-color:#fda29b}
+  .cap-p-main{margin:12px 0 0;font-size:15.5px;line-height:1.45;font-weight:800;color:#101828}
+  .cap-p-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;border:1.5px solid #e2e8f2;border-radius:13px;overflow:hidden}
+  .cap-p-table td{padding:9px 13px;font-size:13.5px;line-height:1.5;vertical-align:top;border-bottom:1px solid #e8eef6}
+  .cap-p-table tr:last-child td{border-bottom:0}
+  .cap-p-table tr:nth-child(even) td{background:#f7faff}
+  .cap-p-table td.cap-p-k{width:34%;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#5b6b82;padding-top:11px}
+  .cap-p-table td.cap-p-v{font-weight:600;color:#101828}
+  .cap-p-table td.cap-p-full{font-weight:600;color:#344054}
+  .cap-p-money{color:#0b2a5b;font-weight:900;font-size:15px;white-space:nowrap}
+  .cap-p-thermo{margin-top:11px}
   .cap-p-thermo-track{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
   .cap-p-thermo-track span{height:11px;border-radius:999px;background:#e3eaf4}
   .cap-p-thermo-track span.on.lv0{background:#12b76a}
@@ -1709,11 +1736,21 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .cap-p-thermo-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:5px}
   .cap-p-thermo-labels span{font-size:9.5px;font-weight:700;color:#98a5ba;text-align:center;line-height:1.3}
   .cap-p-thermo-labels span.cur{color:#101828;font-weight:900}
-  .cap-p-process{border:1px solid #e2e8f2;border-radius:10px;padding:10px 13px;margin-top:9px;font-size:12.5px;line-height:1.6;break-inside:avoid}
+  .cap-p-process{border:1.5px solid #e2e8f2;border-radius:12px;padding:11px 14px;margin-top:10px;font-size:12.5px;line-height:1.6;break-inside:avoid;background:#fbfcfe}
   .cap-p-process b{font-size:13px}
-  .cap-p-foot{margin-top:16px;border-top:2px solid #e2e8f2;padding-top:11px;font-size:11px;line-height:1.6;color:#5b6b82}
-  .cap-p-foot p{margin:0 0 6px}
-  .cap-p-foot .cap-p-company{font-weight:800;color:#0b2a5b}
+  .cap-p-foot{margin-top:18px}
+  .cap-p-trust{background:linear-gradient(120deg,#071d40,#0b2a5b 60%,#123f82);border-radius:16px;padding:17px 19px;color:#dbe7fa;font-size:14px;line-height:1.62;break-inside:avoid}
+  .cap-p-trust b{color:#f5b301}
+  .cap-p-trust .cap-p-trust-strong{color:#fff;font-weight:900}
+  .cap-p-invite{background:linear-gradient(120deg,#fdb022,#f5b301);border-radius:16px;padding:17px 19px;margin-top:12px;color:#3a2a00;break-inside:avoid;box-shadow:0 14px 28px -20px rgba(181,71,8,.7)}
+  .cap-p-invite h3{margin:0 0 4px;font-size:18.5px;font-weight:900;letter-spacing:-.01em;color:#0b2a5b}
+  .cap-p-invite p{margin:0;font-size:14px;line-height:1.55;font-weight:700}
+  .cap-p-invite .cap-p-invite-price{font-size:16.5px;font-weight:900;color:#0b2a5b;white-space:nowrap}
+  .cap-p-sources{background:#fff;border:1.5px solid #dbe5f3;border-radius:14px;padding:13px 16px;margin-top:12px;font-size:12.5px;line-height:1.62;color:#344054;break-inside:avoid}
+  .cap-p-sources b{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#0b2a5b;margin-bottom:3px}
+  .cap-p-honesty{margin:13px 2px 0;font-size:11.5px;line-height:1.62;color:#5b6b82}
+  .cap-p-company{margin:15px 0 0;padding-top:13px;border-top:2px solid #c9dcfa;text-align:center;font-size:12.5px;font-weight:900;color:#0b2a5b}
+  .cap-p-generated{margin:4px 0 0;text-align:center;font-size:11px;font-weight:600;color:#98a5ba}
 }
 </style>
 </head>
@@ -3072,7 +3109,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-13";
+const APP_VERSION = "2026-12-16-14";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7069,28 +7106,91 @@ function capPrintHTML(w){
   var overallSeal=capSealNorm(overall.seal||w.overall_seal);
   var consulted=R.consulted_at||w.completed_at||w.created_at;
   var title=[vehicle.brand,vehicle.model,vehicle.year].filter(Boolean).join(" ")||w.vehicle_model||"Veículo consultado";
-  var details=[vehicle.color,vehicle.fuel,vehicle.city,capFipeText(vehicle.fipe)?"FIPE "+capFipeText(vehicle.fipe)+(vehicle.fipe_mes?" (ref. "+vehicle.fipe_mes+")":""):""].filter(Boolean).join(" · ");
-  var sections=Array.isArray(R.sections)?R.sections:[];
-  function sectionPrint(s){
-    if(/busca|apreens/i.test(String(s.id||"")+" "+String(s.title||"")))return "";
-    var seal=capSealNorm(s.seal);
-    var lines=Array.isArray(s.lines)?s.lines:[];
-    return '<div class="cap-p-section '+seal+'"><div class="cap-p-section-top"><h2>'+esc(s.title||"Consulta")+'</h2><span class="cap-p-seal '+seal+'">'+esc(capSealText(s.seal,s.seal_text))+"</span></div>"+
-      (s.main?"<p>"+esc(s.main)+"</p>":"")+
-      (lines.length?"<ul>"+lines.map(function(l){return "<li>"+safeLine(l)+"</li>"}).join("")+"</ul>":"")+"</div>";
+  var details=[vehicle.color,vehicle.fuel,vehicle.city].filter(Boolean).join(" · ");
+  var fipeText=capFipeText(vehicle.fipe);
+  var sections=(Array.isArray(R.sections)?R.sections:[]).filter(function(sec){
+    return !/busca|apreens/i.test(String(sec.id||"")+" "+String(sec.title||""));
+  });
+  var counts={ok:0,warn:0,bad:0,none:0};
+  sections.forEach(function(sec){counts[capSealNorm(sec.seal)]++});
+  function sealIcon(seal){
+    return {ok:"✓",warn:"⚠️",bad:"🚨",none:"🔎"}[capSealNorm(seal)];
   }
-  return '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Capivara do carro</small></span></span>'+
-    '<span class="cap-p-doc"><b>Relatório de consulta veicular</b>Capivara '+esc(capLevelLabel(level))+" · "+esc(consulted?fmtDateTimeBR(consulted):"—")+(!BACKEND_READY?"<br>DEMONSTRAÇÃO · dados fictícios":"")+"</span></div>"+
-    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(plate)+'</span></span><span><h1>'+esc(title)+"</h1><p>"+esc(details||"Dados do veículo nas seções abaixo")+"</p></span></div>"+
-    '<div class="cap-p-overall '+overallSeal+'"><b>Selo geral: '+esc(capSealText(overallSeal,""))+"</b>"+(overall.text?"<br>"+esc(overall.text):"")+"</div>"+
+  function sectionIcon(sec){
+    var key=String(sec.id||"")+" "+String(sec.title||"");
+    if(/identif/i.test(key))return "🚗";
+    if(/fipe|mercado/i.test(key))return "💰";
+    if(/gravame|financ|alien/i.test(key))return "🏦";
+    if(/renajud|judicial|bloqueio/i.test(key))return "⚖️";
+    if(/roubo|furto/i.test(key))return "🚨";
+    if(/sinistro|acidente/i.test(key))return "💥";
+    if(/leil/i.test(key))return "🔨";
+    if(/d[ée]bito|multa|ipva|licenc/i.test(key))return "🧾";
+    return "🔎";
+  }
+  function moneyfy(html){
+    return html.replace(/R\$\s?[\d.]+(?:,\d{2})?/g,function(m){
+      return '<span class="cap-p-money">'+m+"</span>";
+    });
+  }
+  function lineRows(line){
+    var raw=String(line==null?"":line).trim();
+    if(!raw)return "";
+    /* linha no formato "<b>Rótulo:</b> valor" (pode trazer dois pares
+       separados por "·") vira linhas rótulo/valor da tabela */
+    if(/^<b>/i.test(raw)){
+      var re=/<b>([^<]+?)<\/b>\s*:?\s*/gi,marks=[],m;
+      while((m=re.exec(raw))!==null)marks.push({label:m[1],start:m.index,end:re.lastIndex});
+      var pairs=marks.map(function(mark,i){
+        var value=raw.slice(mark.end,i+1<marks.length?marks[i+1].start:raw.length)
+          .replace(/\s*·\s*$/,"").trim();
+        return {label:mark.label.replace(/:\s*$/,"").trim(),value:value};
+      }).filter(function(pair){return pair.label&&pair.label.length<=42&&pair.value});
+      if(pairs.length&&pairs.length===marks.length){
+        return pairs.map(function(pair){
+          return '<tr><td class="cap-p-k">'+esc(pair.label)+'</td><td class="cap-p-v">'+moneyfy(safeLine(pair.value))+"</td></tr>";
+        }).join("");
+      }
+    }
+    return '<tr><td class="cap-p-full" colspan="2">'+moneyfy(safeLine(raw))+"</td></tr>";
+  }
+  function sectionPrint(sec){
+    var seal=capSealNorm(sec.seal);
+    var lines=Array.isArray(sec.lines)?sec.lines:[];
+    var rows=lines.map(lineRows).join("");
+    return '<div class="cap-p-section '+seal+'"><div class="cap-p-section-top">'+
+      '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">'+sectionIcon(sec)+'</span><h2>'+esc(sec.title||"Consulta")+"</h2></span>"+
+      '<span class="cap-p-seal '+seal+'">'+sealIcon(seal)+" "+esc(capSealText(sec.seal,sec.seal_text))+"</span></div>"+
+      (sec.main?'<p class="cap-p-main">'+moneyfy(esc(sec.main))+"</p>":"")+
+      (rows?'<table class="cap-p-table">'+rows+"</table>":"")+"</div>";
+  }
+  var overallLabel={ok:"✓ OK",warn:"⚠️ Atenção",bad:"🚨 Problema",none:"🔎 Não consultado agora"}[overallSeal];
+  var countChips=
+    (counts.ok?'<span class="cap-p-count">✓ '+counts.ok+(counts.ok===1?" verificação OK":" verificações OK")+"</span>":"")+
+    (counts.warn?'<span class="cap-p-count">⚠️ '+counts.warn+(counts.warn===1?" atenção":" atenções")+"</span>":"")+
+    (counts.bad?'<span class="cap-p-count">🚨 '+counts.bad+(counts.bad===1?" problema":" problemas")+"</span>":"")+
+    (counts.none?'<span class="cap-p-count">🔎 '+counts.none+(counts.none===1?" não consultada agora":" não consultadas agora")+"</span>":"");
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">🦫 Capivara do carro</span><br><span class="cap-p-level">Capivara '+esc(capLevelLabel(level))+'</span><span class="cap-p-date">Consultada em '+esc(consulted?fmtDateTimeBR(consulted):"—")+"</span></span></div>"+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(plate)+'</span></span>'+
+    '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Veículo consultado</span><h1>'+esc(title)+"</h1><p>"+esc(details||"Dados do veículo nas seções abaixo")+"</p></span>"+
+    (fipeText?'<span class="cap-p-fipe"><span class="cap-p-fipe-label">Valor FIPE</span><span class="cap-p-fipe-value">'+esc(fipeText)+"</span>"+
+      (vehicle.fipe_mes?'<span class="cap-p-fipe-ref">Referência: '+esc(vehicle.fipe_mes)+"</span>":"")+"</span>":"")+"</div>"+
+    '<div class="cap-p-overall '+overallSeal+'"><span class="cap-p-overall-icon" aria-hidden="true">'+sealIcon(overallSeal)+"</span><span>"+
+    '<span class="cap-p-overall-label">Selo geral · '+overallLabel+"</span>"+
+    '<div class="cap-p-overall-text">'+esc(overall.text||capSealText(overallSeal,""))+"</div>"+
+    (countChips?'<span class="cap-p-counts">'+countChips+"</span>":"")+"</span></div>"+
     sections.map(sectionPrint).join("")+
     '<div class="cap-p-foot">'+
-    (R.fontes?"<p><b>Fontes consultadas:</b> "+capTextBlock(R.fontes)+"</p>":"")+
-    (R.avisos?"<p><b>Avisos:</b> "+capTextBlock(R.avisos)+"</p>":"")+
-    "<p>Relatório montado a partir das bases oficiais consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p>"+
-    "<p>Quer saber se esse carro tem busca e apreensão? Faça a consulta única veicular em alertatotal.app — a procura do banco é pelo CPF de quem assinou o financiamento.</p>"+
-    '<p class="cap-p-company">Alerta Total, uma empresa do Grupo Facilita · CNPJ 62.952.059/0001-37</p>'+
-    "<p>Gerado em "+esc(new Date().toLocaleDateString("pt-BR"))+" · alertatotal.app · Versão "+esc(APP_VERSION)+"</p></div>";
+    '<div class="cap-p-trust">🦫 <span class="cap-p-trust-strong">Dados oficiais, direto da fonte:</span> <b>nada de dado roubado ou inventado.</b> A Capivara puxa das bases oficiais do Detran e dos órgãos de trânsito — só pela placa, em minutos.</div>'+
+    '<div class="cap-p-invite"><h3>Quer saber se esse carro tem busca e apreensão?</h3>'+
+    '<p>Faça a consulta única veicular por <span class="cap-p-invite-price">R$ 29,89</span> em <b>alertatotal.app</b> — a procura do banco é pelo CPF de quem assinou o financiamento.</p></div>'+
+    (R.fontes?'<div class="cap-p-sources"><b>Fontes consultadas</b>'+capTextBlock(R.fontes)+"</div>":"")+
+    (R.avisos?'<div class="cap-p-sources"><b>Avisos</b>'+capTextBlock(R.avisos)+"</div>":"")+
+    '<p class="cap-p-honesty">Relatório montado a partir das bases oficiais consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p>'+
+    '<p class="cap-p-company">Relatório gerado pelo Alerta Total · alertatotal.app · Grupo Facilita · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+" · Versão "+esc(APP_VERSION)+"</p></div>";
 }
 function capDownloadPdf(w){
   w=w||capivara.currentReport;
@@ -7106,7 +7206,9 @@ function capDownloadPdf(w){
   var doc="<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">"+
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"+
     "<title>Capivara-"+esc(plate)+"-Alerta-Total</title>"+
-    "<style>body{font-family:Archivo,system-ui,sans-serif;margin:24px;color:#101828;background:#fff}"+
+    "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">"+
+    "<link href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap\" rel=\"stylesheet\">"+
+    "<style>body{font-family:Archivo,system-ui,sans-serif;margin:0;padding:26px 16px;color:#101828;background:#dfe8f5}"+
     "#capivara-print{display:block!important;max-width:820px;margin:0 auto}"+printCss+"</style></head>"+
     "<body><div id=\"capivara-print\">"+capPrintHTML(w)+"</div>"+
     "<scr"+"ipt>window.onload=function(){setTimeout(function(){window[\"pr\"+\"int\"]()},350)}<\/scr"+"ipt>"+
