@@ -3739,7 +3739,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-3";
+const APP_VERSION = "2026-12-17-4";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6282,9 +6282,13 @@ function painelSaudacao(){
   return "Olá, "+first+" 👋";
 }
 /* Mensagens enviadas pelo ADM (updates type "admin_message"): a mais
-   recente aparece em destaque no topo do Painel, uma de cada vez, com
-   X para tirar depois de ler. A mesma mensagem continua na lista de
-   Alertas (sem X lá); tirar pelo Painel tira dos dois. */
+   recente aparece em destaque no topo do Painel do usuário normal,
+   uma de cada vez, com X para tirar depois de ler (some para sempre).
+   Para o administrador o cartão nunca aparece — ele não vê a própria
+   mensagem no Painel dele. Na demonstração (sem back/login admin), o
+   cartão fictício continua aparecendo para teste. A mesma mensagem
+   continua na lista de Alertas (sem X lá); tirar pelo Painel tira
+   dos dois. */
 function adminMsgTime(u){
   var t=Date.parse(u.created_at||u.createdAt||"");
   if(!isNaN(t))return t;
@@ -6303,6 +6307,11 @@ function adminMessages(){
 function renderAdminMessage(){
   var box=document.getElementById("painel-admin-msg");
   if(!box)return;
+  /* só usuário normal vê o cartão: administrador nunca (mesma
+     condição is_admin do data-admin-only). Não usar isAdminUser()
+     aqui: na demonstração ele é true para testar o layout, e o
+     cartão fictício precisa continuar aparecendo para teste. */
+  if(BACKEND_READY&&profileIsAdmin(state.profile)){box.innerHTML="";return}
   var msgs=adminMessages();
   if(!msgs.length){box.innerHTML="";return}
   var u=msgs[0],more=msgs.length-1;
