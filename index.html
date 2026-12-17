@@ -1764,7 +1764,8 @@ img,svg{max-width:100%}
 .acct-item.whats{margin-top:14px}
 .acct-item.whats .ai-ic{background:var(--ok-bg)}
 /* Cupom de acesso grátis (só monitoramento; Capivara continua paga):
-   cartão "Tem um cupom?" na tela de escolher plano + seção Cupons no ADM */
+   cartão "Tem um cupom?" em Meu plano, na finalização (contrato e
+   pagamento) + seção Cupons no ADM */
 .coupon-card{margin-top:22px}
 .coupon-card h2{margin:0 0 6px;font-size:21px}
 .coupon-card .coupon-sub{margin:0 0 18px;color:var(--muted);line-height:1.55;font-size:15px}
@@ -1774,6 +1775,16 @@ img,svg{max-width:100%}
 #coupon-code,.coupon-code{font-family:"IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 .coupon-hint{margin-top:13px;font-size:15px}
 .coupon-hint.ok{color:var(--ok);font-weight:800}
+/* cupom na finalização: caixa destacada dentro do cartão de confirmar
+   assinatura e no topo do pagamento, antes dos dados de quem paga —
+   aplicar cupom válido libera o acesso sem pagamento nenhum */
+.checkout-coupon{background:var(--warn-bg);border:1.5px solid #f3d27a;border-radius:16px;padding:17px;margin:16px 0 4px}
+.checkout-coupon h3{margin:0 0 6px;font-size:18px}
+.checkout-coupon .coupon-sub{margin:0 0 14px;color:var(--ink2);line-height:1.55;font-size:14.5px}
+.checkout-coupon .coupon-form{grid-template-columns:1fr}
+.checkout-coupon .coupon-form .btn{width:100%;padding:15px}
+#pay-coupon-box{margin:0 0 18px}
+#pay-coupon-box[hidden]{display:none}
 /* Faixa vermelha dos dias grátis do cupom: logo abaixo do cabeçalho
    azul, visível em todas as abas logadas (fora das seções de aba).
    Quem assina normal (sem cupom) não vê nada. */
@@ -3126,6 +3137,26 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="summary-row"><span>Alertas WhatsApp + e-mail</span><b>Incluso</b></div>
             <div class="summary-row summary-total"><span>Valor mensal</span><b id="sum-price">R$ 159,99/mês</b></div>
             <div class="summary-row"><span>Primeira cobrança</span><b>Hoje, após assinar</b></div>
+            <div class="checkout-coupon" id="contract-coupon-box">
+              <h3>🎟️ Tem um cupom?</h3>
+              <p class="coupon-sub">Aplique aqui, na finalização: cupom válido libera os dias grátis de <b>monitoramento</b> <b>sem pagamento</b> — sem cartão e sem cobrança, e você não precisa assinar nem pagar nada agora. O cupom vale só para o monitoramento: a <b>Capivara continua paga</b>.</p>
+              <form class="coupon-form" id="form-contract-coupon" novalidate>
+                <div class="field">
+                  <label class="f" for="contract-coupon-plan">Plano do cupom</label>
+                  <select id="contract-coupon-plan">
+                    <option value="essencial">Essencial — 1 carro</option>
+                    <option value="plus">Plus — até 5 carros</option>
+                    <option value="frota">Frota — até 10 carros</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="f" for="contract-coupon-code">Código do cupom</label>
+                  <input id="contract-coupon-code" class="coupon-code" placeholder="Ex.: ALERTA30" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                </div>
+                <button class="btn btn-accent" id="btn-contract-coupon-apply" type="submit">Aplicar cupom e liberar sem pagar</button>
+              </form>
+              <p class="hint coupon-hint" id="contract-coupon-hint" role="status" aria-live="polite" hidden></p>
+            </div>
             <label class="accept">
               <input type="checkbox" id="accept-check">
               <span>Li e aceito o resumo do contrato acima, incluindo o valor mensal, a cobrança recorrente e os limites da consulta.</span>
@@ -3157,6 +3188,26 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div class="contract-grid">
           <div class="card">
             <h2 style="margin:0 0 8px;font-size:20px">Como você quer pagar?</h2>
+            <div class="checkout-coupon" id="pay-coupon-box">
+              <h3>🎟️ Tem um cupom?</h3>
+              <p class="coupon-sub">Aplique aqui, na finalização do pagamento: cupom válido libera os dias grátis de <b>monitoramento</b> e você <b>não paga nada agora</b> — sem cartão e sem cobrança. O cupom vale só para o monitoramento: a <b>Capivara continua paga</b>. Sem cupom, é só pagar normalmente aqui embaixo.</p>
+              <form class="coupon-form" id="form-pay-coupon" novalidate>
+                <div class="field">
+                  <label class="f" for="pay-coupon-plan">Plano do cupom</label>
+                  <select id="pay-coupon-plan">
+                    <option value="essencial">Essencial — 1 carro</option>
+                    <option value="plus">Plus — até 5 carros</option>
+                    <option value="frota">Frota — até 10 carros</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="f" for="pay-coupon-code">Código do cupom</label>
+                  <input id="pay-coupon-code" class="coupon-code" placeholder="Ex.: ALERTA30" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                </div>
+                <button class="btn btn-accent" id="btn-pay-coupon-apply" type="submit">Aplicar cupom e liberar sem pagar</button>
+              </form>
+              <p class="hint coupon-hint" id="pay-coupon-hint" role="status" aria-live="polite" hidden></p>
+            </div>
             <div class="payer-box">
               <h3>Dados de quem paga</h3>
               <p>São os dados da cobrança mensal. Confira se estão certos — o CPF é o de quem vai pagar.</p>
@@ -3504,7 +3555,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
         <div class="sec-title"><h2>Cupons</h2></div>
         <div class="card">
-          <p class="adm-coupon-note">Cupom dá dias grátis de <b>monitoramento</b> para quem você quiser — a pessoa digita o código na tela de escolher plano. A <b>Capivara continua paga</b>: cupom não vale para ela.</p>
+          <p class="adm-coupon-note">Cupom dá dias grátis de <b>monitoramento</b> para quem você quiser — a pessoa digita o código na finalização (assinatura do contrato/pagamento) ou em Meu plano, e o acesso libera sem pagamento. A <b>Capivara continua paga</b>: cupom não vale para ela.</p>
           <form class="adm-coupon-form" id="form-adm-coupon" novalidate>
             <div class="field">
               <label class="f" for="adm-coupon-code">Código (opcional)</label>
@@ -4699,6 +4750,9 @@ function showTab(tab,opts){
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   if(tab==="configuracoes"){renderConfigView();renderConfig()}
   if(tab==="ajuda"){renderHelpView();renderHelp()}
+  /* contrato aberto direto pelo endereço: cupom no plano escolhido */
+  if(tab==="contrato"&&typeof syncCheckoutCouponPlan==="function")
+    syncCheckoutCouponPlan((state.pendingPlan||state.plan||PLANS.essencial).id);
   dispatchScreen();
 }
 function applyRoute(route,opts){
@@ -5162,12 +5216,14 @@ function choosePlan(id){
   openContract();
 }
 /* ---------- cupom de acesso grátis (só monitoramento) ----------
-   Na tela de escolher plano: código + plano escolhido vão para a
-   Edge Function coupon-redeem; o acesso libera na hora e o
-   dashboard recarrega. A Capivara não entra: continua paga, sem
+   O cupom se aplica na FINALIZAÇÃO — na assinatura do contrato e no
+   pagamento do plano — e também em Meu plano: código + plano vão
+   para a Edge Function coupon-redeem; cupom válido libera o acesso
+   na hora, SEM pagamento, e a pessoa cai direto no Painel com a
+   faixa de dias grátis. A Capivara não entra: continua paga, sem
    campo de cupom lá. Na demonstração, o cupom ALERTA30 funciona
-   localmente (30 dias) e os cupons criados no ADM de demonstração
-   também valem nesta tela. */
+   localmente (30 dias, só Essencial) e os cupons criados no ADM de
+   demonstração também valem nestas telas. */
 /* Faixa vermelha dos dias grátis: o dashboard entrega
    coupon:{days_left,access_until} (ou null para quem assina normal).
    Fica abaixo do cabeçalho, fora das abas — aparece em todas as
@@ -5187,49 +5243,72 @@ function renderCouponTag(){
   tag.textContent="🎟️ Você tem "+days+(days===1?" dia grátis":" dias grátis");
   tag.hidden=false;
 }
-function couponHint(msg,kind){
-  var hint=document.getElementById("coupon-hint");
+function couponHintEl(hint,msg,kind){
   if(!hint)return;
   hint.hidden=!msg;
   hint.className="hint coupon-hint"+(kind==="ok"?" ok":kind==="error"?" error":"");
   hint.textContent=msg||"";
 }
-function couponSuccess(days,planId){
+function couponSuccessMsg(days,planId){
   var p=PLANS[planId]||PLANS.plus;
-  var msg=days
+  return days
     ?"Cupom aplicado! Você ganhou "+days+(Number(days)===1?" dia":" dias")+" de monitoramento no plano "+p.name+"."
     :"Cupom aplicado! Seu monitoramento no plano "+p.name+" foi liberado.";
-  couponHint(msg+" A vigilância já está valendo — cadastre seus carros na Carteira.","ok");
-  toast(msg);
 }
-var formCoupon=document.getElementById("form-coupon");
-if(formCoupon)formCoupon.addEventListener("submit",function(e){
-  e.preventDefault();
-  var code=document.getElementById("coupon-code").value.trim().toUpperCase();
-  var planId=document.getElementById("coupon-plan").value;
+/* Resgate único do cupom, usado em Meu plano, no contrato e no
+   pagamento — o back é o mesmo (coupon-redeem com o plano escolhido).
+   opts: {codeInput,planSelect,btn,hint,checkout,guidance}
+   checkout=true (contrato/pagamento): sucesso conclui o fluxo sem
+   pagamento, direto para o Painel; erro mostra a mensagem do back e
+   a orientação para trocar o plano ali mesmo ou pagar normal. */
+function redeemCoupon(opts){
+  var code=opts.codeInput.value.trim().toUpperCase();
+  var planId=opts.planSelect.value;
   if(!code){
-    couponHint("Digite o código do cupom para aplicar.","error");
-    document.getElementById("coupon-code").focus();
+    couponHintEl(opts.hint,"Digite o código do cupom para aplicar.","error");
+    opts.codeInput.focus();
     return;
   }
-  var btn=document.getElementById("btn-coupon-apply");
+  var btn=opts.btn,btnLabel=btn.textContent;
   btn.disabled=true;btn.textContent="Aplicando…";
-  function done(){btn.disabled=false;btn.textContent="Aplicar cupom"}
+  function done(){btn.disabled=false;btn.textContent=btnLabel}
+  function fail(msg){
+    couponHintEl(opts.hint,msg+(opts.checkout&&opts.guidance?" "+opts.guidance:""),"error");
+  }
+  function succeed(days,plan){
+    opts.codeInput.value="";
+    if(opts.checkout){
+      /* finalização destravada: sem pagamento, direto para o Painel
+         com a faixa vermelha dos dias grátis já visível */
+      ["contract-coupon-code","pay-coupon-code"].forEach(function(id){
+        var el=document.getElementById(id);if(el)el.value="";
+      });
+      state.pendingPlan=null;
+      try{sessionStorage.removeItem("alerta_pending_plan")}catch(e){}
+      if(typeof stopPlanPix==="function")stopPlanPix();
+      renderCouponTag();
+      toast(couponSuccessMsg(days,plan)+" Acesso liberado sem pagamento — a vigilância já está valendo.");
+      showView("app");showTab("painel");
+      return;
+    }
+    couponHintEl(opts.hint,couponSuccessMsg(days,plan)+" A vigilância já está valendo — cadastre seus carros na Carteira.","ok");
+    toast(couponSuccessMsg(days,plan));
+  }
   if(!BACKEND_READY){
     /* demonstração: confere nos cupons fictícios do ADM */
     var found=demoCouponsData().coupons.filter(function(c){return String(c.code).toUpperCase()===code})[0];
     done();
     if(!found||!found.active){
-      couponHint("Cupom inválido ou inativo. Confira o código e tente de novo.","error");
+      fail("Cupom inválido ou inativo. Confira o código e tente de novo.");
       return;
     }
     if(found.max_uses!=null&&Number(found.uses)>=Number(found.max_uses)){
-      couponHint("Este cupom já atingiu o limite de usos.","error");
+      fail("Este cupom já atingiu o limite de usos.");
       return;
     }
     if(found.plan&&found.plan!=="qualquer"&&found.plan!==planId){
       var onlyPlan=PLANS[found.plan];
-      couponHint("Este cupom vale só para o plano "+(onlyPlan?onlyPlan.name:found.plan)+". Escolha esse plano para aplicar.","error");
+      fail("Este cupom vale só para o plano "+(onlyPlan?onlyPlan.name:found.plan)+"."+(opts.checkout?"":" Escolha esse plano para aplicar."));
       return;
     }
     found.uses=(Number(found.uses)||0)+1;
@@ -5249,9 +5328,8 @@ if(formCoupon)formCoupon.addEventListener("submit",function(e){
     /* demonstração: a faixa vermelha aparece com os dias do cupom */
     state.coupon={days_left:Number(found.days),access_until:accessUntil};
     renderCouponTag();
-    document.getElementById("coupon-code").value="";
-    couponSuccess(found.days,planId);
     renderPlans();refreshPlanUI();
+    succeed(found.days,planId);
     return;
   }
   invokeFn("coupon-redeem",{code:code,plan:planId}).then(function(data){
@@ -5259,20 +5337,70 @@ if(formCoupon)formCoupon.addEventListener("submit",function(e){
     data=data||{};
     var days=data.days||data.coupon_days||(data.coupon&&data.coupon.days)||null;
     var plan=(data.plan&&PLANS[String(data.plan).toLowerCase()])?String(data.plan).toLowerCase():planId;
+    state.plan=PLANS[plan];
     /* faixa vermelha já aparece; o dashboard recarregado confirma o total */
     if(data.coupon&&(data.coupon.days_left!=null||data.coupon.access_until)){
       state.coupon=data.coupon;renderCouponTag();
     }else if(days){
       state.coupon={days_left:Number(days),access_until:null};renderCouponTag();
     }
-    document.getElementById("coupon-code").value="";
-    couponSuccess(days,plan);
+    succeed(days,plan);
     loadDashboard({force:true}).catch(function(){});
   }).catch(function(err){
     done();
-    couponHint(err.message,"error");
+    fail(err.message);
+  });
+}
+function wireCouponForm(formId,codeId,planId,btnId,hintId,checkout,guidance){
+  var form=document.getElementById(formId);
+  if(!form)return;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    redeemCoupon({
+      codeInput:document.getElementById(codeId),
+      planSelect:document.getElementById(planId),
+      btn:document.getElementById(btnId),
+      hint:document.getElementById(hintId),
+      checkout:!!checkout,
+      guidance:guidance||""
+    });
+  });
+}
+wireCouponForm("form-coupon","coupon-code","coupon-plan","btn-coupon-apply","coupon-hint",false);
+/* finalização: contrato e pagamento compartilham plano e código —
+   o que a pessoa digita/escolhe numa etapa aparece na outra, e
+   trocar o plano ali mesmo atualiza o resumo do contrato e do
+   pagamento (vale para aplicar o cupom de novo ou pagar normal) */
+function syncCheckoutCouponPlan(planId){
+  ["contract-coupon-plan","pay-coupon-plan"].forEach(function(id){
+    var sel=document.getElementById(id);if(sel)sel.value=planId;
+  });
+}
+["contract-coupon-plan","pay-coupon-plan"].forEach(function(id){
+  var sel=document.getElementById(id);
+  if(!sel)return;
+  sel.addEventListener("change",function(){
+    var plan=PLANS[sel.value];
+    if(!plan)return;
+    state.pendingPlan=plan;
+    try{sessionStorage.setItem("alerta_pending_plan",plan.id)}catch(e){}
+    syncCheckoutCouponPlan(plan.id);
+    fillContractSummary();
+    fillPaySummary(plan);
   });
 });
+["contract-coupon-code","pay-coupon-code"].forEach(function(id){
+  var input=document.getElementById(id);
+  if(!input)return;
+  input.addEventListener("input",function(){
+    var other=document.getElementById(id==="contract-coupon-code"?"pay-coupon-code":"contract-coupon-code");
+    if(other)other.value=input.value;
+  });
+});
+wireCouponForm("form-contract-coupon","contract-coupon-code","contract-coupon-plan","btn-contract-coupon-apply","contract-coupon-hint",true,
+  "Você pode trocar o plano aqui em cima e aplicar de novo, ou assinar e seguir para o pagamento normal.");
+wireCouponForm("form-pay-coupon","pay-coupon-code","pay-coupon-plan","btn-pay-coupon-apply","pay-coupon-hint",true,
+  "Você pode trocar o plano aqui em cima e aplicar de novo, ou seguir para o pagamento normal aqui embaixo.");
 function fillContractSummary(){
   var p=state.pendingPlan||state.plan||PLANS.essencial;
   document.getElementById("clause-plan").textContent=p.name;
@@ -5289,6 +5417,10 @@ function fillContractSummary(){
 }
 function openContract(opts){
   fillContractSummary();
+  /* o cupom da finalização abre no plano escolhido para assinar,
+     sem erro de uma tentativa anterior na tela */
+  syncCheckoutCouponPlan((state.pendingPlan||state.plan||PLANS.essencial).id);
+  couponHintEl(document.getElementById("contract-coupon-hint"),"");
   var contractScroll=document.querySelector(".contract-scroll");
   if(contractScroll)contractScroll.scrollTop=0;
   document.getElementById("accept-check").checked=false;
@@ -5311,15 +5443,22 @@ document.getElementById("btn-sign").addEventListener("click",function(){
     document.getElementById("sign-name").focus();return;
   }
   var btn=this;btn.disabled=true;btn.textContent="Registrando assinatura…";
-  invokeFn("account",{action:"accept_contract",plan:p.id,signer_name:name}).then(function(){
+  function signed(){
     state.signerName=name;
     document.getElementById("pay-sum-plan").textContent=p.name;
     document.getElementById("pay-sum-slots").textContent=p.slots===1?"1 veículo":"Até "+p.slots+" veículos";
     document.getElementById("pay-sum-price").textContent="R$ "+p.price;
     btn.disabled=false;btn.textContent="Assinar e ir para o pagamento";
     openPayment(p,"new");
-    toast("Contrato assinado. Falta só a primeira mensalidade do plano "+p.name+".");
-  }).catch(function(err){
+    toast("Contrato assinado. Falta só a primeira mensalidade do plano "+p.name+" — ou aplique seu cupom e não pague nada agora.");
+  }
+  if(!BACKEND_READY){
+    /* demonstração: assinar avança para o pagamento, onde o cupom
+       ALERTA30 também destrava a finalização sem pagar */
+    signed();
+    return;
+  }
+  invokeFn("account",{action:"accept_contract",plan:p.id,signer_name:name}).then(signed).catch(function(err){
     btn.disabled=false;btn.textContent="Assinar e ir para o pagamento";
     hint.classList.add("error");hint.textContent=err.message;
   });
@@ -5364,13 +5503,18 @@ function openPayment(plan,mode){
   var p=plan||state.pendingPlan||state.plan||PLANS.essencial;
   resetPlanPay(mode);
   fillPaySummary(p);
+  /* cupom na finalização do pagamento, já no plano escolhido;
+     trocar a forma de pagamento de quem já assina não mostra cupom */
+  syncCheckoutCouponPlan(p.id);
+  couponHintEl(document.getElementById("pay-coupon-hint"),"");
+  document.getElementById("pay-coupon-box").hidden=(mode==="change");
   if(mode==="change"){
     document.getElementById("pay-title").textContent="Trocar forma de pagamento";
     document.getElementById("pay-subtitle").textContent="Escolha como a mensalidade do plano "+p.name+" passa a ser cobrada. A vigilância continua sem interrupção durante a troca.";
     document.getElementById("btn-pay-back").textContent="← Voltar ao meu plano";
   }else{
     document.getElementById("pay-title").textContent="Pagamento do plano";
-    document.getElementById("pay-subtitle").textContent="Contrato assinado. Falta só a primeira mensalidade para a vigilância começar — as próximas cobranças são automáticas, no mesmo dia do mês, sem fidelidade.";
+    document.getElementById("pay-subtitle").textContent="Contrato assinado. Falta só a primeira mensalidade para a vigilância começar — as próximas cobranças são automáticas, no mesmo dia do mês, sem fidelidade. Tem um cupom? Aplique abaixo e não pague nada agora.";
     document.getElementById("btn-pay-back").textContent="← Voltar ao contrato";
   }
   prefillPayer();
@@ -5379,6 +5523,7 @@ function openPayment(plan,mode){
 }
 document.getElementById("btn-pay-back").addEventListener("click",function(){
   stopPlanPix();
+  if(planPix.mode!=="change")fillContractSummary();
   showTab(planPix.mode==="change"?"planos":"contrato");
 });
 function openChangeMethod(){
