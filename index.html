@@ -1294,6 +1294,47 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
   .adm-row{gap:10px}
   .adm-row .adm-right b{white-space:normal}
 }
+/* Usuários no Painel ADM: busca + lista tocável + ações por usuário */
+.btn-danger{background:#d92d20;color:#fff}
+.btn-danger:hover{background:#b42318}
+html[data-theme="dark"] .btn-danger{background:#c92a1e}
+.btn[disabled]{opacity:.55;cursor:default}
+.field textarea{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:15px;background:var(--card2);color:var(--ink);outline:none;font-size:16px;font-family:inherit;line-height:1.55;resize:vertical;min-height:104px}
+.field textarea:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.adm-users-search{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.adm-users-search input{flex:1;min-width:0;padding:13px 16px;border:2px solid var(--line);border-radius:15px;background:var(--card2);color:var(--ink);outline:none;font-size:16px}
+.adm-users-search input:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.adm-users-count{color:var(--muted);font-size:13.5px;font-weight:700;margin:8px 2px 4px}
+.adm-user-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 2px;color:var(--ink);min-height:64px}
+.adm-user-row:first-of-type{border-top:0}
+.adm-user-row:hover{background:var(--blue-bg)}
+.adm-user-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adm-user-ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue-bg);color:var(--brand-ink);display:grid;place-items:center;font-weight:900;font-size:15px}
+.adm-user-txt{flex:1;min-width:0}
+.adm-user-txt b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.adm-user-txt span{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.adm-user-meta{flex:none;text-align:right}
+.adm-user-meta span{display:block;color:var(--muted);font-size:13px;line-height:1.5;white-space:nowrap}
+.adm-banned-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.04em;background:#d92d20;color:#fff}
+html[data-theme="dark"] .adm-banned-seal{background:#c92a1e}
+.adm-admin-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.04em;background:var(--brand);color:var(--accent)}
+.adm-user-actions{display:grid;gap:11px;margin-top:18px}
+.adm-user-actions .btn{width:100%;padding:15px 18px}
+.adm-user-info{display:grid;gap:0;margin-top:4px}
+.adm-user-info .invoice-row span{flex:none}
+.adm-user-info .invoice-row b{text-align:right;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .adm-user-meta span{white-space:normal}
+  .adm-user-ava{width:40px;height:40px;font-size:14px}
+}
+/* Conta suspensa (usuário banido): tela simples por cima de tudo */
+.banned-screen{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:22px}
+.banned-card{background:var(--card);border:1px solid var(--line);border-radius:26px;max-width:440px;width:100%;padding:34px 28px;text-align:center;box-shadow:var(--shadow)}
+.banned-card .banned-ic{width:68px;height:68px;border-radius:50%;background:var(--bad-bg);display:grid;place-items:center;font-size:32px;margin:0 auto 18px}
+.banned-card h1{font-size:25px;line-height:1.25;margin:0 0 10px;font-weight:900}
+.banned-card p{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 24px}
+.banned-card .btn{width:100%;padding:16px 20px;margin-top:11px}
+.banned-card .help-wa-btn{margin-top:0}
 
 /* ============ FOCO MOBILE (360–430px primeiro) ============ */
 html{-webkit-text-size-adjust:100%}
@@ -1644,10 +1685,13 @@ img,svg{max-width:100%}
 .config-sec-title{margin:0 0 6px;font-size:20px}
 .config-sec-sub{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.55}
 #config-plano{scroll-margin-top:84px}
-.theme-item{flex-wrap:wrap;cursor:default}
-.theme-item:hover{border-color:var(--line);background:var(--card)}
-.theme-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex-basis:100%;background:var(--grey-bg);border:1.5px solid var(--line);border-radius:999px;padding:5px;margin-top:4px}
-.theme-seg button{border:0;background:transparent;border-radius:999px;padding:11px 8px;font-weight:900;font-size:15px;color:var(--muted);min-height:46px;transition:background .15s,color .15s}
+/* Tema no topo de Sua conta, compacto: uma linha enxuta só */
+.acct-item.theme-item{flex-wrap:nowrap;cursor:default;min-height:0;padding:10px 14px;gap:11px;border-radius:15px}
+.acct-item.theme-item:hover{border-color:var(--line);background:var(--card)}
+.acct-item.theme-item .ai-ic{width:36px;height:36px;font-size:18px}
+.acct-item.theme-item .ai-txt b{font-size:15px}
+.theme-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:none;background:var(--grey-bg);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.theme-seg button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:900;font-size:13.5px;color:var(--muted);min-height:36px;white-space:nowrap;transition:background .15s,color .15s}
 .theme-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 14px -8px rgba(245,179,1,.9)}
 .theme-seg button:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
 .pass-form{max-width:480px}
@@ -1679,6 +1723,10 @@ img,svg{max-width:100%}
 .avisos-entry{margin-top:22px}
 .acct-item.whats{margin-top:14px}
 .acct-item.whats .ai-ic{background:var(--ok-bg)}
+/* flag dentro do Painel ADM: mostrar/esconder a área ADM */
+.adm-flag-item{cursor:default;margin-bottom:18px}
+.adm-flag-item:hover{border-color:var(--line);background:var(--card)}
+.adm-flag-item .switch:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .acct-item.danger{margin-top:14px}
 .acct-item.danger .ai-ic{background:var(--bad-bg)}
 .acct-item.danger .ai-txt b{color:var(--bad)}
@@ -2635,6 +2683,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
 
           <nav class="acct-menu" aria-label="Opções da sua conta">
+            <div class="acct-item theme-item">
+              <span class="ai-ic" aria-hidden="true">🌙</span>
+              <span class="ai-txt"><b>Tema</b></span>
+              <span class="theme-seg" role="group" aria-label="Tema da tela">
+                <button data-theme-choice="light" aria-pressed="true" type="button">☀️ Claro</button>
+                <button data-theme-choice="dark" aria-pressed="false" type="button">🌙 Noturno</button>
+              </span>
+            </div>
             <button class="acct-item" data-config-go="plano" type="button">
               <span class="ai-ic" aria-hidden="true">📋</span>
               <span class="ai-txt"><b>Meu plano</b><span>Plano atual, vagas e troca de plano</span></span>
@@ -2655,14 +2711,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="ai-txt"><b>Trocar senha</b><span>Mudar a senha da sua conta</span></span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
-            <div class="acct-item theme-item">
-              <span class="ai-ic" aria-hidden="true">🌙</span>
-              <span class="ai-txt"><b>Tema</b><span>Tela clara ou noturna — troca na hora</span></span>
-              <span class="theme-seg" role="group" aria-label="Tema da tela">
-                <button data-theme-choice="light" aria-pressed="true" type="button">☀️ Claro</button>
-                <button data-theme-choice="dark" aria-pressed="false" type="button">🌙 Noturno</button>
-              </span>
-            </div>
             <button class="acct-item" data-tab="adm" data-admin-only type="button" hidden>
               <span class="ai-ic" aria-hidden="true">🛡️</span>
               <span class="ai-txt"><b>Painel ADM</b><span>Saldos Vigilant e getByte, clientes, pagamentos e varreduras</span></span>
@@ -3333,10 +3381,26 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
         <div class="sub-alert info" id="adm-status" hidden><div style="flex:1"><b id="adm-status-title"></b><span id="adm-status-text"></span></div></div>
 
+        <!-- só administrador: esconder o ADM para mostrar o sistema -->
+        <div class="acct-item adm-flag-item" id="adm-flag-item" hidden>
+          <span class="ai-ic" aria-hidden="true">🛡️</span>
+          <span class="ai-txt"><b>Mostrar área ADM</b><span>Desligue para esconder o ADM do Painel e de Sua conta ao mostrar o sistema para alguém. Para voltar, abra alertatotal.app/#/adm e ligue aqui de novo.</span></span>
+          <button class="switch" id="adm-visibility-switch" role="switch" aria-checked="true" aria-label="Mostrar área ADM" type="button"></button>
+        </div>
+
         <div class="adm-balances" id="adm-balances" aria-label="Créditos disponíveis — não deixe faltar"></div>
 
         <div class="sec-title"><h2>Resumo</h2></div>
         <div class="stat-grid" id="adm-totals"></div>
+
+        <div class="sec-title"><h2>Usuários</h2></div>
+        <div class="card">
+          <div class="adm-users-search">
+            <input id="adm-users-q" type="search" placeholder="Buscar por nome ou e-mail…" autocomplete="off" aria-label="Buscar usuário por nome ou e-mail">
+          </div>
+          <p class="adm-users-count" id="adm-users-count" role="status" aria-live="polite"></p>
+          <div id="adm-users-list"></div>
+        </div>
 
         <div class="sec-title"><h2>Fila de alertas</h2></div>
         <div class="card">
@@ -3570,6 +3634,17 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   </main>
 </div>
 
+<!-- Conta suspensa: usuário banido vê só esta tela, sem acesso ao app -->
+<div class="banned-screen" id="banned-screen" role="alertdialog" aria-labelledby="banned-title" hidden>
+  <div class="banned-card">
+    <div class="banned-ic" aria-hidden="true">⛔</div>
+    <h1 id="banned-title">Sua conta foi suspensa.</h1>
+    <p>Fale com o suporte pelo WhatsApp para entender o motivo e pedir a reativação.</p>
+    <a class="btn help-wa-btn" id="banned-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Falar com o suporte no WhatsApp</a>
+    <button class="btn btn-ghost" id="btn-banned-logout" type="button">Sair da conta</button>
+  </div>
+</div>
+
 <div class="modal-back" id="modal-back" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal">
     <button class="modal-close" id="modal-close" type="button" aria-label="Fechar">✕</button>
@@ -3650,7 +3725,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-37";
+const APP_VERSION = "2026-12-17-1";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6960,6 +7035,8 @@ function applyDashboard(data){
   profileLoaded=true;
   renderPlans();renderVehicles();
   updateAdminVisibility();
+  /* conta banida: só a tela de suspensão, sem acesso ao app */
+  updateBannedScreen();
   if(profileIsAdmin(state.profile)){
     /* na ADM, busca já; fora dela, o selo de recarga espera o tempo ocioso
        para não disputar rede com o Painel */
@@ -7171,6 +7248,8 @@ function enterApp(user){
 }
 function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
+  state.adminUsers=null;state.demoUsers=null;
+  updateBannedScreen();
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;state.admin=null;
   profileLoaded=false;
   /* sair da conta limpa as memórias curtas e os esqueletos */
@@ -7626,7 +7705,9 @@ document.querySelectorAll("[data-filter]").forEach(function(b){
     applyHistoryFilters();
   });
 });
-document.querySelectorAll(".switch").forEach(function(sw){
+/* só os interruptores de preferência de aviso salvam na conta;
+   os outros (radar, flag do ADM) têm o próprio comportamento */
+document.querySelectorAll(".switch[data-pref-key]").forEach(function(sw){
   sw.addEventListener("click",function(){
     var on=sw.getAttribute("aria-checked")!=="true";
     sw.setAttribute("aria-checked",on?"true":"false");
@@ -9337,10 +9418,25 @@ function isAdminUser(){
   /* no design, sem back, a tela fica acessível para testar o layout */
   return !BACKEND_READY||profileIsAdmin(state.profile);
 }
+/* Flag "Mostrar área ADM" (dentro do Painel ADM, só para o
+   administrador): desligada, somem o cartão do Painel e o item
+   Painel ADM de Sua conta — para mostrar o sistema a alguém sem
+   o ADM à vista. A rota #/adm continua acessível direto, e é
+   dentro dela que o interruptor religa. A escolha fica guardada
+   neste aparelho e o padrão é ligado. */
+var ADM_VISIBLE_KEY="alerta_adm_visivel";
+function admFlagOn(){
+  try{return localStorage.getItem(ADM_VISIBLE_KEY)!=="0"}catch(e){return true}
+}
 function updateAdminVisibility(){
-  var show=isAdminUser()&&state.logged;
-  if(!BACKEND_READY)show=true;
+  var isAdmin=isAdminUser()&&state.logged;
+  if(!BACKEND_READY)isAdmin=true;
+  var show=isAdmin&&admFlagOn();
   document.querySelectorAll("[data-admin-only]").forEach(function(b){b.hidden=!show});
+  var flagItem=document.getElementById("adm-flag-item");
+  if(flagItem)flagItem.hidden=!isAdmin;
+  var flagSwitch=document.getElementById("adm-visibility-switch");
+  if(flagSwitch)flagSwitch.setAttribute("aria-checked",admFlagOn()?"true":"false");
   var chip=document.getElementById("adm-demo-chip");
   if(chip)chip.hidden=BACKEND_READY;
   var demoBtn=document.getElementById("btn-demo-adm");
@@ -9350,6 +9446,13 @@ function updateAdminVisibility(){
   var demoCapivara=document.getElementById("btn-demo-capivara");
   if(demoCapivara)demoCapivara.hidden=BACKEND_READY;
 }
+var admFlagSwitch=document.getElementById("adm-visibility-switch");
+if(admFlagSwitch)admFlagSwitch.addEventListener("click",function(){
+  var on=admFlagSwitch.getAttribute("aria-checked")!=="true";
+  try{localStorage.setItem(ADM_VISIBLE_KEY,on?"1":"0")}catch(e){}
+  updateAdminVisibility();
+  toast(on?"Área ADM visível de novo no Painel e em Sua conta.":"Área ADM escondida. Para voltar, abra alertatotal.app/#/adm e ligue aqui de novo.");
+});
 function fmtNum(v){
   if(v===null||v===undefined||v==="")return "—";
   var n=Number(v);
@@ -9477,6 +9580,8 @@ function adminFetch(method,body){
    recarga em tempo ocioso, sem bloquear o Painel. */
 function loadAdmin(opts){
   opts=opts||{};
+  /* seção Usuários carrega junto ao abrir/atualizar o Painel ADM */
+  if(currentTab==="adm")loadAdminUsers();
   if(!BACKEND_READY){
     admSetStatus("","");
     renderAdmin(state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN)));
@@ -9597,10 +9702,328 @@ document.getElementById("adm-balances").addEventListener("click",function(e){
   if(b)openRecharge(b.dataset.admRecharge);
 });
 document.getElementById("btn-adm-refresh").addEventListener("click",function(){
-  if(!BACKEND_READY){state.admin=null}
+  if(!BACKEND_READY){state.admin=null;state.demoUsers=null}
   loadAdmin({force:true});
   toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
 });
+
+/* ---------- usuários no Painel ADM (só administrador) ----------
+   Back: Edge Function admin-users (POST, só administrador), chamada
+   do mesmo jeito que a admin-overview (mesma base e mesmos headers
+   de autenticação):
+   {action:"list",q}            -> {users:[{id,email,full_name,whatsapp,
+                                    plan,access_until,is_admin,created_at,
+                                    banned,banned_reason,vehicles}]}
+   {action:"ban",user_id,reason} / {action:"unban",user_id}
+   {action:"message",user_id,title,body} -> {ok,emailed}
+        (cai nos Alertas do usuário e vai por e-mail)
+   {action:"delete",user_id}
+   Sem bonificação (Andrew tirou). No design, sem back, usa usuários
+   fictícios de demonstração e as ações valem só nesta tela. */
+var DEMO_USERS=[
+  {id:"demo-user-1",email:"cliente1@exemplo.com",full_name:"Maria Exemplo",whatsapp:"(11) 90000-0001",plan:"plus",access_until:"2027-01-15",is_admin:false,created_at:"2026-11-02T10:00:00-03:00",banned:false,banned_reason:null,vehicles:3},
+  {id:"demo-user-2",email:"cliente2@exemplo.com",full_name:"João Exemplo",whatsapp:"(11) 90000-0002",plan:"essencial",access_until:"2026-12-28",is_admin:false,created_at:"2026-11-20T14:30:00-03:00",banned:false,banned_reason:null,vehicles:1},
+  {id:"demo-user-3",email:"cliente3@exemplo.com",full_name:"Ana Exemplo",whatsapp:null,plan:null,access_until:null,is_admin:false,created_at:"2026-12-05T09:12:00-03:00",banned:true,banned_reason:"Exemplo de conta suspensa (demonstração)",vehicles:0},
+  {id:"demo-user-4",email:"admin@exemplo.com",full_name:"Andrew (demonstração)",whatsapp:null,plan:"frota",access_until:null,is_admin:true,created_at:"2026-10-01T08:00:00-03:00",banned:false,banned_reason:null,vehicles:5}
+];
+var admUsersQ="",admUsersSeq=0,admUsersTimer=null;
+function admPlanLabel(plan){
+  if(!plan)return "Sem plano";
+  var p=PLANS[String(plan).toLowerCase()];
+  return p?("Plano "+p.name):String(plan);
+}
+function admVehiclesCount(u){
+  if(Array.isArray(u.vehicles))return u.vehicles.length;
+  var n=Number(u.vehicles);
+  return isNaN(n)?0:n;
+}
+function adminUsersFetch(body,fallback){
+  return sb.auth.getSession().then(function(res){
+    var session=res.data&&res.data.session;
+    if(!session)throw new Error("Sessão expirada. Entre de novo.");
+    return fetch(SUPABASE_URL+"/functions/v1/admin-users",{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    });
+  }).then(function(r){
+    return r.json().catch(function(){return{}}).then(function(data){
+      if(!r.ok)throw new Error(friendlyMessage(data&&data.error,fallback||"Não conseguimos completar agora. Tente de novo."));
+      return data;
+    });
+  }).catch(function(err){
+    throw new Error(friendlyMessage(err&&err.message,fallback||"Não conseguimos completar agora. Tente de novo."));
+  });
+}
+function demoUsersList(q){
+  if(!state.demoUsers)state.demoUsers=JSON.parse(JSON.stringify(DEMO_USERS));
+  q=String(q||"").trim().toLowerCase();
+  return state.demoUsers.filter(function(u){
+    return !q||String(u.full_name||"").toLowerCase().indexOf(q)>=0||String(u.email||"").toLowerCase().indexOf(q)>=0;
+  });
+}
+function renderAdminUsers(users){
+  state.adminUsers=users||[];
+  var list=document.getElementById("adm-users-list");
+  var count=document.getElementById("adm-users-count");
+  if(!list)return;
+  if(count){
+    count.textContent=admUsersQ
+      ?(state.adminUsers.length?state.adminUsers.length+(state.adminUsers.length===1?" usuário encontrado":" usuários encontrados")+" para “"+admUsersQ+"”":"Nenhum usuário encontrado para “"+admUsersQ+"”.")
+      :(state.adminUsers.length+(state.adminUsers.length===1?" usuário cadastrado":" usuários cadastrados"));
+  }
+  if(!state.adminUsers.length){
+    list.innerHTML='<p class="adm-empty">'+(admUsersQ?"Ninguém com esse nome ou e-mail. Confira a busca e tente de novo.":"Nenhum usuário cadastrado ainda.")+'</p>';
+    return;
+  }
+  list.innerHTML=state.adminUsers.map(function(u){
+    var name=u.full_name||"Sem nome";
+    var cars=admVehiclesCount(u);
+    return '<button class="adm-user-row" type="button" data-adm-user="'+esc(u.id)+'">'+
+      '<span class="adm-user-ava" aria-hidden="true">'+esc(userInitials(name))+'</span>'+
+      '<span class="adm-user-txt"><b>'+esc(name)+(u.banned?' <span class="adm-banned-seal">BANIDO</span>':"")+(u.is_admin?' <span class="adm-admin-seal">ADM</span>':"")+'</b>'+
+      '<span>'+esc(u.email||"—")+' · cadastro em '+esc(fmtDateBR(u.created_at))+'</span></span>'+
+      '<span class="adm-user-meta"><span>'+esc(admPlanLabel(u.plan))+'</span><span>'+cars+(cars===1?" carro":" carros")+' na carteira</span></span>'+
+      '</button>';
+  }).join("");
+}
+function loadAdminUsers(){
+  var list=document.getElementById("adm-users-list");
+  if(!list)return Promise.resolve(null);
+  if(!BACKEND_READY){
+    renderAdminUsers(demoUsersList(admUsersQ));
+    return Promise.resolve(state.adminUsers);
+  }
+  if(!state.logged)return Promise.resolve(null);
+  if(profileLoaded&&!profileIsAdmin(state.profile))return Promise.resolve(null);
+  var seq=++admUsersSeq;
+  var count=document.getElementById("adm-users-count");
+  if(count&&!state.adminUsers)count.textContent="Carregando usuários…";
+  return adminUsersFetch({action:"list",q:admUsersQ},"Não conseguimos carregar os usuários agora.").then(function(data){
+    if(seq!==admUsersSeq)return null;
+    renderAdminUsers((data&&data.users)||[]);
+    return state.adminUsers;
+  }).catch(function(err){
+    if(seq!==admUsersSeq)return null;
+    if(count)count.textContent="";
+    list.innerHTML='<p class="adm-empty">'+esc(err.message)+'</p>'+
+      '<button class="btn btn-ghost btn-sm" id="btn-adm-users-retry" type="button" style="margin-top:10px">Tentar de novo</button>';
+    var retry=document.getElementById("btn-adm-users-retry");
+    if(retry)retry.addEventListener("click",function(){loadAdminUsers()});
+    return null;
+  });
+}
+var admUsersInput=document.getElementById("adm-users-q");
+if(admUsersInput){
+  admUsersInput.addEventListener("input",function(){
+    admUsersQ=admUsersInput.value.trim();
+    clearTimeout(admUsersTimer);
+    admUsersTimer=setTimeout(loadAdminUsers,350);
+  });
+  admUsersInput.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();clearTimeout(admUsersTimer);admUsersQ=admUsersInput.value.trim();loadAdminUsers()}
+  });
+}
+function admFindUser(id){
+  return (state.adminUsers||[]).filter(function(u){return String(u.id)===String(id)})[0]||null;
+}
+function admUserAction(body,fallback){
+  if(!BACKEND_READY){
+    /* demonstração: mexe só nos usuários fictícios desta tela */
+    if(!state.demoUsers)state.demoUsers=JSON.parse(JSON.stringify(DEMO_USERS));
+    var u=state.demoUsers.filter(function(x){return String(x.id)===String(body.user_id)})[0];
+    if(body.action==="ban"&&u){u.banned=true;u.banned_reason=body.reason||null}
+    if(body.action==="unban"&&u){u.banned=false;u.banned_reason=null}
+    if(body.action==="delete")state.demoUsers=state.demoUsers.filter(function(x){return String(x.id)!==String(body.user_id)});
+    if(body.action==="message")return Promise.resolve({ok:true,emailed:true,demo:true});
+    return Promise.resolve({ok:true,demo:true});
+  }
+  return adminUsersFetch(body,fallback);
+}
+function admRefreshUserRow(u){
+  var cur=admFindUser(u.id);
+  if(cur)Object.assign(cur,u);
+  renderAdminUsers(state.adminUsers||[]);
+}
+function openAdminUser(id){
+  var u=admFindUser(id);
+  if(!u)return;
+  var name=u.full_name||"Sem nome";
+  var cars=admVehiclesCount(u);
+  var rows=
+    '<div class="invoice-row"><span>E-mail</span><b>'+esc(u.email||"—")+'</b></div>'+
+    (u.whatsapp?'<div class="invoice-row"><span>WhatsApp</span><b>'+esc(u.whatsapp)+'</b></div>':"")+
+    '<div class="invoice-row"><span>Plano</span><b>'+esc(admPlanLabel(u.plan))+'</b></div>'+
+    (u.access_until?'<div class="invoice-row"><span>Acesso até</span><b>'+esc(fmtDateBR(u.access_until))+'</b></div>':"")+
+    '<div class="invoice-row"><span>Carros na carteira</span><b>'+cars+'</b></div>'+
+    '<div class="invoice-row"><span>Cadastro em</span><b>'+esc(fmtDateBR(u.created_at))+'</b></div>'+
+    '<div class="invoice-row"><span>Situação</span><b>'+(u.banned?'<span class="adm-banned-seal">BANIDO</span>':"Ativo")+'</b></div>'+
+    (u.banned&&u.banned_reason?'<div class="invoice-row"><span>Motivo do banimento</span><b>'+esc(u.banned_reason)+'</b></div>':"");
+  var actions='<button class="btn btn-brand" id="adm-user-message" type="button">✉️ Enviar mensagem</button>';
+  if(u.is_admin){
+    actions+='<p class="hint" style="text-align:center">Conta administradora: não pode ser banida nem excluída por aqui.</p>';
+  }else{
+    actions+=u.banned
+      ?'<button class="btn btn-ghost" id="adm-user-unban" type="button">✅ Desbanir usuário</button>'
+      :'<button class="btn btn-ghost" id="adm-user-ban" type="button" style="color:var(--bad);border-color:#f5c6c0">⛔ Banir usuário</button>';
+    actions+='<button class="btn btn-danger" id="adm-user-delete" type="button">🗑️ Excluir usuário</button>';
+  }
+  openModal('<h2 id="modal-title">'+esc(name)+'</h2>'+
+    '<p class="sub">Toque numa ação para este usuário.</p>'+
+    '<div class="adm-user-info">'+rows+'</div>'+
+    '<div class="adm-user-actions">'+actions+'</div>');
+  document.getElementById("adm-user-message").addEventListener("click",function(){openAdminUserMessage(u)});
+  var banBtn=document.getElementById("adm-user-ban");
+  if(banBtn)banBtn.addEventListener("click",function(){openAdminUserBan(u)});
+  var unbanBtn=document.getElementById("adm-user-unban");
+  if(unbanBtn)unbanBtn.addEventListener("click",function(){openAdminUserUnban(u)});
+  var delBtn=document.getElementById("adm-user-delete");
+  if(delBtn)delBtn.addEventListener("click",function(){openAdminUserDelete(u)});
+}
+function openAdminUserMessage(u){
+  var name=u.full_name||u.email||"usuário";
+  openModal('<h2 id="modal-title">Enviar mensagem</h2>'+
+    '<p class="sub">Para <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'). A mensagem cai nos <b>Alertas</b> do usuário e também vai por <b>e-mail</b>.</p>'+
+    '<form id="form-adm-message" novalidate>'+
+    '<div class="field"><label class="f" for="adm-msg-title">Título</label><input id="adm-msg-title" maxlength="120" placeholder="Ex.: Aviso importante sobre sua conta" autocomplete="off"></div>'+
+    '<div class="field"><label class="f" for="adm-msg-body">Mensagem</label><textarea id="adm-msg-body" maxlength="2000" placeholder="Escreva a mensagem em linguagem simples…"></textarea></div>'+
+    '<p class="hint" id="adm-msg-hint"></p>'+
+    '<button class="btn btn-brand btn-block" type="submit" style="padding:16px;margin-top:14px">Enviar mensagem</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-msg-back" type="button" style="padding:14px;margin-top:10px">Voltar</button></form>');
+  document.getElementById("adm-msg-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-message").addEventListener("submit",function(e){
+    e.preventDefault();
+    var title=document.getElementById("adm-msg-title").value.trim();
+    var body=document.getElementById("adm-msg-body").value.trim();
+    var hint=document.getElementById("adm-msg-hint");
+    if(!title||!body){
+      hint.classList.add("error");hint.textContent="Preencha o título e a mensagem para enviar.";
+      return;
+    }
+    var btn=e.target.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent="Enviando…";
+    admUserAction({action:"message",user_id:u.id,title:title,body:body},"Não conseguimos enviar a mensagem agora.").then(function(data){
+      var emailed=!!(data&&data.emailed);
+      openModal('<h2 id="modal-title">Mensagem enviada ✅</h2>'+
+        '<p class="sub">Caiu nos <b>Alertas</b> de '+esc(name)+
+        (emailed?" e <b>também foi por e-mail</b>.":". O e-mail <b>não saiu</b> desta vez — ficou só nos Alertas.")+
+        (data&&data.demo?" (demonstração, dados fictícios)":"")+'</p>'+
+        '<div class="adm-user-actions">'+
+        '<button class="btn btn-brand" id="adm-msg-again" type="button">Enviar outra mensagem</button>'+
+        '<button class="btn btn-ghost" id="adm-msg-done" type="button">Voltar ao usuário</button></div>');
+      toast(emailed?"Mensagem enviada: Alertas + e-mail.":"Mensagem enviada para os Alertas do usuário.");
+      document.getElementById("adm-msg-again").addEventListener("click",function(){openAdminUserMessage(u)});
+      document.getElementById("adm-msg-done").addEventListener("click",function(){openAdminUser(u.id)});
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="Enviar mensagem";
+      hint.classList.add("error");hint.textContent=err.message;
+    });
+  });
+}
+function openAdminUserBan(u){
+  var name=u.full_name||u.email||"usuário";
+  openModal('<h2 id="modal-title">Banir '+esc(name)+'?</h2>'+
+    '<p class="sub">O usuário <b>perde o acesso na hora</b>: ao entrar, vê só a tela “Sua conta foi suspensa” e não acessa mais o sistema. Você pode desbanir depois, quando quiser.</p>'+
+    '<form id="form-adm-ban" novalidate>'+
+    '<div class="field"><label class="f" for="adm-ban-reason">Motivo (opcional)</label><input id="adm-ban-reason" maxlength="200" placeholder="Ex.: uso indevido da conta" autocomplete="off"></div>'+
+    '<p class="hint" id="adm-ban-hint"></p>'+
+    '<button class="btn btn-danger btn-block" type="submit" style="padding:16px;margin-top:14px">⛔ Sim, banir usuário</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-ban-back" type="button" style="padding:14px;margin-top:10px">Voltar, não banir</button></form>');
+  document.getElementById("adm-ban-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-ban").addEventListener("submit",function(e){
+    e.preventDefault();
+    var reason=document.getElementById("adm-ban-reason").value.trim();
+    var hint=document.getElementById("adm-ban-hint");
+    var btn=e.target.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent="Banindo…";
+    admUserAction({action:"ban",user_id:u.id,reason:reason||null},"Não conseguimos banir agora.").then(function(){
+      admRefreshUserRow({id:u.id,banned:true,banned_reason:reason||null});
+      toast(name+" foi banido e perdeu o acesso.");
+      openAdminUser(u.id);
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="⛔ Sim, banir usuário";
+      hint.classList.add("error");hint.textContent=err.message;
+    });
+  });
+}
+function openAdminUserUnban(u){
+  var name=u.full_name||u.email||"usuário";
+  openModal('<h2 id="modal-title">Desbanir '+esc(name)+'?</h2>'+
+    '<p class="sub">O usuário volta a acessar o sistema normalmente, com a carteira e os alertas como estavam.</p>'+
+    '<p class="hint" id="adm-unban-hint"></p>'+
+    '<div class="adm-user-actions">'+
+    '<button class="btn btn-brand" id="adm-unban-go" type="button">✅ Sim, desbanir usuário</button>'+
+    '<button class="btn btn-ghost" id="adm-unban-back" type="button">Voltar</button></div>');
+  document.getElementById("adm-unban-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("adm-unban-go").addEventListener("click",function(){
+    var btn=this,hint=document.getElementById("adm-unban-hint");
+    btn.disabled=true;btn.textContent="Desbanindo…";
+    admUserAction({action:"unban",user_id:u.id},"Não conseguimos desbanir agora.").then(function(){
+      admRefreshUserRow({id:u.id,banned:false,banned_reason:null});
+      toast(name+" foi desbanido e voltou a ter acesso.");
+      openAdminUser(u.id);
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="✅ Sim, desbanir usuário";
+      hint.classList.add("error");hint.textContent=err.message;
+    });
+  });
+}
+function openAdminUserDelete(u){
+  var name=u.full_name||u.email||"usuário";
+  openModal('<h2 id="modal-title">Excluir '+esc(name)+' para sempre?</h2>'+
+    '<p class="sub">Isso apaga a <b>conta</b>, os <b>carros da carteira</b> e <b>todos os dados</b> deste usuário ('+esc(u.email||"—")+'). <b>Não tem volta.</b> Se a ideia é só tirar o acesso por um tempo, volte e use <b>Banir usuário</b>.</p>'+
+    '<form id="form-adm-delete" novalidate>'+
+    '<div class="field"><label class="f" for="adm-del-confirm">Para confirmar, digite EXCLUIR</label><input id="adm-del-confirm" placeholder="EXCLUIR" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'+
+    '<p class="hint" id="adm-del-hint"></p>'+
+    '<button class="btn btn-danger btn-block" id="adm-del-go" type="submit" style="padding:16px;margin-top:14px" disabled>🗑️ Excluir para sempre</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-del-back" type="button" style="padding:14px;margin-top:10px">Voltar, não excluir</button></form>');
+  var input=document.getElementById("adm-del-confirm"),go=document.getElementById("adm-del-go");
+  input.addEventListener("input",function(){
+    go.disabled=input.value.trim().toUpperCase()!=="EXCLUIR";
+  });
+  document.getElementById("adm-del-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-delete").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(input.value.trim().toUpperCase()!=="EXCLUIR")return;
+    var hint=document.getElementById("adm-del-hint");
+    go.disabled=true;go.textContent="Excluindo…";
+    admUserAction({action:"delete",user_id:u.id},"Não conseguimos excluir agora.").then(function(){
+      state.adminUsers=(state.adminUsers||[]).filter(function(x){return String(x.id)!==String(u.id)});
+      renderAdminUsers(state.adminUsers);
+      closeModal();
+      toast(name+" foi excluído: conta, carros e dados apagados.");
+    }).catch(function(err){
+      go.disabled=false;go.textContent="🗑️ Excluir para sempre";
+      hint.classList.add("error");hint.textContent=err.message;
+    });
+  });
+}
+var admUsersList=document.getElementById("adm-users-list");
+if(admUsersList)admUsersList.addEventListener("click",function(e){
+  var row=e.target.closest("[data-adm-user]");
+  if(row)openAdminUser(row.dataset.admUser);
+});
+
+/* ---------- conta suspensa (usuário banido) ----------
+   profile.banned=true vindo do dashboard: ao entrar, a pessoa vê só
+   a tela simples de suspensão, com WhatsApp do suporte e botão de
+   sair — sem acesso ao resto do app. */
+function profileIsBanned(profile){
+  return !!(profile&&profile.banned===true);
+}
+function updateBannedScreen(){
+  var screen=document.getElementById("banned-screen");
+  if(!screen)return;
+  var banned=state.logged&&profileIsBanned(state.profile);
+  screen.hidden=!banned;
+  if(banned){
+    var wa=document.getElementById("banned-whatsapp");
+    if(wa)wa.href="https://wa.me/"+SUPPORT_WHATSAPP+"?text="+encodeURIComponent("Olá! Minha conta no Alerta Total foi suspensa e preciso de ajuda para reativar.");
+    closeModal();
+  }
+}
+var bannedLogout=document.getElementById("btn-banned-logout");
+if(bannedLogout)bannedLogout.addEventListener("click",function(){doLogout()});
 /* Demonstração (sem back): um carro fictício com processo completo,
    para o detalhe, o histórico e o PDF do processo funcionarem com
    dados de exemplo — nenhum dado real é consultado. */
