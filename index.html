@@ -810,6 +810,24 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 
 /* contrato */
 .contract-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+/* cartão do contrato menor: o texto rola dentro dele (cerca de metade
+   da tela) e aceitar/voltar ficam fora, logo abaixo */
+.contract-scroll-hint{margin:-8px 0 14px;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.45}
+.contract-scroll{max-height:50vh;max-height:50dvh;overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.contract-scroll::-webkit-scrollbar{width:6px}
+.contract-scroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
+.contract-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+@media(max-width:960px){.contract-scroll{max-height:46vh;max-height:46dvh}}
+/* aceitar/voltar fora do cartão do contrato; no celular a barra fica
+   fixa acima da navegação, sempre visível enquanto lê */
+.contract-actions{display:flex;gap:12px;align-items:center;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.contract-actions #btn-sign{flex:1;margin-left:auto;max-width:460px;padding:17px;font-size:17px}
+@media(max-width:960px){
+  .contract-actions{position:sticky;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;margin-top:16px;padding:12px}
+  .contract-actions .btn{padding:15px 14px;font-size:15.5px;line-height:1.25;white-space:nowrap}
+  .contract-actions #btn-sign{max-width:none;white-space:normal}
+  .contract-actions .back-long{display:none}
+}
 .clauses{counter-reset:clause;display:grid;gap:16px}
 .clause{display:flex;gap:14px;font-size:15px;line-height:1.6;color:var(--ink2)}
 .clause::before{counter-increment:clause;content:counter(clause);flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue-bg);color:var(--brand-ink);display:grid;place-items:center;font-weight:900;font-size:13.5px;margin-top:1px}
@@ -882,11 +900,14 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .vinculo-box h4{margin:0 0 5px;font-size:16px;color:var(--warn-ink)}
 .vinculo-box p{margin:0 0 13px;color:var(--warn-ink);font-size:14.5px;line-height:1.6}
 .vinculo-box .row{display:flex;gap:10px;flex-wrap:wrap}
-.otp-box{background:var(--card2);border:1.5px solid var(--line2);border-radius:17px;padding:18px;margin-bottom:18px}
-.otp-box h3{margin:0 0 6px;font-size:17px;color:var(--brand-ink)}
-.otp-box p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.6}
-.otp-box input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:700;letter-spacing:.35em;text-align:center;padding:15px;border:2px solid var(--line);border-radius:14px;background:var(--card);outline:none}
+.otp-box{background:var(--card2);border:1.5px solid var(--line2);border-radius:17px;padding:22px 20px}
+.otp-box h2{margin:0 0 8px;font-size:23px;line-height:1.3;color:var(--brand-ink);overflow-wrap:anywhere}
+.otp-box>p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.6}
+.otp-box input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:700;letter-spacing:.35em;text-indent:.35em;text-align:center;padding:15px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);outline:none}
 .otp-box input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.otp-box .otp-resend{margin:14px 0 0;text-align:center;color:var(--muted);font-size:14.5px}
+.otp-box .otp-resend .link-btn:disabled{color:var(--faint);text-decoration:none;cursor:default}
+.otp-box .otp-back{display:block;margin:8px auto 0}
 .copyrow{display:flex;gap:9px;margin-top:18px}
 .copyrow input{flex:1;min-width:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:13px;border:2px solid var(--line);border-radius:14px;background:var(--card2);color:var(--muted)}
 .copyrow button{flex:none;border:0;border-radius:14px;padding:0 22px;background:var(--brand);color:#fff;font-weight:900}
@@ -1864,7 +1885,7 @@ img,svg{max-width:100%}
 @media(max-width:960px){
   /* acima da barra de navegação inferior, sem cobrir os botões dela */
   .support-fab{right:14px;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #support-widget.support-raised .support-fab{bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #support-widget.support-raised .support-fab{bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .support-panel{right:10px;left:10px;width:auto;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:min(620px,calc(100dvh - 196px))}
 }
 @media(prefers-reduced-motion:reduce){
@@ -2393,7 +2414,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="login-box">
         <button class="backlink" data-nav="landing" type="button">← Voltar para a página inicial</button>
         <div class="login-card">
-          <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+          <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
             <button id="tab-entrar" aria-current="true" type="button">Entrar</button>
             <button id="tab-cadastro" aria-current="false" type="button">Criar conta</button>
           </div>
@@ -2427,17 +2448,21 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
           <form id="form-cadastro" novalidate hidden>
             <div class="otp-box" id="otp-block" hidden>
-              <h3>Digite o código de 8 dígitos enviado ao seu e-mail</h3>
-              <p>Enviamos um código de confirmação para <b id="otp-email"></b>. Digite o código para ativar sua conta e entrar.</p>
+              <h2>Digite o código que enviamos para <span id="otp-email"></span></h2>
+              <p>Abra seu e-mail, copie o <b>código de 6 dígitos</b> e digite aqui para confirmar sua conta e entrar. Se não achar, confira o spam ou o lixo eletrônico.</p>
               <div class="field">
-                <label class="f" for="cad-otp">Código de confirmação</label>
-                <input id="cad-otp" inputmode="numeric" autocomplete="one-time-code" placeholder="00000000" maxlength="8">
+                <label class="f" for="cad-otp">Código de 6 dígitos</label>
+                <input id="cad-otp" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="000000" maxlength="6" aria-describedby="otp-hint">
+                <p class="hint" id="otp-hint" role="alert"></p>
+                <p class="hint" id="otp-demo-note" hidden>Demonstração: digite qualquer código de 6 dígitos para ver o fluxo completo.</p>
               </div>
-              <button class="btn btn-accent btn-block" id="btn-otp-verify" type="button" style="padding:16px">Confirmar código e entrar</button>
-              <p class="hint" style="text-align:center;margin-top:12px">Não chegou? Confira o spam ou <button class="link-btn" id="btn-otp-resend" type="button">reenviar o código</button>.</p>
+              <button class="btn btn-accent btn-block" id="btn-otp-verify" type="button" style="padding:16px">Confirmar código</button>
+              <p class="otp-resend">Não chegou? <button class="link-btn" id="btn-otp-resend" type="button">Reenviar código</button></p>
+              <button class="link-btn otp-back" id="btn-otp-back" type="button">← Voltar e corrigir o e-mail</button>
             </div>
+            <div id="cad-fields">
             <h2>Crie sua conta</h2>
-            <p class="sub">Depois você escolhe o plano pelo tamanho da carteira, assina o contrato na tela e cadastra os carros comprados.</p>
+            <p class="sub">Ao criar a conta, enviamos um <b>código de 6 dígitos</b> para o seu e-mail: é só copiar o código e digitar aqui para confirmar. Depois você escolhe o plano pelo tamanho da carteira, assina o contrato na tela e cadastra os carros comprados.</p>
             <div class="field">
               <label class="f" for="cad-nome">Nome completo</label>
               <input id="cad-nome" autocomplete="name" placeholder="Seu nome">
@@ -2455,8 +2480,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <input id="cad-pass" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
               <p class="hint" id="cad-hint">Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.</p>
             </div>
-            <button class="btn btn-accent btn-block" type="submit" style="padding:17px;font-size:17px">Criar conta e escolher plano</button>
+            <button class="btn btn-accent btn-block" type="submit" style="padding:17px;font-size:17px">Criar conta e receber o código</button>
             <p class="hint" style="text-align:center;margin-top:13px">Ao criar a conta, você concorda com os <button class="link-btn" data-nav="legal" data-legal="termos" type="button">Termos de uso</button> e a <button class="link-btn" data-nav="legal" data-legal="privacidade" type="button">Política de privacidade</button> do Alerta Total.</p>
+            </div>
           </form>
         </div>
       </div>
@@ -3070,12 +3096,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <h1>Assinatura do contrato</h1>
             <p>Leia o resumo, confirme seus dados e assine digitalmente. A vigilância da sua carteira no novo plano começa assim que você assinar.</p>
           </div>
-          <button class="btn btn-ghost btn-sm" data-open-plano type="button">← Voltar aos planos</button>
         </div>
         <div class="contract-grid">
-          <div class="card">
+          <div class="card contract-card">
             <h2 style="margin:0 0 18px;font-size:20px">Resumo do contrato</h2>
-            <div class="clauses">
+            <p class="contract-scroll-hint">Role dentro do cartão para ler o contrato inteiro ↓</p>
+            <div class="clauses contract-scroll" tabindex="0" role="region" aria-label="Resumo do contrato — role para ler o texto inteiro">
               <div class="clause"><span><b>Serviço.</b> Monitoramento recorrente e automático dos sinais de localização do veículo (mandado expedido, bloqueio Renajud no Detran, carta precatória, certidões do oficial de justiça e apreensão) em processos de busca e apreensão, varrendo os tribunais estaduais e federais de todo o Brasil (cobertura nacional, de norte a sul) pelo CPF do titular do financiamento de cada carro da sua carteira, com tag de cor por veículo dizendo o fato da busca e apreensão — montada a partir das movimentações publicadas pelo tribunal — enquanto aguarda a quitação.</span></div>
               <div class="clause"><span><b>Alertas.</b> As verificações acontecem em varreduras frequentes. Quando uma delas detectar um sinal de localização novo nas movimentações publicadas, você é avisado no WhatsApp cadastrado (e por e-mail) com a orientação de agir, as tags de cor do carro são atualizadas e a novidade fica registrada no histórico. Se as movimentações indicarem bloqueio Renajud (ofício ao Detran / inserção de restrição judicial), o campo do Renajud ganha a tag vermelha de bloqueio ativo em destaque, com a explicação e as datas em linguagem simples. A busca é feita somente pelo CPF do titular do financiamento; o nome cadastrado serve apenas para organizar a sua carteira.</span></div>
               <div class="clause"><span><b>Quantidade de veículos.</b> O plano <b id="clause-plan">Plus</b> cobre até <b id="clause-slots">5 veículos</b> da sua carteira monitorados ao mesmo tempo. Carros acima do limite só entram com a troca para um plano maior; carros quitados e transferidos podem sair da carteira.</span></div>
@@ -3104,9 +3130,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <p class="hint" id="sign-hint">A assinatura digital vale como aceite do contrato, com data e hora registradas.</p>
             </div>
             <div class="pay-error" id="contract-slots-warning" role="alert"></div>
-            <button class="btn btn-accent btn-block" id="btn-sign" type="button" style="padding:17px;font-size:17px">Assinar e ir para o pagamento</button>
             <p class="hint" style="text-align:center;margin-top:12px">Sem fidelidade · cancele quando quiser<br><button class="link-btn" data-nav="legal" data-legal="termos" type="button">Termos de uso</button> · <button class="link-btn" data-nav="legal" data-legal="privacidade" type="button">Privacidade</button></p>
           </div>
+        </div>
+        <div class="contract-actions">
+          <button class="btn btn-ghost" data-open-plano type="button">← Voltar<span class="back-long">&nbsp;aos planos</span></button>
+          <button class="btn btn-accent" id="btn-sign" type="button">Assinar e ir para o pagamento</button>
         </div>
       </section>
 
@@ -3866,7 +3895,7 @@ function backendError(err,fallback){
   if(/email not confirmed/i.test(msg))return "Seu e-mail ainda não foi confirmado. Use o código enviado para ele.";
   if(/user already registered/i.test(msg))return "Este e-mail já tem conta. Toque em Entrar para acessar.";
   if(/password should be/i.test(msg))return "A senha precisa de pelo menos 6 caracteres.";
-  if(/token has expired|invalid.*otp|otp.*invalid/i.test(msg))return "Código inválido ou expirado. Confira o código do e-mail ou peça um novo.";
+  if(/token has expired|invalid.*otp|otp.*invalid/i.test(msg))return "Código incorreto ou expirado. Confira e tente de novo.";
   if(/failed to fetch|network/i.test(msg))return "Sem conexão agora. Confira sua internet e tente de novo.";
   return friendlyMessage(msg,fallback);
 }
@@ -4537,10 +4566,10 @@ function syncSupportWidget(){
   var show=currentView==="app";
   if(!show)closeSupport(false);
   w.hidden=!show;
-  /* no relatório da Capivara, o balão sobe para não cobrir os
-     botões "Baixar PDF do relatório" */
+  /* no relatório da Capivara e no contrato, o balão sobe para não
+     cobrir os botões de ação no fim da tela */
   var report=document.getElementById("cap-report-view");
-  w.classList.toggle("support-raised",show&&currentTab==="capivara"&&!!report&&!report.hidden);
+  w.classList.toggle("support-raised",show&&(currentTab==="contrato"||(currentTab==="capivara"&&!!report&&!report.hidden)));
   if(show&&!w.dataset.seen){
     w.dataset.seen="1";
     document.getElementById("support-fab").classList.add("appear");
@@ -5198,6 +5227,8 @@ function fillContractSummary(){
 }
 function openContract(opts){
   fillContractSummary();
+  var contractScroll=document.querySelector(".contract-scroll");
+  if(contractScroll)contractScroll.scrollTop=0;
   document.getElementById("accept-check").checked=false;
   document.getElementById("sign-name").value="";
   var hint=document.getElementById("sign-hint");
@@ -7601,15 +7632,62 @@ function clearSessionUI(){
   renderPlans();renderVehicles();updateAdminVisibility();
 }
 function pageUrl(){return "https://alertatotal.app/"}
+/* Confirmação de cadastro por CÓDIGO de 6 dígitos enviado ao e-mail
+   (não é link: a pessoa copia o código e digita aqui). */
 var pendingOtpEmail="";
+var otpResendTimer=null;
+function otpHint(msg,isError){
+  var hint=document.getElementById("otp-hint");
+  hint.classList.toggle("error",!!isError);
+  hint.textContent=msg||"";
+}
+function startOtpCooldown(){
+  var btn=document.getElementById("btn-otp-resend");
+  var left=60;
+  clearInterval(otpResendTimer);
+  btn.disabled=true;
+  btn.textContent="Reenviar código em "+left+"s";
+  otpResendTimer=setInterval(function(){
+    left--;
+    if(left<=0){
+      clearInterval(otpResendTimer);otpResendTimer=null;
+      btn.disabled=false;btn.textContent="Reenviar código";
+      return;
+    }
+    btn.textContent="Reenviar código em "+left+"s";
+  },1000);
+}
 function showOtpBlock(email){
   pendingOtpEmail=email;
   document.getElementById("otp-email").textContent=email;
+  document.getElementById("cad-fields").hidden=true;
+  document.getElementById("auth-tabs").hidden=true;
   document.getElementById("otp-block").hidden=false;
+  document.getElementById("otp-demo-note").hidden=BACKEND_READY;
   document.getElementById("cad-otp").value="";
+  otpHint("");
+  startOtpCooldown();
   document.getElementById("cad-otp").focus();
   document.getElementById("otp-block").scrollIntoView({behavior:"smooth",block:"center"});
 }
+function hideOtpBlock(){
+  pendingOtpEmail="";
+  clearInterval(otpResendTimer);otpResendTimer=null;
+  var btn=document.getElementById("btn-otp-resend");
+  btn.disabled=false;btn.textContent="Reenviar código";
+  document.getElementById("otp-block").hidden=true;
+  document.getElementById("cad-fields").hidden=false;
+  document.getElementById("auth-tabs").hidden=false;
+  otpHint("");
+}
+document.getElementById("cad-otp").addEventListener("input",function(){
+  this.value=this.value.replace(/\D/g,"").slice(0,6);
+});
+document.getElementById("btn-otp-back").addEventListener("click",function(){
+  hideOtpBlock();
+  var email=document.getElementById("cad-email");
+  email.focus();email.select();
+});
 document.getElementById("form-login").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("login-email").value.trim();
@@ -7679,7 +7757,16 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
   if(email.indexOf("@")<1)return fail("Confira o e-mail informado.");
   if(whats.length<10)return fail("Informe seu WhatsApp com DDD — é para ele que vão os alertas.");
   if(pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres.");
-  if(!BACKEND_READY||!sb)return fail(ACTIVATION_MSG);
+  if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
+  if(!BACKEND_READY){
+    /* demonstração sem back: mesmo fluxo, qualquer código de 6 dígitos vale */
+    hint.classList.remove("error");
+    hint.textContent="Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.";
+    showOtpBlock(email);
+    toast("Demonstração: digite qualquer código de 6 dígitos.");
+    return;
+  }
+  if(!sb)return fail(ACTIVATION_MSG);
   hint.classList.remove("error");hint.textContent="Criando sua conta…";
   var btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
   sb.auth.signUp({email:email,password:pass,options:{data:{full_name:name,whatsapp:whats}}}).then(function(res){
@@ -7692,10 +7779,10 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
         toast("Conta criada, "+name.split(" ")[0]+"! Agora é só assinar o contrato do plano "+(state.pendingPlan||state.plan||PLANS.essencial).name+".");
       });
     }
-    /* confirmação por código de 8 dígitos */
+    /* confirmação por código de 6 dígitos enviado ao e-mail */
     hint.textContent="Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.";
     showOtpBlock(email);
-    toast("Enviamos um código de 8 dígitos para o seu e-mail.");
+    toast("Enviamos um código de 6 dígitos para o seu e-mail.");
   }).catch(function(err){
     btn.disabled=false;
     return Promise.resolve(backendError(err)).then(fail);
@@ -7703,38 +7790,72 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
 });
 document.getElementById("btn-otp-verify").addEventListener("click",function(){
   var token=document.getElementById("cad-otp").value.replace(/\D/g,"");
-  var hint=document.getElementById("cad-hint");
   if(!pendingOtpEmail)return;
-  if(token.length!==8){
-    hint.classList.add("error");hint.textContent="Digite o código de 8 dígitos enviado ao seu e-mail.";
+  if(token.length!==6){
+    otpHint("Digite os 6 dígitos do código que enviamos para o seu e-mail.",true);
     document.getElementById("cad-otp").focus();return;
   }
-  if(!BACKEND_READY||!sb){hint.classList.add("error");hint.textContent=ACTIVATION_MSG;return}
+  if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
+  if(!BACKEND_READY){
+    /* demonstração sem back: qualquer código de 6 dígitos confirma */
+    var name=document.getElementById("cad-nome").value.trim();
+    var email=pendingOtpEmail;
+    hideOtpBlock();
+    seedDemoVehicle();
+    state.logged=true;state.userName=name||"Cliente (demonstração)";state.userEmail=email;
+    try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
+    document.getElementById("user-name").textContent=state.userName;
+    document.getElementById("greeting").textContent="Olá, "+(name.split(" ")[0]||"cliente");
+    renderUserAvatar();renderVehicles();updateAdminVisibility();
+    clearPendingRoute();
+    openContract({replace:true});
+    toast("Conta confirmada! Agora é só assinar o contrato do plano "+state.pendingPlan.name+".");
+    return;
+  }
+  if(!sb){otpHint(ACTIVATION_MSG,true);return}
   var btn=this;btn.disabled=true;btn.textContent="Confirmando…";
+  otpHint("");
+  function otpFail(err){
+    btn.disabled=false;btn.textContent="Confirmar código";
+    var raw=String((err&&err.message)||err||"");
+    otpHint(/failed to fetch|network/i.test(raw)
+      ?"Sem conexão agora. Confira sua internet e tente de novo."
+      :"Código incorreto ou expirado. Confira e tente de novo.",true);
+    document.getElementById("cad-otp").focus();
+    document.getElementById("cad-otp").select();
+  }
   sb.auth.verifyOtp({email:pendingOtpEmail,token:token,type:"signup"}).then(function(res){
-    btn.disabled=false;btn.textContent="Confirmar código e entrar";
-    if(res.error)return Promise.resolve(backendError(res.error)).then(function(m){
-      hint.classList.add("error");hint.textContent=m;
-    });
-    pendingOtpEmail="";
-    document.getElementById("otp-block").hidden=true;
-    hint.classList.remove("error");
-    if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
-    return enterApp(res.data.user).then(function(){
+    if(res.error)return otpFail(res.error);
+    btn.disabled=false;btn.textContent="Confirmar código";
+    hideOtpBlock();
+    return enterApp(res.data&&res.data.user).then(function(){
       toast("Conta confirmada! Agora é só assinar o contrato do plano "+(state.pendingPlan||PLANS.essencial).name+".");
     });
-  }).catch(function(err){
-    btn.disabled=false;btn.textContent="Confirmar código e entrar";
-    return Promise.resolve(backendError(err)).then(function(m){
-      hint.classList.add("error");hint.textContent=m;
-    });
-  });
+  }).catch(otpFail);
 });
 document.getElementById("btn-otp-resend").addEventListener("click",function(){
-  if(!pendingOtpEmail||!BACKEND_READY||!sb)return;
+  if(!pendingOtpEmail||this.disabled)return;
+  if(!BACKEND_READY){
+    otpHint("");
+    startOtpCooldown();
+    toast("Demonstração: digite qualquer código de 6 dígitos.");
+    document.getElementById("cad-otp").focus();
+    return;
+  }
+  if(!sb){otpHint(ACTIVATION_MSG,true);return}
+  var btn=this;btn.disabled=true;btn.textContent="Reenviando…";
   sb.auth.resend({type:"signup",email:pendingOtpEmail}).then(function(res){
-    if(res.error)return Promise.resolve(backendError(res.error)).then(function(m){toast(m)});
+    if(res.error){
+      btn.disabled=false;btn.textContent="Reenviar código";
+      return Promise.resolve(backendError(res.error)).then(function(m){otpHint(m,true)});
+    }
+    otpHint("");
+    startOtpCooldown();
     toast("Código reenviado para o seu e-mail.");
+    document.getElementById("cad-otp").focus();
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Reenviar código";
+    return Promise.resolve(backendError(err)).then(function(m){otpHint(m,true)});
   });
 });
 function doLogout(){
