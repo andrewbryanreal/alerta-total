@@ -1950,6 +1950,35 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .cap-p-honesty{margin:13px 2px 0;font-size:11.5px;line-height:1.62;color:#5b6b82}
   .cap-p-company{margin:15px 0 0;padding-top:13px;border-top:2px solid #c9dcfa;text-align:center;font-size:12.5px;font-weight:900;color:#0b2a5b}
   .cap-p-generated{margin:4px 0 0;text-align:center;font-size:11px;font-weight:600;color:#98a5ba}
+  /* PDF do processo completo: mesmo padrão premium da Capivara,
+     com marca d'água discreta repetida em todas as páginas */
+  .proc-p-watermark{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .proc-p-watermark-in{display:flex;flex-direction:column;align-items:center;gap:6px;transform:rotate(-24deg);opacity:.07;color:#0b2a5b;text-align:center}
+  .proc-p-watermark-in b{font-size:64px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+  .proc-p-watermark-in span{font-size:15px;font-weight:900;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+  .proc-p-bank-value{display:block;font-size:19px;font-weight:900;letter-spacing:-.01em;margin:3px 0 1px;line-height:1.25}
+  .proc-p-overall-explain{margin:10px 0 0;font-size:14.5px;line-height:1.6;font-weight:600;opacity:.96}
+  .proc-p-overall-explain b{font-weight:900}
+  .cap-p-section.proc-p-long{break-inside:auto}
+  .proc-p-intro{margin:11px 0 0;font-size:13.5px;line-height:1.6;color:#5b6b82;font-weight:600}
+  .proc-p-timeline{list-style:none;margin:14px 0 2px;padding:0;position:relative}
+  .proc-p-timeline::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:#dbe5f3}
+  .proc-p-timeline li{position:relative;padding:0 0 17px 36px;break-inside:avoid}
+  .proc-p-timeline li:last-child{padding-bottom:3px}
+  .proc-p-timeline .pt{position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #c9dcfa}
+  .proc-p-timeline li.hot .pt{border-color:#d92d20;background:#fee4e2}
+  .proc-p-timeline li.good .pt{border-color:#12b76a;background:#d3f8df}
+  .proc-p-timeline .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700;color:#5b6b82}
+  .proc-p-timeline b{display:block;font-size:15.5px;margin:2px 0 3px;color:#101828;line-height:1.35}
+  .proc-p-timeline .desc{display:block;font-size:14px;line-height:1.55;color:#344054}
+  .proc-p-moves{margin-top:12px;border:1.5px solid #e2e8f2;border-radius:13px;overflow:hidden}
+  .proc-p-move{display:flex;gap:16px;padding:10px 14px;border-bottom:1px solid #e8eef6;break-inside:avoid}
+  .proc-p-move:last-child{border-bottom:0}
+  .proc-p-move:nth-child(even){background:#f7faff}
+  .proc-p-move .when{flex:none;width:86px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700;color:#5b6b82;padding-top:2px}
+  .proc-p-move b{display:block;font-size:14.5px;line-height:1.4;color:#101828}
+  .proc-p-move .desc{display:block;margin-top:2px;font-size:13.5px;line-height:1.55;color:#344054}
+  .proc-p-empty{margin:12px 0 2px;font-size:14.5px;line-height:1.6;color:#344054;font-weight:600}
 }
 </style>
 </head>
@@ -3621,7 +3650,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-36";
+const APP_VERSION = "2026-12-16-37";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5756,12 +5785,21 @@ function milestoneItemsOf(p){
   }
   return items.filter(function(m){return m.label}).sort(function(a,b){return ts(a)-ts(b)});
 }
-function processHistoryHTML(v){
+function processPdfButtonHTML(v){
+  return '<button class="btn btn-accent btn-block" data-proc-pdf="'+esc(plateKey(v&&v.plate))+'" type="button" style="margin-top:18px;padding:17px;font-size:17px">⬇️ Baixar PDF do processo completo</button>'+
+    '<p class="hint" style="margin:9px 0 0">O botão baixa o processo completo deste carro, desde o início: abra o arquivo e escolha <b>“Salvar como PDF”</b> para guardar.</p>';
+}
+function processHistoryHTML(v,withPdf){
   var procs=(v&&v.processes)||[];
   var groups=procs.map(function(p,i){return {p:p,i:i,items:milestoneItemsOf(p)}}).filter(function(g){return g.items.length});
   if(!groups.length&&v&&Array.isArray(v.milestones)&&v.milestones.length)
     groups=[{p:v,i:0,items:milestoneItemsOf(v)}];
-  if(!groups.length)return "";
+  if(!groups.length){
+    if(!withPdf)return "";
+    return '<div class="history-box"><h4>Histórico do processo</h4>'+
+      '<p style="margin:0;color:var(--muted);font-size:15px;line-height:1.6">Nenhuma movimentação de processo registrada para este carro até hoje.</p>'+
+      processPdfButtonHTML(v)+"</div>";
+  }
   var html='<div class="history-box"><h4>Histórico do processo</h4>';
   groups.forEach(function(g){
     if(groups.length>1)html+="<h5>Processo "+(g.i+1)+(paidOffOf(v)||paidOffOf(g.p)?" · anterior — financiamento quitado":(g.p&&g.p.closed?((gravameActiveOf(g.p)||gravameActiveOf(v))?" · anterior — busca e apreensão finalizada":" · anterior — sem processo ativo hoje"):""))+"</h5>";
@@ -5772,7 +5810,195 @@ function processHistoryHTML(v){
         (m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+"</li>";
     }).join("")+"</ol>";
   });
-  return html+"</div>";
+  return html+(withPdf?processPdfButtonHTML(v):"")+"</div>";
+}
+/* ---------- PDF do processo completo ----------
+   Mesmo padrão premium do PDF da Capivara (cabeçalho azul-marinho,
+   selos coloridos, blocos por assunto, rodapé com o CNPJ da
+   Facilita) e mesmo caminho de impressão (arquivo que abre chamando
+   "Salvar como PDF"), com marca d'água discreta do Alerta Total
+   repetida em todas as páginas. Só usa os dados já carregados do
+   veículo (dashboard: processes/milestones/timeline + updates) —
+   nenhuma consulta nova a fornecedor para gerar o PDF. */
+function procDateTs(raw,label){
+  var s=String(raw||label||"");
+  var br=/(\d{2})\/(\d{2})\/(\d{4})/.exec(s);
+  if(br)return new Date(+br[3],+br[2]-1,+br[1]).getTime();
+  var d=new Date(s);
+  return isNaN(d.getTime())?Infinity:d.getTime();
+}
+function procMovementItemsOf(p){
+  var raw=null;
+  if(p&&Array.isArray(p.timeline)&&p.timeline.length)raw=p.timeline;
+  else if(p&&Array.isArray(p.movements)&&p.movements.length)raw=p.movements;
+  else if(p&&Array.isArray(p.movimentacoes)&&p.movimentacoes.length)raw=p.movimentacoes;
+  if(!raw)return [];
+  return raw.map(function(m,i){
+    return {date:m.dateLabel||closureDateLabel(m.date||m.data),raw:m.date||m.data||m.dateLabel||"",
+      label:cleanMilestoneText(m.title||m.label||m.name||m.nome||"Movimentação do processo"),
+      desc:cleanMilestoneText(m.desc||m.description||m.descricao||""),tone:m.tone||"",ord:i};
+  }).filter(function(m){return m.label})
+    .sort(function(a,b){var d=procDateTs(a.raw,a.date)-procDateTs(b.raw,b.date);return d||a.ord-b.ord});
+}
+function procUpdatesOf(v){
+  return (state.updates||[]).filter(function(u){
+    return u&&plateKey(u.plate)===plateKey(v&&v.plate)&&String(u.kind||"mov")!=="check";
+  }).map(function(u,i){
+    return {date:closureDateLabel(u.date),raw:u.date||"",label:cleanMilestoneText(u.title||"Atualização do processo"),
+      desc:cleanMilestoneText(u.desc||""),tone:u.tone||"",ord:i};
+  }).sort(function(a,b){var d=procDateTs(a.raw,a.date)-procDateTs(b.raw,b.date);return d||a.ord-b.ord});
+}
+function procSameItems(a,b){
+  if(a.length!==b.length)return false;
+  return a.every(function(m,i){return m.date===b[i].date&&m.label===b[i].label});
+}
+function procSealOf(key){
+  return key==="ok"?"ok":key==="warn"?"warn":(key==="bad"||key==="critical")?"bad":"none";
+}
+function procRenajudInfo(v){
+  var includedAt=renajudIncludedLabel(v),removedAt=renajudRemovedLabel(v);
+  var detran=renajudDetranState(v),verifiedAt=renajudVerifiedLabel(v);
+  var conferido=verifiedAt?" <b>Conferido no Detran em "+esc(verifiedAt)+".</b>":"";
+  if(renajudActiveOf(v))return {seal:"bad",label:"🔴 Bloqueio Renajud ativo — pedido pelo banco",
+    explain:paidOffOf(v)
+      ?"O <b>financiamento está quitado</b>, mas o <b>bloqueio Renajud ainda consta no Detran</b> — o banco quitou e <b>não retirou o bloqueio</b>. Vale cobrar a retirada dele: sem isso o carro <b>não transfere</b> e <b>pode ser apreendido em blitz</b>."+conferido
+      :"O banco pediu o bloqueio Renajud"+(includedAt?" em <b>"+esc(includedAt)+"</b>":"")+": o carro <b>não pode ser transferido</b> nem licenciado e <b>pode ser apreendido em blitz</b> enquanto o bloqueio estiver ativo no Detran."+conferido};
+  if(v.renajud==="removed"||removedAt)return {seal:"ok",label:"🟢 Renajud encerrado pelo banco",
+    explain:(includedAt?"O banco pediu o bloqueio em <b>"+esc(includedAt)+"</b> e depois pediu a retirada: ":"O banco pediu a retirada do bloqueio: ")+
+      "<b>bloqueio retirado"+(removedAt?" em "+esc(removedAt):"")+"</b>. Hoje o carro está <b>sem bloqueio no Detran</b> — pode regularizar a documentação e rodar."+conferido};
+  if(detran===false||v.renajud===false)return {seal:"ok",label:"🟢 Sem bloqueio Renajud",
+    explain:"Nenhum bloqueio judicial consta no Detran para este carro."+conferido+
+      " Se o juiz mandar bloquear, a tag acende no detalhe do carro e você é avisado no WhatsApp."};
+  return {seal:"none",label:"⚪ Renajud em verificação",
+    explain:"Estamos verificando no Detran se há bloqueio judicial para este carro."};
+}
+function procSection(icon,title,seal,sealLabel,body,long){
+  return '<div class="cap-p-section '+seal+(long?" proc-p-long":"")+'"><div class="cap-p-section-top">'+
+    '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">'+icon+'</span><h2>'+esc(title)+'</h2></span>'+
+    '<span class="cap-p-seal '+seal+'">'+esc(sealLabel)+'</span></div>'+body+"</div>";
+}
+function procRowsTable(rows){
+  var shown=rows.filter(function(r){return r[1]!==null&&r[1]!==undefined&&String(r[1]).trim()!==""&&String(r[1]).trim()!=="—"});
+  if(!shown.length)return "";
+  return '<table class="cap-p-table">'+shown.map(function(r){
+    return '<tr><td class="cap-p-k">'+esc(r[0])+'</td><td class="cap-p-v">'+esc(r[1])+"</td></tr>";
+  }).join("")+"</table>";
+}
+function procTimelineHTML(items){
+  return '<ol class="proc-p-timeline">'+items.map(function(m){
+    var t=String(m.tone||"").toLowerCase();
+    var tone=(t==="good"||t==="ok"||t==="positivo")?"good":(t==="hot"||t==="bad"||t==="urgent"||t==="urgente")?"hot":"";
+    return '<li class="'+tone+'"><span class="pt"></span>'+(m.date?'<span class="when">'+esc(m.date)+"</span>":"")+
+      "<b>"+esc(m.label)+"</b>"+(m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+"</li>";
+  }).join("")+"</ol>";
+}
+function procMovesHTML(items){
+  return '<div class="proc-p-moves">'+items.map(function(m){
+    return '<div class="proc-p-move"><span class="when">'+esc(m.date||"—")+'</span><span><b>'+esc(m.label)+"</b>"+
+      (m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+"</span></div>";
+  }).join("")+"</div>";
+}
+function procPrintHTML(v){
+  var u=urgencyOf(v),seal=procSealOf(u.key),ren=procRenajudInfo(v);
+  var procs=(v&&Array.isArray(v.processes))?v.processes:[];
+  var bank=(v.bank&&String(v.bank).trim()!=="—")?v.bank:(gravameBankOf(v)||(procs.filter(function(p){return p.banco_autor})[0]||{}).banco_autor||"");
+  var model=v.nickname?v.nickname+" · "+v.model:v.model;
+  var groups=procs.map(function(p,i){
+    return {p:p,i:i,marcos:milestoneItemsOf(p),moves:procMovementItemsOf(p)};
+  });
+  if(!groups.length&&(v.milestones&&v.milestones.length||procUpdatesOf(v).length))
+    groups=[{p:v,i:0,marcos:milestoneItemsOf(v),moves:[]}];
+  var updates=procUpdatesOf(v);
+  /* atualizações da carteira não dizem de qual processo são: com um
+     processo só, elas completam a lista dele; com vários, entram uma
+     única vez numa seção geral, sem repetir nem atribuir errado */
+  var generalMoves=[];
+  if(groups.length===1&&!groups[0].moves.length&&updates.length)groups[0].moves=updates;
+  else if(groups.length>1&&updates.length&&groups.some(function(g){return !g.moves.length}))generalMoves=updates;
+  var totalMarcos=0,totalMoves=generalMoves.length;
+  groups.forEach(function(g){
+    totalMarcos+=g.marcos.length;
+    if(g.moves.length&&!procSameItems(g.marcos,g.moves))totalMoves+=g.moves.length;
+  });
+  var countChips=
+    (totalMarcos?'<span class="cap-p-count">📅 '+totalMarcos+(totalMarcos===1?" marco":" marcos")+" desde o início</span>":"")+
+    (totalMoves?'<span class="cap-p-count">📋 '+totalMoves+(totalMoves===1?" movimentação":" movimentações")+"</span>":"")+
+    '<span class="cap-p-count">'+esc(ren.label)+"</span>";
+  var processSections=groups.map(function(g){
+    var p=g.p,html="";
+    var idRows=procRowsTable([
+      ["Número do processo",p.cnj?cnjFmt(p.cnj):""],
+      ["Classe",p.classe||""],
+      ["Tribunal",p.tribunal||""],
+      ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")],
+      ["Banco autor",p.banco_autor||""],
+      ["Valor da causa",(p.valor_causa===null||p.valor_causa===undefined)?"":fmtMoney(p.valor_causa)],
+      ["Situação deste processo",p.closed||paidOffOf(p)?levelChipText(p):(p.stage_label||"")]
+    ]);
+    var titleSuffix=groups.length>1?" "+(g.i+1):"";
+    if(idRows)html+=procSection("⚖️","Processo"+titleSuffix,seal,levelChipText(p),idRows);
+    if(g.marcos.length)
+      html+=procSection("🕘","Marcos do processo"+titleSuffix+", desde o início",seal,
+        g.marcos.length+(g.marcos.length===1?" marco":" marcos"),
+        '<p class="proc-p-intro">Os momentos que importam, em linguagem simples e em ordem cronológica — do primeiro passo do banco até hoje.</p>'+
+        procTimelineHTML(g.marcos),true);
+    if(g.moves.length&&!procSameItems(g.marcos,g.moves))
+      html+=procSection("📋","Todas as movimentações"+titleSuffix,seal,
+        g.moves.length+(g.moves.length===1?" movimentação":" movimentações"),
+        '<p class="proc-p-intro">A lista completa das movimentações publicadas pelo tribunal, com a data e o título traduzido para linguagem simples, em ordem cronológica.</p>'+
+        procMovesHTML(g.moves),true);
+    return html;
+  }).join("");
+  if(generalMoves.length)
+    processSections+=procSection("📋","Movimentações registradas na carteira",seal,
+      generalMoves.length+(generalMoves.length===1?" movimentação":" movimentações"),
+      '<p class="proc-p-intro">Atualizações deste carro registradas na sua carteira, em ordem cronológica.</p>'+
+      procMovesHTML(generalMoves),true);
+  if(!processSections)
+    processSections=procSection("🕘","Histórico do processo",seal,"Sem movimentações",
+      '<p class="proc-p-empty">Nenhum processo de busca e apreensão nem movimentação registrada para este carro até hoje. Se algo aparecer, a vigilância avisa no WhatsApp e o histórico passa a ser registrado aqui.</p>');
+  var situationBody='<p class="cap-p-main">'+esc(u.label)+"</p>"+
+    '<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+urgencyExplanationHTML(v)+"</p>"+
+    ((v.closed||paidOffOf(v))&&closureSentence(v)?'<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+esc(closureSentence(v))+"</p>":"")+
+    procRowsTable([
+      ["Financiamento",paidOffOf(v)?"Quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional":gravameActiveOf(v)?"Ativo — gravame existente":""],
+      ["Vigilância",paidOffOf(v)?(renajudActiveOf(v)?"Continua só no bloqueio Renajud":"Encerrada — carro quitado, sem risco de busca e apreensão"):"Ativa — pesquisas frequentes nos tribunais"]
+    ]);
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="proc-p-watermark" aria-hidden="true"><span class="proc-p-watermark-in">'+
+    '<svg width="170" height="170" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#0b2a5b" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#0b2a5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+    "<b>Alerta Total</b><span>alertatotal.app</span></span></div>"+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">📄 Processo completo</span><br><span class="cap-p-level">Busca e apreensão</span><span class="cap-p-date">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+"</span></span></div>"+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+'</span></span>'+
+    '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Veículo</span><h1>'+esc(model)+"</h1><p>"+
+    esc([v.details,v.fipe?"FIPE "+v.fipe:""].filter(Boolean).join(" · ")||"Dados do veículo nas seções abaixo")+"</p></span>"+
+    (bank?'<span class="cap-p-fipe"><span class="cap-p-fipe-label">Banco do financiamento</span><span class="proc-p-bank-value">'+esc(bank)+"</span></span>":"")+"</div>"+
+    '<div class="cap-p-overall '+seal+'"><span class="cap-p-overall-icon" aria-hidden="true">'+
+    ({ok:"✓",warn:"⚠️",bad:"🚨",none:"🔎"})[seal]+'</span><span>'+
+    '<span class="cap-p-overall-label">Situação atual · tag de cor</span>'+
+    '<div class="cap-p-overall-text">'+esc(u.label)+"</div>"+
+    '<p class="proc-p-overall-explain">'+urgencyExplanationHTML(v)+"</p>"+
+    (countChips?'<span class="cap-p-counts" style="margin-top:12px;display:flex">'+countChips+"</span>":"")+"</span></div>"+
+    procSection("🚗","Identificação do veículo",seal,"Placa "+v.plate,procRowsTable([
+      ["Modelo",model],["Placa",v.plate],["Banco do financiamento",bank],
+      [v.detailsLabel||"Cor · Combustível · Cidade",v.details||""],
+      [v.fipeLabel||"Preço FIPE",v.fipe||""],["CPF do titular",v.cpf||""]
+    ]))+
+    procSection("🚨","Situação atual da busca e apreensão",seal,u.label,situationBody)+
+    procSection("🔒","Renajud — bloqueio no Detran",ren.seal,ren.label,
+      '<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+ren.explain+"</p>")+
+    processSections+
+    '<div class="cap-p-foot">'+
+    '<div class="cap-p-trust">🛡️ <span class="cap-p-trust-strong">Processo completo, em linguagem simples:</span> situação montada a partir das <b>movimentações publicadas pelo tribunal</b>, com todos os marcos e movimentações desde o início — sem juridiquês.</div>'+
+    '<p class="cap-p-honesty">Movimentação ainda não publicada pelo tribunal não aparece neste documento, e processo em segredo de justiça sai da consulta pública. O documento reflete os dados registrados na sua carteira na data em que foi gerado.</p>'+
+    '<p class="cap-p-company">Documento gerado pelo Alerta Total · alertatotal.app · Grupo Facilita · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+" · Versão "+esc(APP_VERSION)+"</p></div>";
+}
+function procDownloadPdf(v){
+  if(!v){toast("Abra o carro primeiro para baixar o PDF do processo completo.");return}
+  downloadPrintDoc("Processo-completo-"+plateKey(v.plate)+"-Alerta-Total",
+    "Processo-completo-"+plateKey(v.plate)+"-Alerta-Total.html",procPrintHTML(v));
 }
 var LOCK_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.4"/></svg>';
 var SHIELD_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5837,7 +6063,7 @@ function vehicleCard(v,idx,compact){
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(v.plate)+"</div></div>"+
     '<div class="vehicle-info"><h3>'+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+esc(cleanStateText(v.situation,v))+"</p></div>"+
     (chip?'<div class="vehicle-chips">'+chip+"</div>":"")+"</div>"+
-    urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v)+'<div class="vehicle-meta">'+
+    urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+esc(v.bank)+"</div></div>"+
     (v.details?'<div class="kv"><div class="k">'+esc(v.detailsLabel||"Cor · Combustível · Cidade")+'</div><div class="v">'+esc(v.details)+"</div></div>":"")+
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
@@ -6153,6 +6379,12 @@ function openFinalize(idx){
 }
 document.getElementById("btn-vehicle-back").addEventListener("click",function(){showTab("garagem")});
 document.addEventListener("click",function(e){
+  var pp=e.target.closest("[data-proc-pdf]");
+  if(pp){
+    var pv=state.vehicles.filter(function(v){return plateKey(v.plate)===plateKey(pp.dataset.procPdf)})[0];
+    procDownloadPdf(pv||null);
+    return;
+  }
   var vo=e.target.closest("[data-vehicle-open]");
   if(vo){openVehicleDetail(vo.dataset.vehicleOpen);return}
   var fb=e.target.closest("[data-finalize]");
@@ -8762,8 +8994,12 @@ function capDownloadPdf(w){
   w=w||capivara.currentReport;
   if(!w||!capReportReady(w)){toast("Abra o relatório primeiro para baixar o PDF.");return}
   var plate=(w.report&&w.report.plate)||w.plate||"capivara";
-  /* baixa o relatório como arquivo: ao abrir, ele chama a tela de
-     impressão para salvar como PDF (funciona também dentro de app) */
+  downloadPrintDoc("Capivara-"+plate+"-Alerta-Total","Capivara-"+plate+"-Alerta-Total.html",capPrintHTML(w));
+}
+/* baixa o documento como arquivo: ao abrir, ele chama a tela de
+   impressão para salvar como PDF (funciona também dentro de app).
+   É o mesmo caminho do PDF da Capivara e do processo completo. */
+function downloadPrintDoc(title,filename,bodyHTML){
   var styleEl=document.querySelector("style");
   var css=styleEl?styleEl.textContent:"";
   var printCss="";
@@ -8771,21 +9007,21 @@ function capDownloadPdf(w){
   if(pi>=0)printCss=css.slice(pi+"@media print{".length).replace(/\}\s*$/,"");
   var doc="<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">"+
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"+
-    "<title>Capivara-"+esc(plate)+"-Alerta-Total</title>"+
+    "<title>"+esc(title)+"</title>"+
     "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">"+
     "<link href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap\" rel=\"stylesheet\">"+
     "<style>body{font-family:Archivo,system-ui,sans-serif;margin:0;padding:26px 16px;color:#101828;background:#dfe8f5}"+
     "#capivara-print{display:block!important;max-width:820px;margin:0 auto}"+printCss+"</style></head>"+
-    "<body><div id=\"capivara-print\">"+capPrintHTML(w)+"</div>"+
+    "<body><div id=\"capivara-print\">"+bodyHTML+"</div>"+
     "<scr"+"ipt>(function(){var done=false;function go(){if(done)return;done=true;window['pr'+'int']()}function hideBroken(im){if(im.complete&&im.naturalWidth===0){var f=im.closest?im.closest('figure'):null;if(f)f.style.display='none'}}function wait(){var imgs=[].slice.call(document.images||[]);imgs.forEach(hideBroken);var pending=imgs.filter(function(im){return !im.complete});if(!pending.length){setTimeout(go,350);return}var left=pending.length;function one(){left--;if(left<=0)setTimeout(go,150)}pending.forEach(function(im){var counted=false;function finish(){if(counted)return;counted=true;hideBroken(im);one()}if(im.complete){finish();return}im.addEventListener('load',finish);im.addEventListener('error',finish)});setTimeout(go,3000)}wait()})()<\/scr"+"ipt>"+
     "</body></html>";
   var blob=new Blob([doc],{type:"text/html;charset=utf-8"});
   var url=URL.createObjectURL(blob);
   var a=document.createElement("a");
-  a.href=url;a.download="Capivara-"+plate+"-Alerta-Total.html";
+  a.href=url;a.download=filename;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},4000);
-  toast("Relatório baixado. Abra o arquivo e escolha “Salvar como PDF”.");
+  toast("Documento baixado. Abra o arquivo e escolha “Salvar como PDF”.");
 }
 /* minhas capivaras */
 function capStatusLabel(status){
@@ -9365,13 +9601,64 @@ document.getElementById("btn-adm-refresh").addEventListener("click",function(){
   loadAdmin({force:true});
   toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
 });
+/* Demonstração (sem back): um carro fictício com processo completo,
+   para o detalhe, o histórico e o PDF do processo funcionarem com
+   dados de exemplo — nenhum dado real é consultado. */
+function seedDemoVehicle(){
+  if(BACKEND_READY||state.vehicles.length)return;
+  var milestones=[
+    {date:"2025-11-03",label:"Banco entrou com a busca e apreensão",desc:"O banco pediu ao juiz a apreensão do carro por falta de pagamento do financiamento.",tone:"hot"},
+    {date:"2025-11-18",label:"Juiz expediu o mandado — oficial procurando",desc:"A liminar foi concedida e o oficial de justiça foi autorizado a procurar o veículo.",tone:"hot"},
+    {date:"2025-12-09",label:"Oficial foi ao endereço e não localizou o carro",desc:"O oficial esteve no endereço do mandado, não achou o veículo e devolveu o mandado com certidão negativa.",tone:""},
+    {date:"2026-02-27",label:"Banco desistiu daquele processo",desc:"Após o acordo, o banco pediu a desistência da busca e apreensão.",tone:"good"},
+    {date:"2026-03-12",label:"Juiz extinguiu o processo",desc:"A busca e apreensão foi finalizada: não há processo ativo no tribunal.",tone:"good"}
+  ];
+  var timeline=[
+    {date:"03/11/2025",title:"Processo aberto pelo banco",desc:"Distribuição da busca e apreensão em alienação fiduciária."},
+    {date:"05/11/2025",title:"Processo concluso para o juiz decidir",desc:"Os autos foram para o juiz analisar o pedido do banco."},
+    {date:"18/11/2025",title:"Liminar concedida e mandado expedido",desc:"O juiz autorizou a procura e a apreensão do veículo."},
+    {date:"21/11/2025",title:"Bloqueio Renajud pedido ao Detran",desc:"O juiz mandou bloquear o carro no Detran: sem transferência enquanto durar o bloqueio."},
+    {date:"02/12/2025",title:"Mandado entregue ao oficial de justiça",desc:"O oficial recebeu o mandado para cumprir no endereço indicado."},
+    {date:"09/12/2025",title:"Oficial não localizou o veículo",desc:"Certidão negativa: o carro não estava no endereço do mandado."},
+    {date:"15/01/2026",title:"Banco intimado a indicar novo endereço",desc:"Sem localizar o carro, o juiz deu prazo para o banco indicar onde procurar."},
+    {date:"27/02/2026",title:"Banco desistiu do processo",desc:"Pedido de desistência após o acordo com o titular."},
+    {date:"12/03/2026",title:"Juiz extinguiu o processo",desc:"Busca e apreensão finalizada, sem processo ativo no tribunal."},
+    {date:"26/03/2026",title:"Bloqueio Renajud retirado",desc:"O banco retirou o bloqueio: carro sem restrição no Detran."}
+  ];
+  state.vehicles=[normalizeVehicle({
+    id:"demo-onix",plate:"ABC-1D23",model:"Chevrolet Onix LT 1.0 2022/2022",nickname:"",
+    situation:"Busca e apreensão finalizada · financiamento ativo (demonstração, dados fictícios)",
+    bank:"Banco Exemplo S.A. (fictício)",details:"Branco · Flex · São Paulo/SP",
+    fipe:"R$ 68.900",cpf:"000.000.000-00",level:0,closed:true,peakStage:3,
+    gravameActive:true,paidOff:false,renajud:"removed",renajudDetran:false,
+    renajudVerifiedAt:"2026-03-27",monitoring:true,
+    closure:{reason:"desistencia",desistencia_at:"2026-02-27",extinct_at:"2026-03-12",
+      renajud_included_at:"2025-11-21",renajud_removed_at:"2026-03-26"},
+    processes:[{
+      id:"demo-processo",closed:true,level:0,peakStage:3,gravameActive:true,
+      cnj:"00000000020258260000",classe:"Busca e Apreensão em Alienação Fiduciária",
+      tribunal:"TJSP (demonstração)",comarca:"São Paulo",uf:"SP",
+      banco_autor:"Banco Exemplo S.A. (fictício)",valor_causa:52400,
+      renajud:"removed",renajudDetran:false,renajudVerifiedAt:"2026-03-27",
+      closure:{reason:"desistencia",desistencia_at:"2026-02-27",extinct_at:"2026-03-12",
+        renajud_included_at:"2025-11-21",renajud_removed_at:"2026-03-26"},
+      milestones:milestones,timeline:timeline
+    }]
+  })];
+  state.updates=[
+    {date:"26/03/2026",title:"Renajud retirado pelo banco",desc:"Bloqueio retirado: carro sem restrição no Detran (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
+    {date:"12/03/2026",title:"Busca e apreensão finalizada",desc:"O juiz extinguiu o processo: não há processo ativo no tribunal (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
+    {date:"09/12/2025",title:"Oficial não localizou o carro",desc:"O oficial foi ao endereço do mandado e não achou o veículo (demonstração).",plate:"ABC-1D23",kind:"mov",tone:""}
+  ];
+}
 function enterDemo(tab){
+  seedDemoVehicle();
   state.logged=true;state.userName="Andrew (demonstração)";
   try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
   document.getElementById("greeting").textContent="Olá, Andrew";
-  renderPainel();
+  renderVehicles();
   updateAdminVisibility();
   clearPendingRoute();
   showView("app");showTab(tab);
@@ -9385,6 +9672,7 @@ function restoreDemoSession(){
   var demo=false;
   try{demo=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
   if(!demo)return;
+  seedDemoVehicle();
   state.logged=true;state.userName="Andrew (demonstração)";
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
