@@ -144,9 +144,9 @@ h1,h2,h3{letter-spacing:-.02em}
 /* selo Renajud */
 .vehicle-chips{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none}
 .renajud-seal{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:900;letter-spacing:.05em;line-height:1.25;text-align:center}
-.renajud-seal.on{background:var(--renajud);color:#fff;border:2px solid var(--renajud);box-shadow:0 8px 18px -10px rgba(91,33,182,.85)}
+.renajud-seal.on{background:#d92d20;color:#fff;border:2px solid #d92d20;box-shadow:0 8px 18px -10px rgba(217,45,32,.85)}
 button.renajud-seal{min-height:36px}
-button.renajud-seal:hover{background:#4c1d95}
+button.renajud-seal:hover{background:#b42318;border-color:#b42318}
 .renajud-seal.off{background:var(--card);color:var(--muted);border:2px dashed var(--line2);box-shadow:none}
 .renajud-seal.checking{background:var(--grey-bg);color:var(--muted);border:2px solid var(--line)}
 /* caixa única do Renajud (sem bloqueio: pontilhado verde claro) */
@@ -163,7 +163,7 @@ button.renajud-seal:hover{background:#4c1d95}
 .renajud-milestone h3{margin:0 0 6px;font-size:18px;color:var(--renajud-ink)}
 .renajud-milestone p{margin:0;color:var(--renajud-ink);font-size:15px;line-height:1.65}
 .renajud-milestone .seals{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.big-alert .tag.renajud-tag{background:var(--renajud-bg);color:var(--renajud-ink);margin-left:7px}
+.big-alert:not(.info) .tag.renajud-tag,.big-alert.info .tag.renajud-tag{background:#d92d20;color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 8px 18px -10px rgba(0,0,0,.55);text-shadow:none}
 @media(max-width:480px){.vehicle-chips{align-items:flex-start}.renajud-milestone{flex-direction:column}}
 .levels-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
 .level-card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px 17px;border-top:7px solid var(--line2)}
@@ -574,10 +574,11 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
    desenho muda de cor e texto no laranja/vermelho conforme a etapa) */
 .big-alert{background:linear-gradient(150deg,#8a1c12,#b42318);color:#fff;border-radius:24px;padding:26px;margin-bottom:18px}
 .big-alert:not(.info){border-radius:28px}
-.big-alert .tag{display:inline-block;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.02em}
+.big-alert .tag{display:inline-block;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.02em;margin:0 7px 8px 0;vertical-align:top;border:1.5px solid transparent}
 .big-alert:not(.info) .tag{background:rgba(255,255,255,.28);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .big-alert h2{font-size:25px;line-height:1.2;margin:14px 0 8px}
-.big-alert:not(.info) h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;line-height:1.14;margin:16px 0 18px;max-width:44rem}
+.big-alert:not(.info) h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;line-height:1.14;margin:12px 0 18px;max-width:44rem}
+.big-alert .ba-vehicle{margin:-8px 0 18px;font-size:16.5px;font-weight:800;line-height:1.45;color:rgba(255,255,255,.94);max-width:42rem}
 .big-alert p{margin:0 0 18px;color:#ffe9e4;line-height:1.6;font-size:15.5px;max-width:42rem}
 .big-alert .row{display:flex;gap:11px;flex-wrap:wrap}
 .big-alert.closed{background:linear-gradient(160deg,#07703d,#056231)}
@@ -1819,7 +1820,7 @@ html[data-theme="dark"] .sup-chip.whats:hover{background:#0e7c3e;color:#fff}
 html[data-theme="dark"] .wa-msg.urgent h3{color:#b42318}
 html[data-theme="dark"] .wa-msg.good h3{color:#067647}
 /* fundos sólidos com texto branco: não clareiam junto com o texto */
-html[data-theme="dark"] .renajud-seal.on{background:#6d28d9;border-color:#6d28d9}
+html[data-theme="dark"] .renajud-seal.on{background:#d92d20;border-color:#d92d20}
 html[data-theme="dark"] .renajud-banner .ric,
 html[data-theme="dark"] .wa-tab.urgent[aria-pressed="true"],
 html[data-theme="dark"] .side-nav .badge,
@@ -3620,7 +3621,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-35";
+const APP_VERSION = "2026-12-16-36";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6051,7 +6052,7 @@ function renderPainel(){
       :renajudActiveOf(hotCar)?" Atenção: um dos seus carros está com bloqueio Renajud. Veja abaixo o que aconteceu. 📲"
       :" Atenção: o banco se mexeu. Veja abaixo o que aconteceu. 📲");
     alertBox.innerHTML='<div class="big-alert'+tone+'"><span class="tag">'+tag+'</span>'+(renajudActiveOf(hotCar)?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+
-      "<h2>"+title+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(hotCar.model)+" · placa "+esc(hotCar.plate)+"</span></h2>"+
+      "<h2>"+title+"</h2>"+'<p class="ba-vehicle">'+esc(hotCar.model)+" · placa "+esc(hotCar.plate)+"</p>"+
       '<div class="ba-line"><span class="ic">🔍</span><span>'+line1+"</span></div>"+
       (milesLine?'<div class="ba-line"><span class="ic">🕘</span><span>'+milesLine+"</span></div>":"")+
       '<div class="ba-line"><span class="ic">👀</span><span>'+line2+"</span></div>"+
@@ -6065,7 +6066,7 @@ function renderPainel(){
       ?" Boa notícia: o financiamento está quitado. Só falta o banco retirar o Renajud do Detran. 📲"
       :" Boa notícia: o financiamento está quitado e a vigilância se encerrou para esse carro. 📲");
     alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ FINANCIAMENTO QUITADO</span>'+(paidRenajud?'<span class="tag renajud-tag">RENAJUD PENDENTE</span>':"")+
-      '<h2>Notícia boa: o financiamento foi <span class="hl">quitado.</span>'+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(paidOffCar.model)+" · placa "+esc(paidOffCar.plate)+"</span></h2>"+
+      '<h2>Notícia boa: o financiamento foi <span class="hl">quitado.</span>'+"</h2>"+'<p class="ba-vehicle">'+esc(paidOffCar.model)+" · placa "+esc(paidOffCar.plate)+"</p>"+
       '<div class="ba-line"><span class="ic">✅</span><span>'+urgencyExplanationHTML(paidOffCar)+"</span></div>"+
       (paidRenajud
         ?'<div class="ba-warn">🔒 <b>Renajud pendente:</b> o financiamento está quitado, mas o bloqueio ainda consta no Detran — o banco quitou e não retirou. Sem a retirada, o carro não transfere e pode ser apreendido em blitz: vale cobrar o banco. Vigilância continua só no bloqueio: avisamos quando ele retirar.</div>'
@@ -6078,7 +6079,7 @@ function renderPainel(){
     document.getElementById("painel-sub").textContent=painelSaudacao()+(gravameAtivo
       ?" Respira: a busca e apreensão foi finalizada e não há processo ativo no tribunal. O financiamento continua ativo, então a vigilância continua. 📲"
       :" Sem processo ativo e a vigilância continua. 📲");
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(closedCar).label+'</span><h2>'+(gravameAtivo?'Respira. A busca e apreensão foi <span class="hl">finalizada.</span>':'Sem processo ativo. <span class="hl">A vigilância continua.</span>')+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(closedCar.model)+" · placa "+esc(closedCar.plate)+"</span></h2>"+
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(closedCar).label+'</span><h2>'+(gravameAtivo?'Respira. A busca e apreensão foi <span class="hl">finalizada.</span>':'Sem processo ativo. <span class="hl">A vigilância continua.</span>')+"</h2>"+'<p class="ba-vehicle">'+esc(closedCar.model)+" · placa "+esc(closedCar.plate)+"</p>"+
       '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(closedCar)+"</span></div>"+
       (gravameAtivo?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b> Isso não é quitação: vamos continuar monitorando em pesquisas frequentes e, se o banco abrir um processo novo, o alerta chega no seu WhatsApp.</span></div>'
         :'<div class="ba-line"><span class="ic">👀</span><span><b>Vamos continuar monitorando</b> — qualquer novidade, te avisamos no WhatsApp.</span></div>')+
@@ -6097,7 +6098,7 @@ function renderPainel(){
     }
     var cleanGravame=gravameActiveOf(cleanCar);
     document.getElementById("painel-sub").textContent=painelSaudacao()+" Sem processo de busca e apreensão ativo. 🛡️ Vamos continuar monitorando — qualquer novidade, te avisamos pelo WhatsApp. 📲";
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(cleanCar).label+'</span><h2>Sem processo de busca e apreensão ativo. <span class="hl">A vigilância continua.</span>'+" <span style=\"font-size:15px;font-weight:700;opacity:.85\">"+esc(cleanCar.model)+" · placa "+esc(cleanCar.plate)+"</span></h2>"+
+    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(cleanCar).label+'</span><h2>Sem processo de busca e apreensão ativo. <span class="hl">A vigilância continua.</span>'+"</h2>"+'<p class="ba-vehicle">'+esc(cleanCar.model)+" · placa "+esc(cleanCar.plate)+"</p>"+
       '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(cleanCar)+"</span></div>"+
       (cleanGravame?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b></span></div>':"")+
       '<div class="ba-warn">⚠️ <b>Fique tranquilo:</b> se um processo aparecer ou entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.</div>'+
