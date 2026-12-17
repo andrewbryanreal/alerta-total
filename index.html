@@ -1774,6 +1774,11 @@ img,svg{max-width:100%}
 #coupon-code,.coupon-code{font-family:"IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 .coupon-hint{margin-top:13px;font-size:15px}
 .coupon-hint.ok{color:var(--ok);font-weight:800}
+/* Faixa vermelha dos dias grátis do cupom: logo abaixo do cabeçalho
+   azul, visível em todas as abas logadas (fora das seções de aba).
+   Quem assina normal (sem cupom) não vê nada. */
+.coupon-days-tag{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(120deg,#8a1c12,#b42318);color:#fff;font-weight:900;font-size:15.5px;line-height:1.35;text-align:center;padding:11px 16px}
+.coupon-days-tag[hidden]{display:none}
 @media(max-width:700px){.coupon-form{grid-template-columns:1fr}.coupon-form .btn{width:100%}}
 .adm-coupon-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .adm-coupon-form .field{margin:0}
@@ -2499,6 +2504,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     </button>
     <button class="top-avatar" id="top-avatar" data-tab="configuracoes" type="button" aria-label="Sua conta e configurações">C</button>
   </header>
+  <div class="coupon-days-tag" id="coupon-days-tag" role="status" hidden></div>
   <div class="app-shell">
     <aside class="sidebar">
       <span class="logo light">
@@ -2834,7 +2840,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div style="text-align:right">
               <div class="kv"><div class="k">Acesso até</div><div class="v" id="plan-access-until">—</div></div>
               <div class="kv" style="margin-top:10px"><div class="k">Pagamento</div><div class="v" id="plan-payment-method">—</div></div>
-              <div class="kv" style="margin-top:10px"><div class="k">Próxima cobrança</div><div class="v" id="plan-next-charge">—</div></div>
+              <div class="kv" style="margin-top:10px"><div class="k" id="plan-next-charge-label">Próxima cobrança</div><div class="v" id="plan-next-charge">—</div></div>
             </div>
           </div>
           <div class="usage-bar"><i id="usage-fill" style="width:0%"></i></div>
@@ -2854,8 +2860,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="field">
               <label class="f" for="coupon-plan">Plano do cupom</label>
               <select id="coupon-plan">
-                <option value="essencial">Essencial — 1 carro</option>
-                <option value="plus" selected>Plus — até 5 carros</option>
+                <option value="essencial" selected>Essencial — 1 carro</option>
+                <option value="plus">Plus — até 5 carros</option>
                 <option value="frota">Frota — até 10 carros</option>
               </select>
             </div>
@@ -3949,6 +3955,7 @@ var state={
   updates:[],
   plan:null,
   pendingPlan:null,
+  coupon:null,
   cancelled:false,
   signerName:"",
   consultVehicle:null,
@@ -4189,8 +4196,16 @@ function addVehicleBlock(){
 }
 /* Sua conta e Ajuda: menu/lista primeiro, uma coisa por tela.
    Cada subtela tem endereço próprio e botão de voltar. */
+var lastConfigView=null;
 function renderConfigView(){
   var cur=configSection||"menu";
+  /* entrando na tela do plano por qualquer caminho, o seletor do
+     cupom abre no Essencial; já estando nela, a escolha da pessoa fica */
+  if(cur==="plano"&&lastConfigView!=="plano"){
+    var sel=document.getElementById("coupon-plan");
+    if(sel)sel.value="essencial";
+  }
+  lastConfigView=cur;
   document.querySelectorAll("[data-config-view]").forEach(function(s){s.hidden=s.dataset.configView!==cur});
 }
 function renderHelpView(){
@@ -4204,10 +4219,10 @@ function openHelpSection(section,opts){
   showTab("ajuda",Object.assign({},opts||{},{helpSection:HELP_SECTIONS[section]?section:null}));
 }
 function openPlano(opts){
-  /* o plano do cupom já vem no plano escolhido/atual da pessoa */
+  /* o seletor do cupom sempre abre no Essencial (1 carro): é o plano
+     do cupom mais comum (ALERTA30) e evita a recusa na 1ª tentativa */
   var sel=document.getElementById("coupon-plan");
-  var chosen=state.pendingPlan||currentPlan();
-  if(sel&&chosen&&PLANS[chosen.id])sel.value=chosen.id;
+  if(sel)sel.value="essencial";
   openConfigSection("plano",opts);
 }
 /* Ajuda: monta o link do WhatsApp com a mensagem já pronta (nome, plano
@@ -4997,10 +5012,24 @@ function paymentStatusLabel(st){
   return {approved:"pago",pending:"aguardando pagamento",in_process:"em processamento",rejected:"recusado",cancelled:"cancelado",expired:"expirado",refunded:"estornado"}[st]||st||"—";
 }
 function paymentMethodLabel(m){
-  return {pix_automatico:"Pix Automático",pix_manual:"Pix mensal manual",pix:"Pix",cartao:"Cartão recorrente",card:"Cartão recorrente",credit_card:"Cartão recorrente"}[m]||"";
+  return {pix_automatico:"Pix Automático",pix_manual:"Pix mensal manual",pix:"Pix",cartao:"Cartão recorrente",card:"Cartão recorrente",credit_card:"Cartão recorrente",coupon:"Cupom — dias grátis",cupom:"Cupom — dias grátis"}[m]||"";
+}
+/* Assinatura de cupom: payment_method de cupom — ou, defensivamente,
+   sem forma de pagamento mas com dias grátis ativos no dashboard
+   (coupon). Quem assina normal e soma dias de cupom mantém a forma
+   de pagamento dela (Pix/cartão), não vira "cupom". */
+function isCouponSubscription(sub){
+  if(!sub)return false;
+  if(sub.payment_method==="coupon"||sub.payment_method==="cupom")return true;
+  if(sub.payment_method)return false;
+  var c=state.coupon;
+  if(!c)return false;
+  if(c.days_left!=null)return Number(c.days_left)>=1;
+  return !!(c.access_until&&new Date(c.access_until).getTime()>Date.now());
 }
 function subPaymentMethodLabel(sub){
   if(!sub)return "—";
+  if(isCouponSubscription(sub))return "Cupom — dias grátis";
   var st=sub.subscription_status||sub.status;
   if(sub.needs_new_method||st==="refused")return "Pix Automático não autorizado";
   if(st==="pending_authorization")return "Pix Automático — aguardando autorização";
@@ -5139,6 +5168,25 @@ function choosePlan(id){
    campo de cupom lá. Na demonstração, o cupom ALERTA30 funciona
    localmente (30 dias) e os cupons criados no ADM de demonstração
    também valem nesta tela. */
+/* Faixa vermelha dos dias grátis: o dashboard entrega
+   coupon:{days_left,access_until} (ou null para quem assina normal).
+   Fica abaixo do cabeçalho, fora das abas — aparece em todas as
+   telas logadas. Sem cupom, some. */
+function renderCouponTag(){
+  var tag=document.getElementById("coupon-days-tag");
+  if(!tag)return;
+  var c=state.coupon;
+  var days=c?Number(c.days_left):NaN;
+  if(c&&(isNaN(days)||c.days_left==null)&&c.access_until)
+    days=Math.ceil((new Date(c.access_until).getTime()-Date.now())/86400000);
+  if(!c||isNaN(days)||days<1){
+    tag.hidden=true;tag.textContent="";
+    return;
+  }
+  days=Math.floor(days);
+  tag.textContent="🎟️ Você tem "+days+(days===1?" dia grátis":" dias grátis");
+  tag.hidden=false;
+}
 function couponHint(msg,kind){
   var hint=document.getElementById("coupon-hint");
   if(!hint)return;
@@ -5191,8 +5239,16 @@ if(formCoupon)formCoupon.addEventListener("submit",function(e){
       plan:planId,days:found.days,created_at:new Date().toISOString()
     });
     state.plan=PLANS[planId];
-    state.profile=Object.assign({},state.profile||{},{plan:planId,
-      access_until:new Date(Date.now()+Number(found.days)*86400000).toISOString()});
+    var accessUntil=new Date(Date.now()+Number(found.days)*86400000).toISOString();
+    state.profile=Object.assign({},state.profile||{},{plan:planId,access_until:accessUntil});
+    /* demonstração: assinatura fictícia ativa do cupom, igual à que o
+       back cria — sem ela a Carteira dizia "acesso venceu" embaixo da
+       faixa de dias grátis (refreshPlanUI exige assinatura ativa) */
+    state.subscription={id:"demo-coupon-subscription",plan:planId,status:"active",subscription_status:"active",payment_method:"coupon",current_period_end:accessUntil,cancel_at_period_end:false};
+    state.cancelled=false;
+    /* demonstração: a faixa vermelha aparece com os dias do cupom */
+    state.coupon={days_left:Number(found.days),access_until:accessUntil};
+    renderCouponTag();
     document.getElementById("coupon-code").value="";
     couponSuccess(found.days,planId);
     renderPlans();refreshPlanUI();
@@ -5203,6 +5259,12 @@ if(formCoupon)formCoupon.addEventListener("submit",function(e){
     data=data||{};
     var days=data.days||data.coupon_days||(data.coupon&&data.coupon.days)||null;
     var plan=(data.plan&&PLANS[String(data.plan).toLowerCase()])?String(data.plan).toLowerCase():planId;
+    /* faixa vermelha já aparece; o dashboard recarregado confirma o total */
+    if(data.coupon&&(data.coupon.days_left!=null||data.coupon.access_until)){
+      state.coupon=data.coupon;renderCouponTag();
+    }else if(days){
+      state.coupon={days_left:Number(days),access_until:null};renderCouponTag();
+    }
     document.getElementById("coupon-code").value="";
     couponSuccess(days,plan);
     loadDashboard({force:true}).catch(function(){});
@@ -5738,9 +5800,16 @@ function refreshPlanUI(){
   var subStatus=sub?(sub.subscription_status||sub.status):null;
   var active=!!(p&&sub&&(subStatus==="active"||subStatus==="past_due"||subStatus==="suspended"));
   var until=sub&&sub.current_period_end;
-  document.getElementById("plan-access-until").textContent=until?fmtDateBR(until):"—";
+  /* cupom: não há cobrança — o fim do acesso grátis é rotulado como
+     "Acesso grátis até", nunca "Próxima cobrança" */
+  var couponSub=isCouponSubscription(sub);
+  var freeUntil=until||(couponSub&&state.coupon&&state.coupon.access_until)||null;
+  document.getElementById("plan-access-until").textContent=freeUntil?fmtDateBR(freeUntil):"—";
   document.getElementById("plan-payment-method").textContent=subPaymentMethodLabel(sub);
-  document.getElementById("plan-next-charge").textContent=(sub&&until&&!sub.cancel_at_period_end&&subStatus!=="cancelled"&&subStatus!=="pending_authorization"&&!sub.needs_new_method)?fmtDateBR(until):"—";
+  document.getElementById("plan-next-charge-label").textContent=couponSub?"Acesso grátis até":"Próxima cobrança";
+  document.getElementById("plan-next-charge").textContent=couponSub
+    ?(freeUntil?fmtDateBR(freeUntil):"—")
+    :((sub&&until&&!sub.cancel_at_period_end&&subStatus!=="cancelled"&&subStatus!=="pending_authorization"&&!sub.needs_new_method)?fmtDateBR(until):"—");
   document.getElementById("btn-change-method").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
   document.getElementById("btn-cancel-plan").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
   var alertBox=document.getElementById("plan-sub-alert"),alertTitle=document.getElementById("plan-sub-alert-title"),alertText=document.getElementById("plan-sub-alert-text"),alertBtn=document.getElementById("btn-sub-alert-action");
@@ -7376,6 +7445,8 @@ function applyDashboard(data){
   /* normaliza a flag: daqui em diante is_admin é sempre true/false */
   if(state.profile)state.profile.is_admin=profileIsAdmin(state.profile);
   state.subscription=data.subscription||null;
+  state.coupon=data.coupon||null;
+  renderCouponTag();
   state.payments=data.payments||[];
   state.updates=data.updates||[];
   state.vehicles=(data.vehicles||[]).map(normalizeVehicle);
@@ -7582,6 +7653,8 @@ function navigateAfterLogin(){
 }
 function enterApp(user){
   if(enteringApp)return enteringApp;
+  /* entrou: nenhum código de confirmação fica pendente neste aparelho */
+  clearPendingOtp();
   state.logged=true;
   state.user=user||state.user;
   if(user&&user.email)state.userEmail=user.email;
@@ -7613,7 +7686,8 @@ function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
   state.adminUsers=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;
   updateBannedScreen();
-  state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;state.admin=null;
+  state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;
+  renderCouponTag();
   profileLoaded=false;
   /* sair da conta limpa as memórias curtas e os esqueletos */
   dashCache.data=null;dashCache.at=0;dashCache.inflight=null;dashCache.failed=false;
@@ -7657,28 +7731,85 @@ function startOtpCooldown(){
     btn.textContent="Reenviar código em "+left+"s";
   },1000);
 }
-function showOtpBlock(email){
+/* E-mail aguardando o código fica guardado no aparelho (com o plano
+   escolhido): a pessoa sai para o aplicativo de e-mail copiar o
+   código e, se voltar com a página recarregada, o bloco do código
+   reaparece já preenchido, sem ela ficar sem onde digitar. Limpa ao
+   confirmar o código e ao voltar para corrigir o e-mail. */
+var OTP_PENDING_KEY="alerta_otp_pendente";
+function savePendingOtp(email){
+  try{
+    localStorage.setItem(OTP_PENDING_KEY,JSON.stringify({
+      email:email,
+      plan:(state.pendingPlan&&state.pendingPlan.id)||null
+    }));
+  }catch(e){}
+}
+function clearPendingOtp(){
+  try{localStorage.removeItem(OTP_PENDING_KEY)}catch(e){}
+}
+function readPendingOtp(){
+  try{
+    var data=JSON.parse(localStorage.getItem(OTP_PENDING_KEY)||"null");
+    if(data&&typeof data.email==="string"&&data.email.indexOf("@")>0)return data;
+  }catch(e){}
+  return null;
+}
+function resetOtpResend(){
+  clearInterval(otpResendTimer);otpResendTimer=null;
+  var btn=document.getElementById("btn-otp-resend");
+  btn.disabled=false;btn.textContent="Reenviar código";
+}
+/* opts.cooldown=false: reenviar já liberado (bloco restaurado depois
+   de recarregar, ou vindo do login sem confirmação — nesses casos a
+   espera de 60s do fluxo normal não pode travar a pessoa).
+   opts.quiet=true: sem focar/rolar (restauração ao carregar a página). */
+function showOtpBlock(email,opts){
+  opts=opts||{};
   pendingOtpEmail=email;
+  savePendingOtp(email);
   document.getElementById("otp-email").textContent=email;
+  document.getElementById("cad-email").value=email;
   document.getElementById("cad-fields").hidden=true;
   document.getElementById("auth-tabs").hidden=true;
   document.getElementById("otp-block").hidden=false;
   document.getElementById("otp-demo-note").hidden=BACKEND_READY;
   document.getElementById("cad-otp").value="";
   otpHint("");
-  startOtpCooldown();
-  document.getElementById("cad-otp").focus();
-  document.getElementById("otp-block").scrollIntoView({behavior:"smooth",block:"center"});
+  if(opts.cooldown===false)resetOtpResend();
+  else startOtpCooldown();
+  if(!opts.quiet){
+    document.getElementById("cad-otp").focus();
+    document.getElementById("otp-block").scrollIntoView({behavior:"smooth",block:"center"});
+  }
 }
 function hideOtpBlock(){
   pendingOtpEmail="";
-  clearInterval(otpResendTimer);otpResendTimer=null;
-  var btn=document.getElementById("btn-otp-resend");
-  btn.disabled=false;btn.textContent="Reenviar código";
+  clearPendingOtp();
+  resetOtpResend();
   document.getElementById("otp-block").hidden=true;
   document.getElementById("cad-fields").hidden=false;
   document.getElementById("auth-tabs").hidden=false;
   otpHint("");
+}
+/* Ao carregar a página: se ficou um e-mail aguardando o código,
+   restaura o bloco já preenchido (e o plano escolhido), com o
+   reenviar liberado. Logado, o pendente é resto antigo e some. */
+function restorePendingOtp(){
+  var data=readPendingOtp();
+  if(!data)return;
+  if(state.logged){clearPendingOtp();return}
+  if(pendingOtpEmail===data.email&&!document.getElementById("otp-block").hidden)return;
+  restorePendingPlan();
+  if(data.plan&&PLANS[data.plan]){
+    state.pendingPlan=PLANS[data.plan];
+    try{sessionStorage.setItem("alerta_pending_plan",data.plan)}catch(e){}
+  }
+  setAuthTab("cadastro");
+  showOtpBlock(data.email,{cooldown:false,quiet:true});
+  /* leva a pessoa ao bloco, sem interromper consulta/termos abertos */
+  if(currentView!=="consulta"&&currentView!=="legal")
+    showView("login",{replace:true,instant:true});
 }
 document.getElementById("cad-otp").addEventListener("input",function(){
   this.value=this.value.replace(/\D/g,"").slice(0,6);
@@ -7688,6 +7819,19 @@ document.getElementById("btn-otp-back").addEventListener("click",function(){
   var email=document.getElementById("cad-email");
   email.focus();email.select();
 });
+/* Login com e-mail ainda não confirmado: em vez de só avisar, leva a
+   pessoa ao bloco do código com o e-mail dela preenchido e o reenviar
+   liberado — é lá que ela confirma e entra. */
+function isEmailNotConfirmed(err){
+  return /email not confirmed/i.test(String((err&&err.message)||err||""));
+}
+function goOtpFromLogin(email){
+  var hint=document.getElementById("login-hint");
+  hint.classList.remove("error");hint.textContent="";
+  setAuthTab("cadastro");
+  showOtpBlock(email,{cooldown:false});
+  otpHint("Seu e-mail ainda não foi confirmado. Digite o código que enviamos para ele — ou toque em “Reenviar código” para receber um novo.",true);
+}
 document.getElementById("form-login").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("login-email").value.trim();
@@ -7702,13 +7846,17 @@ document.getElementById("form-login").addEventListener("submit",function(e){
   var btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
   sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
     btn.disabled=false;
-    if(res.error)return Promise.resolve(backendError(res.error)).then(fail);
+    if(res.error){
+      if(isEmailNotConfirmed(res.error)){goOtpFromLogin(email);return}
+      return Promise.resolve(backendError(res.error)).then(fail);
+    }
     hint.textContent="";
     return enterApp(res.data.user).then(function(){
       toast("Bem-vindo de volta! Sua carteira está sob vigilância.");
     });
   }).catch(function(err){
     btn.disabled=false;
+    if(isEmailNotConfirmed(err)){goOtpFromLogin(email);return}
     return Promise.resolve(backendError(err)).then(fail);
   });
 });
@@ -9834,6 +9982,7 @@ function initAuth(){
     authBootDone=true;
     if(currentView==="app"&&!state.logged)
       requireLogin(tabRoute(currentTab));
+    restorePendingOtp();
     return;
   }
   var oauthReturn=isAuthReturnHash();
@@ -9848,10 +9997,16 @@ function initAuth(){
       enterApp(session.user);
     }else{
       handleNoSession(oauthReturn);
+      /* sem sessão: se ficou código aguardando confirmação neste
+         aparelho, o bloco volta já preenchido */
+      if(!oauthReturn)restorePendingOtp();
     }
   }).catch(function(){
     authBootDone=true;
-    if(!state.logged)handleNoSession(oauthReturn);
+    if(!state.logged){
+      handleNoSession(oauthReturn);
+      if(!oauthReturn)restorePendingOtp();
+    }
   });
   sb.auth.onAuthStateChange(function(event,session){
     if(event==="SIGNED_IN"&&session&&session.user){
@@ -10765,6 +10920,10 @@ function restoreDemoSession(){
 restoreDemoSession();
 restorePendingRoute();
 applyInitialRoute();
+/* código aguardando confirmação: bloco de volta já no carregamento,
+   sem esperar a confirmação de sessão (com pista de sessão, quem
+   decide é o initAuth: logado limpa o pendente, sem sessão restaura) */
+if(!state.logged&&!hasSessionHint())restorePendingOtp();
 updateAdminVisibility();
 if(!BACKEND_READY)renderAdmin(JSON.parse(JSON.stringify(DEMO_ADMIN)));
 
