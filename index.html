@@ -2474,7 +2474,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
-        <button class="adm-entry-card" data-tab="adm" data-admin-only type="button" hidden>
+        <button class="adm-entry-card" data-tab="adm" data-admin-only data-adm-card type="button" hidden>
           <span class="adm-entry-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="#f5b301" stroke-width="2.3" stroke-linecap="round"/></svg></span>
           <span class="adm-entry-txt"><b>Área ADM — saldos Vigilant e getByte</b><span>Veja os créditos disponíveis e registre recarga para nunca deixar faltar.</span></span>
           <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
@@ -3384,7 +3384,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <!-- só administrador: esconder o ADM para mostrar o sistema -->
         <div class="acct-item adm-flag-item" id="adm-flag-item" hidden>
           <span class="ai-ic" aria-hidden="true">🛡️</span>
-          <span class="ai-txt"><b>Mostrar área ADM</b><span>Desligue para esconder o ADM do Painel e de Sua conta ao mostrar o sistema para alguém. Para voltar, abra alertatotal.app/#/adm e ligue aqui de novo.</span></span>
+          <span class="ai-txt"><b>Mostrar área ADM</b><span>Desligue para esconder o cartão da área ADM do Painel ao mostrar o sistema para alguém. O item <b>Painel ADM</b> em Sua conta continua visível para você voltar aqui e religar.</span></span>
           <button class="switch" id="adm-visibility-switch" role="switch" aria-checked="true" aria-label="Mostrar área ADM" type="button"></button>
         </div>
 
@@ -3725,7 +3725,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-1";
+const APP_VERSION = "2026-12-17-2";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9419,11 +9419,12 @@ function isAdminUser(){
   return !BACKEND_READY||profileIsAdmin(state.profile);
 }
 /* Flag "Mostrar área ADM" (dentro do Painel ADM, só para o
-   administrador): desligada, somem o cartão do Painel e o item
-   Painel ADM de Sua conta — para mostrar o sistema a alguém sem
-   o ADM à vista. A rota #/adm continua acessível direto, e é
-   dentro dela que o interruptor religa. A escolha fica guardada
-   neste aparelho e o padrão é ligado. */
+   administrador): desligada, some só o cartão da área ADM do
+   Painel — para mostrar o sistema a alguém sem os saldos à
+   vista. O item Painel ADM em Sua conta continua sempre visível
+   para o administrador: é a porta de volta para religar aqui.
+   A rota #/adm também continua acessível direto. A escolha fica
+   guardada neste aparelho e o padrão é ligado. */
 var ADM_VISIBLE_KEY="alerta_adm_visivel";
 function admFlagOn(){
   try{return localStorage.getItem(ADM_VISIBLE_KEY)!=="0"}catch(e){return true}
@@ -9431,8 +9432,12 @@ function admFlagOn(){
 function updateAdminVisibility(){
   var isAdmin=isAdminUser()&&state.logged;
   if(!BACKEND_READY)isAdmin=true;
-  var show=isAdmin&&admFlagOn();
-  document.querySelectorAll("[data-admin-only]").forEach(function(b){b.hidden=!show});
+  var showCard=isAdmin&&admFlagOn();
+  document.querySelectorAll("[data-admin-only]").forEach(function(b){
+    /* o cartão do Painel obedece ao interruptor; o item Painel ADM
+       de Sua conta fica sempre visível para o administrador */
+    b.hidden=b.hasAttribute("data-adm-card")?!showCard:!isAdmin;
+  });
   var flagItem=document.getElementById("adm-flag-item");
   if(flagItem)flagItem.hidden=!isAdmin;
   var flagSwitch=document.getElementById("adm-visibility-switch");
@@ -9451,7 +9456,7 @@ if(admFlagSwitch)admFlagSwitch.addEventListener("click",function(){
   var on=admFlagSwitch.getAttribute("aria-checked")!=="true";
   try{localStorage.setItem(ADM_VISIBLE_KEY,on?"1":"0")}catch(e){}
   updateAdminVisibility();
-  toast(on?"Área ADM visível de novo no Painel e em Sua conta.":"Área ADM escondida. Para voltar, abra alertatotal.app/#/adm e ligue aqui de novo.");
+  toast(on?"Cartão da área ADM visível de novo no Painel.":"Cartão da área ADM escondido do Painel. Para religar, volte em Sua conta → Painel ADM.");
 });
 function fmtNum(v){
   if(v===null||v===undefined||v==="")return "—";
