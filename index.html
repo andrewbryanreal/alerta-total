@@ -3620,7 +3620,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-16-34";
+const APP_VERSION = "2026-12-16-35";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7332,6 +7332,14 @@ function renderPlateFilters(){
     var box=document.getElementById(scope==="painel"?"painel-plate-filter":"history-plate-filter");
     if(!box)return;
     var cars=state.vehicles.filter(function(v){return v.plate&&v.plate!=="—"});
+    if(scope==="history"){
+      /* Alertas: placas com atualização primeiro; sem nenhuma, por último.
+         Dentro de cada grupo, a ordem atual fica como está. */
+      var comAtualizacao={};
+      (state.updates||[]).forEach(function(u){if(u.plate)comAtualizacao[plateKey(u.plate)]=true});
+      cars=cars.filter(function(v){return comAtualizacao[plateKey(v.plate)]})
+        .concat(cars.filter(function(v){return !comAtualizacao[plateKey(v.plate)]}));
+    }
     if(plateFilter[scope]!=="all"&&!cars.some(function(v){return v.plate===plateFilter[scope]}))plateFilter[scope]="all";
     box.innerHTML='<button data-plate-filter="all" data-plate-scope="'+scope+'" aria-pressed="'+(plateFilter[scope]==="all")+'" type="button">Todas</button>'+
       cars.map(function(v){
