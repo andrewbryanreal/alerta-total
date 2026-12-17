@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0a1f44">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alerta Total">
 <script>try{if(localStorage.getItem("alerta_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a5b'/%3E%3Cpath d='M32 10l16 6v12c0 10-6.6 18-16 22C22.6 46 16 38 16 28V16l16-6Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 32l6 6 11-12' fill='none' stroke='%23f5b301' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="description" content="Alerta Total — seu carro pode ser levado sem você saber que estava sendo procurado. Assine o monitoramento, veja a tag de cor da busca e apreensão e receba alerta no WhatsApp para agir antes de perder o veículo.">
@@ -2720,6 +2727,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="ai-txt"><b>Ajuda e suporte</b><span>Dúvidas frequentes e falar com a gente no WhatsApp</span></span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
+            <button class="acct-item" id="btn-install-app" type="button">
+              <span class="ai-ic" aria-hidden="true">📲</span>
+              <span class="ai-txt"><b id="install-app-title">Instalar aplicativo</b><span id="install-app-sub">Colocar o Alerta Total na tela inicial do celular, sem loja de aplicativos</span></span>
+              <span class="ai-arrow" id="install-app-arrow" aria-hidden="true">›</span>
+            </button>
             <button class="acct-item" data-config-go="senha" type="button">
               <span class="ai-ic" aria-hidden="true">🔒</span>
               <span class="ai-txt"><b>Trocar senha</b><span>Mudar a senha da sua conta</span></span>
@@ -3739,7 +3751,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-4";
+const APP_VERSION = "2026-12-17-6";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4739,6 +4751,102 @@ function closeModal(){modalBack.classList.remove("open")}
 document.getElementById("modal-close").addEventListener("click",closeModal);
 modalBack.addEventListener("click",function(e){if(e.target===modalBack)closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+
+/* Instalar aplicativo (PWA): item no menu Sua conta.
+   Android/Chrome: dispara a instalação nativa guardada do
+   beforeinstallprompt. iPhone/iPad: passo a passo do Safari.
+   Já instalado: o item vira o aviso. O service worker só registra
+   em produção (back pronto), para não quebrar a demonstração. */
+(function(){
+  var btn=document.getElementById("btn-install-app");
+  if(!btn)return;
+  var title=document.getElementById("install-app-title");
+  var sub=document.getElementById("install-app-sub");
+  var arrow=document.getElementById("install-app-arrow");
+  var deferredPrompt=null;
+  var installed=false;
+
+  /* BACKEND_READY já foi declarado acima neste mesmo script; o
+     try/catch é cinto de segurança: se a leitura falhar por qualquer
+     motivo, o clique do item e os ouvintes de instalação abaixo
+     continuam vivos. */
+  try{
+    if(typeof BACKEND_READY!=="undefined"&&BACKEND_READY&&"serviceWorker" in navigator){
+      navigator.serviceWorker.register("/sw.js").catch(function(){});
+    }
+  }catch(e){}
+
+  function isStandalone(){
+    try{
+      return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+    }catch(e){return false}
+  }
+  function isIOS(){
+    var ua=window.navigator.userAgent||"";
+    return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&window.navigator.maxTouchPoints>1);
+  }
+  function markInstalled(){
+    installed=true;
+    if(title)title.textContent="Aplicativo instalado ✅";
+    if(sub)sub.textContent="O Alerta Total já está na tela inicial deste aparelho";
+    if(arrow)arrow.hidden=true;
+  }
+  if(isStandalone())markInstalled();
+
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+  });
+  window.addEventListener("appinstalled",function(){
+    deferredPrompt=null;
+    markInstalled();
+    toast("Aplicativo instalado ✅ O Alerta Total já está na tela inicial do seu celular.");
+  });
+
+  function showInstructions(html){
+    openModal(html+'<button class="btn btn-accent btn-block" id="btn-install-ok" type="button" style="padding:16px;margin-top:8px">Entendi</button>');
+    var ok=document.getElementById("btn-install-ok");
+    if(ok)ok.addEventListener("click",closeModal);
+  }
+
+  btn.addEventListener("click",function(){
+    if(installed||isStandalone()){
+      markInstalled();
+      toast("O aplicativo já está instalado neste aparelho ✅");
+      return;
+    }
+    if(deferredPrompt){
+      var promptEvent=deferredPrompt;
+      deferredPrompt=null;
+      promptEvent.prompt();
+      if(promptEvent.userChoice&&promptEvent.userChoice.then){
+        promptEvent.userChoice.then(function(choice){
+          if(choice&&choice.outcome==="accepted"){
+            toast("Instalando o Alerta Total… ele aparece na tela inicial do celular 📲");
+          }
+        }).catch(function(){});
+      }
+      return;
+    }
+    if(isIOS()){
+      showInstructions(
+        '<h2 id="modal-title">📲 Instalar o aplicativo</h2>'+
+        '<p class="sub">No iPhone e no iPad a instalação é pelo Safari, em três toques — sem loja de aplicativos:</p>'+
+        '<p class="sub"><b>1.</b> Toque no botão <b>Compartilhar</b> do Safari (o quadradinho com a seta para cima, embaixo da tela).</p>'+
+        '<p class="sub"><b>2.</b> Role a lista e toque em <b>“Adicionar à Tela de Início”</b>.</p>'+
+        '<p class="sub"><b>3.</b> Toque em <b>“Adicionar”</b> para confirmar.</p>'+
+        '<p class="sub">Pronto: o ícone do Alerta Total fica na tela inicial, igual a um aplicativo. Se você não estiver no Safari, abra o site no Safari e faça esses passos.</p>'
+      );
+      return;
+    }
+    showInstructions(
+      '<h2 id="modal-title">📲 Instalar o aplicativo</h2>'+
+      '<p class="sub">Para colocar o Alerta Total na tela inicial do celular, sem loja de aplicativos:</p>'+
+      '<p class="sub">Toque no <b>menu ⋮ do navegador</b> (os três pontinhos, no canto da tela) e depois em <b>“Instalar aplicativo”</b> ou <b>“Adicionar à tela inicial”</b>.</p>'+
+      '<p class="sub">Confirme a instalação e o ícone do Alerta Total aparece na tela inicial, igual a um aplicativo.</p>'
+    );
+  });
+})();
 function openNegotiation(){
   var opts=state.vehicles.map(function(v){return '<option value="'+esc(v.id||"")+'">'+esc(v.model)+(v.plate&&v.plate!=="—"?" · "+esc(v.plate):"")+"</option>"}).join("");
   openModal('<h2 id="modal-title">Negociar a quitação com o banco</h2>'+
@@ -6308,10 +6416,12 @@ function renderAdminMessage(){
   var box=document.getElementById("painel-admin-msg");
   if(!box)return;
   /* só usuário normal vê o cartão: administrador nunca (mesma
-     condição is_admin do data-admin-only). Não usar isAdminUser()
-     aqui: na demonstração ele é true para testar o layout, e o
-     cartão fictício precisa continuar aparecendo para teste. */
-  if(BACKEND_READY&&profileIsAdmin(state.profile)){box.innerHTML="";return}
+     condição is_admin do data-admin-only) — e, com back, só depois
+     de o perfil carregar, para o cartão não piscar na tela do
+     administrador antes de sabermos quem está logado. Não usar
+     isAdminUser() aqui: na demonstração ele é true para testar o
+     layout, e o cartão fictício precisa continuar aparecendo. */
+  if(BACKEND_READY&&(!profileLoaded||profileIsAdmin(state.profile))){box.innerHTML="";return}
   var msgs=adminMessages();
   if(!msgs.length){box.innerHTML="";return}
   var u=msgs[0],more=msgs.length-1;
@@ -12023,6 +12133,7 @@ restoreConsult();
     if(fin)io.observe(fin);
   }else{bar.classList.add("show")}
 })();
+
 </script>
 </body>
 </html>
