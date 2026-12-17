@@ -1742,6 +1742,25 @@ img,svg{max-width:100%}
 .avisos-entry{margin-top:22px}
 .acct-item.whats{margin-top:14px}
 .acct-item.whats .ai-ic{background:var(--ok-bg)}
+/* Cupom de acesso grátis (só monitoramento; Capivara continua paga):
+   cartão "Tem um cupom?" na tela de escolher plano + seção Cupons no ADM */
+.coupon-card{margin-top:22px}
+.coupon-card h2{margin:0 0 6px;font-size:21px}
+.coupon-card .coupon-sub{margin:0 0 18px;color:var(--muted);line-height:1.55;font-size:15px}
+.coupon-form{display:grid;grid-template-columns:1fr 1.2fr auto;gap:12px;align-items:end}
+.coupon-form .field{margin:0}
+.coupon-form .btn{padding:15px 22px;white-space:nowrap}
+#coupon-code,.coupon-code{font-family:"IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.coupon-hint{margin-top:13px;font-size:15px}
+.coupon-hint.ok{color:var(--ok);font-weight:800}
+@media(max-width:700px){.coupon-form{grid-template-columns:1fr}.coupon-form .btn{width:100%}}
+.adm-coupon-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-coupon-form .field{margin:0}
+.adm-coupon-form .wide{grid-column:1/-1}
+.adm-coupon-sub{margin:24px 0 4px;font-size:16.5px}
+.adm-coupon-note{margin:0 0 16px;color:var(--muted);line-height:1.55;font-size:14.5px}
+@media(max-width:560px){.adm-coupon-form{grid-template-columns:1fr}}
+
 /* flag dentro do Painel ADM: mostrar/esconder a área ADM */
 .adm-flag-item{cursor:default;margin-bottom:18px}
 .adm-flag-item:hover{border-color:var(--line);background:var(--card)}
@@ -2802,6 +2821,26 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
         <div class="plans" id="app-plans"></div>
+        <div class="card coupon-card" id="coupon-card">
+          <h2>🎟️ Tem um cupom?</h2>
+          <p class="coupon-sub">Digite o código e ganhe dias grátis de <b>monitoramento</b> no plano que você escolher — sem cartão e sem cobrança. O cupom vale só para o monitoramento: a <b>Capivara continua paga</b>, como sempre.</p>
+          <form class="coupon-form" id="form-coupon" novalidate>
+            <div class="field">
+              <label class="f" for="coupon-plan">Plano do cupom</label>
+              <select id="coupon-plan">
+                <option value="essencial">Essencial — 1 carro</option>
+                <option value="plus" selected>Plus — até 5 carros</option>
+                <option value="frota">Frota — até 10 carros</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="f" for="coupon-code">Código do cupom</label>
+              <input id="coupon-code" placeholder="Ex.: ALERTA30" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </div>
+            <button class="btn btn-accent" id="btn-coupon-apply" type="submit">Aplicar cupom</button>
+          </form>
+          <p class="hint coupon-hint" id="coupon-hint" role="status" aria-live="polite" hidden></p>
+        </div>
           </div>
         </div>
 
@@ -3428,6 +3467,44 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div id="adm-users-list"></div>
         </div>
 
+        <div class="sec-title"><h2>Cupons</h2></div>
+        <div class="card">
+          <p class="adm-coupon-note">Cupom dá dias grátis de <b>monitoramento</b> para quem você quiser — a pessoa digita o código na tela de escolher plano. A <b>Capivara continua paga</b>: cupom não vale para ela.</p>
+          <form class="adm-coupon-form" id="form-adm-coupon" novalidate>
+            <div class="field">
+              <label class="f" for="adm-coupon-code">Código (opcional)</label>
+              <input id="adm-coupon-code" class="coupon-code" placeholder="Vazio = gera automático" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </div>
+            <div class="field">
+              <label class="f" for="adm-coupon-days">Dias grátis *</label>
+              <input id="adm-coupon-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="f" for="adm-coupon-plan">Vale para qual plano?</label>
+              <select id="adm-coupon-plan">
+                <option value="qualquer">Qualquer plano</option>
+                <option value="essencial">Só Essencial (1 carro)</option>
+                <option value="plus">Só Plus</option>
+                <option value="frota">Só Frota</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="f" for="adm-coupon-max">Limite de usos (opcional)</label>
+              <input id="adm-coupon-max" inputmode="numeric" placeholder="Vazio = sem limite" autocomplete="off">
+            </div>
+            <div class="field wide">
+              <label class="f" for="adm-coupon-note">Observação (opcional)</label>
+              <input id="adm-coupon-note" placeholder="Ex.: para o cliente da loja" autocomplete="off">
+            </div>
+            <button class="btn btn-accent wide" id="btn-adm-coupon-create" type="submit" style="padding:15px">Criar cupom</button>
+          </form>
+          <p class="hint coupon-hint" id="adm-coupon-hint" role="status" aria-live="polite" hidden></p>
+          <h3 class="adm-coupon-sub">Cupons criados</h3>
+          <ul class="adm-list" id="adm-coupons"></ul>
+          <h3 class="adm-coupon-sub">Quem usou</h3>
+          <ul class="adm-list" id="adm-coupon-uses"></ul>
+        </div>
+
         <div class="sec-title"><h2>Fila de alertas</h2></div>
         <div class="card">
           <div class="adm-queue-chips" id="adm-queue-chips"></div>
@@ -3751,7 +3828,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-6";
+const APP_VERSION = "2026-12-16-24";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4098,6 +4175,10 @@ function openHelpSection(section,opts){
   showTab("ajuda",Object.assign({},opts||{},{helpSection:HELP_SECTIONS[section]?section:null}));
 }
 function openPlano(opts){
+  /* o plano do cupom já vem no plano escolhido/atual da pessoa */
+  var sel=document.getElementById("coupon-plan");
+  var chosen=state.pendingPlan||currentPlan();
+  if(sel&&chosen&&PLANS[chosen.id])sel.value=chosen.id;
   openConfigSection("plano",opts);
 }
 /* Ajuda: monta o link do WhatsApp com a mensagem já pronta (nome, plano
@@ -5022,6 +5103,85 @@ function choosePlan(id){
   }
   openContract();
 }
+/* ---------- cupom de acesso grátis (só monitoramento) ----------
+   Na tela de escolher plano: código + plano escolhido vão para a
+   Edge Function coupon-redeem; o acesso libera na hora e o
+   dashboard recarrega. A Capivara não entra: continua paga, sem
+   campo de cupom lá. Na demonstração, o cupom ALERTA30 funciona
+   localmente (30 dias) e os cupons criados no ADM de demonstração
+   também valem nesta tela. */
+function couponHint(msg,kind){
+  var hint=document.getElementById("coupon-hint");
+  if(!hint)return;
+  hint.hidden=!msg;
+  hint.className="hint coupon-hint"+(kind==="ok"?" ok":kind==="error"?" error":"");
+  hint.textContent=msg||"";
+}
+function couponSuccess(days,planId){
+  var p=PLANS[planId]||PLANS.plus;
+  var msg=days
+    ?"Cupom aplicado! Você ganhou "+days+(Number(days)===1?" dia":" dias")+" de monitoramento no plano "+p.name+"."
+    :"Cupom aplicado! Seu monitoramento no plano "+p.name+" foi liberado.";
+  couponHint(msg+" A vigilância já está valendo — cadastre seus carros na Carteira.","ok");
+  toast(msg);
+}
+var formCoupon=document.getElementById("form-coupon");
+if(formCoupon)formCoupon.addEventListener("submit",function(e){
+  e.preventDefault();
+  var code=document.getElementById("coupon-code").value.trim().toUpperCase();
+  var planId=document.getElementById("coupon-plan").value;
+  if(!code){
+    couponHint("Digite o código do cupom para aplicar.","error");
+    document.getElementById("coupon-code").focus();
+    return;
+  }
+  var btn=document.getElementById("btn-coupon-apply");
+  btn.disabled=true;btn.textContent="Aplicando…";
+  function done(){btn.disabled=false;btn.textContent="Aplicar cupom"}
+  if(!BACKEND_READY){
+    /* demonstração: confere nos cupons fictícios do ADM */
+    var found=demoCouponsData().coupons.filter(function(c){return String(c.code).toUpperCase()===code})[0];
+    done();
+    if(!found||!found.active){
+      couponHint("Cupom inválido ou inativo. Confira o código e tente de novo.","error");
+      return;
+    }
+    if(found.max_uses!=null&&Number(found.uses)>=Number(found.max_uses)){
+      couponHint("Este cupom já atingiu o limite de usos.","error");
+      return;
+    }
+    if(found.plan&&found.plan!=="qualquer"&&found.plan!==planId){
+      var onlyPlan=PLANS[found.plan];
+      couponHint("Este cupom vale só para o plano "+(onlyPlan?onlyPlan.name:found.plan)+". Escolha esse plano para aplicar.","error");
+      return;
+    }
+    found.uses=(Number(found.uses)||0)+1;
+    demoCouponsData().redemptions.unshift({
+      id:"demo-use-"+Date.now(),code:found.code,
+      full_name:state.userName||"Cliente (demonstração)",email:state.userEmail||"cliente@exemplo.com",
+      plan:planId,days:found.days,created_at:new Date().toISOString()
+    });
+    state.plan=PLANS[planId];
+    state.profile=Object.assign({},state.profile||{},{plan:planId,
+      access_until:new Date(Date.now()+Number(found.days)*86400000).toISOString()});
+    document.getElementById("coupon-code").value="";
+    couponSuccess(found.days,planId);
+    renderPlans();refreshPlanUI();
+    return;
+  }
+  invokeFn("coupon-redeem",{code:code,plan:planId}).then(function(data){
+    done();
+    data=data||{};
+    var days=data.days||data.coupon_days||(data.coupon&&data.coupon.days)||null;
+    var plan=(data.plan&&PLANS[String(data.plan).toLowerCase()])?String(data.plan).toLowerCase():planId;
+    document.getElementById("coupon-code").value="";
+    couponSuccess(days,plan);
+    loadDashboard({force:true}).catch(function(){});
+  }).catch(function(err){
+    done();
+    couponHint(err.message,"error");
+  });
+});
 function fillContractSummary(){
   var p=state.pendingPlan||state.plan||PLANS.essencial;
   document.getElementById("clause-plan").textContent=p.name;
@@ -7420,7 +7580,7 @@ function enterApp(user){
 }
 function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
-  state.adminUsers=null;state.demoUsers=null;
+  state.adminUsers=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;
   updateBannedScreen();
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.cancelled=false;state.admin=null;
   profileLoaded=false;
@@ -9794,8 +9954,8 @@ function adminFetch(method,body){
    recarga em tempo ocioso, sem bloquear o Painel. */
 function loadAdmin(opts){
   opts=opts||{};
-  /* seção Usuários carrega junto ao abrir/atualizar o Painel ADM */
-  if(currentTab==="adm")loadAdminUsers();
+  /* seções Usuários e Cupons carregam junto ao abrir/atualizar o Painel ADM */
+  if(currentTab==="adm"){loadAdminUsers();loadAdminCoupons()}
   if(!BACKEND_READY){
     admSetStatus("","");
     renderAdmin(state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN)));
@@ -9916,7 +10076,7 @@ document.getElementById("adm-balances").addEventListener("click",function(e){
   if(b)openRecharge(b.dataset.admRecharge);
 });
 document.getElementById("btn-adm-refresh").addEventListener("click",function(){
-  if(!BACKEND_READY){state.admin=null;state.demoUsers=null}
+  if(!BACKEND_READY){state.admin=null;state.demoUsers=null;state.demoCoupons=null}
   loadAdmin({force:true});
   toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
 });
@@ -10059,6 +10219,171 @@ function admRefreshUserRow(u){
   if(cur)Object.assign(cur,u);
   renderAdminUsers(state.adminUsers||[]);
 }
+/* ---------- cupons no Painel ADM (só administrador) ----------
+   Back: Edge Function admin-coupons (POST, só administrador):
+   {action:"create",code,days,max_uses,note,plan} -> cria (código vazio
+        gera automático; dias obrigatório; limite/observação opcionais)
+   {action:"list"} -> {coupons:[...],redemptions:[...]}
+   {action:"toggle",id,active} -> ativa/desativa
+   Cupom vale só para o monitoramento; a Capivara continua paga.
+   plan: "qualquer" ou o id do plano ("essencial"/"plus"/"frota") —
+   cupom restrito só aplica naquele plano (o ALERTA30 é só Essencial).
+   Na demonstração, cupons fictícios (ALERTA30 de 30 dias incluso) e
+   as ações valem só nesta tela — inclusive aplicar na tela de planos. */
+var DEMO_COUPONS=[
+  {id:"demo-coupon-1",code:"ALERTA30",days:30,max_uses:null,uses:1,active:true,plan:"essencial",note:"30 dias grátis de monitoramento",created_at:"2026-12-17T10:00:00-03:00"},
+  {id:"demo-coupon-2",code:"BEMVINDO7",days:7,max_uses:10,uses:3,active:false,plan:"qualquer",note:"Exemplo desativado (demonstração)",created_at:"2026-12-10T10:00:00-03:00"}
+];
+var DEMO_COUPON_USES=[
+  {id:"demo-use-1",code:"ALERTA30",full_name:"Maria Exemplo",email:"cliente1@exemplo.com",plan:"essencial",days:30,created_at:"2026-12-17T11:20:00-03:00"}
+];
+function demoCouponsData(){
+  if(!state.demoCoupons){
+    state.demoCoupons={
+      coupons:JSON.parse(JSON.stringify(DEMO_COUPONS)),
+      redemptions:JSON.parse(JSON.stringify(DEMO_COUPON_USES))
+    };
+  }
+  return state.demoCoupons;
+}
+function couponPlanLabel(c){
+  var plan=String((c&&(c.plan||c.plan_id||c.allowed_plan))||"qualquer").toLowerCase();
+  if(!plan||plan==="qualquer"||plan==="any"||plan==="todos")return "Qualquer plano";
+  var p=PLANS[plan];
+  return "Só "+(p?p.name:plan);
+}
+function couponUses(c){
+  var n=c.uses!=null?c.uses:(c.used_count!=null?c.used_count:(c.redemptions_count!=null?c.redemptions_count:0));
+  return Number(n)||0;
+}
+function renderAdminCoupons(data){
+  data=data||{};
+  var coupons=data.coupons||[];
+  var uses=data.redemptions||data.uses||[];
+  state.adminCoupons=coupons;
+  var list=document.getElementById("adm-coupons");
+  if(list){
+    list.innerHTML=coupons.length?coupons.map(function(c){
+      var limit=c.max_uses==null?"sem limite":("limite de "+fmtNum(c.max_uses));
+      var sub=c.days+(Number(c.days)===1?" dia":" dias")+" grátis · "+couponPlanLabel(c)+" · "+couponUses(c)+(couponUses(c)===1?" uso":" usos")+" · "+limit+(c.note?" · "+c.note:"");
+      return '<li class="adm-row"><div><b class="coupon-code">'+esc(c.code||"—")+'</b><span>'+esc(sub)+'</span></div>'+
+        '<div class="adm-right"><span class="chip '+(c.active?"chip-ok":"chip-grey")+'">'+(c.active?"Ativo":"Inativo")+'</span>'+
+        '<button class="btn btn-ghost btn-sm" data-adm-coupon-toggle="'+esc(c.id)+'" data-active="'+(c.active?"1":"0")+'" type="button" style="display:block;margin:8px 0 0 auto">'+(c.active?"Desativar":"Ativar")+'</button></div></li>';
+    }).join(""):'<li class="adm-empty">Nenhum cupom criado ainda. Crie o primeiro aqui em cima.</li>';
+  }
+  var usesList=document.getElementById("adm-coupon-uses");
+  if(usesList){
+    usesList.innerHTML=uses.length?uses.map(function(u){
+      var name=u.full_name||u.name||u.user_name||"Cliente";
+      var email=u.email||u.user_email||"";
+      var plan=admPlanLabel(u.plan);
+      return '<li class="adm-row"><div><b>'+esc(name)+'</b><span>'+esc(email)+(email?" · ":"")+esc(plan)+' · '+esc(u.days||"—")+(Number(u.days)===1?" dia":" dias")+'</span></div>'+
+        '<div class="adm-right"><b class="coupon-code">'+esc(u.code||u.coupon_code||"—")+'</b><span>'+esc(fmtDateTimeBR(u.created_at||u.redeemed_at))+'</span></div></li>';
+    }).join(""):'<li class="adm-empty">Ninguém usou cupom ainda.</li>';
+  }
+}
+function loadAdminCoupons(){
+  var list=document.getElementById("adm-coupons");
+  if(!list)return Promise.resolve(null);
+  if(!BACKEND_READY){
+    renderAdminCoupons(demoCouponsData());
+    return Promise.resolve(state.demoCoupons);
+  }
+  if(!state.logged)return Promise.resolve(null);
+  if(profileLoaded&&!profileIsAdmin(state.profile))return Promise.resolve(null);
+  return invokeFn("admin-coupons",{action:"list"}).then(function(data){
+    renderAdminCoupons(data||{});
+    return data;
+  }).catch(function(err){
+    list.innerHTML='<li class="adm-empty">'+esc(err.message)+'</li>'+
+      '<li><button class="btn btn-ghost btn-sm" id="btn-adm-coupons-retry" type="button" style="margin-top:10px">Tentar de novo</button></li>';
+    var retry=document.getElementById("btn-adm-coupons-retry");
+    if(retry)retry.addEventListener("click",function(){loadAdminCoupons()});
+    return null;
+  });
+}
+function admCouponHint(msg,kind){
+  var hint=document.getElementById("adm-coupon-hint");
+  if(!hint)return;
+  hint.hidden=!msg;
+  hint.className="hint coupon-hint"+(kind==="ok"?" ok":kind==="error"?" error":"");
+  hint.textContent=msg||"";
+}
+var formAdmCoupon=document.getElementById("form-adm-coupon");
+if(formAdmCoupon)formAdmCoupon.addEventListener("submit",function(e){
+  e.preventDefault();
+  var code=document.getElementById("adm-coupon-code").value.trim().toUpperCase();
+  var daysRaw=document.getElementById("adm-coupon-days").value.replace(/[^\d]/g,"");
+  var maxRaw=document.getElementById("adm-coupon-max").value.replace(/[^\d]/g,"");
+  var note=document.getElementById("adm-coupon-note").value.trim();
+  var plan=document.getElementById("adm-coupon-plan").value;
+  var days=daysRaw?parseInt(daysRaw,10):null;
+  var maxUses=maxRaw?parseInt(maxRaw,10):null;
+  if(!days||days<=0){
+    admCouponHint("Informe quantos dias grátis o cupom dá (ex.: 30).","error");
+    document.getElementById("adm-coupon-days").focus();
+    return;
+  }
+  if(maxRaw&&(!maxUses||maxUses<=0)){
+    admCouponHint("O limite de usos precisa ser maior que zero — ou deixe vazio para sem limite.","error");
+    document.getElementById("adm-coupon-max").focus();
+    return;
+  }
+  var btn=document.getElementById("btn-adm-coupon-create");
+  btn.disabled=true;btn.textContent="Criando…";
+  function done(){btn.disabled=false;btn.textContent="Criar cupom"}
+  function created(createdCode){
+    done();
+    document.getElementById("adm-coupon-code").value="";
+    document.getElementById("adm-coupon-days").value="";
+    document.getElementById("adm-coupon-max").value="";
+    document.getElementById("adm-coupon-note").value="";
+    document.getElementById("adm-coupon-plan").value="qualquer";
+    var msg="Cupom "+(createdCode||code||"")+" criado: "+days+(days===1?" dia":" dias")+" grátis de monitoramento, "+couponPlanLabel({plan:plan}).toLowerCase()+(maxUses?(", até "+maxUses+(maxUses===1?" uso":" usos")):", sem limite de usos")+".";
+    admCouponHint(msg,"ok");
+    toast(msg);
+    loadAdminCoupons();
+  }
+  if(!BACKEND_READY){
+    var data=demoCouponsData();
+    var newCode=code||("CUPOM"+Math.random().toString(36).slice(2,7).toUpperCase());
+    if(data.coupons.some(function(c){return String(c.code).toUpperCase()===newCode})){
+      done();
+      admCouponHint("Já existe um cupom com o código "+newCode+". Escolha outro.","error");
+      return;
+    }
+    data.coupons.unshift({id:"demo-coupon-"+Date.now(),code:newCode,days:days,max_uses:maxUses,uses:0,active:true,plan:plan,note:note||null,created_at:new Date().toISOString()});
+    created(newCode);
+    return;
+  }
+  invokeFn("admin-coupons",{action:"create",code:code||null,days:days,max_uses:maxUses,note:note||null,plan:plan}).then(function(data){
+    data=data||{};
+    created(data.code||(data.coupon&&data.coupon.code)||code);
+  }).catch(function(err){
+    done();
+    admCouponHint(err.message,"error");
+  });
+});
+var admCouponsList=document.getElementById("adm-coupons");
+if(admCouponsList)admCouponsList.addEventListener("click",function(e){
+  var b=e.target.closest("[data-adm-coupon-toggle]");
+  if(!b)return;
+  var id=b.dataset.admCouponToggle;
+  var nextActive=b.dataset.active!=="1";
+  b.disabled=true;
+  function fail(msg){b.disabled=false;admCouponHint(msg,"error")}
+  if(!BACKEND_READY){
+    var c=demoCouponsData().coupons.filter(function(x){return String(x.id)===String(id)})[0];
+    if(c)c.active=nextActive;
+    admCouponHint("Cupom "+(c?c.code:"")+(nextActive?" ativado.":" desativado — ninguém consegue aplicar até você ativar de novo."),"ok");
+    loadAdminCoupons();
+    return;
+  }
+  invokeFn("admin-coupons",{action:"toggle",id:id,active:nextActive}).then(function(){
+    admCouponHint(nextActive?"Cupom ativado.":"Cupom desativado — ninguém consegue aplicar até você ativar de novo.","ok");
+    loadAdminCoupons();
+  }).catch(function(err){fail(err.message)});
+});
 function openAdminUser(id){
   var u=admFindUser(id);
   if(!u)return;
