@@ -695,6 +695,18 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .timeline .veh{margin-top:7px}
 .timeline .veh-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .timeline .veh-row .veh{margin-top:0}
+/* Mensagem da equipe (enviada pelo ADM) em destaque no topo do Painel,
+   com X no canto para a pessoa tirar depois de ler */
+.admin-msg{position:relative;background:linear-gradient(155deg,var(--brand) 0%,var(--brand2) 70%,#1a4d99 100%);color:#fff;border-radius:24px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.admin-msg-seal{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:12.5px;letter-spacing:.03em;padding:7px 14px;border-radius:999px;margin-right:44px}
+.admin-msg h2{font-size:clamp(21px,3vw,26px);line-height:1.2;margin:14px 44px 8px 0;font-weight:900}
+.admin-msg p{margin:0;color:#dbe7fb;font-size:16px;line-height:1.6;max-width:42rem}
+.admin-msg .admin-msg-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;font-weight:700;color:#9db9e2}
+.admin-msg-x{position:absolute;top:14px;right:14px;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:900;line-height:1;cursor:pointer}
+.admin-msg-x:hover,.admin-msg-x:focus-visible{background:rgba(255,255,255,.32)}
+.admin-msg.dismissing{opacity:0;transform:translateX(16px);transition:opacity .22s ease,transform .22s ease}
+@media(prefers-reduced-motion:reduce){.admin-msg.dismissing{transition:none}}
+@media(max-width:560px){.admin-msg{padding:20px 18px}.admin-msg h2{margin-right:36px}}
 .chip-plate{background:var(--brand);color:#fff;border:2px solid var(--brand);font-size:13.5px;padding:6px 13px}
 .chip-plate .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14.5px;letter-spacing:.08em}
 .plate-filter-wrap{margin:0 0 12px}
@@ -2474,6 +2486,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
+        <div id="painel-admin-msg"></div>
+
         <button class="adm-entry-card" data-tab="adm" data-admin-only data-adm-card type="button" hidden>
           <span class="adm-entry-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="#f5b301" stroke-width="2.3" stroke-linecap="round"/></svg></span>
           <span class="adm-entry-txt"><b>Área ADM — saldos Vigilant e getByte</b><span>Veja os créditos disponíveis e registre recarga para nunca deixar faltar.</span></span>
@@ -3725,7 +3739,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2";
+const APP_VERSION = "2026-12-17-3";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6232,6 +6246,8 @@ function renderVehicleDetail(){
   }
   box.innerHTML=vehicleCard(state.vehicles[idx],idx,false);
 }
+/* Cartão da lista de atualizações (Alertas): sem X — o X fica só na
+   mensagem da equipe em destaque no Painel. */
 function updateItemHTML(u){
   var tone=u.tone==="hot"?"hot":u.tone==="good"?"good":"";
   var chips=u.plate?'<span class="chip chip-plate veh">Placa <span class="plate-num">'+esc(u.plate)+"</span></span>":"";
@@ -6253,8 +6269,8 @@ function vehicleMiniCard(v){
 }
 function renderUpdates(){
   var pu=document.getElementById("painel-updates");
-  if(pu)pu.innerHTML=state.updates.slice(0,3).map(updateItemHTML).join("");
-  document.getElementById("history-list").innerHTML=state.updates.map(updateItemHTML).join("");
+  if(pu)pu.innerHTML=state.updates.slice(0,3).map(function(u){return updateItemHTML(u)}).join("");
+  document.getElementById("history-list").innerHTML=state.updates.map(function(u){return updateItemHTML(u)}).join("");
   renderPlateFilters();
 }
 /* Saudação do subtítulo do Painel: primeiro nome de quem está logado;
@@ -6265,7 +6281,44 @@ function painelSaudacao(){
   if(!first||first==="Cliente")return "Olá 👋";
   return "Olá, "+first+" 👋";
 }
+/* Mensagens enviadas pelo ADM (updates type "admin_message"): a mais
+   recente aparece em destaque no topo do Painel, uma de cada vez, com
+   X para tirar depois de ler. A mesma mensagem continua na lista de
+   Alertas (sem X lá); tirar pelo Painel tira dos dois. */
+function adminMsgTime(u){
+  var t=Date.parse(u.created_at||u.createdAt||"");
+  if(!isNaN(t))return t;
+  var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(u.date||""));
+  return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0;
+}
+function adminMessages(){
+  return (state.updates||[]).map(function(u,i){return {u:u,i:i}})
+    .filter(function(x){return x.u.type==="admin_message"||x.u.kind==="admin_message"})
+    .sort(function(a,b){
+      var ta=adminMsgTime(a.u),tb=adminMsgTime(b.u);
+      return tb!==ta?tb-ta:a.i-b.i;
+    })
+    .map(function(x){return x.u});
+}
+function renderAdminMessage(){
+  var box=document.getElementById("painel-admin-msg");
+  if(!box)return;
+  var msgs=adminMessages();
+  if(!msgs.length){box.innerHTML="";return}
+  var u=msgs[0],more=msgs.length-1;
+  var meta=[];
+  if(u.date)meta.push("<span>"+esc(u.date)+"</span>");
+  if(more>0)meta.push("<span>Você tem mais "+more+(more===1?" mensagem":" mensagens")+" da equipe para ler.</span>");
+  box.innerHTML='<div class="admin-msg" role="status">'+
+    '<button class="admin-msg-x" data-dismiss-admin-msg="'+esc(u.id==null?"":u.id)+'" type="button" aria-label="Tirar esta mensagem da tela" title="Tirar da tela">✕</button>'+
+    '<span class="admin-msg-seal">💬 Mensagem da equipe Alerta Total</span>'+
+    "<h2>"+esc(u.title||"Você tem uma mensagem nova")+"</h2>"+
+    (u.desc?"<p>"+esc(u.desc).replace(/\n/g,"<br>")+"</p>":"")+
+    (meta.length?'<div class="admin-msg-meta">'+meta.join("")+"</div>":"")+
+    "</div>";
+}
 function renderPainel(){
+  renderAdminMessage();
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
   document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
@@ -7686,7 +7739,9 @@ function applyHistoryFilters(){
   if(empty){
     empty.hidden=visible>0;
     if(visible===0){
-      empty.innerHTML=(sel!=="all"&&plateVisible===0)
+      empty.innerHTML=!(state.updates||[]).length
+        ?"Nenhuma atualização por aqui. Quando houver novidade dos seus carros, ela aparece nesta tela."
+        :(sel!=="all"&&plateVisible===0)
         ?"Nenhuma atualização deste carro ainda. Toque em <b>Todas</b> para ver as atualizações de todos os carros."
         :"Nenhuma verificação avulsa neste caso — o histórico dele é só de movimentações do processo. Toque em <b>Tudo</b> para ver a linha do tempo completa.";
     }
@@ -7697,6 +7752,41 @@ document.addEventListener("click",function(e){
   if(!pf)return;
   plateFilter[pf.dataset.plateScope]=pf.dataset.plateFilter;
   renderPlateFilters();
+});
+/* X da mensagem da equipe no Painel: o cartão some na hora (e a próxima
+   mensagem, se houver, aparece) e o back marca como tirada
+   (alert-dismiss) para não voltar no próximo carregamento; se a chamada
+   falhar, a mensagem volta e a pessoa vê um aviso curto. Na
+   demonstração sem back, o X tira só da tela. */
+document.addEventListener("click",function(e){
+  var x=e.target.closest("[data-dismiss-admin-msg]");
+  if(!x)return;
+  e.preventDefault();e.stopPropagation();
+  var card=x.closest(".admin-msg");
+  if(!card||card.classList.contains("dismissing"))return;
+  var id=x.dataset.dismissAdminMsg;
+  var item=id
+    ?(state.updates||[]).filter(function(u){return String(u.id)===id})[0]
+    :adminMessages()[0];
+  if(!item)return;
+  var at=state.updates.indexOf(item),cancelled=false;
+  card.classList.add("dismissing");
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(function(){
+    if(cancelled)return;
+    var i=state.updates.indexOf(item);
+    if(i>=0)state.updates.splice(i,1);
+    renderUpdates();renderPainel();
+  },reduced?0:220);
+  if(BACKEND_READY&&id&&String(id).indexOf("demo-")!==0){
+    invokeFn("alert-dismiss",{alert_id:item.id}).catch(function(){
+      cancelled=true;
+      if(state.updates.indexOf(item)<0)
+        state.updates.splice(Math.min(at,state.updates.length),0,item);
+      renderUpdates();renderPainel();
+      toast("Não conseguimos tirar agora. Tente de novo.");
+    });
+  }
 });
 document.querySelectorAll("[data-filter]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -10074,6 +10164,7 @@ function seedDemoVehicle(){
     }]
   })];
   state.updates=[
+    {id:"demo-admin-msg",type:"admin_message",date:"17/12/2026",title:"Mensagem de exemplo da equipe",desc:"É assim que a mensagem enviada pelo painel ADM aparece para o cliente, em destaque no Painel dele (demonstração). Depois de ler, ele toca no ✕ no canto para tirar da tela."},
     {date:"26/03/2026",title:"Renajud retirado pelo banco",desc:"Bloqueio retirado: carro sem restrição no Detran (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
     {date:"12/03/2026",title:"Busca e apreensão finalizada",desc:"O juiz extinguiu o processo: não há processo ativo no tribunal (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
     {date:"09/12/2025",title:"Oficial não localizou o carro",desc:"O oficial foi ao endereço do mandado e não achou o veículo (demonstração).",plate:"ABC-1D23",kind:"mov",tone:""}
