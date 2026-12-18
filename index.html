@@ -577,6 +577,9 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .stat .lbl{font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .stat b{display:block;font-size:27px;letter-spacing:-.02em;margin:6px 0 2px}
 .stat span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+/* Situação da carteira: texto longo ("Financiamento quitado", "Busca e
+   apreensão finalizada") em fonte menor para caber dentro do cartão */
+#stat-situation{font-size:20px;line-height:1.2;overflow-wrap:break-word}
 /* Cartão grande de status do Painel (verde da imagem do Andrew; o mesmo
    desenho muda de cor e texto no laranja/vermelho conforme a etapa) */
 .big-alert{background:linear-gradient(150deg,#8a1c12,#b42318);color:#fff;border-radius:24px;padding:26px;margin-bottom:18px}
@@ -1526,6 +1529,7 @@ img,svg{max-width:100%}
   .stat-grid{gap:11px}
   .stat{padding:16px 14px}
   .stat b{font-size:24px}
+  #stat-situation{font-size:18px}
   .stat span{font-size:13.5px}
   .big-alert{padding:22px 18px}
   .big-alert:not(.info){padding:24px 20px;border-radius:26px}
@@ -1607,6 +1611,7 @@ img,svg{max-width:100%}
   .stat-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:340px){
+  #stat-situation{font-size:16px}
   .topbar-in{gap:6px}
   .topbar .logo{font-size:15px;gap:6px}
   .topbar .logo .mark{width:32px;height:32px}
@@ -2576,10 +2581,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
         <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
         <div id="painel-vehicles"></div>
-
-        <div class="help-link-row">
-          <button class="help-link" data-tab="ajuda" type="button"><span class="hl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3 1-1.3 2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M12 17.2v.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Precisa de ajuda?</button>
-        </div>
       </section>
 
       <!-- GARAGEM -->
@@ -3889,7 +3890,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2240";
+const APP_VERSION = "2026-12-17-2249";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
