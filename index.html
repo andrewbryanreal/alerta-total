@@ -670,6 +670,32 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .big-alert.warn .ba-warn{color:#fff3e0}
 .big-alert .ba-warn b{color:#fff}
 .big-alert .btn-main{width:100%;padding:17px 22px;font-size:17px;border-radius:18px}
+/* Carrossel de situações do Painel: um slide por veículo da carteira,
+   sempre na sequência de urgência (localizado → mandado → processo
+   aberto → sem processo → quitado/finalizada). Deslizar com o dedo
+   (scroll-snap), pontinhos na cor da etapa e setas discretas abaixo.
+   Com 1 veículo só, sem controles: é o card normal de sempre. */
+.painel-carousel{margin-bottom:18px}
+.pc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:28px}
+.pc-track::-webkit-scrollbar{display:none}
+.pc-track:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pc-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;min-width:0}
+.pc-slide .big-alert{flex:1;margin-bottom:0;display:flex;flex-direction:column;cursor:pointer}
+.pc-slide .big-alert .ba-tags{display:flex;flex-wrap:wrap;align-items:flex-start}
+.pc-slide .big-alert .btn-main{margin-top:auto}
+.pc-controls{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:12px;flex-wrap:wrap}
+.pc-arrow{width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid var(--line2);background:var(--card);color:var(--brand-ink);font-size:21px;font-weight:900;line-height:1;display:grid;place-items:center;padding:0;box-shadow:var(--shadow)}
+.pc-arrow:hover{border-color:var(--brand3)}
+.pc-arrow:focus-visible,.pc-dot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pc-dots{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:min(62vw,420px)}
+.pc-dot{width:9px;height:9px;min-height:9px;border-radius:999px;border:0;padding:0;opacity:.4;transition:width .2s,opacity .2s;background:var(--faint)}
+.pc-dot.bad{background:#d92d20}
+.pc-dot.warn{background:#dc8a03}
+.pc-dot.ok{background:#12b76a}
+.pc-dot.info{background:#2e90fa}
+.pc-dot[aria-current="true"]{width:26px;opacity:1}
+.pc-count{font-size:12.5px;font-weight:800;color:var(--muted);min-width:44px}
+@media(prefers-reduced-motion:reduce){.pc-dot{transition:none}}
 .btn-white{background:var(--card);color:var(--bad)}
 .btn-outline-w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
 .sec-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:28px 0 14px}
@@ -4319,7 +4345,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1815";
+const APP_VERSION = "2026-12-18-1822";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8323,6 +8349,303 @@ function renderAdminMessage(){
     (meta.length?'<div class="admin-msg-meta">'+meta.join("")+"</div>":"")+
     "</div>";
 }
+/* ---------- carrossel de situações do Painel ----------
+   O card grande do topo vira um carrossel com um slide por veículo
+   da carteira, sempre na sequência de urgência: veículo localizado
+   primeiro, depois mandado expedido, processo aberto, sem processo
+   e por último quitado/finalizada. Empate de etapa desempata pela
+   movimentação mais recente. Cada slide mantém o visual e os textos
+   do card, adaptados à situação daquele veículo (vermelho para
+   localizado/mandado, âmbar para processo aberto, verde para sem
+   processo/quitado). Navegação: deslizar com o dedo (scroll-snap),
+   pontinhos clicáveis e setas discretas; auto-avanço a cada 6s,
+   pausando ao tocar/arrastar e retomando depois. Tocar num slide
+   abre o detalhe daquele veículo. Com 1 veículo só, sem
+   pontinhos/setas: card normal. */
+var painelCarouselTimer=null;
+var painelCarouselPlate="";
+function painelSlideRank(v){
+  if(paidOffOf(v))return renajudActiveOf(v)?4:2;
+  if(v.closed)return gravameActiveOf(v)?7:6;
+  if(isUrgentMax(v))return 60;
+  var level=(typeof v.level==="number")?v.level:-1;
+  if(level>=4)return 50;
+  if(level>=2)return 40+level;
+  if(level===1)return 30;
+  if(hasPendingVinculo(v))return 25;
+  if(renajudActiveOf(v))return 22;
+  if(level<0)return 15;
+  return 10;
+}
+function painelDateTime(raw){
+  if(raw===null||raw===undefined||raw==="")return 0;
+  if(typeof raw==="number")return raw>0?raw:0;
+  var str=String(raw).trim();
+  var br=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(str);
+  if(br)return new Date(+br[3],+br[2]-1,+br[1]).getTime();
+  var t=Date.parse(str);
+  return isNaN(t)?0:t;
+}
+/* Movimentação mais recente do veículo (marcos/linha do tempo de
+   todos os processos, datas de encerramento e atualizações da
+   placa) — só para desempatar veículos na mesma etapa. */
+function painelLastMovementTime(v){
+  var last=0;
+  function see(raw){var t=painelDateTime(raw);if(t>last)last=t}
+  var sources=[v].concat(Array.isArray(v.processes)?v.processes:[]);
+  sources.forEach(function(src){
+    milestoneItemsOf(src).forEach(function(m){see(m.raw||m.date)});
+    var c=closureOf(src);
+    if(c){see(c.extinct_at);see(c.desistencia_at);see(c.archived_at);see(c.renajud_removed_at)}
+  });
+  (state.updates||[]).forEach(function(u){
+    if(u&&u.plate&&plateKey(u.plate)===plateKey(v.plate))see(u.created_at||u.createdAt||u.date);
+  });
+  return last;
+}
+function painelCarouselVehicles(){
+  return state.vehicles.map(function(v,i){
+    return {v:v,i:i,rank:painelSlideRank(v),last:painelLastMovementTime(v)};
+  }).sort(function(a,b){
+    if(b.rank!==a.rank)return b.rank-a.rank;
+    if(b.last!==a.last)return b.last-a.last;
+    return a.i-b.i;
+  }).map(function(x){return x.v});
+}
+/* Cor do pontinho: a mesma leitura de urgência do slide. */
+function painelSlideToneKey(v){
+  if(paidOffOf(v)||v.closed)return "ok";
+  var level=(typeof v.level==="number")?v.level:-1;
+  if(isUrgentMax(v)||level>=2||renajudActiveOf(v))return "bad";
+  if(level===1||hasPendingVinculo(v))return "warn";
+  if(level<0)return "info";
+  return "ok";
+}
+function painelVehicleLine(v){
+  return '<p class="ba-vehicle">'+vehicleTypeEmojiHTML(v)+esc(v.model)+" · placa "+esc(v.plate)+"</p>";
+}
+function painelVerCarroBtn(v,label){
+  var t=String((v&&v.vehicleType)||"").toLowerCase();
+  var emoji=(t==="moto"||t==="motocicleta")?"🏍️":(t==="caminhao"||t==="caminhão")?"🚚":"🚗";
+  return '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button">'+emoji+" "+label+"</button>";
+}
+/* Slide de um veículo: os mesmos textos que o card grande já usava
+   para cada situação, agora montados veículo a veículo. */
+function painelSlideHTML(v){
+  var level=effectiveLevelOf(v);
+  if(paidOffOf(v)){
+    var paidRenajud=renajudActiveOf(v);
+    return '<div class="big-alert closed"><div class="ba-tags"><span class="tag">✅ FINANCIAMENTO QUITADO</span>'+(paidRenajud?'<span class="tag renajud-tag">RENAJUD PENDENTE</span>':"")+"</div>"+
+      '<h2>Notícia boa: o financiamento foi <span class="hl">quitado.</span></h2>'+painelVehicleLine(v)+
+      '<div class="ba-line"><span class="ic">✅</span><span>'+urgencyExplanationHTML(v)+"</span></div>"+
+      (paidRenajud
+        ?'<div class="ba-warn">🔒 <b>Renajud pendente:</b> o financiamento está quitado, mas o bloqueio ainda consta no Detran — o banco quitou e não retirou. Sem a retirada, o carro não transfere e pode ser apreendido em blitz: vale cobrar o banco. Vigilância continua só no bloqueio: avisamos quando ele retirar.</div>'
+        :'<div class="ba-line"><span class="ic">🛡️</span><span><b>Vigilância encerrada — carro quitado, sem risco de busca e apreensão.</b> Você pode liberar esta vaga para outro carro quando quiser.</span></div>')+
+      painelVerCarroBtn(v,"Ver o carro"+(paidRenajud?" e o Renajud pendente":""))+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="garagem" type="button">Liberar a vaga na Carteira</button></div></div>';
+  }
+  if(v.closed){
+    var gravameAtivo=gravameActiveOf(v);
+    return '<div class="big-alert closed"><div class="ba-tags"><span class="tag">'+urgencyOf(v).label+'</span></div><h2>'+(gravameAtivo?'Respira. A busca e apreensão foi <span class="hl">finalizada.</span>':'Sem processo ativo. <span class="hl">A vigilância continua.</span>')+"</h2>"+painelVehicleLine(v)+
+      '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(v)+"</span></div>"+
+      (gravameAtivo?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b> Isso não é quitação: vamos continuar monitorando em pesquisas frequentes e, se o banco abrir um processo novo, o alerta chega no seu WhatsApp.</span></div>'
+        :'<div class="ba-line"><span class="ic">👀</span><span><b>Vamos continuar monitorando</b> — qualquer novidade, te avisamos no WhatsApp.</span></div>')+
+      painelVerCarroBtn(v,"Ver o carro e o histórico do processo anterior")+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
+      '<button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
+  }
+  var urgent=isUrgentMax(v);
+  var secret=v.secret===true||v.segredo===true;
+  var pending=hasPendingVinculo(v);
+  if(urgent||level>=1||renajudActiveOf(v)||pending){
+    /* tom: vermelho para mandado/oficial/localizado/urgente/Renajud;
+       laranja (amarelo) para processo aberto e vínculo a confirmar */
+    var tone=(urgent||level>=2||renajudActiveOf(v))?"":" warn";
+    var tag=pending&&level<1?"🟡 Confirmar processo de busca e apreensão deste carro":urgencyOf(v).label;
+    var title=urgent?(secret?'O processo <span class="hl">sumiu da consulta pública.</span>':'A apreensão pode acontecer <span class="hl">a qualquer momento.</span>')
+      :level===4?'Seu carro foi <span class="hl">localizado pelo oficial.</span>'
+      :level===3?'O oficial <span class="hl">está procurando seu carro.</span>'
+      :level===2?'O juiz já mandou <span class="hl">procurar seu carro.</span>'
+      :level===1?'O banco <span class="hl">abriu processo</span> contra seu carro.'
+      :pending?'Achamos um processo que <span class="hl">pode ser deste carro.</span>'
+      :'Um carro pede <span class="hl">sua atenção agora.</span>';
+    var line1=pending&&level<1?"<b>Precisamos confirmar se esse processo é mesmo deste carro.</b> Abra o carro e confirme os dados para a vigia ficar certeira."
+      :urgencyExplanationHTML(v);
+    var miles=recentMilestonesOf(v,2);
+    var milesLine=miles.length?miles.map(function(m){
+      return "📅 "+(m.date?"<b>"+esc(m.date)+"</b> — ":"")+esc(m.label);
+    }).join("<br>"):"";
+    var line2=level>=4||urgent?"<b>Confira o carro agora:</b> se tiver rastreador ou tag escondida, retire. Cada sinal novo chega no seu WhatsApp assim que for detectado."
+      :"Acelere a quitação enquanto há tempo: <b>cada sinal novo chega no seu WhatsApp</b> assim que for publicado e detectado na varredura.";
+    var warnBox=renajudActiveOf(v)?"⚠️ <b>Renajud ativo:</b> o juiz mandou bloquear este carro no Detran. Ele não pode ser transferido enquanto o bloqueio estiver ativo."
+      :level>=2?"⚠️ <b>Não baixe a guarda:</b> a partir daqui, cada movimentação do oficial conta e você é avisado no WhatsApp."
+      :"⚠️ <b>Fique tranquilo:</b> se o processo entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.";
+    return '<div class="big-alert'+tone+'"><div class="ba-tags"><span class="tag">'+tag+'</span>'+(renajudActiveOf(v)?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+"</div>"+
+      "<h2>"+title+"</h2>"+painelVehicleLine(v)+
+      '<div class="ba-line"><span class="ic">🔍</span><span>'+line1+"</span></div>"+
+      (milesLine?'<div class="ba-line"><span class="ic">🕘</span><span>'+milesLine+"</span></div>":"")+
+      '<div class="ba-line"><span class="ic">👀</span><span>'+line2+"</span></div>"+
+      '<div class="ba-warn">'+warnBox+"</div>"+
+      painelVerCarroBtn(v,"Ver o carro")+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
+      (level>=4||urgent?"":'<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button>')+"</div></div>";
+  }
+  if(level===0){
+    var cleanGravame=gravameActiveOf(v);
+    return '<div class="big-alert closed"><div class="ba-tags"><span class="tag">'+urgencyOf(v).label+'</span></div><h2>Sem processo de busca e apreensão ativo. <span class="hl">A vigilância continua.</span></h2>'+painelVehicleLine(v)+
+      '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(v)+"</span></div>"+
+      (cleanGravame?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b></span></div>':"")+
+      '<div class="ba-warn">⚠️ <b>Fique tranquilo:</b> se um processo aparecer ou entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.</div>'+
+      painelVerCarroBtn(v,"Ver o carro")+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button></div></div>';
+  }
+  return '<div class="big-alert info"><div class="ba-tags"><span class="tag">'+urgencyOf(v).label+'</span></div><h2>Verificando a busca e apreensão deste carro.</h2>'+painelVehicleLine(v)+
+    '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(v)+"</span></div>"+
+    painelVerCarroBtn(v,"Ver o carro")+"</div>";
+}
+/* Saudação do Painel acompanha o primeiro slide (o mais urgente). */
+function painelSubText(v){
+  var level=effectiveLevelOf(v);
+  if(!paidOffOf(v)&&!v.closed&&(isUrgentMax(v)||level>=1||renajudActiveOf(v)||hasPendingVinculo(v))){
+    var urgent=isUrgentMax(v),secret=v.secret===true||v.segredo===true,pending=hasPendingVinculo(v);
+    return painelSaudacao()+(urgent
+      ?(secret?" Urgente: o processo sumiu da consulta pública. Veja abaixo o que aconteceu. 📲"
+              :" Urgente: o banco se mexeu e a apreensão pode estar perto. Veja abaixo o que aconteceu. 📲")
+      :level>=4?" Urgente: um dos seus carros foi localizado. Veja abaixo o que aconteceu. 📲"
+      :level===3?" Atenção: o oficial está na procura de um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :level===2?" Atenção: o juiz mandou procurar um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :level===1?" Atenção: o banco abriu processo contra um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :pending?" Atenção: achamos um processo que pode ser de um dos seus carros. Veja abaixo o que aconteceu. 📲"
+      :renajudActiveOf(v)?" Atenção: um dos seus carros está com bloqueio Renajud. Veja abaixo o que aconteceu. 📲"
+      :" Atenção: o banco se mexeu. Veja abaixo o que aconteceu. 📲");
+  }
+  if(paidOffOf(v))return painelSaudacao()+(renajudActiveOf(v)
+    ?" Boa notícia: o financiamento está quitado. Só falta o banco retirar o Renajud do Detran. 📲"
+    :" Boa notícia: o financiamento está quitado e a vigilância se encerrou para esse carro. 📲");
+  if(v.closed)return painelSaudacao()+(gravameActiveOf(v)
+    ?" Respira: a busca e apreensão foi finalizada e não há processo ativo no tribunal. O financiamento continua ativo, então a vigilância continua. 📲"
+    :" Sem processo ativo e a vigilância continua. 📲");
+  if(level===0)return painelSaudacao()+" Sem processo de busca e apreensão ativo. 🛡️ Vamos continuar monitorando — qualquer novidade, te avisamos pelo WhatsApp. 📲";
+  return painelSaudacao()+" A primeira verificação está em andamento. 🛡️ Assim que sair, você vê a situação aqui e é avisado no WhatsApp se houver processo. 📲";
+}
+function stopPainelCarousel(){
+  if(painelCarouselTimer){clearTimeout(painelCarouselTimer);painelCarouselTimer=null}
+}
+function renderPainelCarousel(alertBox,ordered){
+  stopPainelCarousel();
+  var total=ordered.length;
+  /* re-render (atualização de dados) volta para o mesmo veículo */
+  var start=0;
+  ordered.forEach(function(v,i){if(plateKey(v.plate)===painelCarouselPlate)start=i});
+  var slides=ordered.map(function(v,i){
+    return '<div class="pc-slide" data-pc-plate="'+esc(plateKey(v.plate))+'" role="group" aria-roledescription="slide" aria-label="'+(i+1)+" de "+total+": "+esc(v.model)+", placa "+esc(v.plate)+'">'+painelSlideHTML(v)+"</div>";
+  }).join("");
+  var controls="";
+  if(total>1){
+    controls='<div class="pc-controls">'+
+      '<button class="pc-arrow" data-pc-prev type="button" aria-label="Veículo anterior">‹</button>'+
+      '<div class="pc-dots">'+ordered.map(function(v,i){
+        return '<button class="pc-dot '+painelSlideToneKey(v)+'" data-pc-dot="'+i+'" type="button" aria-label="Ir para '+(i+1)+" de "+total+": "+esc(v.model)+", placa "+esc(v.plate)+'"'+(i===start?' aria-current="true"':"")+"></button>";
+      }).join("")+"</div>"+
+      '<button class="pc-arrow" data-pc-next type="button" aria-label="Próximo veículo">›</button>'+
+      '<span class="pc-count" aria-hidden="true">'+(start+1)+" de "+total+"</span></div>";
+  }
+  alertBox.innerHTML='<div class="painel-carousel" aria-roledescription="carrossel" aria-label="Situação dos veículos, do mais urgente para o mais tranquilo">'+
+    '<div class="pc-track" tabindex="0" aria-label="Deslize para ver a situação de cada veículo">'+slides+"</div>"+controls+"</div>";
+  var track=alertBox.querySelector(".pc-track");
+  if(!track)return;
+  var index=start;
+  var visible=true;
+  var reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function paint(){
+    painelCarouselPlate=plateKey(ordered[index].plate);
+    alertBox.querySelectorAll("[data-pc-dot]").forEach(function(d,i){
+      if(i===index)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current");
+    });
+    var count=alertBox.querySelector(".pc-count");
+    if(count)count.textContent=(index+1)+" de "+total;
+  }
+  function goTo(i,instant){
+    index=((i%total)+total)%total;
+    track.scrollTo({left:index*track.clientWidth,behavior:(instant||reduced)?"auto":"smooth"});
+    paint();
+  }
+  /* auto-avanço a cada 6s; tocar/arrastar pausa e retoma depois */
+  function schedule(delay){
+    stopPainelCarousel();
+    if(total<2||reduced)return;
+    painelCarouselTimer=setTimeout(function(){
+      painelCarouselTimer=null;
+      if(!track.isConnected)return;
+      if(document.hidden||!visible){schedule(6000);return}
+      goTo(index+1);
+      schedule(6000);
+    },delay);
+  }
+  function pauseThenResume(){schedule(12000)}
+  if(start>0&&track.clientWidth)track.scrollLeft=start*track.clientWidth;
+  paint();
+  /* render com o Painel escondido (outra aba): acerta a posição
+     quando o carrossel aparece na tela */
+  if(window.IntersectionObserver){
+    var io=new IntersectionObserver(function(entries){
+      if(!track.isConnected){io.disconnect();return}
+      visible=entries[0].isIntersecting;
+      if(visible&&track.clientWidth){
+        var want=index*track.clientWidth;
+        if(Math.abs(track.scrollLeft-want)>2)track.scrollLeft=want;
+      }
+    },{threshold:0.01});
+    io.observe(track);
+  }
+  var ticking=false;
+  track.addEventListener("scroll",function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      if(!track.clientWidth)return;
+      var i=Math.round(track.scrollLeft/track.clientWidth);
+      i=Math.max(0,Math.min(total-1,i));
+      if(i!==index){index=i;paint()}
+    });
+  },{passive:true});
+  var downX=null,downY=null,moved=false;
+  track.addEventListener("pointerdown",function(e){
+    downX=e.clientX;downY=e.clientY;moved=false;stopPainelCarousel();
+  });
+  track.addEventListener("pointermove",function(e){
+    if(downX!==null&&(Math.abs(e.clientX-downX)>10||Math.abs(e.clientY-downY)>10))moved=true;
+  });
+  function endPointer(){
+    downX=null;downY=null;
+    /* o clique do arrasto não abre o detalhe; libera logo depois */
+    setTimeout(function(){moved=false},350);
+    pauseThenResume();
+  }
+  track.addEventListener("pointerup",endPointer);
+  track.addEventListener("pointercancel",endPointer);
+  track.addEventListener("wheel",pauseThenResume,{passive:true});
+  track.addEventListener("focusin",stopPainelCarousel);
+  track.addEventListener("focusout",pauseThenResume);
+  track.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"){e.preventDefault();goTo(index+1);pauseThenResume()}
+    else if(e.key==="ArrowLeft"){e.preventDefault();goTo(index-1);pauseThenResume()}
+  });
+  /* tocar no slide (fora dos botões) abre o detalhe do veículo */
+  track.addEventListener("click",function(e){
+    if(moved)return;
+    if(e.target.closest("button,a"))return;
+    var slide=e.target.closest(".pc-slide");
+    if(slide)openVehicleDetail(slide.getAttribute("data-pc-plate"));
+  });
+  alertBox.querySelectorAll("[data-pc-dot]").forEach(function(d){
+    d.addEventListener("click",function(){goTo(+d.getAttribute("data-pc-dot"));pauseThenResume()});
+  });
+  var prev=alertBox.querySelector("[data-pc-prev]"),next=alertBox.querySelector("[data-pc-next]");
+  if(prev)prev.addEventListener("click",function(){goTo(index-1);pauseThenResume()});
+  if(next)next.addEventListener("click",function(){goTo(index+1);pauseThenResume()});
+  schedule(6000);
+}
 function renderPainel(){
   renderAdminMessage();
   var vs=state.vehicles,ups=state.updates;
@@ -8341,6 +8664,7 @@ function renderPainel(){
   else if(vs.every(paidOffOf)){vigEl.textContent="🛡️ Só no bloqueio";vigSub.textContent="Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud.";}
   else{vigEl.textContent="🛡️ Ativa";vigSub.textContent="Seus carros estão sendo vigiados nos tribunais de todo o Brasil.";}
   if(!vs.length){
+    stopPainelCarousel();
     sitEl.textContent="—";sitEl.style.color="";sitSub.textContent="Cadastre um carro para vigiar";
     document.getElementById("painel-sub").textContent=painelSaudacao()+(planActive
       ?" A vigia está ligada: adicione seu carro para ela começar a olhar. Veja abaixo como começar. 📲"
@@ -8368,103 +8692,11 @@ function renderPainel(){
   }else{
     sitEl.textContent="Verificando";sitEl.style.color="var(--warn)";sitSub.textContent="Primeira varredura em andamento";
   }
-  /* carro que mais pede atenção: urgência máxima, Renajud ou vínculo
-     pendente também acendem o bloco vermelho, mesmo em etapa 0 */
-  var hotCar=sortedVehicles().filter(function(v){return !v.closed&&!paidOffOf(v)})[0]||null;
-  var hotLevel=hotCar?effectiveLevelOf(hotCar):-1;
-  var needsAttention=!!hotCar&&(isUrgentMax(hotCar)||hotLevel>=1||renajudActiveOf(hotCar)||hasPendingVinculo(hotCar));
-  if(needsAttention){
-    var urgent=isUrgentMax(hotCar);
-    var secret=hotCar.secret===true||hotCar.segredo===true;
-    var pending=hasPendingVinculo(hotCar);
-    var hotUrgency=urgencyOf(hotCar);
-    /* tom: vermelho para mandado/oficial/localizado/urgente/Renajud;
-       laranja (amarelo) para processo aberto e vínculo a confirmar */
-    var tone=(urgent||hotLevel>=2||renajudActiveOf(hotCar))?"":" warn";
-    var tag=pending&&hotLevel<1?"🟡 Confirmar processo de busca e apreensão deste carro":hotUrgency.label;
-    var title=urgent?(secret?'O processo <span class="hl">sumiu da consulta pública.</span>':'A apreensão pode acontecer <span class="hl">a qualquer momento.</span>')
-      :hotLevel===4?'Seu carro foi <span class="hl">localizado pelo oficial.</span>'
-      :hotLevel===3?'O oficial <span class="hl">está procurando seu carro.</span>'
-      :hotLevel===2?'O juiz já mandou <span class="hl">procurar seu carro.</span>'
-      :hotLevel===1?'O banco <span class="hl">abriu processo</span> contra seu carro.'
-      :pending?'Achamos um processo que <span class="hl">pode ser deste carro.</span>'
-      :'Um carro pede <span class="hl">sua atenção agora.</span>';
-    /* explicação daquele carro específico, dos dados do back */
-    var line1=pending&&hotLevel<1?"<b>Precisamos confirmar se esse processo é mesmo deste carro.</b> Abra o carro e confirme os dados para a vigia ficar certeira."
-      :urgencyExplanationHTML(hotCar);
-    var hotMiles=recentMilestonesOf(hotCar,2);
-    var milesLine=hotMiles.length?hotMiles.map(function(m){
-      return "📅 "+(m.date?"<b>"+esc(m.date)+"</b> — ":"")+esc(m.label);
-    }).join("<br>"):"";
-    var line2=hotLevel>=4||urgent?"<b>Confira o carro agora:</b> se tiver rastreador ou tag escondida, retire. Cada sinal novo chega no seu WhatsApp assim que for detectado."
-      :"Acelere a quitação enquanto há tempo: <b>cada sinal novo chega no seu WhatsApp</b> assim que for publicado e detectado na varredura.";
-    var warnBox=renajudActiveOf(hotCar)?"⚠️ <b>Renajud ativo:</b> o juiz mandou bloquear este carro no Detran. Ele não pode ser transferido enquanto o bloqueio estiver ativo."
-      :hotLevel>=2?"⚠️ <b>Não baixe a guarda:</b> a partir daqui, cada movimentação do oficial conta e você é avisado no WhatsApp."
-      :"⚠️ <b>Fique tranquilo:</b> se o processo entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.";
-    document.getElementById("painel-sub").textContent=painelSaudacao()+(urgent
-      ?(secret?" Urgente: o processo sumiu da consulta pública. Veja abaixo o que aconteceu. 📲"
-              :" Urgente: o banco se mexeu e a apreensão pode estar perto. Veja abaixo o que aconteceu. 📲")
-      :hotLevel>=4?" Urgente: um dos seus carros foi localizado. Veja abaixo o que aconteceu. 📲"
-      :hotLevel===3?" Atenção: o oficial está na procura de um dos seus carros. Veja abaixo o que aconteceu. 📲"
-      :hotLevel===2?" Atenção: o juiz mandou procurar um dos seus carros. Veja abaixo o que aconteceu. 📲"
-      :hotLevel===1?" Atenção: o banco abriu processo contra um dos seus carros. Veja abaixo o que aconteceu. 📲"
-      :pending?" Atenção: achamos um processo que pode ser de um dos seus carros. Veja abaixo o que aconteceu. 📲"
-      :renajudActiveOf(hotCar)?" Atenção: um dos seus carros está com bloqueio Renajud. Veja abaixo o que aconteceu. 📲"
-      :" Atenção: o banco se mexeu. Veja abaixo o que aconteceu. 📲");
-    alertBox.innerHTML='<div class="big-alert'+tone+'"><span class="tag">'+tag+'</span>'+(renajudActiveOf(hotCar)?'<span class="tag renajud-tag">RENAJUD ATIVO</span>':"")+
-      "<h2>"+title+"</h2>"+'<p class="ba-vehicle">'+esc(hotCar.model)+" · placa "+esc(hotCar.plate)+"</p>"+
-      '<div class="ba-line"><span class="ic">🔍</span><span>'+line1+"</span></div>"+
-      (milesLine?'<div class="ba-line"><span class="ic">🕘</span><span>'+milesLine+"</span></div>":"")+
-      '<div class="ba-line"><span class="ic">👀</span><span>'+line2+"</span></div>"+
-      '<div class="ba-warn">'+warnBox+"</div>"+
-      '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(hotCar.plate))+'" type="button">🚗 Ver o carro</button>'+
-      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
-      (hotLevel>=4||urgent?"":'<button class="btn btn-outline-w" data-negotiate type="button">Quero negociar a quitação com o banco</button>')+"</div></div>";
-  }else if(paidOffCar){
-    var paidRenajud=renajudActiveOf(paidOffCar);
-    document.getElementById("painel-sub").textContent=painelSaudacao()+(paidRenajud
-      ?" Boa notícia: o financiamento está quitado. Só falta o banco retirar o Renajud do Detran. 📲"
-      :" Boa notícia: o financiamento está quitado e a vigilância se encerrou para esse carro. 📲");
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">✅ FINANCIAMENTO QUITADO</span>'+(paidRenajud?'<span class="tag renajud-tag">RENAJUD PENDENTE</span>':"")+
-      '<h2>Notícia boa: o financiamento foi <span class="hl">quitado.</span>'+"</h2>"+'<p class="ba-vehicle">'+esc(paidOffCar.model)+" · placa "+esc(paidOffCar.plate)+"</p>"+
-      '<div class="ba-line"><span class="ic">✅</span><span>'+urgencyExplanationHTML(paidOffCar)+"</span></div>"+
-      (paidRenajud
-        ?'<div class="ba-warn">🔒 <b>Renajud pendente:</b> o financiamento está quitado, mas o bloqueio ainda consta no Detran — o banco quitou e não retirou. Sem a retirada, o carro não transfere e pode ser apreendido em blitz: vale cobrar o banco. Vigilância continua só no bloqueio: avisamos quando ele retirar.</div>'
-        :'<div class="ba-line"><span class="ic">🛡️</span><span><b>Vigilância encerrada — carro quitado, sem risco de busca e apreensão.</b> Você pode liberar esta vaga para outro carro quando quiser.</span></div>')+
-      '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(paidOffCar.plate))+'" type="button">🚗 Ver o carro'+(paidRenajud?" e o Renajud pendente":"")+'</button>'+
-      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="garagem" type="button">Liberar a vaga na Carteira</button></div></div>';
-  }else if(finishedCar){
-    var closedCar=finishedCar;
-    var gravameAtivo=gravameActiveOf(closedCar);
-    document.getElementById("painel-sub").textContent=painelSaudacao()+(gravameAtivo
-      ?" Respira: a busca e apreensão foi finalizada e não há processo ativo no tribunal. O financiamento continua ativo, então a vigilância continua. 📲"
-      :" Sem processo ativo e a vigilância continua. 📲");
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(closedCar).label+'</span><h2>'+(gravameAtivo?'Respira. A busca e apreensão foi <span class="hl">finalizada.</span>':'Sem processo ativo. <span class="hl">A vigilância continua.</span>')+"</h2>"+'<p class="ba-vehicle">'+esc(closedCar.model)+" · placa "+esc(closedCar.plate)+"</p>"+
-      '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(closedCar)+"</span></div>"+
-      (gravameAtivo?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b> Isso não é quitação: vamos continuar monitorando em pesquisas frequentes e, se o banco abrir um processo novo, o alerta chega no seu WhatsApp.</span></div>'
-        :'<div class="ba-line"><span class="ic">👀</span><span><b>Vamos continuar monitorando</b> — qualquer novidade, te avisamos no WhatsApp.</span></div>')+
-      '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(closedCar.plate))+'" type="button">🚗 Ver o carro e o histórico do processo anterior</button>'+
-      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button>'+
-      '<button class="btn btn-outline-w" data-tab="garagem" type="button">Adicionar outro carro</button></div></div>';
-  }else{
-    var cleanCar=vs.filter(function(v){return !v.closed&&v.level===0})[0]||null;
-    if(!cleanCar){
-      var checkingCar=vs[0];
-      document.getElementById("painel-sub").textContent=painelSaudacao()+" A primeira verificação está em andamento. 🛡️ Assim que sair, você vê a situação aqui e é avisado no WhatsApp se houver processo. 📲";
-      alertBox.innerHTML='<div class="big-alert info"><span class="tag">'+urgencyOf(checkingCar).label+'</span><h2>Verificando a busca e apreensão deste carro.</h2>'+
-        '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(checkingCar)+"</span></div>"+
-        '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(checkingCar.plate))+'" type="button">🚗 Ver o carro</button></div>';
-      return;
-    }
-    var cleanGravame=gravameActiveOf(cleanCar);
-    document.getElementById("painel-sub").textContent=painelSaudacao()+" Sem processo de busca e apreensão ativo. 🛡️ Vamos continuar monitorando — qualquer novidade, te avisamos pelo WhatsApp. 📲";
-    alertBox.innerHTML='<div class="big-alert closed"><span class="tag">'+urgencyOf(cleanCar).label+'</span><h2>Sem processo de busca e apreensão ativo. <span class="hl">A vigilância continua.</span>'+"</h2>"+'<p class="ba-vehicle">'+esc(cleanCar.model)+" · placa "+esc(cleanCar.plate)+"</p>"+
-      '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(cleanCar)+"</span></div>"+
-      (cleanGravame?'<div class="ba-line"><span class="ic">🏦</span><span><b>Financiamento ativo · 🛡️ Vigilância continua.</b></span></div>':"")+
-      '<div class="ba-warn">⚠️ <b>Fique tranquilo:</b> se um processo aparecer ou entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.</div>'+
-      '<button class="btn btn-white btn-main" data-vehicle-open="'+esc(plateKey(cleanCar.plate))+'" type="button">🚗 Ver o carro</button>'+
-      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button></div></div>';
-  }
+  /* o card grande vira carrossel: um slide por veículo, sempre na
+     sequência de urgência; a saudação acompanha o primeiro slide */
+  var ordered=painelCarouselVehicles();
+  document.getElementById("painel-sub").textContent=painelSubText(ordered[0]);
+  renderPainelCarousel(alertBox,ordered);
 }
 function renderVehicles(){
   /* dados reais ainda a caminho: estrutura montando, sem estado vazio falso */
