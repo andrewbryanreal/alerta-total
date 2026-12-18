@@ -674,15 +674,18 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
    sempre na sequência de urgência (localizado → mandado → processo
    aberto → sem processo → quitado/finalizada). Deslizar com o dedo
    (scroll-snap), pontinhos na cor da etapa e setas discretas abaixo.
-   Com 1 veículo só, sem controles: é o card normal de sempre. */
+   Cada slide tem a altura do próprio conteúdo (align-items:flex-start,
+   sem esticar até o slide mais alto) e o JS mantém a altura do trilho
+   igual à do slide ativo, interpolando durante o deslize — slide com
+   pouca informação fica curto, sem vazio no meio nem botão colado no
+   fundo. Com 1 veículo só, sem controles: é o card normal de sempre. */
 .painel-carousel{margin-bottom:18px}
-.pc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:28px}
+.pc-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:28px}
 .pc-track::-webkit-scrollbar{display:none}
 .pc-track:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.pc-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;min-width:0}
-.pc-slide .big-alert{flex:1;margin-bottom:0;display:flex;flex-direction:column;cursor:pointer}
+.pc-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:flex-start;min-width:0}
+.pc-slide .big-alert{flex:1;min-width:0;margin-bottom:0;display:flex;flex-direction:column;cursor:pointer}
 .pc-slide .big-alert .ba-tags{display:flex;flex-wrap:wrap;align-items:flex-start}
-.pc-slide .big-alert .btn-main{margin-top:auto}
 .pc-controls{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:12px;flex-wrap:wrap}
 .pc-arrow{width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid var(--line2);background:var(--card);color:var(--brand-ink);font-size:21px;font-weight:900;line-height:1;display:grid;place-items:center;padding:0;box-shadow:var(--shadow)}
 .pc-arrow:hover{border-color:var(--brand3)}
@@ -4345,7 +4348,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1822";
+const APP_VERSION = "2026-12-18-1838";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8360,8 +8363,9 @@ function renderAdminMessage(){
    processo/quitado). Navegação: deslizar com o dedo (scroll-snap),
    pontinhos clicáveis e setas discretas; auto-avanço a cada 6s,
    pausando ao tocar/arrastar e retomando depois. Tocar num slide
-   abre o detalhe daquele veículo. Com 1 veículo só, sem
-   pontinhos/setas: card normal. */
+   abre o detalhe daquele veículo. Cada slide tem a altura do próprio
+   conteúdo e o trilho acompanha o ativo (sem vazio nos slides curtos).
+   Com 1 veículo só, sem pontinhos/setas: card normal. */
 var painelCarouselTimer=null;
 var painelCarouselPlate="";
 function painelSlideRank(v){
@@ -8557,6 +8561,30 @@ function renderPainelCarousel(alertBox,ordered){
   var index=start;
   var visible=true;
   var reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* Altura conforme o conteúdo: cada slide mede a própria altura e o
+     trilho acompanha o slide ativo. Durante o deslize (dedo, pontinho,
+     seta ou auto-avanço — todos passam pelo scroll) a altura interpola
+     entre os dois slides vizinhos, então o card cresce/encolhe junto
+     com a troca, sem vazio no meio e sem salto do conteúdo abaixo.
+     Com 1 veículo, sem altura forçada: card normal. */
+  var slideEls=Array.prototype.slice.call(track.querySelectorAll(".pc-slide"));
+  var slideHeights=[];
+  function measureSlides(){
+    var hs=slideEls.map(function(s){return s.offsetHeight});
+    if(hs.length&&hs.every(function(h){return h>0}))slideHeights=hs;
+    return slideHeights.length===total;
+  }
+  function syncTrackHeight(){
+    if(total<2){track.style.height="";return}
+    if(!track.clientWidth)return;
+    if((slideHeights.length!==total||!window.ResizeObserver)&&!measureSlides())return;
+    var pos=track.scrollLeft/track.clientWidth;
+    pos=Math.max(0,Math.min(total-1,pos));
+    var i=Math.floor(pos),frac=pos-i;
+    var h=slideHeights[i];
+    if(frac>0&&i+1<total)h+=(slideHeights[i+1]-h)*frac;
+    track.style.height=Math.round(h)+"px";
+  }
   function paint(){
     painelCarouselPlate=plateKey(ordered[index].plate);
     alertBox.querySelectorAll("[data-pc-dot]").forEach(function(d,i){
@@ -8568,6 +8596,9 @@ function renderPainelCarousel(alertBox,ordered){
   function goTo(i,instant){
     index=((i%total)+total)%total;
     track.scrollTo({left:index*track.clientWidth,behavior:(instant||reduced)?"auto":"smooth"});
+    /* troca suave: a altura acompanha pelo scroll; troca instantânea
+       (movimento reduzido) acerta a altura na hora, sem esperar o scroll */
+    if(instant||reduced)syncTrackHeight();
     paint();
   }
   /* auto-avanço a cada 6s; tocar/arrastar pausa e retoma depois */
@@ -8584,6 +8615,7 @@ function renderPainelCarousel(alertBox,ordered){
   }
   function pauseThenResume(){schedule(12000)}
   if(start>0&&track.clientWidth)track.scrollLeft=start*track.clientWidth;
+  syncTrackHeight();
   paint();
   /* render com o Painel escondido (outra aba): acerta a posição
      quando o carrossel aparece na tela */
@@ -8594,9 +8626,20 @@ function renderPainelCarousel(alertBox,ordered){
       if(visible&&track.clientWidth){
         var want=index*track.clientWidth;
         if(Math.abs(track.scrollLeft-want)>2)track.scrollLeft=want;
+        measureSlides();
+        syncTrackHeight();
       }
     },{threshold:0.01});
     io.observe(track);
+  }
+  /* largura nova (girar o celular, fonte que carrega) muda a altura
+     dos slides: remede e reacerta o trilho no slide ativo */
+  if(window.ResizeObserver&&total>1){
+    var ro=new ResizeObserver(function(){
+      if(!track.isConnected){ro.disconnect();return}
+      if(measureSlides())syncTrackHeight();
+    });
+    slideEls.forEach(function(s){ro.observe(s)});
   }
   var ticking=false;
   track.addEventListener("scroll",function(){
@@ -8604,6 +8647,7 @@ function renderPainelCarousel(alertBox,ordered){
     requestAnimationFrame(function(){
       ticking=false;
       if(!track.clientWidth)return;
+      syncTrackHeight();
       var i=Math.round(track.scrollLeft/track.clientWidth);
       i=Math.max(0,Math.min(total-1,i));
       if(i!==index){index=i;paint()}
