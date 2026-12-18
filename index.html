@@ -1418,6 +1418,60 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .adm-entry-card .adm-entry-txt span{display:block;font-size:14.5px;line-height:1.45;color:#c9dcfa;margin-top:2px}
 .adm-entry-card .adm-entry-arrow{flex:none;font-size:22px;font-weight:900;color:#f5b301}
 .adm-entry-card .badge{flex:none;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
+/* Painel ADM em abas: barra fixa no topo do painel (rolável no
+   celular), um painel por assunto — nada empilhado */
+.adm-tabs-wrap{position:sticky;top:10px;z-index:25;background:var(--bg);padding:8px 0 12px;margin-bottom:6px}
+.adm-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:7px;box-shadow:0 14px 30px -22px rgba(11,42,91,.45)}
+.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tab-btn{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--muted);font-weight:900;font-size:14.5px;padding:13px 14px;border-radius:13px;min-height:52px;white-space:nowrap}
+.adm-tab-btn:hover{background:var(--blue-bg);color:var(--brand-ink)}
+.adm-tab-btn[aria-selected="true"]{background:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.8)}
+.adm-tab-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adm-tab-badge{flex:none;background:#d92d20;color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 7px;line-height:1}
+html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
+.adm-panel{display:none;animation:in .25s ease}
+.adm-panel.active{display:block}
+.adm-panel>.sec-title:first-child{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.adm-panel{animation:none}}
+@media(max-width:960px){
+  /* abaixo da barra azul do app, que também é fixa no celular */
+  .adm-tabs-wrap{top:calc(62px + env(safe-area-inset-top,0px));margin:0 -16px;padding:8px 16px 12px}
+}
+@media(max-width:480px){
+  .adm-tabs-wrap{margin:0 -14px;padding:8px 14px 12px}
+  .adm-tab-btn{font-size:15px;padding:13px 16px}
+}
+/* Visão geral do ADM: cartões de número tocáveis + estado das APIs */
+.adm-ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.adm-ov-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:18px;color:var(--ink);min-height:132px}
+.adm-ov-card:hover{border-color:var(--brand2);background:var(--blue-bg)}
+.adm-ov-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adm-ov-card .lbl{font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.adm-ov-card b{font-size:34px;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px}
+.adm-ov-sub{font-size:13.5px;color:var(--muted);line-height:1.45}
+.adm-ov-go{margin-top:auto;padding-top:10px;font-size:14px;font-weight:900;color:var(--brand-ink)}
+.adm-ov-card.alert{border-color:#f0a49c;background:var(--bad-bg)}
+.adm-ov-card.alert b{color:var(--bad)}
+.adm-ov-card.alert .adm-ov-sub{color:var(--bad-ink);font-weight:800}
+.adm-ov-apis{display:grid;gap:12px}
+.adm-ov-api{display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:17px 19px;color:var(--ink);min-height:72px}
+.adm-ov-api:hover{border-color:var(--brand2);background:var(--blue-bg)}
+.adm-ov-api:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adm-ov-api.st-baixo{border-color:#fedf89;background:var(--warn-bg)}
+.adm-ov-api.st-critico{border-color:#f0a49c;background:var(--bad-bg)}
+.adm-ov-api-txt{flex:1;min-width:170px}
+.adm-ov-api-txt b{display:block;font-size:17.5px;line-height:1.3}
+.adm-ov-api-txt span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.adm-ov-api-saldo{flex:none;font-size:21px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.adm-ov-note{color:var(--muted);font-size:14px;line-height:1.6;margin:16px 2px 0}
+@media(max-width:860px){.adm-ov-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){
+  .adm-ov-grid{gap:11px}
+  .adm-ov-card{padding:16px 14px;min-height:124px}
+  .adm-ov-card b{font-size:29px}
+  .adm-ov-api{padding:15px 16px;gap:10px}
+  .adm-ov-api-saldo{font-size:19px}
+}
 @media(max-width:860px){.adm-balances,.adm-two{grid-template-columns:1fr}}
 @media(max-width:560px){
   .adm-balance{padding:19px 17px}
@@ -3716,12 +3770,15 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
       </section>
 
-      <!-- ADM (só administrador) -->
+      <!-- ADM (só administrador) — organizado em abas, uma para cada
+           assunto: Visão geral, APIs, Usuários, Chamados, Negociações,
+           Cupons e Operação. Trocar de aba só mostra/esconde o painel;
+           os dados já carregados continuam os mesmos. -->
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
             <h1>Área ADM</h1>
-            <p>Crédito da Vigilant e da getByte sempre à vista, para nunca deixar faltar — mais clientes, fila de alertas, pagamentos e varreduras.</p>
+            <p>Tudo separadinho em abas: créditos das APIs, usuários, chamados, negociações e cupons — cada assunto no seu lugar.</p>
             <span class="chip chip-warn adm-demo-chip" id="adm-demo-chip" hidden>DEMONSTRAÇÃO · dados fictícios</span>
           </div>
           <button class="btn btn-ghost btn-sm" id="btn-adm-refresh" type="button">Atualizar</button>
@@ -3735,87 +3792,161 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <button class="switch" id="adm-visibility-switch" role="switch" aria-checked="true" aria-label="Mostrar área ADM" type="button"></button>
         </div>
 
-        <div class="adm-balances" id="adm-balances" aria-label="Créditos disponíveis — não deixe faltar"></div>
-
-        <div class="sec-title"><h2>Resumo</h2></div>
-        <div class="stat-grid" id="adm-totals"></div>
-
-        <div class="sec-title"><h2>Usuários</h2></div>
-        <div class="card">
-          <div class="adm-users-search">
-            <input id="adm-users-q" type="search" placeholder="Buscar por nome ou e-mail…" autocomplete="off" aria-label="Buscar usuário por nome ou e-mail">
+        <!-- barra de abas do ADM: fixa no topo do painel, rolável
+             no celular, com selo de pendências -->
+        <div class="adm-tabs-wrap">
+          <div class="adm-tabs" role="tablist" aria-label="Seções do Painel ADM">
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-geral" aria-selected="true" aria-controls="adm-panel-geral" data-adm-tab="geral" type="button">🏠 Visão geral</button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-apis" aria-selected="false" aria-controls="adm-panel-apis" data-adm-tab="apis" type="button">🔌 APIs<span class="adm-tab-badge" id="adm-tab-badge-apis" hidden aria-label="API precisando de recarga">!</span></button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-usuarios" aria-selected="false" aria-controls="adm-panel-usuarios" data-adm-tab="usuarios" type="button">👥 Usuários</button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-chamados" aria-selected="false" aria-controls="adm-panel-chamados" data-adm-tab="chamados" type="button">🎫 Chamados<span class="adm-tab-badge" id="adm-tab-badge-chamados" hidden></span></button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-negociacoes" aria-selected="false" aria-controls="adm-panel-negociacoes" data-adm-tab="negociacoes" type="button">🤝 Negociações<span class="adm-tab-badge" id="adm-tab-badge-negociacoes" hidden></span></button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-cupons" aria-selected="false" aria-controls="adm-panel-cupons" data-adm-tab="cupons" type="button">🎟️ Cupons</button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-operacao" aria-selected="false" aria-controls="adm-panel-operacao" data-adm-tab="operacao" type="button">⚙️ Operação</button>
           </div>
-          <p class="adm-users-count" id="adm-users-count" role="status" aria-live="polite"></p>
-          <div id="adm-users-list"></div>
         </div>
 
-        <div class="sec-title"><h2>Chamados <span class="chip chip-bad" id="adm-tickets-badge" hidden></span></h2></div>
-        <div class="card">
-          <p class="adm-tickets-note">Reclamações e pedidos de reembolso da Capivara, com o <b>print do erro</b>, para você analisar aqui antes de qualquer conversa no WhatsApp.</p>
-          <p class="hint adm-tickets-hint" id="adm-tickets-hint" role="status" aria-live="polite" hidden></p>
-          <div id="adm-tickets-list"></div>
-        </div>
-
-        <div class="sec-title"><h2>Negociações Facilita <span class="chip chip-bad" id="adm-leads-badge" hidden></span></h2></div>
-        <div class="card">
-          <p class="adm-tickets-note">Pedidos de <b>negociação da dívida com o banco</b> feitos pela Maria ou pela tela de negociação. Toque em <b>Chamar no WhatsApp</b> para falar com o cliente e depois marque o andamento aqui.</p>
-          <p class="hint adm-tickets-hint" id="adm-leads-hint" role="status" aria-live="polite" hidden></p>
-          <div id="adm-leads-list"></div>
-        </div>
-
-        <div class="sec-title"><h2>Cupons</h2></div>
-        <div class="card">
-          <p class="adm-coupon-note">Cupom dá dias grátis de <b>monitoramento</b> para quem você quiser — a pessoa digita o código na finalização do pagamento ou em Meu plano, e o acesso libera sem pagamento. A <b>Capivara continua paga</b>: cupom não vale para ela.</p>
-          <form class="adm-coupon-form" id="form-adm-coupon" novalidate>
-            <div class="field">
-              <label class="f" for="adm-coupon-code">Código (opcional)</label>
-              <input id="adm-coupon-code" class="coupon-code" placeholder="Vazio = gera automático" autocomplete="off" autocapitalize="characters" spellcheck="false">
-            </div>
-            <div class="field">
-              <label class="f" for="adm-coupon-days">Dias grátis *</label>
-              <input id="adm-coupon-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">
-            </div>
-            <div class="field">
-              <label class="f" for="adm-coupon-plan">Vale para qual plano?</label>
-              <select id="adm-coupon-plan">
-                <option value="qualquer">Qualquer plano</option>
-                <option value="essencial">Só Essencial (1 carro)</option>
-                <option value="plus">Só Plus</option>
-                <option value="frota">Só Frota</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="f" for="adm-coupon-max">Limite de usos (opcional)</label>
-              <input id="adm-coupon-max" inputmode="numeric" placeholder="Vazio = sem limite" autocomplete="off">
-            </div>
-            <div class="field wide">
-              <label class="f" for="adm-coupon-note">Observação (opcional)</label>
-              <input id="adm-coupon-note" placeholder="Ex.: para o cliente da loja" autocomplete="off">
-            </div>
-            <button class="btn btn-accent wide" id="btn-adm-coupon-create" type="submit" style="padding:15px">Criar cupom</button>
-          </form>
-          <p class="hint coupon-hint" id="adm-coupon-hint" role="status" aria-live="polite" hidden></p>
-          <h3 class="adm-coupon-sub">Cupons criados</h3>
-          <ul class="adm-list" id="adm-coupons"></ul>
-          <h3 class="adm-coupon-sub">Quem usou</h3>
-          <ul class="adm-list" id="adm-coupon-uses"></ul>
-        </div>
-
-        <div class="sec-title"><h2>Fila de alertas</h2></div>
-        <div class="card">
-          <div class="adm-queue-chips" id="adm-queue-chips"></div>
-          <ul class="adm-list" id="adm-queue"></ul>
-        </div>
-
-        <div class="adm-two">
-          <div>
-            <div class="sec-title"><h2>Pagamentos recentes</h2></div>
-            <div class="card"><ul class="adm-list" id="adm-payments"></ul></div>
+        <!-- ===== Visão geral ===== -->
+        <div class="adm-panel active" role="tabpanel" id="adm-panel-geral" aria-labelledby="adm-tabbtn-geral" data-adm-panel="geral">
+          <div class="sec-title"><h2>Visão geral</h2></div>
+          <div class="adm-ov-grid">
+            <button class="adm-ov-card" data-adm-go="usuarios" type="button">
+              <span class="lbl">👥 Usuários</span>
+              <b id="adm-ov-users-num">—</b>
+              <span class="adm-ov-sub" id="adm-ov-users-sub">contas cadastradas</span>
+              <span class="adm-ov-go">Abrir usuários →</span>
+            </button>
+            <button class="adm-ov-card" id="adm-ov-card-chamados" data-adm-go="chamados" type="button">
+              <span class="lbl">🎫 Chamados novos</span>
+              <b id="adm-ov-tickets-num">—</b>
+              <span class="adm-ov-sub" id="adm-ov-tickets-sub">carregando…</span>
+              <span class="adm-ov-go">Abrir chamados →</span>
+            </button>
+            <button class="adm-ov-card" id="adm-ov-card-negociacoes" data-adm-go="negociacoes" type="button">
+              <span class="lbl">🤝 Negociações novas</span>
+              <b id="adm-ov-leads-num">—</b>
+              <span class="adm-ov-sub" id="adm-ov-leads-sub">carregando…</span>
+              <span class="adm-ov-go">Abrir negociações →</span>
+            </button>
+            <button class="adm-ov-card" data-adm-go="cupons" type="button">
+              <span class="lbl">🎟️ Cupons ativos</span>
+              <b id="adm-ov-coupons-num">—</b>
+              <span class="adm-ov-sub" id="adm-ov-coupons-sub">carregando…</span>
+              <span class="adm-ov-go">Abrir cupons →</span>
+            </button>
           </div>
-          <div>
-            <div class="sec-title"><h2>Últimas varreduras</h2></div>
-            <div class="card"><ul class="adm-list" id="adm-sweeps"></ul></div>
+
+          <div class="sec-title"><h2>APIs cadastradas</h2></div>
+          <div class="adm-ov-apis">
+            <button class="adm-ov-api" id="adm-ov-api-vigilant" data-adm-go="apis" type="button">
+              <span class="adm-ov-api-txt"><b>Vigilant</b><span id="adm-ov-vig-sub">Varreduras nos tribunais cobertos</span></span>
+              <span class="adm-ov-api-saldo" id="adm-ov-vig-saldo">—</span>
+              <span class="adm-seal st-desconhecido" id="adm-ov-vig-seal">● Carregando…</span>
+            </button>
+            <button class="adm-ov-api" id="adm-ov-api-getbyte" data-adm-go="apis" type="button">
+              <span class="adm-ov-api-txt"><b>getByte</b><span id="adm-ov-gb-sub">Descoberta nacional e situação do veículo</span></span>
+              <span class="adm-ov-api-saldo" id="adm-ov-gb-saldo">—</span>
+              <span class="adm-seal st-desconhecido" id="adm-ov-gb-seal">● Carregando…</span>
+            </button>
           </div>
+          <p class="adm-ov-note">Toque num cartão para ir direto à aba dele. Saldo baixo ou crítico aparece aqui e na aba APIs, para nunca deixar faltar crédito.</p>
+        </div>
+
+        <!-- ===== APIs ===== -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-apis" aria-labelledby="adm-tabbtn-apis" data-adm-panel="apis" hidden>
+          <div class="sec-title"><h2>APIs e créditos</h2></div>
+          <div class="adm-balances" id="adm-balances" aria-label="Créditos disponíveis — não deixe faltar"></div>
+
+          <div class="sec-title"><h2>Últimas varreduras</h2></div>
+          <div class="card"><ul class="adm-list" id="adm-sweeps"></ul></div>
+        </div>
+
+        <!-- ===== Usuários ===== -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-usuarios" aria-labelledby="adm-tabbtn-usuarios" data-adm-panel="usuarios" hidden>
+          <div class="sec-title"><h2>Usuários</h2></div>
+          <div class="card">
+            <div class="adm-users-search">
+              <input id="adm-users-q" type="search" placeholder="Buscar por nome ou e-mail…" autocomplete="off" aria-label="Buscar usuário por nome ou e-mail">
+            </div>
+            <p class="adm-users-count" id="adm-users-count" role="status" aria-live="polite"></p>
+            <div id="adm-users-list"></div>
+          </div>
+        </div>
+
+        <!-- ===== Chamados ===== -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-chamados" aria-labelledby="adm-tabbtn-chamados" data-adm-panel="chamados" hidden>
+          <div class="sec-title"><h2>Chamados <span class="chip chip-bad" id="adm-tickets-badge" hidden></span></h2></div>
+          <div class="card">
+            <p class="adm-tickets-note">Reclamações e pedidos de reembolso da Capivara, com o <b>print do erro</b>, para você analisar aqui antes de qualquer conversa no WhatsApp.</p>
+            <p class="hint adm-tickets-hint" id="adm-tickets-hint" role="status" aria-live="polite" hidden></p>
+            <div id="adm-tickets-list"></div>
+          </div>
+        </div>
+
+        <!-- ===== Negociações Facilita ===== -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-negociacoes" aria-labelledby="adm-tabbtn-negociacoes" data-adm-panel="negociacoes" hidden>
+          <div class="sec-title"><h2>Negociações Facilita <span class="chip chip-bad" id="adm-leads-badge" hidden></span></h2></div>
+          <div class="card">
+            <p class="adm-tickets-note">Pedidos de <b>negociação da dívida com o banco</b> feitos pela Maria ou pela tela de negociação. Toque em <b>Chamar no WhatsApp</b> para falar com o cliente e depois marque o andamento aqui.</p>
+            <p class="hint adm-tickets-hint" id="adm-leads-hint" role="status" aria-live="polite" hidden></p>
+            <div id="adm-leads-list"></div>
+          </div>
+        </div>
+
+        <!-- ===== Cupons ===== -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-cupons" aria-labelledby="adm-tabbtn-cupons" data-adm-panel="cupons" hidden>
+          <div class="sec-title"><h2>Cupons</h2></div>
+          <div class="card">
+            <p class="adm-coupon-note">Cupom dá dias grátis de <b>monitoramento</b> para quem você quiser — a pessoa digita o código na finalização do pagamento ou em Meu plano, e o acesso libera sem pagamento. A <b>Capivara continua paga</b>: cupom não vale para ela.</p>
+            <form class="adm-coupon-form" id="form-adm-coupon" novalidate>
+              <div class="field">
+                <label class="f" for="adm-coupon-code">Código (opcional)</label>
+                <input id="adm-coupon-code" class="coupon-code" placeholder="Vazio = gera automático" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              </div>
+              <div class="field">
+                <label class="f" for="adm-coupon-days">Dias grátis *</label>
+                <input id="adm-coupon-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="f" for="adm-coupon-plan">Vale para qual plano?</label>
+                <select id="adm-coupon-plan">
+                  <option value="qualquer">Qualquer plano</option>
+                  <option value="essencial">Só Essencial (1 carro)</option>
+                  <option value="plus">Só Plus</option>
+                  <option value="frota">Só Frota</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="f" for="adm-coupon-max">Limite de usos (opcional)</label>
+                <input id="adm-coupon-max" inputmode="numeric" placeholder="Vazio = sem limite" autocomplete="off">
+              </div>
+              <div class="field wide">
+                <label class="f" for="adm-coupon-note">Observação (opcional)</label>
+                <input id="adm-coupon-note" placeholder="Ex.: para o cliente da loja" autocomplete="off">
+              </div>
+              <button class="btn btn-accent wide" id="btn-adm-coupon-create" type="submit" style="padding:15px">Criar cupom</button>
+            </form>
+            <p class="hint coupon-hint" id="adm-coupon-hint" role="status" aria-live="polite" hidden></p>
+            <h3 class="adm-coupon-sub">Cupons criados</h3>
+            <ul class="adm-list" id="adm-coupons"></ul>
+            <h3 class="adm-coupon-sub">Quem usou</h3>
+            <ul class="adm-list" id="adm-coupon-uses"></ul>
+          </div>
+        </div>
+
+        <!-- ===== Operação ===== -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-operacao" aria-labelledby="adm-tabbtn-operacao" data-adm-panel="operacao" hidden>
+          <div class="sec-title"><h2>Resumo</h2></div>
+          <div class="stat-grid" id="adm-totals"></div>
+
+          <div class="sec-title"><h2>Fila de alertas</h2></div>
+          <div class="card">
+            <div class="adm-queue-chips" id="adm-queue-chips"></div>
+            <ul class="adm-list" id="adm-queue"></ul>
+          </div>
+
+          <div class="sec-title"><h2>Pagamentos recentes</h2></div>
+          <div class="card"><ul class="adm-list" id="adm-payments"></ul></div>
         </div>
       </section>
 
@@ -4139,7 +4270,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1148";
+const APP_VERSION = "2026-12-18-1157";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11497,6 +11628,106 @@ function admPriorityChip(p){
   var m=map[String(p||"").toLowerCase()]||["chip-grey",String(p||"—").toUpperCase()];
   return '<span class="chip '+m[0]+'">'+esc(m[1])+'</span>';
 }
+/* ---------- Painel ADM em abas ----------
+   Uma aba para cada assunto (Visão geral, APIs, Usuários, Chamados,
+   Negociações, Cupons, Operação). Trocar de aba só mostra/esconde o
+   painel: nada é recarregado e os dados já carregados continuam.
+   A Visão geral resume os números e o estado das APIs; tocar num
+   cartão leva para a aba correspondente. Os selos das abas mostram
+   as pendências (chamados/negociações novos, API pedindo recarga). */
+var admCounts={ticketsNew:null,leadsNew:null,couponsActive:null};
+var admCurrentTab="geral";
+function setAdmTab(name,opts){
+  opts=opts||{};
+  var btns=document.querySelectorAll("[data-adm-tab]");
+  var panels=document.querySelectorAll("[data-adm-panel]");
+  var found=false;
+  btns.forEach(function(b){if(b.dataset.admTab===name)found=true});
+  if(!found)name="geral";
+  admCurrentTab=name;
+  btns.forEach(function(b){
+    var on=b.dataset.admTab===name;
+    b.setAttribute("aria-selected",on?"true":"false");
+    if(on&&opts.focus)b.focus();
+    if(on&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest"});
+  });
+  panels.forEach(function(p){
+    var on=p.dataset.admPanel===name;
+    p.classList.toggle("active",on);
+    p.hidden=!on;
+  });
+  if(opts.scroll){
+    var wrap=document.querySelector(".adm-tabs-wrap");
+    if(wrap){
+      var offset=window.innerWidth<=960?78:14;
+      var y=wrap.getBoundingClientRect().top+window.scrollY-offset;
+      if(window.scrollY>y+4||opts.forceScroll)window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    }
+  }
+}
+document.querySelectorAll("[data-adm-tab]").forEach(function(b){
+  b.addEventListener("click",function(){setAdmTab(b.dataset.admTab,{scroll:true})});
+  b.addEventListener("keydown",function(e){
+    if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+    e.preventDefault();
+    var btns=Array.prototype.slice.call(document.querySelectorAll("[data-adm-tab]"));
+    var i=btns.indexOf(b);
+    var next=btns[(i+(e.key==="ArrowRight"?1:-1)+btns.length)%btns.length];
+    if(next)setAdmTab(next.dataset.admTab,{focus:true});
+  });
+});
+document.querySelectorAll("[data-adm-go]").forEach(function(b){
+  b.addEventListener("click",function(){setAdmTab(b.dataset.admGo,{scroll:true,forceScroll:true})});
+});
+function admOvSet(id,text){
+  var el=document.getElementById(id);
+  if(el)el.textContent=text;
+}
+function updateAdmOverview(){
+  /* selos de pendência nas abas */
+  var tb=document.getElementById("adm-tab-badge-chamados");
+  if(tb){tb.hidden=!admCounts.ticketsNew;tb.textContent=admCounts.ticketsNew||""}
+  var lb=document.getElementById("adm-tab-badge-negociacoes");
+  if(lb){lb.hidden=!admCounts.leadsNew;lb.textContent=admCounts.leadsNew||""}
+  var bal=(state.admin&&state.admin.balances)||{};
+  var vig=bal.vigilant||{},gb=bal.getbyte||{};
+  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0;
+  var ab=document.getElementById("adm-tab-badge-apis");
+  if(ab)ab.hidden=!needsRecharge;
+  /* cartões de número da Visão geral */
+  var totals=(state.admin&&state.admin.totals)||{};
+  var users=totals.users;
+  if((users===null||users===undefined)&&state.adminUsers&&!admUsersQ)users=state.adminUsers.length;
+  admOvSet("adm-ov-users-num",fmtNum(users));
+  admOvSet("adm-ov-users-sub",(users===null||users===undefined)?"carregando…":"contas cadastradas");
+  admOvSet("adm-ov-tickets-num",admCounts.ticketsNew===null?"—":fmtNum(admCounts.ticketsNew));
+  admOvSet("adm-ov-tickets-sub",admCounts.ticketsNew===null?"carregando…":(admCounts.ticketsNew?"aguardando sua análise":"nenhum aguardando 🎉"));
+  var tc=document.getElementById("adm-ov-card-chamados");
+  if(tc)tc.classList.toggle("alert",!!admCounts.ticketsNew);
+  admOvSet("adm-ov-leads-num",admCounts.leadsNew===null?"—":fmtNum(admCounts.leadsNew));
+  admOvSet("adm-ov-leads-sub",admCounts.leadsNew===null?"carregando…":(admCounts.leadsNew?(admCounts.leadsNew===1?"pedido para chamar no WhatsApp":"pedidos para chamar no WhatsApp"):"nenhum pedido novo 🎉"));
+  var lc=document.getElementById("adm-ov-card-negociacoes");
+  if(lc)lc.classList.toggle("alert",!!admCounts.leadsNew);
+  admOvSet("adm-ov-coupons-num",admCounts.couponsActive===null?"—":fmtNum(admCounts.couponsActive));
+  admOvSet("adm-ov-coupons-sub",admCounts.couponsActive===null?"carregando…":(admCounts.couponsActive===1?"cupom valendo agora":"cupons valendo agora"));
+  /* estado resumido das APIs */
+  admOvApi("vigilant",vig,(vig.credits===null||vig.credits===undefined)?"—":fmtNum(vig.credits)+" créditos");
+  admOvApi("getbyte",gb,(gb.balanceBrl===null||gb.balanceBrl===undefined)?"—":fmtMoney(gb.balanceBrl));
+}
+function admOvApi(provider,b,saldo){
+  var prefix=provider==="vigilant"?"vig":"gb";
+  var st=["ok","baixo","critico"].indexOf(b.status)>=0?b.status:"desconhecido";
+  var loaded=!!(state.admin&&state.admin.balances);
+  admOvSet("adm-ov-"+prefix+"-saldo",loaded?saldo:"—");
+  admOvSet("adm-ov-"+prefix+"-sub",loaded?admDaysText(b.estDays):(provider==="vigilant"?"Varreduras nos tribunais cobertos":"Descoberta nacional e situação do veículo"));
+  var seal=document.getElementById("adm-ov-"+prefix+"-seal");
+  if(seal){
+    seal.className="adm-seal st-"+st;
+    seal.textContent=loaded?admStatusLabel(st):"● Carregando…";
+  }
+  var row=document.getElementById("adm-ov-api-"+provider);
+  if(row)row.className="adm-ov-api"+(loaded&&st!=="ok"&&st!=="desconhecido"?" st-"+st:"");
+}
 function renderAdmin(data){
   state.admin=data;
   adminCache.data=data;adminCache.at=Date.now();adminCache.skeleton=false;
@@ -11535,6 +11766,7 @@ function renderAdmin(data){
     return '<li class="adm-row"><div><b>'+esc(sw.source||"Varredura")+'</b><span>'+esc(fmtDateTimeBR(sw.startedAt))+' · '+fmtNum(sw.vehiclesChecked)+' veículos checados · '+fmtNum(sw.alertsCreated)+(Number(sw.alertsCreated)===1?' alerta':' alertas')+'</span></div>'+
       '<div class="adm-right"><b>'+esc(fmtMoney(sw.costBrl))+'</b><span>custo</span></div></li>';
   }).join(""):'<li class="adm-empty">Nenhuma varredura registrada ainda.</li>';
+  updateAdmOverview();
 }
 function admSetStatus(title,text){
   var box=document.getElementById("adm-status");
@@ -11762,6 +11994,7 @@ function renderAdminUsers(users){
   }
   if(!state.adminUsers.length){
     list.innerHTML='<p class="adm-empty">'+(admUsersQ?"Ninguém com esse nome ou e-mail. Confira a busca e tente de novo.":"Nenhum usuário cadastrado ainda.")+'</p>';
+    updateAdmOverview();
     return;
   }
   list.innerHTML=state.adminUsers.map(function(u){
@@ -11774,6 +12007,7 @@ function renderAdminUsers(users){
       '<span class="adm-user-meta"><span>'+esc(admPlanLabel(u.plan))+'</span><span>'+cars+(cars===1?" carro":" carros")+' na carteira</span></span>'+
       '</button>';
   }).join("");
+  updateAdmOverview();
 }
 function loadAdminUsers(){
   var list=document.getElementById("adm-users-list");
@@ -11895,6 +12129,8 @@ function renderAdminCoupons(data){
         '<div class="adm-right"><b class="coupon-code">'+esc(u.code||u.coupon_code||"—")+'</b><span>'+esc(fmtDateTimeBR(u.created_at||u.redeemed_at))+'</span></div></li>';
     }).join(""):'<li class="adm-empty">Ninguém usou cupom ainda.</li>';
   }
+  admCounts.couponsActive=coupons.filter(function(c){return !!c.active}).length;
+  updateAdmOverview();
 }
 function loadAdminCoupons(){
   var list=document.getElementById("adm-coupons");
@@ -12077,6 +12313,8 @@ function renderAdminTickets(tickets){
   var list=document.getElementById("adm-tickets-list");
   var badge=document.getElementById("adm-tickets-badge");
   var novos=state.adminTickets.filter(function(t){return ticketStatusKey(t.status)==="novo"}).length;
+  admCounts.ticketsNew=novos;
+  updateAdmOverview();
   if(badge){
     badge.hidden=!novos;
     badge.textContent=novos+(novos===1?" novo":" novos");
@@ -12281,6 +12519,8 @@ function renderAdminLeads(data){
   var novos=(counts&&counts.novo!==null&&counts.novo!==undefined&&!isNaN(Number(counts.novo)))
     ?Number(counts.novo)
     :leads.filter(function(l){return String(l.status||"novo").toLowerCase()==="novo"}).length;
+  admCounts.leadsNew=novos;
+  updateAdmOverview();
   if(badge){
     badge.hidden=!novos;
     badge.textContent=novos+(novos===1?" novo":" novos");
