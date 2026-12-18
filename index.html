@@ -3709,7 +3709,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div class="upsell-total"><span id="consult-total-label">Total no Pix — só a etapa pelo CPF</span><b id="consult-total-value">R$ 29,89</b></div>
         </div>
         <button class="btn btn-accent btn-block" id="btn-consult-go" type="button" style="padding:18px;font-size:18px;margin-top:8px">Descobrir a etapa agora — R$ 29,89</button>
-        <p class="hint" style="text-align:center;margin-top:13px">A consulta única mostra a etapa de hoje. Para ser avisado no WhatsApp quando ela subir, enquanto a quitação não sai:<br><button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">Conheça os planos para sua carteira — a partir de R$ 69,86/mês</button></p>
+        <p class="hint" id="consult-plan-invite" style="text-align:center;margin-top:13px">A consulta mostra o hoje. O plano te avisa do amanhã, no WhatsApp, até quitar. <button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">A partir de R$ 69,86/mês.</button></p>
       </div>
     </section>
 
@@ -3930,7 +3930,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2307";
+const APP_VERSION = "2026-12-17-2313";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4246,6 +4246,7 @@ function showView(name,opts){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
   if(name!=="consulta"&&name!=="legal")lastView=name;
+  if(name==="consulta")renderConsultPlanInvite();
   if(name==="app")rememberRoute(currentRoute());
   if(name==="landing"&&!opts.keepPending)clearPendingRoute();
   window.scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
@@ -5187,6 +5188,50 @@ function currentPlan(){
   if(prof.access_until)return accessUntilTime(prof.access_until)>Date.now()?plan:null;
   return profileIsAdmin(prof)?plan:null;
 }
+/* Convite de plano na consulta única e no relatório, por plano atual:
+   sem plano (visitante incluso) oferece os planos a partir do Essencial;
+   Essencial oferece o Plus; Plus oferece o Frota; Frota não vê convite. */
+function nextPlanOffer(){
+  var cur=currentPlan();
+  if(!cur)return{plan:PLANS.essencial,upgrade:false};
+  if(cur.id==="essencial")return{plan:PLANS.plus,upgrade:true};
+  if(cur.id==="plus")return{plan:PLANS.frota,upgrade:true};
+  return null;
+}
+function consultPlanCtaText(offer,defaultLabel){
+  return offer.upgrade
+    ?"Subir para o "+offer.plan.name+" — até "+offer.plan.slots+" carros por R$ "+offer.plan.price+"/mês"
+    :defaultLabel;
+}
+function consultPlanCtaHTML(defaultLabel,style){
+  var offer=nextPlanOffer();
+  var plan=offer?offer.plan:PLANS.essencial;
+  return '<button class="btn btn-accent btn-block consult-plan-cta" data-plan="'+plan.id+
+    '" data-default-label="'+esc(defaultLabel)+'" type="button"'+
+    (style?' style="'+style+'"':"")+(offer?"":" hidden")+">"+
+    esc(offer?consultPlanCtaText(offer,defaultLabel):defaultLabel)+"</button>";
+}
+function renderConsultPlanInvite(){
+  var offer=nextPlanOffer();
+  var el=document.getElementById("consult-plan-invite");
+  if(el){
+    if(!offer){el.hidden=true;el.innerHTML=""}
+    else{
+      el.hidden=false;
+      var cta=offer.upgrade
+        ?"Suba para o "+offer.plan.name+", até "+offer.plan.slots+" carros — R$ "+offer.plan.price+"/mês."
+        :"A partir de R$ "+offer.plan.price+"/mês.";
+      el.innerHTML="A consulta mostra o hoje. O plano te avisa do amanhã, no WhatsApp, até quitar. "+
+        '<button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">'+cta+"</button>";
+    }
+  }
+  document.querySelectorAll(".consult-plan-cta").forEach(function(btn){
+    if(!offer){btn.hidden=true;return}
+    btn.hidden=false;
+    btn.dataset.plan=offer.plan.id;
+    btn.textContent=consultPlanCtaText(offer,btn.dataset.defaultLabel||btn.textContent);
+  });
+}
 function planCard(p,inApp){
   var cur=inApp?currentPlan():null;
   var st=state.subscription&&(state.subscription.subscription_status||state.subscription.status);
@@ -5223,6 +5268,7 @@ function renderPlans(){
   var appPlans=document.getElementById("app-plans");
   appPlans.classList.toggle("has-current",!!cur);
   appPlans.innerHTML=appOrder.map(function(p){return planCard(p,true)}).join("");
+  renderConsultPlanInvite();
 }
 function choosePlan(id){
   state.pendingPlan=PLANS[id];
@@ -9038,7 +9084,7 @@ function renderReport(report,meta){
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9.5" stroke="#b54708" stroke-width="2.2"/><path d="M12 11v5" stroke="#b54708" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="#b54708"/></svg>'+
       "<span><b>Importante saber</b>Este resultado é a foto de hoje, montada a partir das movimentações publicadas pelos tribunais consultados. Enquanto a quitação não sair, a procura pode começar a qualquer momento — com o monitoramento da carteira, o alerta chega pelo WhatsApp assim que o oficial se mexer.</span></div>"+
       slot+
-      '<button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Ativar a vigilância — R$ 69,86/mês</button>'+
+      consultPlanCtaHTML("Ativar a vigilância — R$ 69,86/mês","padding:17px")+
       '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar comprovante da consulta</button>';
   }else if(status==="found"&&processes.length){
     var p=processes[0];
@@ -9071,7 +9117,7 @@ function renderReport(report,meta){
         ?(gravameActiveOf(p)?"A busca e apreensão foi finalizada, mas isso não é quitação: o financiamento continua ativo e um novo processo pode começar sem aviso. Com a vigilância ligada, as pesquisas frequentes avisam você no WhatsApp se isso acontecer.":"Hoje não há processo ativo, mas a foto de hoje não protege amanhã: um novo processo pode começar sem aviso. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura.")
         :hottest>=4?"Verifique agora se há rastreador/tag escondido no carro e retire se achar. Com o monitoramento, cada sinal novo chega no seu WhatsApp assim que for detectado."
         :"Esta é a foto de hoje. Amanhã o mandado pode sair, o oficial pode voltar ao endereço e você volta a ficar cego. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de acelerar a quitação e acionar a ponte com a Facilita.")+"</p>"+
-      '<button class="btn btn-accent btn-block" data-plan="essencial" type="button">Proteger meu carro — R$ 69,86/mês</button></div>'+
+      consultPlanCtaHTML("Proteger meu carro — R$ 69,86/mês")+"</div>"+
       ((allClosed||hottest<4)&&!paidOffOf(p)&&!paidOffOf(report)?'<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px">Quero negociar a quitação com o banco</button>':"")+
       '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar relatório</button>';
   }else if(status==="multi"&&processes.length){
@@ -9097,7 +9143,7 @@ function renderReport(report,meta){
       }).join("")+
       '<p class="hint" style="margin-top:4px">Mais de um banco procurando o mesmo titular ao mesmo tempo é sinal de que a situação dele apertou. Com o monitoramento, todos os processos são vigiados em varreduras frequentes e você é avisado no WhatsApp a cada sinal novo.</p></div>'+
       slot+
-      '<button class="btn btn-accent btn-block" data-plan="essencial" type="button" style="padding:17px">Vigiar todos os processos — R$ 69,86/mês</button>'+
+      consultPlanCtaHTML("Vigiar todos os processos — R$ 69,86/mês","padding:17px")+
       '<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px;margin-top:11px">Quero negociar a quitação com o banco</button>'+
       '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar relatório</button>';
   }else if(status==="partial"){
