@@ -4367,7 +4367,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-2034";
+const APP_VERSION = "2026-12-18-2039";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5953,7 +5953,7 @@ function openNegotiation(presetVehicleId){
         fieldHtml("neg-parcela","Valor da parcela",'inputmode="numeric" autocomplete="off" placeholder="R$ 0,00"',maskMoney(q.parcelaCents))+
         ctaHtml("neg-continue","Confirmar",q.parcelaCents>0));
     }else if(step===5&&!bankOtherOpen){
-      var banks=["BANCO PAN","BV FINANCEIRA","SANTANDER","BRADESCO","ITAÚ","CAIXA ECONÔMICA","BANCO DO BRASIL","SAFRA","DAYCOVAL","SICREDI","SICOOB","OMNI"];
+      var banks=["BANCO PAN","BV FINANCEIRA","SANTANDER","BRADESCO","ITAÚ","CAIXA ECONÔMICA","BANCO DO BRASIL","SAFRA","DAYCOVAL","SICREDI","SICOOB","OMNI","MERCADO PAGO"];
       html=questionHtml("Qual o banco do seu financiamento?","Selecione a instituição financeira.",
         '<div class="neg-banks">'+banks.map(function(b){
           var sel=!q.bancoIsOther&&q.banco===b;
@@ -7478,7 +7478,10 @@ function gravameBankOf(v){
 /* BV é Banco Votorantim, não Banco do Brasil: "votorantim"/"bv"
    vêm ANTES de "banco do brasil" para um nome que cite os dois
    (ex.: "BV (grupo Banco do Brasil)") mostrar o logo do BV,
-   nunca o amarelo do BB. */
+   nunca o amarelo do BB.
+   Money Plus (BMP) formalizava o crédito do Mercado Pago: gravame
+   "Money Plus S C M E P Port" é financiamento Mercado Pago e mostra
+   o logo dele (o back já manda o nome "Mercado Pago"). */
 var BANK_LOGOS=[
   ["votorantim","bv"],["bv","bv"],["banco do brasil","bb"],
   ["itau","itau"],["bradesco","bradesco"],
@@ -7488,6 +7491,7 @@ var BANK_LOGOS=[
   ["bancoob","sicoob"],["omni","omni"],["finamax","finamax"],
   ["portocred","portocred"],["creditas","creditas"],["c6","c6"],
   ["inter","inter"],["nubank","nubank"],["nu pagamentos","nubank"],
+  ["mercado pago","mercadopago"],["money plus","mercadopago"],
   ["original","original"],["mercantil","mercantil"],["banrisul","banrisul"],
   ["cresol","cresol"],["agibank","agibank"],["bmg","bmg"],
   ["cetelem","cetelem"],["honda","honda"],["yamaha","yamaha"],
