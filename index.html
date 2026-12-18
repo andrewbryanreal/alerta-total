@@ -4348,7 +4348,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1838";
+const APP_VERSION = "2026-12-18-1936";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4816,7 +4816,7 @@ function supportCarAnswer(){
         :(typeof v.level==="number"&&v.level>=4)?"🚨 <b>veículo localizado — busca e apreensão iminente</b> — verifique rastreador/tag no carro"
         :(typeof v.level==="number"&&v.level>0)?"<b>"+urgencyOf(v).label+"</b>"
         :"verificando…";
-      return "🚗 <b>"+esc(nome)+"</b> (placa final "+esc(fim)+"): "+etapa;
+      return vehicleTypeEmojiHTML(v)+"<b>"+esc(nome)+"</b> (placa final "+esc(fim)+"): "+etapa;
     });
     var allPaidOff=vs.every(function(v){return paidOffOf(v)&&!renajudActiveOf(v)});
     return {html:"Olhei aqui pra você 👀<br><br>"+lines.join("<br>")+"<br><br>"+(allPaidOff?"Vigilância encerrada — carro quitado, sem risco de busca e apreensão. ✅":"A vigilância segue ativa: se algo mudar, o alerta chega no seu WhatsApp. 🛡️"),
@@ -5954,7 +5954,7 @@ function openNegotiation(presetVehicleId){
         (carWalletOpen?'<div class="neg-car-sub">'+state.vehicles.map(function(v){
           var sel=q.vehicleId!==null&&String(q.vehicleId)===String(v.id||"");
           var label=String(v.model||"Carro")+(v.plate&&v.plate!=="—"?" · "+v.plate:"");
-          return '<button class="neg-opt'+(sel?" selected":"")+'" type="button" data-neg-car="'+esc(v.id||"")+'" aria-pressed="'+(sel?"true":"false")+'"><span>'+esc(label)+'</span><span class="neg-opt-check" aria-hidden="true">'+(sel?"✓":"")+'</span></button>';
+          return '<button class="neg-opt'+(sel?" selected":"")+'" type="button" data-neg-car="'+esc(v.id||"")+'" aria-pressed="'+(sel?"true":"false")+'"><span>'+vehicleTypeEmojiHTML(v)+esc(label)+'</span><span class="neg-opt-check" aria-hidden="true">'+(sel?"✓":"")+'</span></button>';
         }).join("")+'</div>':"")+
         '<button class="neg-opt neg-opt-main'+(otherSel?" selected":"")+'" type="button" id="neg-car-other" aria-expanded="'+(carOtherOpen?"true":"false")+'"><span class="neg-opt-text"><span>Outro veículo</span><small>Informar o modelo e ano do carro</small></span><span class="neg-chevron" aria-hidden="true">›</span></button>'+
         (carOtherOpen?'<div class="neg-car-other-form">'+
@@ -8274,7 +8274,8 @@ function renderVehicleDetail(){
    mensagem da equipe em destaque no Painel. */
 function updateItemHTML(u){
   var tone=u.tone==="hot"?"hot":u.tone==="good"?"good":"";
-  var chips=u.plate?'<span class="chip chip-plate veh">Placa <span class="plate-num">'+esc(u.plate)+"</span></span>":"";
+  var updVeh=u.plate?(state.vehicles||[]).filter(function(v){return plateKey(v.plate)===plateKey(u.plate)})[0]:null;
+  var chips=u.plate?'<span class="chip chip-plate veh">'+(updVeh?vehicleTypeEmojiHTML(updVeh):"")+'Placa <span class="plate-num">'+esc(u.plate)+"</span></span>":"";
   return '<li class="'+tone+'" data-kind="'+esc(u.kind||"mov")+'" data-plate="'+esc(u.plate||"")+'"><span class="pt"></span>'+
     '<span class="when">'+esc(u.date||"")+"</span><b>"+esc(u.title||"Atualização")+"</b>"+
     (u.desc?'<span class="desc">'+esc(u.desc)+"</span>":"")+
@@ -8830,6 +8831,7 @@ function normalizeIdentity(v,plate){
   return {
     plate:plate||v.plate||"",
     brand:v.brand||"",model:v.model||"",year:v.year||"",
+    vehicleType:v.vehicleType||v.vehicle_type||"",
     color:v.color||"",fuel:v.fuel||"",city:v.city||"",
     fipe:(v.fipe===null||v.fipe===undefined||v.fipe==="")?"":fmtMoney(v.fipe),
     photo:pickModelPhoto(v)
@@ -8931,7 +8933,7 @@ function lookupPlate(plate){
 function plateSummaryHTML(d){
   var chips=[];
   var title=[d.brand,d.model,d.year].filter(Boolean).join(" ");
-  if(title)chips.push('<span class="chip chip-ok">'+esc(title)+"</span>");
+  if(title)chips.push('<span class="chip chip-ok">'+vehicleTypeEmojiHTML(d)+esc(title)+"</span>");
   var cf=[d.color,d.fuel].filter(Boolean).join(" · ");
   if(cf)chips.push('<span class="chip chip-blue">'+esc(cf)+"</span>");
   if(d.city)chips.push('<span class="chip chip-blue">'+esc(d.city)+"</span>");
@@ -10246,7 +10248,7 @@ var plateFilter={painel:"all",history:"all"};
 var historyKind="all";
 function plateFilterLabel(v){
   var num='<span class="plate-num">'+esc(v.plate)+"</span>";
-  return v.nickname?esc(v.nickname)+" · "+num:"Placa "+num;
+  return vehicleTypeEmojiHTML(v)+(v.nickname?esc(v.nickname)+" · "+num:"Placa "+num);
 }
 function renderPlateFilters(){
   ["painel","history"].forEach(function(scope){
@@ -10716,6 +10718,7 @@ function vsFromPack(pack){
     identity:dados?normalizeIdentity({
       brand:dados.marca,model:[dados.modelo,dados.versao].filter(Boolean).join(" "),
       year:[dados.ano_fabricacao,dados.ano_modelo].filter(Boolean).join("/"),
+      vehicleType:dados.vehicleType||dados.vehicle_type||pack.vehicleType||pack.vehicle_type||"",
       color:dados.cor,fuel:dados.combustivel,
       city:[dados.municipio,dados.uf].filter(Boolean).join("/"),
       fipe:pack.fipe?pack.fipe.valor:null
@@ -10863,7 +10866,7 @@ function renderReport(report,meta){
   if(vs&&vs.identity&&(vs.identity.brand||vs.identity.model)){
     vc.hidden=false;
     document.getElementById("consult-vehicle-plate").textContent=vs.plate||plate;
-    document.getElementById("consult-vehicle-title").textContent=[vs.identity.brand,vs.identity.model,vs.identity.year].filter(Boolean).join(" ");
+    document.getElementById("consult-vehicle-title").innerHTML=vehicleTypeEmojiHTML(vs.identity)+esc([vs.identity.brand,vs.identity.model,vs.identity.year].filter(Boolean).join(" "));
     document.getElementById("consult-vehicle-details").textContent=[vs.identity.color,vs.identity.fuel,vs.identity.city,vs.identity.fipe?"FIPE "+vs.identity.fipe:""].filter(Boolean).join(" · ");
   }else vc.hidden=true;
 
@@ -11627,7 +11630,7 @@ function capRenderReport(w){
   var html=
     '<div class="cap-report-head"><div class="vehicle-top">'+
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(plate)+"</div></div>"+
-    '<div class="vehicle-info" style="color:#fff"><h2>'+esc(title)+"</h2><p>"+esc(details||(notFound?"Nenhum dado voltou para esta placa — os selos abaixo mostram o que foi consultado.":"Dados do veículo no relatório abaixo"))+"</p>"+
+    '<div class="vehicle-info" style="color:#fff"><h2>'+(notFound?"":vehicleTypeEmojiHTML({vehicleType:vehicle.vehicleType||vehicle.vehicle_type||(R.identity?R.identity.vehicleType||R.identity.vehicle_type:"")||w.vehicleType||""}))+esc(title)+"</h2><p>"+esc(details||(notFound?"Nenhum dado voltou para esta placa — os selos abaixo mostram o que foi consultado.":"Dados do veículo no relatório abaixo"))+"</p>"+
     "<p>Capivara "+esc(capLevelLabel(level))+" · consultada em "+esc(consulted?fmtDateTimeBR(consulted):"—")+"</p></div>"+
     (!BACKEND_READY?'<span class="chip chip-warn">DEMONSTRAÇÃO · dados fictícios</span>':"")+"</div>"+
     capPhotoHTML(w,false)+
