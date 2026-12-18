@@ -4318,7 +4318,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1438";
+const APP_VERSION = "2026-12-18-1452";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4436,6 +4436,12 @@ var adminCache={data:null,at:0,inflight:null,skeleton:false,prefetchTimer:null};
    Só o booleano true conta — nada de valor "truthy" solto. */
 function profileIsAdmin(profile){
   return !!(profile&&(profile.is_admin===true||profile.isAdmin===true));
+}
+/* Carteira do administrador é ilimitada (só a dele): o limite de vagas
+   do plano não se aplica e o back cria vaga nova a cada carro
+   (register-vehicle). Usuário comum segue Essencial 1, Plus 5, Frota 10. */
+function unlimitedWallet(){
+  return profileIsAdmin(state.profile);
 }
 var toastEl=document.getElementById("toast"),toastT=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},3800)}
@@ -4644,8 +4650,10 @@ function showView(name,opts){
   dispatchScreen();
 }
 /* Quem pode cadastrar carro: plano ativo e vaga livre na carteira.
-   Devolve o aviso para a pessoa, ou null se pode adicionar. */
+   Devolve o aviso para a pessoa, ou null se pode adicionar.
+   Administrador nunca é bloqueado: a carteira dele é ilimitada. */
 function addVehicleBlock(){
+  if(unlimitedWallet())return null;
   if(!state.plan||!state.subscription||state.subscription.status!=="active")
     return "Assine um plano ativo para adicionar carros à carteira.";
   if(state.vehicles.length>=state.plan.slots)
@@ -4887,6 +4895,9 @@ var SUPPORT_INTENTS=[
   {id:"plano_vagas",
    keys:["meu plano","quantos carros posso","quantos carros","vagas","vaga","acabaram minhas vagas","quero mais vagas","upgrade","plano maior","aumentar o plano","trocar de plano","mudar de plano","limite de carros","carteira cheia","plano essencial","plano plus","plano frota"],
    answer:function(){
+    if(unlimitedWallet())return{
+    html:"Sua carteira de administrador é <b>ilimitada</b> 🛡️ — pode adicionar quantos carros quiser, sem limite de vagas do plano.",
+    actions:[{label:"🚗 Adicionar carro agora",go:"adicionar"},{label:"Ver minha carteira",go:"garagem"}]};
     var atual=state.plan?("Seu plano atual é o <b>"+esc(state.plan.name)+"</b>, com até <b>"+state.plan.slots+(state.plan.slots===1?" carro":" carros")+"</b> na carteira.<br><br>")
       :(!BACKEND_READY?"Na demonstração, seu plano é o <b>Plus</b>, com até <b>5 carros</b> na carteira.<br><br>":"");
     return{
@@ -6672,7 +6683,7 @@ function fillContractSummary(){
   document.getElementById("sum-slots").textContent=p.slots===1?"1 veículo":"Até "+p.slots+" veículos";
   document.getElementById("sum-price").textContent="R$ "+p.price+"/mês";
   var warn=document.getElementById("contract-slots-warning");
-  if(state.vehicles.length>p.slots){
+  if(!unlimitedWallet()&&state.vehicles.length>p.slots){
     warn.textContent="Atenção: sua carteira tem "+state.vehicles.length+" carros e o plano "+p.name+" cobre "+p.slots+". Ao ativar, os carros acima do limite saem da vigilância — remova carros da carteira ou escolha um plano maior.";
     warn.classList.add("show");
   }else{warn.classList.remove("show");warn.textContent=""}
@@ -7204,6 +7215,7 @@ function pollCardSubscription(){
 
 function refreshPlanUI(){
   var p=state.plan,used=state.vehicles.length;
+  var admin=unlimitedWallet(); /* carteira ilimitada: sem contagem de vagas */
   var sub=state.subscription||null;
   var subStatus=sub?(sub.subscription_status||sub.status):null;
   var active=!!(p&&sub&&(subStatus==="active"||subStatus==="past_due"||subStatus==="suspended"));
@@ -7250,23 +7262,24 @@ function refreshPlanUI(){
     alertBtn.hidden=false;
   }
   if(!p){
-    document.getElementById("side-plan-name").textContent="Sem plano ativo";
-    document.getElementById("side-plan-usage").textContent="Assine para ligar a vigilância";
-    document.getElementById("current-plan-title").textContent="Nenhum plano ativo";
-    document.getElementById("current-plan-desc").textContent="Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.";
+    document.getElementById("side-plan-name").textContent=admin?"Administrador":"Sem plano ativo";
+    document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":"Assine para ligar a vigilância";
+    document.getElementById("current-plan-title").textContent=admin?"Administrador":"Nenhum plano ativo";
+    document.getElementById("current-plan-desc").textContent=admin?"Veículos ilimitados (administrador): adicione quantos carros quiser à carteira, sem limite de vagas.":"Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.";
+    document.getElementById("usage-fill").parentNode.hidden=admin;
     document.getElementById("usage-fill").style.width="0%";
-    document.getElementById("usage-text").textContent=used+(used===1?" carro cadastrado":" carros cadastrados")+" · sem vigilância ativa";
+    document.getElementById("usage-text").textContent=admin?used+(used===1?" carro na carteira":" carros na carteira")+" · veículos ilimitados (administrador)":used+(used===1?" carro cadastrado":" carros cadastrados")+" · sem vigilância ativa";
     document.getElementById("stat-vehicles").textContent=String(used);
-    document.getElementById("stat-vehicles-sub").textContent="Assine um plano para vigiar";
+    document.getElementById("stat-vehicles-sub").textContent=admin?"Veículos ilimitados (administrador)":"Assine um plano para vigiar";
     var slot0=document.getElementById("slot-free");
     slot0.style.display="block";
-    document.getElementById("slot-title").textContent="Assine um plano para vigiar seus carros";
-    document.getElementById("slot-text").textContent="Com o plano ativo, você cadastra os carros comprados e a vigilância dos sinais de localização começa na primeira verificação.";
-    document.getElementById("btn-slot-add").textContent="Ver planos";
+    document.getElementById("slot-title").textContent=admin?"Veículos ilimitados (administrador)":"Assine um plano para vigiar seus carros";
+    document.getElementById("slot-text").textContent=admin?"Sua carteira de administrador não tem limite: adicione quantos carros comprados quiser e todos entram na vigilância automática.":"Com o plano ativo, você cadastra os carros comprados e a vigilância dos sinais de localização começa na primeira verificação.";
+    document.getElementById("btn-slot-add").textContent=admin?"Adicionar carro comprado":"Ver planos";
     return;
   }
   document.getElementById("side-plan-name").textContent=p.name+" · R$ "+p.price+"/mês";
-  document.getElementById("side-plan-usage").textContent=used+" de "+p.slots+(p.slots===1?" veículo monitorado":" veículos monitorados")+(active?"":" · acesso vencido");
+  document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":used+" de "+p.slots+(p.slots===1?" veículo monitorado":" veículos monitorados")+(active?"":" · acesso vencido");
   document.getElementById("current-plan-title").textContent=p.name+" — R$ "+p.price+"/mês";
   var descSuffix="";
   if((sub&&(subStatus==="cancelled"||sub.cancel_at_period_end))||state.cancelled)descSuffix=" Assinatura cancelada"+(until&&sub&&sub.cancel_at_period_end?" — vigilância ativa até "+fmtDateBR(until):"")+".";
@@ -7274,15 +7287,20 @@ function refreshPlanUI(){
   else if(sub&&(sub.needs_new_method||subStatus==="refused"))descSuffix=" O débito automático não foi autorizado — troque a forma de pagamento para manter a cobrança automática.";
   else if(sub&&(subStatus==="past_due"||subStatus==="suspended"))descSuffix=" Pagamento falhou: não conseguimos cobrar a mensalidade — troque a forma de pagamento para não ficar sem vigilância.";
   else if(!active&&sub)descSuffix=" Seu acesso venceu em "+fmtDateBR(until)+" — renove para voltar a vigiar.";
-  document.getElementById("current-plan-desc").textContent="Vigilância automática de até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+descSuffix;
+  document.getElementById("current-plan-desc").textContent=admin?"Vigilância automática com veículos ilimitados (administrador), com alertas no WhatsApp e e-mail.":"Vigilância automática de até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+descSuffix;
+  document.getElementById("usage-fill").parentNode.hidden=admin;
   document.getElementById("usage-fill").style.width=Math.min(100,Math.round(used/p.slots*100))+"%";
-  document.getElementById("usage-text").textContent=used+" de "+p.slots+" vagas usadas";
-  document.getElementById("stat-vehicles").textContent=used+" de "+p.slots;
+  document.getElementById("usage-text").textContent=admin?used+(used===1?" carro na carteira":" carros na carteira")+" · veículos ilimitados (administrador)":used+" de "+p.slots+" vagas usadas";
+  document.getElementById("stat-vehicles").textContent=admin?String(used):used+" de "+p.slots;
   var free=p.slots-used;
-  document.getElementById("stat-vehicles-sub").textContent=!active?"Renove o plano para vigiar":free>0?(free+(free===1?" vaga livre":" vagas livres")+" no plano "+p.name):"Carteira cheia no plano "+p.name;
+  document.getElementById("stat-vehicles-sub").textContent=admin?"Veículos ilimitados (administrador)":!active?"Renove o plano para vigiar":free>0?(free+(free===1?" vaga livre":" vagas livres")+" no plano "+p.name):"Carteira cheia no plano "+p.name;
   var slot=document.getElementById("slot-free");
   slot.style.display="block";
-  if(!active){
+  if(admin){
+    document.getElementById("slot-title").textContent="Veículos ilimitados (administrador)";
+    document.getElementById("slot-text").textContent="Sua carteira de administrador não tem limite: adicione quantos carros comprados quiser e todos entram na vigilância automática.";
+    document.getElementById("btn-slot-add").textContent="Adicionar carro comprado";
+  }else if(!active){
     document.getElementById("slot-title").textContent="Seu acesso ao plano "+p.name+" venceu";
     document.getElementById("slot-text").textContent="Renove para a vigilância voltar a rodar e os alertas chegarem no seu WhatsApp.";
     document.getElementById("btn-slot-add").textContent="Renovar plano";
