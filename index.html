@@ -1016,6 +1016,25 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .vs-invite h3{margin:0 0 7px;font-size:19px}
 .vs-invite p{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.6}
 @media(max-width:560px){.vs-grid{grid-template-columns:1fr}.vs-card.wide{grid-column:auto}.veh-situation{padding:19px}}
+/* apresentação da consulta única (print do Andrew) */
+.cu-seal{display:inline-flex;align-items:center;background:#e3ecfb;color:var(--brand-ink);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:900;letter-spacing:.05em}
+.cu-title{font-size:clamp(28px,6vw,36px);line-height:1.16;font-weight:900;color:#0a1f3d;margin:18px 0 22px}
+.cu-title .cu-orange{color:#e8590c}
+.cu-steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:16px}
+.cu-steps li{display:flex;gap:14px;align-items:flex-start;font-size:17.5px;line-height:1.5;color:#3d4c63}
+.cu-steps b{color:#0a1f3d}
+.cu-steps .cu-n{flex:none;width:34px;height:34px;border-radius:50%;background:#0a2a5e;color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:16px;margin-top:1px}
+.cu-tags{display:flex;flex-wrap:wrap;gap:9px;margin:2px 0 22px 48px}
+.cu-tag{border-radius:999px;padding:7px 15px;font-size:15px;font-weight:800}
+.cu-tag.t-ok{background:#d3f9d8;color:#1e7e34}
+.cu-tag.t-warn{background:#fff3bf;color:#9a6a00}
+.cu-tag.t-orange{background:#ffe3d3;color:#c2410c}
+.cu-tag.t-bad{background:#ffd9d9;color:#a61e1e;font-weight:900}
+.cu-optional{background:#fff8db;border:2px solid #f2c94c;border-radius:18px;padding:18px 20px;margin:0 0 26px}
+.cu-optional .cu-opt-seal{display:inline-block;background:var(--accent);color:#3a2a00;border-radius:999px;padding:4px 13px;font-size:12.5px;font-weight:900;letter-spacing:.06em;margin-bottom:10px}
+.cu-optional b{display:block;font-size:17.5px;line-height:1.4;color:#3d3205}
+.cu-optional p{margin:5px 0 0;font-size:16px;line-height:1.55;color:#5c4d10}
+@media(max-width:560px){.cu-tags{margin-left:0}.cu-steps li{font-size:16.5px}}
 /* upsell situação do veículo */
 .upsell-title{font-size:21px;line-height:1.25;margin:24px 0 10px;color:var(--brand-ink)}
 .plate-lookup.upsell{transition:border-color .15s,background .15s;cursor:pointer}
@@ -3647,9 +3666,24 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
     <section id="consult-step-1">
       <div class="card" style="padding:28px">
-        <span class="chip chip-blue">CONSULTA ÚNICA VEICULAR · CPF + PLACA · COBERTURA NACIONAL</span>
-        <h1 style="font-size:29px;line-height:1.15;margin:16px 0 10px">Você já sabe que o banco está atrás. Descubra o quão perto o oficial está.</h1>
-        <p style="color:var(--muted);line-height:1.6;margin:0 0 22px;font-size:16px">Você já comprou sabendo que o carro tem busca e apreensão — a pergunta agora é <b>em que etapa ela está</b>. Digite o CPF de quem assinou o financiamento (o titular). Varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul, e o relatório mostra a <b>tag de cor da busca e apreensão</b> — sem processo ativo, processo aberto, mandado expedido com o oficial procurando, ou veículo localizado — montada a partir das movimentações publicadas pelo tribunal, na tela após o Pix, para você agir e quitar a tempo. E, se quiser, adicione a <b>situação completa do veículo por +R$ 59,89</b> (pela placa): documento, Renajud, gravame, sinistro e leilão no mesmo relatório.</p>
+        <span class="cu-seal">CONSULTA ÚNICA · CPF + PLACA · TODO O BRASIL</span>
+        <h1 class="cu-title">Você já sabe que o banco está atrás. <span class="cu-orange">Descubra o quão perto o oficial está.</span></h1>
+        <ol class="cu-steps">
+          <li><span class="cu-n">1</span><span>Digite o <b>CPF</b> de quem financiou.</span></li>
+          <li><span class="cu-n">2</span><span>A gente varre os <b>tribunais de todo o Brasil</b>.</span></li>
+          <li><span class="cu-n">3</span><span>Pagou o Pix, <b>você vê na tela a etapa da busca</b>, por cor:</span></li>
+        </ol>
+        <div class="cu-tags">
+          <span class="cu-tag t-ok">Sem processo</span>
+          <span class="cu-tag t-warn">Processo aberto</span>
+          <span class="cu-tag t-orange">Mandado expedido · oficial procurando</span>
+          <span class="cu-tag t-bad">Veículo localizado</span>
+        </div>
+        <div class="cu-optional">
+          <span class="cu-opt-seal">OPCIONAL</span>
+          <b>Quer saber também a situação completa do carro?</b>
+          <p>Adicione por <b style="display:inline;font-size:inherit;color:inherit">+R$ 59,89</b> e receba, pela placa, documento, Renajud, gravame, sinistro e leilão no mesmo relatório.</p>
+        </div>
         <label class="f" for="consult-cpf">CPF do titular do financiamento</label>
         <input class="cpf-input" id="consult-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
         <p class="hint" id="consult-hint">A busca nos tribunais é só pelo CPF do titular — não é por nome. Não precisa de cadastro.</p>
@@ -3899,7 +3933,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2259";
+const APP_VERSION = "2026-12-17-2302";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4986,7 +5020,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
     if(deferredPrompt){
       var promptEvent=deferredPrompt;
       deferredPrompt=null;
-      promptEvent.prompt();
+      promptEvent["prompt"](); /* convite de instalação do PWA (beforeinstallprompt), não é diálogo do navegador */
       if(promptEvent.userChoice&&promptEvent.userChoice.then){
         promptEvent.userChoice.then(function(choice){
           if(choice&&choice.outcome==="accepted"){
