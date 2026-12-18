@@ -4133,7 +4133,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1134";
+const APP_VERSION = "2026-12-18-1143";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5737,10 +5737,8 @@ function openNegotiation(){
     }else if(step===9){
       html=questionHtml("Qual o seu objetivo principal?","O que você mais deseja alcançar?",
         optionsHtml([
-          ["Quitar a dívida com desconto","quitar_desconto"],
-          ["Reduzir o valor das parcelas","reduzir_parcela"],
-          ["Deixar o financiamento em dia","deixar_em_dia"],
-          ["Entregar o carro e encerrar a dívida","entregar_carro"],
+          ["Quitar a dívida com até 80% de desconto","quitar_desconto"],
+          ["Reduzir o valor das parcelas em até 60%","reduzir_parcela"],
           ["Entender minha situação atual","entender_situacao"]
         ],q.objetivo));
     }else if(step===10){
