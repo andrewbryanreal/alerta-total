@@ -3944,7 +3944,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0134";
+const APP_VERSION = "2026-12-18-0141";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4339,9 +4339,15 @@ function renderHelp(){
    reconhecimento de palavras-chave local. Cancelar e falar com
    humano NUNCA são sugeridos
    nos chips: cancelar só aparece se a pessoa escrever pedindo, e o
-   humano só é oferecido quando ela não está conseguindo resolver
-   (2 perguntas seguidas sem reconhecimento, "Ainda preciso de
-   ajuda" ou ela mesma escrever pedindo uma pessoa). */
+   WhatsApp humano só é oferecido depois de várias tentativas da
+   IA sem resolver — a partir da 3ª tentativa seguida sem resposta
+   (IA não encontrou, fallback sem reconhecimento ou "Ainda
+   preciso de ajuda"). Nas 1ª e 2ª tentativas, a Maria pede
+   desculpa e sugere reformular ou tocar numa opção, sem botão de
+   WhatsApp. Exceção: se a pessoa escrever pedindo um humano
+   explicitamente, a opção aparece na hora. O contador zera
+   quando a conversa é fechada/reaberta ou quando uma pergunta é
+   resolvida. (A página Ajuda, #/ajuda/whatsapp, não muda.) */
 var supportStarted=false,supportBusy=false,supUnknownStreak=0,supLastTypedQuestion="";
 function supportFirstName(){
   var raw=(state.profile&&state.profile.full_name)||state.userName||"";
@@ -4637,23 +4643,35 @@ function supGreeting(){
   supBot("Oi! Eu sou a Maria, a IA do Alerta Total. Como posso ajudar?");
   supChips();
 }
-/* humano só entra quando a pessoa não está conseguindo resolver */
+/* humano só entra depois de várias tentativas sem resolver:
+   a partir da 3ª tentativa seguida. O contador NÃO zera ao
+   oferecer — daí em diante, toda tentativa sem resolver continua
+   mostrando a opção. Ele zera ao fechar/reabrir a conversa ou
+   quando uma pergunta é resolvida. */
 function supOfferHuman(){
   supBot("Parece que não consegui resolver por aqui 😅<br><br>Quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬");
   supActions([{label:"💬 Falar com um humano no WhatsApp",go:"whatsapp",whats:true}]);
   supChips();
 }
-function supUnknown(text){
-  logSupportQuestion(text);
-  supLastTypedQuestion="";
+/* Registra uma tentativa sem resolver (IA não encontrou, fallback
+   sem reconhecimento ou "Ainda preciso de ajuda"). Nas 1ª e 2ª,
+   desculpa curta + reformular/opções, SEM WhatsApp; da 3ª em
+   diante, oferece o humano. */
+function supUnresolved(){
   supUnknownStreak++;
-  if(supUnknownStreak>=2){
-    supUnknownStreak=0;
+  if(supUnknownStreak>=3){
     supOfferHuman();
     return;
   }
-  supBot("Não entendi direitinho 😅 Toca numa dessas opções que eu te ajudo — ou escreve de outro jeito:");
+  supBot(supUnknownStreak===1
+    ?"Desculpa, essa eu não consegui resolver 😅<br><br>Tenta escrever de outro jeito — ou toca numa dessas opções que eu te ajudo:"
+    :"Desculpa de novo 😅 Ainda não consegui resolver essa.<br><br>Me escreve com outras palavras, do seu jeito mesmo — ou toca numa dessas opções:");
   supChips();
+}
+function supUnknown(text){
+  logSupportQuestion(text);
+  supLastTypedQuestion="";
+  supUnresolved();
 }
 /* reconhecimento por palavras-chave: sem acento, sem caixa,
    tolerante a variações simples (radicais). Nada fora dos fluxos. */
@@ -4682,6 +4700,8 @@ function supGo(go){
 function openSupport(){
   var w=document.getElementById("support-widget");
   if(!w||w.hidden)return;
+  /* conversa reaberta: contador de tentativas sem resolver zera */
+  if(!w.classList.contains("open"))supUnknownStreak=0;
   w.classList.add("open");
   document.getElementById("support-panel").hidden=false;
   document.getElementById("support-backdrop").hidden=false;
@@ -4697,6 +4717,8 @@ function closeSupport(refocus){
   var w=document.getElementById("support-widget");
   if(!w)return;
   var wasOpen=w.classList.contains("open");
+  /* conversa fechada: contador de tentativas sem resolver zera */
+  supUnknownStreak=0;
   w.classList.remove("open");
   document.getElementById("support-panel").hidden=true;
   document.getElementById("support-backdrop").hidden=true;
@@ -4755,8 +4777,13 @@ document.getElementById("support-messages").addEventListener("click",function(e)
     }else{
       if(supLastTypedQuestion)logSupportQuestion(supLastTypedQuestion);
       supLastTypedQuestion="";
+      /* a resposta não resolveu: conta como tentativa sem
+         resolver — WhatsApp só a partir da 3ª seguida. O prompt
+         clicado sai da tela pra não contar o mesmo clique 3x. */
+      var resolveBox=r.closest(".sup-resolve");
+      if(resolveBox)resolveBox.remove();
       supUser("Ainda preciso de ajuda");
-      supTyping(function(){supOfferHuman()});
+      supTyping(function(){supUnresolved()});
     }
   }
 });
@@ -4765,7 +4792,9 @@ document.getElementById("support-messages").addEventListener("click",function(e)
    a pessoa nunca fica sem resposta. */
 function supKeywordAnswer(text){
   var flow=supMatchFlow(text);
-  if(flow)supUnknownStreak=0;
+  /* resposta que resolve zera o contador; saudação/despedida não
+     resolvem pergunta nenhuma, então não zeram */
+  if(flow&&flow!=="saudacao"&&flow!=="despedida")supUnknownStreak=0;
   if(flow==="saudacao"){supGreeting();return}
   if(flow==="despedida"){
     supBot(SUPPORT_FLOWS.despedida.answer().html);
@@ -4792,11 +4821,14 @@ function supLocalOnly(text){
   return false;
 }
 /* Pergunta livre: pontinhos de "digitando" enquanto a função
-   support-ai pensa; achou na base, a resposta entra digitando;
-   não achou, oferece o WhatsApp humano (o back já registrou a
-   pergunta em support_questions — nada de registrar de novo aqui);
-   limite do dia, avisa com gentileza e oferece o WhatsApp; erro
-   de rede, cai para a palavra-chave local. */
+   support-ai pensa; achou na base, a resposta entra digitando e
+   o contador de tentativas zera; não achou, conta como tentativa
+   sem resolver e o WhatsApp humano só aparece a partir da 3ª
+   seguida (o back já registrou a pergunta em support_questions —
+   nada de registrar de novo aqui); limite do dia, avisa com
+   gentileza e oferece o WhatsApp (a pessoa já fez dezenas de
+   perguntas no dia — reformular não adianta); erro de rede, cai
+   para a palavra-chave local. */
 function supAskAI(text){
   supportBusy=true;
   supSetTyping(true);
@@ -4839,9 +4871,9 @@ function supAskAI(text){
     settle(function(){
       done();
       supLastTypedQuestion="";
-      supBot("Essa eu não encontrei aqui 😅<br><br>Quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬<br><br>Ou toca numa dessas opções que eu te ajudo:");
-      supActions([{label:"💬 Falar com um humano no WhatsApp",go:"whatsapp",whats:true}]);
-      supChips();
+      /* IA não encontrou (encontrou=false): conta como tentativa
+         sem resolver — WhatsApp só a partir da 3ª seguida */
+      supUnresolved();
     });
   }).catch(fallback);
 }
