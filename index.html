@@ -1873,7 +1873,7 @@ img,svg{max-width:100%}
   .help-wa-btn{font-size:17px;padding:17px 18px}
 }
 
-/* ============ SUPORTE GUIADO (atendente automático, sem IA) ============
+/* ============ SUPORTE GUIADO (Maria, a IA do Alerta Total) ============
    Balãozinho flutuante discreto nas telas logadas do app: botão
    redondo pequeno, só o ícone de conversa (sem texto) e pontinho
    verde de "online" no cantinho. Fora da home pública e do login.
@@ -1897,6 +1897,7 @@ img,svg{max-width:100%}
 .support-head .sh-ic{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
 .support-head b{display:block;font-size:17px;line-height:1.25}
 .support-head span{display:block;font-size:13px;color:#c9dcfa;line-height:1.35;margin-top:1px}
+.support-head span.is-typing{color:#8ff0c0;font-weight:800}
 .support-close{margin-left:auto;flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:17px;font-weight:900}
 .support-close:hover{background:rgba(255,255,255,.28)}
 .support-messages{overflow-y:auto;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg);scroll-behavior:smooth}
@@ -1911,6 +1912,8 @@ img,svg{max-width:100%}
 .sup-typing i{width:8px;height:8px;border-radius:50%;background:var(--faint);animation:waTyping 1s infinite}
 .sup-typing i:nth-child(2){animation-delay:.15s}
 .sup-typing i:nth-child(3){animation-delay:.3s}
+.sup-caret{display:inline-block;width:2px;height:1em;background:var(--brand2);margin-left:3px;vertical-align:-2px;animation:supCaret .8s steps(1) infinite}
+@keyframes supCaret{50%{opacity:0}}
 .sup-chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:38px;animation:supMsg .3s ease}
 .sup-chip{background:var(--card);border:2px solid var(--brand2);color:var(--brand-ink);border-radius:999px;padding:10px 16px;font-weight:800;font-size:14.5px;line-height:1.35;text-align:left;min-height:44px;max-width:100%;transition:background .15s,color .15s}
 .sup-chip:hover{background:var(--brand2);color:#fff}
@@ -1939,7 +1942,7 @@ img,svg{max-width:100%}
   .support-panel{right:10px;left:10px;width:auto;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:min(620px,calc(100dvh - 196px))}
 }
 @media(prefers-reduced-motion:reduce){
-  .support-fab.appear,.support-panel,.sup-row,.sup-chips,.sup-actions,.sup-resolve,.sup-typing i{animation:none}
+  .support-fab.appear,.support-panel,.sup-row,.sup-chips,.sup-actions,.sup-resolve,.sup-typing i,.sup-caret{animation:none}
   .support-messages{scroll-behavior:auto}
   .support-fab{transition:none}
 }
@@ -3634,18 +3637,20 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   </nav>
 
   <!-- SUPORTE GUIADO: balãozinho flutuante discreto (só o ícone, sem
-       texto, pontinho verde de online) + conversa com respostas
-       prontas (grátis, sem IA). Nas telas logadas do app; fora da
-       home pública e do login. -->
+       texto, pontinho verde de online) + conversa com a Maria,
+       a IA do Alerta Total: chips com respostas prontas e pergunta
+       livre respondida pela IA da base aprovada, com pontinhos de
+       "digitando" estilo WhatsApp. Nas telas logadas do app; fora
+       da home pública e do login. -->
   <div id="support-widget" hidden>
     <button class="support-fab" id="support-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="support-panel" aria-label="Abrir suporte" title="Suporte">
       <svg class="sf-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" fill="#fff"/><circle cx="8.2" cy="11.5" r="1.35" fill="currentColor"/><circle cx="12" cy="11.5" r="1.35" fill="currentColor"/><circle cx="15.8" cy="11.5" r="1.35" fill="currentColor"/></svg><span class="sf-dot" aria-hidden="true"></span>
     </button>
     <div class="support-backdrop" id="support-backdrop" hidden></div>
-    <section class="support-panel" id="support-panel" role="dialog" aria-label="Suporte Alerta Total" hidden>
+    <section class="support-panel" id="support-panel" role="dialog" aria-label="Maria, IA do Alerta Total" hidden>
       <div class="support-head">
         <span class="sh-ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div><b>Suporte Alerta Total</b><span>Atendente automático · responde na hora</span></div>
+        <div><b>Maria</b><span id="support-status" aria-live="polite">IA do Alerta Total</span></div>
         <button class="support-close" id="support-close" type="button" aria-label="Fechar suporte">✕</button>
       </div>
       <div class="support-messages" id="support-messages" aria-live="polite"></div>
@@ -3939,7 +3944,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0132";
+const APP_VERSION = "2026-12-18-0134";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4325,11 +4330,14 @@ function renderHelp(){
   if(preview)preview.textContent="“"+msg+"”";
 }
 
-/* ---------- suporte guiado (atendente automático, grátis) ----------
+/* ---------- suporte guiado (Maria, a IA do Alerta Total) ----------
    Balãozinho flutuante discreto nas telas logadas do app + conversa
-   com respostas prontas aprovadas (as mesmas da Ajuda) e
-   reconhecimento de palavras-chave 100% local — sem IA paga, sem
-   inventar resposta. Cancelar e falar com humano NUNCA são sugeridos
+   com a Maria: chips com respostas prontas aprovadas (as mesmas da
+   Ajuda) e pergunta livre respondida pela IA (função support-ai),
+   que só responde a partir da base aprovada — sem inventar fato.
+   Se a IA não encontrar ou a chamada falhar, cai para o
+   reconhecimento de palavras-chave local. Cancelar e falar com
+   humano NUNCA são sugeridos
    nos chips: cancelar só aparece se a pessoa escrever pedindo, e o
    humano só é oferecido quando ela não está conseguindo resolver
    (2 perguntas seguidas sem reconhecimento, "Ainda preciso de
@@ -4496,7 +4504,7 @@ var SUPPORT_INTENTS=[
   {id:"horario",
    keys:["horario de atendimento","horario","atendem domingo","atende domingo","que horas","quando atendem","atendimento","domingo","feriado","madrugada"],
    answer:function(){return{
-    html:"Nosso atendimento humano é de <b>segunda a sábado, das 8h às 20h</b> 🕗<br><br>E eu, o atendente automático, fico aqui te ajudando a qualquer hora. 🤖 Me escreve sua dúvida que eu tento resolver na hora.",
+    html:"Nosso atendimento humano é de <b>segunda a sábado, das 8h às 20h</b> 🕗<br><br>E eu, a Maria, a IA do Alerta Total, fico aqui te ajudando a qualquer hora. 🤖 Me escreve sua dúvida que eu tento resolver na hora.",
     actions:[]}}},
   {id:"despedida",
    keys:["obrigado","obrigada","valeu","tchau","ate mais","brigado","brigada","show","top","perfeito","entendi"],
@@ -4554,17 +4562,63 @@ function supResolve(){
   document.getElementById("support-messages").appendChild(box);
   supScroll();
 }
-/* "digitando…" breve antes da resposta, pra conversa parecer viva */
-function supTyping(done){
-  supportBusy=true;
+/* Status estilo WhatsApp no topo da conversa: "online" parado,
+   "digitando..." enquanto os pontinhos estão ativos ou a resposta
+   da Maria está sendo revelada letra a letra. */
+function supSetTyping(on){
+  var st=document.getElementById("support-status");
+  if(!st)return;
+  st.textContent=on?"digitando...":"IA do Alerta Total";
+  st.classList.toggle("is-typing",!!on);
+}
+function supTypingRow(){
   var row=supEl('<div class="sup-row bot" aria-hidden="true">'+SUP_AVATAR+'<div class="sup-bubble sup-typing"><i></i><i></i><i></i></div></div>');
   document.getElementById("support-messages").appendChild(row);
   supScroll();
+  return row;
+}
+/* "digitando…" breve antes da resposta, pra conversa parecer viva */
+function supTyping(done){
+  supportBusy=true;
+  supSetTyping(true);
+  var row=supTypingRow();
   setTimeout(function(){
     row.remove();
     supportBusy=false;
+    supSetTyping(false);
     done();
   },620);
+}
+/* Revela a resposta da IA progressivamente, como se a Maria
+   estivesse digitando: letra a letra nas respostas curtas, palavra
+   a palavra nas longas, sempre rápido (no máximo ~3s no total).
+   O texto chega em texto puro; **negrito** e quebras de linha são
+   aplicados só no fim, com tudo escapado antes. */
+function supTypewrite(text,done){
+  var raw=String(text||"").trim();
+  var plain=raw.replace(/\*\*/g,"");
+  var row=supEl('<div class="sup-row bot">'+SUP_AVATAR+'<div class="sup-bubble"><span class="sup-typed"></span><span class="sup-caret" aria-hidden="true"></span></div></div>');
+  document.getElementById("support-messages").appendChild(row);
+  var bubble=row.querySelector(".sup-bubble");
+  var typed=row.querySelector(".sup-typed");
+  supScroll();
+  function finish(){
+    bubble.innerHTML=esc(raw).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+    supScroll();
+    done();
+  }
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced||!plain){finish();return}
+  var tokens=plain.length<=170?plain.split(""):(plain.match(/\S+\s*/g)||[plain]);
+  var total=Math.min(3000,Math.max(800,plain.length*14));
+  var step=Math.max(10,Math.round(total/tokens.length));
+  var i=0,shown="";
+  var timer=setInterval(function(){
+    shown+=tokens[i++];
+    typed.textContent=shown;
+    supScroll();
+    if(i>=tokens.length){clearInterval(timer);finish()}
+  },step);
 }
 function supAnswer(flowKey){
   var flow=SUPPORT_FLOWS[flowKey];
@@ -4580,8 +4634,7 @@ function supAnswer(flowKey){
   });
 }
 function supGreeting(){
-  var nome=supportFirstName();
-  supBot((nome?"Oi, "+esc(nome)+"! 👋":"Oi! 👋")+" Sou o atendente automático do Alerta Total. Toca numa opção — ou escreve sua dúvida aqui embaixo — que eu te ajudo na hora 👇");
+  supBot("Oi! Eu sou a Maria, a IA do Alerta Total. Como posso ajudar?");
   supChips();
 }
 /* humano só entra quando a pessoa não está conseguindo resolver */
@@ -4707,6 +4760,91 @@ document.getElementById("support-messages").addEventListener("click",function(e)
     }
   }
 });
+/* Resposta local por palavra-chave: é o caminho dos chips e o
+   plano B quando a IA não responde (rede/erro/demonstração) —
+   a pessoa nunca fica sem resposta. */
+function supKeywordAnswer(text){
+  var flow=supMatchFlow(text);
+  if(flow)supUnknownStreak=0;
+  if(flow==="saudacao"){supGreeting();return}
+  if(flow==="despedida"){
+    supBot(SUPPORT_FLOWS.despedida.answer().html);
+    var box=supEl('<div class="sup-chips"><button class="sup-chip ghost" data-sup-options type="button">↩️ Voltar às opções</button></div>');
+    document.getElementById("support-messages").appendChild(box);
+    supScroll();
+    return;
+  }
+  if(flow&&SUPPORT_FLOWS[flow]){
+    var r=SUPPORT_FLOWS[flow].answer();
+    supBot(r.html);
+    supActions(r.actions);
+    supResolve();
+    return;
+  }
+  supUnknown(text);
+}
+/* Saudação, despedida e pedido de humano não são pergunta para a
+   IA: resolvem na hora, aqui mesmo. Todo o resto vai para a Maria. */
+function supLocalOnly(text){
+  var flow=supMatchFlow(text);
+  if(flow==="humano")return true;
+  if((flow==="saudacao"||flow==="despedida")&&text.trim().split(/\s+/).length<=4)return true;
+  return false;
+}
+/* Pergunta livre: pontinhos de "digitando" enquanto a função
+   support-ai pensa; achou na base, a resposta entra digitando;
+   não achou, oferece o WhatsApp humano (o back já registrou a
+   pergunta em support_questions — nada de registrar de novo aqui);
+   limite do dia, avisa com gentileza e oferece o WhatsApp; erro
+   de rede, cai para a palavra-chave local. */
+function supAskAI(text){
+  supportBusy=true;
+  supSetTyping(true);
+  var row=supTypingRow();
+  var started=Date.now();
+  function settle(fn){
+    var wait=Math.max(0,650-(Date.now()-started));
+    setTimeout(function(){row.remove();fn()},wait);
+  }
+  function done(){
+    supportBusy=false;
+    supSetTyping(false);
+  }
+  function fallback(){
+    settle(function(){done();supKeywordAnswer(text)});
+  }
+  if(!BACKEND_READY||!sb||!state.logged){fallback();return}
+  invokeFn("support-ai",{pergunta:text}).then(function(data){
+    if(!data||data.ok!==true)throw new Error("support-ai");
+    if(data.limite){
+      settle(function(){
+        done();
+        supLastTypedQuestion="";
+        supBot("Por hoje eu cheguei ao meu limite de respostas automáticas 😅<br><br>Mas você não fica sem ajuda: quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬");
+        supActions([{label:"💬 Falar com um humano no WhatsApp",go:"whatsapp",whats:true}]);
+        supChips();
+      });
+      return;
+    }
+    if(data.encontrou&&data.resposta){
+      settle(function(){
+        supUnknownStreak=0;
+        supTypewrite(data.resposta,function(){
+          done();
+          supResolve();
+        });
+      });
+      return;
+    }
+    settle(function(){
+      done();
+      supLastTypedQuestion="";
+      supBot("Essa eu não encontrei aqui 😅<br><br>Quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬<br><br>Ou toca numa dessas opções que eu te ajudo:");
+      supActions([{label:"💬 Falar com um humano no WhatsApp",go:"whatsapp",whats:true}]);
+      supChips();
+    });
+  }).catch(fallback);
+}
 document.getElementById("support-form").addEventListener("submit",function(e){
   e.preventDefault();
   var input=document.getElementById("support-input");
@@ -4715,26 +4853,11 @@ document.getElementById("support-form").addEventListener("submit",function(e){
   input.value="";
   supLastTypedQuestion=text;
   supUser(text);
-  var flow=supMatchFlow(text);
-  supTyping(function(){
-    if(flow)supUnknownStreak=0;
-    if(flow==="saudacao"){supGreeting();return}
-    if(flow==="despedida"){
-      supBot(SUPPORT_FLOWS.despedida.answer().html);
-      var box=supEl('<div class="sup-chips"><button class="sup-chip ghost" data-sup-options type="button">↩️ Voltar às opções</button></div>');
-      document.getElementById("support-messages").appendChild(box);
-      supScroll();
-      return;
-    }
-    if(flow&&SUPPORT_FLOWS[flow]){
-      var r=SUPPORT_FLOWS[flow].answer();
-      supBot(r.html);
-      supActions(r.actions);
-      supResolve();
-      return;
-    }
-    supUnknown(text);
-  });
+  if(supLocalOnly(text)){
+    supTyping(function(){supKeywordAnswer(text)});
+    return;
+  }
+  supAskAI(text);
 });
 function showTab(tab,opts){
   opts=opts||{};
