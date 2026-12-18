@@ -1090,7 +1090,8 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
   .bottom-nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav button{background:none;border:0;border-radius:13px;padding:8px 2px;font-size:12.5px;font-weight:900;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
   .bottom-nav button[aria-current="true"]{color:var(--brand-ink);background:var(--blue-bg)}
-  .bottom-nav .badge{position:absolute;top:4px;right:calc(50% - 24px);background:var(--bad);color:#fff;font-size:11px;font-weight:900;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+  .bottom-nav .badge{position:absolute;top:2px;right:calc(50% - 22px);background:var(--bad);color:#fff;font-size:10.5px;font-weight:900;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+  .bottom-nav .badge[hidden]{display:none}
   .section{padding:50px 0}
   .form-grid{grid-template-columns:1fr}
 }
@@ -1735,7 +1736,7 @@ img,svg{max-width:100%}
   .bottom-nav button{font-size:10.5px;padding:6px 1px;gap:2px;min-height:54px;border-radius:11px;white-space:nowrap}
   .bottom-nav button svg{width:20px;height:20px}
   .bottom-nav .capy-ic{font-size:19px}
-  .bottom-nav .badge{right:calc(50% - 20px)}
+  .bottom-nav .badge{right:calc(50% - 19px)}
 }
 @media(max-width:400px){.bottom-nav button{font-size:9.5px}}
 
@@ -3627,7 +3628,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   <nav class="bottom-nav" aria-label="Menu do sistema">
     <button data-tab="painel" aria-current="true" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg>Painel</button>
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Carteira</button>
-    <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Alertas</button>
+    <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="badge" id="alerts-badge" aria-hidden="true" hidden></span>Alertas</button>
     <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
   </nav>
@@ -3938,7 +3939,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2333";
+const APP_VERSION = "2026-12-17-2347";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -3980,10 +3981,11 @@ function backendError(err,fallback){
   if(/failed to fetch|network/i.test(msg))return "Sem conexão agora. Confira sua internet e tente de novo.";
   return friendlyMessage(msg,fallback);
 }
-/* Chama uma Edge Function; resolve com os dados ou rejeita com Error(mensagem amigável). */
+/* Chama uma Edge Function; resolve com os dados ou rejeita com Error(mensagem amigável).
+   body null chama sem corpo (POST vazio autenticado). */
 function invokeFn(name,body){
   if(!BACKEND_READY||!sb)return Promise.reject(new Error(ACTIVATION_MSG));
-  return sb.functions.invoke(name,{body:body||{}}).then(function(res){
+  return sb.functions.invoke(name,body===null?undefined:{body:body||{}}).then(function(res){
     if(res.error){
       return Promise.resolve(backendError(res.error)).then(function(m){throw new Error(m)});
     }
@@ -4028,6 +4030,7 @@ var state={
   subscription:null,
   payments:[],
   updates:[],
+  unreadAlerts:0,
   plan:null,
   pendingPlan:null,
   coupon:null,
@@ -4774,6 +4777,8 @@ function showTab(tab,opts){
   if(tab==="adm")loadAdmin();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
+  /* entrou nos Alertas: a bolinha de não lidos some na hora */
+  if(tab==="alertas")markAlertsRead();
   if(tab==="configuracoes"){renderConfigView();renderConfig()}
   if(tab==="ajuda"){renderHelpView();renderHelp()}
   /* contrato/pagamento abertos direto pelo endereço: caixa do cupom
@@ -7732,6 +7737,31 @@ function normalizeVehicle(v){
   v.monitoring=!(paidOffOf(v)&&!renajudActiveOf(v));
   return v;
 }
+/* Bolinha vermelha de não lidos sobre o ícone Alertas do menu
+   inferior: o número vem do dashboard (unreadAlerts, teto "9+");
+   entrar na aba Alertas zera na hora e avisa o back
+   (alerts-mark-read) para não voltar no próximo carregamento. */
+function renderAlertsBadge(){
+  var badge=document.getElementById("alerts-badge");
+  if(!badge)return;
+  var n=Math.max(0,Math.floor(Number(state.unreadAlerts)||0));
+  badge.hidden=n===0;
+  badge.textContent=n>9?"9+":String(n);
+  var btn=badge.closest("button");
+  if(btn){
+    if(n>0)btn.setAttribute("aria-label","Alertas, "+n+(n===1?" alerta não lido":" alertas não lidos"));
+    else btn.removeAttribute("aria-label");
+  }
+}
+function markAlertsRead(){
+  if(!state.unreadAlerts)return;
+  state.unreadAlerts=0;
+  renderAlertsBadge();
+  /* a memória curta guarda a última resposta do dashboard: zera lá
+     também para ela não ressuscitar a bolinha */
+  if(dashCache.data)dashCache.data.unreadAlerts=0;
+  if(BACKEND_READY&&state.logged)invokeFn("alerts-mark-read",null).catch(function(){});
+}
 function applyDashboard(data){
   dashCache.data=data;dashCache.at=Date.now();dashCache.failed=false;
   endDashboardSkeleton();
@@ -7743,6 +7773,10 @@ function applyDashboard(data){
   renderCouponTag();
   state.payments=data.payments||[];
   state.updates=data.updates||[];
+  state.unreadAlerts=Math.max(0,Math.floor(Number(data.unreadAlerts)||0));
+  renderAlertsBadge();
+  /* já está vendo os Alertas quando o número chega: conta como lido */
+  if(currentView==="app"&&currentTab==="alertas")markAlertsRead();
   state.vehicles=(data.vehicles||[]).map(normalizeVehicle);
   var planId=(data.subscription&&(data.subscription.plan||data.subscription.plan_id))||(state.profile&&state.profile.plan);
   state.plan=PLANS[planId]||null;
@@ -7980,7 +8014,7 @@ function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
   state.adminUsers=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;
   updateBannedScreen();
-  state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;
+  state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;state.unreadAlerts=0;renderAlertsBadge();
   if(typeof clearCouponDraft==="function")clearCouponDraft();
   renderCouponTag();
   profileLoaded=false;
