@@ -818,11 +818,29 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .chip-plate .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14.5px;letter-spacing:.08em}
 .plate-filter-wrap{margin:0 0 12px}
 .plate-filter-label{display:block;font-size:14.5px;font-weight:900;color:var(--brand-ink);margin-bottom:8px}
-.plate-filter{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.plate-filter::-webkit-scrollbar{display:none}
-.plate-filter button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:11px 19px;font-weight:900;font-size:15px;color:var(--muted);min-height:48px;white-space:nowrap}
-.plate-filter button .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:.07em}
-.plate-filter button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.7)}
+/* Filtro de placas: "Todas" + botão "Placas ▾" que abre um submenu
+   embaixo com os veículos (emoji de tipo + modelo curto + placa),
+   na ordem de urgência do carrossel do Painel. Nada de fileira
+   rolando de lado. */
+.plate-filter{position:relative;display:flex;flex-wrap:wrap;gap:9px;padding:2px 0 6px}
+.plate-filter>button,.plate-menu-toggle{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:11px 19px;font-weight:900;font-size:15px;color:var(--muted);min-height:48px;white-space:nowrap;cursor:pointer}
+.plate-filter .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:.07em}
+.plate-filter>button[aria-pressed="true"],.plate-menu-toggle[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.7)}
+.plate-menu-toggle .plate-menu-caret{display:inline-block;margin-left:7px;font-size:12px;transition:transform .18s ease}
+.plate-menu-toggle[aria-expanded="true"] .plate-menu-caret{transform:rotate(180deg)}
+.plate-menu{position:absolute;left:0;top:calc(100% + 2px);z-index:60;width:min(350px,100%);max-height:min(62vh,440px);overflow-y:auto;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 26px 52px -20px rgba(7,29,64,.45);padding:8px;animation:plateMenuIn .16s ease}
+.plate-menu[hidden]{display:none}
+@keyframes plateMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.plate-menu{animation:none}.plate-menu-toggle .plate-menu-caret{transition:none}}
+.plate-menu-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:12px;padding:12px 13px;font-weight:800;font-size:15px;color:var(--ink);text-align:left;min-height:52px;cursor:pointer}
+.plate-menu-item:hover,.plate-menu-item:focus-visible{background:var(--blue-bg)}
+.plate-menu-item[aria-checked="true"]{background:var(--blue-bg);color:var(--brand-ink)}
+.plate-menu-item .veh-type-emoji{margin-right:0}
+.plate-menu-item .plate-menu-model{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plate-menu-item .plate-num{color:var(--muted);font-size:14px}
+.plate-menu-item[aria-checked="true"] .plate-num{color:var(--brand-ink)}
+.plate-menu-item .plate-menu-check{flex:none;width:20px;text-align:center;font-weight:900;color:var(--brand-ink)}
+.plate-menu-empty{margin:0;padding:12px 13px;color:var(--muted);font-size:14.5px;line-height:1.5}
 .filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
 .filter-row button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:900;font-size:14px;color:var(--muted)}
 .filter-row button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -1739,7 +1757,8 @@ img,svg{max-width:100%}
   .timeline .veh-row{gap:8px;margin-top:11px}
   .chip-plate{font-size:14px;padding:7px 14px}
   .chip-plate .plate-num{font-size:15px}
-  .plate-filter button{min-height:52px;padding:12px 20px;font-size:15.5px}
+  .plate-filter>button,.plate-menu-toggle{min-height:52px;padding:12px 20px;font-size:15.5px}
+  .plate-menu-item{min-height:54px;font-size:15.5px}
   .pref-row{gap:14px;padding:18px 0}
   .pref-row b{font-size:16.5px}
   .pref-row span{font-size:15px}
@@ -3001,7 +3020,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
         <div class="plate-filter-wrap">
           <span class="plate-filter-label" id="history-plate-filter-label">Filtrar pela placa</span>
-          <div class="plate-filter" id="history-plate-filter" role="group" aria-labelledby="history-plate-filter-label"><button data-plate-filter="all" data-plate-scope="history" aria-pressed="true" type="button">Todas</button></div>
+          <div class="plate-filter" id="history-plate-filter" role="group" aria-labelledby="history-plate-filter-label"><button data-plate-filter="all" data-plate-scope="history" aria-pressed="true" type="button">Todas</button><button class="plate-menu-toggle" data-plate-menu-toggle="history" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" aria-label="Escolher uma placa para filtrar" type="button">🔎 Placas<span class="plate-menu-caret" aria-hidden="true">▾</span></button></div>
         </div>
         <div class="card">
           <ol class="timeline" id="history-list"></ol>
@@ -4348,7 +4367,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1936";
+const APP_VERSION = "2026-12-18-2023";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10244,33 +10263,60 @@ document.getElementById("btn-invoices").addEventListener("click",openInvoices);
 document.getElementById("btn-cancel-plan").addEventListener("click",openCancel);
 
 /* ---------- alertas: filtro por placa, filtro de tipo e preferências ---------- */
+/* Filtro de placas: botão "Todas" + botão "Placas ▾" ao lado; tocar em
+   "Placas" abre um submenu logo embaixo com os veículos da carteira
+   (emoji de tipo + modelo curto + placa), na mesma ordem de urgência
+   do carrossel do Painel. Selecionar fecha o menu e o botão passa a
+   mostrar o veículo escolhido (emoji + placa); "Todas" limpa o filtro
+   e o botão volta a ser "🔎 Placas". Tocar fora (ou Esc) fecha. */
 var plateFilter={painel:"all",history:"all"};
+var plateMenuOpen={painel:false,history:false};
 var historyKind="all";
-function plateFilterLabel(v){
-  var num='<span class="plate-num">'+esc(v.plate)+"</span>";
-  return vehicleTypeEmojiHTML(v)+(v.nickname?esc(v.nickname)+" · "+num:"Placa "+num);
+/* Modelo curto para identificar de relance: primeiras palavras do
+   modelo, sem ano nem versão longa ("Chevrolet Onix LT 1.0 2022/2022"
+   vira "Chevrolet Onix LT"; "Hyundai Santa Fe/GLS 3.3…" vira
+   "Hyundai Santa Fe"). Sem modelo, vale o apelido. */
+function plateMenuModel(v){
+  var raw=String(v.model||"").replace(/\s+\d{4}(\/\d{4})?\s*$/,"").trim();
+  if(!raw)return String(v.nickname||"Veículo");
+  var words=raw.split(/\s+/).map(function(w){return w.split("/")[0]}).filter(Boolean);
+  return words.slice(0,words.length>2&&words[1].length<=5?3:2).join(" ");
 }
 function renderPlateFilters(){
   ["painel","history"].forEach(function(scope){
     var box=document.getElementById(scope==="painel"?"painel-plate-filter":"history-plate-filter");
     if(!box)return;
-    var cars=state.vehicles.filter(function(v){return v.plate&&v.plate!=="—"});
-    if(scope==="history"){
-      /* Alertas: placas com atualização primeiro; sem nenhuma, por último.
-         Dentro de cada grupo, a ordem atual fica como está. */
-      var comAtualizacao={};
-      (state.updates||[]).forEach(function(u){if(u.plate)comAtualizacao[plateKey(u.plate)]=true});
-      cars=cars.filter(function(v){return comAtualizacao[plateKey(v.plate)]})
-        .concat(cars.filter(function(v){return !comAtualizacao[plateKey(v.plate)]}));
-    }
+    /* mesma sequência de urgência do carrossel do Painel */
+    var cars=painelCarouselVehicles().filter(function(v){return v.plate&&v.plate!=="—"});
     if(plateFilter[scope]!=="all"&&!cars.some(function(v){return v.plate===plateFilter[scope]}))plateFilter[scope]="all";
-    box.innerHTML='<button data-plate-filter="all" data-plate-scope="'+scope+'" aria-pressed="'+(plateFilter[scope]==="all")+'" type="button">Todas</button>'+
-      cars.map(function(v){
-        return '<button data-plate-filter="'+esc(v.plate)+'" data-plate-scope="'+scope+'" aria-pressed="'+(plateFilter[scope]===v.plate)+'" type="button">'+plateFilterLabel(v)+"</button>";
-      }).join("");
+    var sel=cars.filter(function(v){return v.plate===plateFilter[scope]})[0]||null;
+    var open=!!plateMenuOpen[scope];
+    var toggleLabel=sel
+      ?vehicleTypeEmojiHTML(sel)+'<span class="plate-num">'+esc(sel.plate)+"</span>"
+      :"🔎 Placas";
+    box.innerHTML=
+      '<button data-plate-filter="all" data-plate-scope="'+scope+'" aria-pressed="'+(plateFilter[scope]==="all")+'" type="button">Todas</button>'+
+      '<button class="plate-menu-toggle" data-plate-menu-toggle="'+scope+'" aria-haspopup="menu" aria-expanded="'+open+'" aria-pressed="'+!!sel+'" aria-label="'+(sel?"Placa selecionada: "+esc(sel.plate)+". Trocar de placa":"Escolher uma placa para filtrar")+'" type="button">'+toggleLabel+'<span class="plate-menu-caret" aria-hidden="true">▾</span></button>'+
+      '<div class="plate-menu" role="menu" aria-label="Escolher placa"'+(open?"":" hidden")+">"+
+        (cars.length?cars.map(function(v){
+          var checked=plateFilter[scope]===v.plate;
+          return '<button class="plate-menu-item" role="menuitemradio" aria-checked="'+checked+'" data-plate-filter="'+esc(v.plate)+'" data-plate-scope="'+scope+'" type="button">'+
+            vehicleTypeEmojiHTML(v)+
+            '<span class="plate-menu-model">'+esc(plateMenuModel(v))+"</span>"+
+            '<span class="plate-num">'+esc(v.plate)+"</span>"+
+            '<span class="plate-menu-check" aria-hidden="true">'+(checked?"✓":"")+"</span></button>";
+        }).join("")
+        :'<p class="plate-menu-empty">Nenhum veículo na carteira ainda.</p>')+
+      "</div>";
   });
   applyPainelPlateFilter();
   applyHistoryFilters();
+}
+function closePlateMenus(){
+  if(!plateMenuOpen.painel&&!plateMenuOpen.history)return;
+  plateMenuOpen.painel=false;plateMenuOpen.history=false;
+  document.querySelectorAll(".plate-menu").forEach(function(m){m.hidden=true});
+  document.querySelectorAll("[data-plate-menu-toggle]").forEach(function(b){b.setAttribute("aria-expanded","false")});
 }
 function applyPainelPlateFilter(){
   if(dashSkeletonOn())return;
@@ -10306,10 +10352,31 @@ function applyHistoryFilters(){
   }
 }
 document.addEventListener("click",function(e){
+  var toggle=e.target.closest("[data-plate-menu-toggle]");
+  if(toggle){
+    var scope=toggle.dataset.plateMenuToggle;
+    var willOpen=!plateMenuOpen[scope];
+    closePlateMenus();
+    if(willOpen){
+      plateMenuOpen[scope]=true;
+      var menu=toggle.parentElement.querySelector(".plate-menu");
+      if(menu)menu.hidden=false;
+      toggle.setAttribute("aria-expanded","true");
+    }
+    return;
+  }
   var pf=e.target.closest("[data-plate-filter]");
-  if(!pf)return;
-  plateFilter[pf.dataset.plateScope]=pf.dataset.plateFilter;
-  renderPlateFilters();
+  if(pf){
+    plateFilter[pf.dataset.plateScope]=pf.dataset.plateFilter;
+    plateMenuOpen[pf.dataset.plateScope]=false;
+    renderPlateFilters();
+    return;
+  }
+  /* tocar fora do filtro fecha o submenu */
+  if(!e.target.closest(".plate-filter"))closePlateMenus();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closePlateMenus();
 });
 /* X da mensagem da equipe no Painel: o cartão some na hora (e a próxima
    mensagem, se houver, aparece) e o back marca como tirada
