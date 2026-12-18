@@ -1972,6 +1972,10 @@ img,svg{max-width:100%}
 .sup-chip.whats:hover{background:#0e7c3e;color:#fff}
 .sup-chip.ghost{border-color:var(--line);color:var(--muted)}
 .sup-chip.ghost:hover{background:var(--grey-bg);color:var(--ink)}
+/* sugestões da Maria depois da resposta: chips menores, tocáveis,
+   somem quando uma nova pergunta é enviada */
+.sup-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding-left:38px;animation:supMsg .3s ease}
+.sup-chip.sup-suggest{padding:8px 13px;min-height:40px;font-size:13.5px;border-width:1.5px;background:var(--blue-bg)}
 .sup-actions{display:flex;flex-direction:column;gap:8px;padding-left:38px;animation:supMsg .3s ease}
 .sup-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:900;font-size:15px;line-height:1.3;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 20px -12px rgba(245,179,1,.95)}
 .sup-action.whats{background:#0e7c3e;color:#fff;box-shadow:0 10px 20px -12px rgba(14,124,62,.8)}
@@ -1993,7 +1997,7 @@ img,svg{max-width:100%}
   .support-panel{right:10px;left:10px;width:auto;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:min(620px,calc(100dvh - 196px))}
 }
 @media(prefers-reduced-motion:reduce){
-  .support-fab.appear,.support-panel,.sup-row,.sup-chips,.sup-actions,.sup-resolve,.sup-typing i,.sup-caret{animation:none}
+  .support-fab.appear,.support-panel,.sup-row,.sup-chips,.sup-suggestions,.sup-actions,.sup-resolve,.sup-typing i,.sup-caret{animation:none}
   .support-messages{scroll-behavior:auto}
   .support-fab{transition:none}
 }
@@ -4049,7 +4053,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0147";
+const APP_VERSION = "2026-12-18-0203";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4454,6 +4458,22 @@ function renderHelp(){
    quando a conversa é fechada/reaberta ou quando uma pergunta é
    resolvida. (A página Ajuda, #/ajuda/whatsapp, não muda.) */
 var supportStarted=false,supportBusy=false,supUnknownStreak=0,supLastTypedQuestion="";
+/* Histórico da conversa atual, para a Maria entender o contexto
+   ("e se eu trocar de carro?" depois de falar do carro dela).
+   Vai para a função support-ai junto da pergunta, só as últimas
+   6 trocas; fica só nesta conversa, nada é salvo. */
+var supHistory=[];
+function supRemember(de,texto){
+  var t=String(texto||"").replace(/\s+/g," ").trim().slice(0,700);
+  if(!t)return;
+  supHistory.push({de:de,texto:t});
+  if(supHistory.length>12)supHistory=supHistory.slice(-12);
+}
+function supPlainText(html){
+  var d=document.createElement("div");
+  d.innerHTML=String(html||"").replace(/<br\s*\/?>/gi,"\n");
+  return d.textContent||"";
+}
 function supportFirstName(){
   var raw=(state.profile&&state.profile.full_name)||state.userName||"";
   var name=String(raw).replace(/\s*\(demonstração\)\s*/i,"").trim().split(/\s+/)[0]||"";
@@ -4576,6 +4596,11 @@ var SUPPORT_INTENTS=[
    answer:function(){return{
     html:"Tem a <b>consulta única veicular</b> 🔍<br><br>Por <b>R$ 29,89</b>, uma única vez, a gente varre pelo CPF do titular e te mostra <b>em que etapa está a procura</b> daquele carro. Com a placa, dá pra somar a situação completa do veículo por +R$ 59,89.<br><br>Só lembra: ela mostra a foto de hoje — <b>não vigia o amanhã</b>. Pra ser avisado se a procura andar, é o plano mensal. 🛡️",
     actions:[{label:"🔍 Consultar agora — R$ 29,89",go:"consulta"},{label:"Ver os planos mensais",go:"plano"}]}}},
+  {id:"reembolso",
+   keys:["reembolso","reembolsar","estorno","estornar","dinheiro de volta","devolver meu dinheiro","devolve meu dinheiro","quero meu dinheiro","relatorio veio errado","relatorio errado","relatorio vazio","veio vazio","dados errados","dados trocados","erro na capivara","capivara com erro","capivara errada"],
+   answer:function(){return{
+    html:"Entendi, vamos cuidar disso 💙<br><br>Funciona assim, sem enrolação:<br><br>📅 <b>Plano mensal:</b> a mensalidade já paga não tem reembolso, porque a vigilância fica ativa o período todo — mas você pode cancelar a renovação e usar até o fim do período pago.<br><br>🔍 <b>Consulta única:</b> depois que o relatório é entregue, não tem reembolso, porque a consulta é feita na hora.<br><br>🦫 <b>Capivara com erro do sistema</b> (relatório vazio, dados trocados, falha ao gerar): aí sim tem reembolso! É só abrir um <b>chamado com o print do erro</b> 📸 — nossa equipe analisa e, confirmando o erro, devolve o valor no mesmo Pix. Sem o print, a gente não consegue analisar, tá?",
+    actions:[{label:"📸 Abrir chamado com o print do erro",go:"reembolso"}]}}},
   {id:"pagamento",label:"💳 Problema com pagamento",
    keys:["pagamento","pagamneto","pix nao caiu","pix","nao liberou","paguei","cobranca","cartao recusou","cartao","boleto","quanto custa","preco","valor","mensalidade","debito","cobrou","cobraram","forma de pagamento","trocar forma","nao debitou","recusou","vencimento","fatura"],
    answer:function(){return{
@@ -4641,13 +4666,45 @@ var SUP_AVATAR='<span class="sup-avatar" aria-hidden="true"><svg width="16" heig
 function supBot(html){
   var row=supEl('<div class="sup-row bot">'+SUP_AVATAR+'<div class="sup-bubble">'+html+"</div></div>");
   document.getElementById("support-messages").appendChild(row);
+  supRemember("maria",supPlainText(html));
   supScroll();
   return row;
 }
-function supUser(text){
+function supClearSuggestions(){
+  document.querySelectorAll(".sup-suggestions").forEach(function(el){el.remove()});
+}
+function supUser(text,record){
+  /* pergunta nova na tela: as sugestões da resposta anterior somem */
+  supClearSuggestions();
   var row=supEl('<div class="sup-row user"><div class="sup-bubble"></div></div>');
   row.querySelector(".sup-bubble").textContent=text;
   document.getElementById("support-messages").appendChild(row);
+  if(record!==false)supRemember("cliente",text);
+  supScroll();
+}
+/* Sugestões que a Maria devolve junto da resposta (até 3 perguntas
+   curtas): chips menores logo abaixo da resposta. Tocar envia a
+   pergunta como se a pessoa tivesse escrito. */
+function supSuggestions(list){
+  if(!Array.isArray(list))return;
+  var seen={},items=[];
+  list.forEach(function(s){
+    var t=String(s||"").replace(/\s+/g," ").trim().slice(0,90);
+    if(t&&!seen[t]){seen[t]=1;items.push(t)}
+  });
+  items=items.slice(0,3);
+  if(!items.length)return;
+  supClearSuggestions();
+  var box=supEl('<div class="sup-suggestions" aria-label="Sugestões de pergunta"></div>');
+  items.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="sup-chip sup-suggest";
+    b.textContent=t;
+    b.dataset.supSuggest=t;
+    box.appendChild(b);
+  });
+  document.getElementById("support-messages").appendChild(box);
   supScroll();
 }
 function supChips(){
@@ -4715,12 +4772,14 @@ function supTypewrite(text,done){
   supScroll();
   function finish(){
     bubble.innerHTML=esc(raw).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+    supRemember("maria",plain);
     supScroll();
     done();
   }
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced||!plain){finish();return}
-  var tokens=plain.length<=170?plain.split(""):(plain.match(/\S+\s*/g)||[plain]);
+  /* Array.from não parte emoji ao meio durante a digitação */
+  var tokens=plain.length<=170?Array.from(plain):(plain.match(/\S+\s*/g)||[plain]);
   var total=Math.min(3000,Math.max(800,plain.length*14));
   var step=Math.max(10,Math.round(total/tokens.length));
   var i=0,shown="";
@@ -4745,7 +4804,8 @@ function supAnswer(flowKey){
   });
 }
 function supGreeting(){
-  supBot("Oi! Eu sou a Maria, a IA do Alerta Total. Como posso ajudar?");
+  var nome=supportFirstName();
+  supBot("Oi"+(nome?", <b>"+esc(nome)+"</b>":"")+"! 👋 Eu sou a <b>Maria</b>, a IA do Alerta Total 🤖🛡️<br><br>Me conta: o que você precisa? Pode tocar numa opção aqui embaixo ou escrever do seu jeito mesmo, sem cerimônia 👇");
   supChips();
 }
 /* humano só entra depois de várias tentativas sem resolver:
@@ -4754,7 +4814,7 @@ function supGreeting(){
    mostrando a opção. Ele zera ao fechar/reabrir a conversa ou
    quando uma pergunta é resolvida. */
 function supOfferHuman(){
-  supBot("Parece que não consegui resolver por aqui 😅<br><br>Quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬");
+  supBot("Poxa, tentei de todo jeito e não consegui resolver por aqui 😅🙏<br><br>Quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬");
   supActions([{label:"💬 Falar com um humano no WhatsApp",go:"whatsapp",whats:true}]);
   supChips();
 }
@@ -4769,8 +4829,8 @@ function supUnresolved(){
     return;
   }
   supBot(supUnknownStreak===1
-    ?"Desculpa, essa eu não consegui resolver 😅<br><br>Tenta escrever de outro jeito — ou toca numa dessas opções que eu te ajudo:"
-    :"Desculpa de novo 😅 Ainda não consegui resolver essa.<br><br>Me escreve com outras palavras, do seu jeito mesmo — ou toca numa dessas opções:");
+    ?"Hmm, essa eu não consegui resolver 😅🙏<br><br>Me conta de outro jeito, com suas palavras mesmo — ou toca numa dessas opções que eu te ajudo rapidinho 👇"
+    :"Desculpa de novo 😅 Ainda não peguei essa.<br><br>Me escreve com outras palavras, do seu jeito mesmo — ou toca numa dessas opções 👇");
   supChips();
 }
 function supUnknown(text){
@@ -4797,6 +4857,7 @@ function supGo(go){
   closeSupport(false);
   if(go==="plano"){openPlano();return}
   if(go==="whatsapp"){openHelpSection("whatsapp");return}
+  if(go==="reembolso"){openHelpSection("reembolso");return}
   if(go==="senha"){openConfigSection("senha");return}
   if(go==="consulta"){showView("consulta");return}
   if(go==="capivara")selectedCapivaraId=null;
@@ -4857,6 +4918,8 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeSupport(true);
 });
 document.getElementById("support-messages").addEventListener("click",function(e){
+  var s=e.target.closest("[data-sup-suggest]");
+  if(s){supSendQuestion(s.dataset.supSuggest);return}
   var f=e.target.closest("[data-sup-flow]");
   if(f){supAnswer(f.dataset.supFlow);return}
   var g=e.target.closest("[data-sup-go]");
@@ -4872,9 +4935,9 @@ document.getElementById("support-messages").addEventListener("click",function(e)
     if(r.dataset.supResolve==="sim"){
       supUnknownStreak=0;
       supLastTypedQuestion="";
-      supUser("Resolveu ✅");
+      supUser("Resolveu ✅",false);
       supTyping(function(){
-        supBot("Que bom! 🎉 A vigilância segue de olho no seu carro — qualquer novidade, o alerta chega no seu WhatsApp. Precisando, é só tocar no Suporte. 🛡️");
+        supBot("Que bom, fico feliz! 🎉💙 A vigilância segue de olho no seu carro — qualquer novidade, o alerta chega no seu WhatsApp. Precisando de mim, é só tocar no Suporte. 🛡️");
         var box=supEl('<div class="sup-chips"><button class="sup-chip ghost" data-sup-options type="button">↩️ Voltar às opções</button></div>');
         document.getElementById("support-messages").appendChild(box);
         supScroll();
@@ -4887,7 +4950,7 @@ document.getElementById("support-messages").addEventListener("click",function(e)
          clicado sai da tela pra não contar o mesmo clique 3x. */
       var resolveBox=r.closest(".sup-resolve");
       if(resolveBox)resolveBox.remove();
-      supUser("Ainda preciso de ajuda");
+      supUser("Ainda preciso de ajuda",false);
       supTyping(function(){supUnresolved()});
     }
   }
@@ -4934,7 +4997,7 @@ function supLocalOnly(text){
    gentileza e oferece o WhatsApp (a pessoa já fez dezenas de
    perguntas no dia — reformular não adianta); erro de rede, cai
    para a palavra-chave local. */
-function supAskAI(text){
+function supAskAI(text,historico){
   supportBusy=true;
   supSetTyping(true);
   var row=supTypingRow();
@@ -4951,13 +5014,13 @@ function supAskAI(text){
     settle(function(){done();supKeywordAnswer(text)});
   }
   if(!BACKEND_READY||!sb||!state.logged){fallback();return}
-  invokeFn("support-ai",{pergunta:text}).then(function(data){
+  invokeFn("support-ai",{pergunta:text,historico:(historico||[]).slice(-6)}).then(function(data){
     if(!data||data.ok!==true)throw new Error("support-ai");
     if(data.limite){
       settle(function(){
         done();
         supLastTypedQuestion="";
-        supBot("Por hoje eu cheguei ao meu limite de respostas automáticas 😅<br><br>Mas você não fica sem ajuda: quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬");
+        supBot("Ufa, por hoje eu cheguei ao meu limite de respostas 😅🙏<br><br>Mas você não fica sem ajuda, não: quer falar com um <b>humano da nossa equipe no WhatsApp</b>? A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar. 💬");
         supActions([{label:"💬 Falar com um humano no WhatsApp",go:"whatsapp",whats:true}]);
         supChips();
       });
@@ -4968,6 +5031,8 @@ function supAskAI(text){
         supUnknownStreak=0;
         supTypewrite(data.resposta,function(){
           done();
+          /* sugestões logo abaixo da resposta, depois o "resolveu?" */
+          supSuggestions(data.sugestoes);
           supResolve();
         });
       });
@@ -4982,19 +5047,30 @@ function supAskAI(text){
     });
   }).catch(fallback);
 }
-document.getElementById("support-form").addEventListener("submit",function(e){
-  e.preventDefault();
-  var input=document.getElementById("support-input");
-  var text=input.value.trim();
+/* Envia uma pergunta da pessoa — digitada ou tocada numa sugestão
+   da Maria, o caminho é o mesmo: balão do cliente, pontinhos de
+   digitando e a resposta surgindo. O histórico enviado é o de
+   ANTES desta pergunta (as últimas trocas), pra ela entender o
+   contexto sem receber a pergunta duplicada. */
+function supSendQuestion(text){
+  text=String(text||"").trim();
   if(!text||supportBusy)return;
-  input.value="";
+  var historico=supHistory.slice(-6);
   supLastTypedQuestion=text;
   supUser(text);
   if(supLocalOnly(text)){
     supTyping(function(){supKeywordAnswer(text)});
     return;
   }
-  supAskAI(text);
+  supAskAI(text,historico);
+}
+document.getElementById("support-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=document.getElementById("support-input");
+  var text=input.value.trim();
+  if(!text||supportBusy)return;
+  input.value="";
+  supSendQuestion(text);
 });
 function showTab(tab,opts){
   opts=opts||{};
