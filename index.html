@@ -4058,7 +4058,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0932";
+const APP_VERSION = "2026-12-18-0939";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4558,6 +4558,11 @@ var SUPPORT_INTENTS=[
    answer:function(){return{
     html:"A <b>Capivara</b> é a ficha do carro, <b>só pela placa</b> 🦫<br><br>Funciona assim:<br>1️⃣ Digita a <b>placa</b><br>2️⃣ Escolhe o tamanho — <b>Básica</b> R$ 14,90, <b>Completa</b> R$ 29,90 ou <b>Total</b> R$ 59,90<br>3️⃣ Paga no <b>Pix</b>, sem sair do app<br>4️⃣ O <b>relatório sai na tela</b>, com <b>PDF para baixar</b>, e fica guardado em “Minhas capivaras”<br><br>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa de forma <b>legalizada das bases oficiais do Detran e dos órgãos de trânsito — 100% oficiais</b>.",
     actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
+  {id:"negociar",
+   keys:["negociar","negociacao","renegociar","renegociacao","quero quitar","quitar com o banco","quitar o financiamento","quitar a divida","quitar minha divida","acordo com o banco","fazer acordo","quero um acordo","divida com o banco","parcelar a divida","facilita"],
+   answer:function(){return{
+    html:"Isso quem resolve pra você é a <b>Facilita</b> 🤝<br><br>Ela faz a <b>ponte para negociar a dívida e a quitação com o banco</b>: avalia o saldo e busca um acordo de quitação — de preferência <b>antes que o oficial localize o veículo</b>.<br><br>É só pedir aqui embaixo: você informa o carro e o melhor WhatsApp, e a <b>Facilita chama você no WhatsApp</b> para cuidar da negociação. 📲",
+    actions:[{label:"Pedir negociação com a Facilita",go:"negociar"}]}}},
   {id:"quitado",label:"✅ Meu carro está quitado, e agora?",
    keys:["meu carro esta quitado","carro quitado","esta quitado","ta quitado","foi quitado","quitado","quitacao","quitei","baixou o gravame","gravame baixado","gravame baixou","liberar a vaga","liberar vaga","quitado e agora"],
    answer:function(){
@@ -4733,6 +4738,7 @@ function supSuggestions(list){
    coisa é ignorada e a conversa segue como antes. O botão some
    quando uma nova pergunta é enviada (ver supUser). */
 var SUP_AI_ROUTES={
+  "negociar":"negociar",
   "ajuda/reembolso":"reembolso",
   "carteira":"garagem",
   "alertas":"alertas",
@@ -4745,6 +4751,7 @@ var SUP_AI_ROUTES={
   "configuracoes":"configuracoes"
 };
 var SUP_AI_FALLBACK_LABEL={
+  negociar:"Pedir negociação com a Facilita",
   reembolso:"📸 Abrir Reembolso e erros",
   garagem:"🚗 Ir para a Carteira",
   alertas:"🔔 Ver meus alertas",
@@ -4921,6 +4928,7 @@ function supMatchFlow(text){
 }
 function supGo(go){
   closeSupport(false);
+  if(go==="negociar"){openNegotiation();return}
   if(go==="plano"){openPlano();return}
   if(go==="whatsapp"){openHelpSection("whatsapp");return}
   if(go==="reembolso"){openHelpSection("reembolso");return}
@@ -5040,8 +5048,18 @@ function supKeywordAnswer(text){
   }
   if(flow&&SUPPORT_FLOWS[flow]){
     var r=SUPPORT_FLOWS[flow].answer();
+    var actions=(r.actions||[]).slice();
+    /* Negociar/quitar com o banco é sempre com a Facilita: se a
+       resposta local tocar no assunto (ex.: mandado), o botão da
+       tela de negociação entra junto. Ficam de fora os fluxos de
+       carro já quitado/finalizado, onde negociar não faz sentido. */
+    if(flow!=="negociar"&&flow!=="quitado"&&flow!=="busca_finalizada_financiamento"
+      &&/negociar|negociacao|quitacao|facilita/.test(supNormalize(r.html))
+      &&!actions.some(function(a){return a.go==="negociar"})){
+      actions.push({label:"Pedir negociação com a Facilita",go:"negociar"});
+    }
     supBot(r.html);
-    supActions(r.actions);
+    supActions(actions);
     supResolve();
     return;
   }
