@@ -4083,7 +4083,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1027";
+const APP_VERSION = "2026-12-18-1050";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5519,32 +5519,47 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
 })();
 function openNegotiation(){
   var opts=state.vehicles.map(function(v){return '<option value="'+esc(v.id||"")+'">'+esc(v.model)+(v.plate&&v.plate!=="—"?" · "+esc(v.plate):"")+"</option>"}).join("");
+  /* Pedido nascido do relatório da consulta única: pré-preenche a placa
+     que já está no estado do relatório (visitante sem conta inclusive). */
+  var reportPlate="";
+  try{
+    var vs=state.report?reportVS(state.report):null;
+    reportPlate=plateKey((vs&&vs.plate)||(state.reportMeta&&state.reportMeta.plate)||(state.consultVehicle&&state.consultVehicle.plate)||(typeof consultPay!=="undefined"&&consultPay&&consultPay.plate)||"");
+  }catch(err){reportPlate=""}
+  if(!validPlate(reportPlate))reportPlate="";
   openModal('<h2 id="modal-title">Negociar a quitação com o banco</h2>'+
     '<p class="sub">Conte qual carro é e o melhor WhatsApp. A ponte com a Facilita chama você para avaliar o saldo e buscar acordo de quitação — antes que o oficial localize o veículo.</p>'+
     '<form id="form-negotiation" novalidate>'+
     '<div class="field"><label class="f" for="neg-car">Carro</label><select id="neg-car">'+opts+'<option value="">Outro carro (ainda não comprei)</option></select></div>'+
+    '<div class="field" id="neg-plate-field" hidden><label class="f" for="neg-plate">Placa do carro (opcional)</label><input id="neg-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(reportPlate)+'"></div>'+
     '<div class="field"><label class="f" for="neg-name">Seu nome</label><input id="neg-name" autocomplete="name" value="'+esc(state.userName==="Cliente"?"":state.userName)+'"></div>'+
     '<div class="field"><label class="f" for="neg-whats">Seu WhatsApp</label><input id="neg-whats" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc((state.profile&&state.profile.whatsapp)||"")+'"></div>'+
+    '<input name="website" id="neg-website" type="text" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'+
     '<p class="hint" id="neg-hint">A negociação depende de análise e acordo com o banco, sem garantia de resultado.</p>'+
     '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Pedir contato no WhatsApp</button></form>');
+  var carSel=document.getElementById("neg-car");
+  var plateField=document.getElementById("neg-plate-field");
+  var plateInput=document.getElementById("neg-plate");
+  function syncPlateField(){plateField.hidden=!!carSel.value}
+  carSel.addEventListener("change",syncPlateField);
+  syncPlateField();
+  plateInput.addEventListener("input",function(){plateInput.value=plateKey(plateInput.value)});
   document.getElementById("form-negotiation").addEventListener("submit",function(e){
     e.preventDefault();
     var name=document.getElementById("neg-name").value.trim();
     var whats=document.getElementById("neg-whats").value.replace(/\D/g,"");
     var vehicleId=document.getElementById("neg-car").value||null;
+    var plate=vehicleId?null:(plateKey(document.getElementById("neg-plate").value)||null);
+    var website=document.getElementById("neg-website").value;
     var hint=document.getElementById("neg-hint");
     if(name.split(/\s+/).length<2){hint.classList.add("error");hint.textContent="Informe seu nome completo.";return}
     if(whats.length<10){hint.classList.add("error");hint.textContent="Confira o WhatsApp: ele precisa do DDD + número.";return}
-    if(!state.logged){
-      closeModal();
-      if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
-      setAuthTab("cadastro");showView("login");
-      toast("Crie sua conta para a Facilita chamar você no WhatsApp.");
-      return;
-    }
+    if(plate&&!validPlate(plate)){hint.classList.add("error");hint.textContent="Confira a placa: use o formato ABC1D23 ou ABC1234, ou deixe o campo em branco.";return}
+    /* Sem conta o pedido vai direto: o back aceita o lead sem login e
+       decide (validação, duplicado e teto por WhatsApp). */
     var btn=e.target.querySelector('button[type="submit"]');
     btn.disabled=true;btn.textContent="Enviando…";
-    invokeFn("account",{action:"negotiation_lead",name:name,whatsapp:whats,vehicle_id:vehicleId}).then(function(){
+    invokeFn("account",{action:"negotiation_lead",name:name,whatsapp:whats,vehicle_id:vehicleId,plate:plate,website:website}).then(function(){
       closeModal();
       toast("Pedido registrado. A Facilita vai chamar você no WhatsApp para negociar a quitação.");
     }).catch(function(err){
