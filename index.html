@@ -1979,6 +1979,10 @@ img,svg{max-width:100%}
 .sup-chip.sup-suggest{padding:8px 13px;min-height:40px;font-size:13.5px;border-width:1.5px;background:var(--blue-bg)}
 .sup-actions{display:flex;flex-direction:column;gap:8px;padding-left:38px;animation:supMsg .3s ease}
 .sup-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:900;font-size:15px;line-height:1.3;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 20px -12px rgba(245,179,1,.95)}
+/* botão de ação que a Maria (IA) manda junto da resposta: mesmo
+   botão principal do app, um pouco mais alto para tocar fácil;
+   leva direto à tela que ela indicou no texto */
+.sup-ai-action .sup-action{min-height:52px;padding:14px 18px;font-size:15.5px;text-align:center}
 .sup-action.whats{background:#0e7c3e;color:#fff;box-shadow:0 10px 20px -12px rgba(14,124,62,.8)}
 .sup-action:active{transform:translateY(1px)}
 .sup-resolve{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-left:38px;animation:supMsg .3s ease}
@@ -4054,7 +4058,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0227";
+const APP_VERSION = "2026-12-18-0316";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4674,9 +4678,14 @@ function supBot(html){
 function supClearSuggestions(){
   document.querySelectorAll(".sup-suggestions").forEach(function(el){el.remove()});
 }
+function supClearAIAction(){
+  document.querySelectorAll(".sup-ai-action").forEach(function(el){el.remove()});
+}
 function supUser(text,record){
-  /* pergunta nova na tela: as sugestões da resposta anterior somem */
+  /* pergunta nova na tela: as sugestões e o botão de ação da
+     resposta anterior somem */
   supClearSuggestions();
+  supClearAIAction();
   var row=supEl('<div class="sup-row user"><div class="sup-bubble"></div></div>');
   row.querySelector(".sup-bubble").textContent=text;
   document.getElementById("support-messages").appendChild(row);
@@ -4705,6 +4714,56 @@ function supSuggestions(list){
     b.dataset.supSuggest=t;
     box.appendChild(b);
   });
+  document.getElementById("support-messages").appendChild(box);
+  supScroll();
+}
+/* Botão de ação da Maria: a função support-ai pode devolver
+   acao:{rotulo,rota} junto da resposta (ex.: ela explica o
+   reembolso e já manda o botão que leva a Ajuda > Reembolso e
+   erros). A rota recebida é traduzida para a navegação real do
+   app (supGo) — só rotas conhecidas viram botão; qualquer outra
+   coisa é ignorada e a conversa segue como antes. O botão some
+   quando uma nova pergunta é enviada (ver supUser). */
+var SUP_AI_ROUTES={
+  "ajuda/reembolso":"reembolso",
+  "carteira":"garagem",
+  "alertas":"alertas",
+  "painel":"painel",
+  "capivara":"capivara",
+  "consulta":"consulta",
+  "planos":"plano",
+  "radar":"radar",
+  "ajuda":"ajuda",
+  "configuracoes":"configuracoes"
+};
+var SUP_AI_FALLBACK_LABEL={
+  reembolso:"📸 Abrir Reembolso e erros",
+  garagem:"🚗 Ir para a Carteira",
+  alertas:"🔔 Ver meus alertas",
+  painel:"🏠 Ir para o Painel",
+  capivara:"🦫 Abrir a Capivara",
+  consulta:"🔍 Abrir a consulta única",
+  plano:"📋 Ver os planos",
+  radar:"📡 Abrir o Radar",
+  ajuda:"❓ Abrir a Ajuda",
+  configuracoes:"⚙️ Abrir Sua conta"
+};
+function supAIAction(acao){
+  if(!acao||typeof acao!=="object")return;
+  var rota=String(acao.rota||"").trim().toLowerCase()
+    .replace(/^#\/?/,"").replace(/^\/+/,"").replace(/\/+$/,"");
+  var go=SUP_AI_ROUTES[rota];
+  if(!go)return;
+  var rotulo=String(acao.rotulo||"").replace(/\s+/g," ").trim().slice(0,70)
+    ||SUP_AI_FALLBACK_LABEL[go]||"Ir para lá";
+  supClearAIAction();
+  var box=supEl('<div class="sup-actions sup-ai-action"></div>');
+  var b=document.createElement("button");
+  b.type="button";
+  b.className="sup-action";
+  b.dataset.supGo=go;
+  b.textContent=rotulo;
+  box.appendChild(b);
   document.getElementById("support-messages").appendChild(box);
   supScroll();
 }
@@ -5032,7 +5091,9 @@ function supAskAI(text,historico){
         supUnknownStreak=0;
         supTypewrite(data.resposta,function(){
           done();
-          /* sugestões logo abaixo da resposta, depois o "resolveu?" */
+          /* botão de ação (se a Maria mandou um) logo abaixo do
+             texto, antes dos chips de sugestão e do "resolveu?" */
+          supAIAction(data.acao);
           supSuggestions(data.sugestoes);
           supResolve();
         });
