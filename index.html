@@ -1562,6 +1562,31 @@ html[data-theme="dark"] .btn-danger{background:#c92a1e}
 .adm-banned-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.04em;background:#d92d20;color:#fff}
 html[data-theme="dark"] .adm-banned-seal{background:#c92a1e}
 .adm-admin-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.04em;background:var(--brand);color:var(--accent)}
+/* selos de cargo/acesso na lista de usuários + criar/editar usuário */
+.adm-seals{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.adm-role-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.02em;background:var(--grey-bg);color:var(--muted)}
+.adm-role-seal.owner{background:var(--accent);color:var(--accent-ink)}
+.adm-role-seal.admin{background:var(--brand);color:var(--accent)}
+.adm-role-seal.moderator{background:var(--renajud-bg);color:var(--renajud-ink)}
+.adm-granted-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.02em;background:var(--ok-bg);color:var(--ok-ink)}
+.adm-users-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.adm-users-note{flex:1;min-width:220px;margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+#btn-adm-create-user{flex:none;padding:14px 22px}
+.adm-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.adm-form-grid .wide{grid-column:1/-1}
+.adm-switch-row{display:flex;align-items:center;gap:14px;background:var(--card2);border:2px solid var(--line);border-radius:15px;padding:14px 16px;margin-bottom:16px}
+.adm-switch-row .ai-txt{flex:1;min-width:0}
+.adm-switch-row .ai-txt b{display:block;font-size:15.5px;line-height:1.35}
+.adm-switch-row .ai-txt span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.adm-switch-row .switch:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adm-pass-box{background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:15px;padding:15px 17px;margin-top:16px;color:var(--warn-ink);font-size:15px;line-height:1.55}
+.adm-pass-box b{color:var(--ink)}
+@media(max-width:560px){
+  .adm-form-grid{grid-template-columns:1fr}
+  #btn-adm-create-user{width:100%}
+  .adm-user-row{flex-wrap:wrap}
+  .adm-user-meta{width:100%;text-align:left;padding-left:53px;display:flex;gap:4px 16px;flex-wrap:wrap}
+}
 .adm-user-actions{display:grid;gap:11px;margin-top:18px}
 .adm-user-actions .btn{width:100%;padding:15px 18px}
 .adm-user-info{display:grid;gap:0;margin-top:4px}
@@ -2874,7 +2899,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
         <button class="adm-entry-card" data-tab="adm" data-admin-only data-adm-card type="button" hidden>
           <span class="adm-entry-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="#f5b301" stroke-width="2.3" stroke-linecap="round"/></svg></span>
-          <span class="adm-entry-txt"><b>Área ADM — saldos Vigilant e getByte</b><span>Veja os créditos disponíveis e registre recarga para nunca deixar faltar.</span></span>
+          <span class="adm-entry-txt"><b id="adm-entry-title">Área ADM — saldos Vigilant e getByte</b><span id="adm-entry-sub">Veja os créditos disponíveis e registre recarga para nunca deixar faltar.</span></span>
           <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
           <span class="adm-entry-arrow" aria-hidden="true">→</span>
         </button>
@@ -3120,7 +3145,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </button>
             <button class="acct-item" data-tab="adm" data-admin-only type="button" hidden>
               <span class="ai-ic" aria-hidden="true">🛡️</span>
-              <span class="ai-txt"><b>Painel ADM</b><span>Saldos Vigilant e getByte, clientes, pagamentos e varreduras</span></span>
+              <span class="ai-txt"><b>Painel ADM</b><span id="adm-acct-sub">Saldos Vigilant e getByte, clientes, pagamentos e varreduras</span></span>
               <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
@@ -3961,6 +3986,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div class="adm-panel" role="tabpanel" id="adm-panel-usuarios" aria-labelledby="adm-tabbtn-usuarios" data-adm-panel="usuarios" hidden>
           <div class="sec-title"><h2>Usuários</h2></div>
           <div class="card">
+            <div class="adm-users-head">
+              <p class="adm-users-note">Crie contas fora do plano para parceiro, funcionário ou futuro sócio — você decide o plano, as vagas de carros e até o cargo (moderador ou admin).</p>
+              <button class="btn btn-accent" id="btn-adm-create-user" type="button">➕ Criar usuário</button>
+            </div>
             <div class="adm-users-search">
               <input id="adm-users-q" type="search" placeholder="Buscar por nome ou e-mail…" autocomplete="off" aria-label="Buscar usuário por nome ou e-mail">
             </div>
@@ -4367,7 +4396,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-2039";
+const APP_VERSION = "2026-12-18-2053";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4485,6 +4514,46 @@ var adminCache={data:null,at:0,inflight:null,skeleton:false,prefetchTimer:null};
    Só o booleano true conta — nada de valor "truthy" solto. */
 function profileIsAdmin(profile){
   return !!(profile&&(profile.is_admin===true||profile.isAdmin===true));
+}
+/* Cargos da equipe (back: profiles.role + is_super_admin):
+   "user" | "moderator" | "admin". O dono (is_super_admin) é admin
+   protegido: ninguém edita, bloqueia ou exclui a conta dele.
+   Moderador só vê Usuários e Chamados no ADM — nada de APIs.
+   access_granted = conta fora do plano, com acesso liberado pelo ADM
+   (parceiro, funcionário, futuro sócio): vale como plano ativo. */
+function profileRole(profile){
+  if(!profile)return "user";
+  if(profile.is_super_admin===true)return "admin";
+  var role=String(profile.role||"").toLowerCase();
+  if(role==="admin"||role==="moderator"||role==="user")return role;
+  return profileIsAdmin(profile)?"admin":"user";
+}
+function profileIsModerator(profile){return profileRole(profile)==="moderator"}
+function profileIsStaff(profile){
+  var role=profileRole(profile);
+  return role==="admin"||role==="moderator";
+}
+function profileAccessGranted(profile){
+  return !!(profile&&profile.access_granted===true);
+}
+/* Plano ativo para usar o sistema: assinatura paga em dia OU equipe
+   (admin/moderador) OU acesso liberado pelo ADM. */
+function planActiveNow(){
+  if(profileIsStaff(state.profile)||profileAccessGranted(state.profile))return true;
+  var sub=state.subscription;
+  return !!(state.plan&&sub&&["active","past_due","suspended"].indexOf(sub.subscription_status||sub.status)>=0);
+}
+/* Vagas de carros da conta: a quantidade que o ADM definiu para esta
+   conta (profile.slots, quando o back manda) manda; sem ela, vale o
+   plano. Conta liberada/equipe sem plano e sem número definido não
+   trava aqui na tela — quem barra é o back. null = sem limite na tela. */
+function effectiveSlots(){
+  var prof=state.profile||{};
+  var raw=prof.slots!=null?prof.slots:(prof.vehicles_limit!=null?prof.vehicles_limit:prof.max_vehicles);
+  var n=Number(raw);
+  if(raw!=null&&raw!==""&&!isNaN(n)&&n>=0)return Math.floor(n);
+  if(state.plan)return state.plan.slots;
+  return null;
 }
 /* Carteira do administrador é ilimitada (só a dele): o limite de vagas
    do plano não se aplica e o back cria vaga nova a cada carro
@@ -4703,10 +4772,14 @@ function showView(name,opts){
    Administrador nunca é bloqueado: a carteira dele é ilimitada. */
 function addVehicleBlock(){
   if(unlimitedWallet())return null;
-  if(!state.plan||!state.subscription||state.subscription.status!=="active")
+  if(!planActiveNow())
     return "Assine um plano ativo para adicionar carros à carteira.";
-  if(state.vehicles.length>=state.plan.slots)
+  var slots=effectiveSlots();
+  if(slots!=null&&state.vehicles.length>=slots){
+    if(profileAccessGranted(state.profile)||profileIsStaff(state.profile))
+      return "Sua carteira está cheia: "+slots+(slots===1?" vaga":" vagas")+" em uso. Para vigiar mais carros, peça para aumentarem suas vagas.";
     return "Sua carteira está cheia no plano "+state.plan.name+". Escolha um plano maior para adicionar mais carros.";
+  }
   return null;
 }
 /* Sua conta e Ajuda: menu/lista primeiro, uma coisa por tela.
@@ -4947,7 +5020,14 @@ var SUPPORT_INTENTS=[
     if(unlimitedWallet())return{
     html:"Sua carteira de administrador é <b>ilimitada</b> 🛡️ — pode adicionar quantos carros quiser, sem limite de vagas do plano.",
     actions:[{label:"🚗 Adicionar carro agora",go:"adicionar"},{label:"Ver minha carteira",go:"garagem"}]};
-    var atual=state.plan?("Seu plano atual é o <b>"+esc(state.plan.name)+"</b>, com até <b>"+state.plan.slots+(state.plan.slots===1?" carro":" carros")+"</b> na carteira.<br><br>")
+    if(profileAccessGranted(state.profile)||profileIsModerator(state.profile)){
+      var vagas=effectiveSlots();
+      return{
+      html:"Sua conta tem <b>acesso liberado</b> 🎁 — fora do plano, sem mensalidade."+(vagas!=null?" Você pode vigiar até <b>"+vagas+(vagas===1?" carro":" carros")+"</b> na carteira.":"")+" Precisou de mais vagas, é só falar com a equipe.",
+      actions:[{label:"🚗 Adicionar carro agora",go:"adicionar"},{label:"Ver minha carteira",go:"garagem"}]};
+    }
+    var vagasAtual=effectiveSlots();
+    var atual=state.plan?("Seu plano atual é o <b>"+esc(state.plan.name)+"</b>, com até <b>"+vagasAtual+(vagasAtual===1?" carro":" carros")+"</b> na carteira.<br><br>")
       :(!BACKEND_READY?"Na demonstração, seu plano é o <b>Plus</b>, com até <b>5 carros</b> na carteira.<br><br>":"");
     return{
     html:atual+"Os planos são por tamanho de carteira 📋<br><br>• <b>Essencial</b> — 1 carro · R$ 69,86/mês<br>• <b>Plus</b> — até 5 carros · R$ 159,99/mês<br>• <b>Frota</b> — até 10 carros · R$ 249,99/mês<br><br>Acabaram suas vagas? Em <b>Meu plano</b> você troca para um plano maior.",
@@ -5494,8 +5574,8 @@ function showTab(tab,opts){
   if(!document.getElementById("tab-"+tab))tab="painel";
   if(tab==="configuracoes")configSection=CONFIG_SECTIONS[opts.configSection]?opts.configSection:null;
   if(tab==="ajuda")helpSection=HELP_SECTIONS[opts.helpSection]?opts.helpSection:null;
-  if(tab==="adm"&&BACKEND_READY&&profileLoaded&&!profileIsAdmin(state.profile)){
-    toast("Área ADM só para o administrador.");
+  if(tab==="adm"&&BACKEND_READY&&profileLoaded&&!profileIsStaff(state.profile)){
+    toast("Área ADM só para a equipe (admin e moderador).");
     tab="painel";
     opts={replace:true,instant:opts.instant};
   }
@@ -6397,6 +6477,9 @@ function currentPlan(){
   if(!state.logged||!state.plan)return null;
   var plan=PLANS[state.plan.id]||null;
   if(!plan)return null;
+  /* equipe e conta com acesso liberado: o plano definido pelo ADM
+     vale como vigente, mesmo sem assinatura paga */
+  if(profileIsStaff(state.profile)||profileAccessGranted(state.profile))return plan;
   var sub=state.subscription;
   if(sub){
     var st=sub.subscription_status||sub.status;
@@ -6419,6 +6502,8 @@ function currentPlan(){
    sem plano (visitante incluso) oferece os planos a partir do Essencial;
    Essencial oferece o Plus; Plus oferece o Frota; Frota não vê convite. */
 function nextPlanOffer(){
+  /* conta fora do plano (acesso liberado/equipe) não recebe convite de compra */
+  if(!profileIsAdmin(state.profile)&&(profileAccessGranted(state.profile)||profileIsModerator(state.profile)))return null;
   var cur=currentPlan();
   if(!cur)return{plan:PLANS.essencial,upgrade:false};
   if(cur.id==="essencial")return{plan:PLANS.plus,upgrade:true};
@@ -7265,25 +7350,41 @@ function pollCardSubscription(){
 function refreshPlanUI(){
   var p=state.plan,used=state.vehicles.length;
   var admin=unlimitedWallet(); /* carteira ilimitada: sem contagem de vagas */
+  var moderator=profileIsModerator(state.profile);
+  var granted=profileAccessGranted(state.profile);
   var sub=state.subscription||null;
   var subStatus=sub?(sub.subscription_status||sub.status):null;
-  var active=!!(p&&sub&&(subStatus==="active"||subStatus==="past_due"||subStatus==="suspended"));
+  var paidActive=!!(p&&sub&&(subStatus==="active"||subStatus==="past_due"||subStatus==="suspended"));
+  /* equipe e acesso liberado contam como plano ativo, sem cobrança */
+  var active=planActiveNow();
+  var grantedNoPaid=!admin&&(granted||moderator)&&!paidActive;
+  var slotsTotal=effectiveSlots();
+  if(slotsTotal==null&&p)slotsTotal=p.slots;
   var until=sub&&sub.current_period_end;
   /* cupom: não há cobrança — o fim do acesso grátis é rotulado como
      "Acesso grátis até", nunca "Próxima cobrança" */
   var couponSub=isCouponSubscription(sub);
-  var freeUntil=until||(couponSub&&state.coupon&&state.coupon.access_until)||null;
-  document.getElementById("plan-access-until").textContent=freeUntil?fmtDateBR(freeUntil):"—";
-  document.getElementById("plan-payment-method").textContent=subPaymentMethodLabel(sub);
-  document.getElementById("plan-next-charge-label").textContent=couponSub?"Acesso grátis até":"Próxima cobrança";
-  document.getElementById("plan-next-charge").textContent=couponSub
+  var freeUntil=until||(couponSub&&state.coupon&&state.coupon.access_until)||(state.profile&&state.profile.access_until)||null;
+  document.getElementById("plan-access-until").textContent=freeUntil?fmtDateBR(freeUntil):(grantedNoPaid?"Permanente":"—");
+  document.getElementById("plan-payment-method").textContent=grantedNoPaid?"Acesso liberado — sem cobrança":subPaymentMethodLabel(sub);
+  document.getElementById("plan-next-charge-label").textContent=grantedNoPaid?"Cobrança":(couponSub?"Acesso grátis até":"Próxima cobrança");
+  document.getElementById("plan-next-charge").textContent=grantedNoPaid
+    ?"Nenhuma — acesso liberado"
+    :(couponSub
     ?(freeUntil?fmtDateBR(freeUntil):"—")
-    :((sub&&until&&!sub.cancel_at_period_end&&subStatus!=="cancelled"&&subStatus!=="pending_authorization"&&!sub.needs_new_method)?fmtDateBR(until):"—");
+    :((sub&&until&&!sub.cancel_at_period_end&&subStatus!=="cancelled"&&subStatus!=="pending_authorization"&&!sub.needs_new_method)?fmtDateBR(until):"—"));
+  /* conta fora do plano não vê convite de compra nem cupom */
+  var appPlansEl=document.getElementById("app-plans");
+  if(appPlansEl)appPlansEl.hidden=grantedNoPaid;
+  var couponCardEl=document.getElementById("coupon-card");
+  if(couponCardEl)couponCardEl.hidden=grantedNoPaid;
   document.getElementById("btn-change-method").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
   document.getElementById("btn-cancel-plan").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
   var alertBox=document.getElementById("plan-sub-alert"),alertTitle=document.getElementById("plan-sub-alert-title"),alertText=document.getElementById("plan-sub-alert-text"),alertBtn=document.getElementById("btn-sub-alert-action");
   alertBox.hidden=true;alertBtn.hidden=true;
-  if(sub&&(subStatus==="cancelled"||sub.cancel_at_period_end)){
+  if(grantedNoPaid){
+    /* acesso liberado: nenhum aviso de cobrança/cancelamento */
+  }else if(sub&&(subStatus==="cancelled"||sub.cancel_at_period_end)){
     alertBox.className="sub-alert info";alertBox.hidden=false;
     alertTitle.textContent="Assinatura cancelada";
     alertText.textContent=(sub.cancel_at_period_end&&until)
@@ -7311,38 +7412,40 @@ function refreshPlanUI(){
     alertBtn.hidden=false;
   }
   if(!p){
-    document.getElementById("side-plan-name").textContent=admin?"Administrador":"Sem plano ativo";
-    document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":"Assine para ligar a vigilância";
-    document.getElementById("current-plan-title").textContent=admin?"Administrador":"Nenhum plano ativo";
-    document.getElementById("current-plan-desc").textContent=admin?"Veículos ilimitados (administrador): adicione quantos carros quiser à carteira, sem limite de vagas.":"Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.";
-    document.getElementById("usage-fill").parentNode.hidden=admin;
-    document.getElementById("usage-fill").style.width="0%";
-    document.getElementById("usage-text").textContent=admin?used+(used===1?" carro na carteira":" carros na carteira")+" · veículos ilimitados (administrador)":used+(used===1?" carro cadastrado":" carros cadastrados")+" · sem vigilância ativa";
-    document.getElementById("stat-vehicles").textContent=String(used);
-    document.getElementById("stat-vehicles-sub").textContent=admin?"Veículos ilimitados (administrador)":"Assine um plano para vigiar";
+    var free0=slotsTotal==null?null:slotsTotal-used;
+    document.getElementById("side-plan-name").textContent=admin?"Administrador":(moderator?"🔧 Moderador":(granted?"Acesso liberado":"Sem plano ativo"));
+    document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":(grantedNoPaid?(slotsTotal!=null?used+" de "+slotsTotal+(slotsTotal===1?" veículo monitorado":" veículos monitorados")+" · acesso liberado":"Acesso liberado — vigilância ligada"):"Assine para ligar a vigilância");
+    document.getElementById("current-plan-title").textContent=admin?"Administrador":(moderator?"🔧 Moderador — acesso da equipe":(granted?"🎁 Acesso liberado":"Nenhum plano ativo"));
+    document.getElementById("current-plan-desc").textContent=admin?"Veículos ilimitados (administrador): adicione quantos carros quiser à carteira, sem limite de vagas.":(grantedNoPaid?"Sua conta tem acesso liberado pela equipe Alerta Total, fora do plano e sem mensalidade"+(slotsTotal!=null?": vigilância automática de até "+slotsTotal+(slotsTotal===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail.":", com vigilância automática e alertas no WhatsApp e e-mail."):"Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.");
+    document.getElementById("usage-fill").parentNode.hidden=admin||slotsTotal==null;
+    document.getElementById("usage-fill").style.width=slotsTotal?Math.min(100,Math.round(used/slotsTotal*100))+"%":"0%";
+    document.getElementById("usage-text").textContent=admin?used+(used===1?" carro na carteira":" carros na carteira")+" · veículos ilimitados (administrador)":(grantedNoPaid?(slotsTotal!=null?used+" de "+slotsTotal+" vagas usadas · acesso liberado":used+(used===1?" carro na carteira":" carros na carteira")+" · acesso liberado"):used+(used===1?" carro cadastrado":" carros cadastrados")+" · sem vigilância ativa");
+    document.getElementById("stat-vehicles").textContent=grantedNoPaid&&slotsTotal!=null?used+" de "+slotsTotal:String(used);
+    document.getElementById("stat-vehicles-sub").textContent=admin?"Veículos ilimitados (administrador)":(grantedNoPaid?(free0==null?"Acesso liberado — vigilância ligada":free0>0?(free0+(free0===1?" vaga livre":" vagas livres")+" · acesso liberado"):"Carteira cheia · acesso liberado"):"Assine um plano para vigiar");
     var slot0=document.getElementById("slot-free");
     slot0.style.display="block";
-    document.getElementById("slot-title").textContent=admin?"Veículos ilimitados (administrador)":"Assine um plano para vigiar seus carros";
-    document.getElementById("slot-text").textContent=admin?"Sua carteira de administrador não tem limite: adicione quantos carros comprados quiser e todos entram na vigilância automática.":"Com o plano ativo, você cadastra os carros comprados e a vigilância dos sinais de localização começa na primeira verificação.";
-    document.getElementById("btn-slot-add").textContent=admin?"Adicionar carro comprado":"Ver planos";
+    document.getElementById("slot-title").textContent=admin?"Veículos ilimitados (administrador)":(grantedNoPaid?(free0!=null&&free0<=0?"Carteira cheia":"🎁 Acesso liberado — adicione seus carros"):"Assine um plano para vigiar seus carros");
+    document.getElementById("slot-text").textContent=admin?"Sua carteira de administrador não tem limite: adicione quantos carros comprados quiser e todos entram na vigilância automática.":(grantedNoPaid?(free0!=null&&free0<=0?"Suas vagas acabaram. Para vigiar mais carros, peça para a equipe aumentar suas vagas.":"Adicione os carros comprados à carteira e eles entram na vigilância automática, sem mensalidade."):"Com o plano ativo, você cadastra os carros comprados e a vigilância dos sinais de localização começa na primeira verificação.");
+    document.getElementById("btn-slot-add").textContent=(admin||grantedNoPaid)?"Adicionar carro comprado":"Ver planos";
     return;
   }
-  document.getElementById("side-plan-name").textContent=p.name+" · R$ "+p.price+"/mês";
-  document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":used+" de "+p.slots+(p.slots===1?" veículo monitorado":" veículos monitorados")+(active?"":" · acesso vencido");
-  document.getElementById("current-plan-title").textContent=p.name+" — R$ "+p.price+"/mês";
+  document.getElementById("side-plan-name").textContent=grantedNoPaid?p.name+" · acesso liberado":p.name+" · R$ "+p.price+"/mês";
+  document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":used+" de "+slotsTotal+(slotsTotal===1?" veículo monitorado":" veículos monitorados")+(active?(grantedNoPaid?" · acesso liberado":""):" · acesso vencido");
+  document.getElementById("current-plan-title").textContent=grantedNoPaid?"🎁 "+p.name+" — acesso liberado":p.name+" — R$ "+p.price+"/mês";
   var descSuffix="";
-  if((sub&&(subStatus==="cancelled"||sub.cancel_at_period_end))||state.cancelled)descSuffix=" Assinatura cancelada"+(until&&sub&&sub.cancel_at_period_end?" — vigilância ativa até "+fmtDateBR(until):"")+".";
+  if(grantedNoPaid)descSuffix="";
+  else if((sub&&(subStatus==="cancelled"||sub.cancel_at_period_end))||state.cancelled)descSuffix=" Assinatura cancelada"+(until&&sub&&sub.cancel_at_period_end?" — vigilância ativa até "+fmtDateBR(until):"")+".";
   else if(sub&&subStatus==="pending_authorization")descSuffix=" Aguardando autorização: falta confirmar o Pix Automático no app do seu banco para a cobrança mensal debitar sozinha.";
   else if(sub&&(sub.needs_new_method||subStatus==="refused"))descSuffix=" O débito automático não foi autorizado — troque a forma de pagamento para manter a cobrança automática.";
   else if(sub&&(subStatus==="past_due"||subStatus==="suspended"))descSuffix=" Pagamento falhou: não conseguimos cobrar a mensalidade — troque a forma de pagamento para não ficar sem vigilância.";
   else if(!active&&sub)descSuffix=" Seu acesso venceu em "+fmtDateBR(until)+" — renove para voltar a vigiar.";
-  document.getElementById("current-plan-desc").textContent=admin?"Vigilância automática com veículos ilimitados (administrador), com alertas no WhatsApp e e-mail.":"Vigilância automática de até "+p.slots+(p.slots===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+descSuffix;
+  document.getElementById("current-plan-desc").textContent=admin?"Vigilância automática com veículos ilimitados (administrador), com alertas no WhatsApp e e-mail.":(grantedNoPaid?"Sua conta tem acesso liberado pela equipe Alerta Total, fora do plano e sem mensalidade: vigilância automática de até "+slotsTotal+(slotsTotal===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail.":"Vigilância automática de até "+slotsTotal+(slotsTotal===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail."+descSuffix);
   document.getElementById("usage-fill").parentNode.hidden=admin;
-  document.getElementById("usage-fill").style.width=Math.min(100,Math.round(used/p.slots*100))+"%";
-  document.getElementById("usage-text").textContent=admin?used+(used===1?" carro na carteira":" carros na carteira")+" · veículos ilimitados (administrador)":used+" de "+p.slots+" vagas usadas";
-  document.getElementById("stat-vehicles").textContent=admin?String(used):used+" de "+p.slots;
-  var free=p.slots-used;
-  document.getElementById("stat-vehicles-sub").textContent=admin?"Veículos ilimitados (administrador)":!active?"Renove o plano para vigiar":free>0?(free+(free===1?" vaga livre":" vagas livres")+" no plano "+p.name):"Carteira cheia no plano "+p.name;
+  document.getElementById("usage-fill").style.width=slotsTotal?Math.min(100,Math.round(used/slotsTotal*100))+"%":"0%";
+  document.getElementById("usage-text").textContent=admin?used+(used===1?" carro na carteira":" carros na carteira")+" · veículos ilimitados (administrador)":used+" de "+slotsTotal+" vagas usadas"+(grantedNoPaid?" · acesso liberado":"");
+  document.getElementById("stat-vehicles").textContent=admin?String(used):used+" de "+slotsTotal;
+  var free=slotsTotal-used;
+  document.getElementById("stat-vehicles-sub").textContent=admin?"Veículos ilimitados (administrador)":!active?"Renove o plano para vigiar":free>0?(free+(free===1?" vaga livre":" vagas livres")+(grantedNoPaid?" · acesso liberado":" no plano "+p.name)):(grantedNoPaid?"Carteira cheia · acesso liberado":"Carteira cheia no plano "+p.name);
   var slot=document.getElementById("slot-free");
   slot.style.display="block";
   if(admin){
@@ -7354,8 +7457,12 @@ function refreshPlanUI(){
     document.getElementById("slot-text").textContent="Renove para a vigilância voltar a rodar e os alertas chegarem no seu WhatsApp.";
     document.getElementById("btn-slot-add").textContent="Renovar plano";
   }else if(free>0){
-    document.getElementById("slot-title").textContent="Você tem "+free+(free===1?" vaga livre":" vagas livres")+" no plano "+p.name;
+    document.getElementById("slot-title").textContent="Você tem "+free+(free===1?" vaga livre":" vagas livres")+(grantedNoPaid?"":" no plano "+p.name);
     document.getElementById("slot-text").textContent="Comprou outro carro financiado? Adicione à carteira e ele entra na vigilância automática sem custo extra.";
+    document.getElementById("btn-slot-add").textContent="Adicionar carro comprado";
+  }else if(grantedNoPaid){
+    document.getElementById("slot-title").textContent="Carteira cheia";
+    document.getElementById("slot-text").textContent="Suas vagas acabaram. Para vigiar mais carros, peça para a equipe aumentar suas vagas.";
     document.getElementById("btn-slot-add").textContent="Adicionar carro comprado";
   }else{
     document.getElementById("slot-title").textContent="Carteira cheia no plano "+p.name;
@@ -8366,7 +8473,7 @@ function renderAdminMessage(){
      administrador antes de sabermos quem está logado. Não usar
      isAdminUser() aqui: na demonstração ele é true para testar o
      layout, e o cartão fictício precisa continuar aparecendo. */
-  if(BACKEND_READY&&(!profileLoaded||profileIsAdmin(state.profile))){box.innerHTML="";return}
+  if(BACKEND_READY&&(!profileLoaded||profileIsStaff(state.profile))){box.innerHTML="";return}
   var msgs=adminMessages();
   if(!msgs.length){box.innerHTML="";return}
   var u=msgs[0],more=msgs.length-1;
@@ -8730,7 +8837,7 @@ function renderPainel(){
   var paidOffCar=vs.filter(paidOffOf)[0]||null;
   var sitEl=document.getElementById("stat-situation"),sitSub=document.getElementById("stat-situation-sub");
   var alertBox=document.getElementById("painel-alert");
-  var planActive=!!(state.plan&&state.subscription&&["active","past_due","suspended"].indexOf(state.subscription.subscription_status||state.subscription.status)>=0);
+  var planActive=planActiveNow();
   var vigEl=document.getElementById("stat-vigilancia"),vigSub=document.getElementById("stat-vigilancia-sub");
   if(!vs.length||!planActive){vigEl.textContent="Pronta para vigiar";vigSub.textContent="Cadastre um carro e a vigia começa.";}
   else if(vs.every(function(v){return paidOffOf(v)&&!renajudActiveOf(v)})){vigEl.textContent="✅ Encerrada";vigSub.textContent="Vigilância encerrada — carro quitado, sem risco de busca e apreensão.";}
@@ -9508,19 +9615,19 @@ function applyDashboard(data){
   updateAdminVisibility();
   /* conta banida: só a tela de suspensão, sem acesso ao app */
   updateBannedScreen();
-  if(profileIsAdmin(state.profile)){
-    /* na ADM, busca já; fora dela, o selo de recarga espera o tempo ocioso
-       para não disputar rede com o Painel */
+  if(profileIsStaff(state.profile)){
+    /* na ADM, busca já; fora dela, o selo de recarga (só admin, é
+       saldo de API) espera o tempo ocioso para não disputar rede */
     if(currentTab==="adm")loadAdmin();
-    else scheduleAdminPrefetch();
+    else if(profileIsAdmin(state.profile))scheduleAdminPrefetch();
   }
   if(typeof updateTopLogin==="function")updateTopLogin();
   /* atualizou direto numa tela de fluxo: resumo com o plano certo */
   if(currentView==="app"&&currentTab==="contrato")fillContractSummary();
   if(currentView==="app"&&currentTab==="pagamento"&&!planPix.paymentId&&!planPix.cardPending)fillPaySummary();
-  /* atualizou em #/adm sem ser administrador: volta ao Painel */
-  if(currentView==="app"&&currentTab==="adm"&&BACKEND_READY&&!profileIsAdmin(state.profile)){
-    toast("Área ADM só para o administrador.");
+  /* atualizou em #/adm sem ser da equipe: volta ao Painel */
+  if(currentView==="app"&&currentTab==="adm"&&BACKEND_READY&&!profileIsStaff(state.profile)){
+    toast("Área ADM só para a equipe (admin e moderador).");
     showTab("painel",{replace:true});
   }
   /* atualizou direto no cadastro sem poder adicionar: mesma regra do botão */
@@ -9721,7 +9828,7 @@ function enterApp(user){
 }
 function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
-  state.adminUsers=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;state.adminTickets=null;state.demoTickets=null;
+  state.adminUsers=null;state.adminMe=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;state.adminTickets=null;state.demoTickets=null;
   updateBannedScreen();
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;state.unreadAlerts=0;renderAlertsBadge();
   if(typeof clearCouponDraft==="function")clearCouponDraft();
@@ -12217,6 +12324,31 @@ function isAdminUser(){
   /* no design, sem back, a tela fica acessível para testar o layout */
   return !BACKEND_READY||profileIsAdmin(state.profile);
 }
+function isStaffUser(){
+  /* equipe = admin ou moderador; na demonstração, tudo liberado */
+  return !BACKEND_READY||profileIsStaff(state.profile);
+}
+function isModeratorUser(){
+  return BACKEND_READY&&profileIsModerator(state.profile);
+}
+/* Abas do ADM por cargo: admin vê todas; moderador SÓ Usuários e
+   Chamados — sem APIs, sem saldos, sem cupons, sem negociações. */
+var ADM_MODERATOR_TABS={usuarios:1,chamados:1};
+function admTabAllowed(name){
+  if(!isModeratorUser())return true;
+  return !!ADM_MODERATOR_TABS[name];
+}
+function applyAdmRoleTabs(){
+  var moderator=isModeratorUser();
+  document.querySelectorAll("[data-adm-tab]").forEach(function(b){
+    b.hidden=moderator&&!ADM_MODERATOR_TABS[b.dataset.admTab];
+  });
+  document.querySelectorAll("[data-adm-panel]").forEach(function(p){
+    if(moderator&&!ADM_MODERATOR_TABS[p.dataset.admPanel])p.hidden=true;
+  });
+  if(moderator&&typeof admCurrentTab!=="undefined"&&!ADM_MODERATOR_TABS[admCurrentTab])
+    setAdmTab("usuarios");
+}
 /* Flag "Mostrar área ADM" (dentro do Painel ADM, só para o
    administrador): desligada, some só o cartão da área ADM do
    Painel — para mostrar o sistema a alguém sem os saldos à
@@ -12230,13 +12362,27 @@ function admFlagOn(){
 }
 function updateAdminVisibility(){
   var isAdmin=isAdminUser()&&state.logged;
-  if(!BACKEND_READY)isAdmin=true;
-  var showCard=isAdmin&&admFlagOn();
+  var isStaff=isStaffUser()&&state.logged;
+  if(!BACKEND_READY){isAdmin=true;isStaff=true}
+  var moderator=isModeratorUser();
+  var showCard=isStaff&&admFlagOn();
   document.querySelectorAll("[data-admin-only]").forEach(function(b){
     /* o cartão do Painel obedece ao interruptor; o item Painel ADM
-       de Sua conta fica sempre visível para o administrador */
-    b.hidden=b.hasAttribute("data-adm-card")?!showCard:!isAdmin;
+       de Sua conta fica sempre visível para a equipe (admin e
+       moderador): é a porta de volta para religar aqui */
+    b.hidden=b.hasAttribute("data-adm-card")?!showCard:!isStaff;
   });
+  /* moderador não vê saldo de API em lugar nenhum */
+  document.querySelectorAll("[data-adm-badge]").forEach(function(el){
+    if(moderator)el.hidden=true;
+  });
+  var entryTitle=document.getElementById("adm-entry-title");
+  if(entryTitle)entryTitle.textContent=moderator?"Área ADM — usuários e chamados":"Área ADM — saldos Vigilant e getByte";
+  var entrySub=document.getElementById("adm-entry-sub");
+  if(entrySub)entrySub.textContent=moderator?"Edite usuários, bloqueie contas e responda os chamados.":"Veja os créditos disponíveis e registre recarga para nunca deixar faltar.";
+  var acctSub=document.getElementById("adm-acct-sub");
+  if(acctSub)acctSub.textContent=moderator?"Usuários e chamados":"Saldos Vigilant e getByte, clientes, pagamentos e varreduras";
+  applyAdmRoleTabs();
   var flagItem=document.getElementById("adm-flag-item");
   if(flagItem)flagItem.hidden=!isAdmin;
   var flagSwitch=document.getElementById("adm-visibility-switch");
@@ -12329,6 +12475,8 @@ function setAdmTab(name,opts){
   var found=false;
   btns.forEach(function(b){if(b.dataset.admTab===name)found=true});
   if(!found)name="geral";
+  /* moderador nunca cai numa aba que não é dele (ex.: APIs) */
+  if(!admTabAllowed(name))name="usuarios";
   admCurrentTab=name;
   btns.forEach(function(b){
     var on=b.dataset.admTab===name;
@@ -12355,7 +12503,7 @@ document.querySelectorAll("[data-adm-tab]").forEach(function(b){
   b.addEventListener("keydown",function(e){
     if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
     e.preventDefault();
-    var btns=Array.prototype.slice.call(document.querySelectorAll("[data-adm-tab]"));
+    var btns=Array.prototype.slice.call(document.querySelectorAll("[data-adm-tab]")).filter(function(x){return !x.hidden});
     var i=btns.indexOf(b);
     var next=btns[(i+(e.key==="ArrowRight"?1:-1)+btns.length)%btns.length];
     if(next)setAdmTab(next.dataset.admTab,{focus:true});
@@ -12485,8 +12633,19 @@ function adminFetch(method,body){
    recarga em tempo ocioso, sem bloquear o Painel. */
 function loadAdmin(opts){
   opts=opts||{};
-  /* seções Usuários, Chamados, Negociações Facilita e Cupons carregam junto ao abrir/atualizar o Painel ADM */
-  if(currentTab==="adm"){loadAdminUsers();loadAdminTickets();loadAdminLeads();loadAdminCoupons()}
+  /* seções carregam junto ao abrir/atualizar o Painel ADM;
+     moderador só busca Usuários e Chamados (APIs/cupons/negociações
+     são só do admin — nem chama, para não tomar erro do back) */
+  if(currentTab==="adm"){
+    loadAdminUsers();loadAdminTickets();
+    if(isAdminUser()){loadAdminLeads();loadAdminCoupons()}
+  }
+  if(isModeratorUser()){
+    admSetStatus("","");
+    clearAdminSkeleton();
+    if(!admTabAllowed(admCurrentTab))setAdmTab("usuarios");
+    return Promise.resolve(null);
+  }
   if(!BACKEND_READY){
     admSetStatus("","");
     renderAdmin(state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN)));
@@ -12609,31 +12768,40 @@ document.getElementById("adm-balances").addEventListener("click",function(e){
 document.getElementById("btn-adm-refresh").addEventListener("click",function(){
   if(!BACKEND_READY){state.admin=null;state.demoUsers=null;state.demoCoupons=null;state.demoTickets=null;state.adminTickets=null;state.demoLeads=null;state.adminLeads=null}
   loadAdmin({force:true});
-  toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
+  toast(BACKEND_READY?(isModeratorUser()?"Atualizando usuários e chamados…":"Atualizando saldos e operação…"):"Demonstração restaurada com os dados fictícios.");
 });
 
-/* ---------- usuários no Painel ADM (só administrador) ----------
-   Back: Edge Function admin-users (POST, só administrador), chamada
-   do mesmo jeito que a admin-overview (mesma base e mesmos headers
-   de autenticação):
-   {action:"list",q}            -> {users:[{id,email,full_name,whatsapp,
-                                    plan,access_until,is_admin,created_at,
-                                    banned,banned_reason,vehicles}]}
+/* ---------- usuários no Painel ADM (admin e moderador) ----------
+   Back: Edge Function admin-users (POST, admin E moderador):
+   {action:"list",q} -> {me:{role,is_super_admin},users:[{id,email,
+        full_name,whatsapp,plan,access_until,is_admin,role,
+        is_super_admin,access_granted,created_at,banned,
+        banned_reason,vehicles,slots}]}
+   {action:"create",email,password?(vazio gera e devolve),full_name,
+        plan:"free"|"essencial"|"plus"|"frota",days,role,vehicles?,
+        grant_access?} -> {ok,password?,user?}
+   {action:"set_plan",user_id,plan,days,vehicles?}
+   {action:"set_vehicles",user_id,vehicles}  (vagas de carros)
+   {action:"set_access",user_id,granted,days?} (acesso fora do plano)
+   {action:"set_role",user_id,role}           (só admin)
    {action:"ban",user_id,reason} / {action:"unban",user_id}
    {action:"message",user_id,title,body} -> {ok,emailed}
-        (cai nos Alertas do usuário e vai por e-mail)
    {action:"delete",user_id}
-   Sem bonificação (Andrew tirou). No design, sem back, usa usuários
-   fictícios de demonstração e as ações valem só nesta tela. */
+   Regras da tela (o back também barra): o dono (is_super_admin) não
+   tem ação nenhuma para ninguém; ninguém age na própria conta;
+   moderador só age em usuário comum e cria só usuário comum.
+   Na demonstração, usuários fictícios e as ações valem só nesta tela. */
 var DEMO_USERS=[
-  {id:"demo-user-1",email:"cliente1@exemplo.com",full_name:"Maria Exemplo",whatsapp:"(11) 90000-0001",plan:"plus",access_until:"2027-01-15",is_admin:false,created_at:"2026-11-02T10:00:00-03:00",banned:false,banned_reason:null,vehicles:3},
-  {id:"demo-user-2",email:"cliente2@exemplo.com",full_name:"João Exemplo",whatsapp:"(11) 90000-0002",plan:"essencial",access_until:"2026-12-28",is_admin:false,created_at:"2026-11-20T14:30:00-03:00",banned:false,banned_reason:null,vehicles:1},
-  {id:"demo-user-3",email:"cliente3@exemplo.com",full_name:"Ana Exemplo",whatsapp:null,plan:null,access_until:null,is_admin:false,created_at:"2026-12-05T09:12:00-03:00",banned:true,banned_reason:"Exemplo de conta suspensa (demonstração)",vehicles:0},
-  {id:"demo-user-4",email:"admin@exemplo.com",full_name:"Andrew (demonstração)",whatsapp:null,plan:"frota",access_until:null,is_admin:true,created_at:"2026-10-01T08:00:00-03:00",banned:false,banned_reason:null,vehicles:5}
+  {id:"demo-user-4",email:"admin@exemplo.com",full_name:"Andrew (demonstração)",whatsapp:null,plan:"frota",access_until:null,is_admin:true,role:"admin",is_super_admin:true,access_granted:true,created_at:"2026-10-01T08:00:00-03:00",banned:false,banned_reason:null,vehicles:5,slots:null},
+  {id:"demo-user-1",email:"cliente1@exemplo.com",full_name:"Maria Exemplo",whatsapp:"(11) 90000-0001",plan:"plus",access_until:"2027-01-15",is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-11-02T10:00:00-03:00",banned:false,banned_reason:null,vehicles:3,slots:5},
+  {id:"demo-user-2",email:"cliente2@exemplo.com",full_name:"João Exemplo",whatsapp:"(11) 90000-0002",plan:"essencial",access_until:"2026-12-28",is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-11-20T14:30:00-03:00",banned:false,banned_reason:null,vehicles:1,slots:1},
+  {id:"demo-user-5",email:"moderador@exemplo.com",full_name:"Moderador Exemplo",whatsapp:null,plan:"essencial",access_until:null,is_admin:false,role:"moderator",is_super_admin:false,access_granted:true,created_at:"2026-12-10T09:00:00-03:00",banned:false,banned_reason:null,vehicles:1,slots:3},
+  {id:"demo-user-6",email:"parceiro@exemplo.com",full_name:"Parceiro Exemplo",whatsapp:null,plan:"plus",access_until:"2027-06-30",is_admin:false,role:"user",is_super_admin:false,access_granted:true,created_at:"2026-12-12T09:00:00-03:00",banned:false,banned_reason:null,vehicles:2,slots:7},
+  {id:"demo-user-3",email:"cliente3@exemplo.com",full_name:"Ana Exemplo",whatsapp:null,plan:null,access_until:null,is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-12-05T09:12:00-03:00",banned:true,banned_reason:"Exemplo de conta suspensa (demonstração)",vehicles:0,slots:0}
 ];
 var admUsersQ="",admUsersSeq=0,admUsersTimer=null;
 function admPlanLabel(plan){
-  if(!plan)return "Sem plano";
+  if(!plan||plan==="free")return "Sem plano";
   var p=PLANS[String(plan).toLowerCase()];
   return p?("Plano "+p.name):String(plan);
 }
@@ -12641,6 +12809,74 @@ function admVehiclesCount(u){
   if(Array.isArray(u.vehicles))return u.vehicles.length;
   var n=Number(u.vehicles);
   return isNaN(n)?0:n;
+}
+function admUserRole(u){
+  if(!u)return "user";
+  if(u.is_super_admin===true)return "admin";
+  var role=String(u.role||"").toLowerCase();
+  if(role==="admin"||role==="moderator"||role==="user")return role;
+  return u.is_admin===true?"admin":"user";
+}
+function admRoleSeal(u){
+  if(u.is_super_admin===true)return '<span class="adm-role-seal owner">👑 Dono — conta protegida</span>';
+  var role=admUserRole(u);
+  if(role==="admin")return '<span class="adm-role-seal admin">🛡️ Admin</span>';
+  if(role==="moderator")return '<span class="adm-role-seal moderator">🔧 Moderador</span>';
+  return '<span class="adm-role-seal">Usuário</span>';
+}
+function admSlotsOf(u){
+  if(u.is_super_admin===true)return null; /* dono: sem limite */
+  var n=Number(u.slots);
+  if(u.slots!=null&&u.slots!==""&&!isNaN(n)&&n>=0)return Math.floor(n);
+  var p=u.plan&&PLANS[String(u.plan).toLowerCase()];
+  return p?p.slots:0;
+}
+function admCarsText(u){
+  var cars=admVehiclesCount(u),slots=admSlotsOf(u);
+  if(slots==null)return "Carros: "+cars+" · vagas ilimitadas (dono)";
+  return "Carros: "+cars+" de "+slots+" vagas";
+}
+function admValidityText(u){
+  if(u.access_until){
+    var t=accessUntilTime(u.access_until);
+    if(!isNaN(t)&&t<=Date.now())return "venceu em "+fmtDateBR(u.access_until);
+    return "até "+fmtDateBR(u.access_until);
+  }
+  if(u.access_granted===true||admUserRole(u)!=="user")return "permanente";
+  return "";
+}
+function admPlanValidityText(u){
+  var validity=admValidityText(u);
+  return admPlanLabel(u.plan)+(validity?" · "+validity:"");
+}
+/* Quem sou eu no ADM: o "me" da lista manda; sem ele, o perfil. */
+function admMeRole(){
+  if(!BACKEND_READY)return "admin";
+  var me=state.adminMe;
+  if(me){
+    if(me.is_super_admin===true)return "admin";
+    var role=String(me.role||"").toLowerCase();
+    if(role==="admin"||role==="moderator"||role==="user")return role;
+  }
+  return profileRole(state.profile);
+}
+function admMeIsAdmin(){return admMeRole()==="admin"}
+function admIsSelf(u){
+  if(!u)return false;
+  var me=state.adminMe||{};
+  var myId=me.id||(state.user&&state.user.id)||(state.profile&&state.profile.id);
+  if(myId&&String(u.id)===String(myId))return true;
+  var myEmail=String(me.email||state.userEmail||(state.profile&&state.profile.email)||"").toLowerCase();
+  return !!(myEmail&&u.email&&String(u.email).toLowerCase()===myEmail);
+}
+/* Pode agir neste usuário? Dono: ninguém. Própria conta: ninguém.
+   Moderador: só usuário comum. Admin: todo o resto. */
+function admCanActOn(u){
+  if(!u||u.is_super_admin===true)return false;
+  if(admIsSelf(u))return false;
+  if(admMeIsAdmin())return true;
+  if(admMeRole()==="moderator")return admUserRole(u)==="user";
+  return false;
 }
 function adminUsersFetch(body,fallback){
   return sb.auth.getSession().then(function(res){
@@ -12654,6 +12890,7 @@ function adminUsersFetch(body,fallback){
   }).then(function(r){
     return r.json().catch(function(){return{}}).then(function(data){
       if(!r.ok)throw new Error(friendlyMessage(data&&data.error,fallback||"Não conseguimos completar agora. Tente de novo."));
+      if(data&&data.error)throw new Error(friendlyMessage(data.error,fallback||"Não conseguimos completar agora. Tente de novo."));
       return data;
     });
   }).catch(function(err){
@@ -12684,12 +12921,14 @@ function renderAdminUsers(users){
   }
   list.innerHTML=state.adminUsers.map(function(u){
     var name=u.full_name||"Sem nome";
-    var cars=admVehiclesCount(u);
     return '<button class="adm-user-row" type="button" data-adm-user="'+esc(u.id)+'">'+
       '<span class="adm-user-ava" aria-hidden="true">'+esc(userInitials(name))+'</span>'+
-      '<span class="adm-user-txt"><b>'+esc(name)+(u.banned?' <span class="adm-banned-seal">BANIDO</span>':"")+(u.is_admin?' <span class="adm-admin-seal">ADM</span>':"")+'</b>'+
-      '<span>'+esc(u.email||"—")+' · cadastro em '+esc(fmtDateBR(u.created_at))+'</span></span>'+
-      '<span class="adm-user-meta"><span>'+esc(admPlanLabel(u.plan))+'</span><span>'+cars+(cars===1?" carro":" carros")+' na carteira</span></span>'+
+      '<span class="adm-user-txt"><b>'+esc(name)+'</b>'+
+      '<span>'+esc(u.email||"—")+' · cadastro em '+esc(fmtDateBR(u.created_at))+'</span>'+
+      '<span class="adm-seals">'+admRoleSeal(u)+
+      (u.access_granted===true?'<span class="adm-granted-seal">🎁 Acesso liberado</span>':"")+
+      (u.banned?'<span class="adm-banned-seal">⛔ Bloqueado</span>':"")+'</span></span>'+
+      '<span class="adm-user-meta"><span>'+esc(admPlanValidityText(u))+'</span><span>'+esc(admCarsText(u))+'</span></span>'+
       '</button>';
   }).join("");
   updateAdmOverview();
@@ -12698,16 +12937,18 @@ function loadAdminUsers(){
   var list=document.getElementById("adm-users-list");
   if(!list)return Promise.resolve(null);
   if(!BACKEND_READY){
+    state.adminMe={id:"demo-user-4",email:"admin@exemplo.com",role:"admin",is_super_admin:true};
     renderAdminUsers(demoUsersList(admUsersQ));
     return Promise.resolve(state.adminUsers);
   }
   if(!state.logged)return Promise.resolve(null);
-  if(profileLoaded&&!profileIsAdmin(state.profile))return Promise.resolve(null);
+  if(profileLoaded&&!profileIsStaff(state.profile))return Promise.resolve(null);
   var seq=++admUsersSeq;
   var count=document.getElementById("adm-users-count");
   if(count&&!state.adminUsers)count.textContent="Carregando usuários…";
   return adminUsersFetch({action:"list",q:admUsersQ},"Não conseguimos carregar os usuários agora.").then(function(data){
     if(seq!==admUsersSeq)return null;
+    if(data&&data.me)state.adminMe=data.me;
     renderAdminUsers((data&&data.users)||[]);
     return state.adminUsers;
   }).catch(function(err){
@@ -12734,13 +12975,46 @@ if(admUsersInput){
 function admFindUser(id){
   return (state.adminUsers||[]).filter(function(u){return String(u.id)===String(id)})[0]||null;
 }
+function admDemoAccessUntil(days){
+  if(!days)return null;
+  return new Date(Date.now()+Number(days)*86400000).toISOString();
+}
 function admUserAction(body,fallback){
   if(!BACKEND_READY){
     /* demonstração: mexe só nos usuários fictícios desta tela */
     if(!state.demoUsers)state.demoUsers=JSON.parse(JSON.stringify(DEMO_USERS));
+    if(body.action==="create"){
+      var email=String(body.email||"").trim().toLowerCase();
+      var exists=state.demoUsers.some(function(x){return String(x.email||"").toLowerCase()===email});
+      if(exists)return Promise.reject(new Error("Já existe um usuário com esse e-mail (demonstração)."));
+      var generated=body.password?null:("Alerta-"+Math.random().toString(36).slice(2,8));
+      var plan=body.plan&&body.plan!=="free"?body.plan:null;
+      var novo={
+        id:"demo-user-"+Date.now(),email:email,full_name:body.full_name||"Sem nome",
+        whatsapp:null,plan:plan,access_until:admDemoAccessUntil(body.days),
+        is_admin:body.role==="admin",role:body.role||"user",is_super_admin:false,
+        access_granted:body.grant_access===true,created_at:new Date().toISOString(),
+        banned:false,banned_reason:null,vehicles:0,
+        slots:body.vehicles!=null?Number(body.vehicles):(plan?PLANS[plan].slots:0)
+      };
+      state.demoUsers.unshift(novo);
+      return Promise.resolve({ok:true,demo:true,password:generated,user:novo});
+    }
     var u=state.demoUsers.filter(function(x){return String(x.id)===String(body.user_id)})[0];
     if(body.action==="ban"&&u){u.banned=true;u.banned_reason=body.reason||null}
     if(body.action==="unban"&&u){u.banned=false;u.banned_reason=null}
+    if(body.action==="set_plan"&&u){
+      u.plan=body.plan&&body.plan!=="free"?body.plan:null;
+      u.access_until=admDemoAccessUntil(body.days);
+      if(body.vehicles!=null)u.slots=Number(body.vehicles);
+      else if(u.plan)u.slots=PLANS[u.plan].slots;
+    }
+    if(body.action==="set_vehicles"&&u)u.slots=Number(body.vehicles);
+    if(body.action==="set_access"&&u){
+      u.access_granted=body.granted===true;
+      if(body.granted)u.access_until=admDemoAccessUntil(body.days);
+    }
+    if(body.action==="set_role"&&u){u.role=body.role;u.is_admin=body.role==="admin"}
     if(body.action==="delete")state.demoUsers=state.demoUsers.filter(function(x){return String(x.id)!==String(body.user_id)});
     if(body.action==="message")return Promise.resolve({ok:true,emailed:true,demo:true});
     return Promise.resolve({ok:true,demo:true});
@@ -12751,6 +13025,20 @@ function admRefreshUserRow(u){
   var cur=admFindUser(u.id);
   if(cur)Object.assign(cur,u);
   renderAdminUsers(state.adminUsers||[]);
+}
+/* Depois de agir num usuário: recarrega a lista do servidor e
+   reabre a ficha dele já atualizada (se ele ainda existir). */
+function admUserActionDone(userId,msg){
+  toast(msg);
+  return loadAdminUsers().then(function(){
+    if(userId&&admFindUser(userId))openAdminUser(userId);
+    else closeModal();
+  });
+}
+function admUserActionFail(err,hintEl,btn,btnText){
+  if(btn){btn.disabled=false;if(btnText)btn.textContent=btnText}
+  if(hintEl){hintEl.classList.add("error");hintEl.textContent=err.message}
+  toast(err.message);
 }
 /* ---------- cupons no Painel ADM (só administrador) ----------
    Back: Edge Function admin-coupons (POST, só administrador):
@@ -13045,7 +13333,7 @@ function loadAdminTickets(){
     return Promise.resolve(state.adminTickets);
   }
   if(!state.logged)return Promise.resolve(null);
-  if(profileLoaded&&!profileIsAdmin(state.profile))return Promise.resolve(null);
+  if(profileLoaded&&!profileIsStaff(state.profile))return Promise.resolve(null);
   if(!state.adminTickets)list.innerHTML='<p class="adm-empty">Carregando chamados…</p>';
   return invokeFn("admin-tickets",{action:"list"}).then(function(data){
     renderAdminTickets((data&&data.tickets)||[]);
@@ -13457,34 +13745,278 @@ if(formTicket)formTicket.addEventListener("submit",function(e){
   invokeFn("ticket-create",{tipo:"capivara_erro",descricao:descricao,imagem_base64:ticketImageDataUrl})
     .then(done).catch(fail);
 });
+/* ---------- criar usuário direto do ADM + editar plano/carros/
+   acesso/cargo. Conta fora do plano: parceiro, funcionário,
+   moderador, admin ou futuro sócio — quem cria decide tudo. */
+function admPlanOptions(current){
+  var opts=[["free","Sem plano"],["essencial","Essencial — 1 carro"],["plus","Plus — até 5 carros"],["frota","Frota — até 10 carros"]];
+  return opts.map(function(o){
+    return '<option value="'+o[0]+'"'+(o[0]===current?" selected":"")+'>'+o[1]+'</option>';
+  }).join("");
+}
+function admRoleOptions(current){
+  var opts=[["user","Usuário"],["moderator","🔧 Moderador — usuários e chamados, sem APIs"],["admin","🛡️ Admin — acesso total, inclusive APIs"]];
+  return opts.map(function(o){
+    return '<option value="'+o[0]+'"'+(o[0]===current?" selected":"")+'>'+o[1]+'</option>';
+  }).join("");
+}
+function admWireSwitch(id){
+  var sw=document.getElementById(id);
+  if(!sw)return;
+  sw.addEventListener("click",function(){
+    sw.setAttribute("aria-checked",sw.getAttribute("aria-checked")==="true"?"false":"true");
+  });
+}
+function admSwitchOn(id){
+  var sw=document.getElementById(id);
+  return !!(sw&&sw.getAttribute("aria-checked")==="true");
+}
+function admIntField(id){
+  var el=document.getElementById(id);
+  var raw=el?el.value.replace(/[^\d]/g,""):"";
+  return raw?parseInt(raw,10):null;
+}
+function admCopyText(text,btn){
+  function done(){
+    if(btn){var old=btn.textContent;btn.textContent="Copiado ✅";setTimeout(function(){btn.textContent=old},2200)}
+    toast("Copiado. ✅");
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){toast("Não deu para copiar — selecione e copie na mão.")});
+  }else toast("Não deu para copiar — selecione e copie na mão.");
+}
+function openAdmCreateUser(){
+  var admin=admMeIsAdmin();
+  openModal('<h2 id="modal-title">➕ Criar usuário</h2>'+
+    '<p class="sub">Conta criada direto por você, <b>fora do plano</b>: para parceiro, funcionário ou futuro sócio. Você decide o plano, quantos carros a pessoa pode vigiar'+(admin?' e até o cargo dela':'')+'.</p>'+
+    '<form id="form-adm-create" novalidate>'+
+    '<div class="adm-form-grid">'+
+    '<div class="field wide"><label class="f" for="adm-new-name">Nome *</label><input id="adm-new-name" maxlength="120" placeholder="Nome da pessoa" autocomplete="off"></div>'+
+    '<div class="field wide"><label class="f" for="adm-new-email">E-mail *</label><input id="adm-new-email" type="email" maxlength="160" placeholder="email@exemplo.com" autocomplete="off" autocapitalize="none" spellcheck="false"></div>'+
+    '<div class="field wide"><label class="f" for="adm-new-pass">Senha (opcional)</label><input id="adm-new-pass" maxlength="72" placeholder="Vazio = gera uma senha e mostra aqui" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+    '<p class="hint">Se deixar vazio, o sistema gera a senha e você copia para passar para a pessoa.</p></div>'+
+    (admin?'<div class="field wide"><label class="f" for="adm-new-role">Cargo</label><select id="adm-new-role">'+admRoleOptions("user")+'</select>'+
+    '<p class="hint">Moderador só mexe em usuários e chamados — <b>sem acesso às APIs</b>. Admin vê tudo. Ninguém, nem admin, pode excluir a sua conta de dono. 👑</p></div>':"")+
+    '<div class="field"><label class="f" for="adm-new-plan">Plano</label><select id="adm-new-plan">'+admPlanOptions("free")+'</select></div>'+
+    '<div class="field"><label class="f" for="adm-new-cars">Carros permitidos</label><input id="adm-new-cars" inputmode="numeric" placeholder="Ex.: 3" autocomplete="off">'+
+    '<p class="hint">Vazio = vagas do plano escolhido.</p></div>'+
+    '<div class="field wide"><label class="f" for="adm-new-days">Dias de acesso (opcional)</label><input id="adm-new-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">'+
+    '<p class="hint">Vazio = acesso permanente, sem validade.</p></div>'+
+    '</div>'+
+    '<div class="adm-switch-row"><span class="ai-txt"><b>🎁 Acesso liberado (conta fora do plano)</b><span>Ligado, a pessoa usa a vigilância sem mensalidade, mesmo sem plano pago.</span></span>'+
+    '<button class="switch" id="adm-new-grant" role="switch" aria-checked="true" aria-label="Acesso liberado (conta fora do plano)" type="button"></button></div>'+
+    '<p class="hint" id="adm-new-hint"></p>'+
+    '<button class="btn btn-accent btn-block" id="adm-new-go" type="submit" style="padding:16px;margin-top:6px">Criar usuário</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-new-cancel" type="button" style="padding:14px;margin-top:10px">Cancelar</button></form>');
+  admWireSwitch("adm-new-grant");
+  document.getElementById("adm-new-cancel").addEventListener("click",closeModal);
+  document.getElementById("form-adm-create").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("adm-new-name").value.trim();
+    var email=document.getElementById("adm-new-email").value.trim().toLowerCase();
+    var pass=document.getElementById("adm-new-pass").value.trim();
+    var hint=document.getElementById("adm-new-hint");
+    var days=admIntField("adm-new-days");
+    var cars=admIntField("adm-new-cars");
+    function fail(msg,focusId){
+      hint.classList.add("error");hint.textContent=msg;toast(msg);
+      if(focusId)document.getElementById(focusId).focus();
+    }
+    if(!name)return fail("Informe o nome da pessoa.","adm-new-name");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail("Informe um e-mail válido — é com ele que a pessoa entra.","adm-new-email");
+    if(pass&&pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres — ou deixe vazia para gerar.","adm-new-pass");
+    if(days!=null&&days<=0)return fail("Os dias de acesso precisam ser maiores que zero — ou deixe vazio para permanente.","adm-new-days");
+    if(cars!=null&&cars<0)return fail("Os carros permitidos não podem ser negativos.","adm-new-cars");
+    var body={
+      action:"create",email:email,full_name:name,
+      plan:document.getElementById("adm-new-plan").value,
+      days:days,role:admin?document.getElementById("adm-new-role").value:"user",
+      grant_access:admSwitchOn("adm-new-grant")
+    };
+    if(pass)body.password=pass;
+    if(cars!=null)body.vehicles=cars;
+    var btn=document.getElementById("adm-new-go");
+    btn.disabled=true;btn.textContent="Criando…";
+    admUserAction(body,"Não conseguimos criar o usuário agora.").then(function(data){
+      data=data||{};
+      loadAdminUsers();
+      if(data.password){
+        openModal('<h2 id="modal-title">Usuário criado ✅</h2>'+
+          '<p class="sub"><b>'+esc(name)+'</b> já pode entrar com o e-mail <b>'+esc(email)+'</b> e a senha gerada abaixo.</p>'+
+          '<div class="adm-pass-box">⚠️ <b>Guarde agora:</b> esta senha aparece <b>uma única vez</b>. Copie e passe para a pessoa por um canal seguro.</div>'+
+          '<div class="copyrow"><input id="adm-new-pass-out" readonly value="'+esc(data.password)+'" aria-label="Senha gerada"><button id="adm-new-pass-copy" type="button">Copiar senha</button></div>'+
+          '<div class="adm-user-actions"><button class="btn btn-brand" id="adm-new-done" type="button">Pronto, já guardei</button></div>');
+        document.getElementById("adm-new-pass-copy").addEventListener("click",function(){
+          admCopyText(data.password,this);
+        });
+        document.getElementById("adm-new-done").addEventListener("click",closeModal);
+        toast("Usuário criado: "+email);
+      }else{
+        closeModal();
+        toast("Usuário criado: "+name+" ("+email+") já pode entrar com a senha definida.");
+      }
+    }).catch(function(err){
+      admUserActionFail(err,hint,btn,"Criar usuário");
+    });
+  });
+}
+var btnAdmCreateUser=document.getElementById("btn-adm-create-user");
+if(btnAdmCreateUser)btnAdmCreateUser.addEventListener("click",openAdmCreateUser);
+function openAdmUserPlan(u){
+  var name=u.full_name||u.email||"usuário";
+  var slots=admSlotsOf(u);
+  openModal('<h2 id="modal-title">Editar plano</h2>'+
+    '<p class="sub">Plano de <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'). Vale na hora, sem cobrança para a pessoa.</p>'+
+    '<form id="form-adm-plan" novalidate>'+
+    '<div class="field"><label class="f" for="adm-plan-plan">Plano</label><select id="adm-plan-plan">'+admPlanOptions(u.plan&&PLANS[String(u.plan).toLowerCase()]?String(u.plan).toLowerCase():"free")+'</select></div>'+
+    '<div class="adm-form-grid">'+
+    '<div class="field"><label class="f" for="adm-plan-days">Dias de acesso (opcional)</label><input id="adm-plan-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">'+
+    '<p class="hint">Vazio = sem validade (permanente).</p></div>'+
+    '<div class="field"><label class="f" for="adm-plan-cars">Carros permitidos</label><input id="adm-plan-cars" inputmode="numeric" value="'+(slots==null?"":slots)+'" placeholder="Ex.: 3" autocomplete="off">'+
+    '<p class="hint">Quantas vagas de carros esta conta tem.</p></div>'+
+    '</div>'+
+    '<p class="hint" id="adm-plan-hint"></p>'+
+    '<button class="btn btn-brand btn-block" id="adm-plan-go" type="submit" style="padding:16px;margin-top:6px">Salvar plano</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-plan-back" type="button" style="padding:14px;margin-top:10px">Voltar</button></form>');
+  document.getElementById("adm-plan-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-plan").addEventListener("submit",function(e){
+    e.preventDefault();
+    var hint=document.getElementById("adm-plan-hint");
+    var days=admIntField("adm-plan-days");
+    var cars=admIntField("adm-plan-cars");
+    if(days!=null&&days<=0){hint.classList.add("error");hint.textContent="Os dias precisam ser maiores que zero — ou deixe vazio para permanente.";return}
+    var body={action:"set_plan",user_id:u.id,plan:document.getElementById("adm-plan-plan").value,days:days};
+    if(cars!=null)body.vehicles=cars;
+    var btn=document.getElementById("adm-plan-go");
+    btn.disabled=true;btn.textContent="Salvando…";
+    admUserAction(body,"Não conseguimos salvar o plano agora.").then(function(){
+      admUserActionDone(u.id,"Plano de "+name+" atualizado: "+admPlanLabel(body.plan)+".");
+    }).catch(function(err){admUserActionFail(err,hint,btn,"Salvar plano")});
+  });
+}
+function openAdmUserCars(u){
+  var name=u.full_name||u.email||"usuário";
+  var slots=admSlotsOf(u);
+  openModal('<h2 id="modal-title">🚗 Carros permitidos</h2>'+
+    '<p class="sub">Quantas vagas de carros <b>'+esc(name)+'</b> ('+esc(u.email||"—")+') pode ter na carteira. Hoje: <b>'+esc(admCarsText(u))+'</b>.</p>'+
+    '<form id="form-adm-cars" novalidate>'+
+    '<div class="field"><label class="f" for="adm-cars-num">Vagas de carros *</label><input id="adm-cars-num" inputmode="numeric" value="'+(slots==null?"":slots)+'" placeholder="Ex.: 3" autocomplete="off"></div>'+
+    '<p class="hint" id="adm-cars-hint"></p>'+
+    '<button class="btn btn-brand btn-block" id="adm-cars-go" type="submit" style="padding:16px;margin-top:6px">Salvar vagas</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-cars-back" type="button" style="padding:14px;margin-top:10px">Voltar</button></form>');
+  document.getElementById("adm-cars-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-cars").addEventListener("submit",function(e){
+    e.preventDefault();
+    var hint=document.getElementById("adm-cars-hint");
+    var cars=admIntField("adm-cars-num");
+    if(cars==null||cars<0){hint.classList.add("error");hint.textContent="Informe quantas vagas de carros esta conta pode ter (0 ou mais).";return}
+    var btn=document.getElementById("adm-cars-go");
+    btn.disabled=true;btn.textContent="Salvando…";
+    admUserAction({action:"set_vehicles",user_id:u.id,vehicles:cars},"Não conseguimos salvar as vagas agora.").then(function(){
+      admUserActionDone(u.id,name+" agora pode vigiar até "+cars+(cars===1?" carro.":" carros."));
+    }).catch(function(err){admUserActionFail(err,hint,btn,"Salvar vagas")});
+  });
+}
+function openAdmUserAccess(u){
+  var name=u.full_name||u.email||"usuário";
+  var granted=u.access_granted===true;
+  openModal('<h2 id="modal-title">🎁 Acesso liberado</h2>'+
+    '<p class="sub">Conta fora do plano de <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'): com o acesso liberado, a vigilância funciona <b>sem mensalidade</b>, mesmo sem plano pago.</p>'+
+    '<form id="form-adm-access" novalidate>'+
+    '<div class="adm-switch-row"><span class="ai-txt"><b>Acesso liberado</b><span>'+(granted?"Hoje está ligado. Desligar volta a exigir plano pago.":"Hoje está desligado. Ligar libera a vigilância sem cobrança.")+'</span></span>'+
+    '<button class="switch" id="adm-access-switch" role="switch" aria-checked="'+(granted?"true":"false")+'" aria-label="Acesso liberado" type="button"></button></div>'+
+    '<div class="field"><label class="f" for="adm-access-days">Dias de acesso (opcional)</label><input id="adm-access-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">'+
+    '<p class="hint">Vazio = permanente, sem validade. Só vale ao ligar o acesso.</p></div>'+
+    '<p class="hint" id="adm-access-hint"></p>'+
+    '<button class="btn btn-brand btn-block" id="adm-access-go" type="submit" style="padding:16px;margin-top:6px">Salvar acesso</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-access-back" type="button" style="padding:14px;margin-top:10px">Voltar</button></form>');
+  admWireSwitch("adm-access-switch");
+  document.getElementById("adm-access-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-access").addEventListener("submit",function(e){
+    e.preventDefault();
+    var hint=document.getElementById("adm-access-hint");
+    var on=admSwitchOn("adm-access-switch");
+    var days=admIntField("adm-access-days");
+    if(on&&days!=null&&days<=0){hint.classList.add("error");hint.textContent="Os dias precisam ser maiores que zero — ou deixe vazio para permanente.";return}
+    var body={action:"set_access",user_id:u.id,granted:on};
+    if(on&&days!=null)body.days=days;
+    var btn=document.getElementById("adm-access-go");
+    btn.disabled=true;btn.textContent="Salvando…";
+    admUserAction(body,"Não conseguimos salvar o acesso agora.").then(function(){
+      admUserActionDone(u.id,on?("Acesso liberado para "+name+(days?" por "+days+(days===1?" dia.":" dias."):" (permanente).")):("Acesso liberado desligado para "+name+"."));
+    }).catch(function(err){admUserActionFail(err,hint,btn,"Salvar acesso")});
+  });
+}
+function openAdmUserRole(u){
+  var name=u.full_name||u.email||"usuário";
+  openModal('<h2 id="modal-title">Cargo da equipe</h2>'+
+    '<p class="sub">Cargo de <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'). Moderador só mexe em <b>usuários e chamados</b> — sem APIs. Admin vê tudo. Ninguém pode excluir a sua conta de dono. 👑</p>'+
+    '<form id="form-adm-role" novalidate>'+
+    '<div class="field"><label class="f" for="adm-role-role">Cargo</label><select id="adm-role-role">'+admRoleOptions(admUserRole(u))+'</select></div>'+
+    '<p class="hint" id="adm-role-hint"></p>'+
+    '<button class="btn btn-brand btn-block" id="adm-role-go" type="submit" style="padding:16px;margin-top:6px">Salvar cargo</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-role-back" type="button" style="padding:14px;margin-top:10px">Voltar</button></form>');
+  document.getElementById("adm-role-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-role").addEventListener("submit",function(e){
+    e.preventDefault();
+    var hint=document.getElementById("adm-role-hint");
+    var role=document.getElementById("adm-role-role").value;
+    var btn=document.getElementById("adm-role-go");
+    btn.disabled=true;btn.textContent="Salvando…";
+    admUserAction({action:"set_role",user_id:u.id,role:role},"Não conseguimos salvar o cargo agora.").then(function(){
+      var label=role==="admin"?"🛡️ Admin":(role==="moderator"?"🔧 Moderador":"Usuário");
+      admUserActionDone(u.id,name+" agora é "+label+".");
+    }).catch(function(err){admUserActionFail(err,hint,btn,"Salvar cargo")});
+  });
+}
 function openAdminUser(id){
   var u=admFindUser(id);
   if(!u)return;
   var name=u.full_name||"Sem nome";
-  var cars=admVehiclesCount(u);
   var rows=
     '<div class="invoice-row"><span>E-mail</span><b>'+esc(u.email||"—")+'</b></div>'+
     (u.whatsapp?'<div class="invoice-row"><span>WhatsApp</span><b>'+esc(u.whatsapp)+'</b></div>':"")+
-    '<div class="invoice-row"><span>Plano</span><b>'+esc(admPlanLabel(u.plan))+'</b></div>'+
-    (u.access_until?'<div class="invoice-row"><span>Acesso até</span><b>'+esc(fmtDateBR(u.access_until))+'</b></div>':"")+
-    '<div class="invoice-row"><span>Carros na carteira</span><b>'+cars+'</b></div>'+
+    '<div class="invoice-row"><span>Cargo</span><b>'+admRoleSeal(u)+'</b></div>'+
+    '<div class="invoice-row"><span>Plano</span><b>'+esc(admPlanValidityText(u))+'</b></div>'+
+    '<div class="invoice-row"><span>Carros</span><b>'+esc(admCarsText(u).replace("Carros: ",""))+'</b></div>'+
+    '<div class="invoice-row"><span>Acesso liberado</span><b>'+(u.access_granted===true?"🎁 Sim — fora do plano":"Não")+'</b></div>'+
     '<div class="invoice-row"><span>Cadastro em</span><b>'+esc(fmtDateBR(u.created_at))+'</b></div>'+
-    '<div class="invoice-row"><span>Situação</span><b>'+(u.banned?'<span class="adm-banned-seal">BANIDO</span>':"Ativo")+'</b></div>'+
-    (u.banned&&u.banned_reason?'<div class="invoice-row"><span>Motivo do banimento</span><b>'+esc(u.banned_reason)+'</b></div>':"");
-  var actions='<button class="btn btn-brand" id="adm-user-message" type="button">✉️ Enviar mensagem</button>';
-  if(u.is_admin){
-    actions+='<p class="hint" style="text-align:center">Conta administradora: não pode ser banida nem excluída por aqui.</p>';
+    '<div class="invoice-row"><span>Situação</span><b>'+(u.banned?'<span class="adm-banned-seal">⛔ Bloqueado</span>':"Ativo")+'</b></div>'+
+    (u.banned&&u.banned_reason?'<div class="invoice-row"><span>Motivo do bloqueio</span><b>'+esc(u.banned_reason)+'</b></div>':"");
+  var actions="";
+  if(u.is_super_admin===true){
+    /* dono: nenhuma ação, para todo mundo */
+    actions='<p class="hint" style="text-align:center">👑 <b>Dono — conta protegida.</b> Ninguém pode editar, bloquear ou excluir esta conta, nem admin nem moderador.</p>';
+  }else if(admIsSelf(u)){
+    actions='<p class="hint" style="text-align:center">Esta é a <b>sua conta</b> — ninguém age nela por aqui, nem você.</p>';
+  }else if(!admCanActOn(u)){
+    actions='<p class="hint" style="text-align:center">Conta da equipe: só o <b>administrador</b> pode mexer nela. Moderador só age em usuários comuns.</p>';
   }else{
-    actions+=u.banned
-      ?'<button class="btn btn-ghost" id="adm-user-unban" type="button">✅ Desbanir usuário</button>'
-      :'<button class="btn btn-ghost" id="adm-user-ban" type="button" style="color:var(--bad);border-color:#f5c6c0">⛔ Banir usuário</button>';
-    actions+='<button class="btn btn-danger" id="adm-user-delete" type="button">🗑️ Excluir usuário</button>';
+    actions=
+      '<button class="btn btn-brand" id="adm-user-plan" type="button">📋 Editar plano</button>'+
+      '<button class="btn btn-ghost" id="adm-user-cars" type="button">🚗 Carros permitidos</button>'+
+      '<button class="btn btn-ghost" id="adm-user-access" type="button">🎁 Acesso liberado '+(u.access_granted===true?"(ligado)":"(desligado)")+'</button>'+
+      (admMeIsAdmin()?'<button class="btn btn-ghost" id="adm-user-role" type="button">🛡️ Cargo (usuário, moderador ou admin)</button>':"")+
+      '<button class="btn btn-ghost" id="adm-user-message" type="button">✉️ Enviar mensagem</button>'+
+      (u.banned
+        ?'<button class="btn btn-ghost" id="adm-user-unban" type="button">✅ Desbloquear usuário</button>'
+        :'<button class="btn btn-ghost" id="adm-user-ban" type="button" style="color:var(--bad);border-color:#f5c6c0">⛔ Bloquear usuário</button>')+
+      '<button class="btn btn-danger" id="adm-user-delete" type="button">🗑️ Excluir usuário</button>';
   }
   openModal('<h2 id="modal-title">'+esc(name)+'</h2>'+
-    '<p class="sub">Toque numa ação para este usuário.</p>'+
+    '<p class="sub">'+(actions.indexOf("<button")>=0?"Toque numa ação para este usuário.":"Ficha do usuário (somente leitura).")+'</p>'+
     '<div class="adm-user-info">'+rows+'</div>'+
     '<div class="adm-user-actions">'+actions+'</div>');
-  document.getElementById("adm-user-message").addEventListener("click",function(){openAdminUserMessage(u)});
+  var planBtn=document.getElementById("adm-user-plan");
+  if(planBtn)planBtn.addEventListener("click",function(){openAdmUserPlan(u)});
+  var carsBtn=document.getElementById("adm-user-cars");
+  if(carsBtn)carsBtn.addEventListener("click",function(){openAdmUserCars(u)});
+  var accessBtn=document.getElementById("adm-user-access");
+  if(accessBtn)accessBtn.addEventListener("click",function(){openAdmUserAccess(u)});
+  var roleBtn=document.getElementById("adm-user-role");
+  if(roleBtn)roleBtn.addEventListener("click",function(){openAdmUserRole(u)});
+  var msgBtn=document.getElementById("adm-user-message");
+  if(msgBtn)msgBtn.addEventListener("click",function(){openAdminUserMessage(u)});
   var banBtn=document.getElementById("adm-user-ban");
   if(banBtn)banBtn.addEventListener("click",function(){openAdminUserBan(u)});
   var unbanBtn=document.getElementById("adm-user-unban");
@@ -13534,56 +14066,51 @@ function openAdminUserMessage(u){
 }
 function openAdminUserBan(u){
   var name=u.full_name||u.email||"usuário";
-  openModal('<h2 id="modal-title">Banir '+esc(name)+'?</h2>'+
-    '<p class="sub">O usuário <b>perde o acesso na hora</b>: ao entrar, vê só a tela “Sua conta foi suspensa” e não acessa mais o sistema. Você pode desbanir depois, quando quiser.</p>'+
+  openModal('<h2 id="modal-title">Bloquear '+esc(name)+'?</h2>'+
+    '<p class="sub">O usuário <b>perde o acesso na hora</b>: ao entrar, vê só a tela “Sua conta foi suspensa” e não acessa mais o sistema. Você pode desbloquear depois, quando quiser.</p>'+
     '<form id="form-adm-ban" novalidate>'+
     '<div class="field"><label class="f" for="adm-ban-reason">Motivo (opcional)</label><input id="adm-ban-reason" maxlength="200" placeholder="Ex.: uso indevido da conta" autocomplete="off"></div>'+
     '<p class="hint" id="adm-ban-hint"></p>'+
-    '<button class="btn btn-danger btn-block" type="submit" style="padding:16px;margin-top:14px">⛔ Sim, banir usuário</button>'+
-    '<button class="btn btn-ghost btn-block" id="adm-ban-back" type="button" style="padding:14px;margin-top:10px">Voltar, não banir</button></form>');
+    '<button class="btn btn-danger btn-block" type="submit" style="padding:16px;margin-top:14px">⛔ Sim, bloquear usuário</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-ban-back" type="button" style="padding:14px;margin-top:10px">Voltar, não bloquear</button></form>');
   document.getElementById("adm-ban-back").addEventListener("click",function(){openAdminUser(u.id)});
   document.getElementById("form-adm-ban").addEventListener("submit",function(e){
     e.preventDefault();
     var reason=document.getElementById("adm-ban-reason").value.trim();
     var hint=document.getElementById("adm-ban-hint");
     var btn=e.target.querySelector('button[type="submit"]');
-    btn.disabled=true;btn.textContent="Banindo…";
-    admUserAction({action:"ban",user_id:u.id,reason:reason||null},"Não conseguimos banir agora.").then(function(){
-      admRefreshUserRow({id:u.id,banned:true,banned_reason:reason||null});
-      toast(name+" foi banido e perdeu o acesso.");
-      openAdminUser(u.id);
+    btn.disabled=true;btn.textContent="Bloqueando…";
+    admUserAction({action:"ban",user_id:u.id,reason:reason||null},"Não conseguimos bloquear agora.").then(function(){
+      admUserActionDone(u.id,name+" foi bloqueado e perdeu o acesso.");
     }).catch(function(err){
-      btn.disabled=false;btn.textContent="⛔ Sim, banir usuário";
-      hint.classList.add("error");hint.textContent=err.message;
+      admUserActionFail(err,hint,btn,"⛔ Sim, bloquear usuário");
     });
   });
 }
 function openAdminUserUnban(u){
   var name=u.full_name||u.email||"usuário";
-  openModal('<h2 id="modal-title">Desbanir '+esc(name)+'?</h2>'+
+  openModal('<h2 id="modal-title">Desbloquear '+esc(name)+'?</h2>'+
     '<p class="sub">O usuário volta a acessar o sistema normalmente, com a carteira e os alertas como estavam.</p>'+
     '<p class="hint" id="adm-unban-hint"></p>'+
     '<div class="adm-user-actions">'+
-    '<button class="btn btn-brand" id="adm-unban-go" type="button">✅ Sim, desbanir usuário</button>'+
+    '<button class="btn btn-brand" id="adm-unban-go" type="button">✅ Sim, desbloquear usuário</button>'+
     '<button class="btn btn-ghost" id="adm-unban-back" type="button">Voltar</button></div>');
   document.getElementById("adm-unban-back").addEventListener("click",function(){openAdminUser(u.id)});
   document.getElementById("adm-unban-go").addEventListener("click",function(){
     var btn=this,hint=document.getElementById("adm-unban-hint");
-    btn.disabled=true;btn.textContent="Desbanindo…";
-    admUserAction({action:"unban",user_id:u.id},"Não conseguimos desbanir agora.").then(function(){
-      admRefreshUserRow({id:u.id,banned:false,banned_reason:null});
-      toast(name+" foi desbanido e voltou a ter acesso.");
-      openAdminUser(u.id);
+    btn.disabled=true;btn.textContent="Desbloqueando…";
+    admUserAction({action:"unban",user_id:u.id},"Não conseguimos desbloquear agora.").then(function(){
+      admUserActionDone(u.id,name+" foi desbloqueado e voltou a ter acesso.");
     }).catch(function(err){
-      btn.disabled=false;btn.textContent="✅ Sim, desbanir usuário";
-      hint.classList.add("error");hint.textContent=err.message;
+      admUserActionFail(err,hint,btn,"✅ Sim, desbloquear usuário");
     });
   });
 }
 function openAdminUserDelete(u){
   var name=u.full_name||u.email||"usuário";
   openModal('<h2 id="modal-title">Excluir '+esc(name)+' para sempre?</h2>'+
-    '<p class="sub">Isso apaga a <b>conta</b>, os <b>carros da carteira</b> e <b>todos os dados</b> deste usuário ('+esc(u.email||"—")+'). <b>Não tem volta.</b> Se a ideia é só tirar o acesso por um tempo, volte e use <b>Banir usuário</b>.</p>'+
+    '<p class="sub">Isso apaga a <b>conta</b>, os <b>carros da carteira</b> e <b>todos os dados</b> deste usuário. <b>Não tem volta.</b> Se a ideia é só tirar o acesso por um tempo, volte e use <b>Bloquear usuário</b>.</p>'+
+    '<div class="adm-user-info"><div class="invoice-row"><span>Excluir a conta</span><b>'+esc(u.email||"—")+'</b></div></div>'+
     '<form id="form-adm-delete" novalidate>'+
     '<div class="field"><label class="f" for="adm-del-confirm">Para confirmar, digite EXCLUIR</label><input id="adm-del-confirm" placeholder="EXCLUIR" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'+
     '<p class="hint" id="adm-del-hint"></p>'+
@@ -13600,13 +14127,9 @@ function openAdminUserDelete(u){
     var hint=document.getElementById("adm-del-hint");
     go.disabled=true;go.textContent="Excluindo…";
     admUserAction({action:"delete",user_id:u.id},"Não conseguimos excluir agora.").then(function(){
-      state.adminUsers=(state.adminUsers||[]).filter(function(x){return String(x.id)!==String(u.id)});
-      renderAdminUsers(state.adminUsers);
-      closeModal();
-      toast(name+" foi excluído: conta, carros e dados apagados.");
+      admUserActionDone(null,name+" foi excluído: conta, carros e dados apagados.");
     }).catch(function(err){
-      go.disabled=false;go.textContent="🗑️ Excluir para sempre";
-      hint.classList.add("error");hint.textContent=err.message;
+      admUserActionFail(err,hint,go,"🗑️ Excluir para sempre");
     });
   });
 }
