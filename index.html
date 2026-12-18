@@ -1644,7 +1644,7 @@ img,svg{max-width:100%}
 .cap-seal.none{background:var(--grey-bg);color:var(--muted);border:1.5px dashed var(--line2)}
 .cap-report-head{background:linear-gradient(155deg,var(--brand),var(--brand2));color:#fff;border-radius:24px;padding:24px;margin-bottom:16px}
 .cap-report-head .vehicle-top{align-items:center}
-.cap-report-head .plate{border-color:#fff}
+.cap-report-head .plate{border-color:#fff;background:#fff;color:#101828}
 .cap-report-head h2{margin:0 0 4px;font-size:23px;line-height:1.25}
 .cap-report-head p{margin:0;color:#c9dcfa;font-size:14.5px;line-height:1.55}
 .cap-overall{display:flex;gap:12px;align-items:flex-start;border-radius:17px;padding:16px 18px;margin-top:18px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25)}
@@ -1682,10 +1682,6 @@ img,svg{max-width:100%}
 .cap-lines{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink2);font-size:14.5px;line-height:1.55}
 .cap-vinculo{background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:15px;padding:14px 16px;margin-top:13px;font-size:14.5px;line-height:1.6;color:var(--warn-ink)}
 .cap-vinculo b{display:block;margin-bottom:3px}
-.cap-sources{background:var(--card2);border:1px solid var(--line);border-radius:17px;padding:16px 18px;margin:16px 0;font-size:13.5px;line-height:1.65;color:var(--muted)}
-.cap-sources b{color:var(--ink)}
-.cap-sources p{margin:0 0 8px}
-.cap-sources p:last-child{margin:0}
 .cap-cta{background:linear-gradient(155deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:24px;margin:16px 0}
 .cap-cta h3{margin:0 0 8px;font-size:21px;line-height:1.3}
 .cap-cta p{margin:0 0 18px;color:#c9dcfa;line-height:1.6;font-size:15px}
@@ -2069,8 +2065,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .cap-p-invite h3{margin:0 0 4px;font-size:18.5px;font-weight:900;letter-spacing:-.01em;color:#0b2a5b}
   .cap-p-invite p{margin:0;font-size:14px;line-height:1.55;font-weight:700}
   .cap-p-invite .cap-p-invite-price{font-size:16.5px;font-weight:900;color:#0b2a5b;white-space:nowrap}
-  .cap-p-sources{background:#fff;border:1.5px solid #dbe5f3;border-radius:14px;padding:13px 16px;margin-top:12px;font-size:12.5px;line-height:1.62;color:#344054;break-inside:avoid}
-  .cap-p-sources b{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#0b2a5b;margin-bottom:3px}
   .cap-p-honesty{margin:13px 2px 0;font-size:11.5px;line-height:1.62;color:#5b6b82}
   .cap-p-company{margin:15px 0 0;padding-top:13px;border-top:2px solid #c9dcfa;text-align:center;font-size:12.5px;font-weight:900;color:#0b2a5b}
   .cap-p-generated{margin:4px 0 0;text-align:center;font-size:11px;font-weight:600;color:#98a5ba}
@@ -3098,7 +3092,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div class="card help-contact">
             <h2>Não achou sua dúvida?</h2>
             <p class="hc-sub">Fale com a gente no <b>mesmo número que envia seus alertas</b>. A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar.</p>
-            <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511928000644?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
+            <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
             <p class="help-wa-preview"><span class="lbl">A mensagem vai assim</span><span id="help-wa-preview">“Olá! Sou Andrew, do plano Plus. Preciso de ajuda com meu carro de placa final 1D23.”</span></p>
             <p class="help-hours"><b>Atendimento de segunda a sábado, das 8h às 20h.</b><br>Fora desse horário, deixe sua mensagem que respondemos no próximo dia útil.</p>
           </div>
@@ -3895,7 +3889,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2132";
+const APP_VERSION = "2026-12-17-2240";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -3970,7 +3964,7 @@ function safeLine(html){
 /* Número único do WhatsApp: o mesmo que envia os alertas é o da ajuda.
    Na demonstração vai um número fictício — trocar aqui pelo número real
    quando o chip estiver ativo (só este lugar muda). */
-var SUPPORT_WHATSAPP="5511928000644";
+var SUPPORT_WHATSAPP="5511999999999";
 var PLANS={
   essencial:{id:"essencial",name:"Essencial",price:"69,86",perVehicle:"69,86",slots:1,forText:"Para quem comprou 1 carro financiado e aguarda a quitação.",featured:false},
   plus:{id:"plus",name:"Plus",price:"159,99",perVehicle:"32,00",slots:5,forText:"Para quem compra com frequência: carteira de até 5 carros aguardando quitação.",featured:true},
@@ -9600,11 +9594,6 @@ function capSectionHTML(section){
     (lines.length?'<ul class="cap-lines">'+lines.map(function(l){return "<li>"+safeLine(l)+"</li>"}).join("")+"</ul>":"")+
     "</article>";
 }
-function capTextBlock(value){
-  if(!value)return "";
-  if(Array.isArray(value))return value.filter(Boolean).map(function(v){return esc(v)}).join("<br>");
-  return esc(value);
-}
 /* ---------- foto gratuita do modelo (Wikimedia Commons) ----------
    O servidor guarda só texto: link da foto, autor e licença. A imagem
    carrega direto do Wikimedia para o celular/PDF do cliente — nada de
@@ -9678,6 +9667,23 @@ function capPhotoHTML(w,print){
     subtitle:[vehicle.year,vehicle.color,vehicle.fuel].filter(Boolean).join(" · ")
   });
 }
+/* cidade do cabeçalho: "DESCONHECIDO/SP" ou só a UF ("SP") vira o
+   nome do estado por extenso ("São Paulo"); cidade de verdade fica */
+function capCityLabel(city){
+  var raw=String(city||"").trim();
+  if(!raw)return "";
+  var states={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins"};
+  var parts=raw.split("/").map(function(p){return p.trim()}).filter(Boolean);
+  if(parts.length>=2){
+    var uf=parts[parts.length-1].toUpperCase();
+    var name=parts.slice(0,-1).join("/");
+    if(states[uf]&&/desconhecid/i.test(name))return states[uf];
+    return raw;
+  }
+  if(states[raw.toUpperCase()])return states[raw.toUpperCase()];
+  if(/desconhecid/i.test(raw))return "";
+  return raw;
+}
 function capRenderReport(w){
   capivara.currentReport=w;
   selectedCapivaraId=w.id||selectedCapivaraId;
@@ -9693,7 +9699,7 @@ function capRenderReport(w){
   var canCorrect=notFound&&!correctionUsed&&String(w.status||"")!=="concluida";
   var title=notFound?"Placa não localizada nas bases consultadas":
     ([vehicle.brand,vehicle.model,vehicle.year].filter(Boolean).join(" ")||w.vehicle_model||"Veículo consultado");
-  var details=[vehicle.color,vehicle.fuel,vehicle.city,capFipeText(vehicle.fipe)?"FIPE "+capFipeText(vehicle.fipe)+(vehicle.fipe_mes?" (ref. "+vehicle.fipe_mes+")":""):""].filter(Boolean).join(" · ");
+  var details=[vehicle.color,vehicle.fuel,capCityLabel(vehicle.city),capFipeText(vehicle.fipe)?"FIPE "+capFipeText(vehicle.fipe)+(vehicle.fipe_mes?" (ref. "+vehicle.fipe_mes+")":""):""].filter(Boolean).join(" · ");
   var sections=Array.isArray(R.sections)?R.sections:[];
   var correctionHTML="";
   if(canCorrect){
@@ -9724,15 +9730,8 @@ function capRenderReport(w){
     '<div class="cap-cta"><h3>Quer saber se esse carro tem busca e apreensão?</h3>'+
     "<p>A Capivara mostra a situação do carro pela placa. A procura do banco é pelo CPF de quem assinou o financiamento: faça a consulta única veicular e veja em que etapa está a busca e apreensão desse carro.</p>"+
     '<button class="btn btn-accent" data-nav="consulta" type="button">Fazer a consulta única veicular</button></div>'+
-    '<div class="cap-sources">'+
-    (R.fontes?"<p><b>Fontes consultadas:</b><br>"+capTextBlock(R.fontes)+"</p>":"")+
-    (R.avisos?"<p><b>Avisos:</b><br>"+capTextBlock(R.avisos)+"</p>":"")+
-    "<p>Relatório montado a partir das bases oficiais consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p></div>"+
     '<div class="cap-actions">'+
     '<button class="btn btn-ghost" data-cap-new type="button">Nova Capivara</button></div>'+
-    '<div class="cap-cta"><h3>Quer ser avisado quando isso andar? Vigia esse carro</h3>'+
-    "<p>A Capivara é a foto de hoje. Com a vigilância ligada, o Alerta Total varre os tribunais em varreduras frequentes e te avisa no WhatsApp assim que a procura se mexer — antes do oficial chegar.</p>"+
-    '<button class="btn btn-accent" data-cap-vigia type="button">Vigiar esse carro</button></div>'+
     '<button class="btn btn-accent btn-block" data-cap-pdf type="button" style="margin:0 0 16px;padding:17px;font-size:17px">⬇️ Baixar PDF do relatório</button>'+
     '<p class="hint" style="margin:-6px 0 4px">O botão baixa o relatório: abra o arquivo e escolha <b>“Salvar como PDF”</b> para guardar.</p>';
   capShow("report");
@@ -9783,7 +9782,7 @@ function capPrintHTML(w){
   var overallSeal=capSealNorm(overall.seal||w.overall_seal);
   var consulted=R.consulted_at||w.completed_at||w.created_at;
   var title=[vehicle.brand,vehicle.model,vehicle.year].filter(Boolean).join(" ")||w.vehicle_model||"Veículo consultado";
-  var details=[vehicle.color,vehicle.fuel,vehicle.city].filter(Boolean).join(" · ");
+  var details=[vehicle.color,vehicle.fuel,capCityLabel(vehicle.city)].filter(Boolean).join(" · ");
   var fipeText=capFipeText(vehicle.fipe);
   var sections=(Array.isArray(R.sections)?R.sections:[]).filter(function(sec){
     return !/busca|apreens/i.test(String(sec.id||"")+" "+String(sec.title||""));
@@ -9864,9 +9863,6 @@ function capPrintHTML(w){
     '<div class="cap-p-trust">🦫 <span class="cap-p-trust-strong">Dados oficiais, direto da fonte:</span> <b>nada de dado roubado ou inventado.</b> A Capivara puxa das bases oficiais do Detran e dos órgãos de trânsito — só pela placa, em minutos.</div>'+
     '<div class="cap-p-invite"><h3>Quer saber se esse carro tem busca e apreensão?</h3>'+
     '<p>Faça a consulta única veicular por <span class="cap-p-invite-price">R$ 29,89</span> em <b>alertatotal.app</b> — a procura do banco é pelo CPF de quem assinou o financiamento.</p></div>'+
-    (R.fontes?'<div class="cap-p-sources"><b>Fontes consultadas</b>'+capTextBlock(R.fontes)+"</div>":"")+
-    (R.avisos?'<div class="cap-p-sources"><b>Avisos</b>'+capTextBlock(R.avisos)+"</div>":"")+
-    '<p class="cap-p-honesty">Relatório montado a partir das bases oficiais consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p>'+
     '<p class="cap-p-company">Relatório gerado pelo Alerta Total · alertatotal.app · Grupo Facilita · CNPJ 62.952.059/0001-37</p>'+
     '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+" · Versão "+esc(APP_VERSION)+"</p></div>";
 }
@@ -9975,7 +9971,6 @@ document.addEventListener("click",function(e){
     document.getElementById("cap-plate").focus({preventScroll:true});
     return;
   }
-  if(e.target.closest("[data-cap-vigia]")){capVigia();return}
   if(e.target.closest("[data-cap-correct]")){capCorrectPlate();return}
   if(e.target.closest("[data-cap-retry]")){
     if(capivara.reportId||selectedCapivaraId){capivara.reportId=selectedCapivaraId||capivara.reportId;capivara.approved=true;capShow("pay");capStartGenerating();capFetchReport()}
@@ -9988,20 +9983,6 @@ document.addEventListener("click",function(e){
     return;
   }
 });
-function capVigia(){
-  var w=capivara.currentReport||{};
-  var R=w.report||{};
-  var plate=R.plate||w.plate||cleanPlate(document.getElementById("cap-plate").value);
-  var block=addVehicleBlock();
-  if(block){
-    openPlano();
-    toast(block+" Com o plano ativo, você adiciona esse carro e a vigilância começa.");
-    return;
-  }
-  showTab("adicionar");
-  if(plate)vehLookup.setPlate(plate);
-  toast("Placa preenchida. Informe o CPF do titular e toque em “Salvar e começar a vigiar”.");
-}
 /* demonstração (sem back): relatório fictício, sem chamada paga */
 function capDemoList(){
   return [{id:"demo-1",plate:"ABC1D23",level:"total",status:"concluida",overall_seal:"warn",created_at:new Date().toISOString(),completed_at:new Date().toISOString(),vehicle_model:"Chevrolet Onix LT 1.0"}];
@@ -10025,9 +10006,7 @@ function capDemoReport(){
         {id:"debitos",title:"Débitos do veículo",seal:"ok",seal_text:"Em dia",main:"Documento em dia",lines:["<b>Licenciamento:</b> em dia","<b>IPVA:</b> em dia","<b>Multas:</b> em dia"]},
         {id:"sinistro",title:"Sinistro (acidente)",seal:"ok",seal_text:"Nada consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro nas bases consultadas. Acidente sem seguro pode não aparecer — inspeção continua valendo."]},
         {id:"leilao",title:"Leilão",seal:"ok",seal_text:"Nada consta",main:"Sem passagem por leilão",lines:["Nenhum leilão nas bases consultadas."]}
-      ],
-      fontes:["Demonstração com dados fictícios — no uso real, as bases oficiais consultadas aparecem aqui."],
-      avisos:["Este é um relatório de exemplo (Onix, placa ABC1D23). Nenhum dado real foi consultado e nada foi cobrado.","Foto do momento: os dados valem para a data da consulta e podem mudar depois."]
+      ]
     }
   };
   /* a demonstração respeita o nível, igual ao relatório real */
