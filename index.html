@@ -2833,7 +2833,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <span class="painel-neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>
           <span class="painel-neg-title">Com problema para quitar o seu veículo com o banco?</span>
           <span class="painel-neg-resolve">Nós resolvemos.</span>
-          <span class="painel-neg-text">A Facilita, empresa do mesmo grupo do Alerta Total, negocia direto com o banco por você. Análise do saldo sem custo — você só fecha se a proposta valer a pena.</span>
+          <span class="painel-neg-text">A Facilita, empresa do mesmo grupo do Alerta Total, negocia direto com o banco por você. Análise do saldo sem custo.</span>
           <span class="painel-neg-btn">Quero meu desconto</span>
         </button>
       </section>
@@ -4298,7 +4298,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1210";
+const APP_VERSION = "2026-12-18-1213";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5841,7 +5841,7 @@ function openNegotiation(presetVehicleId){
     if(step===0){
       html='<span class="neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>'+
         '<h2 id="modal-title" class="neg-title">Quite o carro pagando <span class="neg-green">até 80%</span> <span class="neg-green">menos.</span></h2>'+
-        '<p class="sub neg-sub">A Facilita negocia direto com o banco por você. <b>Você só fecha se a proposta valer a pena.</b></p>'+
+        '<p class="sub neg-sub">A Facilita negocia direto com o banco por você.</p>'+
         '<ul class="neg-benefits"><li>✅ Análise do seu saldo sem custo</li><li>⚡ Contato rápido no WhatsApp</li><li>🚗 Carro quitado e fora da mira</li></ul>'+
         '<button class="btn btn-accent btn-block neg-cta" id="neg-start" type="button">Quero meu desconto</button>'+
         '<p class="neg-foot">Desconto de até 80%, conforme análise e aprovação do banco. Cada caso tem uma proposta diferente.</p>'+honeypot();
@@ -5938,7 +5938,7 @@ function openNegotiation(presetVehicleId){
         '<h2 id="modal-title" class="neg-title">Analisamos suas respostas'+(first?", "+esc(first):"")+'!</h2>'+
         '<div class="neg-result">'+
         '<p>Com base nas informações que você compartilhou, seu caso tem perfil para negociação de quitação com desconto — de até 80%, conforme análise e aprovação do banco.</p>'+
-        '<p>A Facilita (empresa do mesmo grupo do Alerta Total) vai te chamar no WhatsApp com a análise do seu saldo, sem custo. Você só fecha se a proposta valer a pena.</p>'+
+        '<p>A Facilita (empresa do mesmo grupo do Alerta Total) vai te chamar no WhatsApp com a análise do seu saldo, sem custo.</p>'+
         '<p><b>Fique atento ao seu WhatsApp</b> — a mensagem pode chegar a qualquer momento.</p></div>'+
         '<p class="hint error neg-error" id="neg-submit-error" role="alert" hidden></p>'+
         '<button class="btn btn-pix btn-block neg-cta" id="neg-submit" type="button">Quero meu desconto</button>'+honeypot();
