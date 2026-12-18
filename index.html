@@ -3703,12 +3703,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sinistro</b> — possui registro ou não</span></li>
             <li><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.8l5 5L19.5 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Leilão</b> e valor <b>FIPE</b></span></li>
           </ul>
-          <div class="pl-row">
-            <div class="pl-input"><label class="f" for="consult-plate">Placa do veículo</label><input id="consult-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="consult-plate-status" disabled></div>
-            <button class="btn btn-brand pl-btn" id="btn-consult-plate" type="button" disabled>Consultar a placa</button>
-          </div>
+          <div class="pl-input"><label class="f" for="consult-plate">Placa do veículo</label><input id="consult-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="consult-plate-status" disabled></div>
+          <p class="hint" style="margin-top:9px">É só digitar a placa: a consulta dela só roda depois do Pix, dentro do relatório.</p>
           <div class="pl-status" id="consult-plate-status" role="status" aria-live="polite"></div>
-          <div class="autofill-summary" id="consult-autofill-summary" aria-live="polite"></div>
           <div class="upsell-total"><span id="consult-total-label">Total no Pix — só a etapa pelo CPF</span><b id="consult-total-value">R$ 29,89</b></div>
         </div>
         <button class="btn btn-accent btn-block" id="btn-consult-go" type="button" style="padding:18px;font-size:18px;margin-top:8px">Descobrir a etapa agora — R$ 29,89</button>
@@ -3933,7 +3930,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2304";
+const APP_VERSION = "2026-12-17-2307";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7295,22 +7292,21 @@ Object.keys(AUTOFILL_FIELDS).forEach(function(k){
     if(this.value.trim()==="")this.closest("[data-autofill-field]").classList.remove("has-src");
   });
 });
-var consultLookup=wirePlateLookup({
-  input:"consult-plate",button:"btn-consult-plate",status:"consult-plate-status",summary:"consult-autofill-summary",
-  foundHTML:function(data,plate){
-    return "<span><b>Encontramos o carro ✓</b> A situação completa da placa "+esc(plate)+" — documento, Renajud, gravame, sinistro e leilão — entra no relatório após o Pix.</span>";
-  },
-  notFoundHTML:function(plate){
-    return "<span><b>Placa registrada.</b> Não retornamos os dados cadastrais da placa "+esc(plate)+" agora — confira se digitou certo (ABC1D23 ou ABC1234). A placa fica na consulta e a situação do carro entra no relatório após o Pix.</span>";
-  },
-  failedHTML:function(plate){
-    return "<span><b>A busca falhou agora.</b> Não foi a placa "+esc(plate)+" — tenta de novo em instantes. A placa fica na consulta e a situação do carro entra no relatório após o Pix.</span>";
-  },
-  onFound:function(data,plate){
-    state.consultVehicle={plate:plate,brand:data.brand,model:data.model,year:data.year,color:data.color,fuel:data.fuel,city:data.city,fipe:data.fipe};
-  },
-  onNotFound:function(plate){state.consultVehicle={plate:plate}},
-  onStale:function(){state.consultVehicle=null}
+/* Upsell da consulta única: antes do Pix a pessoa só DIGITA a placa
+   (limpeza de formato, sem chamar a fonte e sem mostrar dado nenhum
+   do veículo). A consulta da placa só roda depois da compra, dentro
+   do relatório — placa errada aparece lá, tratada pelo servidor. */
+var consultPlateInput=document.getElementById("consult-plate");
+consultPlateInput.addEventListener("input",function(){
+  var cleaned=cleanPlate(this.value);
+  if(this.value!==cleaned)this.value=cleaned;
+  this.classList.remove("err");
+  var status=document.getElementById("consult-plate-status");
+  status.className="pl-status";status.innerHTML="";
+  state.consultVehicle=null;
+});
+consultPlateInput.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();document.getElementById("btn-consult-go").click()}
 });
 
 /* ---------- CPF ---------- */
@@ -8576,12 +8572,10 @@ function setConsultStep(n){
 function upsellChecked(){return document.getElementById("consult-upsell-check").checked}
 function syncUpsellUI(){
   var on=upsellChecked(),card=document.getElementById("consult-upsell"),
-      plate=document.getElementById("consult-plate"),btn=document.getElementById("btn-consult-plate");
+      plate=document.getElementById("consult-plate");
   card.classList.toggle("on",on);
   card.classList.toggle("upsell-off",!on);
   plate.disabled=!on;
-  if(!on)btn.disabled=true;
-  else btn.disabled=cleanPlate(plate.value).length!==7;
   document.getElementById("consult-total-label").textContent=on
     ?"Total no Pix — etapa pelo CPF + situação do veículo"
     :"Total no Pix — só a etapa pelo CPF";
@@ -8600,7 +8594,7 @@ document.getElementById("consult-upsell-check").addEventListener("change",functi
 document.getElementById("consult-upsell").addEventListener("click",function(e){
   if(e.target.closest("label,button,a,input,select,textarea"))return;
   var check=document.getElementById("consult-upsell-check");
-  if(check.checked&&e.target.closest(".pl-row,.pl-status,.autofill-summary,.upsell-total"))return;
+  if(check.checked&&e.target.closest(".pl-input,.pl-status,.upsell-total"))return;
   check.checked=!check.checked;
   check.dispatchEvent(new Event("change",{bubbles:true}));
 });
@@ -9257,7 +9251,9 @@ document.getElementById("btn-consult-again").addEventListener("click",function()
   state.report=null;state.reportMeta=null;
   document.getElementById("consult-upsell-check").checked=false;
   document.getElementById("consult-cpf").value="";
-  consultLookup.reset();
+  document.getElementById("consult-plate").value="";
+  var plateStatus=document.getElementById("consult-plate-status");
+  plateStatus.className="pl-status";plateStatus.innerHTML="";
   syncUpsellUI();
   setConsultStep(1);
 });
