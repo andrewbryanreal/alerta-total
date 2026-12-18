@@ -775,7 +775,11 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .pl-input input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(18,63,130,.15)}
 .pl-input input.err{border-color:var(--bad)}
 .pl-btn{flex:none;padding:15px 24px;touch-action:manipulation}
-.pl-btn[disabled]{opacity:.45;cursor:not-allowed}
+/* botão de placa incompleta: apagado, mas tocável (aria-disabled, nunca
+   disabled) — toque em botão disabled some sem resposta no celular e a
+   pessoa precisa tocar de novo; tocável, o primeiro toque explica o erro */
+.pl-btn[disabled],.pl-btn[aria-disabled="true"]{opacity:.45}
+#btn-cap-go,#btn-consult-go,[data-add-upsell],[data-cap-correct]{touch-action:manipulation}
 .pl-status{display:none;gap:11px;align-items:flex-start;border-radius:14px;padding:13px 15px;margin-top:14px;font-size:14.5px;line-height:1.55}
 .pl-status.show{display:flex}
 .pl-status.searching{background:var(--card);border:1.5px solid var(--line);color:var(--brand-ink);font-weight:800;align-items:center}
@@ -2049,21 +2053,25 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .cap-p-overall-label{font-size:11px;letter-spacing:.15em;font-weight:900;text-transform:uppercase;opacity:.88}
   .cap-p-overall-text{font-size:19.5px;font-weight:900;line-height:1.32;letter-spacing:-.01em;margin:2px 0 10px}
   .cap-p-counts{display:flex;gap:8px;flex-wrap:wrap}
-  .cap-p-count{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800}
+  .cap-p-count{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:4px 12px;font-size:12.5px;line-height:1.35;font-weight:800;max-width:100%;overflow-wrap:break-word}
   .cap-p-overall.warn .cap-p-count{background:rgba(58,42,0,.1);border-color:rgba(58,42,0,.3)}
   .cap-p-section{background:#fff;border:1.5px solid #dbe5f3;border-top:8px solid #98a5ba;border-radius:16px;padding:16px 18px 15px;margin-bottom:12px;break-inside:avoid;box-shadow:0 12px 26px -20px rgba(11,42,91,.5)}
   .cap-p-section.ok{border-top-color:#12b76a}
   .cap-p-section.warn{border-top-color:#f5b301}
   .cap-p-section.bad{border-top-color:#d92d20}
   .cap-p-section.none{border-top-color:#98a5ba}
-  .cap-p-section-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .cap-p-section-title{display:flex;align-items:center;gap:12px;min-width:0}
+  /* título + selo: selo longo (mandado expedido, veículo localizado…)
+     nunca sobrepõe o título — se não couber ao lado, desce para a
+     linha de baixo; se ainda for mais largo que a seção, o texto
+     quebra dentro do selo */
+  .cap-p-section-top{display:flex;justify-content:space-between;align-items:center;gap:10px 12px;flex-wrap:wrap}
+  .cap-p-section-title{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 230px}
   .cap-p-section-icon{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#eef4ff;border:1.5px solid #c9dcfa}
   .cap-p-section.ok .cap-p-section-icon{background:#ecfdf3;border-color:#a6e8c5}
   .cap-p-section.warn .cap-p-section-icon{background:#fffaeb;border-color:#fedf89}
   .cap-p-section.bad .cap-p-section-icon{background:#fef3f2;border-color:#f5c6c0}
   .cap-p-section-top h2{font-size:17.5px;font-weight:900;letter-spacing:-.01em;margin:0;color:#0b2a5b;line-height:1.2}
-  .cap-p-seal{flex:none;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:900;border:1.5px solid #cfd9e8;background:#f2f4f7;color:#5b6b82}
+  .cap-p-seal{flex:0 1 auto;max-width:100%;margin-left:auto;border-radius:18px;padding:7px 15px;font-size:12.5px;line-height:1.35;font-weight:900;text-align:center;overflow-wrap:break-word;border:1.5px solid #cfd9e8;background:#f2f4f7;color:#5b6b82}
   .cap-p-seal.ok{background:#d3f8df;color:#05603a;border-color:#75e0a7}
   .cap-p-seal.warn{background:#fef0c7;color:#93370d;border-color:#fec84b}
   .cap-p-seal.bad{background:#fee4e2;color:#912018;border-color:#fda29b}
@@ -2663,7 +2671,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               </ul>
               <div class="pl-row">
                 <div class="pl-input"><label class="f" for="veh-plate">Placa do veículo</label><input id="veh-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="veh-plate-status"></div>
-                <button class="btn btn-brand pl-btn" id="btn-plate-lookup" type="button" disabled>Buscar dados pela placa</button>
+                <button class="btn btn-brand pl-btn" id="btn-plate-lookup" type="button" aria-disabled="true">Buscar dados pela placa</button>
               </div>
               <div class="pl-status" id="veh-plate-status" role="status" aria-live="polite"></div>
               <div class="autofill-summary" id="veh-autofill-summary" aria-live="polite"></div>
@@ -3930,7 +3938,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2313";
+const APP_VERSION = "2026-12-17-2333";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7175,6 +7183,67 @@ function normalizeIdentity(v,plate){
 }
 function cleanPlate(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7)}
 function validPlate(p){return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p)}
+/* Um toque só vale (celular), em todo botão que age sobre a placa
+   digitada — Carteira, Capivara, consulta única e adicionais.
+   Causa do toque perdido: com o teclado aberto, tocar no botão tirava
+   o foco do campo, o teclado fechava e a tela pulava no meio do toque;
+   o clique nascia no elemento errado (ou em nenhum) e só o segundo
+   toque, já sem teclado, funcionava. Correção na causa, sem simular
+   clique duplo: o toque não tira o foco (teclado e tela parados) e a
+   ação dispara ao levantar o dedo. NÃO conferir a posição do botão ao
+   levantar: se a tela pulou mesmo assim, o botão mudou de lugar e a
+   conferência descartava o toque — vale o movimento do dedo (arrastou
+   para rolar a tela, cancela; parado, dispara). O clique que o mesmo
+   toque gera logo depois é ignorado para não agir duas vezes; Enter/
+   Espaço no botão e Enter no campo seguem pelo clique. */
+function bindOneTap(el,fn){
+  var armedId=null,downX=0,downY=0,lastRun=0;
+  el.addEventListener("pointerdown",function(e){
+    if(el.disabled||e.button>0)return;
+    armedId=e.pointerId;downX=e.clientX;downY=e.clientY;
+    e.preventDefault();
+  });
+  el.addEventListener("pointerup",function(e){
+    if(armedId!==e.pointerId)return;
+    armedId=null;
+    if(Math.abs(e.clientX-downX)>28||Math.abs(e.clientY-downY)>28)return;
+    lastRun=Date.now();
+    fn.call(el,e);
+  });
+  el.addEventListener("pointercancel",function(){armedId=null});
+  el.addEventListener("click",function(e){
+    if(Date.now()-lastRun<1000)return;
+    fn.call(el,e);
+  });
+}
+/* mesmo toque único para botão que nasce depois (relatório): escuta no
+   documento em captura e segura o clique do mesmo toque para o handler
+   antigo de clique não agir de novo */
+function bindOneTapDelegated(selector,fn){
+  var armed=null,downX=0,downY=0,lastEl=null,lastRun=0;
+  function match(e){return e.target&&e.target.closest?e.target.closest(selector):null}
+  document.addEventListener("pointerdown",function(e){
+    var el=match(e);
+    if(!el||el.disabled||e.button>0)return;
+    armed={id:e.pointerId,el:el};downX=e.clientX;downY=e.clientY;
+    e.preventDefault();
+  },true);
+  document.addEventListener("pointerup",function(e){
+    if(!armed||armed.id!==e.pointerId)return;
+    var el=armed.el;armed=null;
+    if(Math.abs(e.clientX-downX)>28||Math.abs(e.clientY-downY)>28)return;
+    lastEl=el;lastRun=Date.now();
+    fn.call(el,e);
+  },true);
+  document.addEventListener("pointercancel",function(){armed=null},true);
+  document.addEventListener("click",function(e){
+    var el=match(e);
+    if(!el)return;
+    e.stopPropagation();
+    if(el===lastEl&&Date.now()-lastRun<1000)return;
+    fn.call(el,e);
+  },true);
+}
 /* Desfecho da busca: found (dados prontos), not_found (a fonte não
    tem essa placa) e source_failed (a busca falhou agora) — falha da
    fonte nunca vira "Não encontramos essa placa". */
@@ -7208,7 +7277,7 @@ function plateSummaryHTML(d){
 function wirePlateLookup(opts){
   var input=document.getElementById(opts.input),btn=document.getElementById(opts.button),
       status=document.getElementById(opts.status),summary=document.getElementById(opts.summary),
-      searchedPlate="",searching=false,armedPointer=null,lastPointerRun=0;
+      searchedPlate="",searching=false;
   function setStatus(kind,html){
     status.className="pl-status show "+kind;
     status.innerHTML=html;
@@ -7216,7 +7285,11 @@ function wirePlateLookup(opts){
   function syncBtn(){
     var cleaned=cleanPlate(input.value);
     if(input.value!==cleaned)input.value=cleaned;
-    btn.disabled=searching||input.value.length!==7;
+    /* nunca disabled: se o "input" do último caractere se perder no
+       teclado do celular, botão disabled engole o primeiro toque em
+       silêncio e só o segundo (após o blur acertar) busca. Apagado via
+       aria-disabled, o toque chega e runSearch explica o que falta. */
+    btn.setAttribute("aria-disabled",(searching||input.value.length!==7)?"true":"false");
     if(searchedPlate&&input.value!==searchedPlate){
       searchedPlate="";
       summary.className="autofill-summary";summary.innerHTML="";
@@ -7226,10 +7299,12 @@ function wirePlateLookup(opts){
   }
   input.addEventListener("input",function(){input.classList.remove("err");syncBtn()});
   /* placa colada/preenchida pelo teclado pode não disparar "input":
-     o "change" (ao sair do campo) também acerta o botão */
+     "change" (ao sair do campo) e o fim da composição do teclado
+     (autocorreção do celular) também acertam o botão */
   input.addEventListener("change",syncBtn);
+  input.addEventListener("compositionend",syncBtn);
   input.addEventListener("keydown",function(e){
-    if(e.key==="Enter"){e.preventDefault();if(!btn.disabled)btn.click()}
+    if(e.key==="Enter"){e.preventDefault();syncBtn();btn.click()}
   });
   function runSearch(){
     if(searching)return;
@@ -7239,7 +7314,7 @@ function wirePlateLookup(opts){
       setStatus("notfound","<span><b>Confira a placa.</b> Ela tem 7 caracteres, no formato ABC1D23 (Mercosul) ou ABC1234 (antiga).</span>");
       return;
     }
-    searching=true;btn.disabled=true;
+    searching=true;btn.setAttribute("aria-disabled","true");
     var oldLabel=btn.textContent;btn.textContent="Buscando…";
     summary.className="autofill-summary";summary.innerHTML="";
     setStatus("searching",'<span class="spinner"></span><span>Buscando os dados da placa '+esc(plate)+"…</span>");
@@ -7268,34 +7343,13 @@ function wirePlateLookup(opts){
       if(opts.onNotFound)opts.onNotFound(plate);
     });
   }
-  /* Um toque só busca (celular): com o teclado aberto, tocar no botão
-     tirava o foco da placa, o teclado fechava e a tela pulava no meio
-     do toque — o clique se perdia e só o segundo toque buscava.
-     Agora o toque não tira o foco (teclado e tela parados) e a busca
-     dispara ao levantar o dedo sobre o botão; o clique que vem logo
-     depois do mesmo toque é ignorado para não buscar duas vezes.
-     Teclado (Enter/Espaço no botão, Enter na placa) segue pelo clique. */
-  btn.addEventListener("pointerdown",function(e){
-    if(btn.disabled||searching||e.button>0)return;
-    armedPointer=e.pointerId;
-    e.preventDefault();
-  });
-  btn.addEventListener("pointerup",function(e){
-    if(armedPointer!==e.pointerId)return;
-    armedPointer=null;
-    var r=btn.getBoundingClientRect();
-    if(e.clientX<r.left-12||e.clientX>r.right+12||e.clientY<r.top-12||e.clientY>r.bottom+12)return;
-    lastPointerRun=Date.now();
-    runSearch();
-  });
-  btn.addEventListener("pointercancel",function(){armedPointer=null});
-  btn.addEventListener("click",function(){
-    if(Date.now()-lastPointerRun<700)return;
-    runSearch();
-  });
+  /* um toque só busca — ver bindOneTap. Antes de buscar, acerta o
+     valor do campo (último caractere pode ter ficado só na composição
+     do teclado) para a busca sair com a placa completa já no 1º toque */
+  bindOneTap(btn,function(){syncBtn();runSearch()});
   return {
-    setPlate:function(p){input.value=cleanPlate(p);input.classList.remove("err");syncBtn();if(!btn.disabled)btn.click()},
-    reset:function(){searchedPlate="";input.value="";status.className="pl-status";status.innerHTML="";summary.className="autofill-summary";summary.innerHTML="";btn.disabled=true}
+    setPlate:function(p){input.value=cleanPlate(p);input.classList.remove("err");syncBtn();if(input.value.length===7)btn.click()},
+    reset:function(){searchedPlate="";input.value="";status.className="pl-status";status.innerHTML="";summary.className="autofill-summary";summary.innerHTML="";btn.setAttribute("aria-disabled","true")}
   };
 }
 var AUTOFILL_FIELDS={brand:"veh-brand",model:"veh-model",year:"veh-year",color:"veh-color",fuel:"veh-fuel",city:"veh-city",fipe:"veh-fipe"};
@@ -8849,7 +8903,8 @@ document.getElementById("btn-copy").addEventListener("click",function(){
     navigator.clipboard.writeText(code.value).then(done,function(){code.select();document.execCommand("copy");done()});
   }else{code.select();document.execCommand("copy");done()}
 });
-document.getElementById("btn-consult-go").addEventListener("click",function(){
+/* toque único: CPF/placa digitados com teclado aberto, o 1º toque já gera */
+bindOneTap(document.getElementById("btn-consult-go"),function(){
   var input=document.getElementById("consult-cpf"),hint=document.getElementById("consult-hint");
   var d=digits(input.value);
   if(!validCpf(d)){
@@ -9249,8 +9304,9 @@ document.addEventListener("click",function(e){
   }
   var neg=e.target.closest("[data-negotiate]");
   if(neg){openNegotiation();return}
-  var add=e.target.closest("[data-add-upsell]");
-  if(!add)return;
+});
+/* adicional pela placa no relatório: toque único (ver bindOneTap) */
+function addUpsellFromReport(add){
   var slotEl=add.closest(".veh-situation-slot");
   var input=slotEl?slotEl.querySelector(".offer-plate"):null;
   var hint=slotEl?slotEl.querySelector(".offer-plate-hint"):null;
@@ -9274,12 +9330,21 @@ document.addEventListener("click",function(e){
   setBtnWaiting(add,"Gerando seu Pix…");
   startConsultPix({type:"upsell",consultation_id:consultPay.consultationId,access_token:consultPay.accessToken,plate:plate},"additional",plate)
     .then(function(){clearBtnWaiting(add,addLabel)});
-});
+}
+bindOneTapDelegated("[data-add-upsell]",function(){addUpsellFromReport(this)});
 document.addEventListener("input",function(e){
   if(e.target.classList&&e.target.classList.contains("offer-plate")){
     e.target.value=cleanPlate(e.target.value);
     e.target.classList.remove("err");
   }
+});
+/* Enter na placa do adicional também adiciona */
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter"||!e.target.classList||!e.target.classList.contains("offer-plate"))return;
+  e.preventDefault();
+  var slotEl=e.target.closest(".veh-situation-slot");
+  var add=slotEl?slotEl.querySelector("[data-add-upsell]"):null;
+  if(add)add.click();
 });
 document.getElementById("btn-consult-back").addEventListener("click",function(){
   if(consultStep===2&&state.consultAdditional&&state.report){
@@ -9440,8 +9505,9 @@ document.querySelectorAll("[data-cap-level]").forEach(function(b){
   b.addEventListener("click",function(){capSelectLevel(b.dataset.capLevel)});
 });
 capSelectLevel("completa");
-/* gerar: cria o Pix dentro do app */
-document.getElementById("btn-cap-go").addEventListener("click",function(){
+/* gerar: cria o Pix dentro do app — toque único (placa digitada com
+   teclado aberto, o 1º toque já gera; ver bindOneTap) */
+bindOneTap(document.getElementById("btn-cap-go"),function(){
   var plateInput=document.getElementById("cap-plate");
   var plate=cleanPlate(plateInput.value);
   capFormError("");
@@ -10067,7 +10133,6 @@ document.addEventListener("click",function(e){
     document.getElementById("cap-plate").focus({preventScroll:true});
     return;
   }
-  if(e.target.closest("[data-cap-correct]")){capCorrectPlate();return}
   if(e.target.closest("[data-cap-retry]")){
     if(capivara.reportId||selectedCapivaraId){capivara.reportId=selectedCapivaraId||capivara.reportId;capivara.approved=true;capShow("pay");capStartGenerating();capFetchReport()}
     return;
@@ -10078,6 +10143,15 @@ document.addEventListener("click",function(e){
     capFormError("Gere um novo Pix para concluir esta Capivara — nada foi cobrado até aqui.");
     return;
   }
+});
+/* corrigir a placa da Capivara: toque único (ver bindOneTap); Enter no
+   campo também corrige e a placa limpa enquanto digita, igual às outras */
+bindOneTapDelegated("[data-cap-correct]",function(){capCorrectPlate()});
+document.addEventListener("input",function(e){
+  if(e.target.id==="cap-fix-plate"){e.target.value=cleanPlate(e.target.value);e.target.classList.remove("err")}
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target.id==="cap-fix-plate"){e.preventDefault();capCorrectPlate()}
 });
 /* demonstração (sem back): relatório fictício, sem chamada paga */
 function capDemoList(){
