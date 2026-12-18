@@ -1869,6 +1869,57 @@ img,svg{max-width:100%}
 .help-link .hl-ic{color:var(--ok);display:grid;place-items:center}
 .help-link.discreet{background:none;border:0;padding:10px 14px;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .help-link.discreet:hover{color:var(--brand-ink);background:none}
+/* Reembolso e erros (só dentro da Ajuda): política + formulário de
+   chamado com upload do print do erro da Capivara */
+.ticket-card{margin-top:16px}
+.ticket-card h2{margin:0 0 6px;font-size:21px;line-height:1.25}
+.ticket-card .f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
+.ticket-card .ticket-sub{margin:0 0 18px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.ticket-upload{display:block;border:2px dashed var(--line2);border-radius:16px;background:var(--card2);padding:20px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.ticket-upload:hover{border-color:var(--brand2);background:var(--blue-bg)}
+.ticket-upload:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.ticket-upload input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.ticket-upload .tu-ic{display:block;font-size:30px;line-height:1;margin-bottom:8px}
+.ticket-upload b{display:block;font-size:16.5px;color:var(--brand-ink)}
+.ticket-upload span{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:3px}
+.ticket-preview{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card2)}
+.ticket-preview img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:var(--card)}
+.ticket-preview .tp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;flex-wrap:wrap}
+.ticket-preview .tp-name{color:var(--muted);font-size:13.5px;font-weight:700;overflow-wrap:anywhere;flex:1;min-width:0}
+.ticket-hint{font-size:15px}
+.ticket-hint.ok{color:var(--ok);font-weight:800}
+/* Chamados no Painel ADM: foto do erro + reclamação para analisar
+   antes de qualquer conversa no WhatsApp */
+.adm-tickets-note{margin:0 0 6px;color:var(--muted);line-height:1.55;font-size:14.5px}
+.adm-tickets-hint{font-size:15px;margin:10px 2px 0}
+.adm-tickets-hint.ok{color:var(--ok);font-weight:800}
+.adm-tickets-hint.warn{color:var(--warn-ink);font-weight:800;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:13px;padding:12px 14px}
+.adm-ticket{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:flex-start}
+.adm-ticket:first-child{border-top:0;padding-top:6px}
+.adm-ticket:last-child{padding-bottom:4px}
+.adm-ticket-thumb{flex:none;width:132px;padding:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card2);cursor:pointer}
+.adm-ticket-thumb img{display:block;width:100%;height:176px;object-fit:cover;object-position:top}
+.adm-ticket-thumb span{display:block;padding:8px 6px;font-size:12.5px;font-weight:900;color:var(--brand-ink);background:var(--blue-bg)}
+.adm-ticket-thumb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adm-ticket-noimg{flex:none;width:132px;min-height:120px;display:grid;place-items:center;text-align:center;border:1.5px dashed var(--line2);border-radius:14px;color:var(--muted);font-size:13px;font-weight:700;padding:12px}
+.adm-ticket-main{flex:1;min-width:0}
+.adm-ticket-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-ticket-head b{font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.adm-ticket-meta{color:var(--muted);font-size:13.5px;line-height:1.55;margin:4px 0 0;overflow-wrap:anywhere}
+.adm-ticket-desc{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-ticket-refund{margin:10px 0 0;font-size:14px;line-height:1.55;font-weight:800;color:var(--brand-ink)}
+.adm-ticket-note-line{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.adm-ticket-note{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:13px;background:var(--card2);color:var(--ink);outline:none;font-size:15px;margin-top:14px}
+.adm-ticket-note:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.adm-ticket-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.adm-ticket-actions .btn{padding:13px 18px}
+.ticket-modal-img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+@media(max-width:560px){
+  .adm-ticket{flex-direction:column}
+  .adm-ticket-thumb,.adm-ticket-noimg{width:100%}
+  .adm-ticket-thumb img{height:220px}
+  .adm-ticket-actions .btn{flex:1 1 100%}
+}
 @media(max-width:560px){
   .help-wa-btn{font-size:17px;padding:17px 18px}
 }
@@ -3006,6 +3057,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="ai-txt"><b>Como funciona a Capivara?</b></span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
+            <button class="acct-item" data-help-go="reembolso" type="button">
+              <span class="ai-ic" aria-hidden="true">🧾</span>
+              <span class="ai-txt"><b>Reembolso e erros</b><span>Política de reembolso e chamado com imagem do erro</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
             <button class="acct-item whats" data-help-go="whatsapp" type="button">
               <span class="ai-ic" aria-hidden="true">💬</span>
               <span class="ai-txt"><b>Falar no WhatsApp</b><span>Não achou sua dúvida? Fale com a gente aqui</span></span>
@@ -3119,6 +3175,48 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <p>É <b>só pela placa</b>, sem precisar do CPF: você digita a placa, escolhe o tamanho — <b>Básica</b> (R$ 14,90), <b>Completa</b> (R$ 29,90) ou <b>Total</b> (R$ 59,90) —, paga no <b>Pix</b> e o relatório sai <b>na tela</b>, com <b>PDF para baixar</b>. Ele fica guardado em “Minhas capivaras”.</p>
             <p class="cap-trust"><span>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa das <b>bases oficiais do Detran e dos órgãos de trânsito</b>, de forma legalizada — <b>100% oficiais</b>, só pela placa, em minutos.</span></p>
             <button class="btn btn-accent btn-block" data-tab="capivara" type="button">🦫 Abrir a Capivara</button>
+          </div>
+        </div>
+
+        <div class="help-view acct-narrow" data-help-view="reembolso" hidden>
+          <button class="sub-back" data-help-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Reembolso e erros</h1>
+            </div>
+          </div>
+          <div class="card help-answer">
+            <p><b>Planos mensais (Essencial, Plus e Frota):</b> não há reembolso da mensalidade já paga, porque a vigilância fica ativa durante todo o período contratado. Você pode cancelar a renovação e usar até o fim do período pago.</p>
+            <p><b>Consulta única:</b> não há reembolso após a entrega do relatório, porque a consulta é executada na hora.</p>
+            <p><b>Capivara:</b> se o relatório apresentar erro do sistema (relatório vazio, dados trocados, falha na geração), você pode pedir reembolso abrindo um chamado aqui embaixo e enviando o print do erro. Nossa equipe analisa o print e, confirmando o erro, devolve o valor no mesmo Pix. Sem o print do erro, o reembolso não é analisado. Arrependimento ou discordância com o resultado não geram reembolso.</p>
+          </div>
+          <div class="card ticket-card">
+            <h2>Abrir chamado</h2>
+            <p class="ticket-sub">Deu erro na Capivara? Conte o que aconteceu e envie o <b>print do erro</b>. Nossa equipe analisa aqui mesmo — você não precisa chamar no WhatsApp agora.</p>
+            <form id="form-ticket" novalidate>
+              <div class="field">
+                <label class="f" for="ticket-desc">Conte o que aconteceu</label>
+                <textarea id="ticket-desc" maxlength="2000" placeholder="Ex.: paguei a Capivara e o relatório veio vazio. A placa era ABC1D23."></textarea>
+              </div>
+              <div class="field">
+                <span class="f" id="ticket-file-label">Print do erro (obrigatório)</span>
+                <label class="ticket-upload" for="ticket-file">
+                  <input id="ticket-file" type="file" accept="image/*" aria-labelledby="ticket-file-label">
+                  <span class="tu-ic" aria-hidden="true">📸</span>
+                  <b>Enviar o print do erro</b>
+                  <span>Toque para escolher a imagem da galeria · até 3 MB</span>
+                </label>
+                <div class="ticket-preview" id="ticket-preview" hidden>
+                  <img id="ticket-preview-img" alt="Prévia do print do erro que você escolheu">
+                  <div class="tp-row">
+                    <span class="tp-name" id="ticket-file-name"></span>
+                    <button class="btn btn-ghost btn-sm" id="btn-ticket-remove" type="button">Trocar imagem</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hint ticket-hint" id="ticket-hint" role="status" aria-live="polite" hidden></p>
+              <button class="btn btn-accent btn-block" id="btn-ticket-submit" type="submit" style="padding:16px;margin-top:16px">Enviar chamado</button>
+            </form>
           </div>
         </div>
 
@@ -3568,6 +3666,13 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div id="adm-users-list"></div>
         </div>
 
+        <div class="sec-title"><h2>Chamados <span class="chip chip-bad" id="adm-tickets-badge" hidden></span></h2></div>
+        <div class="card">
+          <p class="adm-tickets-note">Reclamações e pedidos de reembolso da Capivara, com o <b>print do erro</b>, para você analisar aqui antes de qualquer conversa no WhatsApp.</p>
+          <p class="hint adm-tickets-hint" id="adm-tickets-hint" role="status" aria-live="polite" hidden></p>
+          <div id="adm-tickets-list"></div>
+        </div>
+
         <div class="sec-title"><h2>Cupons</h2></div>
         <div class="card">
           <p class="adm-coupon-note">Cupom dá dias grátis de <b>monitoramento</b> para quem você quiser — a pessoa digita o código na finalização do pagamento ou em Meu plano, e o acesso libera sem pagamento. A <b>Capivara continua paga</b>: cupom não vale para ela.</p>
@@ -3920,7 +4025,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         document.querySelectorAll("[data-config-view]").forEach(function(s){s.hidden=s.dataset.configView!==cs});
       }
       if(tab==="ajuda"){
-        var hs=["vigilancia","alerta","trocar-carro","cancelar-plano","relatorio","radar","capivara","whatsapp"].indexOf(sub2)>=0?sub2:"menu";
+        var hs=["vigilancia","alerta","trocar-carro","cancelar-plano","relatorio","radar","capivara","reembolso","whatsapp"].indexOf(sub2)>=0?sub2:"menu";
         document.querySelectorAll("[data-help-view]").forEach(function(s){s.hidden=s.dataset.helpView!==hs});
       }
     }
@@ -3944,7 +4049,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0141";
+const APP_VERSION = "2026-12-18-0147";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4107,7 +4212,7 @@ var selectedCapivaraId=null; /* relatório aberto (#/capivara/relatorio/ID) */
 var configSection=null; /* subtela de Sua conta (#/configuracoes/plano etc.); null = menu */
 var helpSection=null; /* subtela da Ajuda (#/ajuda/whatsapp etc.); null = lista */
 var CONFIG_SECTIONS={plano:1,imagem:1,senha:1};
-var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,whatsapp:1};
+var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,reembolso:1,whatsapp:1};
 /* Placa para comparar/buscar: maiúsculas, só letras e números.
    O cartão mostra a placa formatada ("ABC-1D23") e o endereço guarda
    sem hífen ("ABC1D23") — sem normalizar, o detalhe não acha o carro. */
@@ -8167,7 +8272,7 @@ function enterApp(user){
 }
 function clearSessionUI(){
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
-  state.adminUsers=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;
+  state.adminUsers=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;state.adminTickets=null;state.demoTickets=null;
   updateBannedScreen();
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;state.unreadAlerts=0;renderAlertsBadge();
   if(typeof clearCouponDraft==="function")clearCouponDraft();
@@ -10729,8 +10834,8 @@ function adminFetch(method,body){
    recarga em tempo ocioso, sem bloquear o Painel. */
 function loadAdmin(opts){
   opts=opts||{};
-  /* seções Usuários e Cupons carregam junto ao abrir/atualizar o Painel ADM */
-  if(currentTab==="adm"){loadAdminUsers();loadAdminCoupons()}
+  /* seções Usuários, Chamados e Cupons carregam junto ao abrir/atualizar o Painel ADM */
+  if(currentTab==="adm"){loadAdminUsers();loadAdminTickets();loadAdminCoupons()}
   if(!BACKEND_READY){
     admSetStatus("","");
     renderAdmin(state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN)));
@@ -10851,7 +10956,7 @@ document.getElementById("adm-balances").addEventListener("click",function(e){
   if(b)openRecharge(b.dataset.admRecharge);
 });
 document.getElementById("btn-adm-refresh").addEventListener("click",function(){
-  if(!BACKEND_READY){state.admin=null;state.demoUsers=null;state.demoCoupons=null}
+  if(!BACKEND_READY){state.admin=null;state.demoUsers=null;state.demoCoupons=null;state.demoTickets=null;state.adminTickets=null}
   loadAdmin({force:true});
   toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
 });
@@ -11158,6 +11263,377 @@ if(admCouponsList)admCouponsList.addEventListener("click",function(e){
     admCouponHint(nextActive?"Cupom ativado.":"Cupom desativado — ninguém consegue aplicar até você ativar de novo.","ok");
     loadAdminCoupons();
   }).catch(function(err){fail(err.message)});
+});
+/* ---------- chamados: reembolso da Capivara com print do erro ----------
+   Ajuda -> "Reembolso e erros" (só dentro da Ajuda): a pessoa conta
+   o que aconteceu, envia o print do erro (imagem obrigatória, até
+   3 MB) e o chamado cai na seção Chamados do Painel ADM, para o
+   Andrew analisar a foto e a reclamação antes de qualquer conversa
+   no WhatsApp.
+   Back: Edge Function ticket-create (POST autenticado):
+   {tipo:"capivara_erro",descricao,imagem_base64} -> {ok,ticket_id}
+   Back ADM: Edge Function admin-tickets (POST, só administrador):
+   {action:"list"} -> {ok,tickets:[{id,tipo,descricao,image_url,
+        status,refund_status,decision_note,created_at,
+        user_name,user_email}]}
+   {action:"aprovar_reembolso",ticket_id,note} -> {ok,refund_status}
+        "estornado" = Pix devolvido automaticamente;
+        "manual"/"falhou:..." = Andrew devolve manualmente
+   {action:"rejeitar",ticket_id,note} / {action:"marcar_respondido",
+        ticket_id,note}
+   Na demonstração (sem back), chamados fictícios e as ações valem
+   só nesta tela — inclusive o chamado aberto na Ajuda, que aparece
+   aqui na seção Chamados. */
+var DEMO_TICKET_IMG="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480">'+
+  '<rect width="360" height="480" fill="#0b2a5b"/>'+
+  '<rect x="24" y="72" width="312" height="336" rx="20" fill="#ffffff"/>'+
+  '<text x="180" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#0b2a5b">Capivara</text>'+
+  '<text x="180" y="225" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#b42318">Relatório vazio</text>'+
+  '<text x="180" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#5b6b82">nenhum dado apareceu</text>'+
+  '<text x="180" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#5b6b82">print de demonstração</text>'+
+  '</svg>');
+var DEMO_TICKETS=[
+  {id:"demo-ticket-1",tipo:"capivara_erro",descricao:"Paguei a Capivara Completa e o relatório veio vazio, sem nenhum dado do carro. Segue o print da tela.",image_url:DEMO_TICKET_IMG,status:"novo",refund_status:null,decision_note:null,created_at:"2026-12-17T20:14:00-03:00",user_name:"Maria Exemplo",user_email:"cliente1@exemplo.com"},
+  {id:"demo-ticket-2",tipo:"capivara_erro",descricao:"O relatório da Capivara trocou os dados: apareceu outro carro na placa que eu digitei.",image_url:DEMO_TICKET_IMG,status:"em_analise",refund_status:null,decision_note:"Conferindo com a fonte antes de decidir.",created_at:"2026-12-16T11:02:00-03:00",user_name:"João Exemplo",user_email:"cliente2@exemplo.com"}
+];
+function demoTicketsList(){
+  if(!state.demoTickets)state.demoTickets=JSON.parse(JSON.stringify(DEMO_TICKETS));
+  return state.demoTickets;
+}
+function ticketStatusKey(st){
+  st=String(st||"novo").toLowerCase();
+  if(st==="analise"||st==="em-analise")return "em_analise";
+  if(st==="aprovado")return "reembolso_aprovado";
+  if(st==="recusado")return "rejeitado";
+  if(st==="resolvido"||st==="fechado")return "respondido";
+  return st;
+}
+function ticketStatusMeta(st){
+  var map={
+    novo:["chip-bad","Novo"],
+    em_analise:["chip-blue","Em análise"],
+    reembolso_aprovado:["chip-ok","Reembolso aprovado"],
+    rejeitado:["chip-grey","Rejeitado"],
+    respondido:["chip-grey","Respondido"]
+  };
+  return map[ticketStatusKey(st)]||["chip-grey",String(st||"Novo")];
+}
+function ticketTypeLabel(tipo){
+  if(String(tipo||"")==="capivara_erro")return "Erro na Capivara · pedido de reembolso";
+  return String(tipo||"Chamado").replace(/_/g," ");
+}
+function refundStatusText(rs){
+  rs=String(rs||"");
+  if(!rs)return "";
+  if(rs==="estornado")return "💸 Pix devolvido automaticamente (estornado).";
+  if(rs==="manual")return "⚠️ Devolução manual: devolver o valor no Pix do cliente.";
+  if(rs.indexOf("falhou")===0)return "⚠️ Estorno automático falhou"+(rs.length>6?" ("+rs.slice(7)+")":"")+" — devolver manualmente no Pix do cliente.";
+  return "Estorno: "+rs.replace(/_/g," ");
+}
+function admTicketsHint(msg,kind){
+  var hint=document.getElementById("adm-tickets-hint");
+  if(!hint)return;
+  hint.hidden=!msg;
+  hint.className="hint adm-tickets-hint"+(kind==="ok"?" ok":kind==="warn"?" warn":kind==="error"?" error":"");
+  hint.textContent=msg||"";
+}
+function renderAdminTickets(tickets){
+  state.adminTickets=tickets||[];
+  var list=document.getElementById("adm-tickets-list");
+  var badge=document.getElementById("adm-tickets-badge");
+  var novos=state.adminTickets.filter(function(t){return ticketStatusKey(t.status)==="novo"}).length;
+  if(badge){
+    badge.hidden=!novos;
+    badge.textContent=novos+(novos===1?" novo":" novos");
+  }
+  if(!list)return;
+  if(!state.adminTickets.length){
+    list.innerHTML='<p class="adm-empty">Nenhum chamado por aqui. 🎉 Quando alguém pedir reembolso da Capivara com o print do erro, ele aparece nesta seção.</p>';
+    return;
+  }
+  list.innerHTML=state.adminTickets.map(function(t){
+    var meta=ticketStatusMeta(t.status);
+    var key=ticketStatusKey(t.status);
+    var open=key==="novo"||key==="em_analise";
+    var url=String(t.image_url||"");
+    var hasImg=/^(https?:\/\/|data:image\/)/i.test(url);
+    var thumb=hasImg
+      ?'<button class="adm-ticket-thumb" type="button" data-ticket-img="'+esc(t.id)+'" aria-label="Ampliar o print do erro de '+esc(t.user_name||"cliente")+'"><img src="'+esc(url)+'" alt="Print do erro enviado pelo cliente" loading="lazy"><span>🔍 Ampliar print</span></button>'
+      :'<div class="adm-ticket-noimg">Sem imagem neste chamado</div>';
+    var refund=refundStatusText(t.refund_status);
+    return '<article class="adm-ticket">'+thumb+
+      '<div class="adm-ticket-main">'+
+      '<div class="adm-ticket-head"><b>'+esc(t.user_name||"Cliente")+'</b><span class="chip '+meta[0]+'">'+esc(meta[1])+'</span></div>'+
+      '<p class="adm-ticket-meta">'+esc(t.user_email||"—")+' · '+esc(fmtDateTimeBR(t.created_at))+'<br>'+esc(ticketTypeLabel(t.tipo))+'</p>'+
+      '<p class="adm-ticket-desc">'+esc(t.descricao||"")+'</p>'+
+      (refund?'<p class="adm-ticket-refund">'+esc(refund)+'</p>':"")+
+      (t.decision_note?'<p class="adm-ticket-note-line"><b>Observação:</b> '+esc(t.decision_note)+'</p>':"")+
+      (open
+        ?'<input class="adm-ticket-note" data-ticket-note="'+esc(t.id)+'" maxlength="500" placeholder="Observação (opcional)" aria-label="Observação sobre este chamado" autocomplete="off">'+
+         '<div class="adm-ticket-actions">'+
+         '<button class="btn btn-accent" type="button" data-ticket-action="aprovar_reembolso" data-ticket-id="'+esc(t.id)+'">💸 Aprovar reembolso</button>'+
+         '<button class="btn btn-ghost" type="button" data-ticket-action="rejeitar" data-ticket-id="'+esc(t.id)+'">Rejeitar</button>'+
+         '<button class="btn btn-ghost" type="button" data-ticket-action="marcar_respondido" data-ticket-id="'+esc(t.id)+'">Marcar respondido</button>'+
+         '</div>'
+        :"")+
+      '</div></article>';
+  }).join("");
+}
+function loadAdminTickets(){
+  var list=document.getElementById("adm-tickets-list");
+  if(!list)return Promise.resolve(null);
+  if(!BACKEND_READY){
+    renderAdminTickets(demoTicketsList());
+    return Promise.resolve(state.adminTickets);
+  }
+  if(!state.logged)return Promise.resolve(null);
+  if(profileLoaded&&!profileIsAdmin(state.profile))return Promise.resolve(null);
+  if(!state.adminTickets)list.innerHTML='<p class="adm-empty">Carregando chamados…</p>';
+  return invokeFn("admin-tickets",{action:"list"}).then(function(data){
+    renderAdminTickets((data&&data.tickets)||[]);
+    return state.adminTickets;
+  }).catch(function(err){
+    list.innerHTML='<p class="adm-empty">'+esc(err.message)+'</p>'+
+      '<button class="btn btn-ghost btn-sm" id="btn-adm-tickets-retry" type="button" style="margin-top:10px">Tentar de novo</button>';
+    var retry=document.getElementById("btn-adm-tickets-retry");
+    if(retry)retry.addEventListener("click",function(){loadAdminTickets()});
+    return null;
+  });
+}
+function admFindTicket(id){
+  return (state.adminTickets||[]).filter(function(t){return String(t.id)===String(id)})[0]||null;
+}
+function admTicketAction(body){
+  if(!BACKEND_READY){
+    /* demonstração: mexe só nos chamados fictícios desta tela */
+    var t=demoTicketsList().filter(function(x){return String(x.id)===String(body.ticket_id)})[0];
+    if(t){
+      if(body.action==="aprovar_reembolso"){t.status="reembolso_aprovado";t.refund_status="estornado"}
+      if(body.action==="rejeitar")t.status="rejeitado";
+      if(body.action==="marcar_respondido")t.status="respondido";
+      if(body.note)t.decision_note=body.note;
+    }
+    return Promise.resolve({ok:true,refund_status:t?t.refund_status:null,demo:true});
+  }
+  return invokeFn("admin-tickets",body);
+}
+function ticketActionDone(action,data){
+  var msg,kind="ok";
+  if(action==="aprovar_reembolso"){
+    var rs=String((data&&data.refund_status)||"");
+    if(rs==="estornado")msg="Reembolso aprovado e Pix devolvido automaticamente para o cliente. ✅";
+    else if(rs==="manual"){msg="Reembolso aprovado, mas a devolução é manual: devolva o valor no Pix do cliente.";kind="warn"}
+    else if(rs.indexOf("falhou")===0){msg="Reembolso aprovado, mas o estorno automático falhou"+(rs.length>6?" ("+rs.slice(7)+")":"")+". Devolva o valor manualmente no Pix do cliente.";kind="warn"}
+    else msg="Reembolso aprovado. Confira o status do estorno no chamado abaixo.";
+  }
+  else if(action==="rejeitar")msg="Chamado rejeitado.";
+  else msg="Chamado marcado como respondido.";
+  admTicketsHint(msg,kind);
+  toast(msg);
+  loadAdminTickets();
+}
+function doTicketAction(action,ticket,note,btn){
+  if(btn)btn.disabled=true;
+  var body={action:action,ticket_id:ticket.id};
+  if(note)body.note=note;
+  return admTicketAction(body).then(function(data){
+    ticketActionDone(action,data||{});
+    return data;
+  }).catch(function(err){
+    if(btn)btn.disabled=false;
+    admTicketsHint(err.message,"error");
+    throw err;
+  });
+}
+function openTicketApprove(ticket,note,btn){
+  openModal('<h2 id="modal-title">Aprovar reembolso?</h2>'+
+    '<p class="sub">Você conferiu o print e confirmou o erro da Capivara. Ao aprovar, o valor volta para o <b>mesmo Pix</b> de quem pagou — se o estorno automático não sair, a tela avisa para você devolver manualmente.</p>'+
+    '<div class="adm-user-info">'+
+    '<div class="invoice-row"><span>Cliente</span><b>'+esc(ticket.user_name||"Cliente")+'</b></div>'+
+    '<div class="invoice-row"><span>E-mail</span><b>'+esc(ticket.user_email||"—")+'</b></div>'+
+    '<div class="invoice-row"><span>Chamado</span><b>'+esc(ticketTypeLabel(ticket.tipo))+'</b></div>'+
+    (note?'<div class="invoice-row"><span>Observação</span><b>'+esc(note)+'</b></div>':"")+
+    '</div>'+
+    '<p class="hint error" id="ticket-approve-hint" role="alert" hidden></p>'+
+    '<div class="adm-user-actions">'+
+    '<button class="btn btn-accent" id="btn-ticket-approve-confirm" type="button">💸 Sim, aprovar reembolso</button>'+
+    '<button class="btn btn-ghost" id="btn-ticket-approve-back" type="button">Voltar, não aprovar</button>'+
+    '</div>');
+  document.getElementById("btn-ticket-approve-back").addEventListener("click",closeModal);
+  document.getElementById("btn-ticket-approve-confirm").addEventListener("click",function(){
+    var confirmBtn=this;
+    confirmBtn.disabled=true;confirmBtn.textContent="Aprovando…";
+    doTicketAction("aprovar_reembolso",ticket,note,btn).then(function(){
+      closeModal();
+    }).catch(function(err){
+      confirmBtn.disabled=false;confirmBtn.textContent="💸 Sim, aprovar reembolso";
+      var hint=document.getElementById("ticket-approve-hint");
+      if(hint){hint.hidden=false;hint.textContent=err.message}
+    });
+  });
+}
+function openTicketImage(ticket){
+  if(!ticket||!ticket.image_url)return;
+  openModal('<h2 id="modal-title">Print do erro</h2>'+
+    '<p class="sub">'+esc(ticket.user_name||"Cliente")+' · '+esc(fmtDateTimeBR(ticket.created_at))+'</p>'+
+    '<img class="ticket-modal-img" src="'+esc(ticket.image_url)+'" alt="Print do erro enviado pelo cliente, em tamanho ampliado">'+
+    '<div class="adm-user-actions">'+
+    '<a class="btn btn-ghost" href="'+esc(ticket.image_url)+'" target="_blank" rel="noopener noreferrer">Abrir imagem em tamanho real</a>'+
+    '<button class="btn btn-brand" id="btn-ticket-img-close" type="button">Fechar</button>'+
+    '</div>');
+  document.getElementById("btn-ticket-img-close").addEventListener("click",closeModal);
+}
+var admTicketsList=document.getElementById("adm-tickets-list");
+if(admTicketsList)admTicketsList.addEventListener("click",function(e){
+  var imgBtn=e.target.closest("[data-ticket-img]");
+  if(imgBtn){openTicketImage(admFindTicket(imgBtn.dataset.ticketImg));return}
+  var b=e.target.closest("[data-ticket-action]");
+  if(!b)return;
+  var ticket=admFindTicket(b.dataset.ticketId);
+  if(!ticket)return;
+  var noteInput=null;
+  admTicketsList.querySelectorAll("[data-ticket-note]").forEach(function(el){
+    if(String(el.dataset.ticketNote)===String(ticket.id))noteInput=el;
+  });
+  var note=noteInput?noteInput.value.trim():"";
+  if(b.dataset.ticketAction==="aprovar_reembolso"){openTicketApprove(ticket,note,b);return}
+  doTicketAction(b.dataset.ticketAction,ticket,note,b).catch(function(){});
+});
+
+/* Ajuda -> Reembolso e erros: formulário do chamado.
+   A imagem é obrigatória (sem o print, o reembolso não é analisado)
+   e vai em base64 com no máximo 3 MB — print maior é reduzido aqui
+   mesmo, sem a pessoa precisar mexer em nada. */
+var ticketImageDataUrl=null,ticketImageName="";
+function ticketHint(msg,kind){
+  var hint=document.getElementById("ticket-hint");
+  if(!hint)return;
+  hint.hidden=!msg;
+  hint.className="hint ticket-hint"+(kind==="ok"?" ok":kind==="error"?" error":"");
+  hint.textContent=msg||"";
+}
+function readTicketFile(file){
+  return new Promise(function(resolve,reject){
+    var reader=new FileReader();
+    reader.onload=function(){resolve(String(reader.result||""))};
+    reader.onerror=function(){reject(new Error("Não conseguimos ler essa imagem. Escolha o print de novo."))};
+    reader.readAsDataURL(file);
+  });
+}
+function shrinkTicketImage(dataUrl){
+  return new Promise(function(resolve,reject){
+    var img=new Image();
+    img.onload=function(){
+      var steps=[[1600,.85],[1600,.7],[1200,.7],[1000,.6],[800,.55]];
+      var out=dataUrl;
+      for(var i=0;i<steps.length;i++){
+        var max=steps[i][0],scale=Math.min(1,max/Math.max(img.width,img.height));
+        var canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        out=canvas.toDataURL("image/jpeg",steps[i][1]);
+        if(out.length<=2900000)break;
+      }
+      resolve(out);
+    };
+    img.onerror=function(){reject(new Error("Essa imagem não abriu aqui. Envie um print em JPG ou PNG."))};
+    img.src=dataUrl;
+  });
+}
+function prepareTicketImage(file){
+  if(!file||!/^image\//.test(file.type||""))
+    return Promise.reject(new Error("Escolha uma imagem: o print do erro, da galeria do celular."));
+  if(file.size>12*1024*1024)
+    return Promise.reject(new Error("Essa imagem é grande demais. Envie um print da tela, de até 3 MB."));
+  return readTicketFile(file).then(function(dataUrl){
+    if(dataUrl.length<=2900000)return dataUrl;
+    return shrinkTicketImage(dataUrl);
+  }).then(function(dataUrl){
+    if(dataUrl.length>2900000)
+      throw new Error("A imagem ficou grande demais (máximo 3 MB). Envie um print menor ou recortado no erro.");
+    return dataUrl;
+  });
+}
+function clearTicketImage(){
+  ticketImageDataUrl=null;ticketImageName="";
+  var input=document.getElementById("ticket-file");
+  if(input)input.value="";
+  var preview=document.getElementById("ticket-preview");
+  if(preview)preview.hidden=true;
+  var img=document.getElementById("ticket-preview-img");
+  if(img)img.removeAttribute("src");
+}
+var ticketFileInput=document.getElementById("ticket-file");
+if(ticketFileInput)ticketFileInput.addEventListener("change",function(){
+  var file=ticketFileInput.files&&ticketFileInput.files[0];
+  if(!file)return;
+  ticketHint("Preparando a imagem…","");
+  prepareTicketImage(file).then(function(dataUrl){
+    ticketImageDataUrl=dataUrl;
+    ticketImageName=file.name||"print do erro";
+    var img=document.getElementById("ticket-preview-img");
+    if(img)img.src=dataUrl;
+    var name=document.getElementById("ticket-file-name");
+    if(name)name.textContent="✅ "+ticketImageName;
+    var preview=document.getElementById("ticket-preview");
+    if(preview)preview.hidden=false;
+    ticketHint("","");
+  }).catch(function(err){
+    clearTicketImage();
+    ticketHint(err.message,"error");
+  });
+});
+var btnTicketRemove=document.getElementById("btn-ticket-remove");
+if(btnTicketRemove)btnTicketRemove.addEventListener("click",function(){
+  clearTicketImage();
+  ticketHint("","");
+  if(ticketFileInput)ticketFileInput.click();
+});
+var formTicket=document.getElementById("form-ticket");
+if(formTicket)formTicket.addEventListener("submit",function(e){
+  e.preventDefault();
+  var descEl=document.getElementById("ticket-desc");
+  var descricao=descEl.value.trim();
+  if(!descricao){
+    ticketHint("Conte o que aconteceu para a gente analisar seu chamado.","error");
+    descEl.focus();
+    return;
+  }
+  if(!ticketImageDataUrl){
+    ticketHint("Envie o print do erro: sem a imagem, o reembolso da Capivara não é analisado.","error");
+    if(ticketFileInput)ticketFileInput.focus();
+    return;
+  }
+  var btn=document.getElementById("btn-ticket-submit");
+  btn.disabled=true;btn.textContent="Enviando…";
+  function done(){
+    btn.disabled=false;btn.textContent="Enviar chamado";
+    descEl.value="";
+    clearTicketImage();
+    var msg="Chamado enviado! Nossa equipe vai analisar o print e responder. Você não precisa chamar no WhatsApp agora.";
+    ticketHint(msg,"ok");
+    toast(msg);
+  }
+  function fail(err){
+    btn.disabled=false;btn.textContent="Enviar chamado";
+    ticketHint(err.message,"error");
+  }
+  if(!BACKEND_READY){
+    /* demonstração: o chamado entra na seção Chamados do ADM */
+    demoTicketsList().unshift({
+      id:"demo-ticket-"+Date.now(),tipo:"capivara_erro",descricao:descricao,
+      image_url:ticketImageDataUrl,status:"novo",refund_status:null,
+      decision_note:null,created_at:new Date().toISOString(),
+      user_name:(state.profile&&state.profile.full_name)||state.userName||"Cliente (demonstração)",
+      user_email:state.userEmail||"cliente@exemplo.com"
+    });
+    done();
+    return;
+  }
+  invokeFn("ticket-create",{tipo:"capivara_erro",descricao:descricao,imagem_base64:ticketImageDataUrl})
+    .then(done).catch(fail);
 });
 function openAdminUser(id){
   var u=admFindUser(id);
