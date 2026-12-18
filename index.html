@@ -3939,7 +3939,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2347";
+const APP_VERSION = "2026-12-18-0010";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7110,7 +7110,7 @@ function openFinalize(idx){
   var v=state.vehicles[idx];
   if(!v)return;
   openModal('<h2 id="modal-title">Finalizar '+esc(v.model)+" · "+esc(v.plate)+"?</h2>"+
-    '<p class="sub">O carro sai da carteira e o monitoramento dele para. A vaga libera para outro carro (1 troca por ciclo de 30 dias) e esta placa só pode voltar depois de 30 dias.</p>'+
+    '<p class="sub">⚠️ A vigia desta placa para na hora. Se o banco se mexer, você não fica sabendo.<br>🔄 A vaga fica livre para outro carro (1 troca a cada 30 dias).<br>⏳ Esta placa só pode voltar daqui a 30 dias.</p>'+
     '<form id="form-finalize" novalidate>'+
     '<div class="field"><label class="f" for="fin-reason">Motivo</label><select id="fin-reason">'+
     '<option value="quitou">Quitei o financiamento</option>'+
