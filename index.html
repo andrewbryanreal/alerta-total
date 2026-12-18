@@ -87,6 +87,45 @@ h1,h2,h3{letter-spacing:-.02em}
 #neg-hint:not(.error){display:none}
 #neg-hint.error{margin:0 2px 12px}
 .neg-foot{text-align:center;font-size:12.5px;line-height:1.55;color:var(--muted);margin:14px 6px 0}
+
+/* Quiz de qualificação da negociação: progresso, opções em cards,
+   carregamento da análise e resultado (tudo dentro do modal) */
+.neg-progress{margin:2px 52px 18px 0}
+.neg-progress-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:900;color:var(--muted);margin-bottom:8px}
+.neg-track{height:9px;border-radius:999px;background:var(--track);overflow:hidden}
+.neg-track span{display:block;height:100%;border-radius:999px;background:var(--ok);transition:width .35s ease}
+.neg-back{background:none;border:0;color:var(--brand-ink);font-weight:900;font-size:15px;padding:6px 2px;margin:0 0 8px;min-height:42px}
+.modal h2.neg-q{font-size:26px;line-height:1.18;margin-bottom:8px}
+.modal .sub.neg-q-sub{margin-bottom:18px}
+.neg-options{display:grid;gap:11px}
+.neg-banks{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.neg-opt{width:100%;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:16px 18px;font-size:16.5px;font-weight:800;line-height:1.35;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;transition:border-color .15s,background .15s}
+.neg-opt:hover{border-color:var(--brand2)}
+.neg-opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.neg-opt .neg-opt-check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900}
+.neg-opt.selected{border-color:var(--ok);background:var(--ok-bg)}
+.neg-opt.selected .neg-opt-check{background:var(--ok);border-color:var(--ok)}
+.neg-banks .neg-opt{justify-content:center;text-align:center;font-size:15px;padding:16px 10px}
+.neg-field input{font-size:18px;padding:16px}
+.neg-cta{padding:16px;margin-top:4px;font-size:17px}
+.neg-plate-hint{margin:0 2px 12px}
+.neg-plate-hint[hidden]{display:none}
+.neg-loading{text-align:center;padding:6px 0 4px}
+.neg-loading .neg-q{margin-right:34px}
+.neg-loading-pct{font-size:52px;font-weight:900;letter-spacing:-.03em;color:var(--brand-ink);line-height:1;margin:20px 0 16px}
+.neg-loading-track{height:12px}
+.neg-loading-track span{transition:width .12s linear}
+.neg-loading-msg{font-weight:800;color:var(--muted);min-height:24px;margin:15px 0 22px}
+.neg-checklist{list-style:none;text-align:left;margin:0;padding:0;display:grid;gap:13px;font-size:15.5px;font-weight:700;color:var(--faint)}
+.neg-checklist li{display:flex;gap:11px;align-items:center;line-height:1.4}
+.neg-checklist .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff}
+.neg-checklist li.done{color:var(--ink)}
+.neg-checklist li.done .ck{background:var(--ok);border-color:var(--ok)}
+.neg-result p{color:var(--ink2);line-height:1.65;font-size:15.5px;margin:0 0 14px}
+.neg-result p b{color:var(--ink)}
+.neg-error{margin:0 2px 12px}
+html[data-theme="dark"] .neg-opt.selected .neg-opt-check,html[data-theme="dark"] .neg-checklist li.done .ck{background:#0a8a5f;border-color:#0a8a5f}
+@media(prefers-reduced-motion:reduce){.neg-track span,.neg-loading-track span{transition:none}}
 .invoice-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
 .invoice-row span{color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
@@ -1942,6 +1981,7 @@ img,svg{max-width:100%}
 .adm-lead-meta{color:var(--muted);font-size:13.5px;line-height:1.55;margin:4px 0 0;overflow-wrap:anywhere}
 .adm-lead-car{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
 .adm-lead-note-line{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.adm-lead-quiz{list-style:none;margin:12px 0 0;padding:13px 15px;background:var(--card2);border:1px solid var(--line);border-radius:13px;display:grid;gap:6px;font-size:14.5px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
 .adm-lead-note{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:13px;background:var(--card2);color:var(--ink);outline:none;font-size:15px;margin-top:14px}
 .adm-lead-note:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
 .adm-lead-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -4093,7 +4133,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1107";
+const APP_VERSION = "2026-12-18-1134";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5527,59 +5567,518 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
     );
   });
 })();
+/* Quiz de qualificação da negociação Facilita (adaptado do funil
+   concorrente mapeado): tela inicial com a copy do Andrew e, ao tocar
+   em "Quero meu desconto", 9 etapas de pergunta dentro do mesmo modal
+   (WhatsApp com confirmação, atraso, nome, parcela, banco, carro,
+   parcelas pagas, total do contrato e objetivo), carregamento de
+   análise e resultado — só no resultado o pedido é enviado, via
+   account {action:"negotiation_lead", ..., quiz:{...}}. Funciona
+   logado e sem conta (visitante da consulta única inclusive, com
+   placa/modelo pré-preenchidos do relatório quando existirem). */
 function openNegotiation(){
-  var opts=state.vehicles.map(function(v){return '<option value="'+esc(v.id||"")+'">'+esc(v.model)+(v.plate&&v.plate!=="—"?" · "+esc(v.plate):"")+"</option>"}).join("");
-  /* Pedido nascido do relatório da consulta única: pré-preenche a placa
-     que já está no estado do relatório (visitante sem conta inclusive). */
-  var reportPlate="";
+  /* Pedido nascido do relatório da consulta única: pré-preenche placa
+     e modelo/ano que já estão no estado do relatório. */
+  var reportPlate="",reportModel="";
   try{
     var vs=state.report?reportVS(state.report):null;
+    var idn=(vs&&vs.identity)||state.consultVehicle||{};
     reportPlate=plateKey((vs&&vs.plate)||(state.reportMeta&&state.reportMeta.plate)||(state.consultVehicle&&state.consultVehicle.plate)||(typeof consultPay!=="undefined"&&consultPay&&consultPay.plate)||"");
-  }catch(err){reportPlate=""}
+    reportModel=[idn.brand,idn.model,idn.year].filter(Boolean).join(" ").trim();
+  }catch(err){reportPlate="";reportModel=""}
   if(!validPlate(reportPlate))reportPlate="";
-  openModal('<span class="neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>'+
-    '<h2 id="modal-title" class="neg-title">Quite o carro pagando <span class="neg-green">até 80%</span> <span class="neg-green">menos.</span></h2>'+
-    '<p class="sub neg-sub">A Facilita negocia direto com o banco por você. <b>Você só fecha se a proposta valer a pena.</b></p>'+
-    '<ul class="neg-benefits"><li>✅ Análise do seu saldo sem custo</li><li>⚡ Contato rápido no WhatsApp</li><li>🚗 Carro quitado e fora da mira</li></ul>'+
-    '<form id="form-negotiation" novalidate>'+
-    '<div class="field"><label class="f" for="neg-car">Qual carro?</label><select id="neg-car">'+opts+'<option value="">Outro carro (ainda não comprei)</option></select></div>'+
-    '<div class="field" id="neg-plate-field" hidden><label class="f" for="neg-plate">Placa do carro (opcional)</label><input id="neg-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(reportPlate)+'"></div>'+
-    '<div class="field"><label class="f" for="neg-name">Seu nome</label><input id="neg-name" autocomplete="name" value="'+esc(state.userName==="Cliente"?"":state.userName)+'"></div>'+
-    '<div class="field"><label class="f" for="neg-whats">Seu WhatsApp</label><input id="neg-whats" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc((state.profile&&state.profile.whatsapp)||"")+'"></div>'+
-    '<input name="website" id="neg-website" type="text" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'+
-    '<p class="hint" id="neg-hint"></p>'+
-    '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:2px">Quero meu desconto</button>'+
-    '<p class="neg-foot">Desconto de até 80%, conforme análise e aprovação do banco. Cada caso tem uma proposta diferente.</p></form>');
-  var carSel=document.getElementById("neg-car");
-  var plateField=document.getElementById("neg-plate-field");
-  var plateInput=document.getElementById("neg-plate");
-  function syncPlateField(){plateField.hidden=!!carSel.value}
-  carSel.addEventListener("change",syncPlateField);
-  syncPlateField();
-  plateInput.addEventListener("input",function(){plateInput.value=plateKey(plateInput.value)});
-  document.getElementById("form-negotiation").addEventListener("submit",function(e){
-    e.preventDefault();
-    var name=document.getElementById("neg-name").value.trim();
-    var whats=document.getElementById("neg-whats").value.replace(/\D/g,"");
-    var vehicleId=document.getElementById("neg-car").value||null;
-    var plate=vehicleId?null:(plateKey(document.getElementById("neg-plate").value)||null);
-    var website=document.getElementById("neg-website").value;
-    var hint=document.getElementById("neg-hint");
-    if(name.split(/\s+/).length<2){hint.classList.add("error");hint.textContent="Informe seu nome completo.";return}
-    if(whats.length<10){hint.classList.add("error");hint.textContent="Confira o WhatsApp: ele precisa do DDD + número.";return}
-    if(plate&&!validPlate(plate)){hint.classList.add("error");hint.textContent="Confira a placa: use o formato ABC1D23 ou ABC1234, ou deixe o campo em branco.";return}
-    /* Sem conta o pedido vai direto: o back aceita o lead sem login e
-       decide (validação, duplicado e teto por WhatsApp). */
-    var btn=e.target.querySelector('button[type="submit"]');
-    btn.disabled=true;btn.textContent="Enviando…";
-    invokeFn("account",{action:"negotiation_lead",name:name,whatsapp:whats,vehicle_id:vehicleId,plate:plate,website:website}).then(function(){
-      closeModal();
-      toast("Pedido registrado. A Facilita vai chamar você no WhatsApp para negociar a quitação.");
-    }).catch(function(err){
-      btn.disabled=false;btn.textContent="Quero meu desconto";
-      hint.classList.add("error");hint.textContent=err.message;
+
+  function onlyDigits(s){return String(s||"").replace(/\D/g,"")}
+  var savedWhats=onlyDigits(state.profile&&state.profile.whatsapp);
+  if(savedWhats.length>11&&savedWhats.slice(0,2)==="55")savedWhats=savedWhats.slice(2);
+  if(savedWhats.length!==11)savedWhats="";
+  var savedName=String((state.profile&&state.profile.full_name)||(state.userName!=="Cliente"?state.userName:"")||"").trim();
+  var hasCars=!!(state.logged&&state.vehicles&&state.vehicles.length);
+
+  var TOTAL=9;
+  var step=0; /* 0 abertura · 1–9 perguntas · 10 carregamento · 11 resultado */
+  var confirmingWhats=false,bankOtherOpen=false,carOtherOpen=false,advancing=false;
+  var timers=[];
+  var q={
+    whatsapp:savedWhats,whatsConfirm:"",confirmFor:"",
+    atraso:"",nome:savedName,parcelaCents:0,
+    banco:"",bancoOutro:"",bancoIsOther:false,
+    vehicleId:null,carOtherChosen:false,modeloAno:reportModel,placa:reportPlate,
+    pagas:"",total:"",objetivo:"",website:""
+  };
+  var session=String(Date.now())+"-"+Math.random().toString(36).slice(2,8);
+
+  function maskWhats(d){
+    d=onlyDigits(d).slice(0,11);
+    if(d.length<=2)return d?"("+d:"";
+    if(d.length<=6)return "("+d.slice(0,2)+") "+d.slice(2);
+    return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  }
+  function maskMoney(cents){
+    if(!cents)return "";
+    var reais=Math.floor(cents/100),cent=cents%100;
+    var grouped=String(reais).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+    return "R$ "+grouped+","+(cent<10?"0":"")+cent;
+  }
+  function clearTimers(){
+    timers.forEach(function(t){clearTimeout(t);clearInterval(t)});
+    timers=[];
+  }
+  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function honeypot(){
+    return '<input name="website" id="neg-website" type="text" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" value="'+esc(q.website)+'">';
+  }
+  function progressHtml(){
+    var pct=Math.round(step/TOTAL*100);
+    return '<div class="neg-progress"><div class="neg-progress-top"><span>Etapa '+step+' de '+TOTAL+'</span><span>'+pct+'%</span></div>'+
+      '<div class="neg-track" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div></div>';
+  }
+  function backHtml(label){
+    return '<button class="neg-back" id="neg-back" type="button">← '+esc(label||"Voltar")+'</button>';
+  }
+  function questionHtml(title,sub,body){
+    return progressHtml()+(step>=2?backHtml():"")+
+      '<h2 id="modal-title" class="neg-q">'+esc(title)+'</h2>'+
+      (sub?'<p class="sub neg-q-sub">'+esc(sub)+'</p>':"")+body+honeypot();
+  }
+  function optionsHtml(options,current){
+    return '<div class="neg-options">'+options.map(function(o){
+      var sel=current===o[1];
+      return '<button class="neg-opt'+(sel?" selected":"")+'" type="button" data-neg-opt="'+esc(o[1])+'" aria-pressed="'+(sel?"true":"false")+'"><span>'+esc(o[0])+'</span><span class="neg-opt-check" aria-hidden="true">'+(sel?"✓":"")+'</span></button>';
+    }).join("")+'</div>';
+  }
+  function ctaHtml(id,label,enabled){
+    return '<button class="btn btn-accent btn-block neg-cta" id="'+id+'" type="button"'+(enabled?"":" disabled")+'>'+esc(label)+'</button>';
+  }
+  function fieldHtml(id,label,attrs,value){
+    return '<div class="field neg-field"><label class="f" for="'+id+'">'+esc(label)+'</label>'+
+      '<input id="'+id+'" '+attrs+' value="'+esc(value||"")+'"></div>';
+  }
+
+  function render(){
+    clearTimers();
+    advancing=false;
+    var hp=document.getElementById("neg-website");
+    if(hp)q.website=hp.value;
+    var html="";
+    if(step===0){
+      html='<span class="neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>'+
+        '<h2 id="modal-title" class="neg-title">Quite o carro pagando <span class="neg-green">até 80%</span> <span class="neg-green">menos.</span></h2>'+
+        '<p class="sub neg-sub">A Facilita negocia direto com o banco por você. <b>Você só fecha se a proposta valer a pena.</b></p>'+
+        '<ul class="neg-benefits"><li>✅ Análise do seu saldo sem custo</li><li>⚡ Contato rápido no WhatsApp</li><li>🚗 Carro quitado e fora da mira</li></ul>'+
+        '<button class="btn btn-accent btn-block neg-cta" id="neg-start" type="button">Quero meu desconto</button>'+
+        '<p class="neg-foot">Desconto de até 80%, conforme análise e aprovação do banco. Cada caso tem uma proposta diferente.</p>'+honeypot();
+    }else if(step===1&&!confirmingWhats){
+      html=questionHtml("Qual o seu WhatsApp?","É por ele que a Facilita vai te chamar com a análise.",
+        fieldHtml("neg-whats","Seu WhatsApp",'inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"',maskWhats(q.whatsapp))+
+        ctaHtml("neg-continue","Continuar",q.whatsapp.length===11));
+    }else if(step===1&&confirmingWhats){
+      html=progressHtml()+backHtml("Corrigir número")+
+        '<h2 id="modal-title" class="neg-q">Confirme seu WhatsApp</h2>'+
+        '<p class="sub neg-q-sub">Digite novamente para garantir que está correto.</p>'+
+        fieldHtml("neg-whats-confirm","Seu WhatsApp",'inputmode="tel" autocomplete="off" placeholder="(11) 99999-9999"',maskWhats(q.whatsConfirm))+
+        ctaHtml("neg-confirm-whats","Confirmar WhatsApp",q.whatsConfirm.length===11&&q.whatsConfirm===q.whatsapp)+honeypot();
+    }else if(step===2){
+      html=questionHtml("Quantas parcelas estão em atraso?","Isso nos ajuda a entender a urgência do seu caso.",
+        optionsHtml([
+          ["Estou em dia","em_dia"],
+          ["De 1 a 3 parcelas","1_a_3"],
+          ["De 4 a 6 parcelas","4_a_6"],
+          ["De 7 a 11 parcelas","7_a_11"],
+          ["12 ou mais parcelas","12_ou_mais"]
+        ],q.atraso));
+    }else if(step===3){
+      html=questionHtml("Qual o seu nome?","Para personalizarmos sua análise.",
+        fieldHtml("neg-name","Seu nome",'autocomplete="name" placeholder="Seu nome completo"',q.nome)+
+        ctaHtml("neg-continue","Confirmar",validName(q.nome)));
+    }else if(step===4){
+      html=questionHtml("Qual o valor da sua parcela?","O valor mensal que você paga atualmente.",
+        fieldHtml("neg-parcela","Valor da parcela",'inputmode="numeric" autocomplete="off" placeholder="R$ 0,00"',maskMoney(q.parcelaCents))+
+        ctaHtml("neg-continue","Confirmar",q.parcelaCents>0));
+    }else if(step===5&&!bankOtherOpen){
+      var banks=["BANCO PAN","BV FINANCEIRA","SANTANDER","BRADESCO","ITAÚ","CAIXA ECONÔMICA","BANCO DO BRASIL","SAFRA","DAYCOVAL"];
+      html=questionHtml("Qual o banco do seu financiamento?","Selecione a instituição financeira.",
+        '<div class="neg-banks">'+banks.map(function(b){
+          var sel=!q.bancoIsOther&&q.banco===b;
+          return '<button class="neg-opt'+(sel?" selected":"")+'" type="button" data-neg-bank="'+esc(b)+'" aria-pressed="'+(sel?"true":"false")+'">'+esc(b)+'</button>';
+        }).join("")+
+        '<button class="neg-opt'+(q.bancoIsOther?" selected":"")+'" type="button" id="neg-bank-other" aria-pressed="'+(q.bancoIsOther?"true":"false")+'">Outro</button></div>');
+    }else if(step===5&&bankOtherOpen){
+      html=questionHtml("Qual o banco do seu financiamento?","Digite o nome do banco.",
+        fieldHtml("neg-bank-name","Nome do banco",'autocomplete="off" placeholder="Nome do banco"',q.bancoOutro)+
+        ctaHtml("neg-continue","Confirmar",q.bancoOutro.trim().length>=2));
+    }else if(step===6&&hasCars&&!carOtherOpen){
+      html=questionHtml("Qual carro?","Selecione o carro do financiamento.",
+        '<div class="neg-options">'+state.vehicles.map(function(v){
+          var sel=q.vehicleId!==null&&String(q.vehicleId)===String(v.id||"");
+          var label=String(v.model||"Carro")+(v.plate&&v.plate!=="—"?" · "+v.plate:"");
+          return '<button class="neg-opt'+(sel?" selected":"")+'" type="button" data-neg-car="'+esc(v.id||"")+'" aria-pressed="'+(sel?"true":"false")+'"><span>'+esc(label)+'</span><span class="neg-opt-check" aria-hidden="true">'+(sel?"✓":"")+'</span></button>';
+        }).join("")+
+        '<button class="neg-opt'+(q.vehicleId===null&&q.carOtherChosen?" selected":"")+'" type="button" id="neg-car-other" aria-pressed="'+(q.vehicleId===null&&q.carOtherChosen?"true":"false")+'"><span>Outro carro</span><span class="neg-opt-check" aria-hidden="true">'+(q.vehicleId===null&&q.carOtherChosen?"✓":"")+'</span></button></div>');
+    }else if(step===6&&hasCars&&carOtherOpen){
+      html=questionHtml("Outro carro","Informe a placa, se você já tiver o carro.",
+        fieldHtml("neg-plate","Placa do carro (opcional)",'placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"',q.placa)+
+        '<p class="hint neg-plate-hint" hidden></p>'+
+        ctaHtml("neg-continue","Confirmar",plateOk(q.placa)));
+    }else if(step===6){
+      html=questionHtml("Qual o modelo e ano do veículo?","Exemplo: Onix 2020, HB20 2019...",
+        fieldHtml("neg-modelo","Modelo e ano",'autocomplete="off" placeholder="Ex.: Onix 2020"',q.modeloAno)+
+        fieldHtml("neg-plate","Placa do carro (opcional)",'placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"',q.placa)+
+        '<p class="hint neg-plate-hint" hidden></p>'+
+        ctaHtml("neg-continue","Confirmar",q.modeloAno.trim().length>=3&&plateOk(q.placa)));
+    }else if(step===7){
+      html=questionHtml("Quantas parcelas você já pagou?","Número aproximado de parcelas quitadas.",
+        fieldHtml("neg-pagas","Parcelas pagas",'inputmode="numeric" autocomplete="off" placeholder="Ex.: 18"',q.pagas)+
+        ctaHtml("neg-continue","Confirmar",q.pagas!==""));
+    }else if(step===8){
+      html=questionHtml("Quantas parcelas tem o seu contrato?","Total de parcelas do financiamento.",
+        fieldHtml("neg-total","Total de parcelas",'inputmode="numeric" autocomplete="off" placeholder="Ex.: 48"',q.total)+
+        ctaHtml("neg-continue","Confirmar",Number(q.total)>0));
+    }else if(step===9){
+      html=questionHtml("Qual o seu objetivo principal?","O que você mais deseja alcançar?",
+        optionsHtml([
+          ["Quitar a dívida com desconto","quitar_desconto"],
+          ["Reduzir o valor das parcelas","reduzir_parcela"],
+          ["Deixar o financiamento em dia","deixar_em_dia"],
+          ["Entregar o carro e encerrar a dívida","entregar_carro"],
+          ["Entender minha situação atual","entender_situacao"]
+        ],q.objetivo));
+    }else if(step===10){
+      html='<div class="neg-loading" data-neg-session="'+esc(session)+'">'+
+        '<h2 id="modal-title" class="neg-q">Aguarde enquanto analisamos suas informações</h2>'+
+        '<p class="sub neg-q-sub">Isso leva apenas alguns segundos</p>'+
+        '<div class="neg-loading-pct" id="neg-loading-pct">0%</div>'+
+        '<div class="neg-track neg-loading-track" role="progressbar" aria-label="Analisando suas informações" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="neg-loading-track"><span id="neg-loading-bar" style="width:0%"></span></div>'+
+        '<p class="neg-loading-msg" id="neg-loading-msg" aria-live="polite">Iniciando sua análise</p>'+
+        '<ul class="neg-checklist">'+
+        '<li data-neg-check="15"><span class="ck" aria-hidden="true"></span>Dados recebidos com sucesso</li>'+
+        '<li data-neg-check="45"><span class="ck" aria-hidden="true"></span>Verificando informações do contrato</li>'+
+        '<li data-neg-check="75"><span class="ck" aria-hidden="true"></span>Gerando seu diagnóstico personalizado</li>'+
+        '</ul></div>'+honeypot();
+    }else if(step===11){
+      var first=q.nome.trim().split(/\s+/)[0]||"";
+      html='<span class="neg-seal">✅ Etapa concluída</span>'+
+        '<h2 id="modal-title" class="neg-title">Analisamos suas respostas'+(first?", "+esc(first):"")+'!</h2>'+
+        '<div class="neg-result">'+
+        '<p>Com base nas informações que você compartilhou, seu caso tem perfil para negociação de quitação com desconto — de até 80%, conforme análise e aprovação do banco.</p>'+
+        '<p>A Facilita (empresa do mesmo grupo do Alerta Total) vai te chamar no WhatsApp com a análise do seu saldo, sem custo. Você só fecha se a proposta valer a pena.</p>'+
+        '<p><b>Fique atento ao seu WhatsApp</b> — a mensagem pode chegar a qualquer momento.</p></div>'+
+        '<p class="hint error neg-error" id="neg-submit-error" role="alert" hidden></p>'+
+        '<button class="btn btn-pix btn-block neg-cta" id="neg-submit" type="button">Quero meu desconto</button>'+honeypot();
+    }
+    openModal(html);
+    var box=modalBack.querySelector(".modal");
+    if(box)box.scrollTop=0;
+    bind();
+    if(step===10)startLoading();
+  }
+
+  function validName(name){
+    return String(name||"").trim().split(/\s+/).filter(Boolean).length>=2;
+  }
+  function plateOk(plate){
+    return !plate||validPlate(plate);
+  }
+  function go(next){
+    step=next;
+    render();
+  }
+  function advanceFromOption(btn,apply){
+    if(advancing)return;
+    advancing=true;
+    apply();
+    var wrap=btn.closest(".neg-options,.neg-banks");
+    if(wrap)wrap.querySelectorAll(".neg-opt").forEach(function(b){
+      var on=b===btn;
+      b.classList.toggle("selected",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+      var ck=b.querySelector(".neg-opt-check");
+      if(ck)ck.textContent=on?"✓":"";
     });
-  });
+    later(function(){go(step+1)},220);
+  }
+  function bindEnter(input,btn){
+    if(!input||!btn)return;
+    input.addEventListener("keydown",function(e){
+      if(e.key==="Enter"&&!btn.disabled){e.preventDefault();btn.click()}
+    });
+  }
+  function bindPlate(input,onChange){
+    if(!input)return;
+    input.addEventListener("input",function(){
+      input.value=plateKey(input.value);
+      q.placa=input.value;
+      var hint=document.querySelector(".neg-plate-hint");
+      if(hint){
+        var bad=q.placa&&!validPlate(q.placa);
+        hint.hidden=!bad;
+        hint.classList.toggle("error",!!bad);
+        hint.textContent=bad?"Confira a placa: use o formato ABC1D23 ou ABC1234, ou deixe o campo em branco.":"";
+      }
+      onChange();
+    });
+  }
+
+  function bind(){
+    var back=document.getElementById("neg-back");
+    if(back)back.addEventListener("click",function(){
+      if(step===1&&confirmingWhats){confirmingWhats=false;render();return}
+      if(step===5&&bankOtherOpen){bankOtherOpen=false;render();return}
+      if(step===6&&carOtherOpen){carOtherOpen=false;render();return}
+      if(step>=2&&step<=9)go(step-1);
+    });
+
+    var start=document.getElementById("neg-start");
+    if(start)start.addEventListener("click",function(){go(1)});
+
+    if(step===1&&!confirmingWhats){
+      var whats=document.getElementById("neg-whats");
+      var cont=document.getElementById("neg-continue");
+      whats.addEventListener("input",function(){
+        q.whatsapp=onlyDigits(whats.value).slice(0,11);
+        whats.value=maskWhats(q.whatsapp);
+        cont.disabled=q.whatsapp.length!==11;
+      });
+      bindEnter(whats,cont);
+      cont.addEventListener("click",function(){
+        if(q.whatsapp.length!==11)return;
+        /* WhatsApp já salvo no perfil não precisa confirmar de novo;
+           se a pessoa trocar o número, a confirmação volta. */
+        if(savedWhats&&q.whatsapp===savedWhats){go(2);return}
+        if(q.confirmFor!==q.whatsapp){q.whatsConfirm="";q.confirmFor=q.whatsapp}
+        confirmingWhats=true;
+        render();
+      });
+    }
+    if(step===1&&confirmingWhats){
+      var whats2=document.getElementById("neg-whats-confirm");
+      var conf=document.getElementById("neg-confirm-whats");
+      whats2.addEventListener("input",function(){
+        q.whatsConfirm=onlyDigits(whats2.value).slice(0,11);
+        whats2.value=maskWhats(q.whatsConfirm);
+        conf.disabled=!(q.whatsConfirm.length===11&&q.whatsConfirm===q.whatsapp);
+      });
+      bindEnter(whats2,conf);
+      conf.addEventListener("click",function(){
+        if(q.whatsConfirm!==q.whatsapp)return;
+        confirmingWhats=false;
+        go(2);
+      });
+    }
+    if(step===2||step===9){
+      document.querySelectorAll("[data-neg-opt]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          advanceFromOption(btn,function(){
+            if(step===2)q.atraso=btn.dataset.negOpt;
+            else q.objetivo=btn.dataset.negOpt;
+          });
+        });
+      });
+    }
+    if(step===3){
+      var name=document.getElementById("neg-name");
+      var nameBtn=document.getElementById("neg-continue");
+      name.addEventListener("input",function(){
+        q.nome=name.value;
+        nameBtn.disabled=!validName(q.nome);
+      });
+      bindEnter(name,nameBtn);
+      nameBtn.addEventListener("click",function(){
+        q.nome=name.value.trim();
+        if(validName(q.nome))go(4);
+      });
+    }
+    if(step===4){
+      var parcela=document.getElementById("neg-parcela");
+      var parcelaBtn=document.getElementById("neg-continue");
+      parcela.addEventListener("input",function(){
+        q.parcelaCents=Number(onlyDigits(parcela.value).slice(0,9))||0;
+        parcela.value=maskMoney(q.parcelaCents);
+        parcelaBtn.disabled=q.parcelaCents<=0;
+      });
+      bindEnter(parcela,parcelaBtn);
+      parcelaBtn.addEventListener("click",function(){
+        if(q.parcelaCents>0)go(5);
+      });
+    }
+    if(step===5&&!bankOtherOpen){
+      document.querySelectorAll("[data-neg-bank]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          advanceFromOption(btn,function(){
+            q.banco=btn.dataset.negBank;
+            q.bancoIsOther=false;
+          });
+        });
+      });
+      var other=document.getElementById("neg-bank-other");
+      if(other)other.addEventListener("click",function(){
+        bankOtherOpen=true;
+        render();
+      });
+    }
+    if(step===5&&bankOtherOpen){
+      var bankName=document.getElementById("neg-bank-name");
+      var bankBtn=document.getElementById("neg-continue");
+      bankName.addEventListener("input",function(){
+        q.bancoOutro=bankName.value;
+        bankBtn.disabled=q.bancoOutro.trim().length<2;
+      });
+      bindEnter(bankName,bankBtn);
+      bankBtn.addEventListener("click",function(){
+        if(q.bancoOutro.trim().length<2)return;
+        q.banco=q.bancoOutro.trim();
+        q.bancoIsOther=true;
+        bankOtherOpen=false;
+        go(6);
+      });
+    }
+    if(step===6&&hasCars&&!carOtherOpen){
+      document.querySelectorAll("[data-neg-car]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          advanceFromOption(btn,function(){
+            q.vehicleId=btn.dataset.negCar||null;
+            q.carOtherChosen=false;
+            var chosen=state.vehicles.filter(function(v){return String(v.id||"")===String(q.vehicleId)})[0];
+            if(chosen&&chosen.model)q.modeloAno=String(chosen.model);
+          });
+        });
+      });
+      var carOther=document.getElementById("neg-car-other");
+      if(carOther)carOther.addEventListener("click",function(){
+        carOtherOpen=true;
+        render();
+      });
+    }
+    if(step===6&&hasCars&&carOtherOpen){
+      var plate=document.getElementById("neg-plate");
+      var plateBtn=document.getElementById("neg-continue");
+      bindPlate(plate,function(){plateBtn.disabled=!plateOk(q.placa)});
+      bindEnter(plate,plateBtn);
+      plateBtn.addEventListener("click",function(){
+        if(!plateOk(q.placa))return;
+        q.vehicleId=null;
+        q.carOtherChosen=true;
+        if(!reportModel)q.modeloAno="";
+        carOtherOpen=false;
+        go(7);
+      });
+    }
+    if(step===6&&!hasCars){
+      var modelo=document.getElementById("neg-modelo");
+      var modeloBtn=document.getElementById("neg-continue");
+      var plate2=document.getElementById("neg-plate");
+      function syncModelo(){
+        modeloBtn.disabled=!(q.modeloAno.trim().length>=3&&plateOk(q.placa));
+      }
+      modelo.addEventListener("input",function(){
+        q.modeloAno=modelo.value;
+        syncModelo();
+      });
+      bindPlate(plate2,syncModelo);
+      bindEnter(modelo,modeloBtn);
+      bindEnter(plate2,modeloBtn);
+      modeloBtn.addEventListener("click",function(){
+        q.modeloAno=modelo.value.trim();
+        if(q.modeloAno.length>=3&&plateOk(q.placa))go(7);
+      });
+    }
+    if(step===7||step===8){
+      var num=document.getElementById(step===7?"neg-pagas":"neg-total");
+      var numBtn=document.getElementById("neg-continue");
+      num.addEventListener("input",function(){
+        var d=onlyDigits(num.value).slice(0,4);
+        num.value=d;
+        if(step===7){q.pagas=d;numBtn.disabled=d===""}
+        else{q.total=d;numBtn.disabled=!(Number(d)>0)}
+      });
+      bindEnter(num,numBtn);
+      numBtn.addEventListener("click",function(){
+        if(step===7&&q.pagas!=="")go(8);
+        else if(step===8&&Number(q.total)>0)go(9);
+      });
+    }
+    if(step===11){
+      var submit=document.getElementById("neg-submit");
+      submit.addEventListener("click",function(){
+        var hp=document.getElementById("neg-website");
+        if(hp)q.website=hp.value;
+        var err=document.getElementById("neg-submit-error");
+        err.hidden=true;err.textContent="";
+        submit.disabled=true;submit.textContent="Enviando…";
+        /* Sem conta o pedido vai direto: o back aceita o lead sem
+           login e decide (validação, duplicado e teto por WhatsApp). */
+        invokeFn("account",{
+          action:"negotiation_lead",
+          name:q.nome.trim(),
+          whatsapp:q.whatsapp,
+          vehicle_id:q.vehicleId||null,
+          plate:q.vehicleId?null:(q.placa||null),
+          website:q.website,
+          quiz:{
+            atraso:q.atraso,
+            parcela_valor:q.parcelaCents/100,
+            banco:q.banco,
+            modelo_ano:q.modeloAno.trim()||null,
+            parcelas_pagas:Number(q.pagas),
+            total_parcelas:Number(q.total),
+            objetivo:q.objetivo
+          }
+        }).then(function(){
+          closeModal();
+          toast("Pedido registrado. A Facilita vai chamar você no WhatsApp para negociar a quitação.");
+        }).catch(function(e){
+          submit.disabled=false;submit.textContent="Quero meu desconto";
+          err.hidden=false;err.textContent=e.message;
+        });
+      });
+    }
+  }
+
+  function startLoading(){
+    /* progresso contado pelos ciclos do temporizador (100ms cada,
+       ~8s no total), sem depender do relógio do aparelho */
+    var ticks=0,totalTicks=80;
+    var messages=[
+      [0,"Iniciando sua análise"],
+      [25,"Conferindo suas informações"],
+      [55,"Analisando suas respostas"],
+      [85,"Quase lá..."]
+    ];
+    var iv=setInterval(function(){
+      var root=document.querySelector(".neg-loading");
+      if(!root||root.dataset.negSession!==session||!modalBack.classList.contains("open")){
+        clearInterval(iv);
+        return;
+      }
+      ticks++;
+      var pct=Math.min(100,Math.round(ticks/totalTicks*100));
+      var pctEl=document.getElementById("neg-loading-pct");
+      var bar=document.getElementById("neg-loading-bar");
+      var track=document.getElementById("neg-loading-track");
+      var msg=document.getElementById("neg-loading-msg");
+      if(pctEl)pctEl.textContent=pct+"%";
+      if(bar)bar.style.width=pct+"%";
+      if(track)track.setAttribute("aria-valuenow",String(pct));
+      if(msg){
+        var current=messages[0][1];
+        messages.forEach(function(m){if(pct>=m[0])current=m[1]});
+        if(msg.textContent!==current)msg.textContent=current;
+      }
+      root.querySelectorAll("[data-neg-check]").forEach(function(li){
+        var done=pct>=Number(li.dataset.negCheck);
+        li.classList.toggle("done",done);
+        var ck=li.querySelector(".ck");
+        if(ck)ck.textContent=done?"✓":"";
+      });
+      if(pct>=100){
+        clearInterval(iv);
+        go(11);
+      }
+    },100);
+    timers.push(iv);
+  }
+
+  render();
 }
 function paymentStatusLabel(st){
   return {approved:"pago",pending:"aguardando pagamento",in_process:"em processamento",rejected:"recusado",cancelled:"cancelado",expired:"expirado",refunded:"estornado"}[st]||st||"—";
@@ -11763,14 +12262,15 @@ if(admTicketsList)admTicketsList.addEventListener("click",function(e){
    Back ADM: Edge Function admin-leads (POST, só administrador):
    {action:"list"} -> {ok,counts:{novo,chamado,fechado},leads:[{id,
         name,whatsapp,whatsapp_link,user_email,user_plan,
-        vehicle_label,stage_label,bank,status,status_note,
-        created_at}]} (mais recentes primeiro, até 100)
+        vehicle_label,stage_label,bank,quiz_lines,status,status_note,
+        created_at}]} (mais recentes primeiro, até 100); quiz_lines é a
+   lista de textos das respostas do quiz, já formatada pelo back
    {action:"status",lead_id,status,note} com status
         novo|chamado|fechado -> {ok}
    Na demonstração (sem back), pedidos fictícios e as ações valem
    só nesta tela, sem chamar o back. */
 var DEMO_LEADS=[
-  {id:"demo-lead-1",name:"Maria Exemplo",whatsapp:"(11) 90000-0001",whatsapp_link:"https://wa.me/5511900000001",user_email:"cliente1@exemplo.com",user_plan:"plus",vehicle_label:"Chevrolet Onix · placa ABC1D23",stage_label:"🟡 Processo aberto",bank:"Banco Exemplo",status:"novo",status_note:null,created_at:"2026-12-18T08:42:00-03:00"},
+  {id:"demo-lead-1",name:"Maria Exemplo",whatsapp:"(11) 90000-0001",whatsapp_link:"https://wa.me/5511900000001",user_email:"cliente1@exemplo.com",user_plan:"plus",vehicle_label:"Chevrolet Onix · placa ABC1D23",stage_label:"🟡 Processo aberto",bank:"Banco Exemplo",quiz_lines:["Atraso: de 4 a 6 parcelas","Parcela: R$ 1.450,00","Banco: Banco Exemplo","Modelo/ano: Chevrolet Onix 2022","Parcelas: 18 pagas de 48","Objetivo: quitar a dívida com desconto"],status:"novo",status_note:null,created_at:"2026-12-18T08:42:00-03:00"},
   {id:"demo-lead-2",name:"João Exemplo",whatsapp:"(11) 90000-0002",whatsapp_link:"https://wa.me/5511900000002",user_email:"cliente2@exemplo.com",user_plan:"essencial",vehicle_label:"Chevrolet Onix · placa ABC1D23",stage_label:"🔴 Mandado expedido",bank:"Banco Exemplo",status:"chamado",status_note:"Chamei no WhatsApp e pedi o saldo devedor atualizado.",created_at:"2026-12-17T15:20:00-03:00"}
 ];
 function demoLeadsList(){
@@ -11820,6 +12320,11 @@ function renderAdminLeads(data){
     var carParts=[];
     if(l.stage_label)carParts.push("Situação: "+l.stage_label);
     if(l.bank)carParts.push("Banco: "+l.bank);
+    /* respostas do quiz de qualificação, já formatadas pelo back */
+    var quizLines=(Array.isArray(l.quiz_lines)?l.quiz_lines:[]).filter(function(x){return String(x||"").trim()});
+    var quizHtml=quizLines.length
+      ?'<ul class="adm-lead-quiz">'+quizLines.map(function(x){return "<li>• "+esc(x)+"</li>"}).join("")+"</ul>"
+      :"";
     var link=String(l.whatsapp_link||"");
     var waBtn=/^https:\/\//i.test(link)
       ?'<a class="btn btn-pix" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer" aria-label="Chamar '+esc(l.name||"cliente")+' no WhatsApp">Chamar no WhatsApp</a>'
@@ -11838,6 +12343,7 @@ function renderAdminLeads(data){
       '<p class="adm-lead-meta">'+esc(metaParts.join(" · "))+'</p>'+
       '<p class="adm-lead-car">🚗 <b>'+esc(l.vehicle_label||"Carro não informado")+'</b>'+
       (carParts.length?'<br>'+esc(carParts.join(" · ")):"")+'</p>'+
+      quizHtml+
       (l.status_note?'<p class="adm-lead-note-line"><b>Observação:</b> '+esc(l.status_note)+'</p>':"")+
       '<input class="adm-lead-note" data-lead-note="'+esc(l.id)+'" maxlength="500" placeholder="Observação (opcional)" aria-label="Observação sobre esta negociação" autocomplete="off">'+
       '<div class="adm-lead-actions">'+waBtn+actions+'</div>'+
