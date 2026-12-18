@@ -108,8 +108,14 @@ h1,h2,h3{letter-spacing:-.02em}
 .neg-banks .neg-opt{justify-content:center;text-align:center;font-size:15px;padding:16px 10px}
 .neg-field input{font-size:18px;padding:16px}
 .neg-cta{padding:16px;margin-top:4px;font-size:17px}
-.neg-plate-hint{margin:0 2px 12px}
-.neg-plate-hint[hidden]{display:none}
+.neg-opt-main{padding:20px 18px;font-size:17.5px}
+.neg-opt-main .neg-opt-text{display:grid;gap:3px;min-width:0}
+.neg-opt-main .neg-opt-text small{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.4}
+.neg-opt-main .neg-chevron{flex:none;font-size:22px;line-height:1;color:var(--muted);transition:transform .2s ease}
+.neg-opt-main[aria-expanded="true"] .neg-chevron{transform:rotate(90deg)}
+.neg-car-sub{display:grid;gap:10px;margin-left:14px}
+.neg-car-other-form{margin-left:14px}
+.neg-car-other-form .field{margin-bottom:12px}
 .neg-loading{text-align:center;padding:6px 0 4px}
 .neg-loading .neg-q{margin-right:34px}
 .neg-loading-pct{font-size:52px;font-weight:900;letter-spacing:-.03em;color:var(--brand-ink);line-height:1;margin:20px 0 16px}
@@ -125,7 +131,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .neg-result p b{color:var(--ink)}
 .neg-error{margin:0 2px 12px}
 html[data-theme="dark"] .neg-opt.selected .neg-opt-check,html[data-theme="dark"] .neg-checklist li.done .ck{background:#0a8a5f;border-color:#0a8a5f}
-@media(prefers-reduced-motion:reduce){.neg-track span,.neg-loading-track span{transition:none}}
+@media(prefers-reduced-motion:reduce){.neg-track span,.neg-loading-track span,.neg-opt-main .neg-chevron{transition:none}}
 .invoice-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
 .invoice-row span{color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
@@ -4133,7 +4139,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1143";
+const APP_VERSION = "2026-12-18-1148";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5575,18 +5581,19 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
    análise e resultado — só no resultado o pedido é enviado, via
    account {action:"negotiation_lead", ..., quiz:{...}}. Funciona
    logado e sem conta (visitante da consulta única inclusive, com
-   placa/modelo pré-preenchidos do relatório quando existirem). */
+   modelo/ano pré-preenchido do relatório quando existir). Na etapa
+   do carro não se pede placa: quem tem carros na carteira escolhe
+   num menu (carteira expansível ou outro veículo) e quem não tem
+   informa só o modelo e ano. */
 function openNegotiation(){
-  /* Pedido nascido do relatório da consulta única: pré-preenche placa
-     e modelo/ano que já estão no estado do relatório. */
-  var reportPlate="",reportModel="";
+  /* Pedido nascido do relatório da consulta única: pré-preenche só
+     o modelo/ano que já está no estado do relatório (sem placa). */
+  var reportModel="";
   try{
     var vs=state.report?reportVS(state.report):null;
     var idn=(vs&&vs.identity)||state.consultVehicle||{};
-    reportPlate=plateKey((vs&&vs.plate)||(state.reportMeta&&state.reportMeta.plate)||(state.consultVehicle&&state.consultVehicle.plate)||(typeof consultPay!=="undefined"&&consultPay&&consultPay.plate)||"");
     reportModel=[idn.brand,idn.model,idn.year].filter(Boolean).join(" ").trim();
-  }catch(err){reportPlate="";reportModel=""}
-  if(!validPlate(reportPlate))reportPlate="";
+  }catch(err){reportModel=""}
 
   function onlyDigits(s){return String(s||"").replace(/\D/g,"")}
   var savedWhats=onlyDigits(state.profile&&state.profile.whatsapp);
@@ -5597,13 +5604,13 @@ function openNegotiation(){
 
   var TOTAL=9;
   var step=0; /* 0 abertura · 1–9 perguntas · 10 carregamento · 11 resultado */
-  var confirmingWhats=false,bankOtherOpen=false,carOtherOpen=false,advancing=false;
+  var confirmingWhats=false,bankOtherOpen=false,carWalletOpen=false,carOtherOpen=false,focusModelo=false,advancing=false;
   var timers=[];
   var q={
     whatsapp:savedWhats,whatsConfirm:"",confirmFor:"",
     atraso:"",nome:savedName,parcelaCents:0,
     banco:"",bancoOutro:"",bancoIsOther:false,
-    vehicleId:null,carOtherChosen:false,modeloAno:reportModel,placa:reportPlate,
+    vehicleId:null,carOtherChosen:false,modeloAno:reportModel,vehicleModeloAno:"",
     pagas:"",total:"",objetivo:"",website:""
   };
   var session=String(Date.now())+"-"+Math.random().toString(36).slice(2,8);
@@ -5707,25 +5714,27 @@ function openNegotiation(){
       html=questionHtml("Qual o banco do seu financiamento?","Digite o nome do banco.",
         fieldHtml("neg-bank-name","Nome do banco",'autocomplete="off" placeholder="Nome do banco"',q.bancoOutro)+
         ctaHtml("neg-continue","Confirmar",q.bancoOutro.trim().length>=2));
-    }else if(step===6&&hasCars&&!carOtherOpen){
+    }else if(step===6&&hasCars){
+      var walletSel=q.vehicleId!==null;
+      var otherSel=q.vehicleId===null&&q.carOtherChosen;
       html=questionHtml("Qual carro?","Selecione o carro do financiamento.",
-        '<div class="neg-options">'+state.vehicles.map(function(v){
+        '<div class="neg-options">'+
+        '<button class="neg-opt neg-opt-main'+(walletSel?" selected":"")+'" type="button" id="neg-car-wallet" aria-expanded="'+(carWalletOpen?"true":"false")+'"><span class="neg-opt-text"><span>Carros cadastrados na minha carteira</span><small>'+state.vehicles.length+(state.vehicles.length===1?" carro cadastrado":" carros cadastrados")+' no Alerta Total</small></span><span class="neg-chevron" aria-hidden="true">›</span></button>'+
+        (carWalletOpen?'<div class="neg-car-sub">'+state.vehicles.map(function(v){
           var sel=q.vehicleId!==null&&String(q.vehicleId)===String(v.id||"");
           var label=String(v.model||"Carro")+(v.plate&&v.plate!=="—"?" · "+v.plate:"");
           return '<button class="neg-opt'+(sel?" selected":"")+'" type="button" data-neg-car="'+esc(v.id||"")+'" aria-pressed="'+(sel?"true":"false")+'"><span>'+esc(label)+'</span><span class="neg-opt-check" aria-hidden="true">'+(sel?"✓":"")+'</span></button>';
-        }).join("")+
-        '<button class="neg-opt'+(q.vehicleId===null&&q.carOtherChosen?" selected":"")+'" type="button" id="neg-car-other" aria-pressed="'+(q.vehicleId===null&&q.carOtherChosen?"true":"false")+'"><span>Outro carro</span><span class="neg-opt-check" aria-hidden="true">'+(q.vehicleId===null&&q.carOtherChosen?"✓":"")+'</span></button></div>');
-    }else if(step===6&&hasCars&&carOtherOpen){
-      html=questionHtml("Outro carro","Informe a placa, se você já tiver o carro.",
-        fieldHtml("neg-plate","Placa do carro (opcional)",'placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"',q.placa)+
-        '<p class="hint neg-plate-hint" hidden></p>'+
-        ctaHtml("neg-continue","Confirmar",plateOk(q.placa)));
+        }).join("")+'</div>':"")+
+        '<button class="neg-opt neg-opt-main'+(otherSel?" selected":"")+'" type="button" id="neg-car-other" aria-expanded="'+(carOtherOpen?"true":"false")+'"><span class="neg-opt-text"><span>Outro veículo</span><small>Informar o modelo e ano do carro</small></span><span class="neg-chevron" aria-hidden="true">›</span></button>'+
+        (carOtherOpen?'<div class="neg-car-other-form">'+
+          fieldHtml("neg-modelo","Qual o modelo e ano do carro?",'autocomplete="off" placeholder="Ex: Onix 2020"',q.modeloAno)+
+          ctaHtml("neg-continue","Confirmar",q.modeloAno.trim().length>=3)+
+        '</div>':"")+
+        '</div>');
     }else if(step===6){
-      html=questionHtml("Qual o modelo e ano do veículo?","Exemplo: Onix 2020, HB20 2019...",
-        fieldHtml("neg-modelo","Modelo e ano",'autocomplete="off" placeholder="Ex.: Onix 2020"',q.modeloAno)+
-        fieldHtml("neg-plate","Placa do carro (opcional)",'placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"',q.placa)+
-        '<p class="hint neg-plate-hint" hidden></p>'+
-        ctaHtml("neg-continue","Confirmar",q.modeloAno.trim().length>=3&&plateOk(q.placa)));
+      html=questionHtml("Qual carro?","",
+        fieldHtml("neg-modelo","Qual o modelo e ano do carro?",'autocomplete="off" placeholder="Ex: Onix 2020"',q.modeloAno)+
+        ctaHtml("neg-continue","Confirmar",q.modeloAno.trim().length>=3));
     }else if(step===7){
       html=questionHtml("Quantas parcelas você já pagou?","Número aproximado de parcelas quitadas.",
         fieldHtml("neg-pagas","Parcelas pagas",'inputmode="numeric" autocomplete="off" placeholder="Ex.: 18"',q.pagas)+
@@ -5774,9 +5783,6 @@ function openNegotiation(){
   function validName(name){
     return String(name||"").trim().split(/\s+/).filter(Boolean).length>=2;
   }
-  function plateOk(plate){
-    return !plate||validPlate(plate);
-  }
   function go(next){
     step=next;
     render();
@@ -5789,7 +5795,7 @@ function openNegotiation(){
     if(wrap)wrap.querySelectorAll(".neg-opt").forEach(function(b){
       var on=b===btn;
       b.classList.toggle("selected",on);
-      b.setAttribute("aria-pressed",on?"true":"false");
+      if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",on?"true":"false");
       var ck=b.querySelector(".neg-opt-check");
       if(ck)ck.textContent=on?"✓":"";
     });
@@ -5801,28 +5807,11 @@ function openNegotiation(){
       if(e.key==="Enter"&&!btn.disabled){e.preventDefault();btn.click()}
     });
   }
-  function bindPlate(input,onChange){
-    if(!input)return;
-    input.addEventListener("input",function(){
-      input.value=plateKey(input.value);
-      q.placa=input.value;
-      var hint=document.querySelector(".neg-plate-hint");
-      if(hint){
-        var bad=q.placa&&!validPlate(q.placa);
-        hint.hidden=!bad;
-        hint.classList.toggle("error",!!bad);
-        hint.textContent=bad?"Confira a placa: use o formato ABC1D23 ou ABC1234, ou deixe o campo em branco.":"";
-      }
-      onChange();
-    });
-  }
-
   function bind(){
     var back=document.getElementById("neg-back");
     if(back)back.addEventListener("click",function(){
       if(step===1&&confirmingWhats){confirmingWhats=false;render();return}
       if(step===5&&bankOtherOpen){bankOtherOpen=false;render();return}
-      if(step===6&&carOtherOpen){carOtherOpen=false;render();return}
       if(step>=2&&step<=9)go(step-1);
     });
 
@@ -5930,55 +5919,48 @@ function openNegotiation(){
         go(6);
       });
     }
-    if(step===6&&hasCars&&!carOtherOpen){
+    if(step===6&&hasCars){
+      var carWallet=document.getElementById("neg-car-wallet");
+      if(carWallet)carWallet.addEventListener("click",function(){
+        carWalletOpen=!carWalletOpen;
+        if(carWalletOpen)carOtherOpen=false;
+        render();
+      });
       document.querySelectorAll("[data-neg-car]").forEach(function(btn){
         btn.addEventListener("click",function(){
           advanceFromOption(btn,function(){
             q.vehicleId=btn.dataset.negCar||null;
             q.carOtherChosen=false;
             var chosen=state.vehicles.filter(function(v){return String(v.id||"")===String(q.vehicleId)})[0];
-            if(chosen&&chosen.model)q.modeloAno=String(chosen.model);
+            q.vehicleModeloAno=chosen&&chosen.model?String(chosen.model):"";
           });
         });
       });
       var carOther=document.getElementById("neg-car-other");
       if(carOther)carOther.addEventListener("click",function(){
-        carOtherOpen=true;
+        carOtherOpen=!carOtherOpen;
+        if(carOtherOpen){carWalletOpen=false;focusModelo=true}
         render();
       });
     }
-    if(step===6&&hasCars&&carOtherOpen){
-      var plate=document.getElementById("neg-plate");
-      var plateBtn=document.getElementById("neg-continue");
-      bindPlate(plate,function(){plateBtn.disabled=!plateOk(q.placa)});
-      bindEnter(plate,plateBtn);
-      plateBtn.addEventListener("click",function(){
-        if(!plateOk(q.placa))return;
-        q.vehicleId=null;
-        q.carOtherChosen=true;
-        if(!reportModel)q.modeloAno="";
-        carOtherOpen=false;
-        go(7);
-      });
-    }
-    if(step===6&&!hasCars){
+    if(step===6&&(carOtherOpen||!hasCars)){
       var modelo=document.getElementById("neg-modelo");
       var modeloBtn=document.getElementById("neg-continue");
-      var plate2=document.getElementById("neg-plate");
-      function syncModelo(){
-        modeloBtn.disabled=!(q.modeloAno.trim().length>=3&&plateOk(q.placa));
+      if(modelo&&modeloBtn){
+        modelo.addEventListener("input",function(){
+          q.modeloAno=modelo.value;
+          modeloBtn.disabled=q.modeloAno.trim().length<3;
+        });
+        bindEnter(modelo,modeloBtn);
+        modeloBtn.addEventListener("click",function(){
+          q.modeloAno=modelo.value.trim();
+          if(q.modeloAno.length<3)return;
+          q.vehicleId=null;
+          q.carOtherChosen=true;
+          go(7);
+        });
+        if(focusModelo){focusModelo=false;modelo.focus({preventScroll:true})}
       }
-      modelo.addEventListener("input",function(){
-        q.modeloAno=modelo.value;
-        syncModelo();
-      });
-      bindPlate(plate2,syncModelo);
-      bindEnter(modelo,modeloBtn);
-      bindEnter(plate2,modeloBtn);
-      modeloBtn.addEventListener("click",function(){
-        q.modeloAno=modelo.value.trim();
-        if(q.modeloAno.length>=3&&plateOk(q.placa))go(7);
-      });
     }
     if(step===7||step===8){
       var num=document.getElementById(step===7?"neg-pagas":"neg-total");
@@ -6010,13 +5992,13 @@ function openNegotiation(){
           name:q.nome.trim(),
           whatsapp:q.whatsapp,
           vehicle_id:q.vehicleId||null,
-          plate:q.vehicleId?null:(q.placa||null),
+          plate:null,
           website:q.website,
           quiz:{
             atraso:q.atraso,
             parcela_valor:q.parcelaCents/100,
             banco:q.banco,
-            modelo_ano:q.modeloAno.trim()||null,
+            modelo_ano:(q.vehicleId?q.vehicleModeloAno:q.modeloAno).trim()||null,
             parcelas_pagas:Number(q.pagas),
             total_parcelas:Number(q.total),
             objetivo:q.objetivo
