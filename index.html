@@ -2194,6 +2194,24 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .painel-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px}
 .painel-shortcuts button{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 8px;font-weight:900;font-size:14.5px;color:var(--brand-ink)}
 .painel-shortcuts button .sc-ic{font-size:24px;line-height:1}
+/* Card de negociação da Facilita no fim do Painel: mesma copy de
+   abertura do quiz (selo + título), botão verde; o card inteiro é
+   um botão (data-negotiate abre o quiz via openNegotiation) */
+.painel-neg-card{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--ok);border-radius:22px;padding:22px;margin-top:22px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 16px 34px -22px rgba(6,118,71,.55);transition:border-color .15s,transform .1s}
+.painel-neg-card:hover{border-color:#0a8a5f}
+.painel-neg-card:active{transform:translateY(1px)}
+.painel-neg-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.painel-neg-seal{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);color:var(--ok-ink);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:900;letter-spacing:.03em;margin-bottom:13px}
+.painel-neg-title{display:block;font-size:26px;font-weight:900;line-height:1.15;letter-spacing:-.02em;margin-bottom:17px}
+.painel-neg-title .neg-green{color:var(--ok)}
+.painel-neg-btn{display:flex;align-items:center;justify-content:center;width:100%;background:#067647;color:#fff;border-radius:15px;padding:16px 24px;font-weight:900;font-size:17px;line-height:1.25;box-shadow:0 10px 22px -12px rgba(6,118,71,.8)}
+.painel-neg-card:hover .painel-neg-btn{background:#05603a}
+@media(max-width:560px){.painel-neg-card{padding:19px 17px}.painel-neg-title{font-size:23px}}
+/* Mesmo card no fim do detalhe do veículo, com a copy própria dele */
+.vehicle-neg-card{margin-top:8px}
+.vehicle-neg-title{display:block;font-size:23px;font-weight:900;line-height:1.2;letter-spacing:-.02em;margin-bottom:9px}
+.vehicle-neg-text{display:block;font-size:15.5px;line-height:1.6;color:var(--ink2);margin-bottom:17px}
+@media(max-width:560px){.vehicle-neg-title{font-size:21px}}
 .vehicle-mini{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:13px 16px;margin-bottom:10px;color:var(--ink);font:inherit;cursor:pointer;flex-wrap:wrap}
 .vehicle-mini.lv3{border-color:#e8590c}
 .vehicle-mini.lv4{border:3px solid #d92d20}
@@ -2808,6 +2826,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
         <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
         <div id="painel-vehicles"></div>
+
+        <button class="painel-neg-card" data-negotiate type="button" aria-label="Quero meu desconto — negociar a quitação com a Facilita">
+          <span class="painel-neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>
+          <span class="painel-neg-title">Quite o carro pagando <span class="neg-green">até 80% menos.</span></span>
+          <span class="painel-neg-btn">Quero meu desconto</span>
+        </button>
       </section>
 
       <!-- GARAGEM -->
@@ -4270,7 +4294,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1157";
+const APP_VERSION = "2026-12-18-1203";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5716,7 +5740,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
    do carro não se pede placa: quem tem carros na carteira escolhe
    num menu (carteira expansível ou outro veículo) e quem não tem
    informa só o modelo e ano. */
-function openNegotiation(){
+function openNegotiation(presetVehicleId){
   /* Pedido nascido do relatório da consulta única: pré-preenche só
      o modelo/ano que já está no estado do relatório (sem placa). */
   var reportModel="";
@@ -5744,6 +5768,17 @@ function openNegotiation(){
     vehicleId:null,carOtherChosen:false,modeloAno:reportModel,vehicleModeloAno:"",
     pagas:"",total:"",objetivo:"",website:""
   };
+  /* Vindo do detalhe de um carro da carteira: esse carro já entra
+     escolhido (vehicle_id + modelo/ano) e a lista da carteira abre
+     expandida na etapa do carro, com ele marcado. */
+  if(presetVehicleId&&hasCars){
+    var presetCar=state.vehicles.filter(function(v){return String(v.id||"")===String(presetVehicleId)})[0];
+    if(presetCar){
+      q.vehicleId=String(presetCar.id);
+      q.vehicleModeloAno=presetCar.model?String(presetCar.model):"";
+      carWalletOpen=true;
+    }
+  }
   var session=String(Date.now())+"-"+Math.random().toString(36).slice(2,8);
 
   function maskWhats(d){
@@ -7961,7 +7996,17 @@ function renderVehicleDetail(){
       :'<div class="slot-free"><h3>Carregando o detalhe do carro…</h3><p>Um instante: estamos buscando os dados deste veículo.</p></div>';
     return;
   }
-  box.innerHTML=vehicleCard(state.vehicles[idx],idx,false);
+  var detailCar=state.vehicles[idx];
+  /* Card de negociação no fim da página do carro, já com este carro
+     pré-selecionado no quiz. Carro quitado ou com busca e apreensão
+     finalizada não mostra: não há dívida para negociar. */
+  var negCard=(!paidOffOf(detailCar)&&!detailCar.closed)
+    ?'<button class="painel-neg-card vehicle-neg-card" data-negotiate data-negotiate-vehicle="'+esc(detailCar.id||"")+'" type="button" aria-label="Quero meu desconto — negociar a quitação deste carro com a Facilita">'+
+      '<span class="vehicle-neg-title">Você está com dificuldade de negociar com o banco?</span>'+
+      '<span class="vehicle-neg-text">Nós resolvemos isso pra você. A Facilita, empresa do mesmo grupo do Alerta Total, negocia direto com o banco — com desconto de até 80% na quitação, conforme análise e aprovação do banco.</span>'+
+      '<span class="painel-neg-btn">Quero meu desconto</span></button>'
+    :"";
+  box.innerHTML=vehicleCard(detailCar,idx,false)+negCard;
 }
 /* Cartão da lista de atualizações (Alertas): sem X — o X fica só na
    mensagem da equipe em destaque no Painel. */
@@ -10462,7 +10507,7 @@ document.addEventListener("click",function(e){
     return;
   }
   var neg=e.target.closest("[data-negotiate]");
-  if(neg){openNegotiation();return}
+  if(neg){openNegotiation(neg.getAttribute("data-negotiate-vehicle")||undefined);return}
 });
 /* adicional pela placa no relatório: toque único (ver bindOneTap) */
 function addUpsellFromReport(add){
