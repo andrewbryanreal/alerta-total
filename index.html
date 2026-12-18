@@ -77,6 +77,16 @@ h1,h2,h3{letter-spacing:-.02em}
 .modal h2{margin:0 34px 8px 0;font-size:24px;line-height:1.2}
 .modal .sub{color:var(--muted);line-height:1.6;margin:0 0 20px;font-size:15px}
 .modal-close{float:right;background:var(--grey-bg);border:0;border-radius:50%;width:38px;height:38px;font-size:19px;font-weight:900;color:var(--muted);min-height:38px}
+/* Tela de negociação Facilita: selo de desconto, benefícios e rodapé */
+.neg-seal{display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 52px);background:var(--ok-bg);color:var(--ok-ink);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:900;letter-spacing:.03em;margin:2px 0 14px}
+.modal h2.neg-title{font-size:27px;line-height:1.15;margin-bottom:10px}
+.neg-title .neg-green{color:var(--ok)}
+.modal .sub.neg-sub{margin-bottom:14px}
+.neg-sub b{color:var(--ink)}
+.neg-benefits{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px;font-size:15px;font-weight:700}
+#neg-hint:not(.error){display:none}
+#neg-hint.error{margin:0 2px 12px}
+.neg-foot{text-align:center;font-size:12.5px;line-height:1.55;color:var(--muted);margin:14px 6px 0}
 .invoice-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
 .invoice-row span{color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
@@ -4083,7 +4093,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1050";
+const APP_VERSION = "2026-12-18-1107";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5527,16 +5537,19 @@ function openNegotiation(){
     reportPlate=plateKey((vs&&vs.plate)||(state.reportMeta&&state.reportMeta.plate)||(state.consultVehicle&&state.consultVehicle.plate)||(typeof consultPay!=="undefined"&&consultPay&&consultPay.plate)||"");
   }catch(err){reportPlate=""}
   if(!validPlate(reportPlate))reportPlate="";
-  openModal('<h2 id="modal-title">Negociar a quitação com o banco</h2>'+
-    '<p class="sub">Conte qual carro é e o melhor WhatsApp. A ponte com a Facilita chama você para avaliar o saldo e buscar acordo de quitação — antes que o oficial localize o veículo.</p>'+
+  openModal('<span class="neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>'+
+    '<h2 id="modal-title" class="neg-title">Quite o carro pagando <span class="neg-green">até 80%</span> <span class="neg-green">menos.</span></h2>'+
+    '<p class="sub neg-sub">A Facilita negocia direto com o banco por você. <b>Você só fecha se a proposta valer a pena.</b></p>'+
+    '<ul class="neg-benefits"><li>✅ Análise do seu saldo sem custo</li><li>⚡ Contato rápido no WhatsApp</li><li>🚗 Carro quitado e fora da mira</li></ul>'+
     '<form id="form-negotiation" novalidate>'+
-    '<div class="field"><label class="f" for="neg-car">Carro</label><select id="neg-car">'+opts+'<option value="">Outro carro (ainda não comprei)</option></select></div>'+
+    '<div class="field"><label class="f" for="neg-car">Qual carro?</label><select id="neg-car">'+opts+'<option value="">Outro carro (ainda não comprei)</option></select></div>'+
     '<div class="field" id="neg-plate-field" hidden><label class="f" for="neg-plate">Placa do carro (opcional)</label><input id="neg-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(reportPlate)+'"></div>'+
     '<div class="field"><label class="f" for="neg-name">Seu nome</label><input id="neg-name" autocomplete="name" value="'+esc(state.userName==="Cliente"?"":state.userName)+'"></div>'+
     '<div class="field"><label class="f" for="neg-whats">Seu WhatsApp</label><input id="neg-whats" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="'+esc((state.profile&&state.profile.whatsapp)||"")+'"></div>'+
     '<input name="website" id="neg-website" type="text" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'+
-    '<p class="hint" id="neg-hint">A negociação depende de análise e acordo com o banco, sem garantia de resultado.</p>'+
-    '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Pedir contato no WhatsApp</button></form>');
+    '<p class="hint" id="neg-hint"></p>'+
+    '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:2px">Quero meu desconto</button>'+
+    '<p class="neg-foot">Desconto de até 80%, conforme análise e aprovação do banco. Cada caso tem uma proposta diferente.</p></form>');
   var carSel=document.getElementById("neg-car");
   var plateField=document.getElementById("neg-plate-field");
   var plateInput=document.getElementById("neg-plate");
@@ -5563,7 +5576,7 @@ function openNegotiation(){
       closeModal();
       toast("Pedido registrado. A Facilita vai chamar você no WhatsApp para negociar a quitação.");
     }).catch(function(err){
-      btn.disabled=false;btn.textContent="Pedir contato no WhatsApp";
+      btn.disabled=false;btn.textContent="Quero meu desconto";
       hint.classList.add("error");hint.textContent=err.message;
     });
   });
