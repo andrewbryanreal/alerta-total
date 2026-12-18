@@ -4298,7 +4298,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1213";
+const APP_VERSION = "2026-12-18-1250";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7615,16 +7615,77 @@ function cleanMilestoneText(t){
     .replace(/encerramento d(aquele|o) processo/gi,"extinção daquele processo")
     .replace(/foi encerrado/gi,"foi extinto");
 }
+/* ---------- blindagem defensiva do histórico/PDF ----------
+   Segunda trava na tela (o back já é estrito): todo item de
+   marco/movimentação/atualização passa por procItemOf, que
+   (1) lê a data de qualquer campo (date, data, movement_date ou
+   dateLabel) e exibe sempre dd/mm/aaaa, e (2) só deixa um título
+   afirmar "Veículo apreendido/localizado" se o próprio item
+   carregar a prova correspondente — etapa 4 no item ou texto de
+   prova na descrição/campos de texto dele (auto de apreensão,
+   apreensão cumprida/realizada, veículo apreendido/recolhido/
+   localizado). Sem prova, o título vira neutro. O título sozinho
+   nunca é a própria prova. */
+function procNormText(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function procGuardedLabel(m,label,desc){
+  var claim=/\b(veiculo|carro|automovel)\s+(foi\s+)?(apreendido|localizado)\b/.exec(procNormText(label));
+  if(!claim)return label;
+  var stage=m?(m.stage!==undefined?m.stage:(m.etapa!==undefined?m.etapa:m.level)):undefined;
+  if(stage!==undefined&&stage!==null&&Number(stage)>=4)return label;
+  var proof=procNormText([desc,m&&m.desc,m&&m.description,m&&m.descricao,m&&m.text,m&&m.texto,
+    m&&m.detail,m&&m.details,m&&m.evidence,m&&m.proof,m&&m.complemento].filter(Boolean).join(" "));
+  var seized=/auto de apreensao|apreensao (cumprida|realizada)|veiculo (apreendido|recolhido)/.test(proof);
+  if(claim[3]==="apreendido")return seized?label:"Movimentação do processo";
+  return (seized||/veiculo localizado/.test(proof))?label:"Movimentação do processo";
+}
+function procPad2(n){n=String(n);return n.length<2?"0"+n:n}
+function procDateLabelOf(raw){
+  if(raw===null||raw===undefined||raw==="")return "";
+  if(typeof raw==="number"){
+    var dn=new Date(raw);
+    return isNaN(dn.getTime())?"":procPad2(dn.getDate())+"/"+procPad2(dn.getMonth()+1)+"/"+dn.getFullYear();
+  }
+  var s=String(raw).trim();
+  if(!s)return "";
+  var br=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
+  if(br)return (+br[1]>=1&&+br[1]<=31&&+br[2]>=1&&+br[2]<=12)
+    ?procPad2(br[1])+"/"+procPad2(br[2])+"/"+br[3]:"";
+  var iso=/(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+  if(iso)return (+iso[3]>=1&&+iso[3]<=31&&+iso[2]>=1&&+iso[2]<=12)
+    ?procPad2(iso[3])+"/"+procPad2(iso[2])+"/"+iso[1]:"";
+  if(/[a-zA-Z]{3,}/.test(s)){
+    var d=new Date(s);
+    if(!isNaN(d.getTime()))return procPad2(d.getDate())+"/"+procPad2(d.getMonth()+1)+"/"+d.getFullYear();
+  }
+  return "";
+}
+function procItemDateOf(m){
+  if(!m)return {date:"",raw:""};
+  var candidates=[m.date,m.data,m.movement_date,m.dateLabel];
+  for(var i=0;i<candidates.length;i++){
+    var label=procDateLabelOf(candidates[i]);
+    if(label)return {date:label,raw:candidates[i]};
+  }
+  return {date:"",raw:""};
+}
+function procItemOf(m,label,desc){
+  var d=procItemDateOf(m);
+  return {date:d.date,raw:d.raw,label:procGuardedLabel(m,label,desc),desc:desc,tone:(m&&m.tone)||""};
+}
 function milestoneItemsOf(p){
   var items=[];
   if(p&&Array.isArray(p.milestones))items=p.milestones.map(function(m){
-    return {date:m.dateLabel||closureDateLabel(m.date),raw:m.date||m.dateLabel||"",label:cleanMilestoneText(m.label||m.title||"Marco do processo"),desc:cleanMilestoneText(m.desc||m.description||""),tone:m.tone||""};
+    return procItemOf(m,cleanMilestoneText(m.label||m.title||"Marco do processo"),
+      cleanMilestoneText(m.desc||m.description||m.descricao||""));
   });
   else if(p&&Array.isArray(p.timeline))items=p.timeline.map(function(m){
-    return {date:m.dateLabel||closureDateLabel(m.date),raw:m.date||"",label:cleanMilestoneText(m.title||m.label||"Movimentação do processo"),desc:cleanMilestoneText(m.desc||""),tone:m.tone||""};
+    return procItemOf(m,cleanMilestoneText(m.title||m.label||"Movimentação do processo"),
+      cleanMilestoneText(m.desc||m.description||m.descricao||""));
   });
   function ts(x){
-    var br=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(String(x.raw||x.date||""));
+    var br=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(String(x.date||x.raw||""));
     if(br)return new Date(+br[3],+br[2]-1,+br[1]).getTime();
     var d=new Date(x.raw);return isNaN(d.getTime())?0:d.getTime();
   }
@@ -7666,7 +7727,9 @@ function processHistoryHTML(v,withPdf){
    veículo (dashboard: processes/milestones/timeline + updates) —
    nenhuma consulta nova a fornecedor para gerar o PDF. */
 function procDateTs(raw,label){
-  var s=String(raw||label||"");
+  /* a data exibida já vem normalizada dd/mm/aaaa: ela manda na
+     ordenação, para nenhum formato alternativo inverter o dia */
+  var s=String(label||raw||"");
   var br=/(\d{2})\/(\d{2})\/(\d{4})/.exec(s);
   if(br)return new Date(+br[3],+br[2]-1,+br[1]).getTime();
   var d=new Date(s);
@@ -7679,9 +7742,10 @@ function procMovementItemsOf(p){
   else if(p&&Array.isArray(p.movimentacoes)&&p.movimentacoes.length)raw=p.movimentacoes;
   if(!raw)return [];
   return raw.map(function(m,i){
-    return {date:m.dateLabel||closureDateLabel(m.date||m.data),raw:m.date||m.data||m.dateLabel||"",
-      label:cleanMilestoneText(m.title||m.label||m.name||m.nome||"Movimentação do processo"),
-      desc:cleanMilestoneText(m.desc||m.description||m.descricao||""),tone:m.tone||"",ord:i};
+    var item=procItemOf(m,cleanMilestoneText(m.title||m.label||m.name||m.nome||"Movimentação do processo"),
+      cleanMilestoneText(m.desc||m.description||m.descricao||""));
+    item.ord=i;
+    return item;
   }).filter(function(m){return m.label})
     .sort(function(a,b){var d=procDateTs(a.raw,a.date)-procDateTs(b.raw,b.date);return d||a.ord-b.ord});
 }
@@ -7689,13 +7753,29 @@ function procUpdatesOf(v){
   return (state.updates||[]).filter(function(u){
     return u&&plateKey(u.plate)===plateKey(v&&v.plate)&&String(u.kind||"mov")!=="check";
   }).map(function(u,i){
-    return {date:closureDateLabel(u.date),raw:u.date||"",label:cleanMilestoneText(u.title||"Atualização do processo"),
-      desc:cleanMilestoneText(u.desc||""),tone:u.tone||"",ord:i};
+    var item=procItemOf(u,cleanMilestoneText(u.title||u.label||"Atualização do processo"),
+      cleanMilestoneText(u.desc||u.description||u.descricao||""));
+    item.ord=i;
+    return item;
   }).sort(function(a,b){var d=procDateTs(a.raw,a.date)-procDateTs(b.raw,b.date);return d||a.ord-b.ord});
 }
+/* Mesma lista em outra ordenação continua sendo a mesma lista:
+   compara o conjunto data+título, não a posição de cada item —
+   assim marcos e movimentações idênticos não viram duas seções
+   no PDF só porque vieram ordenados diferente. */
+function procItemKey(m){
+  return (m.date||"")+"|"+String(m.label||"").trim().toLowerCase();
+}
 function procSameItems(a,b){
-  if(a.length!==b.length)return false;
-  return a.every(function(m,i){return m.date===b[i].date&&m.label===b[i].label});
+  if(!a.length||a.length!==b.length)return false;
+  var counts={};
+  a.forEach(function(m){var k=procItemKey(m);counts[k]=(counts[k]||0)+1});
+  return b.every(function(m){
+    var k=procItemKey(m);
+    if(!counts[k])return false;
+    counts[k]--;
+    return true;
+  });
 }
 function procSealOf(key){
   return key==="ok"?"ok":key==="warn"?"warn":(key==="bad"||key==="critical")?"bad":"none";
@@ -7751,15 +7831,31 @@ function procPrintHTML(v){
   var groups=procs.map(function(p,i){
     return {p:p,i:i,marcos:milestoneItemsOf(p),moves:procMovementItemsOf(p)};
   });
-  if(!groups.length&&(v.milestones&&v.milestones.length||procUpdatesOf(v).length))
-    groups=[{p:v,i:0,marcos:milestoneItemsOf(v),moves:[]}];
   var updates=procUpdatesOf(v);
+  if(!groups.length&&(v.milestones&&v.milestones.length||updates.length))
+    groups=[{p:v,i:0,marcos:milestoneItemsOf(v),moves:[]}];
   /* atualizações da carteira não dizem de qual processo são: com um
      processo só, elas completam a lista dele; com vários, entram uma
      única vez numa seção geral, sem repetir nem atribuir errado */
   var generalMoves=[];
   if(groups.length===1&&!groups[0].moves.length&&updates.length)groups[0].moves=updates;
   else if(groups.length>1&&updates.length&&groups.some(function(g){return !g.moves.length}))generalMoves=updates;
+  /* fallback dos marcos do veículo, igual ao histórico da tela:
+     processo existe mas nenhum grupo trouxe marcos — os marcos do
+     veículo entram no PDF em vez de serem descartados, para o PDF
+     nunca sair sem o histórico que a tela mostra */
+  if(groups.length&&!groups.some(function(g){return g.marcos.length})){
+    var vMarcos=milestoneItemsOf(v);
+    if(vMarcos.length){
+      if(groups.length===1)groups[0].marcos=vMarcos;
+      else groups.push({p:v,i:groups.length,marcos:vMarcos,moves:[],vehicleFallback:true});
+    }
+  }
+  /* seção geral idêntica a uma lista já exibida (mesma data+título,
+     qualquer ordenação) não se repete no PDF */
+  if(generalMoves.length&&groups.some(function(g){
+    return procSameItems(g.marcos,generalMoves)||procSameItems(g.moves,generalMoves);
+  }))generalMoves=[];
   var totalMarcos=0,totalMoves=generalMoves.length;
   groups.forEach(function(g){
     totalMarcos+=g.marcos.length;
@@ -7780,8 +7876,8 @@ function procPrintHTML(v){
       ["Valor da causa",(p.valor_causa===null||p.valor_causa===undefined)?"":fmtMoney(p.valor_causa)],
       ["Situação deste processo",p.closed||paidOffOf(p)?levelChipText(p):(p.stage_label||"")]
     ]);
-    var titleSuffix=groups.length>1?" "+(g.i+1):"";
-    if(idRows)html+=procSection("⚖️","Processo"+titleSuffix,seal,levelChipText(p),idRows);
+    var titleSuffix=g.vehicleFallback?"":(groups.length>1?" "+(g.i+1):"");
+    if(idRows&&!g.vehicleFallback)html+=procSection("⚖️","Processo"+titleSuffix,seal,levelChipText(p),idRows);
     if(g.marcos.length)
       html+=procSection("🕘","Marcos do processo"+titleSuffix+", desde o início",seal,
         g.marcos.length+(g.marcos.length===1?" marco":" marcos"),
@@ -10281,8 +10377,10 @@ function timelineHTML(p,plate,limit){
   var shown=limit?items.slice(0,limit):items;
   var html='<ol class="timeline">'+shown.map(function(m){
     var tone=m.tone==="hot"?"hot":m.tone==="good"?"good":"";
-    return '<li class="'+tone+'"><span class="pt"></span><span class="when">'+esc(m.date||"")+"</span><b>"+esc(cleanMilestoneText(m.title||"Movimentação do processo"))+"</b>"+
-      (m.desc?'<span class="desc">'+esc(cleanMilestoneText(m.desc))+"</span>":"")+
+    var item=procItemOf(m,cleanMilestoneText(m.title||m.label||"Movimentação do processo"),
+      cleanMilestoneText(m.desc||m.description||m.descricao||""));
+    return '<li class="'+tone+'"><span class="pt"></span><span class="when">'+esc(item.date)+"</span><b>"+esc(item.label)+"</b>"+
+      (item.desc?'<span class="desc">'+esc(item.desc)+"</span>":"")+
       (plate?'<span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">'+esc(plate)+"</span></span></span>":"")+"</li>";
   }).join("")+"</ol>";
   if(items.length>shown.length){
@@ -10473,7 +10571,9 @@ function reportText(){
       if((p.timeline||[]).length){
         lines.push("Linha do tempo:");
         p.timeline.forEach(function(m){
-          lines.push((m.date||"")+" — "+cleanMilestoneText(m.title||"Movimentação")+(m.desc?": "+cleanMilestoneText(m.desc):""));
+          var item=procItemOf(m,cleanMilestoneText(m.title||m.label||"Movimentação"),
+            cleanMilestoneText(m.desc||m.description||m.descricao||""));
+          lines.push(item.date+" — "+item.label+(item.desc?": "+item.desc:""));
         });
       }
     });
