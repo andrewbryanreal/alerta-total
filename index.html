@@ -4318,7 +4318,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1426";
+const APP_VERSION = "2026-12-18-1438";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8102,7 +8102,7 @@ function vehicleCard(v,idx,compact){
     (chip?'<div class="vehicle-chips">'+chip+"</div>":"")+"</div>"+
     urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+
-      (savedBankNameOf(v)?bankWithLogoHTML(savedBankNameOf(v)):bankPendingOf(v)?"Confirmando o banco do financiamento…":esc(v.bank||""))+"</div></div>"+
+      (savedBankNameOf(v)?bankWithLogoHTML(savedBankNameOf(v)):bankPendingOf(v)?"Carregando dados…":esc(v.bank||""))+"</div></div>"+
     (v.details?'<div class="kv"><div class="k">'+esc(v.detailsLabel||"Cor · Combustível · Cidade")+'</div><div class="v">'+esc(v.details)+"</div></div>":"")+
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
@@ -8148,13 +8148,13 @@ function vehicleCompactCard(v){
   var tone=(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
   /* banco do gravame no card da Carteira: logo (quando há) ao lado do
      nome salvo — inclusive em carro quitado; sem nome salvo e não
-     quitado, "Banco: confirmando…" (sem logo); quitado sem nome, sem linha */
+     quitado, "Banco: carregando dados…" (sem logo); quitado sem nome, sem linha */
   var bankName=savedBankNameOf(v);
   var bankPending=bankPendingOf(v);
   var bankRow=bankName?'<span class="vc-bank"><span class="vc-bank-k">Banco</span>'+
     bankLogoHTML(bankName)+"<span>"+esc(bankName)+"</span></span>"
-    :bankPending?'<span class="vc-bank"><span class="vc-bank-k">Banco:</span> <span>confirmando…</span></span>':"";
-  return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+(bankName?", banco "+esc(bankName):bankPending?", banco confirmando":"")+'">'+
+    :bankPending?'<span class="vc-bank"><span class="vc-bank-k">Banco:</span> <span>carregando dados…</span></span>':"";
+  return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+(bankName?", banco "+esc(bankName):bankPending?", banco carregando dados":"")+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
     '<span class="vc-main"><b>'+esc(name)+'</b><span class="vc-next">'+next+"</span>"+bankRow+"</span>"+
     '<span class="vc-chevron" aria-hidden="true">›</span>'+
