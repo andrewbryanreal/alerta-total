@@ -4058,7 +4058,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0316";
+const APP_VERSION = "2026-12-18-0932";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4446,11 +4446,14 @@ function renderHelp(){
 
 /* ---------- suporte guiado (Maria, a IA do Alerta Total) ----------
    Balãozinho flutuante discreto nas telas logadas do app + conversa
-   com a Maria: chips com respostas prontas aprovadas (as mesmas da
-   Ajuda) e pergunta livre respondida pela IA (função support-ai),
-   que só responde a partir da base aprovada — sem inventar fato.
-   Se a IA não encontrar ou a chamada falhar, cai para o
-   reconhecimento de palavras-chave local. Cancelar e falar com
+   com a Maria: chip tocado (inicial ou sugerido por ela) segue
+   EXATAMENTE o mesmo caminho do texto livre — pergunta respondida
+   pela IA (função support-ai), que só responde a partir da base
+   aprovada, sem inventar fato. O reconhecimento de palavras-chave
+   local é só a reserva: entra se a IA não responder (rede/erro/
+   demonstração) ou não encontrar, e cobre todos os chips iniciais
+   e as sugestões dela — chip que ela mesma ofereceu nunca cai no
+   "não consegui resolver". Cancelar e falar com
    humano NUNCA são sugeridos
    nos chips: cancelar só aparece se a pessoa escrever pedindo, e o
    WhatsApp humano só é oferecido depois de várias tentativas da
@@ -4581,8 +4584,13 @@ var SUPPORT_INTENTS=[
    answer:function(){return{
     html:"Boa pergunta 📡<br><br>Quando o banco localiza um carro, o localizador pode colar uma <b>tag com ímã</b> escondida nele. O <b>Radar</b> procura essa tag pelo <b>Bluetooth</b>: você anda devagar ao redor do carro com o celular na mão e a tela mostra a proximidade — <b>Muito perto</b>, <b>Perto</b> ou <b>Longe</b> — com o celular <b>vibrando</b> conforme você chega perto. Achou a tag, você mesmo retira, sem pagar ninguém.<br><br>Limites honestos: por enquanto, o radar só funciona em <b>dispositivos Android</b>; estamos trabalhando para trazer uma nova versão que funcione no seu aparelho também.",
     actions:[{label:"📡 Abrir o Radar",go:"radar"}]}}},
+  {id:"mandado",
+   keys:["o que fazer se o mandado sair","se o mandado sair","mandado sair","mandado saiu","saiu o mandado","sair o mandado","mandado expedido","mandado foi expedido","foi expedido o mandado","expediram o mandado","juiz expediu","mandado de busca","oficial procurando","oficial esta procurando","oficial na rua","o que fazer com o mandado"],
+   answer:function(){return{
+    html:"Se o mandado sair, é hora de agir com calma — e rápido 🔴<br><br>Mandado expedido quer dizer que o juiz autorizou e o <b>oficial de justiça já está procurando o carro</b>, normalmente no endereço que o banco tem no contrato.<br><br>Enquanto isso:<br>• Mantenha o carro <b>fora do endereço do banco</b> e <b>não estacione na frente de casa</b> 🚗<br>• Fique de olho nos <b>alertas aqui e no WhatsApp</b> — se a procura andar, a gente te avisa 🔔<br>• Procure o banco para <b>acordo ou quitação</b>: é isso que encerra a procura de verdade 🤝<br><br>Isso não é garantia de que o carro não será encontrado, tá? É cuidado para você ganhar tempo e resolver pelo acordo. 🛡️",
+    actions:[{label:"Ver meus alertas",go:"alertas"},{label:"📡 Abrir o Radar",go:"radar"}]}}},
   {id:"alerta",label:"🚨 Recebi um alerta. E agora?",
-   keys:["alerta","alertta","recebi","chegou mensagem","chegou um aviso","oficial veio","oficial de justica","oficial","mandado","localizaram","localizado","acharam meu carro","encontraram meu carro","vao levar","levar meu carro","apreens","guincho","to com medo","estou com medo","medo","desesperado","preocupado","o que eu faco","que eu faco agora","e agora","urgente","vieram aqui","bateu na porta","intimacao","precatoria","certidao"],
+   keys:["recebi um alerta e agora","alerta","alertta","recebi","chegou mensagem","chegou um aviso","oficial veio","oficial de justica","oficial","mandado","localizaram","localizado","acharam meu carro","encontraram meu carro","vao levar","levar meu carro","apreens","guincho","to com medo","estou com medo","medo","desesperado","preocupado","o que eu faco","que eu faco agora","e agora","urgente","vieram aqui","bateu na porta","intimacao","precatoria","certidao"],
    answer:function(){return{
     html:"Calma, respira 🛡️<br><br>Abra o alerta e siga a orientação que está nele — ela muda conforme a etapa da procura.<br><br>Se o alerta disser que o <b>veículo foi localizado</b>, verifique se há <b>rastreador/tag</b> escondido no carro. O Radar te ajuda a caçar esse sinal. 📡",
     actions:[{label:"Ver meus alertas",go:"alertas"},{label:"📡 Abrir o Radar",go:"radar"}]}}},
@@ -4607,7 +4615,7 @@ var SUPPORT_INTENTS=[
     html:"Entendi, vamos cuidar disso 💙<br><br>Funciona assim, sem enrolação:<br><br>📅 <b>Plano mensal:</b> a mensalidade já paga não tem reembolso, porque a vigilância fica ativa o período todo — mas você pode cancelar a renovação e usar até o fim do período pago.<br><br>🔍 <b>Consulta única:</b> depois que o relatório é entregue, não tem reembolso, porque a consulta é feita na hora.<br><br>🦫 <b>Capivara com erro do sistema</b> (relatório vazio, dados trocados, falha ao gerar): aí sim tem reembolso! É só abrir um <b>chamado com o print do erro</b> 📸 — nossa equipe analisa e, confirmando o erro, devolve o valor no mesmo Pix. Sem o print, a gente não consegue analisar, tá?",
     actions:[{label:"📸 Abrir chamado com o print do erro",go:"reembolso"}]}}},
   {id:"pagamento",label:"💳 Problema com pagamento",
-   keys:["pagamento","pagamneto","pix nao caiu","pix","nao liberou","paguei","cobranca","cartao recusou","cartao","boleto","quanto custa","preco","valor","mensalidade","debito","cobrou","cobraram","forma de pagamento","trocar forma","nao debitou","recusou","vencimento","fatura"],
+   keys:["problema com pagamento","pagamento","pagamneto","pix nao caiu","pix","nao liberou","paguei","cobranca","cartao recusou","cartao","boleto","quanto custa","preco","valor","mensalidade","debito","cobrou","cobraram","forma de pagamento","trocar forma","nao debitou","recusou","vencimento","fatura"],
    answer:function(){return{
     html:"Vamos por partes 💳<br><br>A mensalidade debita sozinha: <b>Pix Automático</b> (você autoriza uma vez no app do seu banco) ou <b>cartão de crédito recorrente</b>. A consulta avulsa é uma única vez, paga no Pix pelo QR code.<br><br>Se um pagamento falhar, a gente te avisa para trocar a forma de pagamento e manter a vigilância. Em <b>Meu plano</b> você vê suas cobranças e troca a forma de pagamento.",
     actions:[{label:"Ver meu plano",go:"plano"}]}}},
@@ -4625,12 +4633,12 @@ var SUPPORT_INTENTS=[
     html:"Fácil 🚗<br><br>Na <b>Carteira</b>, toca em <b>Adicionar carro</b> e informa a <b>placa</b> e o <b>CPF do titular do financiamento</b> (quem assinou). Ele entra na vigilância automática, sem custo extra dentro das suas vagas. 🛡️",
     actions:[{label:"🚗 Adicionar carro agora",go:"adicionar"},{label:"Ir para a Carteira",go:"garagem"}]}}},
   {id:"trocar",label:"🔄 Quero trocar de carro",
-   keys:["trocar de carro","trocar o carro","trocar carro","quero trocar","troca de carro","vendi o carro","vendi","vender o carro","comprei outro","quero mudar o carro","mudar o carro","tirei o carro","finalizar o carro","remover o carro","tirar o carro","quitei o carro","quitaram","nao estou mais com o carro","placa travada","30 dias"],
+   keys:["quero trocar de carro","trocar de carro","trocar o carro","trocar carro","quero trocar","troca de carro","vendi o carro","vendi","vender o carro","comprei outro","quero mudar o carro","mudar o carro","tirei o carro","finalizar o carro","remover o carro","tirar o carro","quitei o carro","quitaram","nao estou mais com o carro","placa travada","30 dias"],
    answer:function(){return{
     html:"Dá pra trocar sim 🔄<br><br>Na Carteira, toque no carro e use a opção de <b>finalizar/trocar</b>. Você tem <b>uma troca por ciclo</b>, e a <b>placa que saiu fica travada por 30 dias</b> — ela só pode voltar depois desse prazo. A vaga libera para o outro carro.",
     actions:[{label:"Ir para a Carteira",go:"garagem"}]}}},
   {id:"relatorio",label:"📄 Onde vejo meu relatório?",
-   keys:["relatorio","relatori","pdf","resultado da consulta","resultado","quero baixar","baixar","cade o","onde vejo","documento do carro","sinistro","leilao","gravame"],
+   keys:["onde vejo meu relatorio","relatorio","relatori","pdf","resultado da consulta","resultado","quero baixar","baixar","cade o","onde vejo","documento do carro","sinistro","leilao","gravame"],
    answer:function(){return{
     html:"Tá tudo guardado na sua conta 📄<br><br>Os relatórios da <b>Capivara</b> ficam salvos na aba Capivara, com botão para baixar o <b>PDF</b>. E a <b>consulta única</b> fica no histórico da sua conta.",
     actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
@@ -4850,18 +4858,16 @@ function supTypewrite(text,done){
     if(i>=tokens.length){clearInterval(timer);finish()}
   },step);
 }
+/* Chip inicial tocado: segue EXATAMENTE o mesmo caminho do texto
+   livre (supSendQuestion) — chama a Maria (support-ai) com o
+   histórico, mostra "digitando...", revela com efeito de digitação,
+   renderiza o botão de ação e os novos chips de sugestão. A
+   resposta pronta local do chip só entra como reserva, se a IA não
+   responder. Nunca responde direto pelo caminho local. */
 function supAnswer(flowKey){
   var flow=SUPPORT_FLOWS[flowKey];
   if(!flow||supportBusy)return;
-  supUnknownStreak=0;
-  supLastTypedQuestion="";
-  supUser(flow.label);
-  supTyping(function(){
-    var r=flow.answer();
-    supBot(r.html);
-    supActions(r.actions);
-    supResolve();
-  });
+  supSendQuestion(flow.label);
 }
 function supGreeting(){
   var nome=supportFirstName();
@@ -5015,9 +5021,10 @@ document.getElementById("support-messages").addEventListener("click",function(e)
     }
   }
 });
-/* Resposta local por palavra-chave: é o caminho dos chips e o
-   plano B quando a IA não responde (rede/erro/demonstração) —
-   a pessoa nunca fica sem resposta. */
+/* Resposta local por palavra-chave: é só a reserva, quando a IA
+   não responde (rede/erro/demonstração) ou não encontra — cobre
+   todos os chips iniciais e as sugestões da Maria, para a pessoa
+   nunca ficar sem resposta numa opção que ela mesma ofereceu. */
 function supKeywordAnswer(text){
   var flow=supMatchFlow(text);
   /* resposta que resolve zera o contador; saudação/despedida não
@@ -5103,14 +5110,23 @@ function supAskAI(text,historico){
     settle(function(){
       done();
       supLastTypedQuestion="";
-      /* IA não encontrou (encontrou=false): conta como tentativa
-         sem resolver — WhatsApp só a partir da 3ª seguida */
+      /* IA não encontrou (encontrou=false): antes de contar como
+         tentativa sem resolver, tenta a reserva local — pergunta
+         que a própria Maria sugeriu (ex.: "O que fazer se o
+         mandado sair?") e todo chip inicial têm resposta pronta
+         aqui e nunca podem cair no "não consegui resolver". Só
+         sem reconhecimento local é que conta como tentativa sem
+         resolver — WhatsApp só a partir da 3ª seguida (o back já
+         registrou a pergunta; nada de registrar de novo aqui). */
+      var flow=supMatchFlow(text);
+      if(flow&&flow!=="saudacao"&&flow!=="despedida"){supKeywordAnswer(text);return}
       supUnresolved();
     });
   }).catch(fallback);
 }
-/* Envia uma pergunta da pessoa — digitada ou tocada numa sugestão
-   da Maria, o caminho é o mesmo: balão do cliente, pontinhos de
+/* Envia uma pergunta da pessoa — digitada, tocada num chip inicial
+   ou numa sugestão da Maria, o caminho é o mesmo: balão do cliente,
+   pontinhos de
    digitando e a resposta surgindo. O histórico enviado é o de
    ANTES desta pergunta (as últimas trocas), pra ela entender o
    contexto sem receber a pergunta duplicada. */
