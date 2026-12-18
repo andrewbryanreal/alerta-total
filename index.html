@@ -713,6 +713,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .vc-plate .num{font-size:19px;padding:4px 8px 6px}
 .vc-main{flex:1;min-width:150px}
 .vc-main b{display:block;font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.veh-type-emoji{font-size:.95em;line-height:1;margin-right:6px;vertical-align:-1px}
 .vc-next{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px}
 .vc-next b{display:inline;font-size:13.5px;color:var(--ink)}
 .vc-chevron{flex:none;color:var(--muted);font-size:26px;font-weight:900;line-height:1}
@@ -4318,7 +4319,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-1452";
+const APP_VERSION = "2026-12-18-1815";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8102,6 +8103,15 @@ function renajudBlockHTML(v){
     '<span class="urgency-tag '+key+'">'+label+"</span>"+
     '<p class="urgency-explain" style="margin-top:12px">'+explain+"</p></div>";
 }
+/* Emoji pequeno do tipo do veículo no card (vehicleType do back):
+   🏍️ moto · 🚚 caminhão · 🚗 carro (padrão, inclusive demonstração) */
+function vehicleTypeEmojiHTML(v){
+  var t=String((v&&v.vehicleType)||"").toLowerCase();
+  var emoji="🚗",label="Carro";
+  if(t==="moto"||t==="motocicleta"){emoji="🏍️";label="Moto"}
+  else if(t==="caminhao"||t==="caminhão"){emoji="🚚";label="Caminhão"}
+  return '<span class="veh-type-emoji" role="img" aria-label="'+label+'" title="'+label+'">'+emoji+"</span>";
+}
 function vehicleCard(v,idx,compact){
   var chip=v.paused?'<span class="chip chip-grey">Monitoramento pausado</span>':"";
   var actions=compact
@@ -8116,7 +8126,7 @@ function vehicleCard(v,idx,compact){
   }).join("");
   return '<article class="vehicle"><div class="vehicle-top">'+
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(v.plate)+"</div></div>"+
-    '<div class="vehicle-info"><h3>'+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+esc(cleanStateText(v.situation,v))+"</p></div>"+
+    '<div class="vehicle-info"><h3>'+vehicleTypeEmojiHTML(v)+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+esc(cleanStateText(v.situation,v))+"</p></div>"+
     (chip?'<div class="vehicle-chips">'+chip+"</div>":"")+"</div>"+
     urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+
@@ -8174,7 +8184,7 @@ function vehicleCompactCard(v){
     :bankPending?'<span class="vc-bank"><span class="vc-bank-k">Banco:</span> <span>carregando dados…</span></span>':"";
   return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+(bankName?", banco "+esc(bankName):bankPending?", banco carregando dados":"")+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
-    '<span class="vc-main"><b>'+esc(name)+'</b><span class="vc-next">'+next+"</span>"+bankRow+"</span>"+
+    '<span class="vc-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+'</b><span class="vc-next">'+next+"</span>"+bankRow+"</span>"+
     '<span class="vc-chevron" aria-hidden="true">›</span>'+
     '<span class="vc-chips">'+seals+"</span></button>";
 }
@@ -8247,7 +8257,7 @@ function vehicleMiniCard(v){
   var tone=(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
   return '<button class="vehicle-mini'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
-    '<span class="vc-main"><b>'+esc(name)+"</b></span>"+
+    '<span class="vc-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+"</b></span>"+
     '<span class="vc-chips" style="flex-basis:auto;margin-left:auto">'+stageChip(v)+
     (renajudActiveOf(v)?'<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>':"")+"</span>"+
     '<span class="vc-chevron" aria-hidden="true">›</span></button>';
