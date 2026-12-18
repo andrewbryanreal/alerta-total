@@ -1312,6 +1312,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .tag-item .suspect-badge{display:inline-block;background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;letter-spacing:.03em;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .tag-item .sep-badge{display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #fedf89;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .tag-item .near-badge{display:inline-block;background:var(--grey-bg);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.tag-item .common-badge{display:inline-block;background:var(--grey-bg);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;margin-left:7px;vertical-align:2px}
 .radar-blip.stale{opacity:.3}
 @media(max-width:900px){.radar-grid{grid-template-columns:1fr}}
 @media(max-width:560px){
@@ -3490,7 +3491,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <p><b>Ande ao redor do carro com o celular na mão, devagar, olhando o sinal.</b> Esquentou, você está chegando; esfriou, volte. O radar mostra a distância aproximada da tag (o anel), não a direção dela.</p>
               <p class="honest">O sinal indica proximidade aproximada. Metal, bancos e o seu corpo afetam a leitura. As cores ajudam: <b>vermelho</b> é muito perto, <b>amarelo</b> é perto e <b>verde</b> é longe. Mantenha a tela ligada durante a caçada — se você trocar de aplicativo, a varredura pausa e retoma sozinha quando voltar. Com uma tag selecionada, o celular vibra cada vez mais rápido conforme você chega perto dela.</p>
               <div class="wide-row">
-                <div class="winfo"><b>Varredura ampla</b><span>Mostra também dispositivos Bluetooth desconhecidos, não só tags conhecidas. Use se a varredura normal não achar nada.</span></div>
+                <div class="winfo"><b>Varredura ampla</b><span>Mostra também aparelhos comuns (celular, fone) e dispositivos Bluetooth desconhecidos, não só tags. Aparelho comum não é tag e fica fora da caçada. Use se a varredura normal não achar nada.</span></div>
                 <button class="switch" id="radar-wide" type="button" role="switch" aria-checked="false" aria-label="Varredura ampla"></button>
               </div>
             </div>
@@ -4053,7 +4054,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0203";
+const APP_VERSION = "2026-12-18-0227";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7586,10 +7587,13 @@ function bindOneTapDelegated(selector,fn){
   },true);
 }
 /* Desfecho da busca: found (dados prontos), not_found (a fonte não
-   tem essa placa) e source_failed (a busca falhou agora) — falha da
-   fonte nunca vira "Não encontramos essa placa". */
+   tem essa placa), source_failed (a busca falhou agora) e no_plan
+   (conta sem plano ativo: o back responde 403 e nenhum dado sai) —
+   falha da fonte nunca vira "Não encontramos essa placa", e sem
+   plano nunca vira "tente de novo". */
 function lookupPlate(plate){
   return invokeFn("lookup-plate",{plate:plate}).then(function(data){
+    if(data&&data.outcome==="no_plan")return {kind:"no_plan",message:data.error||"Assine um plano para cadastrar veículos."};
     if(data&&data.outcome==="source_failed")return {kind:"source_failed"};
     if(data&&data.found&&data.vehicle){
       var idn=normalizeIdentity(data.vehicle,plate);
@@ -7603,6 +7607,13 @@ function lookupPlate(plate){
        resposta fora do combinado vira "a busca falhou agora" */
     if(data&&data.outcome==="not_found")return {kind:"not_found"};
     return {kind:"source_failed"};
+  }).catch(function(err){
+    /* 403 sem plano: invokeFn rejeita só com a mensagem do back
+       ("Assine um plano para cadastrar veículos.") — o outcome não
+       atravessa, então o no_plan se reconhece por ela aqui */
+    var msg=String((err&&err.message)||"");
+    if(/assine um plano/i.test(msg))return {kind:"no_plan",message:msg};
+    throw err;
   });
 }
 function plateSummaryHTML(d){
@@ -7668,6 +7679,14 @@ function wirePlateLookup(opts){
         summary.className="autofill-summary show";
         setStatus("found",opts.foundHTML?opts.foundHTML(data,plate):"<span><b>Encontramos o carro ✓</b> Preenchemos os dados do veículo a partir da placa "+esc(plate)+". Confira e corrija o que precisar — tudo continua editável.</span>");
         if(opts.onFound)opts.onFound(data,plate);
+      }else if(res.kind==="no_plan"){
+        /* sem plano ativo: nenhum dado do veículo, sem "tente de
+           novo" — a mensagem do back e o atalho para os planos */
+        searchedPlate="";
+        summary.className="autofill-summary";summary.innerHTML="";
+        if(opts.onStale)opts.onStale();
+        setStatus("notfound","<span><b>"+esc(res.message||"Assine um plano para cadastrar veículos.")+"</b>"+
+          '<button class="link-btn" data-open-plano type="button">Ver planos →</button></span>');
       }else if(res.kind==="source_failed"){
         searchedPlate="";
         setStatus("stale",opts.failedHTML?opts.failedHTML(plate):"<span><b>A busca falhou agora.</b> Tenta de novo em instantes — ou preenche na mão, o cadastro não trava.</span>");
@@ -7797,6 +7816,7 @@ var vehCpfInput=document.getElementById("veh-cpf"),
     ownerWarningTouched=false, /* aviso de falta só depois de esquecer: sair do campo vazio ou tentar salvar */
     cpfNameCache={},   /* cpf -> nome encontrado ("" = não achou/falhou) */
     cpfNamePending={}, /* cpf -> true enquanto a chamada está no ar */
+    cpfNameNoPlan=false, /* back respondeu 403 sem plano: para de buscar, campo manual */
     ownerManual=false, /* nome atual foi digitado/editado na mão */
     ownerAutoCpf="";   /* CPF que preencheu o nome atual ("" = nenhum) */
 function hideCpfNameStatus(){
@@ -7862,6 +7882,7 @@ function applyCpfNameResult(cpf,name){
   updateOwnerStep();
 }
 function lookupCpfName(cpf){
+  if(cpfNameNoPlan){hideCpfNameStatus();updateOwnerStep();return}
   if(cpfNamePending[cpf]){showCpfNameSearching();updateOwnerStep();return}
   if(Object.prototype.hasOwnProperty.call(cpfNameCache,cpf)){
     applyCpfNameResult(cpf,cpfNameCache[cpf]);
@@ -7872,12 +7893,22 @@ function lookupCpfName(cpf){
   updateOwnerStep();
   invokeFn("lookup-cpf",{cpf:cpf}).then(function(data){
     delete cpfNamePending[cpf];
+    if(data&&(data.outcome==="no_plan"||/assine um plano/i.test(String(data.error||"")))){
+      cpfNameNoPlan=true;hideCpfNameStatus();updateOwnerStep();return;
+    }
     var name=(data&&data.found)?String(data.nome||data.name||data.full_name||data.nome_completo||"").trim():"";
     cpfNameCache[cpf]=name;
     if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,name);
     else updateOwnerStep();
-  }).catch(function(){
+  }).catch(function(err){
     delete cpfNamePending[cpf];
+    /* 403 sem plano: invokeFn rejeita só com a mensagem do back.
+       Para de buscar em silêncio — sem "falhou", sem nome inventado,
+       sem cachear "" (que viraria "Não achamos o nome" depois);
+       o campo segue manual. */
+    if(/assine um plano/i.test(String((err&&err.message)||""))){
+      cpfNameNoPlan=true;hideCpfNameStatus();updateOwnerStep();return;
+    }
     cpfNameCache[cpf]="";
     if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,"");
     else updateOwnerStep();
@@ -12203,6 +12234,9 @@ restoreConsult();
             tick:null,checklist:false,
             removedKey:null,removedConfirmed:false,stateKind:null,retryTimer:null,retryResolve:null,
             advCount:0,advDevices:{},advSeen:false,
+            /* aparelhos comuns ouvidos (iPhone/Mac/AirPods): contam no
+               contador de ambiente, mas nunca entram na caçada */
+            commonHeard:{},
             /* retomada automática: varredura ativa quando a página sumiu */
             resumePending:false,interruptedAt:0,
             /* limite do Android: instantes dos inícios recentes e espera */
@@ -12219,6 +12253,17 @@ restoreConsult();
   var SHORT_LABEL={airtag:"AirTag",findmy:"Find My",airpods:"AirPods",smarttag:"SmartTag",tile:"Tile",
                    fmdn:"Tag Google",dult:"Tag DULT",chipolo:"Chipolo",pebblebee:"Pebblebee",
                    itag:"iTag",apple:"Apple",unknown:"Bluetooth"};
+  /* tags de rastreio de verdade: só elas podem ser o sinal caçado.
+     iPhone/Mac ("apple") e AirPods transmitem anúncios Find My
+     parecidos com os das tags, mas são aparelhos comuns: nunca são
+     o sinal principal, nunca disparam vibração/som de caça e nunca
+     contam como tag detectada (só entram no contador de ambiente e,
+     com a Varredura ampla ligada, na lista marcados como aparelho
+     comum). Clone barato de anúncio curto categoria 0 já cai em
+     "findmy" no classificador, então continua caçável. */
+  var TAG_TYPES={airtag:1,findmy:1,smarttag:1,tile:1,fmdn:1,dult:1,chipolo:1,pebblebee:1,itag:1};
+  function isTagType(type){return !!TAG_TYPES[type]}
+  function isCommonType(type){return type==="apple"||type==="airpods"}
 
   function escR(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -12419,11 +12464,23 @@ restoreConsult();
     real.advCount++;
     real.advDevices[advIdentity(ev)]=1;
     var c=classify(ev);
+    var now=Date.now();
+    /* aparelho comum (iPhone/Mac/AirPods): registra que foi ouvido
+       para o estado neutro do cartão, mas sem a Varredura ampla ele
+       nem entra na lista — igual ao desconhecido. Com a ampla, entra
+       marcado como "aparelho comum — não é tag" e continua fora da
+       caçada (selectReal/pulseTarget barram). */
+    if(isCommonType(c.type)){
+      real.commonHeard[c.key]=now;
+      if(!real.wide)return;
+    }
     /* a chamada de varredura ouve tudo; sem a Varredura ampla, anúncio
        de dispositivo desconhecido é ignorado por completo: não entra
        na lista nem conta como tag vista para o aviso de "nenhuma tag" */
     if(!real.wide&&c.type==="unknown")return;
-    var now=Date.now();real.lastEventAt=now;
+    /* só tag de verdade conta como "tag vista" (checklist de nenhuma
+       tag): aparelho comum ouvido não suprime o aviso */
+    if(isTagType(c.type))real.lastEventAt=now;
     var rssi=(typeof ev.rssi==="number")?ev.rssi:-88;
     var t=real.tags[c.key];
     if(!t){
@@ -12431,8 +12488,10 @@ restoreConsult();
         keyBytes:c.keyBytes,deviceName:c.deviceName,rssi:rssi,rawRssi:rssi,peak:rssi,firstSeen:now,lastSeen:now,
         device:ev.device,samples:[{t:now,r:rssi}],smoothHist:[{t:now,v:rssi}],
         angle:(parseInt(hashStr(c.key),36)%360)};
-      if(navigator.vibrate)navigator.vibrate(40);
-      if(c.separated&&c.type!=="apple"&&rssi>=-70)
+      /* vibração de "achei algo" e aviso de tag separada: só tag de
+         verdade — aparelho comum novo não vibra nem avisa */
+      if(isTagType(c.type)&&navigator.vibrate)navigator.vibrate(40);
+      if(c.separated&&isTagType(c.type)&&rssi>=-70)
         setStatus("Tag separada do dono por perto","Sinal forte de uma tag longe do dono dela. Toque nela na lista e comece a caçar.");
     }else{
       t.type=c.type;t.label=c.label;t.setup=!!c.setup;
@@ -12448,7 +12507,7 @@ restoreConsult();
       t.rssi=smoothedOf(t,now);
       pushSmoothHist(t,now,t.rssi);
     }
-    if(real.checklist){real.checklist=false;hideRealState()}
+    if(real.checklist&&isTagType(c.type)){real.checklist=false;hideRealState()}
   }
 
   function sortedRealTags(now){
@@ -12456,6 +12515,11 @@ restoreConsult();
     return Object.keys(real.tags).map(function(k){
       var t=real.tags[k];t.rssi=smoothedOf(t,now);return t;
     }).sort(function(a,b){
+      /* tag de verdade sempre acima de aparelho comum/desconhecido,
+         mesmo com sinal mais fraco: iPhone forte não empurra a tag
+         para baixo da lista nem vira o sinal principal */
+      var ga=isTagType(a.type)?0:1,gb=isTagType(b.type)?0:1;
+      if(ga!==gb)return ga-gb;
       var sa=a.separated?0:1,sb=b.separated?0:1;
       if(sa!==sb)return sa-sb;
       return b.rssi-a.rssi;
@@ -12476,7 +12540,17 @@ restoreConsult();
   function renderReal(){
     if(radarMode!=="real")return;
     renderCounter();
-    var now=Date.now(),list=sortedRealTags(now),sus=suspectKey(now);
+    /* defesa: seleção que não é tag de verdade (aparelho comum
+       selecionado numa versão anterior ou reclassificado) sai da
+       caçada na hora, com os pulsos parados */
+    var selT=real.selected?real.tags[real.selected]:null;
+    if(real.selected&&(!selT||!isTagType(selT.type))){real.selected=null;stopPulses()}
+    var now=Date.now(),sus=suspectKey(now);
+    /* sem a Varredura ampla, aparelho comum/desconhecido nem aparece
+       na lista nem nos pontos do radar, mesmo se sobrou de antes */
+    var list=sortedRealTags(now).filter(function(t){
+      return real.wide||isTagType(t.type);
+    });
     var box=$("tag-list"),desired={};
     list.forEach(function(t){desired[t.key]=1});
     /* tira o que não é mais desta lista (inclusive itens da Demonstração) */
@@ -12502,13 +12576,16 @@ restoreConsult();
         (function(key){b.addEventListener("click",function(){selectReal(key)})})(t.key);
         real.listEls[t.key]=b;
       }
-      var zoneColor=zoneColorOf(t,now);
+      /* cor de zona (vermelho de "muito perto") é linguagem de caça:
+         aparelho comum/desconhecido fica neutro na lista */
+      var zoneColor=isTagType(t.type)?zoneColorOf(t,now):"";
       b.className="tag-item"+(real.selected===t.key?" sel":"")+(gone?" stale":"")+(zoneColor?" "+zoneColor:"");
       b.setAttribute("aria-pressed",real.selected===t.key?"true":"false");
       b.style.opacity=String(fadeOf(silence));
-      var badges=(zoneColor==="very-near"?'<span class="very-near-badge">MUITO PERTO</span>':"")+
+      var badges=(isCommonType(t.type)?'<span class="common-badge">aparelho comum — não é tag</span>':"")+
+                 (zoneColor==="very-near"?'<span class="very-near-badge">MUITO PERTO</span>':"")+
                  (t.key===sus?'<span class="suspect-badge">SUSPEITA Nº 1</span>':"")+
-                 (t.separated&&t.type!=="apple"?'<span class="sep-badge">separada do dono</span>'
+                 (t.separated&&isTagType(t.type)?'<span class="sep-badge">separada do dono</span>'
                   :t.setup?'<span class="near-badge">em pareamento</span>'
                   :(t.separated===false&&(t.type==="airtag"||t.type==="findmy")
                     ?'<span class="near-badge">perto do dono</span>':""));
@@ -12530,7 +12607,9 @@ restoreConsult();
     var empty=$("radar-empty");
     empty.style.display=list.length?"none":"block";
     if(!list.length)empty.innerHTML=real.scanning
-      ?"Varrendo o Bluetooth ao redor do carro… as tags que aparecerem entram aqui, com a força do sinal."
+      ?(Object.keys(real.commonHeard).length
+        ?"Nenhuma tag por perto ainda. Aparelhos comuns (celular, fone) foram ouvidos e ignorados — não são tags. Continue andando ao redor do carro."
+        :"Varrendo o Bluetooth ao redor do carro… as tags que aparecerem entram aqui, com a força do sinal.")
       :real.waitUntil
         ?"Retomando a varredura em alguns segundos… as tags que aparecerem entram aqui."
         :"Nenhuma varredura ainda. Toque em <b>“Iniciar varredura real”</b> ao lado do carro e as tags Bluetooth por perto aparecem aqui.";
@@ -12555,8 +12634,8 @@ restoreConsult();
       }
       var r=7+(1-pctOf(t.rssi)/100)*35; /* % do raio da tela */
       var rad=t.angle*Math.PI/180;
-      var blipColor=zoneColorOf(t,now);
-      d.className="radar-blip show"+(t.key===sus||(t.separated&&t.type!=="apple"&&t.rssi>=-70)?" hot":"")+(gone?" stale":"")+(blipColor?" "+blipColor:"");
+      var blipColor=isTagType(t.type)?zoneColorOf(t,now):"";
+      d.className="radar-blip show"+(t.key===sus||(t.separated&&isTagType(t.type)&&t.rssi>=-70)?" hot":"")+(gone?" stale":"")+(blipColor?" "+blipColor:"");
       d.style.left=(50+Math.cos(rad)*r)+"%";
       d.style.top=(50+Math.sin(rad)*r)+"%";
       d.style.opacity=String(Math.max(0.25,fadeOf(silence)));
@@ -12568,8 +12647,10 @@ restoreConsult();
   function renderRealSignal(now){
     now=now||Date.now();
     var box=$("signal-box"),bars=$("signal-bars").children;
-    $("hunt-controls").hidden=false; /* controles do alerta só no modo real */
     var t=real.selected?real.tags[real.selected]:null;
+    /* o cartão principal só caça tag de verdade: aparelho comum
+       (iPhone/Mac/AirPods) ou desconhecido nunca vira o sinal */
+    if(t&&!isTagType(t.type))t=null;
     if(!t){
       box.style.setProperty("--sig-fade","1");
       $("signal-label").textContent="Sinal da tag";
@@ -12577,10 +12658,21 @@ restoreConsult();
       for(var i=0;i<bars.length;i++)bars[i].className="";
       box.className="signal-box";
       $("signal-trend").hidden=true;
-      $("signal-heat").innerHTML="Nenhuma tag selecionada<small>Depois que a varredura achar tags, toque numa da lista para caçar.</small>";
+      /* sem tag selecionada não há caçada: sem controles de
+         vibração/som e sem botão de arrancada */
+      $("hunt-controls").hidden=true;
+      var hasTag=Object.keys(real.tags).some(function(k){return isTagType(real.tags[k].type)});
+      var heardCommon=Object.keys(real.commonHeard).length>0||
+        Object.keys(real.tags).some(function(k){return isCommonType(real.tags[k].type)});
+      if(!hasTag&&heardCommon)
+        /* só aparelho comum por perto: estado neutro, sem medidor */
+        $("signal-heat").innerHTML="Nenhuma tag detectada por perto<small>Aparelhos comuns por perto (celular, fone de ouvido) não são tags de rastreio e são ignorados pelo radar. Continue andando devagar ao redor do carro.</small>";
+      else
+        $("signal-heat").innerHTML="Nenhuma tag selecionada<small>Depois que a varredura achar tags, toque numa da lista para caçar.</small>";
       beepBtn.hidden=true;removedBtn.hidden=true;
       return;
     }
+    $("hunt-controls").hidden=false; /* controles do alerta só caçando tag, no modo real */
     t.rssi=smoothedOf(t,now);
     pushSmoothHist(t,now,t.rssi);
     var silence=now-t.lastSeen,gone=silence>=GONE_MS,pct=pctOf(t.rssi);
@@ -12613,6 +12705,16 @@ restoreConsult();
   }
 
   function selectReal(key){
+    /* aparelho comum/desconhecido não é caçável: tocar nele só
+       explica, sem selecionar, sem medidor e sem vibração */
+    var tapped=real.tags[key];
+    if(tapped&&!isTagType(tapped.type)){
+      setStatus("Isso não é uma tag",
+        isCommonType(tapped.type)
+          ?tapped.label+" é um aparelho comum (celular, computador ou fone), não uma tag de rastreio. O radar ignora esse sinal na caçada."
+          :"Esse dispositivo Bluetooth não é uma tag conhecida, então ele fica fora da caçada. Toque numa tag da lista para caçar.");
+      return;
+    }
     /* tocar de novo na tag selecionada desseleciona e para o alerta */
     if(real.selected===key){
       real.selected=null;
@@ -12640,7 +12742,7 @@ restoreConsult();
     if(radarMode!=="real"||!real.scanning||document.hidden)return null;
     if(!real.huntVibrate&&!real.huntSound)return null;
     var t=real.selected?real.tags[real.selected]:null;
-    if(!t||real.removedKey===t.key)return null;
+    if(!t||!isTagType(t.type)||real.removedKey===t.key)return null;
     if(Date.now()-t.lastSeen>=GONE_MS)return null; /* sinal sumido: para */
     return t;
   }
@@ -12706,7 +12808,7 @@ restoreConsult();
     if(radarMode!=="real")return false;
     if(real.scanning||real.waitUntil)return true;
     var t=real.selected?real.tags[real.selected]:null;
-    return !!(t&&Date.now()-t.lastSeen<GONE_MS+5000);
+    return !!(t&&isTagType(t.type)&&Date.now()-t.lastSeen<GONE_MS+5000);
   }
   function ensureTick(){
     if(real.tick||!tickNeeded())return;
@@ -12828,7 +12930,7 @@ restoreConsult();
     real.checklist=true;
     showRealState("checklist",
       "<h3>Nenhuma tag apareceu ainda</h3>"+
-      "<p>A varredura está rodando e nada foi ouvido. Confira:</p>"+
+      "<p>A varredura está rodando e nenhuma tag foi ouvida ainda (aparelho comum por perto, como celular e fone, é ignorado — não é tag). Confira:</p>"+
       "<ul>"+
       "<li>O Bluetooth do celular está ligado?</li>"+
       '<li>A permissão <b>“Dispositivos próximos”</b> está liberada para o Chrome? (Android 11 ou anterior: a localização precisa estar ligada.)</li>'+
@@ -13335,7 +13437,7 @@ restoreConsult();
       }else{
         /* início manual a partir do parado zera os contadores, como antes */
         real.lastEventAt=0;
-        real.advCount=0;real.advDevices={};real.advSeen=true;
+        real.advCount=0;real.advDevices={};real.advSeen=true;real.commonHeard={};
       }
       renderCounter();
       if(real.stateKind==="checklist"||real.stateKind==="wait"||real.stateKind==="resume")
@@ -13473,7 +13575,7 @@ restoreConsult();
   }
   function realRemoved(){
     var t=real.selected?real.tags[real.selected]:null;
-    if(!t)return;
+    if(!t||!isTagType(t.type))return;
     real.removedKey=t.key;real.removedConfirmed=false;
     stopPulses(); /* arrancou: a caçada dessa tag acabou */
     showRealState("removed",
@@ -13620,6 +13722,16 @@ restoreConsult();
   $("radar-wide").addEventListener("click",function(){
     real.wide=!real.wide;
     this.setAttribute("aria-checked",real.wide?"true":"false");
+    if(!real.wide){
+      /* desligou a ampla: aparelho comum/desconhecido sai da lista e
+         da seleção — só tag de verdade fica no radar */
+      Object.keys(real.tags).forEach(function(k){
+        if(!isTagType(real.tags[k].type))delete real.tags[k];
+      });
+      var sel=real.selected?real.tags[real.selected]:null;
+      if(real.selected&&!sel){real.selected=null;stopPulses()}
+      renderReal();
+    }
     if(real.scanning){stopRealScan(true);startRealScan()}
     else if(real.retryTimer)stopRealScan(true); /* trocou de modo: cancela a nova tentativa */
   });
