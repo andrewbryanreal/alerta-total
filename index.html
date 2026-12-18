@@ -1921,6 +1921,24 @@ img,svg{max-width:100%}
   .adm-ticket-thumb img{height:220px}
   .adm-ticket-actions .btn{flex:1 1 100%}
 }
+/* Negociações Facilita no Painel ADM: pedidos de negociação da
+   dívida (pela Maria ou pela tela de negociação) para chamar o
+   cliente no WhatsApp — mesmo desenho dos Chamados, sem foto */
+.adm-lead{padding:18px 0;border-top:1px solid var(--line)}
+.adm-lead:first-child{border-top:0;padding-top:6px}
+.adm-lead:last-child{padding-bottom:4px}
+.adm-lead-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-lead-head b{font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.adm-lead-meta{color:var(--muted);font-size:13.5px;line-height:1.55;margin:4px 0 0;overflow-wrap:anywhere}
+.adm-lead-car{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
+.adm-lead-note-line{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.adm-lead-note{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:13px;background:var(--card2);color:var(--ink);outline:none;font-size:15px;margin-top:14px}
+.adm-lead-note:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.adm-lead-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.adm-lead-actions .btn{padding:13px 18px}
+@media(max-width:560px){
+  .adm-lead-actions .btn{flex:1 1 100%}
+}
 @media(max-width:560px){
   .help-wa-btn{font-size:17px;padding:17px 18px}
 }
@@ -3682,6 +3700,13 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div id="adm-tickets-list"></div>
         </div>
 
+        <div class="sec-title"><h2>Negociações Facilita <span class="chip chip-bad" id="adm-leads-badge" hidden></span></h2></div>
+        <div class="card">
+          <p class="adm-tickets-note">Pedidos de <b>negociação da dívida com o banco</b> feitos pela Maria ou pela tela de negociação. Toque em <b>Chamar no WhatsApp</b> para falar com o cliente e depois marque o andamento aqui.</p>
+          <p class="hint adm-tickets-hint" id="adm-leads-hint" role="status" aria-live="polite" hidden></p>
+          <div id="adm-leads-list"></div>
+        </div>
+
         <div class="sec-title"><h2>Cupons</h2></div>
         <div class="card">
           <p class="adm-coupon-note">Cupom dá dias grátis de <b>monitoramento</b> para quem você quiser — a pessoa digita o código na finalização do pagamento ou em Meu plano, e o acesso libera sem pagamento. A <b>Capivara continua paga</b>: cupom não vale para ela.</p>
@@ -4058,7 +4083,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-0939";
+const APP_VERSION = "2026-12-18-1027";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11036,8 +11061,8 @@ function adminFetch(method,body){
    recarga em tempo ocioso, sem bloquear o Painel. */
 function loadAdmin(opts){
   opts=opts||{};
-  /* seções Usuários, Chamados e Cupons carregam junto ao abrir/atualizar o Painel ADM */
-  if(currentTab==="adm"){loadAdminUsers();loadAdminTickets();loadAdminCoupons()}
+  /* seções Usuários, Chamados, Negociações Facilita e Cupons carregam junto ao abrir/atualizar o Painel ADM */
+  if(currentTab==="adm"){loadAdminUsers();loadAdminTickets();loadAdminLeads();loadAdminCoupons()}
   if(!BACKEND_READY){
     admSetStatus("","");
     renderAdmin(state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN)));
@@ -11158,7 +11183,7 @@ document.getElementById("adm-balances").addEventListener("click",function(e){
   if(b)openRecharge(b.dataset.admRecharge);
 });
 document.getElementById("btn-adm-refresh").addEventListener("click",function(){
-  if(!BACKEND_READY){state.admin=null;state.demoUsers=null;state.demoCoupons=null;state.demoTickets=null;state.adminTickets=null}
+  if(!BACKEND_READY){state.admin=null;state.demoUsers=null;state.demoCoupons=null;state.demoTickets=null;state.adminTickets=null;state.demoLeads=null;state.adminLeads=null}
   loadAdmin({force:true});
   toast(BACKEND_READY?"Atualizando saldos e operação…":"Demonstração restaurada com os dados fictícios.");
 });
@@ -11701,6 +11726,159 @@ if(admTicketsList)admTicketsList.addEventListener("click",function(e){
   var note=noteInput?noteInput.value.trim():"";
   if(b.dataset.ticketAction==="aprovar_reembolso"){openTicketApprove(ticket,note,b);return}
   doTicketAction(b.dataset.ticketAction,ticket,note,b).catch(function(){});
+});
+
+/* ---------- negociações Facilita no Painel ADM ----------
+   O pedido nasce na tela "Negociar a quitação com o banco" (a Maria
+   oferece a negociação da Facilita e manda para essa tela), que
+   grava via account {action:"negotiation_lead"}.
+   Back ADM: Edge Function admin-leads (POST, só administrador):
+   {action:"list"} -> {ok,counts:{novo,chamado,fechado},leads:[{id,
+        name,whatsapp,whatsapp_link,user_email,user_plan,
+        vehicle_label,stage_label,bank,status,status_note,
+        created_at}]} (mais recentes primeiro, até 100)
+   {action:"status",lead_id,status,note} com status
+        novo|chamado|fechado -> {ok}
+   Na demonstração (sem back), pedidos fictícios e as ações valem
+   só nesta tela, sem chamar o back. */
+var DEMO_LEADS=[
+  {id:"demo-lead-1",name:"Maria Exemplo",whatsapp:"(11) 90000-0001",whatsapp_link:"https://wa.me/5511900000001",user_email:"cliente1@exemplo.com",user_plan:"plus",vehicle_label:"Chevrolet Onix · placa ABC1D23",stage_label:"🟡 Processo aberto",bank:"Banco Exemplo",status:"novo",status_note:null,created_at:"2026-12-18T08:42:00-03:00"},
+  {id:"demo-lead-2",name:"João Exemplo",whatsapp:"(11) 90000-0002",whatsapp_link:"https://wa.me/5511900000002",user_email:"cliente2@exemplo.com",user_plan:"essencial",vehicle_label:"Chevrolet Onix · placa ABC1D23",stage_label:"🔴 Mandado expedido",bank:"Banco Exemplo",status:"chamado",status_note:"Chamei no WhatsApp e pedi o saldo devedor atualizado.",created_at:"2026-12-17T15:20:00-03:00"}
+];
+function demoLeadsList(){
+  if(!state.demoLeads)state.demoLeads=JSON.parse(JSON.stringify(DEMO_LEADS));
+  return state.demoLeads;
+}
+function leadStatusMeta(st){
+  var map={
+    novo:["chip-bad","Novo"],
+    chamado:["chip-blue","Chamado no WhatsApp"],
+    fechado:["chip-grey","Fechado"]
+  };
+  return map[String(st||"novo").toLowerCase()]||["chip-grey",String(st||"Novo")];
+}
+function admLeadsHint(msg,kind){
+  var hint=document.getElementById("adm-leads-hint");
+  if(!hint)return;
+  hint.hidden=!msg;
+  hint.className="hint adm-tickets-hint"+(kind==="ok"?" ok":kind==="warn"?" warn":kind==="error"?" error":"");
+  hint.textContent=msg||"";
+}
+function renderAdminLeads(data){
+  var leads=Array.isArray(data)?data:((data&&data.leads)||[]);
+  var counts=(!Array.isArray(data)&&data&&data.counts)||null;
+  state.adminLeads=leads;
+  var list=document.getElementById("adm-leads-list");
+  var badge=document.getElementById("adm-leads-badge");
+  var novos=(counts&&counts.novo!==null&&counts.novo!==undefined&&!isNaN(Number(counts.novo)))
+    ?Number(counts.novo)
+    :leads.filter(function(l){return String(l.status||"novo").toLowerCase()==="novo"}).length;
+  if(badge){
+    badge.hidden=!novos;
+    badge.textContent=novos+(novos===1?" novo":" novos");
+  }
+  if(!list)return;
+  if(!leads.length){
+    list.innerHTML='<p class="adm-empty">Nenhum pedido de negociação ainda. Quando um cliente pedir pela Maria ou pela tela de negociação, ele aparece aqui e você recebe um e-mail na hora.</p>';
+    return;
+  }
+  list.innerHTML=leads.map(function(l){
+    var status=String(l.status||"novo").toLowerCase();
+    var meta=leadStatusMeta(status);
+    var metaParts=[fmtDateTimeBR(l.created_at)];
+    if(l.whatsapp)metaParts.push("WhatsApp "+l.whatsapp);
+    if(l.user_email)metaParts.push(l.user_email);
+    if(l.user_plan)metaParts.push(admPlanLabel(l.user_plan));
+    var carParts=[];
+    if(l.stage_label)carParts.push("Situação: "+l.stage_label);
+    if(l.bank)carParts.push("Banco: "+l.bank);
+    var link=String(l.whatsapp_link||"");
+    var waBtn=/^https:\/\//i.test(link)
+      ?'<a class="btn btn-pix" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer" aria-label="Chamar '+esc(l.name||"cliente")+' no WhatsApp">Chamar no WhatsApp</a>'
+      :"";
+    var actions="";
+    if(status==="novo")
+      actions='<button class="btn btn-brand" type="button" data-lead-status="chamado" data-lead-id="'+esc(l.id)+'">Marcar chamado</button>'+
+        '<button class="btn btn-ghost" type="button" data-lead-status="fechado" data-lead-id="'+esc(l.id)+'">Fechar</button>';
+    else if(status==="chamado")
+      actions='<button class="btn btn-brand" type="button" data-lead-status="fechado" data-lead-id="'+esc(l.id)+'">Fechar</button>'+
+        '<button class="btn btn-ghost" type="button" data-lead-status="novo" data-lead-id="'+esc(l.id)+'">Reabrir</button>';
+    else if(status==="fechado")
+      actions='<button class="btn btn-ghost" type="button" data-lead-status="novo" data-lead-id="'+esc(l.id)+'">Reabrir</button>';
+    return '<article class="adm-lead">'+
+      '<div class="adm-lead-head"><b>'+esc(l.name||"Cliente")+'</b><span class="chip '+meta[0]+'">'+esc(meta[1])+'</span></div>'+
+      '<p class="adm-lead-meta">'+esc(metaParts.join(" · "))+'</p>'+
+      '<p class="adm-lead-car">🚗 <b>'+esc(l.vehicle_label||"Carro não informado")+'</b>'+
+      (carParts.length?'<br>'+esc(carParts.join(" · ")):"")+'</p>'+
+      (l.status_note?'<p class="adm-lead-note-line"><b>Observação:</b> '+esc(l.status_note)+'</p>':"")+
+      '<input class="adm-lead-note" data-lead-note="'+esc(l.id)+'" maxlength="500" placeholder="Observação (opcional)" aria-label="Observação sobre esta negociação" autocomplete="off">'+
+      '<div class="adm-lead-actions">'+waBtn+actions+'</div>'+
+      '</article>';
+  }).join("");
+}
+function loadAdminLeads(){
+  var list=document.getElementById("adm-leads-list");
+  if(!list)return Promise.resolve(null);
+  if(!BACKEND_READY){
+    renderAdminLeads(demoLeadsList());
+    return Promise.resolve(state.adminLeads);
+  }
+  if(!state.logged)return Promise.resolve(null);
+  if(profileLoaded&&!profileIsAdmin(state.profile))return Promise.resolve(null);
+  if(!state.adminLeads)list.innerHTML='<p class="adm-empty">Carregando negociações…</p>';
+  return invokeFn("admin-leads",{action:"list"}).then(function(data){
+    renderAdminLeads(data||{});
+    return state.adminLeads;
+  }).catch(function(err){
+    list.innerHTML='<p class="adm-empty">'+esc(err.message)+'</p>'+
+      '<button class="btn btn-ghost btn-sm" id="btn-adm-leads-retry" type="button" style="margin-top:10px">Tentar de novo</button>';
+    var retry=document.getElementById("btn-adm-leads-retry");
+    if(retry)retry.addEventListener("click",function(){loadAdminLeads()});
+    return null;
+  });
+}
+function admFindLead(id){
+  return (state.adminLeads||[]).filter(function(l){return String(l.id)===String(id)})[0]||null;
+}
+function doLeadAction(status,lead,note,btn){
+  if(btn)btn.disabled=true;
+  /* observação vazia mantém a que já estava gravada */
+  var body={action:"status",lead_id:lead.id,status:status,note:note||lead.status_note||""};
+  var p;
+  if(!BACKEND_READY){
+    /* demonstração: mexe só nos pedidos fictícios desta tela */
+    var d=demoLeadsList().filter(function(x){return String(x.id)===String(body.lead_id)})[0];
+    if(d){d.status=status;if(body.note)d.status_note=body.note}
+    p=Promise.resolve({ok:true,demo:true});
+  }else{
+    p=invokeFn("admin-leads",body);
+  }
+  return p.then(function(data){
+    var msg=status==="chamado"?"Marcado como chamado no WhatsApp. ✅"
+      :status==="fechado"?"Negociação fechada. ✅"
+      :"Pedido reaberto.";
+    admLeadsHint(msg,"ok");
+    toast(msg);
+    loadAdminLeads();
+    return data;
+  }).catch(function(err){
+    if(btn)btn.disabled=false;
+    admLeadsHint(err.message,"error");
+    throw err;
+  });
+}
+var admLeadsList=document.getElementById("adm-leads-list");
+if(admLeadsList)admLeadsList.addEventListener("click",function(e){
+  var b=e.target.closest("[data-lead-status]");
+  if(!b)return;
+  var lead=admFindLead(b.dataset.leadId);
+  if(!lead)return;
+  var noteInput=null;
+  admLeadsList.querySelectorAll("[data-lead-note]").forEach(function(el){
+    if(String(el.dataset.leadNote)===String(lead.id))noteInput=el;
+  });
+  var note=noteInput?noteInput.value.trim():"";
+  doLeadAction(b.dataset.leadStatus,lead,note,b).catch(function(){});
 });
 
 /* Ajuda -> Reembolso e erros: formulário do chamado.
