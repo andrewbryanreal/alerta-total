@@ -3686,7 +3686,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
         <label class="f" for="consult-cpf">CPF do titular do financiamento</label>
         <input class="cpf-input" id="consult-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
-        <p class="hint" id="consult-hint">A busca nos tribunais é só pelo CPF do titular — não é por nome. Não precisa de cadastro.</p>
+        <p class="hint" id="consult-hint">Basta o CPF de quem financiou. Não pedimos nome nem cadastro.</p>
         <h2 class="upsell-title">Compre também:</h2>
         <div class="plate-lookup upsell upsell-off" id="consult-upsell" style="margin:0 0 4px">
           <label class="upsell-head" for="consult-upsell-check">
@@ -3933,7 +3933,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2302";
+const APP_VERSION = "2026-12-17-2304";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8818,7 +8818,7 @@ document.getElementById("btn-consult-go").addEventListener("click",function(){
     input.focus();return;
   }
   hint.classList.remove("error");
-  hint.textContent="A busca nos tribunais é só pelo CPF do titular — não é por nome. Não precisa de cadastro.";
+  hint.textContent="Basta o CPF de quem financiou. Não pedimos nome nem cadastro.";
   state.consultAdditional=false;
   var plate="";
   if(upsellChecked()){
