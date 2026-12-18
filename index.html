@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0a1f44">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -24,6 +24,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{
+  color-scheme:light;
   --brand:#0b2a5b;--brand2:#123f82;--brand3:#1d5bbf;--accent:#f5b301;--accent-ink:#3a2a00;
   --ink:#101828;--muted:#5b6b82;--line:#e2e8f2;--bg:#eef2f8;--card:#fff;
   --ok:#067647;--ok-bg:#ecfdf3;--bad:#b42318;--bad-bg:#fef3f2;--warn:#b54708;--warn-bg:#fffaeb;
@@ -853,7 +854,8 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .step-dots{display:flex;gap:8px;justify-content:center;margin:18px 0 26px}
 .step-dots i{width:38px;height:6px;border-radius:999px;background:var(--track)}
 .step-dots i.on{background:var(--brand)}
-.cpf-input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;letter-spacing:.04em;padding:17px;border:2px solid var(--line);border-radius:16px;background:var(--card2);outline:none}
+.cpf-input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;letter-spacing:.04em;padding:17px;border:2px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--brand2);outline:none}
+.cpf-input::placeholder{color:var(--faint);-webkit-text-fill-color:var(--faint);opacity:1}
 .cpf-input:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
 .cpf-input.err{border-color:var(--bad)}
 .pay-head{text-align:center}
@@ -1015,10 +1017,16 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .vs-invite p{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.6}
 @media(max-width:560px){.vs-grid{grid-template-columns:1fr}.vs-card.wide{grid-column:auto}.veh-situation{padding:19px}}
 /* upsell situação do veículo */
-.plate-lookup.upsell{transition:border-color .15s,background .15s}
+.upsell-title{font-size:21px;line-height:1.25;margin:24px 0 10px;color:var(--brand-ink)}
+.plate-lookup.upsell{transition:border-color .15s,background .15s;cursor:pointer}
 .plate-lookup.upsell.on{border-color:var(--accent);background:linear-gradient(160deg,var(--warn-bg),var(--card2));box-shadow:0 14px 30px -20px rgba(245,179,1,.9)}
-.upsell-head{display:flex;align-items:flex-start;gap:13px;cursor:pointer}
-.upsell-head input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--brand);min-height:28px}
+.upsell-head{display:flex;align-items:center;gap:14px;cursor:pointer;min-height:56px;padding:4px 0}
+.upsell-head input{appearance:none;-webkit-appearance:none;width:42px;height:42px;min-height:42px;flex:none;margin:0;border:3.5px solid var(--brand-ink);border-radius:12px;background:var(--card);cursor:pointer;position:relative;box-shadow:0 3px 10px rgba(11,42,91,.22)}
+.upsell-head input::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-family:"Archivo",system-ui,sans-serif;font-size:29px;font-weight:900;line-height:1;color:var(--accent-ink);opacity:0;transform:scale(.5);transition:opacity .12s,transform .12s}
+.upsell-head input:checked{background:var(--accent);border-color:var(--brand-ink)}
+.upsell-head input:checked::after{opacity:1;transform:scale(1)}
+.upsell-head input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.plate-lookup.upsell .pl-input input{cursor:text}
 .upsell-head .uh-txt{flex:1;min-width:0}
 .upsell-head .uh-txt b{display:block;font-size:18px;line-height:1.3;color:var(--brand-ink)}
 .upsell-head .uh-txt span{display:block;font-size:15px;font-weight:800;color:var(--warn);margin-top:2px}
@@ -3645,9 +3653,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <label class="f" for="consult-cpf">CPF do titular do financiamento</label>
         <input class="cpf-input" id="consult-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
         <p class="hint" id="consult-hint">A busca nos tribunais é só pelo CPF do titular — não é por nome. Não precisa de cadastro.</p>
-        <div class="plate-lookup upsell upsell-off" id="consult-upsell" style="margin:20px 0 4px">
+        <h2 class="upsell-title">Compre também:</h2>
+        <div class="plate-lookup upsell upsell-off" id="consult-upsell" style="margin:0 0 4px">
           <label class="upsell-head" for="consult-upsell-check">
-            <input type="checkbox" id="consult-upsell-check">
+            <input type="checkbox" id="consult-upsell-check" aria-label="Adicionar a situação completa do carro por mais R$ 59,89">
             <span class="uh-txt"><b>Quer a situação completa do carro?</b><span>Adicione por +R$ 59,89</span></span>
             <span class="price-seal">+ R$ 59,89</span>
           </label>
@@ -3890,7 +3899,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-17-2249";
+const APP_VERSION = "2026-12-17-2259";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8550,6 +8559,16 @@ function syncUpsellUI(){
 document.getElementById("consult-upsell-check").addEventListener("change",function(){
   syncUpsellUI();
   if(this.checked)document.getElementById("consult-plate").focus();
+});
+/* cartão inteiro tocável para marcar/desmarcar o upsell — menos onde já
+   há controle próprio (caixinha, placa, botão) e, já marcado, na área
+   da placa/total, para não desmarcar sem querer ao mexer na placa */
+document.getElementById("consult-upsell").addEventListener("click",function(e){
+  if(e.target.closest("label,button,a,input,select,textarea"))return;
+  var check=document.getElementById("consult-upsell-check");
+  if(check.checked&&e.target.closest(".pl-row,.pl-status,.autofill-summary,.upsell-total"))return;
+  check.checked=!check.checked;
+  check.dispatchEvent(new Event("change",{bubbles:true}));
 });
 function setConsultVehicle(plate,identity){
   state.consultVehicle=identity?Object.assign({plate:plate},identity):{plate:plate};
