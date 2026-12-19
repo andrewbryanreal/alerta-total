@@ -756,6 +756,36 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .stage-chip.lv5{background:#912018;color:#fff}
 .stage-chip.checking{background:var(--grey-bg);color:var(--muted)}
 .stage-chip.closed{background:var(--ok-bg);color:var(--ok)}
+/* vigia pausada dos excedentes: selo cinza tracejado, faixa de aviso
+   na Carteira, slide cinza no carrossel e lista de escolha no modal */
+.paused-seal{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:900;line-height:1.3;background:var(--grey-bg);color:var(--ink2);border:1.5px dashed var(--faint)}
+.vehicle-compact.paused,.vehicle-mini.paused{border-style:dashed;border-color:var(--faint);background:var(--card2)}
+.excess-banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.excess-banner-txt{flex:1;min-width:min(100%,260px)}
+.excess-banner b{font-size:16px;line-height:1.4;color:var(--warn-ink)}
+.excess-banner p{margin:4px 0 0;color:var(--warn-ink);font-size:14.5px;line-height:1.55}
+.excess-banner .btn{flex:none}
+.paused-box{margin-top:16px;background:var(--warn-bg);border:1.5px solid #fedf89;border-radius:17px;padding:16px 17px}
+.paused-box b{font-size:16px;color:var(--warn-ink)}
+.paused-box p{margin:5px 0 12px;color:var(--warn-ink);font-size:14.5px;line-height:1.6}
+.big-alert.paused{background:linear-gradient(150deg,#475467,#344054)}
+.big-alert.paused .ba-line{color:#eaecf0}
+.big-alert.paused h2 .hl{color:#f5b301;text-shadow:none}
+.big-alert.paused .btn-white{color:#344054}
+.pc-dot.paused{background:#98a2b3}
+.excess-count{font-size:16px;font-weight:900;margin:0 0 12px;color:var(--brand-ink)}
+.excess-count.over{color:var(--bad)}
+.excess-list{display:grid;gap:10px}
+.excess-item{display:flex;align-items:center;gap:13px;border:2px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;background:var(--card2)}
+.excess-item.selected{border-color:var(--brand2);background:var(--blue-bg)}
+.excess-item input[type="checkbox"]{width:24px;height:24px;min-height:24px;flex:none;accent-color:var(--brand);cursor:pointer}
+.excess-item-main{flex:1;min-width:0}
+.excess-item-main b{display:block;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
+.excess-item-main span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.excess-confirm-box{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:11px;background:var(--card2)}
+.excess-confirm-box b{font-size:15.5px}
+.excess-confirm-box ul{margin:9px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+@media(max-width:560px){.excess-banner .btn{width:100%}.excess-item{flex-wrap:wrap}}
 .slot-free{border:2px dashed var(--line2);border-radius:22px;padding:26px;text-align:center;background:var(--card2)}
 .slot-free h3{margin:0 0 6px;font-size:18px}
 .slot-free p{margin:0 auto 16px;color:var(--muted);line-height:1.55;max-width:30rem;font-size:15px}
@@ -2941,6 +2971,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <button class="btn btn-accent btn-sm" id="btn-toggle-add" type="button">+ Adicionar carro comprado</button>
         </div>
 
+        <div id="excess-banner"></div>
         <p class="list-hint">Seus carros aparecem do mais urgente para o mais tranquilo. A cor de cada cartão mostra em que etapa está a procura. Toque num carro para ver tudo.</p>
         <div id="garage-list"></div>
         <div class="slot-free" id="slot-free">
@@ -4396,7 +4427,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-2053";
+const APP_VERSION = "2026-12-18-2126";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4548,6 +4579,11 @@ function planActiveNow(){
    plano. Conta liberada/equipe sem plano e sem número definido não
    trava aqui na tela — quem barra é o back. null = sem limite na tela. */
 function effectiveSlots(){
+  /* limite vindo do dashboard (subscription.slots_total) manda: é ele
+     que define quantos carros continuam quando há excedentes */
+  var sub=state.subscription||{};
+  var subN=Number(sub.slots_total);
+  if(sub.slots_total!=null&&sub.slots_total!==""&&!isNaN(subN)&&subN>=0)return Math.floor(subN);
   var prof=state.profile||{};
   var raw=prof.slots!=null?prof.slots:(prof.vehicles_limit!=null?prof.vehicles_limit:prof.max_vehicles);
   var n=Number(raw);
@@ -8276,8 +8312,41 @@ function vehicleTypeEmojiHTML(v){
   else if(t==="caminhao"||t==="caminhão"){emoji="🚚";label="Caminhão"}
   return '<span class="veh-type-emoji" role="img" aria-label="'+label+'" title="'+label+'">'+emoji+"</span>";
 }
+/* ---------- vigia pausada dos excedentes ----------
+   Downgrade (ou limite menor) com carros acima do limite: o back
+   pausa a vigia dos excedentes (vehicle.watchPaused; assinatura traz
+   slots_total = limite e excess_paused = quantos pausados). Pausado
+   não tem varredura nem alerta novo e não finge urgência nova: selo
+   cinza, fim das listas e situação rotulada como última conhecida.
+   A escolha de quais continuam é do usuário (modal abaixo), que
+   chama vehicle-excess {keep_ids} — os demais saem da carteira. */
+function watchPausedOf(v){return !!(v&&(v.watchPaused===true||v.watch_paused===true))}
+function pausedVehicles(){return state.vehicles.filter(watchPausedOf)}
+function excessLimit(){
+  var eff=effectiveSlots();
+  if(eff!=null)return eff;
+  return Math.max(0,state.vehicles.length-pausedVehicles().length);
+}
+function pausedSealHTML(){return '<span class="paused-seal">⏸ Vigia pausada</span>'}
+function excessBannerHTML(){
+  var paused=pausedVehicles();
+  if(!paused.length)return "";
+  var limit=excessLimit(),total=state.vehicles.length;
+  return '<div class="excess-banner" role="alert"><div class="excess-banner-txt">'+
+    '<b>⏸ Seu plano permite '+limit+(limit===1?" carro":" carros")+' e você tem '+total+(total===1?" cadastrado":" cadastrados")+'.</b>'+
+    '<p>A vigia foi pausada nos excedentes ('+paused.length+(paused.length===1?" carro":" carros")+'): sem varredura e sem alerta novo neles até você escolher quais continuam.</p></div>'+
+    '<button class="btn btn-brand btn-sm" data-excess-open type="button">Escolher quais continuam</button></div>';
+}
+function renderExcessBanner(){
+  var box=document.getElementById("excess-banner");
+  if(box)box.innerHTML=excessBannerHTML();
+}
 function vehicleCard(v,idx,compact){
-  var chip=v.paused?'<span class="chip chip-grey">Monitoramento pausado</span>':"";
+  var chip=watchPausedOf(v)?pausedSealHTML():(v.paused?'<span class="chip chip-grey">Monitoramento pausado</span>':"");
+  var pausedBox=watchPausedOf(v)
+    ?'<div class="paused-box"><b>⏸ Vigia pausada</b><p>Acima do limite do plano — escolha na Carteira quais continuam. Enquanto estiver pausado, não há varredura nem alerta novo deste carro; a situação abaixo é a última conhecida.</p>'+
+      '<button class="btn btn-brand btn-sm" data-excess-open type="button">Escolher quais continuam</button></div>'
+    :"";
   var actions=compact
     ?'<div class="vehicle-actions"><button class="btn btn-ghost btn-sm" data-tab="alertas" type="button">Ver histórico</button></div>'
     :'<div class="vehicle-actions"><button class="btn btn-brand btn-sm" data-tab="alertas" type="button">Ver histórico e alertas</button>'+
@@ -8292,7 +8361,7 @@ function vehicleCard(v,idx,compact){
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(v.plate)+"</div></div>"+
     '<div class="vehicle-info"><h3>'+vehicleTypeEmojiHTML(v)+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+esc(cleanStateText(v.situation,v))+"</p></div>"+
     (chip?'<div class="vehicle-chips">'+chip+"</div>":"")+"</div>"+
-    urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
+    pausedBox+urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+
       (savedBankNameOf(v)?bankWithLogoHTML(savedBankNameOf(v)):bankPendingOf(v)?"Carregando dados…":esc(v.bank||""))+"</div></div>"+
     (v.details?'<div class="kv"><div class="k">'+esc(v.detailsLabel||"Cor · Combustível · Cidade")+'</div><div class="v">'+esc(v.details)+"</div></div>":"")+
@@ -8302,6 +8371,7 @@ function vehicleCard(v,idx,compact){
     '<div class="kv"><div class="k">Vigilância</div><div class="v">'+(paidOffOf(v)
       ?(renajudActiveOf(v)?'🛡️ Só no bloqueio<br><span style="color:var(--muted);font-size:13px">Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud.</span>'
         :'✅ Encerrada<br><span style="color:var(--muted);font-size:13px">Vigilância encerrada — carro quitado, sem risco de busca e apreensão.</span>')
+      :watchPausedOf(v)?'⏸ Pausada<br><span style="color:var(--muted);font-size:13px">Acima do limite do plano — sem varredura nem alerta novo até você escolher quais continuam na Carteira.</span>'
       :'🛡️ Ativa<br><span style="color:var(--muted);font-size:13px">Pesquisando novos processos todos os dias. Se houver um novo processo, te avisaremos no WhatsApp.</span>')+"</div></div>"+
     "</div>"+vinculo+actions+"</article>";
 }
@@ -8311,6 +8381,7 @@ function isUrgentMax(v){
   return !v.closed&&!paidOffOf(v)&&((typeof v.level==="number"&&v.level>=5)||v.secret===true||v.segredo===true||v.imminent===true);
 }
 function stageChip(v){
+  if(watchPausedOf(v))return pausedSealHTML();
   if(paidOffOf(v))return '<span class="stage-chip closed">● Financiamento quitado</span>';
   var u=urgencyOf(v);
   var extra="";
@@ -8327,17 +8398,18 @@ function vehicleCompactCard(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var name=v.nickname?v.nickname+" · "+v.model:v.model;
   var lastMile=(!v.closed&&level>=1)?recentMilestonesOf(v,1)[0]:null;
-  var next=paidOffOf(v)?("Gravame baixado — sem risco de busca e apreensão. Você pode liberar esta vaga para outro carro quando quiser."+(renajudActiveOf(v)?"<br>🔒 Renajud ainda ativo no Detran — vigilância continua só no bloqueio.":"<br>✅ Vigilância encerrada."))
+  var next=watchPausedOf(v)?"Acima do limite do plano — escolha na Carteira quais continuam. Sem varredura nem alerta novo enquanto estiver pausado."
+    :paidOffOf(v)?("Gravame baixado — sem risco de busca e apreensão. Você pode liberar esta vaga para outro carro quando quiser."+(renajudActiveOf(v)?"<br>🔒 Renajud ainda ativo no Detran — vigilância continua só no bloqueio.":"<br>✅ Vigilância encerrada."))
     :finishedWithFinancingOf(v)?"Financiamento ativo<br>🛡️ Vigilância continua — pesquisando novos processos todos os dias. Se houver um novo processo, te avisaremos no WhatsApp."
     :v.closed?"Sem processo ativo · vamos continuar monitorando — qualquer novidade, te avisamos"
     :level<0?"Primeira verificação em andamento"
     :level===0?"Sem processo de busca e apreensão ativo · vamos continuar monitorando — qualquer novidade, te avisamos"+(gravameActiveOf(v)?"<br>Financiamento ativo":"")
     :esc(urgencyStateTitle(v))+(lastMile?" · último marco: "+esc((lastMile.date?lastMile.date+" — ":"")+lastMile.label):"");
   var seals=stageChip(v);
-  if(renajudActiveOf(v))seals+='<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>';
-  if(hasPendingVinculo(v))seals+='<span class="chip chip-warn">⚠ Confirmar processo deste carro</span>';
-  if(v.paused)seals+='<span class="chip chip-grey">Monitoramento pausado</span>';
-  var tone=(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
+  if(!watchPausedOf(v)&&renajudActiveOf(v))seals+='<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>';
+  if(!watchPausedOf(v)&&hasPendingVinculo(v))seals+='<span class="chip chip-warn">⚠ Confirmar processo deste carro</span>';
+  if(!watchPausedOf(v)&&v.paused)seals+='<span class="chip chip-grey">Monitoramento pausado</span>';
+  var tone=watchPausedOf(v)?" paused":(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
   /* banco do gravame no card da Carteira: logo (quando há) ao lado do
      nome salvo — inclusive em carro quitado; sem nome salvo e não
      quitado, "Banco: carregando dados…" (sem logo); quitado sem nome, sem linha */
@@ -8362,13 +8434,14 @@ function parseDateBR(s){
 function sortedVehicles(){
   return state.vehicles.map(function(v,i){return {v:v,i:i}}).sort(function(a,b){
     function rank(x){
+      if(watchPausedOf(x.v))return -10;
       if(paidOffOf(x.v))return renajudActiveOf(x.v)?0:-3;
       if(x.v.closed)return -2;
       if(isUrgentMax(x.v))return 5;
       var level=(typeof x.v.level==="number")?x.v.level:-1;
       return level<0?0.5:Math.min(level,4);
     }
-    function alerts(x){return (hasPendingVinculo(x.v)?2:0)+(renajudActiveOf(x.v)?1:0)}
+    function alerts(x){return watchPausedOf(x.v)?0:((hasPendingVinculo(x.v)?2:0)+(renajudActiveOf(x.v)?1:0))}
     if(rank(b)!==rank(a))return rank(b)-rank(a);
     if(alerts(b)!==alerts(a))return alerts(b)-alerts(a);
     var da=parseDateBR(a.v.next),db=parseDateBR(b.v.next);
@@ -8419,12 +8492,12 @@ function updateItemHTML(u){
 function vehicleMiniCard(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var name=v.nickname?v.nickname+" · "+v.model:v.model;
-  var tone=(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
+  var tone=watchPausedOf(v)?" paused":(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
   return '<button class="vehicle-mini'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
     '<span class="vc-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+"</b></span>"+
     '<span class="vc-chips" style="flex-basis:auto;margin-left:auto">'+stageChip(v)+
-    (renajudActiveOf(v)?'<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>':"")+"</span>"+
+    (!watchPausedOf(v)&&renajudActiveOf(v)?'<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>':"")+"</span>"+
     '<span class="vc-chevron" aria-hidden="true">›</span></button>';
 }
 function renderUpdates(){
@@ -8505,6 +8578,7 @@ function renderAdminMessage(){
 var painelCarouselTimer=null;
 var painelCarouselPlate="";
 function painelSlideRank(v){
+  if(watchPausedOf(v))return -10;
   if(paidOffOf(v))return renajudActiveOf(v)?4:2;
   if(v.closed)return gravameActiveOf(v)?7:6;
   if(isUrgentMax(v))return 60;
@@ -8554,6 +8628,7 @@ function painelCarouselVehicles(){
 }
 /* Cor do pontinho: a mesma leitura de urgência do slide. */
 function painelSlideToneKey(v){
+  if(watchPausedOf(v))return "paused";
   if(paidOffOf(v)||v.closed)return "ok";
   var level=(typeof v.level==="number")?v.level:-1;
   if(isUrgentMax(v)||level>=2||renajudActiveOf(v))return "bad";
@@ -8573,6 +8648,13 @@ function painelVerCarroBtn(v,label){
    para cada situação, agora montados veículo a veículo. */
 function painelSlideHTML(v){
   var level=effectiveLevelOf(v);
+  if(watchPausedOf(v)){
+    return '<div class="big-alert paused"><div class="ba-tags"><span class="tag">⏸ VIGIA PAUSADA</span></div>'+
+      '<h2>Este carro ficou <span class="hl">acima do limite do plano.</span></h2>'+painelVehicleLine(v)+
+      '<div class="ba-line"><span class="ic">⏸</span><span>Acima do limite do plano — escolha na Carteira quais continuam. <b>Sem varredura e sem alerta novo</b> deste carro enquanto a vigia estiver pausada.</span></div>'+
+      '<button class="btn btn-white btn-main" data-excess-open type="button">Escolher quais continuam</button>'+
+      '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button">Ver o carro</button></div></div>';
+  }
   if(paidOffOf(v)){
     var paidRenajud=renajudActiveOf(v);
     return '<div class="big-alert closed"><div class="ba-tags"><span class="tag">✅ FINANCIAMENTO QUITADO</span>'+(paidRenajud?'<span class="tag renajud-tag">RENAJUD PENDENTE</span>':"")+"</div>"+
@@ -8646,6 +8728,7 @@ function painelSlideHTML(v){
 /* Saudação do Painel acompanha o primeiro slide (o mais urgente). */
 function painelSubText(v){
   var level=effectiveLevelOf(v);
+  if(watchPausedOf(v))return painelSaudacao()+" ⏸ A vigia está pausada nos carros acima do limite do plano. Escolha na Carteira quais continuam. 📲";
   if(!paidOffOf(v)&&!v.closed&&(isUrgentMax(v)||level>=1||renajudActiveOf(v)||hasPendingVinculo(v))){
     var urgent=isUrgentMax(v),secret=v.secret===true||v.segredo===true,pending=hasPendingVinculo(v);
     return painelSaudacao()+(urgent
@@ -8831,7 +8914,8 @@ function renderPainel(){
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
   document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
-  var openVs=vs.filter(function(v){return !v.closed&&!paidOffOf(v)});
+  var pausedCount=pausedVehicles().length;
+  var openVs=vs.filter(function(v){return !v.closed&&!paidOffOf(v)&&!watchPausedOf(v)});
   var hottest=openVs.length?Math.max.apply(null,openVs.map(effectiveLevelOf)):-1;
   var finishedCar=vs.filter(finishedWithFinancingOf)[0]||vs.filter(function(v){return v.closed&&!paidOffOf(v)})[0]||null;
   var paidOffCar=vs.filter(paidOffOf)[0]||null;
@@ -8842,6 +8926,8 @@ function renderPainel(){
   if(!vs.length||!planActive){vigEl.textContent="Pronta para vigiar";vigSub.textContent="Cadastre um carro e a vigia começa.";}
   else if(vs.every(function(v){return paidOffOf(v)&&!renajudActiveOf(v)})){vigEl.textContent="✅ Encerrada";vigSub.textContent="Vigilância encerrada — carro quitado, sem risco de busca e apreensão.";}
   else if(vs.every(paidOffOf)){vigEl.textContent="🛡️ Só no bloqueio";vigSub.textContent="Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud.";}
+  else if(pausedCount&&pausedCount===vs.length){vigEl.textContent="⏸ Pausada";vigSub.textContent="Acima do limite do plano — escolha na Carteira quais continuam.";}
+  else if(pausedCount){vigEl.textContent="🛡️ Ativa · ⏸ "+pausedCount+(pausedCount===1?" pausado":" pausados");vigSub.textContent="Excedente acima do limite do plano, sem varredura nem alerta novo até você escolher quais continuam.";}
   else{vigEl.textContent="🛡️ Ativa";vigSub.textContent="Seus carros estão sendo vigiados nos tribunais de todo o Brasil.";}
   if(!vs.length){
     stopPainelCarousel();
@@ -8854,7 +8940,10 @@ function renderPainel(){
       :'<div class="big-alert info"><span class="tag">COMECE A VIGIAR</span><h2>Assine um plano e ligue a vigilância</h2><p>Com o plano ativo, cada carro comprado entra nas varreduras frequentes e você é avisado no WhatsApp assim que um sinal de localização for publicado.</p><div class="row"><button class="btn btn-white" data-open-plano type="button">Ver planos</button></div></div>';
     return;
   }
-  if(hottest>=2){
+  if(pausedCount&&pausedCount===vs.length){
+    sitEl.textContent="⏸ Vigia pausada";sitEl.style.color="var(--muted)";
+    sitSub.textContent="Acima do limite do plano";
+  }else if(hottest>=2){
     sitEl.textContent=urgencyOf({level:hottest}).label;sitEl.style.color="var(--bad)";
     sitSub.textContent=STAGE_FULL[Math.min(hottest,4)];
   }else if(hottest===1){
@@ -8885,6 +8974,7 @@ function renderVehicles(){
     return;
   }
   var empty='<div class="slot-free" style="margin-bottom:14px"><h3>Nenhum carro na carteira ainda</h3><p>Comprou um carro financiado? Adicione ele aqui e a vigilância dos sinais de localização começa na primeira verificação, até a quitação sair.</p></div>';
+  renderExcessBanner();
   document.getElementById("garage-list").innerHTML=state.vehicles.length
     ?sortedVehicles().map(vehicleCompactCard).join(""):empty;
   document.getElementById("painel-vehicles").innerHTML=state.vehicles.length?sortedVehicles().map(vehicleMiniCard).join(""):empty;
@@ -8923,6 +9013,119 @@ function openFinalize(idx){
     });
   });
 }
+/* Escolha dos excedentes: marca quem continua (pré-marcados os não
+   pausados), sem passar do limite; confirmação explica que os não
+   marcados saem da carteira (voltam com upgrade, sem espera) e só
+   então chama vehicle-excess {keep_ids} e recarrega o dashboard.
+   Na demonstração, a escolha vale só nesta tela. */
+function openExcessChoice(preselected){
+  var limit=excessLimit(),total=state.vehicles.length;
+  if(!pausedVehicles().length&&!preselected){toast("Nenhum carro com a vigia pausada agora.");return}
+  var items=state.vehicles.map(function(v,i){
+    var checked=preselected?preselected.indexOf(i)>=0:!watchPausedOf(v);
+    var name=v.nickname?v.nickname+" · "+v.model:v.model;
+    var sit=watchPausedOf(v)
+      ?"Última situação conhecida: "+urgencyOf(v).label
+      :urgencyOf(v).label;
+    return '<label class="excess-item'+(checked?" selected":"")+'">'+
+      '<input type="checkbox" data-excess-idx="'+i+'"'+(checked?" checked":"")+' aria-label="Manter '+esc(name)+', placa '+esc(v.plate)+' na vigia">'+
+      '<span class="excess-item-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+'</b>'+
+      '<span>Placa '+esc(v.plate)+' · '+esc(sit)+'</span></span>'+
+      (watchPausedOf(v)?pausedSealHTML():'<span class="chip chip-ok">🛡️ Vigia ativa</span>')+'</label>';
+  }).join("");
+  openModal('<h2 id="modal-title">⏸ Quais carros continuam?</h2>'+
+    '<p class="sub">Seu plano permite <b>'+limit+(limit===1?" carro":" carros")+'</b> e você tem <b>'+total+' cadastrados</b>. Marque os que continuam na vigia — os <b>não marcados saem da carteira</b> e podem voltar depois se você fizer upgrade, sem espera.</p>'+
+    '<p class="excess-count" id="excess-count" role="status" aria-live="polite"></p>'+
+    '<div class="excess-list">'+items+'</div>'+
+    '<p class="hint" id="excess-hint"></p>'+
+    '<div style="display:grid;gap:11px;margin-top:14px">'+
+    '<button class="btn btn-brand btn-block" id="excess-keep" type="button" style="padding:15px">Manter selecionados</button>'+
+    '<button class="btn btn-ghost btn-block" id="excess-cancel" type="button" style="padding:15px">Decidir depois</button></div>');
+  var countEl=document.getElementById("excess-count");
+  var hintEl=document.getElementById("excess-hint");
+  var keepBtn=document.getElementById("excess-keep");
+  function selectedIdx(){
+    var out=[];
+    document.querySelectorAll("[data-excess-idx]").forEach(function(cb){
+      if(cb.checked)out.push(+cb.getAttribute("data-excess-idx"));
+    });
+    return out;
+  }
+  function paint(msg){
+    var sel=selectedIdx();
+    countEl.textContent=sel.length+" de "+limit+" selecionados";
+    countEl.classList.toggle("over",sel.length>limit);
+    document.querySelectorAll("[data-excess-idx]").forEach(function(cb){
+      cb.closest(".excess-item").classList.toggle("selected",cb.checked);
+    });
+    hintEl.classList.toggle("error",!!msg||sel.length>limit||sel.length===0);
+    hintEl.textContent=msg||(sel.length>limit
+      ?"Você marcou mais do que o plano permite: desmarque "+(sel.length-limit)+(sel.length-limit===1?" carro":" carros")+"."
+      :sel.length===0?"Marque pelo menos 1 carro para continuar.":"");
+    keepBtn.disabled=(sel.length===0||sel.length>limit);
+  }
+  document.querySelectorAll("[data-excess-idx]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      if(cb.checked&&selectedIdx().length>limit){
+        cb.checked=false;
+        paint("Limite do plano: no máximo "+limit+(limit===1?" carro":" carros")+" na vigia. Desmarque um para marcar outro.");
+        return;
+      }
+      paint();
+    });
+  });
+  document.getElementById("excess-cancel").addEventListener("click",closeModal);
+  keepBtn.addEventListener("click",function(){openExcessConfirm(selectedIdx())});
+  paint();
+}
+function openExcessConfirm(selIdx){
+  var keep=selIdx.map(function(i){return state.vehicles[i]}).filter(Boolean);
+  var remove=state.vehicles.filter(function(v,i){return selIdx.indexOf(i)<0});
+  function listHTML(list){
+    if(!list.length)return '<ul><li>Nenhum</li></ul>';
+    return '<ul>'+list.map(function(v){
+      var name=v.nickname?v.nickname+" · "+v.model:v.model;
+      return '<li>'+vehicleTypeEmojiHTML(v)+esc(name)+' · placa '+esc(v.plate)+'</li>';
+    }).join("")+'</ul>';
+  }
+  openModal('<h2 id="modal-title">Manter estes carros?</h2>'+
+    '<p class="sub">A vigia <b>continua (e volta, nos pausados)</b> nos selecionados. Os <b>não selecionados saem da carteira agora</b> e a vigia deles para — se você fizer upgrade depois, eles podem voltar <b>sem espera</b>.</p>'+
+    '<div class="excess-confirm-box"><b>✅ Continuam na vigia ('+keep.length+')</b>'+listHTML(keep)+'</div>'+
+    '<div class="excess-confirm-box"><b>🗑️ Saem da carteira ('+remove.length+')</b>'+listHTML(remove)+'</div>'+
+    '<p class="hint error" id="excess-confirm-hint" role="alert" hidden></p>'+
+    '<div style="display:grid;gap:11px;margin-top:14px">'+
+    '<button class="btn btn-brand btn-block" id="excess-confirm" type="button" style="padding:15px">Confirmar: manter selecionados</button>'+
+    '<button class="btn btn-ghost btn-block" id="excess-back" type="button" style="padding:15px">Voltar e mudar a escolha</button></div>');
+  document.getElementById("excess-back").addEventListener("click",function(){openExcessChoice(selIdx)});
+  document.getElementById("excess-confirm").addEventListener("click",function(){
+    var btn=this;
+    btn.disabled=true;btn.textContent="Salvando…";
+    function fail(err){
+      btn.disabled=false;btn.textContent="Confirmar: manter selecionados";
+      var hint=document.getElementById("excess-confirm-hint");
+      if(hint){hint.hidden=false;hint.textContent=err.message}
+      toast(err.message);
+    }
+    if(!BACKEND_READY){
+      /* demonstração: a escolha vale só nesta tela, sem chamar o back */
+      state.vehicles=keep.map(function(v){
+        v.watchPaused=false;v.watch_paused=false;v.monitoring=true;
+        return v;
+      });
+      if(state.subscription)state.subscription.excess_paused=0;
+      closeModal();renderVehicles();
+      toast("Pronto: "+keep.length+(keep.length===1?" carro continua":" carros continuam")+" na vigia (demonstração).");
+      return;
+    }
+    invokeFn("vehicle-excess",{keep_ids:keep.map(function(v){return v.id})}).then(function(){
+      closeModal();
+      return loadDashboard({force:true}).then(function(){
+        toast("Pronto: "+keep.length+(keep.length===1?" carro continua":" carros continuam")+" na vigia."+
+          (remove.length?" Os demais saíram da carteira e podem voltar com upgrade, sem espera.":""));
+      });
+    }).catch(fail);
+  });
+}
 document.getElementById("btn-vehicle-back").addEventListener("click",function(){showTab("garagem")});
 document.addEventListener("click",function(e){
   var pp=e.target.closest("[data-proc-pdf]");
@@ -8931,6 +9134,8 @@ document.addEventListener("click",function(e){
     procDownloadPdf(pv||null);
     return;
   }
+  var exo=e.target.closest("[data-excess-open]");
+  if(exo){openExcessChoice();return}
   var vo=e.target.closest("[data-vehicle-open]");
   if(vo){openVehicleDetail(vo.dataset.vehicleOpen);return}
   var fb=e.target.closest("[data-finalize]");
@@ -9543,6 +9748,9 @@ document.getElementById("tab-entrar").addEventListener("click",function(){setAut
 document.getElementById("tab-cadastro").addEventListener("click",function(){setAuthTab("cadastro")});
 function normalizeVehicle(v){
   v.paused=false;
+  /* excedente acima do limite do plano: back pausa a vigia dele
+     (watchPaused) até o usuário escolher quais continuam */
+  v.watchPaused=(v.watchPaused===true||v.watch_paused===true);
   /* campos do estado quitado / Renajud do Detran, como o back manda */
   if(v.paidOff===undefined&&v.paid_off!==undefined)v.paidOff=v.paid_off;
   if(v.renajudDetran===undefined&&v.renajud_detran!==undefined)v.renajudDetran=v.renajud_detran;
@@ -9550,7 +9758,7 @@ function normalizeVehicle(v){
   if(v.statusText===undefined&&v.status_text!==undefined)v.statusText=v.status_text;
   /* quitado sem Renajud: vigilância encerrada; quitado com Renajud:
      continua só no bloqueio */
-  v.monitoring=!(paidOffOf(v)&&!renajudActiveOf(v));
+  v.monitoring=!(paidOffOf(v)&&!renajudActiveOf(v))&&!v.watchPaused;
   return v;
 }
 /* Bolinha vermelha de não lidos sobre o ícone Alertas do menu
@@ -13301,6 +13509,7 @@ function renderAdminTickets(tickets){
     var meta=ticketStatusMeta(t.status);
     var key=ticketStatusKey(t.status);
     var open=key==="novo"||key==="em_analise";
+    var moderator=admMeRole()==="moderator";
     var url=String(t.image_url||"");
     var hasImg=/^(https?:\/\/|data:image\/)/i.test(url);
     var thumb=hasImg
@@ -13314,11 +13523,13 @@ function renderAdminTickets(tickets){
       '<p class="adm-ticket-desc">'+esc(t.descricao||"")+'</p>'+
       (refund?'<p class="adm-ticket-refund">'+esc(refund)+'</p>':"")+
       (t.decision_note?'<p class="adm-ticket-note-line"><b>Observação:</b> '+esc(t.decision_note)+'</p>':"")+
+      (moderator&&open?'<p class="adm-ticket-note-line">🔧 Triagem do moderador: aprovar ou rejeitar reembolso é só com o administrador.</p>':"")+
       (open
         ?'<input class="adm-ticket-note" data-ticket-note="'+esc(t.id)+'" maxlength="500" placeholder="Observação (opcional)" aria-label="Observação sobre este chamado" autocomplete="off">'+
          '<div class="adm-ticket-actions">'+
-         '<button class="btn btn-accent" type="button" data-ticket-action="aprovar_reembolso" data-ticket-id="'+esc(t.id)+'">💸 Aprovar reembolso</button>'+
-         '<button class="btn btn-ghost" type="button" data-ticket-action="rejeitar" data-ticket-id="'+esc(t.id)+'">Rejeitar</button>'+
+         (moderator?"":'<button class="btn btn-accent" type="button" data-ticket-action="aprovar_reembolso" data-ticket-id="'+esc(t.id)+'">💸 Aprovar reembolso</button>'+
+         '<button class="btn btn-ghost" type="button" data-ticket-action="rejeitar" data-ticket-id="'+esc(t.id)+'">Rejeitar</button>')+
+         (moderator&&key==="novo"?'<button class="btn btn-brand" type="button" data-ticket-action="marcar_em_analise" data-ticket-id="'+esc(t.id)+'">🔎 Marcar em análise</button>':"")+
          '<button class="btn btn-ghost" type="button" data-ticket-action="marcar_respondido" data-ticket-id="'+esc(t.id)+'">Marcar respondido</button>'+
          '</div>'
         :"")+
@@ -13356,6 +13567,7 @@ function admTicketAction(body){
     if(t){
       if(body.action==="aprovar_reembolso"){t.status="reembolso_aprovado";t.refund_status="estornado"}
       if(body.action==="rejeitar")t.status="rejeitado";
+      if(body.action==="marcar_em_analise")t.status="em_analise";
       if(body.action==="marcar_respondido")t.status="respondido";
       if(body.note)t.decision_note=body.note;
     }
@@ -13373,6 +13585,7 @@ function ticketActionDone(action,data){
     else msg="Reembolso aprovado. Confira o status do estorno no chamado abaixo.";
   }
   else if(action==="rejeitar")msg="Chamado rejeitado.";
+  else if(action==="marcar_em_analise")msg="Chamado marcado em análise.";
   else msg="Chamado marcado como respondido.";
   admTicketsHint(msg,kind);
   toast(msg);
@@ -13437,6 +13650,7 @@ if(admTicketsList)admTicketsList.addEventListener("click",function(e){
   if(!b)return;
   var ticket=admFindTicket(b.dataset.ticketId);
   if(!ticket)return;
+  if(admMeRole()==="moderator"&&(b.dataset.ticketAction==="aprovar_reembolso"||b.dataset.ticketAction==="rejeitar"))return;
   var noteInput=null;
   admTicketsList.querySelectorAll("[data-ticket-note]").forEach(function(el){
     if(String(el.dataset.ticketNote)===String(ticket.id))noteInput=el;
@@ -13799,12 +14013,12 @@ function openAdmCreateUser(){
     '<p class="hint">Moderador só mexe em usuários e chamados — <b>sem acesso às APIs</b>. Admin vê tudo. Ninguém, nem admin, pode excluir a sua conta de dono. 👑</p></div>':"")+
     '<div class="field"><label class="f" for="adm-new-plan">Plano</label><select id="adm-new-plan">'+admPlanOptions("free")+'</select></div>'+
     '<div class="field"><label class="f" for="adm-new-cars">Carros permitidos</label><input id="adm-new-cars" inputmode="numeric" placeholder="Ex.: 3" autocomplete="off">'+
-    '<p class="hint">Vazio = vagas do plano escolhido.</p></div>'+
+    '<p class="hint">Vazio = 1 carro na conta liberada / vagas do plano.</p></div>'+
     '<div class="field wide"><label class="f" for="adm-new-days">Dias de acesso (opcional)</label><input id="adm-new-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">'+
     '<p class="hint">Vazio = acesso permanente, sem validade.</p></div>'+
     '</div>'+
-    '<div class="adm-switch-row"><span class="ai-txt"><b>🎁 Acesso liberado (conta fora do plano)</b><span>Ligado, a pessoa usa a vigilância sem mensalidade, mesmo sem plano pago.</span></span>'+
-    '<button class="switch" id="adm-new-grant" role="switch" aria-checked="true" aria-label="Acesso liberado (conta fora do plano)" type="button"></button></div>'+
+    (admin?'<div class="adm-switch-row"><span class="ai-txt"><b>🎁 Acesso liberado (conta fora do plano)</b><span>Ligado, a pessoa usa a vigilância sem mensalidade, mesmo sem plano pago.</span></span>'+
+    '<button class="switch" id="adm-new-grant" role="switch" aria-checked="true" aria-label="Acesso liberado (conta fora do plano)" type="button"></button></div>':"")+
     '<p class="hint" id="adm-new-hint"></p>'+
     '<button class="btn btn-accent btn-block" id="adm-new-go" type="submit" style="padding:16px;margin-top:6px">Criar usuário</button>'+
     '<button class="btn btn-ghost btn-block" id="adm-new-cancel" type="button" style="padding:14px;margin-top:10px">Cancelar</button></form>');
@@ -13831,7 +14045,7 @@ function openAdmCreateUser(){
       action:"create",email:email,full_name:name,
       plan:document.getElementById("adm-new-plan").value,
       days:days,role:admin?document.getElementById("adm-new-role").value:"user",
-      grant_access:admSwitchOn("adm-new-grant")
+      grant_access:admin?admSwitchOn("adm-new-grant"):false
     };
     if(pass)body.password=pass;
     if(cars!=null)body.vehicles=cars;
@@ -13995,7 +14209,7 @@ function openAdminUser(id){
     actions=
       '<button class="btn btn-brand" id="adm-user-plan" type="button">📋 Editar plano</button>'+
       '<button class="btn btn-ghost" id="adm-user-cars" type="button">🚗 Carros permitidos</button>'+
-      '<button class="btn btn-ghost" id="adm-user-access" type="button">🎁 Acesso liberado '+(u.access_granted===true?"(ligado)":"(desligado)")+'</button>'+
+      (admMeIsAdmin()?'<button class="btn btn-ghost" id="adm-user-access" type="button">🎁 Acesso liberado '+(u.access_granted===true?"(ligado)":"(desligado)")+'</button>':"")+
       (admMeIsAdmin()?'<button class="btn btn-ghost" id="adm-user-role" type="button">🛡️ Cargo (usuário, moderador ou admin)</button>':"")+
       '<button class="btn btn-ghost" id="adm-user-message" type="button">✉️ Enviar mensagem</button>'+
       (u.banned
@@ -14202,7 +14416,18 @@ function seedDemoVehicle(){
         renajud_included_at:"2025-11-21",renajud_removed_at:"2026-03-26"},
       milestones:milestones,timeline:timeline
     }]
+  }),normalizeVehicle({
+    id:"demo-hb20",plate:"DEF2G34",model:"Hyundai HB20 1.0 2021/2021",nickname:"",
+    situation:"Processo de busca e apreensão aberto (demonstração, dados fictícios) — vigia pausada por excedente",
+    bank:"Banco Exemplo S.A. (fictício)",details:"Prata · Flex · Campinas/SP",
+    fipe:"R$ 62.400",cpf:"000.000.000-00",level:1,closed:false,
+    gravameActive:true,paidOff:false,renajudDetran:false,
+    watchPaused:true,monitoring:false,processes:[]
   })];
+  /* demonstração do excedente: plano de 1 carro, 2 cadastrados e a
+     vigia do segundo pausada — a faixa da Carteira mostra a escolha */
+  state.plan=PLANS.essencial;
+  state.subscription={plan:"essencial",subscription_status:"active",slots_total:1,excess_paused:1};
   state.updates=[
     {id:"demo-admin-msg",type:"admin_message",date:"17/12/2026",title:"Mensagem de exemplo da equipe",desc:"É assim que a mensagem enviada pelo painel ADM aparece para o cliente, em destaque no Painel dele (demonstração). Depois de ler, ele toca no ✕ no canto para tirar da tela."},
     {date:"26/03/2026",title:"Renajud retirado pelo banco",desc:"Bloqueio retirado: carro sem restrição no Detran (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
