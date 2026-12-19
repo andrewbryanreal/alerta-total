@@ -3261,7 +3261,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <span class="vigia-step"><span class="dot"></span>Processo aberto</span>
         <span class="vigia-step"><span class="dot"></span>Mandado expedido</span>
         <span class="vigia-step"><span class="dot"></span>Veículo localizado</span>
-        <span class="vigia-step"><span class="dot"></span>Quitado a tempo</span>
       </div>
       <div class="vigia-controls">
         <button class="btn-vigia-replay" id="vigia-replay" type="button">↻ Ver de novo</button>
@@ -3287,10 +3286,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
      html:'<h3>🔴 Mandado expedido</h3><p>O juiz autorizou. O oficial pode ir ao <b>endereço do mandado</b> a qualquer momento.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>É a hora de negociar a quitação — <b>antes</b> de ele achar o carro.</p>'},
     {day:"20 DIAS DEPOIS",time:"16:58",tag:"🚨 Veículo localizado",cls:"lv3",msgCls:" urgent",
      banner:"🚨 Veículo localizado — o oficial encontrou o carro",
-     html:'<h3>🚨 Veículo localizado</h3><p>O oficial <b>encontrou o carro</b>. Ele volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p><b>É agora ou nunca:</b> feche a quitação hoje.</p>'},
-    {day:"NO DIA SEGUINTE",time:"10:15",tag:"🟢 Quitado a tempo",cls:"lv4",msgCls:" good",
-     banner:"✅ Quitado a tempo — processo encerrado, o carro continua seu",
-     html:'<h3>✅ Quitado a tempo</h3><p>Você negociou com o banco e <b>quitou antes da apreensão</b>. Processo encerrado.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>O carro continua seu. <b>Quem é avisado antes, não fica a pé.</b></p>'}
+     html:'<h3>🚨 Veículo localizado</h3><p>O oficial <b>encontrou o carro</b>. Ele volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p><b>É agora ou nunca:</b> feche a quitação hoje.</p>'}
   ];
   var chat=document.getElementById("vigia-chat");
   var phone=document.getElementById("vigia-phone");
@@ -5122,7 +5118,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0351";
+const APP_VERSION = "2026-12-19-0356";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
