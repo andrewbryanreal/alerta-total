@@ -1570,6 +1570,68 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
   .adm-ov-api{padding:15px 16px;gap:10px}
   .adm-ov-api-saldo{font-size:19px}
 }
+/* Estrutura (só usuário supremo): receita, custos, organograma do
+   fluxo de custo, custo por carro/mês e regras de ouro. O conteúdo
+   vem do servidor (admin-estrutura, só supremo) — nada dele aqui. */
+.est-note{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 2px 4px}
+.est-note b{color:var(--ink)}
+.est-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.est-card{background:var(--card);border:1.5px solid var(--line);border-top:7px solid #12b76a;border-radius:19px;padding:18px;min-width:0}
+.est-card .lbl{display:block;font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.est-val{display:block;font-size:31px;font-weight:900;letter-spacing:-.02em;line-height:1.12;margin:6px 0 3px;color:var(--ok);overflow-wrap:anywhere}
+.est-val small{font-size:15px;font-weight:800;color:var(--muted);letter-spacing:0}
+.est-pay{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.est-pay span{flex:1 1 230px;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:15px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--brand-ink)}
+.est-pay b{display:block;font-size:16px}
+.est-group{margin:20px 0 2px;font-size:16.5px}
+.est-group:first-of-type{margin-top:4px}
+.est-price{font-size:19px;font-weight:900;color:var(--brand-ink);white-space:nowrap}
+.est-price.free{color:var(--ok)}
+/* organograma: caixas ligadas por setas, etapa a etapa */
+.est-flow{max-width:780px;margin:0 auto}
+.est-node{background:var(--card);border:2px solid var(--line2);border-radius:19px;padding:18px 20px;text-align:center}
+.est-node .lbl{display:block;font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.est-node h3{margin:4px 0 2px;font-size:20px;line-height:1.25}
+.est-node .est-val{font-size:34px;color:var(--brand-ink);margin:4px 0 2px}
+.est-node p{margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.est-node p b{color:var(--ink)}
+.est-node.start{background:linear-gradient(155deg,var(--brand),var(--brand2));border-color:var(--brand);color:#fff}
+.est-node.start .lbl{color:#f5b301}
+.est-node.start p{color:#dbe7fb}
+.est-node.start p b{color:#fff}
+.est-node.decision{background:var(--warn-bg);border-color:var(--warn)}
+.est-node.decision h3{color:var(--warn-ink)}
+.est-node.alerts{border-color:#12b76a;background:var(--ok-bg)}
+.est-node.alerts .est-val{color:var(--ok)}
+.est-arrow{display:flex;flex-direction:column;align-items:center;height:40px;color:var(--brand3)}
+.est-arrow::before{content:"";width:3px;flex:1;background:var(--line2);border-radius:3px}
+.est-arrow span{font-size:17px;line-height:1;font-weight:900;margin-top:-3px}
+.est-cache-note{margin-top:18px;background:var(--grey-bg);border:1.5px dashed var(--line2);border-radius:15px;padding:14px 16px;font-size:14px;font-weight:700;line-height:1.55;color:var(--muted)}
+.est-month{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.est-month .est-card{border-top-color:var(--brand3)}
+.est-month .est-val{color:var(--brand-ink)}
+.est-margin{margin-top:14px;background:var(--ok-bg);border:1.5px solid #12b76a;border-radius:19px;padding:20px;text-align:center}
+.est-margin .lbl{display:block;font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}
+.est-margin b{display:block;font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:var(--ok);margin:5px 0 4px}
+.est-margin p{margin:0;color:var(--ok-ink);font-size:14.5px;line-height:1.55}
+.est-margin .est-margin-txt{font-size:18px;font-weight:800;line-height:1.5;margin-top:5px}
+.est-rules{background:linear-gradient(155deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:24px}
+.est-rules h3{margin:0 0 14px;font-size:21px}
+.est-rules ul{list-style:none;margin:0;padding:0;display:grid;gap:13px;font-size:15.5px;line-height:1.55;color:#dbe7fb}
+.est-rules li{display:flex;gap:11px;align-items:flex-start}
+.est-rules .ck{flex:none;width:25px;height:25px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:1px}
+.est-rules b{color:#fff}
+@media(max-width:860px){.est-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+  .est-grid{gap:11px}
+  .est-card{padding:15px 14px}
+  .est-val{font-size:25px}
+  .est-month{grid-template-columns:1fr}
+  .est-node{padding:16px 15px}
+  .est-node .est-val{font-size:30px}
+  .est-rules{padding:20px 18px}
+  .est-margin b{font-size:34px}
+}
 @media(max-width:860px){.adm-balances,.adm-two{grid-template-columns:1fr}}
 @media(max-width:560px){
   .adm-balance{padding:19px 17px}
@@ -3960,7 +4022,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
       <!-- ADM (só administrador) — organizado em abas, uma para cada
            assunto: Visão geral, APIs, Usuários, Chamados, Negociações,
-           Cupons e Operação. Trocar de aba só mostra/esconde o painel;
+           Cupons, Operação e Estrutura (só o usuário supremo). Trocar de aba só mostra/esconde o painel;
            os dados já carregados continuam os mesmos. -->
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
@@ -3991,6 +4053,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-negociacoes" aria-selected="false" aria-controls="adm-panel-negociacoes" data-adm-tab="negociacoes" type="button">🤝 Negociações<span class="adm-tab-badge" id="adm-tab-badge-negociacoes" hidden></span></button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-cupons" aria-selected="false" aria-controls="adm-panel-cupons" data-adm-tab="cupons" type="button">🎟️ Cupons</button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-operacao" aria-selected="false" aria-controls="adm-panel-operacao" data-adm-tab="operacao" type="button">⚙️ Operação</button>
+            <!-- Estrutura: SÓ usuário supremo (is_super_admin) — nem admin
+                 comum nem moderador veem esta aba; nasce escondida e o
+                 applyAdmRoleTabs só mostra para o supremo -->
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-estrutura" aria-selected="false" aria-controls="adm-panel-estrutura" data-adm-tab="estrutura" type="button" hidden>🏗️ Estrutura</button>
           </div>
         </div>
 
@@ -4139,6 +4205,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
           <div class="sec-title"><h2>Pagamentos recentes</h2></div>
           <div class="card"><ul class="adm-list" id="adm-payments"></ul></div>
+        </div>
+
+        <!-- ===== Estrutura (SÓ usuário supremo) =====
+             Referência interna: cobrança, custos, organograma do fluxo,
+             custo por carro/mês e regras de ouro. O CONTEÚDO não fica
+             neste arquivo: ele vem da Edge Function admin-estrutura,
+             que confere is_super_admin no servidor antes de responder.
+             Assim, admin comum, moderador e visitante não leem nada
+             nem pelo código-fonte da página. -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-estrutura" aria-labelledby="adm-tabbtn-estrutura" data-adm-panel="estrutura" hidden>
+          <div class="sec-title"><h2>Estrutura <span class="chip chip-blue">👑 Só você</span></h2></div>
+          <p class="est-note">Estrutura de cobrança e de custos do Alerta Total, em organograma: <b>o que entra</b>, <b>o que cada operação custa</b> e <b>por onde o dinheiro sai</b> em cada carro vigiado. Página só sua — nem admin nem moderador enxergam.</p>
+          <div id="adm-estrutura-body" aria-live="polite"></div>
         </div>
       </section>
 
@@ -4463,7 +4542,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-2151";
+const APP_VERSION = "2026-12-19-0023";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4511,8 +4590,9 @@ function invokeFn(name,body){
   if(!BACKEND_READY||!sb)return Promise.reject(new Error(ACTIVATION_MSG));
   /* o erro carrega code/data do back (ex.: whatsapp_required,
      unavailable) para a tela reagir sem perder a mensagem */
-  function bodyError(b,fallback){
+  function bodyError(b,fallback,status){
     var e=new Error(friendlyMessage(b&&b.error,fallback));
+    e.status=status||null;
     if(b){e.code=b.code||null;e.data=b;e.unavailable=b.unavailable===true}
     return e;
   }
@@ -4520,8 +4600,8 @@ function invokeFn(name,body){
     if(res.error){
       var ctx=res.error.context;
       if(ctx&&typeof ctx.json==="function"){
-        return ctx.json().then(function(b){throw bodyError(b)},
-          function(){return Promise.resolve(backendError(res.error)).then(function(m){throw new Error(m)})});
+        return ctx.json().then(function(b){throw bodyError(b,null,ctx.status)},
+          function(){return Promise.resolve(backendError(res.error)).then(function(m){var e=new Error(m);e.status=ctx.status||null;throw e})});
       }
       return Promise.resolve(backendError(res.error)).then(function(m){throw new Error(m)});
     }
@@ -12915,23 +12995,184 @@ function isStaffUser(){
 function isModeratorUser(){
   return BACKEND_READY&&profileIsModerator(state.profile);
 }
-/* Abas do ADM por cargo: admin vê todas; moderador SÓ Usuários e
-   Chamados — sem APIs, sem saldos, sem cupons, sem negociações. */
+/* Usuário supremo (o dono): SÓ ele vê a aba Estrutura — nem admin
+   comum nem moderador. Vale o is_super_admin=true do payload do
+   dashboard (state.profile); na demonstração, sem back, fica
+   visível para testar o layout, como o resto do ADM. */
+function isSuperAdminUser(){
+  if(!BACKEND_READY)return true;
+  return !!(state.profile&&state.profile.is_super_admin===true);
+}
+/* Abas do ADM por cargo: admin vê todas menos a Estrutura;
+   moderador SÓ Usuários e Chamados — sem APIs, sem saldos, sem
+   cupons, sem negociações. Estrutura é só do usuário supremo. */
 var ADM_MODERATOR_TABS={usuarios:1,chamados:1};
+var ADM_SUPER_ONLY_TABS={estrutura:1};
 function admTabAllowed(name){
+  if(ADM_SUPER_ONLY_TABS[name]&&!isSuperAdminUser())return false;
   if(!isModeratorUser())return true;
   return !!ADM_MODERATOR_TABS[name];
 }
 function applyAdmRoleTabs(){
-  var moderator=isModeratorUser();
   document.querySelectorAll("[data-adm-tab]").forEach(function(b){
-    b.hidden=moderator&&!ADM_MODERATOR_TABS[b.dataset.admTab];
+    b.hidden=!admTabAllowed(b.dataset.admTab);
   });
   document.querySelectorAll("[data-adm-panel]").forEach(function(p){
-    if(moderator&&!ADM_MODERATOR_TABS[p.dataset.admPanel])p.hidden=true;
+    if(!admTabAllowed(p.dataset.admPanel))p.hidden=true;
   });
-  if(moderator&&typeof admCurrentTab!=="undefined"&&!ADM_MODERATOR_TABS[admCurrentTab])
-    setAdmTab("usuarios");
+  if(typeof admCurrentTab!=="undefined"&&!admTabAllowed(admCurrentTab))
+    setAdmTab(isModeratorUser()?"usuarios":"geral");
+  /* saiu do supremo (troca de conta/sessão): apaga o conteúdo já
+     carregado da Estrutura da tela e da memória */
+  if(!isSuperAdminUser()&&estruturaState.loaded){
+    estruturaState.loaded=false;
+    var eb=document.getElementById("adm-estrutura-body");
+    if(eb)eb.innerHTML="";
+  }
+}
+/* ---------- Estrutura (só usuário supremo) ----------
+   O conteúdo (cobrança, custos, margem, regras) NÃO fica neste
+   arquivo: vem da Edge Function admin-estrutura, que confere
+   is_super_admin no servidor antes de responder — esconder a aba
+   aqui é só a camada visual. Contrato real da resposta (JSON):
+   { ok:true, estrutura:{
+       receita:[{item,valor}], pagamentos:[{item,valor}],
+       custos:[{fonte,item,valor}], fluxo:[{etapa,detalhe}],
+       caches:"...", mes:[{item,valor}], margem:"...",
+       regras:["..."] } }
+   Erros: 401 = precisa entrar de novo; 403 = área exclusiva do
+   dono. Tudo é escapado antes de entrar na tela. */
+var estruturaState={loaded:false,loading:false};
+function estValor(v){
+  if(v===null||v===undefined||v==="")return "";
+  if(typeof v==="number")return fmtMoney(v);
+  return String(v);
+}
+function estFree(v){
+  var s=String(v===null||v===undefined?"":v).trim();
+  return v===0||/gr[aá]tis/i.test(s)||/^R\$\s*0[,.]00\b/.test(s);
+}
+function estNodeHTML(n,idx,total){
+  n=n||{};
+  var cls=idx===0?"start":
+    (idx===total-1&&total>1?"alerts":
+    (/\?/.test(String(n.etapa||""))?"decision":""));
+  return '<div class="est-node '+cls+'">'+
+    '<span class="lbl">Etapa '+(idx+1)+'</span>'+
+    (n.etapa?'<h3>'+esc(n.etapa)+'</h3>':"")+
+    (n.detalhe?'<p>'+esc(n.detalhe)+'</p>':"")+
+    '</div>';
+}
+function renderEstrutura(d){
+  d=d||{};
+  var h="";
+  if((d.receita||[]).length){
+    h+='<div class="sec-title"><h2>💰 O que o cliente paga</h2></div><div class="est-grid">'+
+      d.receita.map(function(r){
+        r=r||{};
+        return '<div class="est-card"><span class="lbl">'+esc(r.item||"")+'</span>'+
+          '<span class="est-val">'+esc(estValor(r.valor))+'</span></div>';
+      }).join("")+'</div>';
+  }
+  if((d.pagamentos||[]).length){
+    h+='<div class="est-pay">'+d.pagamentos.map(function(p){
+      p=p||{};
+      return '<span><b>'+esc(p.item||"")+'</b>'+esc(estValor(p.valor))+'</span>';
+    }).join("")+'</div>';
+  }
+  if((d.custos||[]).length){
+    /* agrupa por fonte, na ordem em que o servidor mandou */
+    var fontes=[],porFonte={};
+    d.custos.forEach(function(c){
+      c=c||{};
+      var f=String(c.fonte||"Outros");
+      if(!porFonte[f]){porFonte[f]=[];fontes.push(f)}
+      porFonte[f].push(c);
+    });
+    h+='<div class="sec-title"><h2>🧾 O que custa cada operação</h2></div><div class="card">'+
+      fontes.map(function(f){
+        return '<h3 class="est-group">'+esc(f)+'</h3><ul class="adm-list">'+
+          porFonte[f].map(function(c){
+            return '<li class="adm-row"><div><b>'+esc(c.item||"")+'</b></div>'+
+              '<div class="adm-right"><span class="est-price'+(estFree(c.valor)?" free":"")+'">'+
+              esc(estValor(c.valor))+'</span></div></li>';
+          }).join("")+'</ul>';
+      }).join("")+'</div>';
+  }
+  if((d.fluxo||[]).length||d.caches){
+    h+='<div class="sec-title"><h2>🏗️ Organograma do fluxo de custo</h2></div><div class="est-flow">';
+    (d.fluxo||[]).forEach(function(n,idx){
+      if(idx>0)h+='<div class="est-arrow" aria-hidden="true"><span>▼</span></div>';
+      h+=estNodeHTML(n,idx,d.fluxo.length);
+    });
+    if(d.caches)
+      h+='<div class="est-cache-note">💾 '+esc(d.caches)+'</div>';
+    h+='</div>';
+  }
+  if((d.mes||[]).length||d.margem){
+    h+='<div class="sec-title"><h2>📅 Custo estimado por carro/mês</h2></div>';
+    if((d.mes||[]).length){
+      h+='<div class="est-month">'+d.mes.map(function(m){
+        m=m||{};
+        return '<div class="est-card"><span class="lbl">'+esc(m.item||"")+'</span>'+
+          '<span class="est-val">'+esc(estValor(m.valor))+'</span></div>';
+      }).join("")+'</div>';
+    }
+    if(d.margem){
+      var margem=String(d.margem);
+      h+='<div class="est-margin"><span class="lbl">Margem</span>'+
+        (margem.length<=28?'<b>'+esc(margem)+'</b>'
+                          :'<p class="est-margin-txt">'+esc(margem)+'</p>')+
+        '</div>';
+    }
+  }
+  var regras=(d.regras||[]).filter(function(r){return String(r||"").trim()});
+  if(regras.length){
+    h+='<div class="sec-title"><h2>👑 Regras de ouro</h2></div><div class="est-rules"><ul>'+
+      regras.map(function(r){
+        return '<li><span class="ck" aria-hidden="true">✓</span><span>'+esc(r)+'</span></li>';
+      }).join("")+'</ul></div>';
+  }
+  return h;
+}
+function loadEstrutura(force){
+  var body=document.getElementById("adm-estrutura-body");
+  if(!body||!isSuperAdminUser())return;
+  if(estruturaState.loading||(estruturaState.loaded&&!force))return;
+  if(!BACKEND_READY){
+    body.innerHTML='<div class="card"><p class="adm-empty">Na demonstração o conteúdo não vem: a Estrutura carrega do servidor, só para o usuário supremo, para nenhum custo ou margem ficar exposto no código da página.</p></div>';
+    return;
+  }
+  function showError(msg,retry){
+    estruturaState.loaded=false;
+    body.innerHTML='<div class="card"><p class="adm-empty">'+esc(msg)+'</p>'+
+      (retry?'<button class="btn btn-brand btn-sm" id="adm-estrutura-retry" type="button" style="margin-top:12px">Tentar de novo</button>':"")+
+      '</div>';
+    var btn=document.getElementById("adm-estrutura-retry");
+    if(btn)btn.addEventListener("click",function(){loadEstrutura(true)});
+  }
+  estruturaState.loading=true;
+  body.innerHTML='<div class="card"><p class="adm-empty">Carregando a estrutura…</p></div>';
+  invokeFn("admin-estrutura",{}).then(function(data){
+    estruturaState.loading=false;
+    var est=data&&data.ok!==false?data.estrutura:null;
+    var html=est?renderEstrutura(est):"";
+    if(!html){
+      showError("A estrutura ainda não foi cadastrada no servidor.",true);
+      return;
+    }
+    estruturaState.loaded=true;
+    body.innerHTML=html;
+  }).catch(function(err){
+    estruturaState.loading=false;
+    if(err&&err.status===401){
+      showError("Sua sessão expirou ou você ainda não entrou. Entre de novo para ver a Estrutura.",false);
+    }else if(err&&err.status===403){
+      showError("Área exclusiva do dono. A Estrutura é só do usuário supremo — nem admin nem moderador enxergam.",false);
+    }else{
+      showError((err&&err.message)||"Não conseguimos carregar a Estrutura agora.",true);
+    }
+  });
 }
 /* Flag "Mostrar área ADM" (dentro do Painel ADM, só para o
    administrador): desligada, some só o cartão da área ADM do
@@ -13045,7 +13286,7 @@ function admPriorityChip(p){
 }
 /* ---------- Painel ADM em abas ----------
    Uma aba para cada assunto (Visão geral, APIs, Usuários, Chamados,
-   Negociações, Cupons, Operação). Trocar de aba só mostra/esconde o
+   Negociações, Cupons, Operação, Estrutura — esta só do usuário supremo). Trocar de aba só mostra/esconde o
    painel: nada é recarregado e os dados já carregados continuam.
    A Visão geral resume os números e o estado das APIs; tocar num
    cartão leva para a aba correspondente. Os selos das abas mostram
@@ -13059,8 +13300,9 @@ function setAdmTab(name,opts){
   var found=false;
   btns.forEach(function(b){if(b.dataset.admTab===name)found=true});
   if(!found)name="geral";
-  /* moderador nunca cai numa aba que não é dele (ex.: APIs) */
-  if(!admTabAllowed(name))name="usuarios";
+  /* ninguém cai numa aba que não é dele: moderador só Usuários e
+     Chamados; Estrutura só o usuário supremo */
+  if(!admTabAllowed(name))name=isModeratorUser()?"usuarios":"geral";
   admCurrentTab=name;
   btns.forEach(function(b){
     var on=b.dataset.admTab===name;
@@ -13073,6 +13315,8 @@ function setAdmTab(name,opts){
     p.classList.toggle("active",on);
     p.hidden=!on;
   });
+  /* Estrutura: conteúdo só do servidor, só para o supremo */
+  if(name==="estrutura")loadEstrutura();
   if(opts.scroll){
     var wrap=document.querySelector(".adm-tabs-wrap");
     if(wrap){
