@@ -3306,17 +3306,18 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       });
       bannerText.textContent=st.banner;
       banner.classList.add("show");
-      later(function(){banner.classList.remove("show")},3300,id);
+      later(function(){banner.classList.remove("show")},3800,id);
       phone.classList.remove("buzz");
       void phone.offsetWidth;
       phone.classList.add("buzz");
       try{if(interacted&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(i===2?[70,50,70]:60)}catch(e){}
       if(i===steps.length-1){
+        /* última mensagem é a mais longa: tempo de leitura antes da chamada */
         later(function(){
           dots.forEach(function(d){d.className="vigia-step done"});
           if(cta)cta.classList.add("show");
           playing=false;
-        },2000,id);
+        },6500,id);
       }
     }
     function play(){
@@ -3331,7 +3332,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         playing=false;
         return;
       }
-      var at=1200;
+      /* ritmo lento, pensado para leitura: entre uma mensagem e outra são
+         ~7,5s — primeiro só lendo, depois o "digitando…" fica um bom tempo
+         na tela instigando a esperar a próxima enquanto termina de ler */
+      var at=500; /* a primeira notificação cai rápido, logo que começa */
       steps.forEach(function(st,i){
         later(function(){
           status.textContent="digitando…";
@@ -3343,9 +3347,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           chat.appendChild(t);
           scrollChat();
         },at,id);
-        at+=1250;
+        at+=(i===0?1200:4000); /* "digitando…" antes da mensagem chegar (curto só na primeira) */
         later(function(){arrive(i,id)},at,id);
-        at+=3900;
+        at+=3500; /* tempo de leitura antes do próximo "digitando…" */
       });
     }
     var replay=stage.querySelector(".btn-vigia-replay");
@@ -5116,7 +5120,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0436";
+const APP_VERSION = "2026-12-19-0443";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
