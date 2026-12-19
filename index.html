@@ -3230,7 +3230,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       </div>
       <div class="vigia-cta" id="vigia-cta">
         <h2>Sem a vigia, você só saberia <em>no guincho.</em></h2>
-        <p>Com a vigia, cada avanço da procura chega no seu WhatsApp assim que é detectado na varredura — e você negocia a quitação enquanto ainda dá tempo.</p>
+        <p>Com a vigia, cada avanço da procura chega no seu WhatsApp assim que é detectado na varredura — e você ganha tempo pra agir antes do oficial achar o carro.</p>
         <button class="btn btn-accent" data-nav="landing" data-scroll-after="planos" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
         <button class="vigia-alt" data-nav="consulta" type="button">Ou descubra a etapa agora com a consulta avulsa de R$ 29,89 →</button>
       </div>
@@ -5120,7 +5120,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-1736";
+const APP_VERSION = "2026-12-19-1827";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8949,10 +8949,10 @@ function urgencyExplanationHTML(v){
   if(level>=4)
     return sitHTML+"<b>O veículo foi localizado.</b> <b>Verifique agora se há rastreador/tag escondido no carro</b> (o Radar ajuda a caçar esse sinal) e retire se achar — o oficial pode pedir autorização ao juiz e voltar para apreender."+addrHTML;
   if(level===3)
-    return sitHTML+"<b>O oficial já foi ao endereço procurar o carro e não localizou</b> — mas a procura continua: ele pode voltar, e o banco pode indicar outro endereço."+addrHTML+" <b>Hora de agir: acelere a quitação</b> antes que ele volte e localize o veículo.";
+    return sitHTML+"<b>O oficial já foi ao endereço procurar o carro e não localizou</b> — mas a procura continua: ele pode voltar, e o banco pode indicar outro endereço."+addrHTML+" <b>Hora de agir: use esse tempo a seu favor</b> antes que ele volte e localize o veículo.";
   if(level===2)
-    return sitHTML+"<b>O juiz expediu o mandado de busca e apreensão</b> e o oficial já está autorizado a procurar o carro — ele pode ir ao endereço a qualquer momento."+addrHTML+" <b>Hora de agir: acelere a quitação</b> antes que ele localize o veículo.";
-  return sitHTML+"<b>O banco entrou com o processo de busca e apreensão</b> deste carro. Ainda é o começo da procura: <b>acelere a quitação</b> enquanto há tempo — se o mandado sair, o alerta chega no seu WhatsApp.";
+    return sitHTML+"<b>O juiz expediu o mandado de busca e apreensão</b> e o oficial já está autorizado a procurar o carro — ele pode ir ao endereço a qualquer momento."+addrHTML+" <b>Hora de agir: use esse tempo a seu favor</b> antes que ele localize o veículo.";
+  return sitHTML+"<b>O banco entrou com o processo de busca e apreensão</b> deste carro. Ainda é o começo da procura: <b>use esse tempo a seu favor</b> enquanto a procura ainda está no começo — se o mandado sair, o alerta chega no seu WhatsApp.";
 }
 function urgencyStateTitle(v){
   if(paidOffOf(v))return "✅ Financiamento quitado";
@@ -9894,7 +9894,7 @@ function painelSlideHTML(v){
       return "📅 "+(m.date?"<b>"+esc(m.date)+"</b> — ":"")+esc(m.label);
     }).join("<br>"):"";
     var line2=level>=4||urgent?"<b>Confira o carro agora:</b> se tiver rastreador ou tag escondida, retire. Cada sinal novo chega no seu WhatsApp assim que for detectado."
-      :"Acelere a quitação enquanto há tempo: <b>cada sinal novo chega no seu WhatsApp</b> assim que for publicado e detectado na varredura.";
+      :"Use esse tempo a seu favor: <b>cada sinal novo chega no seu WhatsApp</b> assim que for publicado e detectado na varredura.";
     var warnBox=renajudActiveOf(v)?"⚠️ <b>Renajud ativo:</b> o juiz mandou bloquear este carro no Detran. Ele não pode ser transferido enquanto o bloqueio estiver ativo."
       :level>=2?"⚠️ <b>Não baixe a guarda:</b> a partir daqui, cada movimentação do oficial conta e você é avisado no WhatsApp."
       :"⚠️ <b>Fique tranquilo:</b> se o processo entrar em segredo de justiça, a gente percebe e te avisa pelo WhatsApp.";
@@ -12907,7 +12907,7 @@ function renderReport(report,meta){
         :allClosed
         ?(gravameActiveOf(p)?"A busca e apreensão foi finalizada, mas isso não é quitação: o financiamento continua ativo e um novo processo pode começar sem aviso. Com a vigilância ligada, as pesquisas frequentes avisam você no WhatsApp se isso acontecer.":"Hoje não há processo ativo, mas a foto de hoje não protege amanhã: um novo processo pode começar sem aviso. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura.")
         :hottest>=4?"Verifique agora se há rastreador/tag escondido no carro e retire se achar. Com o monitoramento, cada sinal novo chega no seu WhatsApp assim que for detectado."
-        :"Esta é a foto de hoje. Amanhã o mandado pode sair, o oficial pode voltar ao endereço e você volta a ficar cego. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de acelerar a quitação e acionar a ponte com a Facilita.")+"</p>"+
+        :"Esta é a foto de hoje. Amanhã o mandado pode sair, o oficial pode voltar ao endereço e você volta a ficar cego. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de agir e, se quiser, acionar a ponte com a Facilita.")+"</p>"+
       consultPlanCtaHTML("Proteger meu carro — R$ 69,86/mês")+"</div>"+
       ((allClosed||hottest<4)&&!paidOffOf(p)&&!paidOffOf(report)?'<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px">Quero negociar a quitação com o banco</button>':"")+
       '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar relatório</button>';
