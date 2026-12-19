@@ -1061,6 +1061,15 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .otp-box .otp-resend{margin:14px 0 0;text-align:center;color:var(--muted);font-size:14.5px}
 .otp-box .otp-resend .link-btn:disabled{color:var(--faint);text-decoration:none;cursor:default}
 .otp-box .otp-back{display:block;margin:8px auto 0}
+/* etapa de confirmação do WhatsApp (código de 6 dígitos) */
+.wa-code-input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:700;letter-spacing:.35em;text-indent:.35em;text-align:center;padding:15px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);outline:none}
+.wa-code-input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.wa-resend{margin:14px 0 0;text-align:center;color:var(--muted);font-size:14.5px}
+.wa-resend .link-btn:disabled{color:var(--faint);text-decoration:none;cursor:default}
+.wa-fix{display:block;margin:8px auto 0}
+.wa-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.02em;background:var(--grey-bg);color:var(--muted)}
+.wa-seal.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.wa-seal.warn{background:var(--renajud-bg);color:var(--renajud-ink)}
 .copyrow{display:flex;gap:9px;margin-top:18px}
 .copyrow input{flex:1;min-width:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:13px;border:2px solid var(--line);border-radius:14px;background:var(--card2);color:var(--muted)}
 .copyrow button{flex:none;border:0;border-radius:14px;padding:0 22px;background:var(--brand);color:#fff;font-weight:900}
@@ -2848,7 +2857,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
             <div id="cad-fields">
             <h2>Crie sua conta</h2>
-            <p class="sub">Ao criar a conta, enviamos um <b>código de 6 dígitos</b> para o seu e-mail: é só copiar o código e digitar aqui para confirmar. Depois você escolhe o plano pelo tamanho da carteira, assina o contrato na tela e cadastra os carros comprados.</p>
+            <p class="sub">Ao criar a conta, enviamos um <b>código de 6 dígitos</b> para o seu e-mail: é só copiar o código e digitar aqui para confirmar. Em seguida confirmamos seu <b>WhatsApp</b> com outro código — é para ele que vão os alertas do seu veículo. Depois você escolhe o plano, assina o contrato na tela e cadastra os carros comprados.</p>
             <div class="field">
               <label class="f" for="cad-nome">Nome completo</label>
               <input id="cad-nome" autocomplete="name" placeholder="Seu nome">
@@ -2858,8 +2867,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <input id="cad-email" type="email" autocomplete="email" placeholder="voce@email.com">
             </div>
             <div class="field">
-              <label class="f" for="cad-whats">WhatsApp (para os alertas)</label>
-              <input id="cad-whats" type="tel" inputmode="tel" enterkeyhint="next" autocomplete="tel" placeholder="(11) 99999-9999">
+              <label class="f" for="cad-whats">WhatsApp * (obrigatório — é para ele que vão os alertas)</label>
+              <input id="cad-whats" type="tel" inputmode="tel" enterkeyhint="next" autocomplete="tel" placeholder="(11) 91234-5678" aria-describedby="cad-whats-hint">
+              <p class="hint" id="cad-whats-hint">Celular com DDD e 9 na frente. Logo depois de confirmar o e-mail, mandamos um <b>código de confirmação</b> para esse número.</p>
             </div>
             <div class="field">
               <label class="f" for="cad-pass">Crie uma senha</label>
@@ -3154,6 +3164,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="ai-txt"><b>Meu plano</b><span>Plano atual, vagas e troca de plano</span></span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
+            <button class="acct-item" data-config-go="whatsapp" type="button">
+              <span class="ai-ic" aria-hidden="true">📱</span>
+              <span class="ai-txt"><b>WhatsApp dos alertas</b><span id="config-whats-sub">Número que recebe os alertas do seu veículo</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
             <button class="acct-item" data-config-go="imagem" type="button">
               <span class="ai-ic" aria-hidden="true">🖼️</span>
               <span class="ai-txt"><b>Mudar avatar</b><span>Desenho ou foto da bolinha do topo</span></span>
@@ -3262,6 +3277,27 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
+
+        <div class="config-view" data-config-view="whatsapp" hidden>
+          <button class="sub-back" data-config-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>📱 WhatsApp dos alertas</h1>
+              <p>É para esse número que mandamos os alertas do seu veículo (mandado expedido, veículo localizado). O número é <b>obrigatório</b>: sem ele confirmado, a vigia não começa. Ao trocar, mandamos um código de confirmação para o número novo.</p>
+            </div>
+          </div>
+          <div class="card config-card acct-narrow">
+          <p class="config-sec-sub" id="config-whats-status"></p>
+          <form class="pass-form" id="form-config-whats" novalidate>
+            <div class="field">
+              <label class="f" for="config-whats-number">Seu WhatsApp *</label>
+              <input id="config-whats-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678">
+              <p class="hint" id="config-whats-hint">Celular com DDD e 9 na frente — ex.: (11) 91234-5678.</p>
+            </div>
+            <button class="btn btn-brand" id="btn-config-whats" type="submit" style="padding:15px 26px">Salvar e confirmar com código</button>
+          </form>
+          </div>
+        </div>
 
         <div class="config-view" data-config-view="senha" hidden>
           <button class="sub-back" data-config-back type="button">← Voltar</button>
@@ -4398,7 +4434,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       var sub2=sub;
       if(!route){try{var lr=sessionStorage.getItem("alerta_last_route");if(lr)sub2=(lr.split("/")[1]||"").toLowerCase()||null}catch(e){}}
       if(tab==="configuracoes"){
-        var cs=(route==="plano"||route==="planos")?"plano":(["plano","imagem","senha"].indexOf(sub2)>=0?sub2:"menu");
+        var cs=(route==="plano"||route==="planos")?"plano":(["plano","imagem","senha","whatsapp"].indexOf(sub2)>=0?sub2:"menu");
         document.querySelectorAll("[data-config-view]").forEach(function(s){s.hidden=s.dataset.configView!==cs});
       }
       if(tab==="ajuda"){
@@ -4427,7 +4463,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-18-2126";
+const APP_VERSION = "2026-12-18-2151";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4473,11 +4509,23 @@ function backendError(err,fallback){
    body null chama sem corpo (POST vazio autenticado). */
 function invokeFn(name,body){
   if(!BACKEND_READY||!sb)return Promise.reject(new Error(ACTIVATION_MSG));
+  /* o erro carrega code/data do back (ex.: whatsapp_required,
+     unavailable) para a tela reagir sem perder a mensagem */
+  function bodyError(b,fallback){
+    var e=new Error(friendlyMessage(b&&b.error,fallback));
+    if(b){e.code=b.code||null;e.data=b;e.unavailable=b.unavailable===true}
+    return e;
+  }
   return sb.functions.invoke(name,body===null?undefined:{body:body||{}}).then(function(res){
     if(res.error){
+      var ctx=res.error.context;
+      if(ctx&&typeof ctx.json==="function"){
+        return ctx.json().then(function(b){throw bodyError(b)},
+          function(){return Promise.resolve(backendError(res.error)).then(function(m){throw new Error(m)})});
+      }
       return Promise.resolve(backendError(res.error)).then(function(m){throw new Error(m)});
     }
-    if(res.data&&res.data.error)throw new Error(friendlyMessage(res.data.error));
+    if(res.data&&res.data.error)throw bodyError(res.data);
     return res.data;
   },function(err){
     return Promise.resolve(backendError(err)).then(function(m){throw new Error(m)});
@@ -4640,7 +4688,7 @@ var selectedVehiclePlate=null; /* placa do detalhe aberto (#/veiculo/PLACA), sem
 var selectedCapivaraId=null; /* relatório aberto (#/capivara/relatorio/ID) */
 var configSection=null; /* subtela de Sua conta (#/configuracoes/plano etc.); null = menu */
 var helpSection=null; /* subtela da Ajuda (#/ajuda/whatsapp etc.); null = lista */
-var CONFIG_SECTIONS={plano:1,imagem:1,senha:1};
+var CONFIG_SECTIONS={plano:1,imagem:1,senha:1,whatsapp:1};
 var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,reembolso:1,whatsapp:1};
 /* Placa para comparar/buscar: maiúsculas, só letras e números.
    O cartão mostra a placa formatada ("ABC-1D23") e o endereço guarda
@@ -5822,16 +5870,265 @@ document.getElementById("btn-legal-back").addEventListener("click",function(){
 
 /* ---------- modal (negociação, cobranças, cancelamento) ---------- */
 var modalBack=document.getElementById("modal-back");
+/* modalLocked: etapa forçada (confirmação do WhatsApp) não fecha no
+   X, no fundo nem no Esc — só pelo próprio fluxo (closeModal(true)).
+   Fechar um modal comum também limpa o estado da etapa do WhatsApp. */
+var modalLocked=false;
 function openModal(html){
   document.getElementById("modal-content").innerHTML=html;
   modalBack.classList.add("open");
   var first=modalBack.querySelector("input,select,button.btn");
   if(first)first.focus();
 }
-function closeModal(){modalBack.classList.remove("open")}
-document.getElementById("modal-close").addEventListener("click",closeModal);
+function closeModal(force){
+  if(modalLocked&&force!==true)return;
+  modalBack.classList.remove("open");
+  if(force!==true){
+    waGateOpen=false;
+    clearInterval(waResendTimer);waResendTimer=null;
+    document.getElementById("modal-close").hidden=false;
+  }
+}
+document.getElementById("modal-close").addEventListener("click",function(){closeModal()});
 modalBack.addEventListener("click",function(e){if(e.target===modalBack)closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+/* ---------- WhatsApp obrigatório com código de confirmação ----------
+   Todo usuário precisa de um WhatsApp confirmado: é para ele que vão
+   os alertas (mandado expedido, veículo localizado). Vale para quem
+   cria conta por e-mail (depois do código do e-mail, o código vai
+   para o WhatsApp), para quem entra pelo Google e para usuário
+   antigo sem número/sem confirmação — etapa forçada ao entrar, sem
+   fechar, antes de usar o app.
+   Back (account): whatsapp_send_code {whatsapp} -> {ok,sent} ou
+   {ok:false,unavailable:true,error} quando o envio está indisponível
+   (o número fica salvo); whatsapp_verify_code {code} ->
+   {ok,verified}. Código de 6 dígitos, validade de 10 min, reenvio
+   após 60s. Se o envio voltar unavailable, mostramos a mensagem do
+   servidor e deixamos entrar: a etapa cobra de novo na próxima
+   sessão (uma vez por sessão, sem travar em loop).
+   Demonstração: qualquer código de 6 dígitos confirma. */
+var waGateOpen=false,waGateDismissed=false,waAutoSendNext=false,waResendTimer=null;
+function waDigits(v){
+  var d=String(v||"").replace(/\D/g,"");
+  if(d.length>11&&d.slice(0,2)==="55")d=d.slice(2);
+  return d.slice(0,11);
+}
+function validWhats(d){return /^[1-9]\d9\d{8}$/.test(d||"")}
+function maskWhats(v){
+  var d=waDigits(v);
+  if(d.length>7)return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length>2)return "("+d.slice(0,2)+") "+d.slice(2);
+  if(d.length)return "("+d;
+  return "";
+}
+function whatsappNeedsConfirm(profile){
+  return !profile||!validWhats(waDigits(profile.whatsapp))||profile.whatsapp_verified!==true;
+}
+function waServerMsg(err,fallback){
+  return (err&&err.data&&err.data.error)||(err&&err.message)||fallback||"Algo deu errado. Tente de novo.";
+}
+function waMarkSaved(number,verified){
+  if(state.profile){state.profile.whatsapp=number;state.profile.whatsapp_verified=verified===true}
+  if(dashCache.data&&dashCache.data.profile){
+    dashCache.data.profile.whatsapp=number;
+    dashCache.data.profile.whatsapp_verified=verified===true;
+  }
+  if(typeof renderConfigWhats==="function")renderConfigWhats();
+}
+function openWhatsGate(opts){
+  opts=opts||{};
+  if(waGateOpen)return;
+  waGateOpen=true;
+  var forced=opts.forced!==false;
+  var cadWhats=document.getElementById("cad-whats");
+  var number=waDigits(opts.initial||(state.profile&&state.profile.whatsapp)||(cadWhats&&cadWhats.value));
+  var busy=false;
+  modalLocked=forced;
+  document.getElementById("modal-close").hidden=forced;
+  function cleanup(){
+    clearInterval(waResendTimer);waResendTimer=null;
+    waGateOpen=false;modalLocked=false;
+    document.getElementById("modal-close").hidden=false;
+  }
+  function finish(ok){
+    cleanup();closeModal(true);
+    if(ok&&opts.onDone)opts.onDone();
+    if(!ok&&opts.onClose)opts.onClose();
+  }
+  function titleHtml(){
+    return '<h2 id="modal-title">📱 Confirme seu WhatsApp</h2>'+
+      '<p class="sub">É para ele que mandamos os alertas do seu veículo (<b>mandado expedido</b>, <b>veículo localizado</b>). Sem o número confirmado, a vigia não começa.</p>';
+  }
+  function sendRequest(){
+    if(!BACKEND_READY)return Promise.resolve({ok:true,sent:true,demo:true});
+    return invokeFn("account",{action:"whatsapp_send_code",whatsapp:number});
+  }
+  function startCooldown(){
+    var btn=document.getElementById("wa-gate-resend");
+    if(!btn)return;
+    var left=60;
+    clearInterval(waResendTimer);
+    btn.disabled=true;
+    btn.textContent="Reenviar código em "+left+"s";
+    waResendTimer=setInterval(function(){
+      left--;
+      var b=document.getElementById("wa-gate-resend");
+      if(!b){clearInterval(waResendTimer);waResendTimer=null;return}
+      if(left<=0){
+        clearInterval(waResendTimer);waResendTimer=null;
+        b.disabled=false;b.textContent="Reenviar código";
+        return;
+      }
+      b.textContent="Reenviar código em "+left+"s";
+    },1000);
+  }
+  function renderUnavailable(msg){
+    clearInterval(waResendTimer);waResendTimer=null;
+    openModal(titleHtml()+
+      '<p class="sub">'+esc(msg||"Seu número ficou salvo, mas o envio do código está indisponível agora. Pediremos a confirmação assim que voltar — enquanto isso, você pode continuar.")+'</p>'+
+      '<button class="btn btn-accent btn-block" id="wa-gate-continue" type="button" style="padding:16px">Continuar</button>');
+    document.getElementById("wa-gate-continue").addEventListener("click",function(){
+      /* uma vez por sessão: não cobra de novo até a próxima entrada */
+      waGateDismissed=true;
+      finish(false);
+    });
+  }
+  function renderNumber(errMsg){
+    clearInterval(waResendTimer);waResendTimer=null;
+    openModal(titleHtml()+
+      '<form id="form-wa-gate" novalidate>'+
+      '<div class="field"><label class="f" for="wa-gate-number">Seu WhatsApp *</label>'+
+      '<input id="wa-gate-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" value="'+esc(maskWhats(number))+'" aria-describedby="wa-gate-hint">'+
+      '<p class="hint'+(errMsg?" error":"")+'" id="wa-gate-hint" role="alert">'+esc(errMsg||"Celular com DDD e 9 na frente. Mandamos um código de 6 dígitos para esse número.")+'</p></div>'+
+      '<button class="btn btn-accent btn-block" id="wa-gate-send" type="submit" style="padding:16px">Enviar código</button></form>');
+    var input=document.getElementById("wa-gate-number");
+    input.addEventListener("input",function(){
+      number=waDigits(input.value);
+      input.value=maskWhats(number);
+      input.classList.remove("err");
+    });
+    document.getElementById("form-wa-gate").addEventListener("submit",function(e){
+      e.preventDefault();
+      number=waDigits(input.value);
+      if(!validWhats(number)){
+        var hint=document.getElementById("wa-gate-hint");
+        hint.classList.add("error");
+        hint.textContent="Informe seu WhatsApp com DDD: celular com 9 na frente — ex.: (11) 91234-5678.";
+        input.classList.add("err");input.focus();
+        return;
+      }
+      send(false);
+    });
+    input.focus();
+  }
+  function renderCode(errMsg){
+    openModal(titleHtml()+
+      '<p class="sub">Enviamos um código de <b>6 dígitos</b> para o WhatsApp <b>'+esc(maskWhats(number))+'</b>. Digite aqui para confirmar — o código vale por <b>10 minutos</b>.</p>'+
+      '<form id="form-wa-code" novalidate>'+
+      '<div class="field"><label class="f" for="wa-gate-code">Código de 6 dígitos</label>'+
+      '<input class="wa-code-input" id="wa-gate-code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="000000" maxlength="6" aria-describedby="wa-code-hint">'+
+      '<p class="hint'+(errMsg?" error":"")+'" id="wa-code-hint" role="alert">'+esc(errMsg||(!BACKEND_READY?"Demonstração: digite qualquer código de 6 dígitos para ver o fluxo completo.":""))+'</p></div>'+
+      '<button class="btn btn-accent btn-block" id="wa-gate-verify" type="submit" style="padding:16px">Confirmar</button></form>'+
+      '<p class="wa-resend">Não chegou? <button class="link-btn" id="wa-gate-resend" type="button">Reenviar código</button></p>'+
+      '<button class="link-btn wa-fix" id="wa-gate-fix" type="button">← Corrigir o número</button>');
+    var code=document.getElementById("wa-gate-code");
+    code.addEventListener("input",function(){code.value=code.value.replace(/\D/g,"").slice(0,6)});
+    document.getElementById("form-wa-code").addEventListener("submit",function(e){
+      e.preventDefault();
+      verify(code.value.replace(/\D/g,""));
+    });
+    document.getElementById("wa-gate-resend").addEventListener("click",function(){
+      if(this.disabled||busy)return;
+      send(true);
+    });
+    document.getElementById("wa-gate-fix").addEventListener("click",function(){
+      if(busy)return;
+      renderNumber("");
+    });
+    code.focus();
+  }
+  function send(isResend){
+    if(busy)return;
+    busy=true;
+    var btn=document.getElementById(isResend?"wa-gate-resend":"wa-gate-send");
+    var oldText=btn?btn.textContent:"";
+    if(btn){btn.disabled=true;btn.textContent=isResend?"Reenviando…":"Enviando código…"}
+    sendRequest().then(function(data){
+      busy=false;
+      if(data&&data.unavailable){
+        waMarkSaved(number,false);
+        renderUnavailable(data.error);
+        return;
+      }
+      waMarkSaved(number,false);
+      renderCode("");
+      startCooldown();
+      if(isResend)toast("Código reenviado para o seu WhatsApp.");
+    }).catch(function(err){
+      busy=false;
+      if(err&&(err.unavailable||(err.data&&err.data.unavailable))){
+        waMarkSaved(number,false);
+        renderUnavailable(waServerMsg(err));
+        return;
+      }
+      if(isResend){
+        renderCode(waServerMsg(err,"Não conseguimos reenviar agora. Tente de novo em instantes."));
+        startCooldown();
+      }else{
+        renderNumber(waServerMsg(err,"Não conseguimos enviar o código agora. Confira o número e tente de novo."));
+      }
+    });
+  }
+  function verify(code){
+    if(busy)return;
+    if(code.length!==6){
+      var hint=document.getElementById("wa-code-hint");
+      hint.classList.add("error");
+      hint.textContent="Digite os 6 dígitos do código que enviamos para o seu WhatsApp.";
+      document.getElementById("wa-gate-code").focus();
+      return;
+    }
+    busy=true;
+    var btn=document.getElementById("wa-gate-verify");
+    btn.disabled=true;btn.textContent="Confirmando…";
+    var req=!BACKEND_READY
+      ?Promise.resolve({ok:true,verified:true,demo:true})
+      :invokeFn("account",{action:"whatsapp_verify_code",code:code});
+    req.then(function(data){
+      busy=false;
+      if(data&&data.ok===false)throw new Error(data.error||"Código incorreto ou expirado. Confira e tente de novo.");
+      waMarkSaved(number,true);
+      toast("WhatsApp confirmado ✅ Os alertas do seu veículo vão para "+maskWhats(number)+".");
+      finish(true);
+    }).catch(function(err){
+      busy=false;
+      btn.disabled=false;btn.textContent="Confirmar";
+      var hint=document.getElementById("wa-code-hint");
+      hint.classList.add("error");
+      hint.textContent=waServerMsg(err,"Código incorreto ou expirado. Confira e tente de novo.");
+      var input=document.getElementById("wa-gate-code");
+      input.focus();input.select();
+    });
+  }
+  renderNumber("");
+  /* cadastro por e-mail: o número acabou de ser digitado, o código
+     já sai sem a pessoa precisar tocar em "Enviar código" */
+  if(opts.autoSend&&validWhats(number))send(false);
+}
+/* Ao entrar no app (e-mail, Google ou sessão restaurada): sem
+   WhatsApp válido ou sem confirmação, a etapa forçada aparece antes
+   de usar o app. Conta suspensa não passa por aqui. */
+function maybeWhatsGate(){
+  var autoSend=waAutoSendNext;
+  waAutoSendNext=false;
+  if(!BACKEND_READY||!state.logged||!profileLoaded||!state.profile)return;
+  if(profileIsBanned(state.profile))return;
+  if(!whatsappNeedsConfirm(state.profile))return;
+  if(waGateDismissed||waGateOpen)return;
+  if(modalBack.classList.contains("open"))return;
+  openWhatsGate({forced:true,autoSend:autoSend});
+}
+
 
 /* Instalar aplicativo (PWA): item no menu Sua conta.
    Android/Chrome: dispara a instalação nativa guardada do
@@ -9687,6 +9984,11 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     (validCpf(cpfD)?vehOwnerInput:vehCpfInput).focus({preventScroll:true});
     return;
   }
+  /* sem WhatsApp confirmado a vigia não começa: etapa antes de salvar */
+  if(BACKEND_READY&&profileLoaded&&whatsappNeedsConfirm(state.profile)&&!waGateDismissed){
+    openWhatsGate({forced:true});
+    return;
+  }
   hint.classList.remove("error");
   hint.hidden=true;
   var btn=e.target.querySelector('button[type="submit"]');
@@ -9730,6 +10032,12 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     vehSaving=false;
     clearBtnWaiting(btn,"Salvar e começar a vigiar");
     updateOwnerStep(); /* destrava de novo: a pessoa corrige e tenta outra vez */
+    /* back barrou por WhatsApp: abre a etapa de confirmação */
+    if(err&&(err.code==="whatsapp_required"||err.code==="whatsapp_unverified")){
+      fail(waServerMsg(err,"Confirme seu WhatsApp para começar a vigia."));
+      openWhatsGate({forced:true});
+      return;
+    }
     fail((err&&err.message)||"Não deu pra salvar agora. Confira os dados e tente de novo.");
   });
 });
@@ -10024,6 +10332,9 @@ function enterApp(user){
   enteringApp=loadDashboard().then(function(){
     enteringApp=null;
     navigateAfterLogin();
+    /* sem WhatsApp confirmado (Google, usuário antigo, cadastro
+       novo): etapa forçada antes de usar o app */
+    maybeWhatsGate();
   }).catch(function(err){
     enteringApp=null;
     /* sessão válida mas carteira falhou: entra mesmo assim e avisa */
@@ -10035,6 +10346,8 @@ function enterApp(user){
   return enteringApp;
 }
 function clearSessionUI(){
+  waGateDismissed=false;waAutoSendNext=false;
+  if(modalLocked){modalLocked=false;waGateOpen=false;closeModal(true)}
   state.logged=false;state.user=null;state.profile=null;state.subscription=null;
   state.adminUsers=null;state.adminMe=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;state.adminTickets=null;state.demoTickets=null;
   updateBannedScreen();
@@ -10167,6 +10480,10 @@ function restorePendingOtp(){
 document.getElementById("cad-otp").addEventListener("input",function(){
   this.value=this.value.replace(/\D/g,"").slice(0,6);
 });
+document.getElementById("cad-whats").addEventListener("input",function(){
+  this.value=maskWhats(this.value);
+  this.classList.remove("err");
+});
 document.getElementById("btn-otp-back").addEventListener("click",function(){
   hideOtpBlock();
   var email=document.getElementById("cad-email");
@@ -10250,13 +10567,17 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
   }
   var name=document.getElementById("cad-nome").value.trim();
   var email=document.getElementById("cad-email").value.trim();
-  var whats=document.getElementById("cad-whats").value.replace(/\D/g,"");
+  var whats=waDigits(document.getElementById("cad-whats").value);
   var pass=document.getElementById("cad-pass").value;
   var hint=document.getElementById("cad-hint");
   function fail(msg){hint.classList.add("error");hint.textContent=msg}
   if(name.split(/\s+/).length<2)return fail("Informe seu nome completo.");
   if(email.indexOf("@")<1)return fail("Confira o e-mail informado.");
-  if(whats.length<10)return fail("Informe seu WhatsApp com DDD — é para ele que vão os alertas.");
+  if(!validWhats(whats)){
+    document.getElementById("cad-whats").classList.add("err");
+    document.getElementById("cad-whats").focus();
+    return fail("Informe seu WhatsApp com DDD: celular com 9 na frente — ex.: (11) 91234-5678. É para ele que vão os alertas, e mandamos um código de confirmação para esse número.");
+  }
   if(pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres.");
   if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
   if(!BACKEND_READY){
@@ -10276,6 +10597,7 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
     if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
     if(res.data&&res.data.session){
       hint.textContent="Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.";
+      waAutoSendNext=true;
       return enterApp(res.data.user).then(function(){
         toast("Conta criada, "+name.split(" ")[0]+"! Agora é só assinar o contrato do plano "+(state.pendingPlan||state.plan||PLANS.essencial).name+".");
       });
@@ -10298,19 +10620,25 @@ document.getElementById("btn-otp-verify").addEventListener("click",function(){
   }
   if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
   if(!BACKEND_READY){
-    /* demonstração sem back: qualquer código de 6 dígitos confirma */
+    /* demonstração sem back: qualquer código de 6 dígitos confirma
+       o e-mail e, em seguida, a etapa do WhatsApp aparece igual */
     var name=document.getElementById("cad-nome").value.trim();
     var email=pendingOtpEmail;
+    var whatsDemo=waDigits(document.getElementById("cad-whats").value);
     hideOtpBlock();
     seedDemoVehicle();
     state.logged=true;state.userName=name||"Cliente (demonstração)";state.userEmail=email;
+    seedDemoProfile(state.userName,whatsDemo,false);
     try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
     document.getElementById("user-name").textContent=state.userName;
     document.getElementById("greeting").textContent="Olá, "+(name.split(" ")[0]||"cliente");
     renderUserAvatar();renderVehicles();updateAdminVisibility();
     clearPendingRoute();
-    openContract({replace:true});
-    toast("Conta confirmada! Agora é só assinar o contrato do plano "+state.pendingPlan.name+".");
+    showView("app",{replace:true});showTab("painel",{replace:true});
+    openWhatsGate({forced:true,autoSend:true,initial:whatsDemo,onDone:function(){
+      openContract({replace:true});
+      toast("Conta confirmada! Agora é só assinar o contrato do plano "+state.pendingPlan.name+".");
+    }});
     return;
   }
   if(!sb){otpHint(ACTIVATION_MSG,true);return}
@@ -10329,6 +10657,7 @@ document.getElementById("btn-otp-verify").addEventListener("click",function(){
     if(res.error)return otpFail(res.error);
     btn.disabled=false;btn.textContent="Confirmar código";
     hideOtpBlock();
+    waAutoSendNext=true;
     return enterApp(res.data&&res.data.user).then(function(){
       toast("Conta confirmada! Agora é só assinar o contrato do plano "+(state.pendingPlan||PLANS.essencial).name+".");
     });
@@ -10533,10 +10862,32 @@ function isGoogleOnlyAccount(){
   if(!ids.length)return false;
   return !ids.some(function(i){return i.provider==="email"});
 }
+/* WhatsApp em Sua conta: número atual + selo de confirmação.
+   Trocar o número pede o código de novo (verified volta a falso);
+   o campo nunca pode ficar vazio ou inválido. */
+function renderConfigWhats(){
+  var sub=document.getElementById("config-whats-sub");
+  var status=document.getElementById("config-whats-status");
+  var input=document.getElementById("config-whats-number");
+  if(!sub&&!status&&!input)return;
+  var prof=state.profile||{};
+  var digits=waDigits(prof.whatsapp);
+  var verified=validWhats(digits)&&prof.whatsapp_verified===true;
+  if(sub)sub.textContent=validWhats(digits)
+    ?maskWhats(digits)+(verified?" · ✓ confirmado":" · não confirmado")
+    :"Número que recebe os alertas do seu veículo";
+  if(status)status.innerHTML=verified
+    ?'Número atual: <b>'+esc(maskWhats(digits))+'</b> <span class="wa-seal ok">✓ confirmado</span>'
+    :(validWhats(digits)
+      ?'Número atual: <b>'+esc(maskWhats(digits))+'</b> <span class="wa-seal warn">não confirmado</span> — confirme com o código para a vigia valer.'
+      :'Você ainda não tem um WhatsApp confirmado. <span class="wa-seal warn">não confirmado</span>');
+  if(input&&document.activeElement!==input)input.value=maskWhats(digits);
+}
 function renderConfig(){
   renderUserAvatar();
   renderAvatarChoices();
   renderThemeChoice();
+  renderConfigWhats();
   var googleOnly=isGoogleOnlyAccount();
   document.getElementById("pass-google-note").hidden=!googleOnly;
   document.getElementById("form-change-pass").hidden=googleOnly;
@@ -10582,6 +10933,31 @@ document.getElementById("form-change-pass").addEventListener("submit",function(e
     btn.disabled=false;btn.textContent="Trocar senha";
     fail("Não conseguimos trocar agora. Tenta de novo em instantes.");
   });
+});
+document.getElementById("config-whats-number").addEventListener("input",function(){
+  this.value=maskWhats(this.value);
+  this.classList.remove("err");
+});
+document.getElementById("form-config-whats").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=document.getElementById("config-whats-number");
+  var hint=document.getElementById("config-whats-hint");
+  var digits=waDigits(input.value);
+  function fail(msg){
+    hint.classList.add("error");hint.textContent=msg;
+    input.classList.add("err");input.focus();
+  }
+  if(!validWhats(digits))
+    return fail("Informe seu WhatsApp com DDD: celular com 9 na frente — ex.: (11) 91234-5678. O número não pode ficar vazio: é para ele que vão os alertas.");
+  hint.classList.remove("error");
+  hint.textContent="Celular com DDD e 9 na frente — ex.: (11) 91234-5678.";
+  var prof=state.profile||{};
+  if(digits===waDigits(prof.whatsapp)&&prof.whatsapp_verified===true){
+    toast("Esse WhatsApp já está confirmado ✅ Os alertas vão para "+maskWhats(digits)+".");
+    return;
+  }
+  /* número novo (ou ainda não confirmado): código de confirmação */
+  openWhatsGate({forced:false,autoSend:true,initial:digits,onDone:renderConfigWhats,onClose:renderConfigWhats});
 });
 document.getElementById("btn-invoices").addEventListener("click",openInvoices);
 document.getElementById("btn-cancel-plan").addEventListener("click",openCancel);
@@ -12982,12 +13358,14 @@ document.getElementById("btn-adm-refresh").addEventListener("click",function(){
 /* ---------- usuários no Painel ADM (admin e moderador) ----------
    Back: Edge Function admin-users (POST, admin E moderador):
    {action:"list",q} -> {me:{role,is_super_admin},users:[{id,email,
-        full_name,whatsapp,plan,access_until,is_admin,role,
+        full_name,whatsapp,whatsapp_verified,plan,access_until,is_admin,role,
         is_super_admin,access_granted,created_at,banned,
         banned_reason,vehicles,slots}]}
    {action:"create",email,password?(vazio gera e devolve),full_name,
-        plan:"free"|"essencial"|"plus"|"frota",days,role,vehicles?,
-        grant_access?} -> {ok,password?,user?}
+        whatsapp(obrigatório),plan:"free"|"essencial"|"plus"|"frota",
+        days,role,vehicles?,grant_access?} -> {ok,password?,user?}
+   {action:"set_whatsapp",user_id,whatsapp} (volta a não confirmado:
+        a pessoa confirma com o código no próximo acesso)
    {action:"set_plan",user_id,plan,days,vehicles?}
    {action:"set_vehicles",user_id,vehicles}  (vagas de carros)
    {action:"set_access",user_id,granted,days?} (acesso fora do plano)
@@ -13001,8 +13379,8 @@ document.getElementById("btn-adm-refresh").addEventListener("click",function(){
    Na demonstração, usuários fictícios e as ações valem só nesta tela. */
 var DEMO_USERS=[
   {id:"demo-user-4",email:"admin@exemplo.com",full_name:"Andrew (demonstração)",whatsapp:null,plan:"frota",access_until:null,is_admin:true,role:"admin",is_super_admin:true,access_granted:true,created_at:"2026-10-01T08:00:00-03:00",banned:false,banned_reason:null,vehicles:5,slots:null},
-  {id:"demo-user-1",email:"cliente1@exemplo.com",full_name:"Maria Exemplo",whatsapp:"(11) 90000-0001",plan:"plus",access_until:"2027-01-15",is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-11-02T10:00:00-03:00",banned:false,banned_reason:null,vehicles:3,slots:5},
-  {id:"demo-user-2",email:"cliente2@exemplo.com",full_name:"João Exemplo",whatsapp:"(11) 90000-0002",plan:"essencial",access_until:"2026-12-28",is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-11-20T14:30:00-03:00",banned:false,banned_reason:null,vehicles:1,slots:1},
+  {id:"demo-user-1",email:"cliente1@exemplo.com",full_name:"Maria Exemplo",whatsapp:"11900000001",whatsapp_verified:true,plan:"plus",access_until:"2027-01-15",is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-11-02T10:00:00-03:00",banned:false,banned_reason:null,vehicles:3,slots:5},
+  {id:"demo-user-2",email:"cliente2@exemplo.com",full_name:"João Exemplo",whatsapp:"11900000002",whatsapp_verified:false,plan:"essencial",access_until:"2026-12-28",is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-11-20T14:30:00-03:00",banned:false,banned_reason:null,vehicles:1,slots:1},
   {id:"demo-user-5",email:"moderador@exemplo.com",full_name:"Moderador Exemplo",whatsapp:null,plan:"essencial",access_until:null,is_admin:false,role:"moderator",is_super_admin:false,access_granted:true,created_at:"2026-12-10T09:00:00-03:00",banned:false,banned_reason:null,vehicles:1,slots:3},
   {id:"demo-user-6",email:"parceiro@exemplo.com",full_name:"Parceiro Exemplo",whatsapp:null,plan:"plus",access_until:"2027-06-30",is_admin:false,role:"user",is_super_admin:false,access_granted:true,created_at:"2026-12-12T09:00:00-03:00",banned:false,banned_reason:null,vehicles:2,slots:7},
   {id:"demo-user-3",email:"cliente3@exemplo.com",full_name:"Ana Exemplo",whatsapp:null,plan:null,access_until:null,is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-12-05T09:12:00-03:00",banned:true,banned_reason:"Exemplo de conta suspensa (demonstração)",vehicles:0,slots:0}
@@ -13134,6 +13512,7 @@ function renderAdminUsers(users){
       '<span class="adm-user-txt"><b>'+esc(name)+'</b>'+
       '<span>'+esc(u.email||"—")+' · cadastro em '+esc(fmtDateBR(u.created_at))+'</span>'+
       '<span class="adm-seals">'+admRoleSeal(u)+
+      (u.whatsapp_verified===true?'<span class="wa-seal ok">📱 ✓ confirmado</span>':'<span class="wa-seal warn">📱 não confirmado</span>')+
       (u.access_granted===true?'<span class="adm-granted-seal">🎁 Acesso liberado</span>':"")+
       (u.banned?'<span class="adm-banned-seal">⛔ Bloqueado</span>':"")+'</span></span>'+
       '<span class="adm-user-meta"><span>'+esc(admPlanValidityText(u))+'</span><span>'+esc(admCarsText(u))+'</span></span>'+
@@ -13199,7 +13578,7 @@ function admUserAction(body,fallback){
       var plan=body.plan&&body.plan!=="free"?body.plan:null;
       var novo={
         id:"demo-user-"+Date.now(),email:email,full_name:body.full_name||"Sem nome",
-        whatsapp:null,plan:plan,access_until:admDemoAccessUntil(body.days),
+        whatsapp:body.whatsapp||null,whatsapp_verified:false,plan:plan,access_until:admDemoAccessUntil(body.days),
         is_admin:body.role==="admin",role:body.role||"user",is_super_admin:false,
         access_granted:body.grant_access===true,created_at:new Date().toISOString(),
         banned:false,banned_reason:null,vehicles:0,
@@ -13223,6 +13602,7 @@ function admUserAction(body,fallback){
       if(body.granted)u.access_until=admDemoAccessUntil(body.days);
     }
     if(body.action==="set_role"&&u){u.role=body.role;u.is_admin=body.role==="admin"}
+    if(body.action==="set_whatsapp"&&u){u.whatsapp=body.whatsapp;u.whatsapp_verified=false}
     if(body.action==="delete")state.demoUsers=state.demoUsers.filter(function(x){return String(x.id)!==String(body.user_id)});
     if(body.action==="message")return Promise.resolve({ok:true,emailed:true,demo:true});
     return Promise.resolve({ok:true,demo:true});
@@ -14007,6 +14387,8 @@ function openAdmCreateUser(){
     '<div class="adm-form-grid">'+
     '<div class="field wide"><label class="f" for="adm-new-name">Nome *</label><input id="adm-new-name" maxlength="120" placeholder="Nome da pessoa" autocomplete="off"></div>'+
     '<div class="field wide"><label class="f" for="adm-new-email">E-mail *</label><input id="adm-new-email" type="email" maxlength="160" placeholder="email@exemplo.com" autocomplete="off" autocapitalize="none" spellcheck="false"></div>'+
+    '<div class="field wide"><label class="f" for="adm-new-whats">WhatsApp *</label><input id="adm-new-whats" type="tel" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678" autocomplete="off">'+
+    '<p class="hint">Obrigatório: é para esse número que vão os alertas. A pessoa confirma com um código no primeiro acesso.</p></div>'+
     '<div class="field wide"><label class="f" for="adm-new-pass">Senha (opcional)</label><input id="adm-new-pass" maxlength="72" placeholder="Vazio = gera uma senha e mostra aqui" autocomplete="off" autocapitalize="none" spellcheck="false">'+
     '<p class="hint">Se deixar vazio, o sistema gera a senha e você copia para passar para a pessoa.</p></div>'+
     (admin?'<div class="field wide"><label class="f" for="adm-new-role">Cargo</label><select id="adm-new-role">'+admRoleOptions("user")+'</select>'+
@@ -14023,12 +14405,16 @@ function openAdmCreateUser(){
     '<button class="btn btn-accent btn-block" id="adm-new-go" type="submit" style="padding:16px;margin-top:6px">Criar usuário</button>'+
     '<button class="btn btn-ghost btn-block" id="adm-new-cancel" type="button" style="padding:14px;margin-top:10px">Cancelar</button></form>');
   admWireSwitch("adm-new-grant");
-  document.getElementById("adm-new-cancel").addEventListener("click",closeModal);
+  document.getElementById("adm-new-whats").addEventListener("input",function(){
+    this.value=maskWhats(this.value);
+  });
+  document.getElementById("adm-new-cancel").addEventListener("click",function(){closeModal()});
   document.getElementById("form-adm-create").addEventListener("submit",function(e){
     e.preventDefault();
     var name=document.getElementById("adm-new-name").value.trim();
     var email=document.getElementById("adm-new-email").value.trim().toLowerCase();
     var pass=document.getElementById("adm-new-pass").value.trim();
+    var whats=waDigits(document.getElementById("adm-new-whats").value);
     var hint=document.getElementById("adm-new-hint");
     var days=admIntField("adm-new-days");
     var cars=admIntField("adm-new-cars");
@@ -14038,11 +14424,12 @@ function openAdmCreateUser(){
     }
     if(!name)return fail("Informe o nome da pessoa.","adm-new-name");
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail("Informe um e-mail válido — é com ele que a pessoa entra.","adm-new-email");
+    if(!validWhats(whats))return fail("Informe o WhatsApp da pessoa com DDD: celular com 9 na frente — ex.: (11) 91234-5678. Sem WhatsApp não cria: é para ele que vão os alertas.","adm-new-whats");
     if(pass&&pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres — ou deixe vazia para gerar.","adm-new-pass");
     if(days!=null&&days<=0)return fail("Os dias de acesso precisam ser maiores que zero — ou deixe vazio para permanente.","adm-new-days");
     if(cars!=null&&cars<0)return fail("Os carros permitidos não podem ser negativos.","adm-new-cars");
     var body={
-      action:"create",email:email,full_name:name,
+      action:"create",email:email,full_name:name,whatsapp:whats,
       plan:document.getElementById("adm-new-plan").value,
       days:days,role:admin?document.getElementById("adm-new-role").value:"user",
       grant_access:admin?admSwitchOn("adm-new-grant"):false
@@ -14079,15 +14466,26 @@ if(btnAdmCreateUser)btnAdmCreateUser.addEventListener("click",openAdmCreateUser)
 function openAdmUserPlan(u){
   var name=u.full_name||u.email||"usuário";
   var slots=admSlotsOf(u);
+  /* pré-preenche com os valores atuais: salvar sem mexer não apaga
+     o prazo nem muda as vagas. Dias = o que falta até access_until;
+     permanente (sem access_until) abre vazio. */
+  var untilTime=u.access_until?accessUntilTime(u.access_until):NaN;
+  var daysLeft=isNaN(untilTime)?null:Math.ceil((untilTime-Date.now())/86400000);
+  var daysValue=daysLeft!=null&&daysLeft>0?String(daysLeft):"";
+  var daysHint=daysLeft==null
+    ?"Vazio = permanente, sem validade."
+    :(daysLeft>0
+      ?"Hoje faltam "+daysLeft+(daysLeft===1?" dia":" dias")+" (acesso até "+fmtDateBR(u.access_until)+"). Vazio = permanente."
+      :"O acesso venceu em "+fmtDateBR(u.access_until)+". Informe os dias para renovar — vazio = permanente.");
   openModal('<h2 id="modal-title">Editar plano</h2>'+
     '<p class="sub">Plano de <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'). Vale na hora, sem cobrança para a pessoa.</p>'+
     '<form id="form-adm-plan" novalidate>'+
     '<div class="field"><label class="f" for="adm-plan-plan">Plano</label><select id="adm-plan-plan">'+admPlanOptions(u.plan&&PLANS[String(u.plan).toLowerCase()]?String(u.plan).toLowerCase():"free")+'</select></div>'+
     '<div class="adm-form-grid">'+
-    '<div class="field"><label class="f" for="adm-plan-days">Dias de acesso (opcional)</label><input id="adm-plan-days" inputmode="numeric" placeholder="Ex.: 30" autocomplete="off">'+
-    '<p class="hint">Vazio = sem validade (permanente).</p></div>'+
+    '<div class="field"><label class="f" for="adm-plan-days">Dias de acesso (opcional)</label><input id="adm-plan-days" inputmode="numeric" value="'+daysValue+'" placeholder="Ex.: 30" autocomplete="off">'+
+    '<p class="hint">'+esc(daysHint)+'</p></div>'+
     '<div class="field"><label class="f" for="adm-plan-cars">Carros permitidos</label><input id="adm-plan-cars" inputmode="numeric" value="'+(slots==null?"":slots)+'" placeholder="Ex.: 3" autocomplete="off">'+
-    '<p class="hint">Quantas vagas de carros esta conta tem.</p></div>'+
+    '<p class="hint">Hoje esta conta tem '+(slots==null?"vagas ilimitadas":slots+(slots===1?" vaga":" vagas"))+'. Salvar sem mexer mantém como está.</p></div>'+
     '</div>'+
     '<p class="hint" id="adm-plan-hint"></p>'+
     '<button class="btn btn-brand btn-block" id="adm-plan-go" type="submit" style="padding:16px;margin-top:6px">Salvar plano</button>'+
@@ -14189,7 +14587,7 @@ function openAdminUser(id){
   var name=u.full_name||"Sem nome";
   var rows=
     '<div class="invoice-row"><span>E-mail</span><b>'+esc(u.email||"—")+'</b></div>'+
-    (u.whatsapp?'<div class="invoice-row"><span>WhatsApp</span><b>'+esc(u.whatsapp)+'</b></div>':"")+
+    '<div class="invoice-row"><span>WhatsApp</span><b>'+(validWhats(waDigits(u.whatsapp))?esc(maskWhats(u.whatsapp)):"— não informado")+' '+(u.whatsapp_verified===true?'<span class="wa-seal ok">✓ confirmado</span>':'<span class="wa-seal warn">não confirmado</span>')+'</b></div>'+
     '<div class="invoice-row"><span>Cargo</span><b>'+admRoleSeal(u)+'</b></div>'+
     '<div class="invoice-row"><span>Plano</span><b>'+esc(admPlanValidityText(u))+'</b></div>'+
     '<div class="invoice-row"><span>Carros</span><b>'+esc(admCarsText(u).replace("Carros: ",""))+'</b></div>'+
@@ -14209,6 +14607,7 @@ function openAdminUser(id){
     actions=
       '<button class="btn btn-brand" id="adm-user-plan" type="button">📋 Editar plano</button>'+
       '<button class="btn btn-ghost" id="adm-user-cars" type="button">🚗 Carros permitidos</button>'+
+      '<button class="btn btn-ghost" id="adm-user-whats" type="button">📱 Editar WhatsApp</button>'+
       (admMeIsAdmin()?'<button class="btn btn-ghost" id="adm-user-access" type="button">🎁 Acesso liberado '+(u.access_granted===true?"(ligado)":"(desligado)")+'</button>':"")+
       (admMeIsAdmin()?'<button class="btn btn-ghost" id="adm-user-role" type="button">🛡️ Cargo (usuário, moderador ou admin)</button>':"")+
       '<button class="btn btn-ghost" id="adm-user-message" type="button">✉️ Enviar mensagem</button>'+
@@ -14225,6 +14624,8 @@ function openAdminUser(id){
   if(planBtn)planBtn.addEventListener("click",function(){openAdmUserPlan(u)});
   var carsBtn=document.getElementById("adm-user-cars");
   if(carsBtn)carsBtn.addEventListener("click",function(){openAdmUserCars(u)});
+  var whatsBtn=document.getElementById("adm-user-whats");
+  if(whatsBtn)whatsBtn.addEventListener("click",function(){openAdmUserWhats(u)});
   var accessBtn=document.getElementById("adm-user-access");
   if(accessBtn)accessBtn.addEventListener("click",function(){openAdmUserAccess(u)});
   var roleBtn=document.getElementById("adm-user-role");
@@ -14237,6 +14638,35 @@ function openAdminUser(id){
   if(unbanBtn)unbanBtn.addEventListener("click",function(){openAdminUserUnban(u)});
   var delBtn=document.getElementById("adm-user-delete");
   if(delBtn)delBtn.addEventListener("click",function(){openAdminUserDelete(u)});
+}
+function openAdmUserWhats(u){
+  var name=u.full_name||u.email||"usuário";
+  openModal('<h2 id="modal-title">📱 Editar WhatsApp</h2>'+
+    '<p class="sub">WhatsApp de <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'): é para esse número que vão os alertas do veículo. Ao salvar, o número volta a <b>não confirmado</b> e a pessoa confirma com um código no próximo acesso.</p>'+
+    '<form id="form-adm-whats" novalidate>'+
+    '<div class="field"><label class="f" for="adm-whats-num">WhatsApp *</label><input id="adm-whats-num" type="tel" inputmode="tel" maxlength="20" value="'+esc(maskWhats(u.whatsapp))+'" placeholder="(11) 91234-5678" autocomplete="off"></div>'+
+    '<p class="hint" id="adm-whats-hint"></p>'+
+    '<button class="btn btn-brand btn-block" id="adm-whats-go" type="submit" style="padding:16px;margin-top:6px">Salvar WhatsApp</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-whats-back" type="button" style="padding:14px;margin-top:10px">Voltar</button></form>');
+  var input=document.getElementById("adm-whats-num");
+  input.addEventListener("input",function(){input.value=maskWhats(input.value)});
+  document.getElementById("adm-whats-back").addEventListener("click",function(){openAdminUser(u.id)});
+  document.getElementById("form-adm-whats").addEventListener("submit",function(e){
+    e.preventDefault();
+    var hint=document.getElementById("adm-whats-hint");
+    var whats=waDigits(input.value);
+    if(!validWhats(whats)){
+      hint.classList.add("error");
+      hint.textContent="Informe o WhatsApp com DDD: celular com 9 na frente — ex.: (11) 91234-5678. O número não pode ficar vazio.";
+      input.focus();
+      return;
+    }
+    var btn=document.getElementById("adm-whats-go");
+    btn.disabled=true;btn.textContent="Salvando…";
+    admUserAction({action:"set_whatsapp",user_id:u.id,whatsapp:whats},"Não conseguimos salvar o WhatsApp agora.").then(function(){
+      admUserActionDone(u.id,"WhatsApp de "+name+" atualizado: "+maskWhats(whats)+". A pessoa confirma o número com o código no próximo acesso.");
+    }).catch(function(err){admUserActionFail(err,hint,btn,"Salvar WhatsApp")});
+  });
 }
 function openAdminUserMessage(u){
   var name=u.full_name||u.email||"usuário";
@@ -14435,9 +14865,22 @@ function seedDemoVehicle(){
     {date:"09/12/2025",title:"Oficial não localizou o carro",desc:"O oficial foi ao endereço do mandado e não achou o veículo (demonstração).",plate:"ABC-1D23",kind:"mov",tone:""}
   ];
 }
+/* perfil fictício da demonstração: WhatsApp já confirmado, para a
+   etapa forçada não travar a demo (ela aparece no cadastro demo) */
+function seedDemoProfile(name,whats,verified){
+  if(BACKEND_READY)return;
+  state.profile={
+    full_name:name||"Andrew (demonstração)",
+    email:state.userEmail||"cliente@exemplo.com",
+    whatsapp:validWhats(waDigits(whats))?waDigits(whats):"11900000000",
+    whatsapp_verified:verified!==false,
+    role:"user"
+  };
+}
 function enterDemo(tab){
   seedDemoVehicle();
   state.logged=true;state.userName="Andrew (demonstração)";
+  seedDemoProfile(state.userName);
   try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
@@ -14458,6 +14901,7 @@ function restoreDemoSession(){
   if(!demo)return;
   seedDemoVehicle();
   state.logged=true;state.userName="Andrew (demonstração)";
+  seedDemoProfile(state.userName);
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
   document.getElementById("greeting").textContent="Olá, Andrew";
