@@ -606,6 +606,29 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .free-foot b{color:var(--ink)}
 @media(max-width:860px){.free-grid{grid-template-columns:1fr;max-width:560px}}
 @media(max-width:560px){.free-card{padding:26px 20px}.free-card h3{font-size:23px}.free-price{font-size:36px}}
+/* card do Radar igual à referência: azul-marinho, selo e botão amarelos */
+.free-card.radar{background:#0a2652;border-radius:34px;padding:36px 34px 32px;box-shadow:0 24px 48px -24px rgba(8,31,66,.55)}
+.free-card.radar .free-tag{background:#ffb800;color:#111827;font-size:14px;letter-spacing:.02em;padding:11px 20px}
+.radar-kicker{margin-top:30px;color:#8fb2e6;font-size:15px;font-weight:900;letter-spacing:.16em}
+.free-card.radar .radar-title{font-size:clamp(32px,8.5vw,44px);line-height:1.13;margin:14px 0 18px;letter-spacing:-.02em;color:#fff}
+.free-card.radar .radar-title span{color:#ffb800}
+.free-card.radar .radar-desc{color:#b9cdf2;font-size:17.5px;line-height:1.55;margin:0 0 26px}
+.free-card.radar .radar-desc b{color:#fff;font-weight:800}
+.radar-points{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:15px;font-size:16.5px;font-weight:600;line-height:1.45;color:#eaf1ff}
+.radar-points li{display:flex;gap:11px;align-items:flex-start}
+.radar-points li span{flex:none}
+.free-card.radar .radar-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px;font-size:clamp(54px,14vw,68px);margin:auto 0 12px;color:#fff}
+.free-card.radar .radar-price small{color:#ffb800;font-size:18px;font-weight:900}
+.free-card.radar .radar-card-note{background:none;border:0;padding:0;color:#a9c0e8;font-size:15.5px;line-height:1.55;margin:0 0 26px}
+.free-card.radar .btn{background:#ffb800;color:#111827;border-radius:18px;padding:20px;font-size:18.5px;font-weight:900;box-shadow:0 14px 30px -10px rgba(255,184,0,.55)}
+.free-card.radar .btn:hover{background:#ffc233}
+@media(max-width:560px){
+  .free-card.radar{border-radius:30px;padding:30px 24px 26px}
+  .radar-kicker{margin-top:26px;font-size:14px}
+  .free-card.radar .radar-desc{font-size:16.5px}
+  .radar-points{font-size:15.5px;margin-bottom:30px}
+  .free-card.radar .btn{font-size:17.5px;padding:18px 14px}
+}
 
 /* ============ LOGIN ============ */
 .login-shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
@@ -2856,11 +2879,17 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="free-grid">
         <article class="free-card radar">
           <span class="free-tag">📡 GRÁTIS NA SUA CONTA</span>
-          <h3>Radar de tag</h3>
-          <p>O localizador do banco pode colar uma <b>tag com ímã</b> escondida no seu carro para voltar depois com o oficial. O Radar varre o <b>Bluetooth do seu celular</b>, mostra a proximidade da tag e vibra conforme você chega perto — você acha e arranca, <b>sem pagar ninguém</b>.</p>
-          <div class="free-price">Grátis <small>· sem mensalidade</small></div>
-          <p class="free-note">Liberado assim que você cria a conta. Por enquanto, a varredura real funciona em celulares Android.</p>
-          <button class="btn btn-accent" data-nav="login" data-auth="cadastro" data-free-go="radar" type="button">Criar conta grátis e abrir o Radar</button>
+          <div class="radar-kicker">RADAR DE TAG</div>
+          <h3 class="radar-title">🚨 Seu carro pode estar sendo <span>rastreado agora.</span></h3>
+          <p class="radar-desc">Uma tag com ímã cabe <b>em qualquer canto do carro</b>, e você nunca vai ver. O Radar transforma <b>o seu celular num caçador de rastreadores</b>.</p>
+          <ul class="radar-points">
+            <li><span aria-hidden="true">🔍</span>Encontra tags desconhecidas por perto</li>
+            <li><span aria-hidden="true">📳</span>Vibra mais forte quanto mais perto você chega</li>
+            <li><span aria-hidden="true">🎯</span>Te guia até onde a tag está</li>
+          </ul>
+          <div class="free-price radar-price">Grátis <small>sem mensalidade</small></div>
+          <p class="free-note radar-card-note">Liberado na hora em que você cria a conta. Por enquanto, só em Android.</p>
+          <button class="btn btn-accent" data-nav="login" data-auth="cadastro" data-free-go="radar" type="button">📡 Escanear meu carro grátis</button>
         </article>
         <article class="free-card capivara">
           <span class="free-tag">🦫 SEM PLANO · PAGUE SÓ A CONSULTA</span>
@@ -4817,7 +4846,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0302";
+const APP_VERSION = "2026-12-19-0322";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
