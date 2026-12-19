@@ -5120,7 +5120,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-1731";
+const APP_VERSION = "2026-12-19-1736";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -18572,7 +18572,12 @@ restoreConsult();
   }
 })();
 
-/* CTA fixo da home no mobile: aparece fora do topo/CTA final e leva aos planos (assinatura) */
+/* CTA fixo da home no mobile: aparece fora do topo/CTA final e leva aos planos
+   (assinatura). Enquanto a simulação do celular ("vigia em ação") está na tela
+   e ainda não terminou, ele fica escondido para não cobrir as notificações:
+   só aparece depois que a simulação termina ou quando a pessoa rola para
+   baixo passando da seção do celular. Voltou para cima com a simulação
+   ainda rodando, ele esconde de novo. */
 (function(){
   var bar=document.getElementById("mobile-cta"),btn=document.getElementById("btn-mobile-cta");
   var form=document.querySelector(".hero"),input=document.getElementById("hero-cpf");
@@ -18581,18 +18586,34 @@ restoreConsult();
     var planos=document.getElementById("planos");
     if(planos)planos.scrollIntoView({behavior:"smooth"});
   });
+  var vigia=document.getElementById("vigia-em-acao-home");
+  var vigiaCta=vigia?vigia.querySelector(".vigia-cta"):null;
   if("IntersectionObserver" in window){
-    var visible={form:true,final:false};
-    function update(){bar.classList.toggle("show",!visible.form&&!visible.final)}
+    var visible={form:true,final:false,vigia:!!vigia};
+    /* a simulação marca o fim adicionando "show" no CTA final dela (e tira
+       no "ver de novo"/recomeço): é esse o sinal de "terminou" */
+    var vigiaDone=!!(vigiaCta&&vigiaCta.classList.contains("show"));
+    function update(){
+      var simBlocking=visible.vigia&&!vigiaDone;
+      bar.classList.toggle("show",!visible.form&&!visible.final&&!simBlocking);
+    }
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(e.target===form)visible.form=e.isIntersecting;
+        else if(e.target===vigia)visible.vigia=e.isIntersecting;
         else visible.final=e.isIntersecting;
       });update();
     },{threshold:.12});
     io.observe(form);
+    if(vigia)io.observe(vigia);
     var fin=document.querySelector(".final-cta");
     if(fin)io.observe(fin);
+    if(vigiaCta&&"MutationObserver" in window){
+      new MutationObserver(function(){
+        vigiaDone=vigiaCta.classList.contains("show");
+        update();
+      }).observe(vigiaCta,{attributes:true,attributeFilter:["class"]});
+    }
   }else{bar.classList.add("show")}
 })();
 
