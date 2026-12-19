@@ -5120,7 +5120,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0443";
+const APP_VERSION = "2026-12-19-1351";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11370,7 +11370,8 @@ function showAdminSkeleton(){
   document.getElementById("tab-adm").setAttribute("aria-busy","true");
   document.getElementById("adm-balances").innerHTML=skelNote("Carregando saldos e operação…")+
     admBalanceSkel("Vigilant","Varreduras nos tribunais cobertos")+
-    admBalanceSkel("getByte","Descoberta nacional e situação do veículo");
+    admBalanceSkel("getByte","Descoberta nacional e situação do veículo")+
+    admBalanceSkel("Recupera Big Tech","Renajud — restrição judicial do veículo");
   document.getElementById("adm-totals").innerHTML=
     ["Clientes","Assinaturas ativas","Veículos vigiados","Consultas · 30 dias"].map(function(lbl){
       return '<div class="stat" aria-hidden="true"><span class="lbl">'+esc(lbl)+'</span><div class="skel skel-stat"></div>'+skelLines([70])+'</div>';
@@ -14061,7 +14062,8 @@ if(window.matchMedia){var topLoginMq=window.matchMedia("(max-width:760px)");if(t
 var DEMO_ADMIN={
   balances:{
     vigilant:{credits:84,estDays:11,status:"baixo",source:"demonstração fictícia"},
-    getbyte:{balanceBrl:186.40,estDays:31,status:"ok",source:"demonstração fictícia"}
+    getbyte:{balanceBrl:186.40,estDays:31,status:"ok",source:"demonstração fictícia"},
+    recupera:{balanceBrl:38.50,estDays:26,status:"ok",source:"demonstração fictícia"}
   },
   totals:{users:128,subscriptionsActive:96,byPlan:{essencial:54,plus:31,frota:11},vehiclesMonitored:187,alertsPendingWhatsapp:3,alertsPendingEmail:1,consultations30d:214},
   alertsQueue:[
@@ -14711,7 +14713,7 @@ function admSourceLabel(provider,b){
   var src=String((b&&b.source)||"").toLowerCase();
   if(src.indexOf("demonstra")>=0)return "Demonstração · dados fictícios";
   var calculated=src.indexOf("ledger")>=0||src.indexOf("calcul")>=0||src.indexOf("registr")>=0||src.indexOf("manual")>=0;
-  if(provider==="getbyte"||calculated)return "Calculado pelas recargas e usos registrados";
+  if(provider==="getbyte"||provider==="recupera"||calculated)return "Calculado pelas recargas e usos registrados";
   if(src||b.status==="ok"||b.status==="baixo"||b.status==="critico")return "Saldo exato, direto da Vigilant";
   return "";
 }
@@ -14722,15 +14724,19 @@ function admBalanceCard(provider,title,sub,amountHtml,b){
   if(b.loading)warn="";
   else if(st==="critico")warn='<p class="adm-recharge st-critico">🚨 Recarregar agora: o crédito pode acabar e a vigilância parar.</p>';
   else if(st==="baixo")warn='<p class="adm-recharge st-baixo">⚠ Recarregar em breve: o saldo está baixo para o ritmo atual.</p>';
-  else if(st==="desconhecido"&&provider==="getbyte")warn='<p class="adm-recharge st-baixo">Primeira vez aqui: abra o painel da getByte, veja o saldo atual e registre esse valor em Registrar recarga. Daí em diante o saldo fica certo sozinho.</p>';
+  else if(st==="desconhecido"&&(provider==="getbyte"||provider==="recupera"))warn='<p class="adm-recharge st-baixo">Primeira vez aqui: abra o painel da '+(provider==="getbyte"?"getByte":"Recupera")+', veja o saldo atual e registre esse valor em Registrar recarga. Daí em diante o saldo fica certo sozinho.</p>';
   else if(st==="desconhecido")warn='<p class="adm-recharge st-baixo">⚠ Sem leitura do saldo: confira no provedor e registre a recarga aqui.</p>';
   var sourceLabel=admSourceLabel(provider,b);
+  /* regra ligada no back: saldo da Recupera abaixo de R$ 15 avisa
+     por e-mail e WhatsApp — a linha lembra disso no cartão */
+  var ruleNote=(provider==="recupera"&&!b.loading)?"🔔 Saldo abaixo de R$ 15: aviso automático por e-mail e WhatsApp.":"";
+  var infoLines=[sourceLabel,ruleNote].filter(Boolean).map(esc).join("<br>");
   return '<article class="adm-balance st-'+st+'">'+
     '<div class="adm-balance-top"><div><h3>'+esc(title)+'</h3><p class="adm-sub">'+esc(sub)+'</p></div>'+
     '<span class="adm-seal st-'+st+'">'+esc(b.loading?"● Carregando…":admStatusLabel(st))+'</span></div>'+
     '<p class="adm-amount">'+amountHtml+'</p>'+
     '<p class="adm-days">'+esc(b.loading?"Buscando o saldo…":admDaysText(b.estDays))+'</p>'+
-    (sourceLabel?'<p class="adm-source">'+esc(sourceLabel)+'</p>':'')+
+    (infoLines?'<p class="adm-source">'+infoLines+'</p>':'')+
     warn+
     '<button class="btn '+(st==="ok"?"btn-ghost":"btn-accent")+'" data-adm-recharge="'+provider+'" type="button"'+(b.loading?" disabled":"")+'>Registrar recarga</button>'+
     '</article>';
@@ -14807,8 +14813,8 @@ function updateAdmOverview(){
   var lb=document.getElementById("adm-tab-badge-negociacoes");
   if(lb){lb.hidden=!admCounts.leadsNew;lb.textContent=admCounts.leadsNew||""}
   var bal=(state.admin&&state.admin.balances)||{};
-  var vig=bal.vigilant||{},gb=bal.getbyte||{};
-  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0;
+  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{};
+  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0;
   var ab=document.getElementById("adm-tab-badge-apis");
   if(ab)ab.hidden=!needsRecharge;
   /* cartões de número da Visão geral */
@@ -14850,13 +14856,15 @@ function renderAdmin(data){
   adminCache.data=data;adminCache.at=Date.now();adminCache.skeleton=false;
   document.getElementById("tab-adm").removeAttribute("aria-busy");
   var bal=(data&&data.balances)||{};
-  var vig=bal.vigilant||{},gb=bal.getbyte||{};
+  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{};
   document.getElementById("adm-balances").innerHTML=
     admBalanceCard("vigilant","Vigilant","Varreduras nos tribunais cobertos",
       (vig.credits===null||vig.credits===undefined?"—":fmtNum(vig.credits))+' <small>créditos</small>',vig)+
     admBalanceCard("getbyte","getByte","Descoberta nacional e situação do veículo",
-      (gb.balanceBrl===null||gb.balanceBrl===undefined?"—":esc(fmtMoney(gb.balanceBrl))),gb);
-  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0;
+      (gb.balanceBrl===null||gb.balanceBrl===undefined?"—":esc(fmtMoney(gb.balanceBrl))),gb)+
+    admBalanceCard("recupera","Recupera Big Tech","Renajud — restrição judicial do veículo",
+      (rec.balanceBrl===null||rec.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(rec.balanceBrl))),rec);
+  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0;
   document.querySelectorAll("[data-adm-badge]").forEach(function(el){el.hidden=!needsRecharge});
   var t=(data&&data.totals)||{},bp=t.byPlan||{};
   document.getElementById("adm-totals").innerHTML=
@@ -14986,14 +14994,16 @@ function scheduleAdminPrefetch(){
 }
 function openRecharge(provider){
   var isVig=provider==="vigilant";
-  var gbBalance=state.admin&&state.admin.balances&&state.admin.balances.getbyte;
-  var gbFirstTime=!isVig&&(!gbBalance||["ok","baixo","critico"].indexOf(gbBalance.status)<0);
-  openModal('<h2 id="modal-title">Registrar recarga — '+(isVig?"Vigilant":"getByte")+'</h2>'+
-    '<p class="sub">'+(gbFirstTime?"Primeira vez aqui: informe o saldo atual que aparece no painel da getByte. Daí em diante o saldo fica certo sozinho.":"Comprou crédito? Registre aqui para o saldo e os dias de cobertura ficarem certos e nunca faltar.")+'</p>'+
+  var providerName=isVig?"Vigilant":(provider==="recupera"?"Recupera Big Tech":"getByte");
+  var panelName=isVig?"Vigilant":(provider==="recupera"?"Recupera":"getByte");
+  var provBalance=state.admin&&state.admin.balances&&state.admin.balances[provider];
+  var firstTime=!isVig&&(!provBalance||["ok","baixo","critico"].indexOf(provBalance.status)<0);
+  openModal('<h2 id="modal-title">Registrar recarga — '+providerName+'</h2>'+
+    '<p class="sub">'+(firstTime?"Primeira vez aqui: informe o saldo atual que aparece no painel da "+panelName+". Daí em diante o saldo fica certo sozinho.":"Comprou crédito? Registre aqui para o saldo e os dias de cobertura ficarem certos e nunca faltar.")+'</p>'+
     '<form id="form-recharge" novalidate>'+
     '<div class="field"><label class="f" for="rec-credits">Créditos comprados'+(isVig?"":" (se houver)")+'</label><input id="rec-credits" inputmode="numeric" placeholder="Ex.: 200" autocomplete="off"></div>'+
-    '<div class="field"><label class="f" for="rec-amount">'+(gbFirstTime?"Saldo atual no painel da getByte (R$)":"Valor pago (R$)"+(isVig?" (se quiser anotar)":""))+'</label><input id="rec-amount" inputmode="decimal" placeholder="Ex.: 20,00" autocomplete="off"></div>'+
-    '<p class="hint" id="rec-hint">'+(gbFirstTime?"Informe o saldo atual do painel da getByte no campo de valor (R$) acima.":"Preencha créditos, valor, ou os dois.")+'</p>'+
+    '<div class="field"><label class="f" for="rec-amount">'+(firstTime?"Saldo atual no painel da "+panelName+" (R$)":"Valor pago (R$)"+(isVig?" (se quiser anotar)":""))+'</label><input id="rec-amount" inputmode="decimal" placeholder="Ex.: 20,00" autocomplete="off"></div>'+
+    '<p class="hint" id="rec-hint">'+(firstTime?"Informe o saldo atual do painel da "+panelName+" no campo de valor (R$) acima.":"Preencha créditos, valor, ou os dois.")+'</p>'+
     '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Salvar recarga</button></form>');
   document.getElementById("form-recharge").addEventListener("submit",function(e){
     e.preventDefault();
@@ -15019,10 +15029,15 @@ function openRecharge(provider){
         v.estDays=Math.max(1,Math.round(v.credits/8));
         v.status=v.credits>=100?"ok":(v.credits>=30?"baixo":"critico");
       }else{
-        var g=data.balances.getbyte;
+        var g=data.balances[provider]||(data.balances[provider]={});
         g.balanceBrl=Math.round(((Number(g.balanceBrl)||0)+(amountBrl||0))*100)/100;
-        g.estDays=Math.max(1,Math.round(g.balanceBrl/6));
-        g.status=g.balanceBrl>=150?"ok":(g.balanceBrl>=50?"baixo":"critico");
+        if(provider==="recupera"){
+          g.estDays=Math.max(1,Math.round(g.balanceBrl/1.5));
+          g.status=g.balanceBrl>=15?"ok":(g.balanceBrl>=5?"baixo":"critico");
+        }else{
+          g.estDays=Math.max(1,Math.round(g.balanceBrl/6));
+          g.status=g.balanceBrl>=150?"ok":(g.balanceBrl>=50?"baixo":"critico");
+        }
       }
       renderAdmin(data);
       done("Recarga registrada (demonstração). Saldo atualizado.");
