@@ -4708,7 +4708,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0104";
+const APP_VERSION = "2026-12-19-0154";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9769,7 +9769,7 @@ function renderTransferBanners(){
     return '<div class="transfer-banner" role="alert" data-transfer-banner="'+esc(t.id)+'">'+
       '<span class="transfer-banner-seal">🔁 PASSAR PARA OUTRO DONO</span>'+
       "<h2>"+esc(quem)+" quer passar a vigilância do "+esc(carro)+" pra você</h2>"+
-      "<p>Se aceitar, o carro entra na sua carteira <b>com o histórico inteiro</b>, sem trava de 30 dias e sem custo novo de consulta. Você precisa de uma vaga livre no plano. "+esc(transferExpiryText(t))+"</p>"+
+      "<p>Se aceitar, o carro entra na sua carteira <b>com o histórico inteiro</b>, sem trava de 30 dias. Você precisa de uma vaga livre no plano. "+esc(transferExpiryText(t))+"</p>"+
       '<p class="transfer-banner-err" data-transfer-error role="alert" hidden></p>'+
       '<div class="transfer-banner-actions">'+
       '<button class="btn btn-accent" data-transfer-accept="'+esc(t.id)+'" type="button">Aceitar o carro</button>'+
@@ -9805,7 +9805,7 @@ function openTransfer(idx){
   openModal('<h2 id="modal-title">🔁 Passar para outro dono</h2>'+
     '<p class="sub">Você vai passar a vigilância do <b>'+esc(v.model)+" · "+esc(v.plate)+'</b> para outra pessoa que usa o Alerta Total — por exemplo, quem comprou o carro de você.</p>'+
     '<ul class="transfer-points">'+
-    "<li>✅ O carro passa <b>com o histórico inteiro</b>, sem custo novo de consulta.</li>"+
+    "<li>✅ O carro passa <b>com o histórico inteiro</b>.</li>"+
     "<li>✅ <b>Sem trava de 30 dias</b> — a trava só vale para remover sem passar.</li>"+
     "<li>⏳ Quem recebe precisa <b>aceitar em até 7 dias</b>. Até lá, o carro continua na sua carteira e você pode cancelar o pedido.</li>"+
     "</ul>"+
