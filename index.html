@@ -525,6 +525,13 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .vigia-cta .btn{width:100%;padding:18px 24px;font-size:17.5px;line-height:1.3}
 .vigia-cta .vigia-alt{display:inline-block;margin-top:16px;color:#fff;font-weight:900;font-size:15.5px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;min-height:42px}
 .vigia-note{text-align:center;color:#8fb2e6;font-size:13.5px;line-height:1.65;max-width:36rem;margin:30px auto 0}
+/* vigia em ação embutida na home, no lugar da linha do tempo das etapas */
+.section.vigia-home{background:linear-gradient(165deg,#051633 0%,#0a2652 55%,#0d3572 100%);color:#fff;padding:48px 0 54px;scroll-margin-top:70px}
+.vigia-home h2{text-align:center;font-size:clamp(30px,4.2vw,42px);line-height:1.12;margin:0 auto 22px;font-weight:900;max-width:40rem;color:#fff}
+.vigia-home h2 em{font-style:normal;color:var(--accent)}
+.vigia-home .vigia-cta{opacity:1;transform:none;pointer-events:auto;margin-top:26px}
+.vigia-home .vigia-note{margin-top:18px}
+@media(max-width:560px){.section.vigia-home{padding:40px 0 46px}}
 @media(max-width:560px){
   .vigia-page{padding:34px 0 54px}
   .vigia-phone{border-radius:38px;padding:9px}
@@ -604,25 +611,7 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .avulsa-warn .warn-link{display:block;margin-top:12px;color:var(--brand-ink);font-weight:900;text-decoration:none;line-height:1.45}
 .avulsa-warn .warn-link:hover{text-decoration:underline;text-underline-offset:3px}
 .hero-avulsa .hint{text-align:left;margin-top:12px}
-/* seção das etapas: azul-marinho do sistema, linha do tempo vertical com círculo amarelo */
-.risk-section{background:linear-gradient(165deg,#051633 0%,#0a2652 55%,#0d3572 100%);color:#fff;padding:48px 0}
-.risk-section .sec-head{max-width:46rem;margin-bottom:26px}
-.risk-section .sec-head h2{color:#fff;font-size:clamp(30px,4.2vw,42px);line-height:1.12;margin-bottom:10px}
-.risk-section .sec-head h2 .salmon{color:#ff9d8a}
-.risk-section .sec-head p{color:#c9dcfa;font-size:16.5px;line-height:1.55;max-width:40rem;margin:0 auto}
-.risk-section .sec-head p b{color:#fff}
-.risk-timeline{list-style:none;max-width:760px;margin:0 auto;padding:0;position:relative;display:grid;gap:12px}
-.risk-timeline::before{content:"";position:absolute;left:25px;top:30px;bottom:30px;width:3px;border-radius:999px;background:rgba(255,184,0,.45)}
-.risk-step{position:relative;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
-.risk-step .risk-emoji{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;background:#ffb800;display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:0 10px 22px -12px rgba(255,184,0,.75)}
-.risk-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px 20px}
-.risk-card .when{font-size:12.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#ffb800}
-.risk-card h3{margin:5px 0 4px;font-size:20px;line-height:1.25;color:#fff}
-.risk-card p{margin:0;color:#c9dcfa;font-size:15.5px;line-height:1.5}
-.risk-card p b{color:#fff}
-.risk-cta{max-width:760px;margin:22px auto 0;text-align:center}
-.risk-cta p{color:#dbe7fb;font-size:15.5px;line-height:1.55;margin:0 auto 14px;max-width:36rem}
-.risk-cta .btn{padding:15px 26px;font-size:16px}
+/* (a antiga linha do tempo das etapas saiu: no lugar dela entrou a vigia em ação) */
 .loss-box{max-width:760px;margin:20px auto 0;background:var(--card);color:var(--ink);border-radius:20px;padding:20px 22px}
 .loss-box h3{margin:0 0 4px;font-size:20px;line-height:1.25}
 .loss-box>p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
@@ -632,18 +621,8 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .loss-item span{color:var(--muted);font-size:13.5px;line-height:1.5}
 @media(max-width:860px){.loss-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){
-  .risk-section{padding:40px 0}
   .loss-grid{grid-template-columns:1fr 1fr}
   .loss-box{padding:18px 16px}
-  .risk-section .sec-head p{font-size:15.5px}
-  .risk-timeline{gap:10px}
-  .risk-timeline::before{left:21px;top:26px;bottom:26px}
-  .risk-step{grid-template-columns:44px 1fr;gap:12px}
-  .risk-step .risk-emoji{width:44px;height:44px;font-size:21px}
-  .risk-card{border-radius:18px;padding:14px 16px}
-  .risk-card h3{font-size:18.5px}
-  .risk-card p{font-size:14.5px}
-  .risk-cta .btn{width:100%}
 }
 .final-cta{background:linear-gradient(155deg,var(--brand) 0%,var(--brand2) 70%,#1a4d99 100%);color:#fff}
 .final-cta-in{text-align:center;padding:72px 20px 76px}
@@ -2930,7 +2909,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       </div>
       <p class="hero-closing">Não espere descobrir que seu carro está sendo procurado quando o oficial bater à sua porta. <b>Quem é avisado antes tem mais tempo para agir. Não deixe para descobrir tarde demais.</b></p>
       <div class="hero-vigia-wrap">
-        <button class="btn-vigia-demo" data-nav="vigia" type="button"><span class="play" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>Veja a vigia em ação</button>
+        <button class="btn-vigia-demo" data-scroll="vigia-em-acao-home" type="button"><span class="play" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>Veja a vigia em ação</button>
       </div>
 
       <div class="hero-monthly" id="mensal">
@@ -3147,23 +3126,15 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   })();
   </script>
 
-  <!-- 3 · O QUE ACONTECE SE NÃO ACOMPANHAR -->
-  <section class="section risk-section">
+  <!-- 3 · VIGIA EM AÇÃO: celular com os alertas chegando, direto na home -->
+  <section class="section vigia-home" id="vigia-em-acao-home">
     <div class="wrap">
-      <div class="sec-head sec-center">
-        <h2>É assim que você perde o carro <span class="salmon">sem perceber.</span></h2>
-        <p>Não é exagero. Enquanto você usa o carro, <b>a procura avança nas suas costas.</b> Quem sabe onde está, quita a tempo. <b>Quem não sabe, fica a pé.</b></p>
+      <h2>Veja nosso sistema de <em>vigia em ação</em></h2>
+      <div class="vigia-stage" id="vigia-stage-home"></div>
+      <div class="vigia-cta">
+        <button class="btn btn-accent" data-scroll="planos" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
       </div>
-      <ol class="risk-timeline">
-        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">🤫</span><article class="risk-card"><span class="when">1 · Silêncio total</span><h3>O banco entra com o processo</h3><p>Ninguém te avisa. Você roda tranquilo — e <b>na Justiça a busca já começou.</b></p></article></li>
-        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">⚖️</span><article class="risk-card"><span class="when">2 · O juiz autoriza</span><h3>Sai o mandado de apreensão</h3><p>Acabou o papel: o oficial já pode <b>levar seu carro onde encontrar.</b></p></article></li>
-        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">👀</span><article class="risk-card"><span class="when">3 · Ele aparece</span><h3>O oficial vai ao endereço</h3><p>Casa, trabalho, família. Achou, levou — <b>na frente de quem estiver lá.</b></p></article></li>
-        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">🚛</span><article class="risk-card"><span class="when">4 · Tarde demais</span><h3>Carro localizado, carro levado</h3><p>Guincho, pátio e <b>você a pé do dia para a noite.</b> Negociar? Tarde demais.</p></article></li>
-      </ol>
-      <div class="risk-cta">
-        <p>Não viva no escuro: veja a tag de cor do seu carro e receba o alerta no WhatsApp para quitar <b>antes de o oficial achar o carro.</b></p>
-        <button class="btn btn-accent" data-scroll="planos" type="button">Não vou esperar o guincho — vigiar meu carro agora</button>
-      </div>
+      <p class="vigia-note">Simulação com carro fictício (Onix, placa ABC1D23).</p>
     </div>
   </section>
 
@@ -3227,12 +3198,13 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <h1>É assim que o alerta chega. <em>Antes do guincho.</em></h1>
         <p>Um Onix fictício, placa <b>ABC1D23</b>, vigiado pelo Alerta Total. Assista: a cada avanço da procura, <b>o celular vibra e o aviso chega no WhatsApp</b> — assim que a movimentação é detectada na varredura.</p>
       </div>
+      <div class="vigia-stage" id="vigia-stage-page">
       <div class="vigia-tag-row"><span class="vigia-tag" id="vigia-tag" aria-live="polite">🛡️ Vigia ativa · Onix ABC1D23</span></div>
       <div class="vigia-phone" id="vigia-phone">
         <div class="vigia-screen">
           <div class="vigia-banner" id="vigia-banner" aria-hidden="true">
             <span class="b-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.6C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 11.6l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span style="flex:1;min-width:0"><b>Alerta Total <span class="b-when">agora</span></b><span id="vigia-banner-text"></span></span>
+            <span style="flex:1;min-width:0"><b>Alerta Total <span class="b-when">agora</span></b><span class="b-text" id="vigia-banner-text"></span></span>
           </div>
           <div class="vigia-status" aria-hidden="true">
             <span class="vigia-clock" id="vigia-clock">08:00</span>
@@ -3265,6 +3237,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="vigia-controls">
         <button class="btn-vigia-replay" id="vigia-replay" type="button">↻ Ver de novo</button>
       </div>
+      </div>
       <div class="vigia-cta" id="vigia-cta">
         <h2>Sem a vigia, você só saberia <em>no guincho.</em></h2>
         <p>Com a vigia, cada avanço da procura chega no seu WhatsApp assim que é detectado na varredura — e você negocia a quitação enquanto ainda dá tempo.</p>
@@ -3288,105 +3261,140 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
      banner:"🚨 Veículo localizado — o oficial encontrou o carro",
      html:'<h3>🚨 Veículo localizado</h3><p>O oficial <b>encontrou o carro</b>. Ele volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p><b>É agora ou nunca:</b> feche a quitação hoje.</p>'}
   ];
-  var chat=document.getElementById("vigia-chat");
-  var phone=document.getElementById("vigia-phone");
-  var tag=document.getElementById("vigia-tag");
-  var banner=document.getElementById("vigia-banner");
-  var bannerText=document.getElementById("vigia-banner-text");
-  var clock=document.getElementById("vigia-clock");
-  var status=document.getElementById("vigia-wa-status");
-  var cta=document.getElementById("vigia-cta");
-  var dots=document.querySelectorAll("#vigia-steps .vigia-step");
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var timers=[],runId=0,lastView=null,interacted=false;
+  var interacted=false;
   document.addEventListener("pointerdown",function(){interacted=true},{once:true});
-  function later(fn,ms,id){timers.push(setTimeout(function(){if(id===runId)fn()},ms))}
-  function stop(){runId++;timers.forEach(clearTimeout);timers=[]}
-  function scrollChat(){
-    chat.scrollTo({top:chat.scrollHeight,behavior:reduced?"auto":"smooth"});
-  }
-  function reset(){
-    stop();
-    chat.innerHTML='<div class="vigia-idle"><span class="shield" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#075e54" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#00a884" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Vigia ativa.</b><br>O Onix está sendo vigiado nos tribunais.<br>Quando a procura andar, o aviso chega aqui.</div>';
-    tag.className="vigia-tag";
-    tag.textContent="🛡️ Vigia ativa · Onix ABC1D23";
-    banner.classList.remove("show");
-    clock.textContent="08:00";
-    status.textContent="online";
-    cta.classList.remove("show");
-    dots.forEach(function(d){d.className="vigia-step"});
-    chat.scrollTop=0;
-  }
-  function arrive(i,id){
-    var st=steps[i];
-    var idle=chat.querySelector(".vigia-idle");
-    if(idle)idle.remove();
-    var typing=chat.querySelector(".wa-typing");
-    if(typing)typing.remove();
-    status.textContent="online";
-    clock.textContent=st.time;
-    var day=document.createElement("span");
-    day.className="wa-day";day.textContent=st.day;
-    chat.appendChild(day);
-    var msg=document.createElement("div");
-    msg.className="wa-msg pop"+st.msgCls;
-    msg.innerHTML=st.html+'<span class="time">'+st.time+'</span>';
-    chat.appendChild(msg);
-    scrollChat();
-    tag.className="vigia-tag pop "+st.cls;
-    tag.textContent=st.tag+" · Onix ABC1D23";
-    dots.forEach(function(d,j){
-      d.className="vigia-step"+(j<i?" done":j===i?" now":"");
-    });
-    bannerText.textContent=st.banner;
-    banner.classList.add("show");
-    later(function(){banner.classList.remove("show")},2400,id);
-    phone.classList.remove("buzz");
-    void phone.offsetWidth;
-    phone.classList.add("buzz");
-    try{if(interacted&&navigator.vibrate)navigator.vibrate(i===2?[70,50,70]:60)}catch(e){}
-    if(i===steps.length-1){
-      later(function(){
-        dots.forEach(function(d){d.className="vigia-step done"});
-        cta.classList.add("show");
-      },1400,id);
+  /* uma simulação por palco: a página "vigia em ação" e a embutida na home */
+  function initVigia(stage,cta){
+    if(!stage)return null;
+    var chat=stage.querySelector(".vigia-chat");
+    var phone=stage.querySelector(".vigia-phone");
+    var tag=stage.querySelector(".vigia-tag");
+    var banner=stage.querySelector(".vigia-banner");
+    var bannerText=stage.querySelector(".b-text");
+    var clock=stage.querySelector(".vigia-clock");
+    var status=stage.querySelector(".wa-status");
+    var dots=stage.querySelectorAll(".vigia-step");
+    var timers=[],runId=0,playing=false;
+    function later(fn,ms,id){timers.push(setTimeout(function(){if(id===runId)fn()},ms))}
+    function stop(){runId++;timers.forEach(clearTimeout);timers=[];playing=false}
+    function scrollChat(){
+      chat.scrollTo({top:chat.scrollHeight,behavior:reduced?"auto":"smooth"});
     }
-  }
-  function play(){
-    reset();
-    var id=runId;
-    if(reduced){
-      steps.forEach(function(_,i){arrive(i,id)});
+    function reset(){
+      stop();
+      chat.innerHTML='<div class="vigia-idle"><span class="shield" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#075e54" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#00a884" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Vigia ativa.</b><br>O Onix está sendo vigiado nos tribunais.<br>Quando a procura andar, o aviso chega aqui.</div>';
+      tag.className="vigia-tag";
+      tag.textContent="🛡️ Vigia ativa · Onix ABC1D23";
       banner.classList.remove("show");
-      dots.forEach(function(d){d.className="vigia-step done"});
-      cta.classList.add("show");
-      return;
+      clock.textContent="08:00";
+      status.textContent="online";
+      if(cta)cta.classList.remove("show");
+      dots.forEach(function(d){d.className="vigia-step"});
+      chat.scrollTop=0;
     }
-    var at=900;
-    steps.forEach(function(st,i){
-      later(function(){
-        status.textContent="digitando…";
-        var idle=chat.querySelector(".vigia-idle");
-        if(idle)idle.remove();
-        var t=document.createElement("div");
-        t.className="wa-typing";t.setAttribute("aria-hidden","true");
-        t.innerHTML="<i></i><i></i><i></i>";
-        chat.appendChild(t);
-        scrollChat();
-      },at,id);
-      at+=950;
-      later(function(){arrive(i,id)},at,id);
-      at+=2650;
-    });
+    function arrive(i,id){
+      var st=steps[i];
+      var idle=chat.querySelector(".vigia-idle");
+      if(idle)idle.remove();
+      var typing=chat.querySelector(".wa-typing");
+      if(typing)typing.remove();
+      status.textContent="online";
+      clock.textContent=st.time;
+      var day=document.createElement("span");
+      day.className="wa-day";day.textContent=st.day;
+      chat.appendChild(day);
+      var msg=document.createElement("div");
+      msg.className="wa-msg pop"+st.msgCls;
+      msg.innerHTML=st.html+'<span class="time">'+st.time+'</span>';
+      chat.appendChild(msg);
+      scrollChat();
+      tag.className="vigia-tag pop "+st.cls;
+      tag.textContent=st.tag+" · Onix ABC1D23";
+      dots.forEach(function(d,j){
+        d.className="vigia-step"+(j<i?" done":j===i?" now":"");
+      });
+      bannerText.textContent=st.banner;
+      banner.classList.add("show");
+      later(function(){banner.classList.remove("show")},2400,id);
+      phone.classList.remove("buzz");
+      void phone.offsetWidth;
+      phone.classList.add("buzz");
+      try{if(interacted&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(i===2?[70,50,70]:60)}catch(e){}
+      if(i===steps.length-1){
+        later(function(){
+          dots.forEach(function(d){d.className="vigia-step done"});
+          if(cta)cta.classList.add("show");
+          playing=false;
+        },1400,id);
+      }
+    }
+    function play(){
+      reset();
+      playing=true;
+      var id=runId;
+      if(reduced){
+        steps.forEach(function(_,i){arrive(i,id)});
+        banner.classList.remove("show");
+        dots.forEach(function(d){d.className="vigia-step done"});
+        if(cta)cta.classList.add("show");
+        playing=false;
+        return;
+      }
+      var at=900;
+      steps.forEach(function(st,i){
+        later(function(){
+          status.textContent="digitando…";
+          var idle=chat.querySelector(".vigia-idle");
+          if(idle)idle.remove();
+          var t=document.createElement("div");
+          t.className="wa-typing";t.setAttribute("aria-hidden","true");
+          t.innerHTML="<i></i><i></i><i></i>";
+          chat.appendChild(t);
+          scrollChat();
+        },at,id);
+        at+=950;
+        later(function(){arrive(i,id)},at,id);
+        at+=2650;
+      });
+    }
+    var replay=stage.querySelector(".btn-vigia-replay");
+    if(replay)replay.addEventListener("click",play);
+    reset();
+    return {play:play,stop:stop,isPlaying:function(){return playing}};
   }
-  document.getElementById("vigia-replay").addEventListener("click",play);
+  /* palco da home: clone do palco da página, sem ids duplicados */
+  var pageStage=document.getElementById("vigia-stage-page");
+  var homeStage=document.getElementById("vigia-stage-home");
+  if(pageStage&&homeStage){
+    var clone=pageStage.cloneNode(true);
+    clone.id="vigia-stage-home";
+    clone.querySelectorAll("[id]").forEach(function(el){el.removeAttribute("id")});
+    homeStage.replaceWith(clone);
+    homeStage=clone;
+  }
+  var pageSim=initVigia(pageStage,document.getElementById("vigia-cta"));
+  var homeSim=initVigia(homeStage,document.querySelector(".vigia-home .vigia-cta"));
+  var lastView=null;
   document.addEventListener("alerta:screen",function(e){
     var view=e.detail&&e.detail.view;
-    if(view==="vigia"&&lastView!=="vigia")play();
-    if(view!=="vigia")stop();
+    if(pageSim){
+      if(view==="vigia"&&lastView!=="vigia")pageSim.play();
+      if(view!=="vigia")pageSim.stop();
+    }
+    if(homeSim&&view!=="landing")homeSim.stop();
     lastView=view;
   });
-  reset();
+  /* na home, a simulação roda sozinha quando a seção entra na tela */
+  var homeSection=document.getElementById("vigia-em-acao-home");
+  if(homeSim&&homeSection&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.intersectionRatio>=0.3){if(!homeSim.isPlaying())homeSim.play()}
+        else if(!en.isIntersecting)homeSim.stop();
+      });
+    },{threshold:[0,0.3]}).observe(homeSection);
+  }
 })();
 </script>
 
@@ -5118,7 +5126,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0356";
+const APP_VERSION = "2026-12-19-0401";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
