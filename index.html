@@ -3243,13 +3243,13 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   var steps=[
     {day:"HOJE",time:"09:41",tag:"🟡 Processo aberto",cls:"lv1",msgCls:"",
      banner:"🟡 Processo aberto — o banco entrou com a busca e apreensão do seu Onix",
-     html:'<h3>🟡 Processo aberto</h3><p>O banco entrou com a <b>busca e apreensão</b> do seu Onix.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>Ninguém ia te avisar. <b>A gente avisou.</b> A vigia segue de olho em cada movimentação.</p>'},
+     html:'<h3>🟡 Processo aberto</h3><p>O banco entrou com a busca e apreensão do seu Carro.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>🛡️ A VIGIA segue de olho em cada movimentação.<br>👀 Aqui você não é pego de surpresa: a cada passo do processo de busca apreensão.</p>'},
     {day:"12 DIAS DEPOIS",time:"11:07",tag:"🔴 Mandado expedido",cls:"lv2",msgCls:"",
      banner:"🔴 Mandado expedido — o oficial já pode ir ao endereço do mandado",
-     html:'<h3>🔴 Mandado expedido</h3><p>O juiz autorizou. O oficial pode ir ao <b>endereço do mandado</b> a qualquer momento.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>É a hora de negociar a quitação — <b>antes</b> de ele achar o carro.</p>'},
+     html:'<h3>🔴 Mandado expedido</h3><p>O juiz autorizou e o oficial já pode ir ao endereço do mandado a qualquer momento.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>🛡️ A VIGIA segue de olho em cada movimentação.<br>👀 Aqui você não é pego de surpresa: ainda dá tempo de negociar antes de ele achar o carro.</p>'},
     {day:"20 DIAS DEPOIS",time:"16:58",tag:"🚨 Veículo localizado",cls:"lv3",msgCls:" urgent",
      banner:"🚨 Veículo localizado — o oficial encontrou o carro",
-     html:'<h3>🚨 Veículo localizado</h3><p>O oficial <b>encontrou o carro</b>. Ele volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p><b>É agora ou nunca:</b> feche a quitação hoje.</p>'}
+     html:'<h3>🚨 Veículo localizado</h3><p>O oficial encontrou o carro e volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>🛡️ A VIGIA segue de olho em cada movimentação.<br>👀 Aqui você não é pego de surpresa: é agora ou nunca para fechar a quitação hoje.</p>'}
   ];
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var interacted=false;
@@ -5116,7 +5116,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0412";
+const APP_VERSION = "2026-12-19-0425";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
