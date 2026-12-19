@@ -844,6 +844,32 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .admin-msg.dismissing{opacity:0;transform:translateX(16px);transition:opacity .22s ease,transform .22s ease}
 @media(prefers-reduced-motion:reduce){.admin-msg.dismissing{transition:none}}
 @media(max-width:560px){.admin-msg{padding:20px 18px}.admin-msg h2{margin-right:36px}}
+/* Passar para outro dono: banner do pedido recebido no topo do Painel,
+   selo/caixa do pedido enviado no carro, código do usuário em Sua conta
+   e aviso destacado no cadastro de placa já vigiada */
+.transfer-banner{background:linear-gradient(155deg,var(--brand) 0%,var(--brand2) 70%,#1a4d99 100%);color:#fff;border-radius:24px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.transfer-banner-seal{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:12.5px;letter-spacing:.03em;padding:7px 14px;border-radius:999px}
+.transfer-banner h2{font-size:clamp(21px,3vw,26px);line-height:1.25;margin:14px 0 8px;font-weight:900;overflow-wrap:anywhere}
+.transfer-banner p{margin:0;color:#dbe7fb;font-size:15.5px;line-height:1.6;max-width:42rem}
+.transfer-banner .transfer-banner-err{background:#fff;color:#b42318;font-weight:800;border-radius:14px;padding:13px 15px;margin-top:14px;font-size:15px}
+.transfer-banner-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+.transfer-banner-actions .btn{padding:14px 22px}
+.transfer-banner-actions .btn[disabled]{opacity:.65;cursor:wait}
+@media(max-width:560px){.transfer-banner{padding:20px 18px}.transfer-banner-actions .btn{flex:1 1 100%}}
+.transfer-seal{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:900;line-height:1.3;background:var(--blue-bg);color:var(--brand-ink);border:1.5px solid var(--line2)}
+.transfer-pending-box{margin-top:16px;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:17px;padding:16px 17px}
+.transfer-pending-box b{font-size:16px;color:var(--brand-ink)}
+.transfer-pending-box p{margin:5px 0 12px;color:var(--ink2);font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+.transfer-points{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px;font-size:15px;font-weight:700;line-height:1.5}
+.user-code{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.user-code-txt{flex:1;min-width:min(100%,220px)}
+.user-code-lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.user-code-value{display:block;font-size:26px;font-weight:700;letter-spacing:.06em;color:var(--brand-ink);line-height:1.25;margin:2px 0}
+.user-code-sub{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.transfer-hint-box{background:var(--blue-bg);border:2px solid var(--line2);border-radius:16px;padding:16px 18px;margin:0 0 16px;color:var(--ink2);font-size:15.5px;line-height:1.6}
+.transfer-hint-box b{color:var(--brand-ink)}
+.transfer-hint-box p{margin:6px 0 0;overflow-wrap:anywhere}
+.transfer-hint-box .transfer-hint-sub{font-size:14.5px;color:var(--muted)}
 .chip-plate{background:var(--brand);color:#fff;border:2px solid var(--brand);font-size:13.5px;padding:6px 13px}
 .chip-plate .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14.5px;letter-spacing:.08em}
 .plate-filter-wrap{margin:0 0 12px}
@@ -2418,6 +2444,19 @@ img,svg{max-width:100%}
 .sup-ai-action .sup-action{min-height:52px;padding:14px 18px;font-size:15.5px;text-align:center}
 .sup-action.whats{background:#0e7c3e;color:#fff;box-shadow:0 10px 20px -12px rgba(14,124,62,.8)}
 .sup-action:active{transform:translateY(1px)}
+/* card de confirmação da passagem montado pela Maria: ela nunca
+   executa sozinha — só o toque do cliente em Confirmar passagem
+   chama o vehicle-transfer */
+.sup-transfer{margin-left:38px;background:var(--card);border:2px solid var(--line2);border-radius:18px;padding:16px;animation:supMsg .3s ease;box-shadow:0 10px 24px -16px rgba(11,42,91,.5)}
+.sup-transfer-seal{display:inline-block;background:var(--blue-bg);color:var(--brand-ink);font-weight:900;font-size:11.5px;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+.sup-transfer h3{margin:11px 0 6px;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.sup-transfer p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.sup-transfer .sup-transfer-err{color:var(--bad);font-weight:800;margin-top:11px}
+.sup-transfer-actions{display:grid;gap:9px;margin-top:14px}
+.sup-transfer .sup-action{min-height:52px;padding:14px 18px;font-size:15.5px}
+.sup-transfer .sup-action[disabled]{opacity:.65;cursor:wait}
+.sup-transfer-done{margin-left:38px;background:var(--ok-bg);border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;font-size:15px;line-height:1.55;color:var(--ink2);animation:supMsg .3s ease;overflow-wrap:anywhere}
+.sup-transfer-done b{color:var(--ok-ink)}
 .sup-resolve{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-left:38px;animation:supMsg .3s ease}
 .sup-resolve .sr-lbl{width:100%;font-size:13.5px;font-weight:800;color:var(--muted)}
 .sup-resolve .sup-chip{padding:9px 15px;min-height:42px;font-size:14px}
@@ -2435,7 +2474,7 @@ img,svg{max-width:100%}
   .support-panel{right:10px;left:10px;width:auto;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:min(620px,calc(100dvh - 196px))}
 }
 @media(prefers-reduced-motion:reduce){
-  .support-fab.appear,.support-panel,.sup-row,.sup-chips,.sup-suggestions,.sup-actions,.sup-resolve,.sup-typing i,.sup-caret{animation:none}
+  .support-fab.appear,.support-panel,.sup-row,.sup-chips,.sup-suggestions,.sup-actions,.sup-resolve,.sup-transfer,.sup-transfer-done,.sup-typing i,.sup-caret{animation:none}
   .support-messages{scroll-behavior:auto}
   .support-fab{transition:none}
 }
@@ -3113,6 +3152,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
+        <div id="painel-transfers"></div>
+
         <div id="painel-admin-msg"></div>
 
         <button class="adm-entry-card" data-tab="adm" data-admin-only data-adm-card type="button" hidden>
@@ -3230,6 +3271,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               </div>
               <p class="owner-warning" id="veh-owner-warning" role="status" aria-live="polite" hidden></p>
             </div>
+            <div class="transfer-hint-box" id="veh-transfer-hint" role="alert" hidden></div>
             <p class="hint" id="veh-hint">Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, a tag do Renajud acende no carro automaticamente.</p>
             <div class="verify-wait" id="veh-verify-wait" role="status" aria-live="polite" hidden></div>
             <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:16px">
@@ -3325,6 +3367,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="config-account">
               <span class="config-avatar" id="config-avatar">C</span>
               <span class="config-account-txt"><b id="config-name">Cliente</b><span id="config-email"></span></span>
+            </div>
+            <div class="user-code" id="user-code-box" hidden>
+              <span class="user-code-txt">
+                <span class="user-code-lbl">Seu código de usuário</span>
+                <b class="user-code-value mono" id="user-code-value">AT-0000</b>
+                <span class="user-code-sub">Passe este código para receber um carro de outro dono.</span>
+              </span>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-user-code" type="button">Copiar código</button>
             </div>
           </div>
 
@@ -4658,7 +4708,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0042";
+const APP_VERSION = "2026-12-19-0104";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -4776,6 +4826,10 @@ var state={
   reportMeta:null,
   admin:null,
   adminLoading:false,
+  transfersPendentes:[],
+  transfersEnviadas:[],
+  transfersLoadedAt:0,
+  demoTransfersSeeded:false,
   vehicles:[]
 };
 /* Memória curta de carregamento (só nesta aba, nada guardado no aparelho):
@@ -5374,11 +5428,17 @@ function supClearSuggestions(){
 function supClearAIAction(){
   document.querySelectorAll(".sup-ai-action").forEach(function(el){el.remove()});
 }
+/* card de passagem ainda não confirmado some numa pergunta nova:
+   confirmação velha não fica esperando toque fora de contexto */
+function supClearTransferCard(){
+  document.querySelectorAll(".sup-transfer[data-sup-transfer-pending]").forEach(function(el){el.remove()});
+}
 function supUser(text,record){
   /* pergunta nova na tela: as sugestões e o botão de ação da
      resposta anterior somem */
   supClearSuggestions();
   supClearAIAction();
+  supClearTransferCard();
   var row=supEl('<div class="sup-row user"><div class="sup-bubble"></div></div>');
   row.querySelector(".sup-bubble").textContent=text;
   document.getElementById("support-messages").appendChild(row);
@@ -5461,6 +5521,101 @@ function supAIAction(acao){
   box.appendChild(b);
   document.getElementById("support-messages").appendChild(box);
   supScroll();
+}
+
+/* Passagem pelo chat: quando o cliente pede para passar o carro e
+   informa o destino, a support-ai devolve transferencia:
+   {vehicle_id, placa, carro, destino}. A Maria NUNCA executa
+   sozinha: aqui entra só o card de confirmação abaixo da resposta
+   dela, e o vehicle-transfer só é chamado no toque do cliente em
+   "Confirmar passagem". Trava na tela: só carro da carteira do
+   próprio usuário logado vira card (o servidor valida de novo). */
+var supTransferSeq=0;
+var supPendingTransfers={};
+function supTransferCard(tr){
+  if(!tr||typeof tr!=="object")return false;
+  var vehicleId=tr.vehicle_id, destino=String(tr.destino||"").trim();
+  if(vehicleId===null||vehicleId===undefined||vehicleId===""||!destino)return false;
+  var own=(state.vehicles||[]).filter(function(v){
+    return String(v.id)===String(vehicleId)||
+      (!!tr.placa&&plateKey(v.plate)===plateKey(tr.placa));
+  })[0]||null;
+  if(BACKEND_READY&&profileLoaded&&state.logged&&!own)return false;
+  var carro=String(tr.carro||(own&&own.model)||"carro").trim();
+  var placa=String(tr.placa||(own&&own.plate)||"").trim();
+  supClearTransferCard();
+  if(own&&sentTransferFor(own)){
+    var already=supEl('<div class="sup-transfer-done">🔁 Já existe um <b>pedido de passagem pendente</b> para o '+
+      esc(carro)+(placa?" "+esc(placa):"")+". É só aguardar a pessoa aceitar — ou cancelar o pedido na Carteira.</div>");
+    document.getElementById("support-messages").appendChild(already);
+    supScroll();
+    return true;
+  }
+  var key="t"+(++supTransferSeq);
+  supPendingTransfers[key]={vehicle_id:vehicleId,destino:destino,carro:carro,placa:placa,vehicle:own};
+  var box=supEl('<div class="sup-transfer" data-sup-transfer-pending="'+key+'" role="group" aria-label="Confirmar passagem do carro">'+
+    '<span class="sup-transfer-seal">🔁 PASSAR PARA OUTRO DONO</span>'+
+    "<h3>Passar o "+esc(carro)+(placa?" "+esc(placa):"")+" para "+esc(destino)+"?</h3>"+
+    "<p>O carro passa com o histórico inteiro, sem trava de 30 dias. Quem recebe precisa aceitar em até 7 dias — até lá, ele continua na sua carteira.</p>"+
+    '<p class="sup-transfer-err" data-sup-transfer-error role="alert" hidden></p>'+
+    '<div class="sup-transfer-actions">'+
+    '<button class="sup-action" data-sup-transfer-confirm="'+key+'" type="button">Confirmar passagem</button>'+
+    '<button class="sup-chip ghost" data-sup-transfer-cancel="'+key+'" type="button">Agora não</button>'+
+    "</div></div>");
+  document.getElementById("support-messages").appendChild(box);
+  supScroll();
+  return true;
+}
+function supTransferConfirm(key,btn){
+  var pending=supPendingTransfers[key];
+  var card=btn?btn.closest(".sup-transfer"):null;
+  if(!pending||!card||btn.disabled)return;
+  var errBox=card.querySelector("[data-sup-transfer-error]");
+  var cancelBtn=card.querySelector("[data-sup-transfer-cancel]");
+  if(errBox)errBox.hidden=true;
+  btn.disabled=true;btn.textContent="Enviando pedido…";
+  if(cancelBtn)cancelBtn.disabled=true;
+  createTransferRequest(pending.vehicle_id,pending.destino,pending.vehicle).then(function(res){
+    delete supPendingTransfers[key];
+    var done=supEl('<div class="sup-transfer-done">✅ <b>Pedido enviado para '+esc(res.para)+'</b>. '+
+      "A pessoa aceita com um toque no Painel dela, em até 7 dias. Até lá, o carro continua na sua carteira — dá para cancelar o pedido na Carteira quando quiser.</div>");
+    card.replaceWith(done);
+    supRemember("maria","Pedido enviado para "+res.para+".");
+    supScroll();
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Confirmar passagem";
+    if(cancelBtn)cancelBtn.disabled=false;
+    var msg=transferServerMsg(err,"Não deu para enviar o pedido agora. Confira o destino e tente de novo.");
+    if(errBox){errBox.hidden=false;errBox.textContent=msg}
+    supScroll();
+  });
+}
+function supTransferCancel(key,btn){
+  var card=btn?btn.closest(".sup-transfer"):null;
+  delete supPendingTransfers[key];
+  if(!card)return;
+  var done=supEl('<div class="sup-transfer-done">Tudo bem — <b>não passei nada</b>. O carro continua na sua carteira, do jeito que está. 🙂</div>');
+  card.replaceWith(done);
+  supScroll();
+}
+/* Demonstração sem back: a Maria local reconhece o pedido de
+   passagem com destino (código AT-XXXX, e-mail ou WhatsApp) e
+   monta o mesmo card de confirmação, com o carro da carteira
+   fictícia. Com back, quem monta é a support-ai. */
+function supDemoTransferIntent(text){
+  if(BACKEND_READY)return null;
+  var t=supNormalize(text);
+  if(!/(passar|passa|transferir|transfere|outro dono)/.test(t))return null;
+  var code=/AT-?(\d{4})/i.exec(text);
+  var email=/[^\s@]+@[^\s@]+\.[^\s@]+/.exec(text);
+  var phone=text.replace(/\D/g,"");
+  var destino=code?("AT-"+code[1]):(email?email[0]:(phone.length>=10?phone:""));
+  var plateMatch=/[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}/.exec(text);
+  var own=null;
+  if(plateMatch)own=(state.vehicles||[]).filter(function(v){return plateKey(v.plate)===plateKey(plateMatch[0])})[0]||null;
+  if(!own)own=(state.vehicles||[]).filter(function(v){return !watchPausedOf(v)})[0]||(state.vehicles||[])[0]||null;
+  if(!own)return null;
+  return {vehicle:own,destino:destino};
 }
 function supChips(){
   var box=supEl('<div class="sup-chips">'+SUPPORT_ORDER.map(function(k){
@@ -5672,6 +5827,10 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeSupport(true);
 });
 document.getElementById("support-messages").addEventListener("click",function(e){
+  var tconf=e.target.closest("[data-sup-transfer-confirm]");
+  if(tconf){supTransferConfirm(tconf.dataset.supTransferConfirm,tconf);return}
+  var tcan=e.target.closest("[data-sup-transfer-cancel]");
+  if(tcan){supTransferCancel(tcan.dataset.supTransferCancel,tcan);return}
   var s=e.target.closest("[data-sup-suggest]");
   if(s){supSendQuestion(s.dataset.supSuggest);return}
   var f=e.target.closest("[data-sup-flow]");
@@ -5714,6 +5873,17 @@ document.getElementById("support-messages").addEventListener("click",function(e)
    todos os chips iniciais e as sugestões da Maria, para a pessoa
    nunca ficar sem resposta numa opção que ela mesma ofereceu. */
 function supKeywordAnswer(text){
+  var demoTransfer=supDemoTransferIntent(text);
+  if(demoTransfer){
+    supUnknownStreak=0;
+    if(!demoTransfer.destino){
+      supBot("Consigo sim! 🔁 Para passar o <b>"+esc(demoTransfer.vehicle.model)+" · "+esc(demoTransfer.vehicle.plate)+"</b> para outro dono, me passa o destino: o <b>código de usuário</b> da pessoa (ex.: AT-4821, fica em Sua conta dela), o e-mail ou o WhatsApp da conta dela. 👇");
+      return;
+    }
+    supBot("Perfeito! 🔁 Montei o pedido aqui embaixo — confere se está tudo certo e toca em <b>Confirmar passagem</b> que eu envio. Eu nunca passo sem o seu toque, tá? 🙂");
+    supTransferCard({vehicle_id:demoTransfer.vehicle.id,placa:demoTransfer.vehicle.plate,carro:demoTransfer.vehicle.model,destino:demoTransfer.destino});
+    return;
+  }
   var flow=supMatchFlow(text);
   /* resposta que resolve zera o contador; saudação/despedida não
      resolvem pergunta nenhuma, então não zeram */
@@ -5791,16 +5961,19 @@ function supAskAI(text,historico){
       });
       return;
     }
-    if(data.encontrou&&data.resposta){
+    if((data.encontrou&&data.resposta)||data.transferencia){
       settle(function(){
         supUnknownStreak=0;
-        supTypewrite(data.resposta,function(){
+        supTypewrite(data.resposta||"Perfeito! 🔁 Montei o pedido aqui embaixo — confere e toca em **Confirmar passagem** que eu envio.",function(){
           done();
+          /* card de confirmação da passagem logo abaixo da
+             resposta: a Maria nunca executa sem o toque */
+          var transferShown=supTransferCard(data.transferencia);
           /* botão de ação (se a Maria mandou um) logo abaixo do
              texto, antes dos chips de sugestão e do "resolveu?" */
           supAIAction(data.acao);
           supSuggestions(data.sugestoes);
-          supResolve();
+          if(!transferShown)supResolve();
         });
       });
       return;
@@ -8835,14 +9008,25 @@ function renderExcessBanner(){
   if(box)box.innerHTML=excessBannerHTML();
 }
 function vehicleCard(v,idx,compact){
-  var chip=watchPausedOf(v)?pausedSealHTML():(v.paused?'<span class="chip chip-grey">Monitoramento pausado</span>':"");
+  var sentTransfer=sentTransferFor(v);
+  var chip=(watchPausedOf(v)?pausedSealHTML():(v.paused?'<span class="chip chip-grey">Monitoramento pausado</span>':""))+
+    (sentTransfer?transferSealHTML():"");
   var pausedBox=watchPausedOf(v)
     ?'<div class="paused-box"><b>⏸ Vigia pausada</b><p>Acima do limite do plano — escolha na Carteira quais continuam. Enquanto estiver pausado, não há varredura nem alerta novo deste carro; a situação abaixo é a última conhecida.</p>'+
       '<button class="btn btn-brand btn-sm" data-excess-open type="button">Escolher quais continuam</button></div>'
     :"";
+  /* pedido de passagem enviado: caixa com o destino e o cancelar;
+     sem pedido, o botão de passar fica nas ações do carro */
+  var transferBox=(!compact&&sentTransfer)
+    ?'<div class="transfer-pending-box"><b>🔁 Pedido de passagem pendente</b>'+
+      '<p>Você pediu para passar este carro para <b>'+esc(sentTransfer.outro||"outro usuário")+'</b>. '+
+      'O carro continua na sua carteira até a pessoa aceitar. '+esc(transferExpiryText(sentTransfer))+'</p>'+
+      '<button class="btn btn-ghost btn-sm" data-transfer-cancel="'+esc(sentTransfer.id)+'" type="button">Cancelar o pedido</button></div>'
+    :"";
   var actions=compact
     ?'<div class="vehicle-actions"><button class="btn btn-ghost btn-sm" data-tab="alertas" type="button">Ver histórico</button></div>'
     :'<div class="vehicle-actions"><button class="btn btn-brand btn-sm" data-tab="alertas" type="button">Ver histórico e alertas</button>'+
+      (sentTransfer?"":'<button class="btn btn-ghost btn-sm" data-transfer-open="'+idx+'" type="button">🔁 Passar para outro dono</button>')+
       '<button class="btn btn-ghost btn-sm" data-finalize="'+idx+'" type="button" style="color:var(--bad)">Finalizar / remover da carteira</button></div>';
   var vinculo=(v.processes||[]).filter(function(p){return p.vinculo_confirmed===false&&!p.closed}).map(function(p){
     return '<div class="vinculo-box"><h4>Este processo é deste carro?</h4>'+
@@ -8866,7 +9050,7 @@ function vehicleCard(v,idx,compact){
         :'✅ Encerrada<br><span style="color:var(--muted);font-size:13px">Vigilância encerrada — carro quitado, sem risco de busca e apreensão.</span>')
       :watchPausedOf(v)?'⏸ Pausada<br><span style="color:var(--muted);font-size:13px">Acima do limite do plano — sem varredura nem alerta novo até você escolher quais continuam na Carteira.</span>'
       :'🛡️ Ativa<br><span style="color:var(--muted);font-size:13px">Pesquisando novos processos todos os dias. Se houver um novo processo, te avisaremos no WhatsApp.</span>')+"</div></div>"+
-    "</div>"+vinculo+actions+"</article>";
+    "</div>"+vinculo+transferBox+actions+"</article>";
 }
 /* Cartão compacto da lista da Carteira: placa, modelo, etapa da procura,
    vigilância e selos de alerta. Toque abre o detalhe completo. */
@@ -8901,6 +9085,7 @@ function vehicleCompactCard(v){
   var seals=stageChip(v);
   if(!watchPausedOf(v)&&renajudActiveOf(v))seals+='<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>';
   if(!watchPausedOf(v)&&hasPendingVinculo(v))seals+='<span class="chip chip-warn">⚠ Confirmar processo deste carro</span>';
+  if(sentTransferFor(v))seals+=transferSealHTML();
   if(!watchPausedOf(v)&&v.paused)seals+='<span class="chip chip-grey">Monitoramento pausado</span>';
   var tone=watchPausedOf(v)?" paused":(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
   /* banco do gravame no card da Carteira: logo (quando há) ao lado do
@@ -8990,6 +9175,7 @@ function vehicleMiniCard(v){
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
     '<span class="vc-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+"</b></span>"+
     '<span class="vc-chips" style="flex-basis:auto;margin-left:auto">'+stageChip(v)+
+    (sentTransferFor(v)?transferSealHTML():"")+
     (!watchPausedOf(v)&&renajudActiveOf(v)?'<span class="renajud-seal on">'+LOCK_SVG+'RENAJUD ATIVO</span>':"")+"</span>"+
     '<span class="vc-chevron" aria-hidden="true">›</span></button>';
 }
@@ -9403,6 +9589,7 @@ function renderPainelCarousel(alertBox,ordered){
   schedule(6000);
 }
 function renderPainel(){
+  renderTransferBanners();
   renderAdminMessage();
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
@@ -9473,6 +9660,275 @@ function renderVehicles(){
   document.getElementById("painel-vehicles").innerHTML=state.vehicles.length?sortedVehicles().map(vehicleMiniCard).join(""):empty;
   renderVehicleDetail();
   refreshPlanUI();renderUpdates();renderPainel();
+}
+/* ---------- passar para outro dono ----------
+   Vendeu o carro para sócio/parceiro que também usa o sistema?
+   O dono pede a passagem (código AT-XXXX, e-mail ou WhatsApp de
+   quem recebe), quem recebe aceita com um toque no banner do
+   Painel e o carro muda de conta com o histórico, sem trava de
+   30 dias e sem custo novo. Pedido vale 7 dias; o dono pode
+   cancelar. A trava de 30 dias continua só para remover sem
+   passar. Back: vehicle-transfer {create|list|accept|decline|
+   cancel}; dashboard traz profile.user_code e transfers_pendentes.
+   A Maria também monta o pedido pelo chat, mas quem confirma é
+   sempre o cliente, tocando no card (ver supTransferCard). */
+function normalizeTransfer(t){
+  t=t||{};
+  return {
+    id:t.id,
+    placa:t.placa||t.plate||"",
+    carro:t.carro||t.model||t.vehicle||"",
+    de:t.de||"",
+    para:t.para||"",
+    outro:t.outro||t.para||t.de||"",
+    vehicle_id:(t.vehicle_id!==undefined?t.vehicle_id:(t.vehicleId!==undefined?t.vehicleId:null)),
+    expira_em:t.expira_em||t.expires_at||""
+  };
+}
+function sentTransferFor(v){
+  if(!v)return null;
+  return (state.transfersEnviadas||[]).filter(function(t){
+    if(t.vehicle_id!==null&&t.vehicle_id!==undefined&&v.id!==undefined&&v.id!==null)
+      return String(t.vehicle_id)===String(v.id);
+    return !!t.placa&&plateKey(t.placa)===plateKey(v.plate);
+  })[0]||null;
+}
+function transferSealHTML(){return '<span class="transfer-seal">🔁 Pedido de passagem pendente</span>'}
+function transferExpiryText(t){
+  if(!t||!t.expira_em)return "O pedido vale por 7 dias.";
+  var d=new Date(t.expira_em);
+  if(isNaN(d.getTime()))return "O pedido vale até "+t.expira_em+".";
+  return "O pedido vale até "+d.toLocaleDateString("pt-BR")+" — depois disso, ele expira.";
+}
+/* mensagem do servidor do jeito que ela veio (é ela que explica
+   sem vaga, destino não encontrado etc.) */
+function transferServerMsg(err,fallback){
+  return (err&&err.data&&err.data.error)||(err&&err.message)||fallback||"Algo deu errado. Tente de novo.";
+}
+function userCodeOf(){
+  if(!state.logged)return "";
+  var code=state.profile&&state.profile.user_code;
+  if(code)return String(code).trim().toUpperCase();
+  if(!BACKEND_READY)return "AT-0000"; /* demonstração */
+  return "";
+}
+function renderUserCode(){
+  var box=document.getElementById("user-code-box");
+  if(!box)return;
+  var code=userCodeOf();
+  box.hidden=!code;
+  if(code)document.getElementById("user-code-value").textContent=code;
+}
+var copyUserCodeBtn=document.getElementById("btn-copy-user-code");
+if(copyUserCodeBtn)copyUserCodeBtn.addEventListener("click",function(){
+  var code=userCodeOf();
+  if(!code)return;
+  function done(){toast("Código "+code+" copiado! Passe para quem vai te mandar um carro.")}
+  function manual(){toast("Seu código é "+code+" — copie ele aí de cima.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(code).then(done,manual);
+  else manual();
+});
+/* demonstração: um pedido pendente fictício no Painel, para ver o
+   banner e testar aceitar/recusar sem back */
+function seedDemoTransfers(){
+  if(BACKEND_READY||state.demoTransfersSeeded)return;
+  state.demoTransfersSeeded=true;
+  state.transfersPendentes=[normalizeTransfer({
+    id:"demo-transfer-1",placa:"GHI3J45",carro:"Fiat Argo 1.0 2021/2021",
+    de:"Fernando (demonstração)",
+    expira_em:new Date(Date.now()+5*24*60*60*1000).toISOString()
+  })];
+}
+function loadTransfers(opts){
+  opts=opts||{};
+  if(!BACKEND_READY){seedDemoTransfers();return Promise.resolve(null)}
+  if(!state.logged)return Promise.resolve(null);
+  if(!opts.force&&Date.now()-state.transfersLoadedAt<15000)return Promise.resolve(null);
+  state.transfersLoadedAt=Date.now();
+  return invokeFn("vehicle-transfer",{action:"list"}).then(function(data){
+    if(data&&Array.isArray(data.recebidas))
+      state.transfersPendentes=data.recebidas.map(normalizeTransfer);
+    if(data&&Array.isArray(data.enviadas))
+      state.transfersEnviadas=data.enviadas.map(normalizeTransfer);
+    renderVehicles();
+    return data;
+  }).catch(function(){
+    /* sem a lista, o banner do dashboard continua valendo */
+    return null;
+  });
+}
+function renderTransferBanners(){
+  var box=document.getElementById("painel-transfers");
+  if(!box)return;
+  var list=state.logged?(state.transfersPendentes||[]):[];
+  if(!list.length){box.innerHTML="";return}
+  box.innerHTML=list.map(function(t){
+    var quem=t.de||t.outro||"Outro usuário";
+    var carro=(t.carro||"carro")+(t.placa?" "+t.placa:"");
+    return '<div class="transfer-banner" role="alert" data-transfer-banner="'+esc(t.id)+'">'+
+      '<span class="transfer-banner-seal">🔁 PASSAR PARA OUTRO DONO</span>'+
+      "<h2>"+esc(quem)+" quer passar a vigilância do "+esc(carro)+" pra você</h2>"+
+      "<p>Se aceitar, o carro entra na sua carteira <b>com o histórico inteiro</b>, sem trava de 30 dias e sem custo novo de consulta. Você precisa de uma vaga livre no plano. "+esc(transferExpiryText(t))+"</p>"+
+      '<p class="transfer-banner-err" data-transfer-error role="alert" hidden></p>'+
+      '<div class="transfer-banner-actions">'+
+      '<button class="btn btn-accent" data-transfer-accept="'+esc(t.id)+'" type="button">Aceitar o carro</button>'+
+      '<button class="btn btn-outline-w" data-transfer-decline="'+esc(t.id)+'" type="button">Recusar</button>'+
+      "</div></div>";
+  }).join("");
+}
+/* Cria o pedido de passagem — usado pelo botão da Carteira e pelo
+   card de confirmação da Maria. Resolve com {para}. Na
+   demonstração, simula localmente e o carro ganha o selo. */
+function createTransferRequest(vehicleId,destino,vehicleHint){
+  if(!BACKEND_READY){
+    var v=vehicleHint||state.vehicles.filter(function(x){return String(x.id)===String(vehicleId)})[0]||{};
+    state.transfersEnviadas=(state.transfersEnviadas||[]).concat([normalizeTransfer({
+      id:"demo-transfer-sent-"+Date.now(),
+      placa:v.plate||"",carro:v.model||"",outro:destino,para:destino,
+      vehicle_id:vehicleId,
+      expira_em:new Date(Date.now()+7*24*60*60*1000).toISOString()
+    })]);
+    renderVehicles();
+    return Promise.resolve({para:destino});
+  }
+  return invokeFn("vehicle-transfer",{action:"create",vehicle_id:vehicleId,destino:destino})
+    .then(function(data){
+      loadTransfers({force:true});
+      return {para:(data&&data.para)||destino};
+    });
+}
+function openTransfer(idx){
+  var v=state.vehicles[idx];
+  if(!v)return;
+  if(sentTransferFor(v)){toast("Já existe um pedido de passagem pendente para este carro.");return}
+  openModal('<h2 id="modal-title">🔁 Passar para outro dono</h2>'+
+    '<p class="sub">Você vai passar a vigilância do <b>'+esc(v.model)+" · "+esc(v.plate)+'</b> para outra pessoa que usa o Alerta Total — por exemplo, quem comprou o carro de você.</p>'+
+    '<ul class="transfer-points">'+
+    "<li>✅ O carro passa <b>com o histórico inteiro</b>, sem custo novo de consulta.</li>"+
+    "<li>✅ <b>Sem trava de 30 dias</b> — a trava só vale para remover sem passar.</li>"+
+    "<li>⏳ Quem recebe precisa <b>aceitar em até 7 dias</b>. Até lá, o carro continua na sua carteira e você pode cancelar o pedido.</li>"+
+    "</ul>"+
+    '<form id="form-transfer" novalidate>'+
+    '<div class="field"><label class="f" for="transfer-destino">Para quem vai o carro?</label>'+
+    '<input id="transfer-destino" placeholder="Código AT-XXXX, e-mail ou WhatsApp" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="transfer-hint"></div>'+
+    '<p class="hint" id="transfer-hint">Peça o código de usuário da pessoa (fica em <b>Sua conta</b>, ex.: AT-4821) ou informe o e-mail/WhatsApp da conta dela.</p>'+
+    '<div style="display:grid;gap:11px;margin-top:14px">'+
+    '<button class="btn btn-brand btn-block" type="submit" style="padding:15px">Enviar pedido de passagem</button>'+
+    '<button class="btn btn-ghost btn-block" id="transfer-back" type="button" style="padding:15px">Voltar</button></div></form>');
+  document.getElementById("transfer-back").addEventListener("click",closeModal);
+  document.getElementById("form-transfer").addEventListener("submit",function(e){
+    e.preventDefault();
+    var input=document.getElementById("transfer-destino");
+    var hint=document.getElementById("transfer-hint");
+    var raw=input.value.trim();
+    function fail(msg){
+      hint.classList.add("error");hint.textContent=msg;
+      input.classList.add("err");input.focus();
+    }
+    if(!raw)return fail("Informe para quem vai o carro: código AT-XXXX, e-mail ou WhatsApp da pessoa.");
+    var destino=raw;
+    var codeMatch=/^AT-?(\d{4})$/i.exec(raw.replace(/\s+/g,""));
+    if(codeMatch)destino="AT-"+codeMatch[1];
+    else if(raw.indexOf("@")>=0){
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))return fail("Confira o e-mail de quem vai receber o carro.");
+    }else if(raw.replace(/\D/g,"").length>=10){
+      destino=raw.replace(/\D/g,"");
+    }else{
+      return fail("Confira o destino: vale o código AT-XXXX, o e-mail ou o WhatsApp de quem vai receber.");
+    }
+    hint.classList.remove("error");input.classList.remove("err");
+    var btn=e.target.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent="Enviando pedido…";
+    createTransferRequest(v.id,destino,v).then(function(res){
+      openModal('<h2 id="modal-title">✅ Pedido enviado</h2>'+
+        '<p class="sub">Pedido enviado para <b>'+esc(res.para)+'</b>. A pessoa aceita com um toque no Painel dela, em até 7 dias — até lá, o carro continua na sua carteira, com o selo de pedido pendente, e você pode cancelar quando quiser.</p>'+
+        '<button class="btn btn-brand btn-block" id="transfer-ok" type="button" style="padding:15px">Entendi</button>');
+      document.getElementById("transfer-ok").addEventListener("click",closeModal);
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="Enviar pedido de passagem";
+      fail(transferServerMsg(err,"Não deu para enviar o pedido agora. Confira o destino e tente de novo."));
+    });
+  });
+}
+function openTransferCancel(id){
+  var t=(state.transfersEnviadas||[]).filter(function(x){return String(x.id)===String(id)})[0];
+  if(!t)return;
+  openModal('<h2 id="modal-title">Cancelar o pedido de passagem?</h2>'+
+    '<p class="sub">O pedido de passar o <b>'+esc(t.carro||"carro")+(t.placa?" · "+esc(t.placa):"")+'</b> para <b>'+esc(t.outro||"outro usuário")+'</b> é cancelado e o carro continua na sua carteira, do jeito que está. Você pode pedir de novo quando quiser.</p>'+
+    '<p class="hint error" id="transfer-cancel-hint" role="alert" hidden></p>'+
+    '<div style="display:grid;gap:11px;margin-top:14px">'+
+    '<button class="btn btn-brand btn-block" id="transfer-cancel-confirm" type="button" style="padding:15px">Cancelar o pedido</button>'+
+    '<button class="btn btn-ghost btn-block" id="transfer-cancel-keep" type="button" style="padding:15px">Manter o pedido</button></div>');
+  document.getElementById("transfer-cancel-keep").addEventListener("click",closeModal);
+  document.getElementById("transfer-cancel-confirm").addEventListener("click",function(){
+    var btn=this;
+    btn.disabled=true;btn.textContent="Cancelando…";
+    function done(){
+      state.transfersEnviadas=(state.transfersEnviadas||[]).filter(function(x){return String(x.id)!==String(id)});
+      closeModal();renderVehicles();
+      toast("Pedido de passagem cancelado. O carro continua na sua carteira.");
+    }
+    if(!BACKEND_READY||String(id).indexOf("demo-")===0){done();return}
+    invokeFn("vehicle-transfer",{action:"cancel",id:id}).then(function(){
+      done();loadTransfers({force:true});
+    }).catch(function(err){
+      btn.disabled=false;btn.textContent="Cancelar o pedido";
+      var hint=document.getElementById("transfer-cancel-hint");
+      hint.hidden=false;
+      hint.textContent=transferServerMsg(err,"Não deu para cancelar agora. Tente de novo.");
+    });
+  });
+}
+/* Aceitar/recusar pelo banner do Painel. Sem vaga, a mensagem do
+   servidor aparece no próprio banner e o pedido continua pendente. */
+function transferBannerAction(action,id,btn){
+  var banner=btn?btn.closest("[data-transfer-banner]"):null;
+  var errBox=banner?banner.querySelector("[data-transfer-error]"):null;
+  var buttons=banner?banner.querySelectorAll("button"):[];
+  var t=(state.transfersPendentes||[]).filter(function(x){return String(x.id)===String(id)})[0];
+  function setBusy(on,label){
+    buttons.forEach(function(b){b.disabled=on});
+    if(btn&&label)btn.textContent=label;
+  }
+  function showError(msg){
+    if(errBox){errBox.hidden=false;errBox.textContent=msg;errBox.scrollIntoView({behavior:"smooth",block:"center"})}
+    else toast(msg);
+  }
+  if(errBox)errBox.hidden=true;
+  setBusy(true,action==="accept"?"Recebendo o carro…":"Recusando…");
+  function doneLocal(){
+    state.transfersPendentes=(state.transfersPendentes||[]).filter(function(x){return String(x.id)!==String(id)});
+    renderVehicles();
+  }
+  if(!BACKEND_READY||String(id).indexOf("demo-")===0){
+    if(action==="accept"&&t&&!state.vehicles.some(function(v){return plateKey(v.plate)===plateKey(t.placa)})){
+      state.vehicles.push(normalizeVehicle({
+        id:"demo-recebido-"+plateKey(t.placa),plate:t.placa,model:t.carro,nickname:"",
+        situation:"Carro recebido de outro dono (demonstração, dados fictícios)",
+        bank:"Banco Exemplo S.A. (fictício)",details:"",fipe:"",cpf:"000.000.000-00",
+        level:0,closed:false,paidOff:false,renajudDetran:false,monitoring:true,processes:[]
+      }));
+    }
+    doneLocal();
+    toast(action==="accept"
+      ?"Carro recebido! Ele já está na sua carteira, com o histórico inteiro."
+      :"Pedido recusado. O carro continua com o dono atual.");
+    return;
+  }
+  invokeFn("vehicle-transfer",{action:action,id:id}).then(function(){
+    doneLocal();
+    return loadDashboard({force:true}).then(function(){
+      toast(action==="accept"
+        ?"Carro recebido! Ele já está na sua carteira, com o histórico inteiro."
+        :"Pedido recusado. O carro continua com o dono atual.");
+    });
+  }).catch(function(err){
+    setBusy(false,action==="accept"?"Aceitar o carro":"Recusar");
+    showError(transferServerMsg(err,action==="accept"
+      ?"Não deu para receber o carro agora. Tente de novo."
+      :"Não deu para recusar agora. Tente de novo."));
+  });
 }
 function openFinalize(idx){
   var v=state.vehicles[idx];
@@ -9633,6 +10089,14 @@ document.addEventListener("click",function(e){
   if(vo){openVehicleDetail(vo.dataset.vehicleOpen);return}
   var fb=e.target.closest("[data-finalize]");
   if(fb){openFinalize(+fb.dataset.finalize);return}
+  var to=e.target.closest("[data-transfer-open]");
+  if(to){openTransfer(+to.dataset.transferOpen);return}
+  var tc=e.target.closest("[data-transfer-cancel]");
+  if(tc){openTransferCancel(tc.dataset.transferCancel);return}
+  var ta=e.target.closest("[data-transfer-accept]");
+  if(ta){transferBannerAction("accept",ta.dataset.transferAccept,ta);return}
+  var td=e.target.closest("[data-transfer-decline]");
+  if(td){transferBannerAction("decline",td.dataset.transferDecline,td);return}
   var vs=e.target.closest("[data-vinculo-sim]"),vn=e.target.closest("[data-vinculo-nao]");
   if(vs||vn){
     var pid=(vs||vn).dataset.vinculoSim||(vs||vn).dataset.vinculoNao;
@@ -10187,6 +10651,8 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
   }
   hint.classList.remove("error");
   hint.hidden=true;
+  var transferHintBox=document.getElementById("veh-transfer-hint");
+  if(transferHintBox){transferHintBox.hidden=true;transferHintBox.innerHTML=""}
   var btn=e.target.querySelector('button[type="submit"]');
   vehSaving=true;
   setBtnWaiting(btn,"Salvando e verificando…");
@@ -10205,10 +10671,24 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
   Object.keys(AUTOFILL_FIELDS).forEach(function(k){
     vehicleData[k]=document.getElementById(AUTOFILL_FIELDS[k]).value.trim();
   });
+  function showTransferHint(msg){
+    var box=document.getElementById("veh-transfer-hint");
+    if(!box)return;
+    box.innerHTML="<b>🔁 Essa placa já está sendo vigiada</b>"+
+      "<p>"+esc(msg||"Esta placa já está na carteira de outro usuário do Alerta Total.")+"</p>"+
+      '<p class="transfer-hint-sub">O caminho é a passagem: o dono atual toca em <b>Passar para outro dono</b> na Carteira dele, informa o seu código de usuário (fica em Sua conta), e você aceita com um toque no Painel — o carro vem com o histórico, sem trava de 30 dias.</p>';
+    box.hidden=false;
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+  }
   invokeFn("register-vehicle",{plate:plate,cpf_titular:cpfD,nome_titular:nomeTitular,nickname:null,vehicle_data:vehicleData}).then(function(data){
     stopVerifyWait("veh-verify-wait");
     vehSaving=false;
     clearBtnWaiting(btn,"Salvar e começar a vigiar");
+    if(data&&data.transfer_hint===true){
+      hint.hidden=true;
+      showTransferHint(data.error||data.message);
+      return;
+    }
     hint.hidden=false;
     e.target.reset();vehLookup.reset();clearAutofillMarks();resetCpfNameAutofill();toggleAdd(false);
     hint.textContent="Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, a tag do Renajud acende no carro automaticamente.";
@@ -10232,6 +10712,13 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     if(err&&(err.code==="whatsapp_required"||err.code==="whatsapp_unverified")){
       fail(waServerMsg(err,"Confirme seu WhatsApp para começar a vigia."));
       openWhatsGate({forced:true});
+      return;
+    }
+    /* placa já ativa em outra conta: não é erro comum, é o caminho
+       da passagem — mensagem do servidor em destaque */
+    if(err&&err.data&&err.data.transfer_hint===true){
+      hint.hidden=true;
+      showTransferHint(err.data.error||err.message);
       return;
     }
     fail((err&&err.message)||"Não deu pra salvar agora. Confira os dados e tente de novo.");
@@ -10306,6 +10793,8 @@ function applyDashboard(data){
   /* já está vendo os Alertas quando o número chega: conta como lido */
   if(currentView==="app"&&currentTab==="alertas")markAlertsRead();
   state.vehicles=(data.vehicles||[]).map(normalizeVehicle);
+  state.transfersPendentes=(data.transfers_pendentes||[]).map(normalizeTransfer);
+  renderUserCode();
   var planId=(data.subscription&&(data.subscription.plan||data.subscription.plan_id))||(state.profile&&state.profile.plan);
   state.plan=PLANS[planId]||null;
   state.cancelled=!!((data.subscription&&(data.subscription.cancel_at_period_end||data.subscription.cancelled_at))||(state.profile&&state.profile.cancelled_at));
@@ -10324,6 +10813,7 @@ function applyDashboard(data){
   });
   profileLoaded=true;
   renderPlans();renderVehicles();
+  loadTransfers({force:true});
   updateAdminVisibility();
   /* conta banida: só a tela de suspensão, sem acesso ao app */
   updateBannedScreen();
@@ -10548,6 +11038,8 @@ function clearSessionUI(){
   state.adminUsers=null;state.adminMe=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;state.adminTickets=null;state.demoTickets=null;
   updateBannedScreen();
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;state.unreadAlerts=0;renderAlertsBadge();
+  state.transfersPendentes=[];state.transfersEnviadas=[];state.transfersLoadedAt=0;state.demoTransfersSeeded=false;
+  renderUserCode();
   if(typeof clearCouponDraft==="function")clearCouponDraft();
   renderCouponTag();
   profileLoaded=false;
@@ -11080,6 +11572,7 @@ function renderConfigWhats(){
   if(input&&document.activeElement!==input)input.value=maskWhats(digits);
 }
 function renderConfig(){
+  renderUserCode();
   renderUserAvatar();
   renderAvatarChoices();
   renderThemeChoice();
@@ -15591,13 +16084,16 @@ function seedDemoProfile(name,whats,verified){
     email:state.userEmail||"cliente@exemplo.com",
     whatsapp:validWhats(waDigits(whats))?waDigits(whats):"11900000000",
     whatsapp_verified:verified!==false,
+    user_code:"AT-0000",
     role:"user"
   };
 }
 function enterDemo(tab){
   seedDemoVehicle();
+  seedDemoTransfers();
   state.logged=true;state.userName="Andrew (demonstração)";
   seedDemoProfile(state.userName);
+  renderUserCode();
   try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
@@ -15617,8 +16113,10 @@ function restoreDemoSession(){
   try{demo=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
   if(!demo)return;
   seedDemoVehicle();
+  seedDemoTransfers();
   state.logged=true;state.userName="Andrew (demonstração)";
   seedDemoProfile(state.userName);
+  renderUserCode();
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
   document.getElementById("greeting").textContent="Olá, Andrew";
