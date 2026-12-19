@@ -370,7 +370,7 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 
 
 /* ============ HOME ENXUTA ============ */
-.hero-lean{max-width:800px;padding:64px 20px 68px;text-align:center;position:relative;z-index:1}
+.hero-lean{max-width:800px;padding:44px 20px 68px;text-align:center;position:relative;z-index:1}
 .hero-lean h1{font-size:clamp(36px,5vw,58px);line-height:1.05;margin:0 0 20px;font-weight:900}
 .hero-price{margin:14px 0 0;color:#c9dcfa;font-size:15.5px;font-weight:700}
 .hero-price b{color:#fff}
@@ -525,10 +525,10 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .vigia-cta .btn{width:100%;padding:18px 24px;font-size:17.5px;line-height:1.3}
 .vigia-cta .vigia-alt{display:inline-block;margin-top:16px;color:#fff;font-weight:900;font-size:15.5px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;min-height:42px}
 .vigia-note{text-align:center;color:#8fb2e6;font-size:13.5px;line-height:1.65;max-width:36rem;margin:30px auto 0}
-/* vigia em ação embutida na home, no lugar da linha do tempo das etapas */
-.section.vigia-home{background:linear-gradient(165deg,#051633 0%,#0a2652 55%,#0d3572 100%);color:#fff;padding:48px 0 54px;scroll-margin-top:70px}
-.vigia-home h2{text-align:center;font-size:clamp(30px,4.2vw,42px);line-height:1.12;margin:0 auto 22px;font-weight:900;max-width:40rem;color:#fff}
-.vigia-home h2 em{font-style:normal;color:var(--accent)}
+/* vigia em ação no topo da home, no lugar do texto do mandado expedido */
+.section.vigia-home{background:linear-gradient(165deg,#051633 0%,#0a2652 55%,#0d3572 100%);color:#fff;padding:40px 0 50px;scroll-margin-top:70px}
+.vigia-home h1,.vigia-home h2{text-align:center;font-size:clamp(30px,4.2vw,42px);line-height:1.12;margin:0 auto 22px;font-weight:900;max-width:40rem;color:#fff}
+.vigia-home h1 em,.vigia-home h2 em{font-style:normal;color:var(--accent)}
 .vigia-home .vigia-cta{opacity:1;transform:none;pointer-events:auto;margin-top:26px}
 .vigia-home .vigia-note{margin-top:18px}
 @media(max-width:560px){.section.vigia-home{padding:40px 0 46px}}
@@ -2899,19 +2899,21 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     </div>
   </header>
 
-  <!-- 1 · TOPO DIRETO -->
+  <!-- 1 · TOPO: celular da vigia em ação, primeira coisa da home -->
+  <section class="section vigia-home" id="vigia-em-acao-home">
+    <div class="wrap">
+      <h1>Veja nosso sistema de <em>vigia em ação</em></h1>
+      <div class="vigia-stage" id="vigia-stage-home"></div>
+      <div class="vigia-cta">
+        <button class="btn btn-accent" data-scroll="planos" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
+      </div>
+      <p class="vigia-note">Simulação com carro fictício (Onix, placa ABC1D23).</p>
+    </div>
+  </section>
+
+  <!-- 1b · PLANOS NO TOPO: mensal (principal) e consulta avulsa -->
   <section class="hero">
     <div class="wrap hero-lean">
-      <h1>Seu carro está em risco? <em>Você precisa saber antes que seja tarde.</em></h1>
-      <p class="hero-explain">O Alerta Total monitora movimentações judiciais e avisa você pelo <b>WhatsApp</b> quando surgem sinais de avanço na <b>busca e apreensão</b> do seu veículo.</p>
-      <div class="hero-impact">
-        <p>Mandado expedido? Oficial de justiça a caminho? Seu veículo localizado? <span class="alert-line">🚨 Você recebe o alerta. 🚨</span></p>
-      </div>
-      <p class="hero-closing">Não espere descobrir que seu carro está sendo procurado quando o oficial bater à sua porta. <b>Quem é avisado antes tem mais tempo para agir. Não deixe para descobrir tarde demais.</b></p>
-      <div class="hero-vigia-wrap">
-        <button class="btn-vigia-demo" data-scroll="vigia-em-acao-home" type="button"><span class="play" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>Veja a vigia em ação</button>
-      </div>
-
       <div class="hero-monthly" id="mensal">
         <span class="flag-main">O PRINCIPAL · TODO MÊS</span>
         <h2>🚨 Seu carro vigiado todos os dias. Não seja pego de surpresa!</h2>
@@ -3125,18 +3127,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     });
   })();
   </script>
-
-  <!-- 3 · VIGIA EM AÇÃO: celular com os alertas chegando, direto na home -->
-  <section class="section vigia-home" id="vigia-em-acao-home">
-    <div class="wrap">
-      <h2>Veja nosso sistema de <em>vigia em ação</em></h2>
-      <div class="vigia-stage" id="vigia-stage-home"></div>
-      <div class="vigia-cta">
-        <button class="btn btn-accent" data-scroll="planos" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
-      </div>
-      <p class="vigia-note">Simulação com carro fictício (Onix, placa ABC1D23).</p>
-    </div>
-  </section>
 
   <!-- 4 · PLANOS -->
   <section class="section alt" id="planos">
@@ -3390,10 +3380,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   if(homeSim&&homeSection&&"IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if(en.intersectionRatio>=0.3){if(!homeSim.isPlaying())homeSim.play()}
+        if(en.intersectionRatio>=0.15){if(!homeSim.isPlaying())homeSim.play()}
         else if(!en.isIntersecting)homeSim.stop();
       });
-    },{threshold:[0,0.3]}).observe(homeSection);
+    },{threshold:[0,0.15]}).observe(homeSection);
   }
 })();
 </script>
@@ -5126,7 +5116,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0401";
+const APP_VERSION = "2026-12-19-0412";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
