@@ -5120,7 +5120,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-1351";
+const APP_VERSION = "2026-12-19-1400";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6703,9 +6703,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
    {ok:false,unavailable:true,error} quando o envio está indisponível
    (o número fica salvo); whatsapp_verify_code {code} ->
    {ok,verified}. Código de 6 dígitos, validade de 10 min, reenvio
-   após 60s. Se o envio voltar unavailable, mostramos a mensagem do
-   servidor e deixamos entrar: a etapa cobra de novo na próxima
-   sessão (uma vez por sessão, sem travar em loop).
+   após 60s — espera POR NÚMERO: vale só para o número que já
+   recebeu código; corrigiu para um número diferente, o envio é na
+   hora, sem espera (voltou ao anterior, a espera volta até
+   completar 1 minuto do último envio para ele). Se o envio voltar
+   unavailable, mostramos a mensagem do servidor e deixamos entrar:
+   a etapa cobra de novo na próxima sessão (uma vez por sessão, sem
+   travar em loop).
    Demonstração: qualquer código de 6 dígitos confirma. */
 var waGateOpen=false,waGateDismissed=false,waAutoSendNext=false,waResendTimer=null;
 function waDigits(v){
@@ -6743,10 +6747,18 @@ function openWhatsGate(opts){
   var cadWhats=document.getElementById("cad-whats");
   var number=waDigits(opts.initial||(state.profile&&state.profile.whatsapp)||(cadWhats&&cadWhats.value));
   var busy=false;
+  /* Último envio de código por número (nesta abertura do modal):
+     a espera de 1 minuto só vale para o número que já recebeu
+     código. Número corrigido/diferente envia na hora; voltar ao
+     número anterior traz a espera de volta até completar 1 minuto
+     do último envio para ele. */
+  var sentAtByNumber={};
+  var WA_WAIT_MSG="Aguarde um minuto para pedir outro código.";
+  var WA_DEFAULT_HINT="Celular com DDD e 9 na frente. Mandamos um código de 6 dígitos para esse número.";
   modalLocked=forced;
   document.getElementById("modal-close").hidden=forced;
   function cleanup(){
-    clearInterval(waResendTimer);waResendTimer=null;
+    stopWaTimer();
     waGateOpen=false;modalLocked=false;
     document.getElementById("modal-close").hidden=false;
   }
@@ -6763,27 +6775,65 @@ function openWhatsGate(opts){
     if(!BACKEND_READY)return Promise.resolve({ok:true,sent:true,demo:true});
     return invokeFn("account",{action:"whatsapp_send_code",whatsapp:number});
   }
+  function cooldownLeftMs(forNumber){
+    var sentAt=sentAtByNumber[forNumber];
+    if(!forNumber||!sentAt)return 0;
+    return Math.max(0,sentAt+60000-Date.now());
+  }
+  function stopWaTimer(){clearInterval(waResendTimer);waResendTimer=null}
+  function isWaitMsg(msg){return /aguarde.*minuto/i.test(String(msg||""))}
+  function noteWaitRefusal(forNumber){
+    /* O servidor recusou por espera: se o código saiu nesta abertura
+       do modal, o relógio continua do envio original (não recomeça);
+       se saiu antes (outra sessão), conta a partir da recusa. */
+    if(forNumber&&cooldownLeftMs(forNumber)<=0)sentAtByNumber[forNumber]=Date.now();
+  }
+  /* Tela do número: mensagem de espera e botão travado só quando o
+     número no campo é o mesmo que já recebeu código há menos de
+     1 minuto. Editou para um número diferente, a mensagem some e o
+     botão libera na hora; voltou ao anterior, a espera volta. */
+  function refreshNumberCooldown(preserveHint){
+    var input=document.getElementById("wa-gate-number");
+    var hint=document.getElementById("wa-gate-hint");
+    var btn=document.getElementById("wa-gate-send");
+    if(!input||!hint||!btn){stopWaTimer();return}
+    if(cooldownLeftMs(number)>0){
+      if(!preserveHint||hint.textContent===WA_WAIT_MSG||hint.textContent===WA_DEFAULT_HINT){
+        hint.textContent=WA_WAIT_MSG;
+        hint.classList.add("error");
+      }
+      if(!busy)btn.disabled=true;
+      if(!waResendTimer){
+        waResendTimer=setInterval(function(){refreshNumberCooldown(true)},500);
+      }
+    }else{
+      stopWaTimer();
+      if(hint.textContent===WA_WAIT_MSG){
+        hint.textContent=WA_DEFAULT_HINT;
+        hint.classList.remove("error");
+      }
+      if(!busy)btn.disabled=false;
+    }
+  }
   function startCooldown(){
-    var btn=document.getElementById("wa-gate-resend");
-    if(!btn)return;
-    var left=60;
-    clearInterval(waResendTimer);
-    btn.disabled=true;
-    btn.textContent="Reenviar código em "+left+"s";
-    waResendTimer=setInterval(function(){
-      left--;
+    stopWaTimer();
+    function paint(){
       var b=document.getElementById("wa-gate-resend");
-      if(!b){clearInterval(waResendTimer);waResendTimer=null;return}
-      if(left<=0){
-        clearInterval(waResendTimer);waResendTimer=null;
+      if(!b){stopWaTimer();return}
+      var leftMs=cooldownLeftMs(number);
+      if(leftMs<=0){
+        stopWaTimer();
         b.disabled=false;b.textContent="Reenviar código";
         return;
       }
-      b.textContent="Reenviar código em "+left+"s";
-    },1000);
+      b.disabled=true;
+      b.textContent="Reenviar código em "+Math.ceil(leftMs/1000)+"s";
+    }
+    paint();
+    if(cooldownLeftMs(number)>0)waResendTimer=setInterval(paint,500);
   }
   function renderUnavailable(msg){
-    clearInterval(waResendTimer);waResendTimer=null;
+    stopWaTimer();
     openModal(titleHtml()+
       '<p class="sub">'+esc(msg||"Seu número ficou salvo, mas o envio do código está indisponível agora. Pediremos a confirmação assim que voltar — enquanto isso, você pode continuar.")+'</p>'+
       '<button class="btn btn-accent btn-block" id="wa-gate-continue" type="button" style="padding:16px">Continuar</button>');
@@ -6794,18 +6844,21 @@ function openWhatsGate(opts){
     });
   }
   function renderNumber(errMsg){
-    clearInterval(waResendTimer);waResendTimer=null;
+    stopWaTimer();
     openModal(titleHtml()+
       '<form id="form-wa-gate" novalidate>'+
       '<div class="field"><label class="f" for="wa-gate-number">Seu WhatsApp *</label>'+
       '<input id="wa-gate-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" value="'+esc(maskWhats(number))+'" aria-describedby="wa-gate-hint">'+
-      '<p class="hint'+(errMsg?" error":"")+'" id="wa-gate-hint" role="alert">'+esc(errMsg||"Celular com DDD e 9 na frente. Mandamos um código de 6 dígitos para esse número.")+'</p></div>'+
+      '<p class="hint'+(errMsg?" error":"")+'" id="wa-gate-hint" role="alert">'+esc(errMsg||WA_DEFAULT_HINT)+'</p></div>'+
       '<button class="btn btn-accent btn-block" id="wa-gate-send" type="submit" style="padding:16px">Enviar código</button></form>');
     var input=document.getElementById("wa-gate-number");
     input.addEventListener("input",function(){
       number=waDigits(input.value);
       input.value=maskWhats(number);
       input.classList.remove("err");
+      /* número diferente do que recebeu código: espera some e o
+         botão libera na hora; voltou ao anterior, espera volta */
+      refreshNumberCooldown(false);
     });
     document.getElementById("form-wa-gate").addEventListener("submit",function(e){
       e.preventDefault();
@@ -6817,8 +6870,13 @@ function openWhatsGate(opts){
         input.classList.add("err");input.focus();
         return;
       }
+      if(cooldownLeftMs(number)>0){
+        refreshNumberCooldown(false);
+        return;
+      }
       send(false);
     });
+    refreshNumberCooldown(true);
     input.focus();
   }
   function renderCode(errMsg){
@@ -6849,6 +6907,7 @@ function openWhatsGate(opts){
   }
   function send(isResend){
     if(busy)return;
+    var sentNumber=number;
     busy=true;
     var btn=document.getElementById(isResend?"wa-gate-resend":"wa-gate-send");
     var oldText=btn?btn.textContent:"";
@@ -6856,26 +6915,34 @@ function openWhatsGate(opts){
     sendRequest().then(function(data){
       busy=false;
       if(data&&data.unavailable){
-        waMarkSaved(number,false);
+        waMarkSaved(sentNumber,false);
         renderUnavailable(data.error);
         return;
       }
-      waMarkSaved(number,false);
+      /* espera de 1 minuto passa a valer só para este número */
+      sentAtByNumber[sentNumber]=Date.now();
+      number=sentNumber;
+      waMarkSaved(sentNumber,false);
       renderCode("");
       startCooldown();
       if(isResend)toast("Código reenviado para o seu WhatsApp.");
     }).catch(function(err){
       busy=false;
       if(err&&(err.unavailable||(err.data&&err.data.unavailable))){
-        waMarkSaved(number,false);
+        waMarkSaved(sentNumber,false);
         renderUnavailable(waServerMsg(err));
         return;
       }
+      var msg=waServerMsg(err,isResend
+        ?"Não conseguimos reenviar agora. Tente de novo em instantes."
+        :"Não conseguimos enviar o código agora. Confira o número e tente de novo.");
+      if(isWaitMsg(msg))noteWaitRefusal(sentNumber);
+      number=sentNumber;
       if(isResend){
-        renderCode(waServerMsg(err,"Não conseguimos reenviar agora. Tente de novo em instantes."));
+        renderCode(msg);
         startCooldown();
       }else{
-        renderNumber(waServerMsg(err,"Não conseguimos enviar o código agora. Confira o número e tente de novo."));
+        renderNumber(msg);
       }
     });
   }
