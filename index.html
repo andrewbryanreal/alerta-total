@@ -532,31 +532,47 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .avulsa-warn .warn-link{display:block;margin-top:12px;color:var(--brand-ink);font-weight:900;text-decoration:none;line-height:1.45}
 .avulsa-warn .warn-link:hover{text-decoration:underline;text-underline-offset:3px}
 .hero-avulsa .hint{text-align:left;margin-top:12px}
-.risk-section{background:linear-gradient(165deg,#2b0a08,#5c130d 58%,#7a1a10);color:#fff}
-.risk-section .sec-head h2{color:#fff}
-.risk-section .sec-head p{color:#ffdcd6}
-.risk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1080px;margin:0 auto}
-.risk-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:19px;padding:20px 18px}
-.risk-card .when{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#ffb4a6}
-.risk-card h3{margin:8px 0;font-size:18px;line-height:1.3}
-.risk-card p{margin:0;color:#ffe3de;font-size:15px;line-height:1.6}
-.risk-card.last{background:var(--card);color:var(--ink);border-color:#fff}
-.risk-card.last p{color:#5c2a24}
-.risk-card.last .when{color:var(--bad)}
-.risk-cta{max-width:860px;margin:26px auto 0;text-align:center}
-.risk-cta p{color:#ffdcd6;font-size:16.5px;line-height:1.6;margin:0 auto 18px;max-width:38rem}
-.risk-cta .btn{padding:17px 30px;font-size:17px}
-.loss-box{max-width:1080px;margin:22px auto 0;background:var(--card);color:var(--ink);border-radius:22px;padding:26px 24px}
-.loss-box h3{margin:0 0 6px;font-size:23px;line-height:1.25}
-.loss-box>p{margin:0 0 18px;color:#5c2a24;font-size:15.5px;line-height:1.6}
-.loss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.loss-item{border-top:4px solid var(--bad);padding-top:12px}
-.loss-item b{display:block;font-size:16.5px;line-height:1.35;margin-bottom:4px}
-.loss-item span{color:var(--muted);font-size:14.5px;line-height:1.55}
+/* seção das etapas: azul-marinho do sistema, linha do tempo vertical com círculo amarelo */
+.risk-section{background:linear-gradient(165deg,#051633 0%,#0a2652 55%,#0d3572 100%);color:#fff;padding:48px 0}
+.risk-section .sec-head{max-width:46rem;margin-bottom:26px}
+.risk-section .sec-head h2{color:#fff;font-size:clamp(30px,4.2vw,42px);line-height:1.12;margin-bottom:10px}
+.risk-section .sec-head h2 .salmon{color:#ff9d8a}
+.risk-section .sec-head p{color:#c9dcfa;font-size:16.5px;line-height:1.55;max-width:40rem;margin:0 auto}
+.risk-section .sec-head p b{color:#fff}
+.risk-timeline{list-style:none;max-width:760px;margin:0 auto;padding:0;position:relative;display:grid;gap:12px}
+.risk-timeline::before{content:"";position:absolute;left:25px;top:30px;bottom:30px;width:3px;border-radius:999px;background:rgba(255,184,0,.45)}
+.risk-step{position:relative;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.risk-step .risk-emoji{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;background:#ffb800;display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:0 10px 22px -12px rgba(255,184,0,.75)}
+.risk-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px 20px}
+.risk-card .when{font-size:12.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#ffb800}
+.risk-card h3{margin:5px 0 4px;font-size:20px;line-height:1.25;color:#fff}
+.risk-card p{margin:0;color:#c9dcfa;font-size:15.5px;line-height:1.5}
+.risk-card p b{color:#fff}
+.risk-cta{max-width:760px;margin:22px auto 0;text-align:center}
+.risk-cta p{color:#dbe7fb;font-size:15.5px;line-height:1.55;margin:0 auto 14px;max-width:36rem}
+.risk-cta .btn{padding:15px 26px;font-size:16px}
+.loss-box{max-width:760px;margin:20px auto 0;background:var(--card);color:var(--ink);border-radius:20px;padding:20px 22px}
+.loss-box h3{margin:0 0 4px;font-size:20px;line-height:1.25}
+.loss-box>p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.loss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.loss-item{border-top:3px solid var(--bad);padding-top:9px}
+.loss-item b{display:block;font-size:15px;line-height:1.35;margin-bottom:3px}
+.loss-item span{color:var(--muted);font-size:13.5px;line-height:1.5}
 @media(max-width:860px){.loss-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.loss-grid{grid-template-columns:1fr}.loss-box{padding:22px 18px}}
-@media(max-width:860px){.risk-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.risk-grid{grid-template-columns:1fr}.risk-cta .btn{width:100%}}
+@media(max-width:560px){
+  .risk-section{padding:40px 0}
+  .loss-grid{grid-template-columns:1fr 1fr}
+  .loss-box{padding:18px 16px}
+  .risk-section .sec-head p{font-size:15.5px}
+  .risk-timeline{gap:10px}
+  .risk-timeline::before{left:21px;top:26px;bottom:26px}
+  .risk-step{grid-template-columns:44px 1fr;gap:12px}
+  .risk-step .risk-emoji{width:44px;height:44px;font-size:21px}
+  .risk-card{border-radius:18px;padding:14px 16px}
+  .risk-card h3{font-size:18.5px}
+  .risk-card p{font-size:14.5px}
+  .risk-cta .btn{width:100%}
+}
 .final-cta{background:linear-gradient(155deg,var(--brand) 0%,var(--brand2) 70%,#1a4d99 100%);color:#fff}
 .final-cta-in{text-align:center;padding:72px 20px 76px}
 .final-cta h2{font-size:clamp(28px,3.8vw,42px);line-height:1.12;margin:0 auto 12px;font-weight:900;max-width:38rem}
@@ -3007,29 +3023,29 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   <section class="section risk-section">
     <div class="wrap">
       <div class="sec-head sec-center">
-        <h2>É assim que você perde o carro sem perceber</h2>
-        <p>Não é exagero: é o roteiro normal de uma busca e apreensão. Você continua usando o carro, achando que está tudo igual, enquanto a procura avança nas suas costas. A diferença entre quitar a tempo e ficar a pé é saber em que ponto dessa linha você está.</p>
+        <h2>É assim que você perde o carro <span class="salmon">sem perceber.</span></h2>
+        <p>Não é exagero. Enquanto você usa o carro, <b>a procura avança nas suas costas.</b> Quem sabe onde está, quita a tempo. <b>Quem não sabe, fica a pé.</b></p>
       </div>
-      <div class="risk-grid">
-        <article class="risk-card"><span class="when">1 · Silêncio total</span><h3>O banco entra com o processo</h3><p>Nenhuma ligação, nenhuma carta, nenhuma mensagem para você. Você segue rodando com o carro — e na Justiça, a procura já começou.</p></article>
-        <article class="risk-card"><span class="when">2 · O juiz autoriza</span><h3>Sai o mandado de apreensão</h3><p>A partir daqui não é mais papel: tem um oficial de justiça autorizado a procurar o seu carro e levar na hora em que encontrar.</p></article>
-        <article class="risk-card"><span class="when">3 · Ele aparece</span><h3>O oficial vai ao endereço</h3><p>Na sua casa, no trabalho, na casa da família. Se o carro estiver lá, ele é apreendido na frente de vizinhos, colegas ou parentes. Sem tempo de esconder, sem tempo de negociar.</p></article>
-        <article class="risk-card last"><span class="when">4 · Tarde demais</span><h3>Carro localizado, carro levado</h3><p>O guincho leva, o pátio cobra e você fica a pé do dia para a noite. Quem só descobre aqui já perdeu o tempo — e o poder — de negociar.</p></article>
-      </div>
+      <ol class="risk-timeline">
+        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">🤫</span><article class="risk-card"><span class="when">1 · Silêncio total</span><h3>O banco entra com o processo</h3><p>Ninguém te avisa. Você roda tranquilo — e <b>na Justiça a busca já começou.</b></p></article></li>
+        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">⚖️</span><article class="risk-card"><span class="when">2 · O juiz autoriza</span><h3>Sai o mandado de apreensão</h3><p>Acabou o papel: o oficial já pode <b>levar seu carro onde encontrar.</b></p></article></li>
+        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">👀</span><article class="risk-card"><span class="when">3 · Ele aparece</span><h3>O oficial vai ao endereço</h3><p>Casa, trabalho, família. Achou, levou — <b>na frente de quem estiver lá.</b></p></article></li>
+        <li class="risk-step"><span class="risk-emoji" aria-hidden="true">🚛</span><article class="risk-card"><span class="when">4 · Tarde demais</span><h3>Carro localizado, carro levado</h3><p>Guincho, pátio e <b>você a pé do dia para a noite.</b> Negociar? Tarde demais.</p></article></li>
+      </ol>
       <div class="loss-box">
         <h3>E depois que o guincho leva, a conta continua sendo sua</h3>
-        <p>Perder o carro não encerra a dívida. Na prática, quem é pego de surpresa paga por todos os lados:</p>
+        <p>Perder o carro não encerra a dívida:</p>
         <div class="loss-grid">
-          <div class="loss-item"><b>Guincho e pátio na sua conta</b><span>Remoção e diárias de pátio são cobradas do devedor — cada dia parado, a conta cresce.</span></div>
-          <div class="loss-item"><b>O carro pode ir a leilão</b><span>Sem pagamento ou acordo a tempo, o veículo apreendido pode ser vendido para abater a dívida.</span></div>
-          <div class="loss-item"><b>Recuperar custa muito mais</b><span>Custas do processo, honorários e juros se somam ao saldo. O acordo que cabia antes vira uma montanha depois.</span></div>
-          <div class="loss-item"><b>Nome negativado</b><span>A dívida em aberto continua pesando no seu nome enquanto não houver quitação ou acordo cumprido.</span></div>
-          <div class="loss-item"><b>A vergonha da apreensão</b><span>Oficial e guincho no endereço, no trabalho ou na casa da família — na frente de quem estiver por perto.</span></div>
-          <div class="loss-item"><b>A pé do dia para a noite</b><span>Sem carro para trabalhar, buscar os filhos ou resolver a vida — e com a dívida ainda para pagar.</span></div>
+          <div class="loss-item"><b>Guincho e pátio na sua conta</b><span>Cada dia parado, a conta cresce.</span></div>
+          <div class="loss-item"><b>O carro pode ir a leilão</b><span>Sem acordo a tempo, vendem para abater a dívida.</span></div>
+          <div class="loss-item"><b>Recuperar custa muito mais</b><span>Custas, honorários e juros somam no saldo.</span></div>
+          <div class="loss-item"><b>Nome negativado</b><span>A dívida continua pesando no seu nome.</span></div>
+          <div class="loss-item"><b>A vergonha da apreensão</b><span>Oficial e guincho na frente de todo mundo.</span></div>
+          <div class="loss-item"><b>A pé do dia para a noite</b><span>Sem carro para trabalhar — e devendo ainda.</span></div>
         </div>
       </div>
       <div class="risk-cta">
-        <p>Você não precisa viver no escuro. Com o monitoramento, você vê a tag de cor do seu carro dizer o fato da busca e apreensão e recebe o alerta no WhatsApp assim que a movimentação for publicada e detectada na varredura (varreduras frequentes) — para agir e quitar <b>antes</b> de o oficial achar o carro.</p>
+        <p>Não viva no escuro: veja a tag de cor do seu carro e receba o alerta no WhatsApp para quitar <b>antes de o oficial achar o carro.</b></p>
         <button class="btn btn-accent" data-scroll="planos" type="button">Não vou esperar o guincho — vigiar meu carro agora</button>
       </div>
     </div>
@@ -4846,7 +4862,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0322";
+const APP_VERSION = "2026-12-19-0330";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
