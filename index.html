@@ -3306,7 +3306,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       });
       bannerText.textContent=st.banner;
       banner.classList.add("show");
-      later(function(){banner.classList.remove("show")},2400,id);
+      later(function(){banner.classList.remove("show")},3300,id);
       phone.classList.remove("buzz");
       void phone.offsetWidth;
       phone.classList.add("buzz");
@@ -3316,7 +3316,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           dots.forEach(function(d){d.className="vigia-step done"});
           if(cta)cta.classList.add("show");
           playing=false;
-        },1400,id);
+        },2000,id);
       }
     }
     function play(){
@@ -3331,7 +3331,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         playing=false;
         return;
       }
-      var at=900;
+      var at=1200;
       steps.forEach(function(st,i){
         later(function(){
           status.textContent="digitando…";
@@ -3343,9 +3343,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           chat.appendChild(t);
           scrollChat();
         },at,id);
-        at+=950;
+        at+=1250;
         later(function(){arrive(i,id)},at,id);
-        at+=2650;
+        at+=3900;
       });
     }
     var replay=stage.querySelector(".btn-vigia-replay");
@@ -5116,7 +5116,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0432";
+const APP_VERSION = "2026-12-19-0434";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
