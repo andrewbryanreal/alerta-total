@@ -1675,6 +1675,27 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-margin b{display:block;font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:var(--ok);margin:5px 0 4px}
 .est-margin p{margin:0;color:var(--ok-ink);font-size:14.5px;line-height:1.55}
 .est-margin .est-margin-txt{font-size:18px;font-weight:800;line-height:1.5;margin-top:5px}
+/* cenários do carro (só menu Plano): um card por cenário, com o
+   intervalo de pesquisa em selo grande e a cor pela urgência —
+   1d vermelho, 4d âmbar, 15d verde, 30d azul */
+.est-cenarios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.est-cenario{background:var(--card);border:1.5px solid var(--line);border-top:7px solid var(--line2);border-radius:19px;padding:18px;min-width:0;display:flex;flex-direction:column}
+.est-cenario.urgente{border-top-color:#d92d20}
+.est-cenario.atencao{border-top-color:#f79009}
+.est-cenario.tranquilo{border-top-color:#12b76a}
+.est-cenario.longo{border-top-color:var(--brand3)}
+.est-cenario h3{margin:0;font-size:18px;line-height:1.3}
+.est-intervalo{align-self:flex-start;margin:12px 0 0;background:var(--brand);color:var(--accent);border-radius:999px;padding:8px 16px;font-size:19px;font-weight:900;letter-spacing:.01em;line-height:1.2;white-space:nowrap}
+.est-cenario.urgente .est-intervalo{background:#d92d20;color:#fff}
+.est-cenario p{margin:12px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6;flex:1}
+.est-cenario-custo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.est-cenario-custo small{font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.est-cenario-custo b{font-size:18px;font-weight:900;color:var(--brand-ink);text-align:right;overflow-wrap:anywhere}
+/* total do custo: última seção de cada menu, em destaque */
+.est-total{margin-top:14px;background:linear-gradient(155deg,#3a2a00,#7a4d00);border:2px solid var(--accent);border-radius:22px;padding:24px;color:#fff;box-shadow:0 18px 36px -20px rgba(122,77,0,.75)}
+.est-total ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.est-total li{display:flex;gap:12px;align-items:flex-start;font-size:18px;font-weight:900;line-height:1.5;color:#fff}
+.est-total .ck{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:16px;font-weight:900;margin-top:1px}
 .est-rules{background:linear-gradient(155deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:24px}
 .est-rules h3{margin:0 0 14px;font-size:21px}
 .est-rules ul{list-style:none;margin:0;padding:0;display:grid;gap:13px;font-size:15.5px;line-height:1.55;color:#dbe7fb}
@@ -4609,7 +4630,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0032";
+const APP_VERSION = "2026-12-19-0037";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13104,8 +13125,9 @@ function applyAdmRoleTabs(){
    aqui é só a camada visual. Contrato real da resposta (JSON):
    { ok:true, estrutura:{
        receita:[{grupo,itens:[{item,valor,custo,margem}],
+                 cenarios:[{titulo,intervalo,detalhe,custo}],
                  fluxo:[{etapa,detalhe}],lucro:["..."],
-                 cobranca:["..."],
+                 cobranca:["..."],total_custo:["..."],
                  simulador:{unidade,receita_por_usuario,
                    custo_por_usuario,lucro_por_usuario,nota}}],
        pagamentos:[{item,valor}],
@@ -13121,7 +13143,12 @@ function applyAdmRoleTabs(){
    estimado, o simulador (slider + quantidade, totais ao vivo
    calculados na tela) e as seções comuns repetidas dentro dele (custos
    por fonte, pagamentos, caches e regras de ouro; custo por
-   carro/mês e margem geral no menu Plano).
+   carro/mês, margem geral e os cenários do carro — um card por
+   situação, com o intervalo de pesquisa em selo — no menu Plano).
+   No FINAL de cada menu, depois de todas as seções, vai o
+   "🧮 Total do custo" (total_custo do grupo: custo total da
+   frente por cliente/consulta/venda, já com a taxa do Pix onde
+   cabe), em destaque — vale pros 3 menus.
    Erros: 401 = precisa entrar de novo; 403 = área exclusiva do
    dono. Tudo é escapado antes de entrar na tela. */
 var estruturaState={loaded:false,loading:false};
@@ -13250,6 +13277,34 @@ function estMesHTML(d){
   }
   return h;
 }
+/* Cenários do carro (só menu Plano): o servidor entrega em
+   cenarios:[{titulo,intervalo,detalhe,custo}] cada situação do
+   carro vigiado e de quanto em quanto tempo ele é pesquisado
+   (sem processo 15d, processo aberto 4d, mandado 1d...). Um card
+   por cenário, intervalo em selo bem visível ("a cada 15d") e a
+   cor do card pela urgência do menor intervalo. Avulso e Capivara
+   são compra única: sem cenários. */
+function estCenariosHTML(g){
+  var cs=(Array.isArray(g&&g.cenarios)?g.cenarios:[]).filter(function(c){
+    return c&&(c.titulo||c.intervalo||c.detalhe||c.custo);
+  });
+  if(!cs.length)return "";
+  return '<div class="sec-title"><h2>🚗 Cenários do carro</h2></div>'+
+    '<div class="est-cenarios-grid">'+cs.map(function(c){
+      var intervalo=String(c.intervalo===null||c.intervalo===undefined?"":c.intervalo).trim();
+      var selo=intervalo?(/cada/i.test(intervalo)?intervalo:"a cada "+intervalo):"";
+      var dias=intervalo.match(/\d+/);
+      var menor=dias?Number(dias[0]):null;
+      var cls=menor===null?"":(menor<=1?" urgente":menor<=4?" atencao":menor<=15?" tranquilo":" longo");
+      var custo=estValor(c.custo);
+      return '<div class="est-cenario'+cls+'">'+
+        (c.titulo?'<h3>'+esc(c.titulo)+'</h3>':"")+
+        (selo?'<span class="est-intervalo">🔎 '+esc(selo)+'</span>':"")+
+        (c.detalhe?'<p>'+esc(c.detalhe)+'</p>':"")+
+        (custo?'<div class="est-cenario-custo"><small>Custo</small><b>'+esc(custo)+'</b></div>':"")+
+        '</div>';
+    }).join("")+'</div>';
+}
 function estRegrasHTML(d){
   var regras=(d.regras||[]).filter(function(r){return String(r||"").trim()});
   if(!regras.length)return "";
@@ -13301,6 +13356,17 @@ function estSimUpdate(sim,valor,origem){
   var profit=sim.querySelector(".est-sim-profit");
   if(profit)profit.classList.toggle("neg",totais.lucro<0);
 }
+/* Total do custo da frente: linhas prontas do servidor
+   (total_custo), sempre a última seção do menu, em destaque. */
+function estTotalCustoHTML(g){
+  var ls=(Array.isArray(g&&g.total_custo)?g.total_custo:[])
+    .filter(function(l){return String(l||"").trim()});
+  if(!ls.length)return "";
+  return '<div class="sec-title"><h2>🧮 Total do custo</h2></div><div class="est-total"><ul>'+
+    ls.map(function(l){
+      return '<li><span class="ck" aria-hidden="true">Σ</span><span>'+esc(l)+'</span></li>';
+    }).join("")+'</ul></div>';
+}
 function renderEstrutura(d){
   d=d||{};
   var receita=Array.isArray(d.receita)?d.receita:[];
@@ -13323,8 +13389,13 @@ function renderEstrutura(d){
     gs.forEach(function(g){h+=estGrupoHTML(g)});
     if(!gs.length)
       h+='<div class="card" style="margin-top:12px"><p class="adm-empty">Nada cadastrado para esta frente ainda no servidor.</p></div>';
-    /* custo por carro/mês e margem geral fazem sentido no plano mensal */
-    if(m.key==="plano")h+=estMesHTML(d);
+    /* custo por carro/mês, margem geral e os cenários do carro
+       (um card por situação, com o intervalo de pesquisa) fazem
+       sentido só no plano mensal — avulso e Capivara são compra única */
+    if(m.key==="plano"){
+      h+=estMesHTML(d);
+      gs.forEach(function(g){h+=estCenariosHTML(g)});
+    }
     /* organograma da frente; no Plano, sem fluxo do grupo, vale o geral */
     var temFluxo=false;
     gs.forEach(function(g){
@@ -13339,6 +13410,8 @@ function renderEstrutura(d){
     gs.forEach(function(g){h+=estLinhasHTML("💰 Lucro estimado",g.lucro,"est-profit")});
     gs.forEach(function(g){h+=estSimuladorHTML(g)});
     h+=comum;
+    /* sempre no final do menu, depois de todas as seções */
+    gs.forEach(function(g){h+=estTotalCustoHTML(g)});
     return '<section class="est-menu-panel" role="tabpanel" id="est-panel-'+m.key+'"'+
       ' aria-labelledby="est-menubtn-'+m.key+'" data-est-panel="'+m.key+'"'+
       (m.key==="plano"?"":" hidden")+'>'+h+'</section>';
