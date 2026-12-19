@@ -1587,6 +1587,66 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-group:first-of-type{margin-top:4px}
 .est-price{font-size:19px;font-weight:900;color:var(--brand-ink);white-space:nowrap}
 .est-price.free{color:var(--ok)}
+/* receita separada por frente (mensal, consulta avulsa, Capivara):
+   cada grupo é uma seção própria, com preço, custo e margem por item */
+.est-rev-group{margin-top:24px}
+.est-rev-group:first-of-type{margin-top:2px}
+.est-rev-title{margin:0 0 13px;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:15px;padding:13px 17px;font-size:19px;line-height:1.3;color:var(--brand-ink)}
+.est-rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.est-rev-meta{display:grid;gap:0;margin-top:12px;border-top:1px solid var(--line)}
+.est-rev-meta span{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0 0;font-size:14.5px;line-height:1.45}
+.est-rev-meta small{font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.est-rev-meta b{font-weight:900;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.est-rev-meta .est-rev-margin b{color:var(--ok)}
+/* menus internos da Estrutura: Plano, Avulso e Capivara — cada
+   menu mostra só a frente dele (itens, organograma e lucro) */
+.est-menus{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:7px;box-shadow:0 14px 30px -22px rgba(11,42,91,.45);margin:14px 0 4px}
+.est-menu-btn{border:0;background:none;color:var(--muted);font-weight:900;font-size:16px;padding:14px 8px;border-radius:13px;min-height:54px;white-space:nowrap}
+.est-menu-btn:hover{background:var(--blue-bg);color:var(--brand-ink)}
+.est-menu-btn[aria-selected="true"]{background:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.8)}
+.est-menu-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.est-menu-panel .est-rev-group:first-child{margin-top:12px}
+.est-profit{margin-top:14px;background:var(--ok-bg);border:1.5px solid #12b76a;border-radius:19px;padding:20px}
+.est-profit ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.est-profit li{display:flex;gap:11px;align-items:flex-start;font-size:17px;font-weight:800;line-height:1.5;color:var(--ok-ink)}
+.est-profit .ck{flex:none;width:25px;height:25px;border-radius:50%;background:#12b76a;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:1px}
+.est-billing{margin-top:14px;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:19px;padding:20px}
+.est-billing ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.est-billing li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;font-weight:700;line-height:1.55;color:var(--ink2)}
+.est-billing .ck{flex:none;width:25px;height:25px;border-radius:50%;background:var(--brand);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:1px}
+/* simulador da frente: slider grande para arrastar no celular,
+   campo numérico sincronizado e totais ao vivo */
+.est-sim{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:20px}
+.est-sim-qty{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.est-sim-qty span{font-size:15.5px;font-weight:900;line-height:1.4}
+.est-sim-qty span small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.est-sim-num{width:140px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);font-size:22px;font-weight:900;text-align:right;outline:none}
+.est-sim-num:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.est-sim-range{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;cursor:pointer;margin:6px 0 0;touch-action:pan-y}
+.est-sim-range::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:var(--track)}
+.est-sim-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:36px;border-radius:50%;background:var(--accent);border:3px solid var(--brand);box-shadow:0 8px 18px -8px rgba(11,42,91,.7);margin-top:-12px}
+.est-sim-range::-moz-range-track{height:12px;border-radius:999px;background:var(--track)}
+.est-sim-range::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--accent);border:3px solid var(--brand);box-shadow:0 8px 18px -8px rgba(11,42,91,.7)}
+.est-sim-range:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:14px}
+.est-sim-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:800;margin-top:-4px}
+.est-sim-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.est-sim-totals>div{background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;min-width:0}
+.est-sim-totals small{display:block;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.est-sim-totals b{display:block;font-size:clamp(19px,3.4vw,27px);font-weight:900;letter-spacing:-.02em;line-height:1.15;color:var(--brand-ink);overflow-wrap:anywhere}
+.est-sim-totals .est-sim-profit{background:var(--ok-bg);border-color:#12b76a}
+.est-sim-totals .est-sim-profit small{color:var(--ok)}
+.est-sim-totals .est-sim-profit b{color:var(--ok)}
+.est-sim-totals .est-sim-profit.neg{background:var(--bad-bg);border-color:#f0a49c}
+.est-sim-totals .est-sim-profit.neg small,.est-sim-totals .est-sim-profit.neg b{color:var(--bad)}
+.est-sim-per{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.est-sim-per b{color:var(--ink)}
+.est-sim-note{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+@media(max-width:640px){
+  .est-sim{padding:17px 16px}
+  .est-sim-totals{grid-template-columns:1fr 1fr}
+  .est-sim-totals .est-sim-profit{grid-column:1/-1}
+  .est-sim-totals .est-sim-profit b{font-size:30px}
+}
 /* organograma: caixas ligadas por setas, etapa a etapa */
 .est-flow{max-width:780px;margin:0 auto}
 .est-node{background:var(--card);border:2px solid var(--line2);border-radius:19px;padding:18px 20px;text-align:center}
@@ -1626,6 +1686,13 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
   .est-grid{gap:11px}
   .est-card{padding:15px 14px}
   .est-val{font-size:25px}
+  .est-rev-group{margin-top:20px}
+  .est-rev-title{font-size:17.5px;padding:12px 15px}
+  .est-rev-grid{gap:11px}
+  .est-rev-grid .est-val{font-size:28px}
+  .est-menu-btn{font-size:15px;padding:13px 4px}
+  .est-profit,.est-billing{padding:17px 16px}
+  .est-profit li{font-size:16px}
   .est-month{grid-template-columns:1fr}
   .est-node{padding:16px 15px}
   .est-node .est-val{font-size:30px}
@@ -4542,7 +4609,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0023";
+const APP_VERSION = "2026-12-19-0032";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13036,10 +13103,25 @@ function applyAdmRoleTabs(){
    is_super_admin no servidor antes de responder — esconder a aba
    aqui é só a camada visual. Contrato real da resposta (JSON):
    { ok:true, estrutura:{
-       receita:[{item,valor}], pagamentos:[{item,valor}],
+       receita:[{grupo,itens:[{item,valor,custo,margem}],
+                 fluxo:[{etapa,detalhe}],lucro:["..."],
+                 cobranca:["..."],
+                 simulador:{unidade,receita_por_usuario,
+                   custo_por_usuario,lucro_por_usuario,nota}}],
+       pagamentos:[{item,valor}],
        custos:[{fonte,item,valor}], fluxo:[{etapa,detalhe}],
        caches:"...", mes:[{item,valor}], margem:"...",
        regras:["..."] } }
+   A receita vem separada por frente (plano mensal, consulta
+   avulsa e Capivara) e a tela tem 3 menus internos — Plano,
+   Avulso e Capivara, começando no Plano. Fora dos menus só
+   ficam os botões: cada menu é completo, com os itens da
+   frente (preço em destaque, custo estimado e margem), o
+   organograma do fluxo dela, a estrutura de cobrança, o lucro
+   estimado, o simulador (slider + quantidade, totais ao vivo
+   calculados na tela) e as seções comuns repetidas dentro dele (custos
+   por fonte, pagamentos, caches e regras de ouro; custo por
+   carro/mês e margem geral no menu Plano).
    Erros: 401 = precisa entrar de novo; 403 = área exclusiva do
    dono. Tudo é escapado antes de entrar na tela. */
 var estruturaState={loaded:false,loading:false};
@@ -13063,77 +13145,239 @@ function estNodeHTML(n,idx,total){
     (n.detalhe?'<p>'+esc(n.detalhe)+'</p>':"")+
     '</div>';
 }
-function renderEstrutura(d){
-  d=d||{};
-  var h="";
-  if((d.receita||[]).length){
-    h+='<div class="sec-title"><h2>💰 O que o cliente paga</h2></div><div class="est-grid">'+
-      d.receita.map(function(r){
-        r=r||{};
-        return '<div class="est-card"><span class="lbl">'+esc(r.item||"")+'</span>'+
-          '<span class="est-val">'+esc(estValor(r.valor))+'</span></div>';
-      }).join("")+'</div>';
+function estReceitaItemHTML(r){
+  r=r||{};
+  var custo=estValor(r.custo),margem=estValor(r.margem),meta="";
+  if(custo||margem){
+    meta='<div class="est-rev-meta">'+
+      (custo?'<span><small>Custo estimado</small><b>'+esc(custo)+'</b></span>':"")+
+      (margem?'<span class="est-rev-margin"><small>Margem</small><b>'+esc(margem)+'</b></span>':"")+
+      '</div>';
   }
-  if((d.pagamentos||[]).length){
-    h+='<div class="est-pay">'+d.pagamentos.map(function(p){
+  return '<div class="est-card"><span class="lbl">'+esc(r.item||"")+'</span>'+
+    '<span class="est-val">'+esc(estValor(r.valor))+'</span>'+meta+'</div>';
+}
+/* Menus internos da Estrutura: Plano, Avulso e Capivara. Fora dos
+   menus só ficam os 3 botões — cada menu é completo e autossuficiente,
+   com as seções comuns (custos por fonte, pagamentos, caches e regras
+   de ouro) repetidas dentro dele. */
+var EST_MENUS=[
+  {key:"plano",label:"📅 Plano",fluxoTitulo:"🏗️ Organograma do fluxo de vigilância"},
+  {key:"avulso",label:"🔎 Avulso",fluxoTitulo:"🏗️ Organograma do fluxo da consulta avulsa"},
+  {key:"capivara",label:"🐾 Capivara",fluxoTitulo:"🏗️ Organograma do fluxo da Capivara"}
+];
+function estMenuKey(g,idx){
+  var nome=String((g&&g.grupo)||"").toLowerCase();
+  if(/capivara/.test(nome))return "capivara";
+  if(/mensal|plano|vigil/.test(nome))return "plano";
+  if(/avuls|consulta/.test(nome))return "avulso";
+  return (EST_MENUS[idx]||EST_MENUS[0]).key;
+}
+function estGrupoHTML(g){
+  g=g||{};
+  var itens=Array.isArray(g.itens)?g.itens:[];
+  if(!itens.length)return "";
+  return '<section class="est-rev-group">'+
+    (g.grupo?'<h3 class="est-rev-title">'+esc(g.grupo)+'</h3>':"")+
+    '<div class="est-rev-grid">'+itens.map(estReceitaItemHTML).join("")+'</div>'+
+    '</section>';
+}
+function estFluxoHTML(titulo,fluxo,caches){
+  fluxo=Array.isArray(fluxo)?fluxo:[];
+  if(!fluxo.length)
+    return caches?'<div class="est-cache-note">💾 '+esc(caches)+'</div>':"";
+  var h='<div class="sec-title"><h2>'+esc(titulo)+'</h2></div><div class="est-flow">';
+  fluxo.forEach(function(n,idx){
+    if(idx>0)h+='<div class="est-arrow" aria-hidden="true"><span>▼</span></div>';
+    h+=estNodeHTML(n,idx,fluxo.length);
+  });
+  if(caches)h+='<div class="est-cache-note">💾 '+esc(caches)+'</div>';
+  return h+'</div>';
+}
+function estLinhasHTML(titulo,linhas,cls){
+  var ls=(Array.isArray(linhas)?linhas:[]).filter(function(l){return String(l||"").trim()});
+  if(!ls.length)return "";
+  return '<div class="sec-title"><h2>'+esc(titulo)+'</h2></div><div class="'+cls+'"><ul>'+
+    ls.map(function(l){
+      return '<li><span class="ck" aria-hidden="true">✓</span><span>'+esc(l)+'</span></li>';
+    }).join("")+'</ul></div>';
+}
+function estCustosHTML(d){
+  if(!(d.custos||[]).length)return "";
+  /* agrupa por fonte, na ordem em que o servidor mandou — todos os
+     custos, sem deixar nenhum de fora, em cada menu */
+  var fontes=[],porFonte={};
+  d.custos.forEach(function(c){
+    c=c||{};
+    var f=String(c.fonte||"Outros");
+    if(!porFonte[f]){porFonte[f]=[];fontes.push(f)}
+    porFonte[f].push(c);
+  });
+  return '<div class="sec-title"><h2>🧾 O que custa cada operação</h2></div><div class="card">'+
+    fontes.map(function(f){
+      return '<h3 class="est-group">'+esc(f)+'</h3><ul class="adm-list">'+
+        porFonte[f].map(function(c){
+          return '<li class="adm-row"><div><b>'+esc(c.item||"")+'</b></div>'+
+            '<div class="adm-right"><span class="est-price'+(estFree(c.valor)?" free":"")+'">'+
+            esc(estValor(c.valor))+'</span></div></li>';
+        }).join("")+'</ul>';
+    }).join("")+'</div>';
+}
+function estPagamentosHTML(d){
+  if(!(d.pagamentos||[]).length)return "";
+  return '<div class="sec-title"><h2>💳 Pagamentos</h2></div><div class="est-pay" style="margin-top:0">'+
+    d.pagamentos.map(function(p){
       p=p||{};
       return '<span><b>'+esc(p.item||"")+'</b>'+esc(estValor(p.valor))+'</span>';
     }).join("")+'</div>';
+}
+function estMesHTML(d){
+  if(!(d.mes||[]).length&&!d.margem)return "";
+  var h='<div class="sec-title"><h2>📅 Custo estimado por carro/mês</h2></div>';
+  if((d.mes||[]).length){
+    h+='<div class="est-month">'+d.mes.map(function(m){
+      m=m||{};
+      return '<div class="est-card"><span class="lbl">'+esc(m.item||"")+'</span>'+
+        '<span class="est-val">'+esc(estValor(m.valor))+'</span></div>';
+    }).join("")+'</div>';
   }
-  if((d.custos||[]).length){
-    /* agrupa por fonte, na ordem em que o servidor mandou */
-    var fontes=[],porFonte={};
-    d.custos.forEach(function(c){
-      c=c||{};
-      var f=String(c.fonte||"Outros");
-      if(!porFonte[f]){porFonte[f]=[];fontes.push(f)}
-      porFonte[f].push(c);
-    });
-    h+='<div class="sec-title"><h2>🧾 O que custa cada operação</h2></div><div class="card">'+
-      fontes.map(function(f){
-        return '<h3 class="est-group">'+esc(f)+'</h3><ul class="adm-list">'+
-          porFonte[f].map(function(c){
-            return '<li class="adm-row"><div><b>'+esc(c.item||"")+'</b></div>'+
-              '<div class="adm-right"><span class="est-price'+(estFree(c.valor)?" free":"")+'">'+
-              esc(estValor(c.valor))+'</span></div></li>';
-          }).join("")+'</ul>';
-      }).join("")+'</div>';
-  }
-  if((d.fluxo||[]).length||d.caches){
-    h+='<div class="sec-title"><h2>🏗️ Organograma do fluxo de custo</h2></div><div class="est-flow">';
-    (d.fluxo||[]).forEach(function(n,idx){
-      if(idx>0)h+='<div class="est-arrow" aria-hidden="true"><span>▼</span></div>';
-      h+=estNodeHTML(n,idx,d.fluxo.length);
-    });
-    if(d.caches)
-      h+='<div class="est-cache-note">💾 '+esc(d.caches)+'</div>';
-    h+='</div>';
-  }
-  if((d.mes||[]).length||d.margem){
-    h+='<div class="sec-title"><h2>📅 Custo estimado por carro/mês</h2></div>';
-    if((d.mes||[]).length){
-      h+='<div class="est-month">'+d.mes.map(function(m){
-        m=m||{};
-        return '<div class="est-card"><span class="lbl">'+esc(m.item||"")+'</span>'+
-          '<span class="est-val">'+esc(estValor(m.valor))+'</span></div>';
-      }).join("")+'</div>';
-    }
-    if(d.margem){
-      var margem=String(d.margem);
-      h+='<div class="est-margin"><span class="lbl">Margem</span>'+
-        (margem.length<=28?'<b>'+esc(margem)+'</b>'
-                          :'<p class="est-margin-txt">'+esc(margem)+'</p>')+
-        '</div>';
-    }
-  }
-  var regras=(d.regras||[]).filter(function(r){return String(r||"").trim()});
-  if(regras.length){
-    h+='<div class="sec-title"><h2>👑 Regras de ouro</h2></div><div class="est-rules"><ul>'+
-      regras.map(function(r){
-        return '<li><span class="ck" aria-hidden="true">✓</span><span>'+esc(r)+'</span></li>';
-      }).join("")+'</ul></div>';
+  if(d.margem){
+    var margem=String(d.margem);
+    h+='<div class="est-margin"><span class="lbl">Margem</span>'+
+      (margem.length<=28?'<b>'+esc(margem)+'</b>'
+                        :'<p class="est-margin-txt">'+esc(margem)+'</p>')+
+      '</div>';
   }
   return h;
+}
+function estRegrasHTML(d){
+  var regras=(d.regras||[]).filter(function(r){return String(r||"").trim()});
+  if(!regras.length)return "";
+  return '<div class="sec-title"><h2>👑 Regras de ouro</h2></div><div class="est-rules"><ul>'+
+    regras.map(function(r){
+      return '<li><span class="ck" aria-hidden="true">✓</span><span>'+esc(r)+'</span></li>';
+    }).join("")+'</ul></div>';
+}
+var EST_SIM_MAX=5000,EST_SIM_INICIAL=100;
+function estSimuladorHTML(g){
+  var s=g&&g.simulador;
+  if(!s||typeof s!=="object")return "";
+  var receita=Number(s.receita_por_usuario)||0;
+  var custo=Number(s.custo_por_usuario)||0;
+  var lucro=Number(s.lucro_por_usuario)||0;
+  var unidade=String(s.unidade||"usuários");
+  var q=EST_SIM_INICIAL;
+  return '<div class="sec-title"><h2>🎚️ Simulador</h2></div>'+
+    '<div class="est-sim" data-sim-receita="'+receita+'" data-sim-custo="'+custo+'" data-sim-lucro="'+lucro+'">'+
+    '<label class="est-sim-qty"><span>Quantidade<small>'+esc(unidade)+'</small></span>'+
+    '<input class="est-sim-num" type="number" min="0" max="'+EST_SIM_MAX+'" step="10" value="'+q+'" inputmode="numeric"></label>'+
+    '<input class="est-sim-range" type="range" min="0" max="'+EST_SIM_MAX+'" step="10" value="'+q+'"'+
+    ' aria-label="Quantidade para simular ('+esc(unidade)+')">'+
+    '<div class="est-sim-scale"><span>0</span><span>'+EST_SIM_MAX.toLocaleString("pt-BR")+'</span></div>'+
+    '<div class="est-sim-totals">'+
+    '<div><small>Receita total</small><b data-sim-out="receita">'+esc(fmtMoney(q*receita))+'</b></div>'+
+    '<div><small>Custo total</small><b data-sim-out="custo">'+esc(fmtMoney(q*custo))+'</b></div>'+
+    '<div class="est-sim-profit'+(q*lucro<0?" neg":"")+'"><small>Lucro total</small><b data-sim-out="lucro">'+esc(fmtMoney(q*lucro))+'</b></div>'+
+    '</div>'+
+    '<p class="est-sim-per">Por unidade ('+esc(unidade)+'): receita <b>'+esc(fmtMoney(receita))+'</b>'+
+    ' · custo <b>'+esc(fmtMoney(custo))+'</b> · lucro <b>'+esc(fmtMoney(lucro))+'</b></p>'+
+    (s.nota?'<p class="est-sim-note">'+esc(s.nota)+'</p>':"")+
+    '</div>';
+}
+function estSimUpdate(sim,valor,origem){
+  var q=Number(valor);
+  if(isNaN(q))q=0;
+  q=Math.max(0,Math.min(EST_SIM_MAX,Math.round(q)));
+  var range=sim.querySelector(".est-sim-range"),num=sim.querySelector(".est-sim-num");
+  if(range)range.value=Math.round(q/10)*10;
+  if(num&&origem!=="num")num.value=q;
+  var totais={receita:q*(Number(sim.dataset.simReceita)||0),
+              custo:q*(Number(sim.dataset.simCusto)||0),
+              lucro:q*(Number(sim.dataset.simLucro)||0)};
+  Object.keys(totais).forEach(function(k){
+    var out=sim.querySelector('[data-sim-out="'+k+'"]');
+    if(out)out.textContent=fmtMoney(totais[k]);
+  });
+  var profit=sim.querySelector(".est-sim-profit");
+  if(profit)profit.classList.toggle("neg",totais.lucro<0);
+}
+function renderEstrutura(d){
+  d=d||{};
+  var receita=Array.isArray(d.receita)?d.receita:[];
+  var agrupada=receita.some(function(g){return g&&Array.isArray(g.itens)});
+  /* resposta antiga, sem grupos: a lista plana entra no menu Plano */
+  var grupos=agrupada?receita:
+    (receita.length?[{grupo:"💰 O que o cliente paga",itens:receita}]:[]);
+  var porMenu={plano:[],avulso:[],capivara:[]};
+  grupos.forEach(function(g,idx){porMenu[estMenuKey(g,idx)].push(g||{})});
+  /* seções comuns repetidas dentro de cada menu */
+  var comum=estCustosHTML(d)+estPagamentosHTML(d)+estRegrasHTML(d);
+  var botoes=EST_MENUS.map(function(m){
+    var ativo=m.key==="plano";
+    return '<button class="est-menu-btn" role="tab" id="est-menubtn-'+m.key+'"'+
+      ' aria-selected="'+(ativo?"true":"false")+'" aria-controls="est-panel-'+m.key+'"'+
+      ' data-est-menu="'+m.key+'" type="button">'+esc(m.label)+'</button>';
+  }).join("");
+  var paineis=EST_MENUS.map(function(m){
+    var gs=porMenu[m.key],h="";
+    gs.forEach(function(g){h+=estGrupoHTML(g)});
+    if(!gs.length)
+      h+='<div class="card" style="margin-top:12px"><p class="adm-empty">Nada cadastrado para esta frente ainda no servidor.</p></div>';
+    /* custo por carro/mês e margem geral fazem sentido no plano mensal */
+    if(m.key==="plano")h+=estMesHTML(d);
+    /* organograma da frente; no Plano, sem fluxo do grupo, vale o geral */
+    var temFluxo=false;
+    gs.forEach(function(g){
+      if(Array.isArray(g.fluxo)&&g.fluxo.length){
+        temFluxo=true;
+        h+=estFluxoHTML(m.fluxoTitulo,g.fluxo,d.caches);
+      }
+    });
+    if(!temFluxo)
+      h+=estFluxoHTML(m.fluxoTitulo,m.key==="plano"?d.fluxo:[],d.caches);
+    gs.forEach(function(g){h+=estLinhasHTML("🧾 Estrutura de cobrança",g.cobranca,"est-billing")});
+    gs.forEach(function(g){h+=estLinhasHTML("💰 Lucro estimado",g.lucro,"est-profit")});
+    gs.forEach(function(g){h+=estSimuladorHTML(g)});
+    h+=comum;
+    return '<section class="est-menu-panel" role="tabpanel" id="est-panel-'+m.key+'"'+
+      ' aria-labelledby="est-menubtn-'+m.key+'" data-est-panel="'+m.key+'"'+
+      (m.key==="plano"?"":" hidden")+'>'+h+'</section>';
+  }).join("");
+  if(!grupos.length&&!comum&&!estMesHTML(d)&&!(d.fluxo||[]).length&&!d.caches)return "";
+  return '<div class="est-menus" role="tablist" aria-label="Frentes da estrutura">'+botoes+'</div>'+paineis;
+}
+function setEstMenu(body,name){
+  body.querySelectorAll("[data-est-menu]").forEach(function(b){
+    b.setAttribute("aria-selected",b.dataset.estMenu===name?"true":"false");
+  });
+  body.querySelectorAll("[data-est-panel]").forEach(function(p){
+    p.hidden=p.dataset.estPanel!==name;
+  });
+}
+function bindEstMenus(body){
+  if(!body||body.dataset.estMenusBound)return;
+  body.dataset.estMenusBound="1";
+  body.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-est-menu]"):null;
+    if(btn)setEstMenu(body,btn.dataset.estMenu);
+  });
+  /* simulador de cada menu: slider e campo numérico sincronizados,
+     totais recalculados na hora, sem chamar o servidor */
+  body.addEventListener("input",function(e){
+    var el=e.target;
+    if(!el.classList||!el.closest)return;
+    var sim=el.closest(".est-sim");
+    if(!sim)return;
+    if(el.classList.contains("est-sim-range"))estSimUpdate(sim,el.value,"range");
+    else if(el.classList.contains("est-sim-num"))estSimUpdate(sim,el.value,"num");
+  });
+  body.addEventListener("change",function(e){
+    var el=e.target;
+    if(el.classList&&el.classList.contains("est-sim-num")&&el.closest){
+      var sim=el.closest(".est-sim");
+      if(sim)estSimUpdate(sim,el.value,"range");
+    }
+  });
 }
 function loadEstrutura(force){
   var body=document.getElementById("adm-estrutura-body");
@@ -13163,6 +13407,7 @@ function loadEstrutura(force){
     }
     estruturaState.loaded=true;
     body.innerHTML=html;
+    bindEstMenus(body);
   }).catch(function(err){
     estruturaState.loading=false;
     if(err&&err.status===401){
