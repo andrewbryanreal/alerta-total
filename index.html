@@ -1641,11 +1641,39 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-sim-per{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
 .est-sim-per b{color:var(--ink)}
 .est-sim-note{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+/* modos do simulador: Geral (uma quantidade) ou Por plano/item
+   (uma quantidade para cada plano/item, total da mistura embaixo) */
+.est-sim-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:7px;margin-bottom:18px}
+.est-sim-mode-btn{border:0;background:none;color:var(--muted);font-weight:900;font-size:15.5px;padding:13px 8px;border-radius:11px;min-height:50px;white-space:nowrap}
+.est-sim-mode-btn:hover{background:var(--blue-bg);color:var(--brand-ink)}
+.est-sim-mode-btn[aria-pressed="true"]{background:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.8)}
+.est-sim-mode-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.est-sim-itens .est-sim-note{margin:0 0 14px;font-size:14px}
+.est-sim-item{background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.est-sim-item:first-of-type{margin-top:0}
+.est-sim-item-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.est-sim-item-head h3{margin:0;font-size:18px;line-height:1.3}
+.est-sim-item-num{width:120px;padding:11px 13px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:21px;font-weight:900;text-align:right;outline:none}
+.est-sim-item-num:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.est-sim-item-per{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.est-sim-item-per b{color:var(--ink)}
+.est-sim-item-totals{margin-top:12px}
+.est-sim-item-totals>div{background:var(--card);padding:12px 13px}
+.est-sim-item-totals b{font-size:clamp(15.5px,2.6vw,20px)}
+.est-sim-mix{margin-top:20px;border-top:2px dashed var(--line2);padding-top:16px}
+.est-sim-mix h3{margin:0;font-size:19px;line-height:1.35}
+.est-sim-mix h3 small{display:block;font-size:13.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.est-sim-mix .est-sim-totals{margin-top:13px}
 @media(max-width:640px){
   .est-sim{padding:17px 16px}
   .est-sim-totals{grid-template-columns:1fr 1fr}
   .est-sim-totals .est-sim-profit{grid-column:1/-1}
   .est-sim-totals .est-sim-profit b{font-size:30px}
+  .est-sim-item{padding:15px 14px}
+  .est-sim-item-totals{grid-template-columns:repeat(3,1fr);gap:8px}
+  .est-sim-item-totals .est-sim-profit{grid-column:auto}
+  .est-sim-item-totals .est-sim-profit b{font-size:clamp(15.5px,4.4vw,19px)}
+  .est-sim-item-totals>div{padding:11px 10px}
 }
 /* organograma: caixas ligadas por setas, etapa a etapa */
 .est-flow{max-width:780px;margin:0 auto}
@@ -4630,7 +4658,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0037";
+const APP_VERSION = "2026-12-19-0042";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13129,7 +13157,8 @@ function applyAdmRoleTabs(){
                  fluxo:[{etapa,detalhe}],lucro:["..."],
                  cobranca:["..."],total_custo:["..."],
                  simulador:{unidade,receita_por_usuario,
-                   custo_por_usuario,lucro_por_usuario,nota}}],
+                   custo_por_usuario,lucro_por_usuario,nota,
+                   itens:[{nome,receita,custo,lucro}]}}],
        pagamentos:[{item,valor}],
        custos:[{fonte,item,valor}], fluxo:[{etapa,detalhe}],
        caches:"...", mes:[{item,valor}], margem:"...",
@@ -13140,7 +13169,9 @@ function applyAdmRoleTabs(){
    ficam os botões: cada menu é completo, com os itens da
    frente (preço em destaque, custo estimado e margem), o
    organograma do fluxo dela, a estrutura de cobrança, o lucro
-   estimado, o simulador (slider + quantidade, totais ao vivo
+   estimado, o simulador (modo Geral com slider + quantidade e
+   modo Por plano/item, um slider + campo para cada item de
+   simulador.itens com o total da mistura; totais ao vivo
    calculados na tela) e as seções comuns repetidas dentro dele (custos
    por fonte, pagamentos, caches e regras de ouro; custo por
    carro/mês, margem geral e os cenários do carro — um card por
@@ -13314,6 +13345,27 @@ function estRegrasHTML(d){
     }).join("")+'</ul></div>';
 }
 var EST_SIM_MAX=5000,EST_SIM_INICIAL=100;
+function estSimClamp(valor){
+  var q=Number(valor);
+  if(isNaN(q))q=0;
+  return Math.max(0,Math.min(EST_SIM_MAX,Math.round(q)));
+}
+function estSimTotalsHTML(attr,sufixo,receita,custo,lucro,extraCls){
+  return '<div class="est-sim-totals'+(extraCls?" "+extraCls:"")+'">'+
+    '<div><small>Receita'+sufixo+'</small><b data-'+attr+'="receita">'+esc(fmtMoney(receita))+'</b></div>'+
+    '<div><small>Custo'+sufixo+'</small><b data-'+attr+'="custo">'+esc(fmtMoney(custo))+'</b></div>'+
+    '<div class="est-sim-profit'+(lucro<0?" neg":"")+'"><small>Lucro'+sufixo+'</small><b data-'+attr+'="lucro">'+esc(fmtMoney(lucro))+'</b></div>'+
+    '</div>';
+}
+function estSimScaleHTML(){
+  return '<div class="est-sim-scale"><span>0</span><span>'+EST_SIM_MAX.toLocaleString("pt-BR")+'</span></div>';
+}
+/* Simulador da frente em dois modos: "Geral" (uma quantidade só,
+   pelos valores médios da frente) e "Por plano/item" (um slider +
+   campo para CADA item de simulador.itens — ex.: 30 Essencial e
+   20 Frota — com receita/custo/lucro por item e o TOTAL da
+   mistura somado embaixo). Valores vêm do servidor; a conta é
+   local, sem nova chamada. Sem itens no payload, só o Geral. */
 function estSimuladorHTML(g){
   var s=g&&g.simulador;
   if(!s||typeof s!=="object")return "";
@@ -13322,39 +13374,124 @@ function estSimuladorHTML(g){
   var lucro=Number(s.lucro_por_usuario)||0;
   var unidade=String(s.unidade||"usuários");
   var q=EST_SIM_INICIAL;
-  return '<div class="sec-title"><h2>🎚️ Simulador</h2></div>'+
-    '<div class="est-sim" data-sim-receita="'+receita+'" data-sim-custo="'+custo+'" data-sim-lucro="'+lucro+'">'+
+  var itens=(Array.isArray(s.itens)?s.itens:[]).filter(function(it){
+    return it&&String(it.nome||"").trim();
+  }).map(function(it){
+    return {nome:String(it.nome).trim(),
+            receita:Number(it.receita)||0,
+            custo:Number(it.custo)||0,
+            lucro:Number(it.lucro)||0};
+  });
+  var h='<div class="sec-title"><h2>🎚️ Simulador</h2></div>'+
+    '<div class="est-sim" data-sim-receita="'+receita+'" data-sim-custo="'+custo+'" data-sim-lucro="'+lucro+'">';
+  if(itens.length){
+    h+='<div class="est-sim-modes" role="group" aria-label="Modo do simulador">'+
+      '<button class="est-sim-mode-btn" type="button" data-sim-mode-btn="geral" aria-pressed="true">Geral</button>'+
+      '<button class="est-sim-mode-btn" type="button" data-sim-mode-btn="itens" aria-pressed="false">Por plano/item</button>'+
+      '</div>';
+  }
+  h+='<div data-sim-panel="geral">'+
     '<label class="est-sim-qty"><span>Quantidade<small>'+esc(unidade)+'</small></span>'+
     '<input class="est-sim-num" type="number" min="0" max="'+EST_SIM_MAX+'" step="10" value="'+q+'" inputmode="numeric"></label>'+
     '<input class="est-sim-range" type="range" min="0" max="'+EST_SIM_MAX+'" step="10" value="'+q+'"'+
     ' aria-label="Quantidade para simular ('+esc(unidade)+')">'+
-    '<div class="est-sim-scale"><span>0</span><span>'+EST_SIM_MAX.toLocaleString("pt-BR")+'</span></div>'+
-    '<div class="est-sim-totals">'+
-    '<div><small>Receita total</small><b data-sim-out="receita">'+esc(fmtMoney(q*receita))+'</b></div>'+
-    '<div><small>Custo total</small><b data-sim-out="custo">'+esc(fmtMoney(q*custo))+'</b></div>'+
-    '<div class="est-sim-profit'+(q*lucro<0?" neg":"")+'"><small>Lucro total</small><b data-sim-out="lucro">'+esc(fmtMoney(q*lucro))+'</b></div>'+
-    '</div>'+
+    estSimScaleHTML()+
+    estSimTotalsHTML("sim-out"," total",q*receita,q*custo,q*lucro)+
     '<p class="est-sim-per">Por unidade ('+esc(unidade)+'): receita <b>'+esc(fmtMoney(receita))+'</b>'+
     ' · custo <b>'+esc(fmtMoney(custo))+'</b> · lucro <b>'+esc(fmtMoney(lucro))+'</b></p>'+
-    (s.nota?'<p class="est-sim-note">'+esc(s.nota)+'</p>':"")+
     '</div>';
+  if(itens.length){
+    /* mistura inicial de exemplo: 30 do primeiro item e 20 do
+       último, para já abrir mostrando a soma dos dois */
+    var mix={q:0,receita:0,custo:0,lucro:0};
+    var itensHTML=itens.map(function(it,idx){
+      var iq=idx===0?30:(idx===itens.length-1&&itens.length>1?20:0);
+      mix.q+=iq;mix.receita+=iq*it.receita;mix.custo+=iq*it.custo;mix.lucro+=iq*it.lucro;
+      return '<div class="est-sim-item" data-item-receita="'+it.receita+'" data-item-custo="'+it.custo+'" data-item-lucro="'+it.lucro+'">'+
+        '<div class="est-sim-item-head"><h3>'+esc(it.nome)+'</h3>'+
+        '<input class="est-sim-item-num" type="number" min="0" max="'+EST_SIM_MAX+'" step="10" value="'+iq+'" inputmode="numeric"'+
+        ' aria-label="Quantidade de '+esc(it.nome)+' ('+esc(unidade)+')"></div>'+
+        '<p class="est-sim-item-per">Por unidade: receita <b>'+esc(fmtMoney(it.receita))+'</b>'+
+        ' · custo <b>'+esc(fmtMoney(it.custo))+'</b> · lucro <b>'+esc(fmtMoney(it.lucro))+'</b></p>'+
+        '<input class="est-sim-range est-sim-item-range" type="range" min="0" max="'+EST_SIM_MAX+'" step="10" value="'+iq+'"'+
+        ' aria-label="Quantidade de '+esc(it.nome)+' para simular ('+esc(unidade)+')">'+
+        estSimScaleHTML()+
+        estSimTotalsHTML("item-out","",iq*it.receita,iq*it.custo,iq*it.lucro,"est-sim-item-totals")+
+        '</div>';
+    }).join("");
+    h+='<div class="est-sim-itens" data-sim-panel="itens" hidden>'+
+      '<p class="est-sim-note">Arraste cada plano/item — por exemplo 30 de um e 20 de outro — e o total embaixo soma a mistura.</p>'+
+      itensHTML+
+      '<div class="est-sim-mix"><h3>🧮 Total da mistura'+
+      '<small data-mix-qty>'+mix.q.toLocaleString("pt-BR")+' no total ('+esc(unidade)+')</small></h3>'+
+      estSimTotalsHTML("mix-out"," total",mix.receita,mix.custo,mix.lucro)+
+      '</div></div>';
+  }
+  h+=(s.nota?'<p class="est-sim-note">'+esc(s.nota)+'</p>':"")+'</div>';
+  return h;
+}
+function estSimSetMode(sim,mode){
+  sim.querySelectorAll("[data-sim-mode-btn]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.simModeBtn===mode?"true":"false");
+  });
+  sim.querySelectorAll("[data-sim-panel]").forEach(function(p){
+    p.hidden=p.dataset.simPanel!==mode;
+  });
 }
 function estSimUpdate(sim,valor,origem){
-  var q=Number(valor);
-  if(isNaN(q))q=0;
-  q=Math.max(0,Math.min(EST_SIM_MAX,Math.round(q)));
-  var range=sim.querySelector(".est-sim-range"),num=sim.querySelector(".est-sim-num");
+  var q=estSimClamp(valor);
+  var panel=sim.querySelector('[data-sim-panel="geral"]')||sim;
+  var range=panel.querySelector(".est-sim-range"),num=panel.querySelector(".est-sim-num");
   if(range)range.value=Math.round(q/10)*10;
   if(num&&origem!=="num")num.value=q;
   var totais={receita:q*(Number(sim.dataset.simReceita)||0),
               custo:q*(Number(sim.dataset.simCusto)||0),
               lucro:q*(Number(sim.dataset.simLucro)||0)};
   Object.keys(totais).forEach(function(k){
-    var out=sim.querySelector('[data-sim-out="'+k+'"]');
+    var out=panel.querySelector('[data-sim-out="'+k+'"]');
     if(out)out.textContent=fmtMoney(totais[k]);
   });
-  var profit=sim.querySelector(".est-sim-profit");
+  var profit=panel.querySelector(".est-sim-profit");
   if(profit)profit.classList.toggle("neg",totais.lucro<0);
+}
+function estSimMixUpdate(sim){
+  var mix={q:0,receita:0,custo:0,lucro:0};
+  sim.querySelectorAll(".est-sim-item").forEach(function(item){
+    var num=item.querySelector(".est-sim-item-num");
+    var q=estSimClamp(num?num.value:0);
+    mix.q+=q;
+    mix.receita+=q*(Number(item.dataset.itemReceita)||0);
+    mix.custo+=q*(Number(item.dataset.itemCusto)||0);
+    mix.lucro+=q*(Number(item.dataset.itemLucro)||0);
+  });
+  ["receita","custo","lucro"].forEach(function(k){
+    var out=sim.querySelector('[data-mix-out="'+k+'"]');
+    if(out)out.textContent=fmtMoney(mix[k]);
+  });
+  var qty=sim.querySelector("[data-mix-qty]");
+  if(qty){
+    var unidade=String(qty.textContent).replace(/^[\d.]+\s+no total/,"").trim();
+    qty.textContent=mix.q.toLocaleString("pt-BR")+" no total"+(unidade?" "+unidade:"");
+  }
+  var profit=sim.querySelector(".est-sim-mix .est-sim-profit");
+  if(profit)profit.classList.toggle("neg",mix.lucro<0);
+}
+function estSimItemUpdate(item,valor,origem){
+  var q=estSimClamp(valor);
+  var range=item.querySelector(".est-sim-item-range"),num=item.querySelector(".est-sim-item-num");
+  if(range)range.value=Math.round(q/10)*10;
+  if(num&&origem!=="num")num.value=q;
+  var totais={receita:q*(Number(item.dataset.itemReceita)||0),
+              custo:q*(Number(item.dataset.itemCusto)||0),
+              lucro:q*(Number(item.dataset.itemLucro)||0)};
+  Object.keys(totais).forEach(function(k){
+    var out=item.querySelector('[data-item-out="'+k+'"]');
+    if(out)out.textContent=fmtMoney(totais[k]);
+  });
+  var profit=item.querySelector(".est-sim-profit");
+  if(profit)profit.classList.toggle("neg",totais.lucro<0);
+  var sim=item.closest?item.closest(".est-sim"):null;
+  if(sim)estSimMixUpdate(sim);
 }
 /* Total do custo da frente: linhas prontas do servidor
    (total_custo), sempre a última seção do menu, em destaque. */
@@ -13431,14 +13568,28 @@ function bindEstMenus(body){
   if(!body||body.dataset.estMenusBound)return;
   body.dataset.estMenusBound="1";
   body.addEventListener("click",function(e){
-    var btn=e.target.closest?e.target.closest("[data-est-menu]"):null;
+    if(!e.target.closest)return;
+    var modeBtn=e.target.closest("[data-sim-mode-btn]");
+    if(modeBtn){
+      var sim=modeBtn.closest(".est-sim");
+      if(sim)estSimSetMode(sim,modeBtn.dataset.simModeBtn);
+      return;
+    }
+    var btn=e.target.closest("[data-est-menu]");
     if(btn)setEstMenu(body,btn.dataset.estMenu);
   });
   /* simulador de cada menu: slider e campo numérico sincronizados,
-     totais recalculados na hora, sem chamar o servidor */
+     totais recalculados na hora, sem chamar o servidor — no modo
+     Por plano/item, cada item recalcula o seu e o total da mistura */
   body.addEventListener("input",function(e){
     var el=e.target;
     if(!el.classList||!el.closest)return;
+    var item=el.closest(".est-sim-item");
+    if(item){
+      if(el.classList.contains("est-sim-item-range"))estSimItemUpdate(item,el.value,"range");
+      else if(el.classList.contains("est-sim-item-num"))estSimItemUpdate(item,el.value,"num");
+      return;
+    }
     var sim=el.closest(".est-sim");
     if(!sim)return;
     if(el.classList.contains("est-sim-range"))estSimUpdate(sim,el.value,"range");
@@ -13446,7 +13597,11 @@ function bindEstMenus(body){
   });
   body.addEventListener("change",function(e){
     var el=e.target;
-    if(el.classList&&el.classList.contains("est-sim-num")&&el.closest){
+    if(!el.classList||!el.closest)return;
+    if(el.classList.contains("est-sim-item-num")){
+      var item=el.closest(".est-sim-item");
+      if(item)estSimItemUpdate(item,el.value,"range");
+    }else if(el.classList.contains("est-sim-num")){
       var sim=el.closest(".est-sim");
       if(sim)estSimUpdate(sim,el.value,"range");
     }
