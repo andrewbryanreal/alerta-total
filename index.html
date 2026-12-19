@@ -574,6 +574,39 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
   .hero-proof-center{gap:18px}
 }
 
+/* conta sem plano: Radar e Capivara liberados só com o cadastro */
+.free-access{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.free-seal{display:inline-block;background:var(--ok-bg);color:var(--ok-ink);font-weight:900;font-size:13px;letter-spacing:.04em;padding:8px 16px;border-radius:999px;margin-bottom:16px}
+.free-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1020px;margin:0 auto;align-items:stretch}
+.free-card{border-radius:26px;padding:30px 28px;display:flex;flex-direction:column}
+.free-card.radar{background:linear-gradient(160deg,var(--brand),#081f42);color:#fff;box-shadow:var(--shadow)}
+.free-card.capivara{background:var(--card2);border:2px solid var(--line)}
+.free-card .free-tag{align-self:flex-start;font-weight:900;font-size:12.5px;letter-spacing:.05em;padding:7px 14px;border-radius:999px}
+.free-card.radar .free-tag{background:var(--accent);color:var(--accent-ink)}
+.free-card.capivara .free-tag{background:var(--ok-bg);color:var(--ok-ink)}
+.free-card h3{font-size:26px;line-height:1.2;margin:16px 0 10px;font-weight:900}
+.free-card p{line-height:1.65;font-size:15.5px;margin:0 0 20px}
+.free-card.radar p{color:#dbe7fb}
+.free-card.capivara p{color:var(--muted)}
+.free-card p b{color:inherit}
+.free-card.capivara p b{color:var(--ink)}
+.free-price{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:auto 0 6px}
+.free-price small{font-size:15px;font-weight:800;letter-spacing:0}
+.free-card.radar .free-price small{color:#c9dcfa}
+.free-card.capivara .free-price small{color:var(--muted)}
+.free-prices{list-style:none;margin:auto 0 6px;padding:0;display:grid;gap:9px;font-size:16px}
+.free-prices li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:9px}
+.free-prices li:first-child{border-top:0;padding-top:0}
+.free-prices b{white-space:nowrap}
+.free-note{font-size:13.5px;line-height:1.55;margin:0 0 20px}
+.free-card.radar .free-note{color:#c9dcfa}
+.free-card.capivara .free-note{color:var(--muted)}
+.free-card .btn{width:100%;padding:17px 20px;font-size:16.5px}
+.free-foot{text-align:center;color:var(--muted);font-size:15px;line-height:1.65;max-width:44rem;margin:26px auto 0}
+.free-foot b{color:var(--ink)}
+@media(max-width:860px){.free-grid{grid-template-columns:1fr;max-width:560px}}
+@media(max-width:560px){.free-card{padding:26px 20px}.free-card h3{font-size:23px}.free-price{font-size:36px}}
+
 /* ============ LOGIN ============ */
 .login-shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
 .login-side{background:linear-gradient(160deg,var(--brand),var(--brand2));color:#fff;padding:44px 52px;display:flex;flex-direction:column}
@@ -2715,6 +2748,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <span>Alerta <em>Total</em><small>Monitoramento de localização</small></span>
       </a>
       <nav class="topnav">
+        <a href="#sem-plano">Radar e Capivara</a>
         <a href="#termometro">Termômetro</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#planos">Planos</a>
@@ -2772,7 +2806,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <span class="p-go">Proteger a frota</span>
           </button>
         </div>
-        <p class="foot">Sem fidelidade. Quitou, cancelou.<br>Débito automático: você esquece, a vigia não.</p>
+        <p class="foot">Sem fidelidade. Quitou, cancelou.<br>Débito automático: você esquece, a vigia não.<br><b>Sem plano ainda?</b> O Radar e a Capivara já ficam liberados só com o cadastro. <a href="#sem-plano" style="color:var(--brand-ink);font-weight:900">Ver como funciona ↓</a></p>
       </div>
 
       <div class="hero-avulsa">
@@ -2794,6 +2828,40 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </form>
       </div>
+    </div>
+  </section>
+
+  <!-- 1b · CONTA SEM PLANO: RADAR E CAPIVARA LIBERADOS -->
+  <section class="section free-access" id="sem-plano">
+    <div class="wrap">
+      <div class="sec-head sec-center">
+        <span class="free-seal">✅ CADASTRO GRÁTIS · SEM ASSINAR PLANO</span>
+        <h2>Crie sua conta e já use o Radar e a Capivara</h2>
+        <p>Você <b>não precisa assinar um plano</b> para entrar: criou a conta e confirmou o WhatsApp, o <b>Radar</b> e a <b>Capivara</b> já ficam liberados para você. O plano mensal é só para a <b>vigilância do carro</b> nos tribunais.</p>
+      </div>
+      <div class="free-grid">
+        <article class="free-card radar">
+          <span class="free-tag">📡 GRÁTIS NA SUA CONTA</span>
+          <h3>Radar de tag</h3>
+          <p>O localizador do banco pode colar uma <b>tag com ímã</b> escondida no seu carro para voltar depois com o oficial. O Radar varre o <b>Bluetooth do seu celular</b>, mostra a proximidade da tag e vibra conforme você chega perto — você acha e arranca, <b>sem pagar ninguém</b>.</p>
+          <div class="free-price">Grátis <small>· sem mensalidade</small></div>
+          <p class="free-note">Liberado assim que você cria a conta. Por enquanto, a varredura real funciona em celulares Android.</p>
+          <button class="btn btn-accent" data-nav="login" data-auth="cadastro" data-free-go="radar" type="button">Criar conta grátis e abrir o Radar</button>
+        </article>
+        <article class="free-card capivara">
+          <span class="free-tag">🦫 SEM PLANO · PAGUE SÓ A CONSULTA</span>
+          <h3>Capivara do carro</h3>
+          <p>A ficha do carro <b>só pela placa</b>: gravame e banco do financiamento, Renajud, débitos, sinistro e leilão, direto das <b>bases oficiais</b>, com relatório na tela e <b>PDF para baixar</b>. Sem assinatura: você paga no Pix <b>só quando gerar</b>, pelo mesmo preço de sempre.</p>
+          <ul class="free-prices">
+            <li><span>Básica</span><b>R$ 14,90</b></li>
+            <li><span>Completa</span><b>R$ 29,90</b></li>
+            <li><span>Total</span><b>R$ 59,90</b></li>
+          </ul>
+          <p class="free-note">Preço fechado por consulta, sem mensalidade e sem precisar de plano.</p>
+          <button class="btn btn-brand" data-nav="login" data-auth="cadastro" data-free-go="capivara" type="button">Criar conta grátis e abrir a Capivara</button>
+        </article>
+      </div>
+      <p class="free-foot">Criar a conta <b>não cobra nada</b> e não te prende a plano nenhum. Se depois você quiser ser <b>avisado no WhatsApp</b> quando a procura do banco andar, aí sim você assina a vigilância — quando quiser.</p>
     </div>
   </section>
 
@@ -2955,6 +3023,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   <section class="section" id="duvidas">
     <div class="wrap faq-wrap">
       <div class="sec-head sec-center"><h2>As desculpas que custam um carro</h2></div>
+      <details><summary>Preciso assinar um plano para usar o Radar e a Capivara?</summary><p>Não. É só <b>criar sua conta grátis</b> e confirmar o WhatsApp: o <b>Radar de tag</b> fica liberado <b>grátis</b>, sem mensalidade, e a <b>Capivara</b> fica liberada para você gerar quando quiser, pagando <b>só a consulta no Pix</b> — Básica R$ 14,90, Completa R$ 29,90 ou Total R$ 59,90, o mesmo preço de sempre. O plano mensal é outra coisa: é a <b>vigilância do seu carro</b> nos tribunais, com alerta no WhatsApp quando a procura andar. Você assina se e quando quiser.</p></details>
       <details><summary>O banco entrou com o processo. Já perdi o carro?</summary><p>Ainda não — mas o relógio começou e ele não para. Processo aberto, sozinho, não leva carro nenhum: quem leva é a localização pelo oficial de justiça. A tag de cor separa o processo que só existe no papel do oficial que já está procurando, já foi ao endereço ou já localizou o veículo. Quanto mais vermelha ela fica, menos tempo você tem para quitar — e quem não acompanha só descobre no último estágio, com o guincho na porta, quando já não dá para negociar.</p></details>
       <details><summary>Não basta fazer a consulta avulsa de R$ 29,89?</summary><p>Não — e essa é a armadilha. A consulta avulsa mostra a foto de hoje: ela revela em que etapa a procura está agora — limpo nos tribunais, processo aberto, mandado expedido, oficial foi ao endereço ou veículo localizado —, mas não vigia o amanhã. O mandado pode sair na semana que vem, o oficial pode ir ao endereço no mês que vem — e sem monitoramento você não fica sabendo de nada até o guincho aparecer. A avulsa serve para descobrir a etapa agora — e você pode adicionar a situação completa do veículo por +R$ 59,89 (documento, Renajud, gravame, sinistro e leilão, pela placa); quem te protege até quitar é a assinatura mensal.</p></details>
       <details><summary>A consulta avulsa mostra a situação do carro também?</summary><p>Mostra, como adicional: por <b>+R$ 59,89</b>, informando a placa junto do CPF, o relatório ganha o bloco <b>“Situação do veículo”</b>, com os dados do carro e a FIPE, o documento (licenciamento, IPVA e multas em aberto), a restrição judicial (Renajud), o gravame/financiamento com o nome do banco, roubo e furto, registro de sinistro e passagem por leilão — cada item com selo direto: consta, não consta ou atenção. Sem o adicional, o relatório é só a etapa da procura pelo CPF, por R$ 29,89; com ele, o total no Pix é R$ 89,78. E continua sendo a foto do momento, montada a partir das bases consultadas: registro ainda não lançado na base pode não aparecer, e “não consta” é o que as bases mostram hoje — não é garantia.</p></details>
@@ -2990,6 +3059,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <p style="margin-top:0"><b style="color:#fff">Acesso rápido</b></p>
         <p><button class="link-btn" data-scroll="planos" type="button" style="color:#c9dcfa">Assinar o monitoramento — a partir de R$ 69,86/mês</button><br>
         <button class="link-btn" data-nav="consulta" type="button" style="color:#c9dcfa">Começar com a consulta de R$ 29,89</button><br>
+        <button class="link-btn" data-nav="login" data-auth="cadastro" data-free-go="radar" type="button" style="color:#c9dcfa">Criar conta grátis — Radar e Capivara sem plano</button><br>
         <button class="link-btn" data-nav="login" type="button" style="color:#c9dcfa">Entrar na minha conta</button><br>
         <button class="link-btn" data-nav="legal" data-legal="privacidade" type="button" style="color:#c9dcfa">Privacidade</button> ·
         <button class="link-btn" data-nav="legal" data-legal="termos" type="button" style="color:#c9dcfa">Termos de uso</button></p>
@@ -3016,11 +3086,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       </span>
       <div class="mid">
         <h1>Saiba quão perto o oficial está, <em>enquanto a quitação não sai.</em></h1>
-        <p>Entre para ver a tag de urgência de cada carro comprado e os últimos sinais da procura.</p>
+        <p>Entre para ver a tag de urgência de cada carro comprado e os últimos sinais da procura. <b>Sem plano?</b> O Radar e a Capivara já ficam liberados só com a conta.</p>
         <ul class="login-points">
           <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5M7.5 13.5h.01M16.5 13.5h.01" stroke="#f5b301" stroke-width="2.1" stroke-linecap="round"/></svg></span><span><b>Minha carteira</b> — cada carro comprado com sua tag de busca e apreensão</span></li>
           <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="#f5b301" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="#f5b301" stroke-width="2.1" stroke-linecap="round"/></svg></span><span><b>Alertas de localização</b> — WhatsApp e e-mail quando o oficial se mexer</span></li>
           <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f5b301" stroke-width="2.1"/><path d="M12 7v5l3.5 2" stroke="#f5b301" stroke-width="2.1" stroke-linecap="round"/></svg></span><span><b>Histórico salvo</b> — linha do tempo de cada caso, até regularizar</span></li>
+          <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f5b301" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="#f5b301" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="#f5b301"/><path d="M12 12l6.5-6.5" stroke="#f5b301" stroke-width="2.1" stroke-linecap="round"/></svg></span><span><b>Radar e Capivara sem plano</b> — Radar grátis e Capivara pagando só a consulta, liberados só com o cadastro</span></li>
         </ul>
       </div>
     </aside>
@@ -3076,8 +3147,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <button class="link-btn otp-back" id="btn-otp-back" type="button">← Voltar e corrigir o e-mail</button>
             </div>
             <div id="cad-fields">
-            <h2>Crie sua conta</h2>
-            <p class="sub">Ao criar a conta, enviamos um <b>código de 6 dígitos</b> para o seu e-mail: é só copiar o código e digitar aqui para confirmar. Em seguida confirmamos seu <b>WhatsApp</b> com outro código — é para ele que vão os alertas do seu veículo. Depois você escolhe o plano, assina o contrato na tela e cadastra os carros comprados.</p>
+            <h2>Crie sua conta grátis</h2>
+            <p class="sub">Ao criar a conta, enviamos um <b>código de 6 dígitos</b> para o seu e-mail: é só copiar o código e digitar aqui para confirmar. Em seguida confirmamos seu <b>WhatsApp</b> com outro código — é para ele que vão os alertas do seu veículo. Pronto: o <b>Radar</b> e a <b>Capivara</b> já ficam liberados na sua conta, <b>sem assinar plano</b> — o Radar é grátis e a Capivara você paga só a consulta, no Pix, quando gerar. O plano mensal é só para a vigilância do carro, e você assina se e quando quiser.</p>
             <div class="field">
               <label class="f" for="cad-nome">Nome completo</label>
               <input id="cad-nome" autocomplete="name" placeholder="Seu nome">
@@ -3132,7 +3203,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="side-plan">
         <span class="lbl">Plano atual</span>
         <b id="side-plan-name">Sem plano ativo</b>
-        <p id="side-plan-usage">Assine para ligar a vigilância</p>
+        <p id="side-plan-usage">Radar e Capivara liberados · assine para vigiar</p>
         <button data-open-plano type="button">Ver meu plano</button>
       </div>
       <div class="side-user">
@@ -3715,6 +3786,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
           <div class="card help-answer">
             <p>Quando o banco localiza um carro, o localizador pode colar uma <b>tag com ímã</b> escondida nele. O <b>Radar</b> procura essa tag pelo <b>Bluetooth</b> do seu celular: você anda devagar ao redor do carro, com o celular na mão, e a tela mostra a proximidade — <b>Muito perto</b>, <b>Perto</b> ou <b>Longe</b> — com o celular <b>vibrando</b> conforme você chega perto. Achou a tag, você mesmo retira, sem pagar ninguém.</p>
+            <p>O Radar é <b>grátis na sua conta</b>: não precisa assinar plano para usar.</p>
             <p><b>Limites honestos:</b> por enquanto, o radar só funciona em <b>dispositivos Android</b>; estamos trabalhando para trazer uma nova versão que funcione no seu aparelho também.</p>
             <button class="btn btn-accent btn-block" data-tab="radar" type="button">📡 Abrir o Radar</button>
           </div>
@@ -3728,7 +3800,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
           </div>
           <div class="card help-answer">
-            <p>É <b>só pela placa</b>, sem precisar do CPF: você digita a placa, escolhe o tamanho — <b>Básica</b> (R$ 14,90), <b>Completa</b> (R$ 29,90) ou <b>Total</b> (R$ 59,90) —, paga no <b>Pix</b> e o relatório sai <b>na tela</b>, com <b>PDF para baixar</b>. Ele fica guardado em “Minhas capivaras”.</p>
+            <p>É <b>só pela placa</b>, sem precisar do CPF: você digita a placa, escolhe o tamanho — <b>Básica</b> (R$ 14,90), <b>Completa</b> (R$ 29,90) ou <b>Total</b> (R$ 59,90) —, paga no <b>Pix</b> e o relatório sai <b>na tela</b>, com <b>PDF para baixar</b>. Ele fica guardado em “Minhas capivaras”. <b>Não precisa de plano:</b> a Capivara é liberada só com a conta, e você paga só a consulta, no Pix, quando gerar.</p>
             <p class="cap-trust"><span>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa das <b>bases oficiais do Detran e dos órgãos de trânsito</b>, de forma legalizada — <b>100% oficiais</b>, só pela placa, em minutos.</span></p>
             <button class="btn btn-accent btn-block" data-tab="capivara" type="button">🦫 Abrir a Capivara</button>
           </div>
@@ -3962,6 +4034,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div>
             <h1>Radar de tag</h1>
             <p>Quando o localizador do banco acha o carro, ele pode colar uma AirTag com ímã e voltar depois com o oficial. Aqui você varre o Bluetooth ao redor do carro, caça a tag pelo sinal e arranca você mesmo — sem pagar ninguém.</p>
+            <span class="chip chip-ok" style="margin-top:11px">✅ Liberado na sua conta · grátis, sem plano</span>
             <span class="chip chip-warn" id="radar-mode-chip" style="margin-top:11px">DEMONSTRAÇÃO · tags simuladas</span>
           </div>
         </div>
@@ -4098,6 +4171,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div>
             <h1>🦫 Capivara do carro</h1>
             <p>A história completa do carro antes de você fechar negócio.</p>
+            <span class="chip chip-ok" style="margin-top:11px">✅ Liberada sem plano · pague só a consulta no Pix</span>
             <span class="chip chip-warn" id="capivara-demo-chip" style="margin-top:11px" hidden>DEMONSTRAÇÃO · dados fictícios</span>
           </div>
         </div>
@@ -4564,6 +4638,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <ul>
         <li><b>Conta:</b> nome, e-mail, WhatsApp e senha, para você entrar no sistema e receber os alertas.</li>
         <li><b>Carros da carteira:</b> placa, marca, modelo, ano, cor, combustível, cidade/UF, preço FIPE (preenchidos automaticamente a partir da placa e conferidos por você), banco do financiamento e o CPF e o nome do titular do financiamento. O nome serve apenas para organizar o seu cadastro; a busca nos tribunais é pelo CPF.</li>
+        <li><b>Conta sem plano:</b> criar a conta é grátis e já libera o <b>Radar de tag</b> (grátis, sem mensalidade) e a <b>Capivara do carro</b> (Básica R$ 14,90, Completa R$ 29,90 e Total R$ 59,90 por consulta, paga no Pix ao gerar). Assinar um plano só é necessário para a vigilância do veículo.</li>
         <li><b>Consulta avulsa por CPF:</b> o CPF do titular informado na consulta, para gerar o relatório com a etapa da procura, e a placa do veículo, quando você adiciona a situação completa do veículo (+R$ 59,89), para mostrar documento, Renajud, gravame, sinistro e leilão.</li>
       </ul>
       <h2>3. O que a gente não coleta</h2>
@@ -4711,7 +4786,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-0204";
+const APP_VERSION = "2026-12-19-0257";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5275,6 +5350,11 @@ var SUPPORT_INTENTS=[
    answer:function(){return{
     html:"Isso é sério, presta atenção 🔒<br><br>Quando um processo entra em <b>segredo de justiça</b>, ele sai da consulta pública — e ninguém de fora enxerga o conteúdo sigiloso. A gente não promete acesso ao sigiloso.<br><br>Mas o sumiço não passa em branco: se um processo que a gente acompanhava sumir sem sinal de extinção ou arquivamento, re-consultamos na hora e te avisamos com <b>alerta urgente no mesmo dia</b> — porque o veículo pode ter sido encontrado.",
     actions:[{label:"Ver meus alertas",go:"alertas"}]}}},
+  {id:"sem_plano",
+   keys:["sem plano","preciso assinar","preciso de plano","preciso do plano","sem assinar","nao tenho plano","não tenho plano","conta gratis","conta grátis","cadastro gratis","o que e gratis","o que é grátis","radar gratis","radar grátis","capivara gratis","capivara grátis"],
+   answer:function(){return{
+    html:"Não precisa de plano pra isso 💙<br><br>Com a sua conta criada, o <b>📡 Radar de tag já fica liberado grátis</b>, sem mensalidade. E a <b>🦫 Capivara</b> também fica liberada: você paga <b>só a consulta, no Pix, quando gerar</b> — Básica R$ 14,90, Completa R$ 29,90 ou Total R$ 59,90.<br><br>O <b>plano mensal</b> é só para a <b>vigilância do carro</b> nos tribunais, com alerta no WhatsApp quando a procura andar. Você assina se e quando quiser. 🛡️",
+    actions:[{label:"📡 Abrir o Radar",go:"radar"},{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
   {id:"capivara_problema",
    keys:["paguei a capivara","paguei capivara","capivara nao saiu","nao saiu meu relatorio","nao saiu o relatorio","relatorio nao saiu","meu relatorio nao saiu","paguei e nao saiu","paguei e nao liberou","pix da capivara"],
    answer:function(){return{
@@ -5283,7 +5363,7 @@ var SUPPORT_INTENTS=[
   {id:"capivara",
    keys:["capivara","consultar placa","consultar pela placa","consulta pela placa","consultar uma placa","como compro","quero a ficha do carro","ficha do carro","ficha completa","de onde vem os dados","de onde veem os dados","origem dos dados","dados oficiais","bases oficiais","e confiavel","confiavel","e legal","legalizado","legalizada","dados do detran"],
    answer:function(){return{
-    html:"A <b>Capivara</b> é a ficha do carro, <b>só pela placa</b> 🦫<br><br>Funciona assim:<br>1️⃣ Digita a <b>placa</b><br>2️⃣ Escolhe o tamanho — <b>Básica</b> R$ 14,90, <b>Completa</b> R$ 29,90 ou <b>Total</b> R$ 59,90<br>3️⃣ Paga no <b>Pix</b>, sem sair do app<br>4️⃣ O <b>relatório sai na tela</b>, com <b>PDF para baixar</b>, e fica guardado em “Minhas capivaras”<br><br>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa de forma <b>legalizada das bases oficiais do Detran e dos órgãos de trânsito — 100% oficiais</b>.",
+    html:"A <b>Capivara</b> é a ficha do carro, <b>só pela placa</b> 🦫<br><br>Funciona assim:<br>1️⃣ Digita a <b>placa</b><br>2️⃣ Escolhe o tamanho — <b>Básica</b> R$ 14,90, <b>Completa</b> R$ 29,90 ou <b>Total</b> R$ 59,90<br>3️⃣ Paga no <b>Pix</b>, sem sair do app<br>4️⃣ O <b>relatório sai na tela</b>, com <b>PDF para baixar</b>, e fica guardado em “Minhas capivaras”<br><br><b>Não precisa de plano:</b> a Capivara é liberada só com a conta, e você paga só a consulta quando gerar.<br><br>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa de forma <b>legalizada das bases oficiais do Detran e dos órgãos de trânsito — 100% oficiais</b>.",
     actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
   {id:"negociar",
    keys:["negociar","negociacao","renegociar","renegociacao","quero quitar","quitar com o banco","quitar o financiamento","quitar a divida","quitar minha divida","acordo com o banco","fazer acordo","quero um acordo","divida com o banco","parcelar a divida","facilita"],
@@ -5314,7 +5394,7 @@ var SUPPORT_INTENTS=[
   {id:"rastreador",
    keys:["rastreador","localizador"," tag ","radar","tem algo escondido no meu carro","tem algo no meu carro","algo escondido","escondido no carro","como acho a tag","achar a tag","procurar a tag","cacar a tag","grampo","gps no carro","colaram no carro","ima no carro","sinal no carro","bluetooth"],
    answer:function(){return{
-    html:"Boa pergunta 📡<br><br>Quando o banco localiza um carro, o localizador pode colar uma <b>tag com ímã</b> escondida nele. O <b>Radar</b> procura essa tag pelo <b>Bluetooth</b>: você anda devagar ao redor do carro com o celular na mão e a tela mostra a proximidade — <b>Muito perto</b>, <b>Perto</b> ou <b>Longe</b> — com o celular <b>vibrando</b> conforme você chega perto. Achou a tag, você mesmo retira, sem pagar ninguém.<br><br>Limites honestos: por enquanto, o radar só funciona em <b>dispositivos Android</b>; estamos trabalhando para trazer uma nova versão que funcione no seu aparelho também.",
+    html:"Boa pergunta 📡<br><br>Quando o banco localiza um carro, o localizador pode colar uma <b>tag com ímã</b> escondida nele. O <b>Radar</b> procura essa tag pelo <b>Bluetooth</b>: você anda devagar ao redor do carro com o celular na mão e a tela mostra a proximidade — <b>Muito perto</b>, <b>Perto</b> ou <b>Longe</b> — com o celular <b>vibrando</b> conforme você chega perto. Achou a tag, você mesmo retira, sem pagar ninguém.<br><br>O Radar é <b>grátis na sua conta</b>, sem precisar de plano. 📡<br><br>Limites honestos: por enquanto, o radar só funciona em <b>dispositivos Android</b>; estamos trabalhando para trazer uma nova versão que funcione no seu aparelho também.",
     actions:[{label:"📡 Abrir o Radar",go:"radar"}]}}},
   {id:"mandado",
    keys:["o que fazer se o mandado sair","se o mandado sair","mandado sair","mandado saiu","saiu o mandado","sair o mandado","mandado expedido","mandado foi expedido","foi expedido o mandado","expediram o mandado","juiz expediu","mandado de busca","oficial procurando","oficial esta procurando","oficial na rua","o que fazer com o mandado"],
@@ -6182,6 +6262,14 @@ document.addEventListener("click",function(e){
   var nav=e.target.closest("[data-nav]");
   if(nav){
     e.preventDefault();
+    if(nav.dataset.freeGo){
+      /* Radar/Capivara sem plano: cancela plano pendente de um clique
+         anterior e guarda a aba pedida para abrir após o cadastro */
+      state.pendingPlan=null;
+      try{sessionStorage.removeItem("alerta_pending_plan")}catch(err){}
+      if(state.logged){showView("app");showTab(nav.dataset.freeGo);return}
+      setPendingRoute(nav.dataset.freeGo);
+    }
     if(nav.dataset.nav==="login"&&state.logged){showView("app");showTab("painel");return}
     if(nav.dataset.nav==="landing"&&state.logged&&nav.dataset.scrollAfter==="planos"){
       showView("app");openPlano();return;
@@ -7288,6 +7376,7 @@ function renderPlans(){
   renderConsultPlanInvite();
 }
 function choosePlan(id){
+  clearPendingRoute();
   state.pendingPlan=PLANS[id];
   try{sessionStorage.setItem("alerta_pending_plan",id)}catch(e){}
   if(!state.logged){
@@ -8119,7 +8208,7 @@ function refreshPlanUI(){
   if(!p){
     var free0=slotsTotal==null?null:slotsTotal-used;
     document.getElementById("side-plan-name").textContent=admin?"Administrador":(moderator?"🔧 Moderador":(granted?"Acesso liberado":"Sem plano ativo"));
-    document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":(grantedNoPaid?(slotsTotal!=null?used+" de "+slotsTotal+(slotsTotal===1?" veículo monitorado":" veículos monitorados")+" · acesso liberado":"Acesso liberado — vigilância ligada"):"Assine para ligar a vigilância");
+    document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":(grantedNoPaid?(slotsTotal!=null?used+" de "+slotsTotal+(slotsTotal===1?" veículo monitorado":" veículos monitorados")+" · acesso liberado":"Acesso liberado — vigilância ligada"):"Radar e Capivara liberados · assine para vigiar");
     document.getElementById("current-plan-title").textContent=admin?"Administrador":(moderator?"🔧 Moderador — acesso da equipe":(granted?"🎁 Acesso liberado":"Nenhum plano ativo"));
     document.getElementById("current-plan-desc").textContent=admin?"Veículos ilimitados (administrador): adicione quantos carros quiser à carteira, sem limite de vagas.":(grantedNoPaid?"Sua conta tem acesso liberado pela equipe Alerta Total, fora do plano e sem mensalidade"+(slotsTotal!=null?": vigilância automática de até "+slotsTotal+(slotsTotal===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail.":", com vigilância automática e alertas no WhatsApp e e-mail."):"Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.");
     document.getElementById("usage-fill").parentNode.hidden=admin||slotsTotal==null;
@@ -9606,7 +9695,8 @@ function renderPainel(){
   var alertBox=document.getElementById("painel-alert");
   var planActive=planActiveNow();
   var vigEl=document.getElementById("stat-vigilancia"),vigSub=document.getElementById("stat-vigilancia-sub");
-  if(!vs.length||!planActive){vigEl.textContent="Pronta para vigiar";vigSub.textContent="Cadastre um carro e a vigia começa.";}
+  if(!planActive){vigEl.textContent="Sem plano";vigSub.textContent="Radar grátis e Capivara liberados na sua conta. A vigilância do carro é no plano mensal.";}
+  else if(!vs.length){vigEl.textContent="Pronta para vigiar";vigSub.textContent="Cadastre um carro e a vigia começa.";}
   else if(vs.every(function(v){return paidOffOf(v)&&!renajudActiveOf(v)})){vigEl.textContent="✅ Encerrada";vigSub.textContent="Vigilância encerrada — carro quitado, sem risco de busca e apreensão.";}
   else if(vs.every(paidOffOf)){vigEl.textContent="🛡️ Só no bloqueio";vigSub.textContent="Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud.";}
   else if(pausedCount&&pausedCount===vs.length){vigEl.textContent="⏸ Pausada";vigSub.textContent="Acima do limite do plano — escolha na Carteira quais continuam.";}
@@ -9617,10 +9707,10 @@ function renderPainel(){
     sitEl.textContent="—";sitEl.style.color="";sitSub.textContent="Cadastre um carro para vigiar";
     document.getElementById("painel-sub").textContent=painelSaudacao()+(planActive
       ?" A vigia está ligada: adicione seu carro para ela começar a olhar. Veja abaixo como começar. 📲"
-      :" Assine um plano para ligar a vigia nos seus carros. Veja abaixo como começar. 📲");
+      :" Sua conta já libera o Radar grátis e a Capivara. Para vigiar seus carros e ser avisado no WhatsApp, assine um plano. 📲");
     alertBox.innerHTML=planActive
       ?'<div class="big-alert info"><span class="tag">VIGILÂNCIA LIGADA</span><h2>Adicione seu primeiro carro comprado</h2><p>Cadastre a placa e o CPF do titular do financiamento: a primeira varredura nacional roda na hora e a tag de cor mostra o fato da busca e apreensão.</p><div class="row"><button class="btn btn-white" data-tab="garagem" type="button">Adicionar carro à carteira</button></div></div>'
-      :'<div class="big-alert info"><span class="tag">COMECE A VIGIAR</span><h2>Assine um plano e ligue a vigilância</h2><p>Com o plano ativo, cada carro comprado entra nas varreduras frequentes e você é avisado no WhatsApp assim que um sinal de localização for publicado.</p><div class="row"><button class="btn btn-white" data-open-plano type="button">Ver planos</button></div></div>';
+      :'<div class="big-alert info"><span class="tag">✅ CONTA LIBERADA · SEM PLANO</span><h2>Radar e Capivara já estão liberados para você</h2><p>O <b>Radar de tag é grátis</b> na sua conta. A <b>Capivara</b> você gera quando quiser, pagando só a consulta no Pix — Básica R$ 14,90, Completa R$ 29,90 ou Total R$ 59,90. O plano mensal é só para a <b>vigilância do carro</b>: com ele ativo, cada carro comprado entra nas varreduras frequentes e você é avisado no WhatsApp assim que um sinal de localização for publicado.</p><div class="row"><button class="btn btn-white" data-tab="radar" type="button">📡 Abrir o Radar grátis</button><button class="btn btn-accent" data-tab="capivara" type="button">🦫 Abrir a Capivara</button><button class="btn btn-outline-light" data-open-plano type="button">Ver planos de vigilância</button></div></div>';
     return;
   }
   if(pausedCount&&pausedCount===vs.length){
@@ -11270,7 +11360,6 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
     return fail("Informe seu WhatsApp com DDD: celular com 9 na frente — ex.: (11) 91234-5678. É para ele que vão os alertas, e mandamos um código de confirmação para esse número.");
   }
   if(pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres.");
-  if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
   if(!BACKEND_READY){
     /* demonstração sem back: mesmo fluxo, qualquer código de 6 dígitos vale */
     hint.classList.remove("error");
@@ -11285,12 +11374,13 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
   sb.auth.signUp({email:email,password:pass,options:{data:{full_name:name,whatsapp:whats}}}).then(function(res){
     btn.disabled=false;
     if(res.error)return Promise.resolve(backendError(res.error)).then(fail);
-    if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
-    if(res.data&&res.data.session){
+      if(res.data&&res.data.session){
       hint.textContent="Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.";
       waAutoSendNext=true;
       return enterApp(res.data.user).then(function(){
-        toast("Conta criada, "+name.split(" ")[0]+"! Agora é só assinar o contrato do plano "+(state.pendingPlan||state.plan||PLANS.essencial).name+".");
+        toast(state.pendingPlan
+          ?"Conta criada, "+name.split(" ")[0]+"! Agora é só assinar o contrato do plano "+state.pendingPlan.name+"."
+          :"Conta criada, "+name.split(" ")[0]+"! Radar e Capivara já estão liberados — sem plano. 🎉");
       });
     }
     /* confirmação por código de 6 dígitos enviado ao e-mail */
@@ -11309,7 +11399,6 @@ document.getElementById("btn-otp-verify").addEventListener("click",function(){
     otpHint("Digite os 6 dígitos do código que enviamos para o seu e-mail.",true);
     document.getElementById("cad-otp").focus();return;
   }
-  if(!state.pendingPlan)state.pendingPlan=PLANS.essencial;
   if(!BACKEND_READY){
     /* demonstração sem back: qualquer código de 6 dígitos confirma
        o e-mail e, em seguida, a etapa do WhatsApp aparece igual */
@@ -11317,18 +11406,28 @@ document.getElementById("btn-otp-verify").addEventListener("click",function(){
     var email=pendingOtpEmail;
     var whatsDemo=waDigits(document.getElementById("cad-whats").value);
     hideOtpBlock();
-    seedDemoVehicle();
+    /* sem plano escolhido, a conta nasce sem plano mesmo na
+       demonstração: Radar e Capivara liberados, vigilância desligada */
+    if(state.pendingPlan)seedDemoVehicle();
+    else{state.plan=null;state.subscription=null;state.vehicles=[];state.updates=[]}
     state.logged=true;state.userName=name||"Cliente (demonstração)";state.userEmail=email;
     seedDemoProfile(state.userName,whatsDemo,false);
     try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
     document.getElementById("user-name").textContent=state.userName;
     document.getElementById("greeting").textContent="Olá, "+(name.split(" ")[0]||"cliente");
     renderUserAvatar();renderVehicles();updateAdminVisibility();
+    var freeDest=pendingRoute;
     clearPendingRoute();
-    showView("app",{replace:true});showTab("painel",{replace:true});
+    showView("app",{replace:true});
+    if(freeDest&&isAppRoute(freeDest))applyRoute(freeDest,{replace:true});
+    else showTab("painel",{replace:true});
     openWhatsGate({forced:true,autoSend:true,initial:whatsDemo,onDone:function(){
-      openContract({replace:true});
-      toast("Conta confirmada! Agora é só assinar o contrato do plano "+state.pendingPlan.name+".");
+      if(state.pendingPlan){
+        openContract({replace:true});
+        toast("Conta confirmada! Agora é só assinar o contrato do plano "+state.pendingPlan.name+".");
+      }else{
+        toast("Conta confirmada! Radar e Capivara já estão liberados — sem plano. 🎉");
+      }
     }});
     return;
   }
@@ -11350,7 +11449,9 @@ document.getElementById("btn-otp-verify").addEventListener("click",function(){
     hideOtpBlock();
     waAutoSendNext=true;
     return enterApp(res.data&&res.data.user).then(function(){
-      toast("Conta confirmada! Agora é só assinar o contrato do plano "+(state.pendingPlan||PLANS.essencial).name+".");
+      toast(state.pendingPlan
+        ?"Conta confirmada! Agora é só assinar o contrato do plano "+state.pendingPlan.name+"."
+        :"Conta confirmada! Radar e Capivara já estão liberados — sem plano. 🎉");
     });
   }).catch(otpFail);
 });
