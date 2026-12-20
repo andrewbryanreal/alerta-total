@@ -417,30 +417,11 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
   #termometro .thermo-labels span{font-size:10.5px}
   .thermo-alert{font-size:15px;padding:14px 15px}
 }
-/* modelos de aviso no WhatsApp (abaixo do termômetro) */
-.wa-section .sec-head{margin-bottom:28px}
-.wa-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:880px;margin:0 auto 32px}
-.wa-tab{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:12px 19px;font-weight:900;font-size:15px;color:var(--brand-ink);min-height:48px;transition:background .15s,border-color .15s,color .15s}
-.wa-tab .dot{width:11px;height:11px;border-radius:50%;flex:none}
-.wa-tab[data-wa="processo"] .dot{background:#f5b301}
-.wa-tab[data-wa="mandado"] .dot{background:#f79009}
-.wa-tab[data-wa="oficial"] .dot{background:#e8590c}
-.wa-tab[data-wa="localizado"] .dot{background:#d92d20}
-.wa-tab[data-wa="apreensao"] .dot{background:#912018}
-.wa-tab[data-wa="sem-processo"] .dot{background:#12b76a}
-.wa-tab:hover{border-color:var(--brand2)}
-.wa-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wa-tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 12px 24px -14px rgba(11,42,91,.8)}
-.wa-tab.urgent{color:var(--bad);border-color:#f5c6c0}
-.wa-tab.urgent[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 12px 24px -14px rgba(180,35,24,.85)}
-.wa-phone{max-width:402px;margin:0 auto;background:#0b141a;border-radius:42px;padding:11px;box-shadow:0 34px 64px -28px rgba(11,42,91,.55)}
-.wa-screen{border-radius:32px;overflow:hidden;background:#ece5dd}
 .wa-head{display:flex;align-items:center;gap:11px;background:#075e54;color:#fff;padding:13px 16px}
 .wa-avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
 .wa-head b{display:block;font-size:16.5px;line-height:1.2}
 .wa-status{display:block;font-size:12.5px;color:#bfe3da;line-height:1.3}
 .wa-head .wa-head-icons{margin-left:auto;display:flex;gap:19px;color:#d9f2ec}
-.wa-chat{padding:18px 16px 22px 23px;min-height:402px;background-color:#ece5dd;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px);background-size:22px 22px}
 .wa-day{display:table;margin:0 auto 16px;background:rgba(255,255,255,.88);border-radius:8px;padding:5px 13px;font-size:12px;font-weight:700;color:#54656f;box-shadow:0 1px 1px rgba(0,0,0,.12)}
 .wa-msg{position:relative;background:#dcf8c6;color:#111b21;border-radius:12px;border-top-left-radius:2px;padding:13px 15px 9px;font-size:15px;line-height:1.55;box-shadow:0 1px 1px rgba(0,0,0,.14)}
 .wa-msg::before{content:"";position:absolute;left:-7px;top:0;border:8px solid transparent;border-top-color:#dcf8c6;border-right-color:#dcf8c6}
@@ -463,7 +444,6 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .wa-inputbar{display:flex;align-items:center;gap:9px;padding:10px 12px 13px;background:#ece5dd}
 .wa-inputbar .fake-input{flex:1;background:var(--card);border-radius:999px;padding:12px 17px;color:#8696a0;font-size:15px}
 .wa-inputbar .mic{flex:none;width:46px;height:46px;border-radius:50%;background:#00a884;color:#fff;display:grid;place-items:center}
-.wa-note{text-align:center;color:var(--muted);font-size:14px;line-height:1.6;max-width:35rem;margin:24px auto 0}
 /* botão "Veja a vigia em ação" no topo da home */
 .hero-vigia-wrap{text-align:center;margin:0 auto 38px}
 .btn-vigia-demo{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:2px solid var(--accent);color:#fff;border-radius:999px;padding:13px 26px 13px 15px;font-weight:900;font-size:17px;transition:background .15s,transform .1s}
@@ -542,13 +522,6 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 @media(prefers-reduced-motion:reduce){
   .vigia-phone.buzz,.vigia-tag.pop{animation:none}
   .vigia-banner,.vigia-cta{transition:none}
-}
-@media(max-width:560px){
-  .wa-tabs{gap:8px;margin-bottom:26px}
-  .wa-tab{padding:11px 15px;font-size:14px;min-height:46px}
-  .wa-phone{border-radius:34px;padding:8px}
-  .wa-screen{border-radius:27px}
-  .wa-chat{min-height:432px;padding:16px 13px 20px 20px}
 }
 @media(prefers-reduced-motion:reduce){.wa-msg.pop{animation:none}.wa-typing i{animation:none}}
 .renajud-line{display:flex;gap:14px;align-items:center;max-width:860px;margin:24px auto 0;background:var(--renajud-bg);border:1.5px solid #c4b5fd;border-radius:17px;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--renajud-ink)}
@@ -2679,7 +2652,6 @@ html[data-theme="dark"] .wa-msg.good h3{color:#067647}
 /* fundos sólidos com texto branco: não clareiam junto com o texto */
 html[data-theme="dark"] .renajud-seal.on{background:#d92d20;border-color:#d92d20}
 html[data-theme="dark"] .renajud-banner .ric,
-html[data-theme="dark"] .wa-tab.urgent[aria-pressed="true"],
 html[data-theme="dark"] .side-nav .badge,
 html[data-theme="dark"] .bottom-nav .badge,
 html[data-theme="dark"] .btn-beep.apitando,
@@ -2880,11 +2852,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <nav class="topnav">
         <a href="#sem-plano">Radar e Capivara</a>
         <a href="#termometro">Termômetro</a>
-        <a href="#planos">Planos</a>
+        <a href="#mensal">Planos</a>
       </nav>
       <div class="top-actions">
         <button class="btn btn-ghost btn-sm" id="btn-top-login" data-nav="login" type="button">Entrar</button>
-        <button class="btn btn-accent btn-sm" data-scroll="planos" type="button">Vigiar</button>
+        <button class="btn btn-accent btn-sm" data-scroll="mensal" type="button">Vigiar</button>
       </div>
     </div>
   </header>
@@ -2895,7 +2867,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <h1>Veja nosso sistema de <em>vigia em ação</em></h1>
       <div class="vigia-stage" id="vigia-stage-home"></div>
       <div class="vigia-cta">
-        <button class="btn btn-accent" data-scroll="planos" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
+        <button class="btn btn-accent" data-scroll="mensal" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
       </div>
       <p class="vigia-note">Simulação com carro fictício (Onix, placa ABC1D23).</p>
     </div>
@@ -3036,101 +3008,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     </div>
   </section>
 
-  <!-- 2b · MODELOS DE AVISO NO WHATSAPP -->
-  <section class="section wa-section" id="avisos-whatsapp">
-    <div class="wrap">
-      <div class="sec-head sec-center">
-        <h2>Veja como o aviso chega no seu WhatsApp</h2>
-        <p>Você não precisa estar dentro do site todos os dias — a gente te avisa antes de qualquer coisa acontecer. Toque em cada situação e veja a mensagem que chega no seu celular.</p>
-      </div>
-      <div class="wa-tabs" role="group" aria-label="Situações de aviso no WhatsApp">
-        <button class="wa-tab" type="button" data-wa="processo" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Processo aberto</button>
-        <button class="wa-tab" type="button" data-wa="mandado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Mandado expedido</button>
-        <button class="wa-tab" type="button" data-wa="oficial" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Oficial na intimação</button>
-        <button class="wa-tab urgent" type="button" data-wa="localizado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Veículo localizado 🚨</button>
-        <button class="wa-tab urgent" type="button" data-wa="apreensao" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Apreensão iminente 🚨</button>
-        <button class="wa-tab" type="button" data-wa="sem-processo" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Busca finalizada</button>
-        <button class="wa-tab" type="button" data-wa="quitado" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Financiamento quitado</button>
-      </div>
-      <div class="wa-phone">
-        <div class="wa-screen">
-          <div class="wa-head">
-            <span class="wa-avatar" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.6C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 11.6l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span><b>Alerta Total</b><span class="wa-status" id="wa-status">online</span></span>
-            <span class="wa-head-icons" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
-            </span>
-          </div>
-          <div class="wa-chat">
-            <span class="wa-day">HOJE</span>
-            <div id="wa-msg-slot" aria-live="polite">
-              <div class="wa-msg">
-                <h3>🚨 ALERTA — oficial foi fazer a intimação</h3>
-                <p>O oficial de justiça esteve no endereço para fazer a intimação e <b>não localizou o carro</b>.</p>
-                <span class="veh">🚗 Onix · placa final 3B21</span>
-                <p>Isso não encerra a procura: se não acha, ele volta com certidão negativa e a procura continua — ele pode voltar, e o banco pode indicar outro endereço. A vigilância continua e a gente te avisa de qualquer novidade.</p>
-                <span class="time">14:32</span>
-              </div>
-            </div>
-          </div>
-          <div class="wa-inputbar" aria-hidden="true">
-            <span class="fake-input">Mensagem</span>
-            <span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></span>
-          </div>
-        </div>
-      </div>
-      <p class="wa-note">São <b>exemplos</b> de como o aviso chega: o texto muda conforme a movimentação detectada no seu caso, sempre identificando o carro pelo modelo e pelo final da placa.</p>
-    </div>
-  </section>
-  <script>
-  (function(){
-    var msgs={
-      processo:{cls:"",html:'<h3>⚠️ Alerta Total — processo aberto</h3><p>Detectamos que o banco entrou com a <b>busca e apreensão</b> do seu veículo.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>O monitoramento já está ativo: a gente vigia o processo por você e te avisa aqui no WhatsApp a cada movimentação importante. Fique de olho — o próximo passo pode ser o mandado.</p><span class="time">09:41</span>'},
-      mandado:{cls:"",html:'<h3>🚨 ALERTA — mandado expedido</h3><p>O juiz expediu o <b>mandado de busca e apreensão</b>. O oficial já está autorizado a procurar o seu carro.</p><span class="veh">🚗 Onix · placa final 3B21</span><span class="addr">📍 Endereço do mandado: R. das Palmeiras, 450 — Centro</span><p>Ele pode ir até esse endereço a qualquer momento. A procura entrou na fase mais perigosa.</p><span class="time">11:07</span>'},
-      oficial:{cls:"",html:'<h3>🚨 ALERTA — oficial foi fazer a intimação</h3><p>O oficial de justiça esteve no endereço para fazer a intimação e <b>não localizou o carro</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Isso não encerra a procura: se não acha, ele volta com certidão negativa e a procura continua — ele pode voltar, e o banco pode indicar outro endereço. A vigilância continua e a gente te avisa de qualquer novidade.</p><span class="time">14:32</span>'},
-      localizado:{cls:" urgent",html:'<h3>🚨🚨 URGENTE — veículo localizado</h3><p>O seu veículo foi <b>localizado pelo banco</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>Verifique agora se há <b>localizador/rastreador</b> instalado no carro. Com o veículo localizado, o oficial pode pedir autorização ao juiz para fazer a apreensão.</p><span class="time">16:58</span>'},
-      apreensao:{cls:" urgent",html:'<h3>🚨🚨🚨 URGENTE — apreensão iminente</h3><p>O oficial de justiça <b>pediu autorização ao juiz</b> para apreender o seu veículo.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>A apreensão pode acontecer <b>a qualquer momento</b>. Essa é a última etapa da procura: o guincho pode aparecer sem novo aviso.</p><span class="time">17:24</span>'},
-      "sem-processo":{cls:" good",html:'<h3>✅ Busca e apreensão finalizada</h3><p>Respira: o banco <b>desistiu daquele processo</b>, o juiz o <b>extinguiu</b> e <b>não há processo ativo no tribunal</b>. No processo anterior, o oficial foi ao endereço e <b>não localizou o carro</b>.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>📅 03/11/2025 — banco entrou com a busca e apreensão<br>📅 18/11/2025 — liminar e mandado expedido<br>📅 09/12/2025 — oficial foi ao endereço e não localizou<br>📅 27/02/2026 — banco desistiu daquele processo<br>📅 12/03/2026 — juiz extinguiu o processo anterior</p><p>🏦 <b>Financiamento ativo.</b> Isso não é quitação: o banco pode abrir um processo novo. <b>🛡️ Vigilância continua</b> em pesquisas frequentes — se ele se mexer, você é avisado aqui no WhatsApp.</p><p>🔓 <b>Renajud (outra coisa):</b> bloqueio retirado pelo banco em 26/03/2026. Hoje o carro está sem bloqueio no Detran — pode regularizar a documentação e rodar.</p><span class="time">10:15</span>'},
-      quitado:{cls:" good",html:'<h3>✅ Financiamento quitado</h3><p>Boa notícia: o <b>gravame está baixado no sistema nacional</b> — o financiamento consta <b>quitado</b> e <b>não há busca e apreensão possível</b> sobre esse carro.</p><span class="veh">🚗 Onix · placa final 3B21</span><p>🛡️ <b>Vigilância encerrada</b> para esse carro: você pode liberar a vaga para outro carro quando quiser.</p><p>🔒 <b>Renajud (outra coisa):</b> conferido no Detran, o bloqueio <b>ainda consta</b> — o banco quitou e não retirou. Sem a retirada, o carro não transfere e pode ser apreendido em blitz: vale cobrar o banco. A gente continua vigiando só o bloqueio e te avisa quando ele sair.</p><span class="time">10:42</span>'}
-    };
-    var slot=document.getElementById("wa-msg-slot");
-    var status=document.getElementById("wa-status");
-    var tabs=document.querySelectorAll(".wa-tab[data-wa]");
-    var timer=null;
-    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function show(key){
-      var m=msgs[key];if(!m)return;
-      slot.innerHTML='<div class="wa-msg pop'+m.cls+'">'+m.html+'</div>';
-      status.textContent="online";
-    }
-    tabs.forEach(function(tab){
-      tab.addEventListener("click",function(){
-        if(tab.getAttribute("aria-pressed")==="true")return;
-        tabs.forEach(function(t){t.setAttribute("aria-pressed",t===tab?"true":"false")});
-        if(timer)clearTimeout(timer);
-        if(reduced){show(tab.dataset.wa);return;}
-        status.textContent="digitando…";
-        slot.innerHTML='<div class="wa-typing" aria-hidden="true"><i></i><i></i><i></i></div>';
-        timer=setTimeout(function(){show(tab.dataset.wa)},520);
-      });
-    });
-  })();
-  </script>
-
-  <!-- 4 · PLANOS -->
-  <section class="section alt" id="planos">
-    <div class="wrap">
-      <div class="sec-head sec-center">
-        <h2>R$ 69,86/mês para não acordar sem carro</h2>
-        <p>Compare: um mês de vigilância custa menos que um tanque de combustível. Ser pego de surpresa custa o carro, o guincho, o pátio, as custas e os honorários — e ainda pode terminar em leilão. Escolha pelo tamanho da sua carteira, sem fidelidade: quitou e regularizou, cancela. A mensalidade debita sozinha: <b>Pix Automático</b> (você autoriza uma vez no app do banco) ou <b>cartão de crédito recorrente</b> — sem boleto esquecido derrubando a vigilância.</p>
-      </div>
-      <div class="plans" id="landing-plans"></div>
-    </div>
-  </section>
-
-
-
   <footer class="footer">
     <div class="wrap footer-in">
       <div>
@@ -3142,7 +3019,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       </div>
       <div>
         <p style="margin-top:0"><b style="color:#fff">Acesso rápido</b></p>
-        <p><button class="link-btn" data-scroll="planos" type="button" style="color:#c9dcfa">Assinar o monitoramento — a partir de R$ 69,86/mês</button><br>
+        <p><button class="link-btn" data-scroll="mensal" type="button" style="color:#c9dcfa">Assinar o monitoramento — a partir de R$ 69,86/mês</button><br>
         <button class="link-btn" data-nav="consulta" type="button" style="color:#c9dcfa">Começar com a consulta de R$ 29,89</button><br>
         <button class="link-btn" data-nav="login" data-auth="cadastro" data-free-go="radar" type="button" style="color:#c9dcfa">Criar conta grátis — Radar e Capivara sem plano</button><br>
         <button class="link-btn" data-nav="login" type="button" style="color:#c9dcfa">Entrar na minha conta</button><br>
@@ -3217,7 +3094,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="vigia-cta" id="vigia-cta">
         <h2>Sem a vigia, você só saberia <em>no guincho.</em></h2>
         <p>Com a vigia, cada avanço da procura chega no seu WhatsApp assim que é detectado na varredura — e você ganha tempo pra agir antes do oficial achar o carro.</p>
-        <button class="btn btn-accent" data-nav="landing" data-scroll-after="planos" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
+        <button class="btn btn-accent" data-nav="landing" data-scroll-after="mensal" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
         <button class="vigia-alt" data-nav="consulta" type="button">Ou descubra a etapa agora com a consulta avulsa de R$ 29,89 →</button>
       </div>
       <p class="vigia-note">Simulação com carro fictício (Onix, placa ABC1D23). Na vida real, os prazos variam conforme o tribunal: o alerta chega assim que a movimentação é publicada e detectada na varredura, identificando o carro pelo modelo e pela placa.</p>
@@ -4882,7 +4759,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div class="upsell-total"><span id="consult-total-label">Total no Pix — só a etapa pelo CPF</span><b id="consult-total-value">R$ 29,89</b></div>
         </div>
         <button class="btn btn-accent btn-block" id="btn-consult-go" type="button" style="padding:18px;font-size:18px;margin-top:8px">Descobrir a etapa agora — R$ 29,89</button>
-        <p class="hint" id="consult-plan-invite" style="text-align:center;margin-top:13px">A consulta mostra o hoje. O plano te avisa do amanhã, no WhatsApp, até quitar. <button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">A partir de R$ 69,86/mês.</button></p>
+        <p class="hint" id="consult-plan-invite" style="text-align:center;margin-top:13px">A consulta mostra o hoje. O plano te avisa do amanhã, no WhatsApp, até quitar. <button class="link-btn" data-nav="landing" data-scroll-after="mensal" type="button">A partir de R$ 69,86/mês.</button></p>
       </div>
     </section>
 
@@ -5106,7 +4983,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0243";
+const APP_VERSION = "2026-12-20-0245";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6551,7 +6428,7 @@ function applyInitialRoute(){
       requireLogin(pendingRoute,true);
       return;
     }
-    /* home sem escrever o endereço: preserva âncora tipo #planos */
+    /* home sem escrever o endereço: preserva âncora tipo #mensal */
     currentView="landing";
     return;
   }
@@ -6567,7 +6444,7 @@ window.addEventListener("hashchange",function(){
   if(!route){
     var h=window.location.hash||"";
     if(h===""||h==="#"){applyRoute("inicio");return}
-    /* âncora de seção da home (#planos, #duvidas...), não é tela */
+    /* âncora de seção da home (#mensal, #sem-plano...), não é tela */
     if(currentView!=="landing"){
       if(state.logged){applyRoute("inicio");return}
       showView("landing",{keepPending:true});
@@ -6597,7 +6474,7 @@ document.addEventListener("click",function(e){
       setPendingRoute(nav.dataset.freeGo);
     }
     if(nav.dataset.nav==="login"&&state.logged){showView("app");showTab("painel");return}
-    if(nav.dataset.nav==="landing"&&state.logged&&nav.dataset.scrollAfter==="planos"){
+    if(nav.dataset.nav==="landing"&&state.logged&&nav.dataset.scrollAfter==="mensal"){
       showView("app");openPlano();return;
     }
     if(nav.dataset.auth)setAuthTab(nav.dataset.auth);
@@ -7720,7 +7597,7 @@ function renderConsultPlanInvite(){
         ?"Suba para o "+offer.plan.name+", até "+offer.plan.slots+" carros — R$ "+offer.plan.price+"/mês."
         :"A partir de R$ "+offer.plan.price+"/mês.";
       el.innerHTML="A consulta mostra o hoje. O plano te avisa do amanhã, no WhatsApp, até quitar. "+
-        '<button class="link-btn" data-nav="landing" data-scroll-after="planos" type="button">'+cta+"</button>";
+        '<button class="link-btn" data-nav="landing" data-scroll-after="mensal" type="button">'+cta+"</button>";
     }
   }
   document.querySelectorAll(".consult-plan-cta").forEach(function(btn){
@@ -7760,7 +7637,6 @@ function planCard(p,inApp){
 function checkSvg(){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ecfdf3"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#067647" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 function renderPlans(){
   var order=[PLANS.essencial,PLANS.plus,PLANS.frota];
-  document.getElementById("landing-plans").innerHTML=order.map(function(p){return planCard(p,false)}).join("");
   var cur=currentPlan();
   var appOrder=cur?order.filter(function(p){return p.slots>=cur.slots}):order;
   var appPlans=document.getElementById("app-plans");
