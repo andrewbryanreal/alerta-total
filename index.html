@@ -1579,13 +1579,18 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 /* selos de proximidade: sem caçada ativa ficam os três acesos como
    legenda; caçando, só o da zona atual fica aceso (anel branco) e
    os outros apagam — quem decide é o RSSI suavizado da tag */
-.prox-pills{display:flex;gap:8px;margin:18px 0 16px}
-.prox-pill{flex:1;min-width:0;text-align:center;white-space:nowrap;border-radius:999px;padding:11px 4px;font-size:14.5px;font-weight:900;line-height:1.25;transition:opacity .25s,box-shadow .25s,transform .25s}
+/* três colunas iguais que encolhem juntas (minmax(0,1fr)): a
+   fileira nunca passa da largura do cartão no celular, e a fonte
+   acompanha a largura da tela para "Muito perto" caber inteiro
+   dentro do selo, sem cortar nem estourar */
+.prox-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 16px;max-width:100%}
+.prox-pill{min-width:0;max-width:100%;text-align:center;white-space:nowrap;border-radius:999px;padding:11px 1px;font-size:clamp(10.5px,2.9vw,14.5px);letter-spacing:-.03em;font-weight:900;line-height:1.25;transition:opacity .25s,box-shadow .25s}
+.prox-pill .dot{font-size:.82em}
 .prox-pill.p-very{background:#f04438;color:#fff}
 .prox-pill.p-near{background:#f5b301;color:#3a2a00}
 .prox-pill.p-far{background:#12b76a;color:#fff}
 .prox-pills.has-active .prox-pill{opacity:.32}
-.prox-pills.has-active .prox-pill.on{opacity:1;box-shadow:0 0 0 2.5px #fff;transform:scale(1.04)}
+.prox-pills.has-active .prox-pill.on{opacity:1;box-shadow:0 0 0 2.5px #fff}
 .hunt-tips{background:rgba(255,255,255,.07);border-radius:16px;padding:15px 16px}
 .hunt-tips ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .hunt-tips li{display:flex;gap:10px;align-items:flex-start;color:#c9dcfa;font-size:14px;line-height:1.55;min-width:0}
@@ -1600,8 +1605,8 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 @media(max-width:560px){
   .real-guide{padding:18px 16px}
   .hunt-title{font-size:24px}
-  .prox-pills{gap:6px}
-  .prox-pill{font-size:12.5px;padding:10px 2px}
+  .prox-pills{gap:5px}
+  .prox-pill{padding:10px 1px}
 }
 @media(prefers-reduced-motion:reduce){.prox-pill{transition:none}.prox-pills.has-active .prox-pill.on{transform:none}}
 /* aparelho comum/desconhecido da Varredura ampla: tracejado e
@@ -4407,7 +4412,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <button class="btn btn-white" id="btn-radar-removed" type="button" hidden>Achei e arranquei a tag</button>
             </div>
 
-            <div class="real-guide" id="real-guide" hidden>
+            <div class="real-guide" id="real-guide">
               <p class="hunt-kicker">🎯 CAÇADA DE VERDADE</p>
               <h2 class="hunt-title">Ande ao redor do carro e <span class="hl">siga o sinal.</span></h2>
               <ul class="hunt-lines">
@@ -4416,9 +4421,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
                 <li><span aria-hidden="true">📳</span><span>Selecione a tag: <b>o celular vibra mais rápido</b> quanto mais perto.</span></li>
               </ul>
               <div class="prox-pills" id="prox-pills" role="status" aria-label="Proximidade da tag selecionada">
-                <span class="prox-pill p-very" id="prox-pill-very" aria-hidden="true">🔴 Muito perto</span>
-                <span class="prox-pill p-near" id="prox-pill-near" aria-hidden="true">🟡 Perto</span>
-                <span class="prox-pill p-far" id="prox-pill-far" aria-hidden="true">🟢 Longe</span>
+                <span class="prox-pill p-very" id="prox-pill-very" aria-hidden="true"><span class="dot">🔴</span> Muito perto</span>
+                <span class="prox-pill p-near" id="prox-pill-near" aria-hidden="true"><span class="dot">🟡</span> Perto</span>
+                <span class="prox-pill p-far" id="prox-pill-far" aria-hidden="true"><span class="dot">🟢</span> Longe</span>
               </div>
               <div class="hunt-tips">
                 <ul>
@@ -5124,7 +5129,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0402";
+const APP_VERSION = "2026-12-20-0407";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -16862,6 +16867,13 @@ restoreConsult();
     {id:"tile",name:"Tile distante",kind:"Tile",note:"Sinal fraco — provavelmente outro carro da rua",suspect:false}
   ];
   var BASE={smarttag:34,tile:15};
+  /* aparelhos comuns simulados da Demonstração: só aparecem com a
+     Varredura ampla ligada, identificados como fora da caçada —
+     nunca são selecionáveis nem viram o sinal caçado */
+  var DEMO_COMMON=[
+    {id:"demo-phone",name:"Celular por perto",icon:"📱",sig:46},
+    {id:"demo-headphones",name:"Fone de ouvido por perto",icon:"🎧",sig:27}
+  ];
   var found={},removed={},selected=null,scanning=false,beeping=false;
   var radarMode="demo"; /* "real" (Bluetooth do navegador), "demo" (simulação) ou "unsupported" (sem Bluetooth para sites) */
   /* sem Bluetooth para sites é o caso do iPhone (Safari e Chrome dele)
@@ -16915,7 +16927,25 @@ restoreConsult();
       b.addEventListener("click",function(){select(tag.id)});
       list.appendChild(b);
     });
-    $("radar-empty").style.display=Object.keys(found).length?"none":"block";
+    /* Varredura ampla na Demonstração: aparelhos comuns simulados
+       abaixo das tags, tracejados e fora da caçada; desligou, somem.
+       O interruptor é o mesmo da varredura real (real.wide). */
+    var showCommon=!!(typeof real!=="undefined"&&real&&real.wide);
+    if(showCommon)DEMO_COMMON.forEach(function(dev){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="tag-item common-item";
+      b.setAttribute("aria-pressed","false");
+      b.innerHTML='<span class="tic" style="font-size:20px" aria-hidden="true">'+dev.icon+'</span>'+
+        '<span class="tinfo"><b>'+dev.name+'<span class="common-badge">fora da caçada</span></b><span>Aparelho comum — não é tag de rastreio</span></span>'+
+        '<span class="tsig"><b class="mono">'+dev.sig+'%</b><span>'+distText(dev.sig)+'</span></span>';
+      b.addEventListener("click",function(){
+        setStatus("Isso não é uma tag",
+          dev.name+" é um aparelho comum, não uma tag de rastreio. Ele aparece só porque a Varredura ampla está ligada e fica fora da caçada.");
+      });
+      list.appendChild(b);
+    });
+    $("radar-empty").style.display=(Object.keys(found).length||showCommon)?"none":"block";
   }
 
   function renderSignal(){
@@ -16930,6 +16960,7 @@ restoreConsult();
       box.className="signal-box";
       $("signal-heat").innerHTML=selected?"Tag removida<small>Varra de novo para conferir se sobrou outra.</small>":"Nenhuma tag selecionada<small>Depois da varredura, toque numa tag da lista para caçar.</small>";
       beepBtn.disabled=true;beepBtn.textContent="Fazer a tag apitar";removedBtn.hidden=true;
+      renderDemoProxPills(); /* sem caçada na Demonstração: selos em legenda, nenhum aceso */
       return;
     }
     var tag=TAGS.filter(function(t){return t.id===selected})[0];
@@ -16948,6 +16979,7 @@ restoreConsult();
     else if(sig>=40){heat="Morno — está por perto";sub="Dê a volta no carro devagar e veja para que lado o sinal sobe."}
     else{heat="Frio — ainda longe dela";sub="Aproxime-se do carro e contorne devagar, um lado de cada vez."}
     $("signal-heat").innerHTML=heat+"<small>"+sub+"</small>";
+    renderDemoProxPills(); /* selos acompanham o sinal simulado (barra de simulação) */
     beepBtn.disabled=sig<65;
     beepBtn.textContent=beeping?"Parar o apito":(sig<65?"Fazer apitar (chegue mais perto)":"Fazer a tag apitar");
     removedBtn.hidden=sig<85;
@@ -17214,7 +17246,21 @@ restoreConsult();
      só a legenda, igual ao cartão parado. */
   var proxPillZone="__init__";
   function renderProxPills(rssi){
-    var zone=rssi==null?null:(rssi>-50?"very":rssi>=-65?"near":"far");
+    renderProxPillsZone(rssi==null?null:(rssi>-50?"very":rssi>=-65?"near":"far"));
+  }
+  /* Demonstração: os mesmos selos acompanham o sinal simulado da
+     tag selecionada — a barra de simulação (esquentou/esfriou) para
+     a AirTag, o sinal fixo das outras. Limiares em % equivalentes
+     aos do real (pctOf: -50 dBm ≈ 83%, -65 dBm ≈ 58%). Sem tag
+     selecionada, nenhum selo aceso: só a legenda. Sem vibração —
+     vibração de caçada é só da varredura real com tag selecionada. */
+  function renderDemoProxPills(){
+    if(radarMode!=="demo")return; /* no real, quem manda nos selos é o RSSI */
+    if(!selected||removed[selected]){renderProxPillsZone(null);return}
+    var sig=selected==="airtag"?prox():(BASE[selected]||20);
+    renderProxPillsZone(sig>83?"very":sig>=58?"near":"far");
+  }
+  function renderProxPillsZone(zone){
     if(zone===proxPillZone)return;
     proxPillZone=zone;
     var box=$("prox-pills");if(!box)return;
@@ -18550,7 +18596,10 @@ restoreConsult();
       :"DEMONSTRAÇÃO · tags simuladas";
     chip.className="chip "+(mode==="real"?"chip-ok":"chip-warn");
     $("walk-box").hidden=mode!=="demo";
-    $("real-guide").hidden=mode!=="real";
+    /* cartão da caçada visível assim que abre o Radar, nos dois
+       modos — é o bloco de orientação da tela (só some no estado
+       sem Bluetooth, antes de entrar na Demonstração) */
+    $("real-guide").hidden=false;
     hideRealState();
     updatePermissionNotice();renderDiagnostic();renderCounter(); /* contador só no modo real */
     if(mode==="real"){
@@ -18590,6 +18639,16 @@ restoreConsult();
   $("radar-wide").addEventListener("click",function(){
     real.wide=!real.wide;
     this.setAttribute("aria-checked",real.wide?"true":"false");
+    if(radarMode==="demo"){
+      /* Demonstração: ligado mostra os aparelhos comuns simulados
+         na lista, desligado some com eles — sem varredura real,
+         sem vibração e sem mexer na tag selecionada */
+      if(!real.wide)Object.keys(real.tags).forEach(function(k){
+        if(!isTagType(real.tags[k].type))delete real.tags[k];
+      });
+      renderList();
+      return;
+    }
     if(!real.wide){
       /* desligou a ampla: aparelho comum/desconhecido sai da lista e
          da seleção — só tag de verdade fica no radar */
