@@ -82,7 +82,10 @@ h1,h2,h3{letter-spacing:-.02em}
 .btn-delete-account{width:100%;background:var(--card);border:1.5px solid var(--bad);color:var(--bad);border-radius:14px;padding:14px 18px;font-weight:900;font-size:15.5px}
 .btn-delete-account:hover{background:var(--bad-bg)}
 .btn-delete-account:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.delete-confirm-input{text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.delete-confirm-input{text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:900;font-size:22px;letter-spacing:.3em;text-indent:.3em}
+.delete-code-sent{font-size:15px;line-height:1.55;color:var(--ink);margin:0 0 16px}
+.delete-code-resend{margin:0 0 16px;text-align:center;color:var(--muted);font-size:14.5px}
+.delete-code-resend .link-btn:disabled{color:var(--faint);text-decoration:none;cursor:default}
 #delete-account-error{margin:0 2px 14px;font-size:14.5px;line-height:1.55}
 .modal-back{position:fixed;inset:0;background:rgba(16,24,40,.62);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
 .modal-back.open{display:flex}
@@ -5147,7 +5150,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <ol>
         <li>Entre na sua conta</li>
         <li>Vá em Sua conta</li>
-        <li>Toque em "Excluir minha conta" e confirme digitando EXCLUIR</li>
+        <li>Toque em "Excluir minha conta"</li>
+        <li>Receba o código de 6 dígitos no seu e-mail e digite o código para confirmar a exclusão</li>
       </ol>
       <button class="btn btn-brand legal-cta" id="btn-excluir-entrar" type="button">Entrar e excluir minha conta</button>
       <p>Já desinstalou o aplicativo ou não consegue entrar? Peça a exclusão pelo e-mail <a href="mailto:suporte@alertatotal.app">suporte@alertatotal.app</a>, do mesmo e-mail da conta. Concluímos a exclusão em até 15 dias.</p>
@@ -5249,7 +5253,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0950";
+const APP_VERSION = "2026-12-20-1855";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -12069,32 +12073,106 @@ function doLogout(){
 document.getElementById("btn-logout").addEventListener("click",doLogout);
 document.getElementById("btn-logout-config").addEventListener("click",doLogout);
 
-/* Exclusão da conta (zona de perigo em Sua conta): confirmação forte
-   digitando EXCLUIR. O back (account/delete_account) apaga conta e
-   dados, cancela a assinatura ativa e mantém só o registro fiscal
-   anonimizado; a conta do dono é recusada pelo servidor. */
+/* Exclusão da conta (zona de perigo em Sua conta): para ninguém
+   excluir sem querer, tocar em "Excluir minha conta" pede um código
+   de 6 dígitos ao e-mail da conta (account/request_delete_code, que
+   devolve emailMasked; vale 10 minutos, reenvio após 60s) e só o
+   código digitado libera o botão final (account/delete_account com
+   {code}). O back apaga conta e dados, cancela a assinatura ativa e
+   mantém só o registro fiscal anonimizado; a conta do dono é
+   recusada pelo servidor. */
 function openDeleteAccount(){
   openModal('<h2 id="modal-title">Excluir sua conta para sempre?</h2>'+
     '<p class="sub">Isso apaga <b>seus veículos vigiados, seus alertas, seus relatórios, seu histórico e a sua conta</b>. Se você tiver uma <b>assinatura ativa, ela é cancelada junto</b>, sem reembolso da mensalidade já paga. <b>Não tem como desfazer.</b></p>'+
-    '<div class="field"><label class="f" for="delete-confirm-input">Para confirmar, digite EXCLUIR</label>'+
-    '<input class="delete-confirm-input" id="delete-confirm-input" placeholder="EXCLUIR" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"></div>'+
+    '<p class="delete-code-sent" id="delete-code-sent">Enviando um código para o seu e-mail…</p>'+
+    '<div class="field"><label class="f" for="delete-confirm-input">Código de 6 dígitos</label>'+
+    '<input class="delete-confirm-input" id="delete-confirm-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="000000" maxlength="6" disabled></div>'+
     '<p class="hint error" id="delete-account-error" role="alert" hidden></p>'+
+    '<p class="delete-code-resend">Não chegou? Confira o spam ou <button class="link-btn" id="btn-delete-code-resend" type="button" disabled>Reenviar código</button></p>'+
     '<div style="display:grid;gap:11px"><button class="btn btn-danger btn-block" id="btn-delete-account-confirm" type="button" style="padding:15px" disabled>Excluir minha conta para sempre</button>'+
     '<button class="btn btn-ghost btn-block" id="btn-delete-account-cancel" type="button" style="padding:15px">Cancelar</button></div>');
   var input=document.getElementById("delete-confirm-input");
   var confirmBtn=document.getElementById("btn-delete-account-confirm");
   var cancelBtn=document.getElementById("btn-delete-account-cancel");
+  var resendBtn=document.getElementById("btn-delete-code-resend");
+  var sentEl=document.getElementById("delete-code-sent");
   var errorEl=document.getElementById("delete-account-error");
-  input.addEventListener("input",function(){
-    confirmBtn.disabled=input.value.trim()!=="EXCLUIR";
-  });
-  cancelBtn.addEventListener("click",closeModal);
-  confirmBtn.addEventListener("click",function(){
-    if(input.value.trim()!=="EXCLUIR")return;
-    confirmBtn.disabled=true;cancelBtn.disabled=true;input.disabled=true;
-    confirmBtn.textContent="Excluindo sua conta…";
+  var codeSent=false;
+  var resendTimer=null;
+  var resendReadyAt=0;
+  function showError(msg){
+    errorEl.textContent=msg;
+    errorEl.hidden=false;
+  }
+  function clearError(){
     errorEl.hidden=true;errorEl.textContent="";
-    invokeFn("account",{action:"delete_account",confirm:"EXCLUIR"}).then(function(){
+  }
+  function serverError(err,fallback){
+    return (err&&err.data&&err.data.error)||(err&&err.message)||fallback;
+  }
+  function startResendCooldown(){
+    var left=Math.max(1,Math.ceil((resendReadyAt-Date.now())/1000));
+    clearInterval(resendTimer);
+    resendBtn.disabled=true;
+    resendBtn.textContent="Reenviar código em "+left+"s";
+    resendTimer=setInterval(function(){
+      if(!resendBtn.isConnected){clearInterval(resendTimer);resendTimer=null;return}
+      left--;
+      if(left<=0){
+        clearInterval(resendTimer);resendTimer=null;
+        resendBtn.disabled=false;resendBtn.textContent="Reenviar código";
+        return;
+      }
+      resendBtn.textContent="Reenviar código em "+left+"s";
+    },1000);
+  }
+  function requestCode(){
+    clearError();
+    resendBtn.disabled=true;
+    resendBtn.textContent="Enviando código…";
+    if(!codeSent)sentEl.textContent="Enviando um código para o seu e-mail…";
+    invokeFn("account",{action:"request_delete_code"}).then(function(data){
+      if(!input.isConnected)return;
+      codeSent=true;
+      var masked=data&&data.emailMasked;
+      sentEl.textContent=masked
+        ?"Enviamos um código para seu e-mail ("+masked+"). Ele vale por 10 minutos."
+        :"Enviamos um código para seu e-mail. Ele vale por 10 minutos.";
+      input.value="";
+      input.disabled=false;
+      confirmBtn.disabled=true;
+      resendReadyAt=Date.now()+60000;
+      startResendCooldown();
+      input.focus();
+    }).catch(function(err){
+      if(!input.isConnected)return;
+      if(!codeSent)sentEl.textContent="Para confirmar a exclusão, a gente manda um código de 6 dígitos para o seu e-mail.";
+      resendBtn.disabled=false;
+      resendBtn.textContent="Reenviar código";
+      showError(serverError(err,"Não conseguimos enviar o código agora. Tente de novo."));
+    });
+  }
+  input.addEventListener("input",function(){
+    input.value=input.value.replace(/\D/g,"").slice(0,6);
+    confirmBtn.disabled=input.value.length!==6;
+  });
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!confirmBtn.disabled)confirmBtn.click();
+  });
+  resendBtn.addEventListener("click",requestCode);
+  cancelBtn.addEventListener("click",function(){
+    clearInterval(resendTimer);resendTimer=null;
+    closeModal();
+  });
+  confirmBtn.addEventListener("click",function(){
+    var code=input.value.replace(/\D/g,"");
+    if(code.length!==6)return;
+    confirmBtn.disabled=true;cancelBtn.disabled=true;input.disabled=true;
+    resendBtn.disabled=true;
+    clearInterval(resendTimer);resendTimer=null;
+    confirmBtn.textContent="Excluindo sua conta…";
+    clearError();
+    invokeFn("account",{action:"delete_account",code:code}).then(function(){
       closeModal(true);
       function done(){
         clearSessionUI();showView("landing");
@@ -12103,13 +12181,18 @@ function openDeleteAccount(){
       if(BACKEND_READY&&sb){sb.auth.signOut().then(done,done)}
       else done();
     }).catch(function(err){
-      confirmBtn.disabled=input.value.trim()!=="EXCLUIR";
+      if(!input.isConnected)return;
+      confirmBtn.disabled=input.value.length!==6;
       cancelBtn.disabled=false;input.disabled=false;
+      if(Date.now()<resendReadyAt)startResendCooldown();
+      else{resendBtn.disabled=false;resendBtn.textContent="Reenviar código"}
       confirmBtn.textContent="Excluir minha conta para sempre";
-      errorEl.textContent=(err&&err.data&&err.data.error)||(err&&err.message)||"Não conseguimos excluir sua conta agora. Tente de novo.";
-      errorEl.hidden=false;
+      showError(serverError(err,"Não conseguimos excluir sua conta agora. Tente de novo."));
+      input.focus();
+      input.select();
     });
   });
+  requestCode();
 }
 document.getElementById("btn-delete-account").addEventListener("click",openDeleteAccount);
 
