@@ -5070,7 +5070,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0345";
+const APP_VERSION = "2026-12-20-0347";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13106,9 +13106,13 @@ function capShow(which){
   document.getElementById("cap-pay-view").hidden=which!=="pay";
   document.getElementById("cap-report-view").hidden=which!=="report";
   document.getElementById("cap-example-view").hidden=which!=="example";
-  /* a faixa "mais por menos" é do formulário: na página de exemplo
-     ela não entra — lá vão só o selo, o celularzinho com o PDF e
-     o botão de gerar a Capivara */
+  /* o cabeçalho ("🦫 Capivara do carro" + subtítulo + selo verde) e
+     a faixa "mais por menos" são do formulário: na página de
+     exemplo não entram — lá vão só o voltar, o selo amarelo de
+     exemplo, o celularzinho com o PDF, a dica de rolar e o botão
+     de gerar a Capivara */
+  var capHead=document.querySelector("#tab-capivara .page-head");
+  if(capHead)capHead.hidden=which==="example";
   var capBest=document.getElementById("cap-best");
   if(capBest)capBest.hidden=which==="example";
   if(which==="form")stopVerifyWait("cap-verify-wait");
