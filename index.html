@@ -1563,15 +1563,51 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .diag-items li.warn .diag-state{color:var(--warn)}
 .diag-items li.bad .diag-state{color:var(--bad)}
 .diag-fix{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:var(--ink2);background:var(--warn-bg);border:1px solid #fedf89;border-radius:12px;padding:10px 12px}
-.real-guide{margin-top:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:16px}
-.real-guide .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#f5b301;margin-bottom:4px}
-.real-guide p{margin:0 0 10px;color:#dbe7fb;font-size:14.5px;line-height:1.6}
-.real-guide p:last-child{margin-bottom:0}
-.real-guide .honest{color:#9db9e2;font-size:13.5px}
-.wide-row{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+/* cartão de orientação da caçada (design do Andrew): azul-marinho,
+   selo amarelo, título com destaque, selos de proximidade que
+   acendem pelo sinal da tag selecionada, caixa de dicas e o
+   interruptor da Varredura ampla */
+.real-guide{margin-top:16px;background:linear-gradient(165deg,#0d3268,#081f42);border:1.5px solid rgba(126,166,224,.45);border-radius:22px;padding:20px}
+.real-guide[hidden]{display:none}
+.hunt-kicker{margin:0 0 8px;color:#f5b301;font-size:13px;font-weight:900;letter-spacing:.14em}
+.hunt-title{margin:0 0 16px;color:#fff;font-size:27px;font-weight:900;line-height:1.18;letter-spacing:-.01em}
+.hunt-title .hl{color:#f5b301}
+.hunt-lines{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.hunt-lines li{display:flex;gap:11px;align-items:flex-start;color:#dbe7fb;font-size:15.5px;line-height:1.5;min-width:0}
+.hunt-lines li>span:first-child{flex:none}
+.hunt-lines b,.hunt-tips b,.wide-row b{color:#fff}
+/* selos de proximidade: sem caçada ativa ficam os três acesos como
+   legenda; caçando, só o da zona atual fica aceso (anel branco) e
+   os outros apagam — quem decide é o RSSI suavizado da tag */
+.prox-pills{display:flex;gap:8px;margin:18px 0 16px}
+.prox-pill{flex:1;min-width:0;text-align:center;white-space:nowrap;border-radius:999px;padding:11px 4px;font-size:14.5px;font-weight:900;line-height:1.25;transition:opacity .25s,box-shadow .25s,transform .25s}
+.prox-pill.p-very{background:#f04438;color:#fff}
+.prox-pill.p-near{background:#f5b301;color:#3a2a00}
+.prox-pill.p-far{background:#12b76a;color:#fff}
+.prox-pills.has-active .prox-pill{opacity:.32}
+.prox-pills.has-active .prox-pill.on{opacity:1;box-shadow:0 0 0 2.5px #fff;transform:scale(1.04)}
+.hunt-tips{background:rgba(255,255,255,.07);border-radius:16px;padding:15px 16px}
+.hunt-tips ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.hunt-tips li{display:flex;gap:10px;align-items:flex-start;color:#c9dcfa;font-size:14px;line-height:1.55;min-width:0}
+.hunt-tips li>span:first-child{flex:none}
+.wide-row{display:flex;gap:14px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
 .wide-row .winfo{flex:1;min-width:0}
-.wide-row b{display:block;font-size:15px}
-.wide-row span{display:block;color:#c9dcfa;font-size:13.5px;line-height:1.5;margin-top:2px}
+.wide-row .wtitle{display:block;color:#fff;font-size:18px;font-weight:900;line-height:1.3}
+.wide-row .wtext{display:block;color:#c9dcfa;font-size:14.5px;line-height:1.55;margin-top:4px}
+.wide-row .switch{flex:none;background:#d7e1ee}
+.wide-row .switch::after{background:#fff}
+.wide-row .switch[aria-checked="true"]{background:var(--ok)}
+@media(max-width:560px){
+  .real-guide{padding:18px 16px}
+  .hunt-title{font-size:24px}
+  .prox-pills{gap:6px}
+  .prox-pill{font-size:12.5px;padding:10px 2px}
+}
+@media(prefers-reduced-motion:reduce){.prox-pill{transition:none}.prox-pills.has-active .prox-pill.on{transform:none}}
+/* aparelho comum/desconhecido da Varredura ampla: tracejado e
+   neutro na lista, identificado como fora da caçada */
+.tag-item.common-item{border-style:dashed;background:var(--card2)}
+.tag-item.common-item .tic{background:var(--grey-bg);color:var(--muted)}
 .real-state{margin-top:16px;background:var(--warn-bg);border:1.5px solid #fedf89;color:#5c3d05;border-radius:18px;padding:17px 18px;font-size:15px;line-height:1.6;text-align:left;scroll-margin-top:84px}
 .real-state h3{margin:0 0 8px;font-size:17.5px;color:var(--warn-ink)}
 .real-state p{margin:0 0 10px}
@@ -4372,11 +4408,30 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
 
             <div class="real-guide" id="real-guide" hidden>
-              <span class="lbl">Caçada de verdade</span>
-              <p><b>Ande ao redor do carro com o celular na mão, devagar, olhando o sinal.</b> Esquentou, você está chegando; esfriou, volte. O radar mostra a distância aproximada da tag (o anel), não a direção dela.</p>
-              <p class="honest">O sinal indica proximidade aproximada. Metal, bancos e o seu corpo afetam a leitura. As cores ajudam: <b>vermelho</b> é muito perto, <b>amarelo</b> é perto e <b>verde</b> é longe. Mantenha a tela ligada durante a caçada — se você trocar de aplicativo, a varredura pausa e retoma sozinha quando voltar. Com uma tag selecionada, o celular vibra cada vez mais rápido conforme você chega perto dela.</p>
+              <p class="hunt-kicker">🎯 CAÇADA DE VERDADE</p>
+              <h2 class="hunt-title">Ande ao redor do carro e <span class="hl">siga o sinal.</span></h2>
+              <ul class="hunt-lines">
+                <li><span aria-hidden="true">🚶</span><span><b>Devagar</b>, com o celular na mão.</span></li>
+                <li><span aria-hidden="true">🔥</span><span><b>Esquentou?</b> Está chegando. <b>Esfriou?</b> Volte.</span></li>
+                <li><span aria-hidden="true">📳</span><span>Selecione a tag: <b>o celular vibra mais rápido</b> quanto mais perto.</span></li>
+              </ul>
+              <div class="prox-pills" id="prox-pills" role="status" aria-label="Proximidade da tag selecionada">
+                <span class="prox-pill p-very" id="prox-pill-very" aria-hidden="true">🔴 Muito perto</span>
+                <span class="prox-pill p-near" id="prox-pill-near" aria-hidden="true">🟡 Perto</span>
+                <span class="prox-pill p-far" id="prox-pill-far" aria-hidden="true">🟢 Longe</span>
+              </div>
+              <div class="hunt-tips">
+                <ul>
+                  <li><span aria-hidden="true">📍</span><span>O radar mostra <b>a distância, não a direção.</b></span></li>
+                  <li><span aria-hidden="true">🧲</span><span>Metal, bancos e o seu corpo podem atrapalhar a leitura.</span></li>
+                  <li><span aria-hidden="true">📱</span><span><b>Deixe a tela ligada.</b> Se trocar de app, a busca pausa e volta sozinha.</span></li>
+                </ul>
+              </div>
               <div class="wide-row">
-                <div class="winfo"><b>Varredura ampla</b><span>Mostra também aparelhos comuns (celular, fone) e dispositivos Bluetooth desconhecidos, não só tags. Aparelho comum não é tag e fica fora da caçada. Use se a varredura normal não achar nada.</span></div>
+                <div class="winfo">
+                  <span class="wtitle">🔎 Varredura ampla</span>
+                  <span class="wtext">Não achou nada? Ligue para ver <b>todo aparelho por perto</b>, não só tags. Celular e fone aparecem, mas ficam fora da caçada.</span>
+                </div>
                 <button class="switch" id="radar-wide" type="button" role="switch" aria-checked="false" aria-label="Varredura ampla"></button>
               </div>
             </div>
@@ -5069,7 +5124,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0356";
+const APP_VERSION = "2026-12-20-0402";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -17150,6 +17205,28 @@ restoreConsult();
     var frac=Math.max(0,Math.min(1,(rssi+95)/55));
     return Math.round(1200-frac*1080);
   }
+  /* selos de proximidade do cartão da caçada: acende o selo da zona
+     da tag selecionada pelos mesmos limiares das cores do radar
+     (Muito perto acima de -50 dBm, Perto de -65 a -50 dBm, Longe
+     abaixo de -65 dBm — Médio/Longe/Muito longe caem no verde).
+     Sem caçada ativa (sem tag selecionada, varredura parada ou
+     sinal sumido) nenhum selo fica marcado: os três voltam a ser
+     só a legenda, igual ao cartão parado. */
+  var proxPillZone="__init__";
+  function renderProxPills(rssi){
+    var zone=rssi==null?null:(rssi>-50?"very":rssi>=-65?"near":"far");
+    if(zone===proxPillZone)return;
+    proxPillZone=zone;
+    var box=$("prox-pills");if(!box)return;
+    box.classList.toggle("has-active",!!zone);
+    ["very","near","far"].forEach(function(z){
+      var el=$("prox-pill-"+z);
+      if(el)el.classList.toggle("on",z===zone);
+    });
+    box.setAttribute("aria-label",zone
+      ?"Proximidade da tag selecionada: "+(zone==="very"?"Muito perto":zone==="near"?"Perto":"Longe")
+      :"Proximidade da tag selecionada");
+  }
 
   /* classificação de um anúncio Bluetooth */
   function classify(ev){
@@ -17362,10 +17439,13 @@ restoreConsult();
       /* cor de zona (vermelho de "muito perto") é linguagem de caça:
          aparelho comum/desconhecido fica neutro na lista */
       var zoneColor=isTagType(t.type)?zoneColorOf(t,now):"";
-      b.className="tag-item"+(real.selected===t.key?" sel":"")+(gone?" stale":"")+(zoneColor?" "+zoneColor:"");
+      /* aparelho comum/desconhecido (só aparece com a Varredura
+         ampla): tracejado e identificado, fora da caçada */
+      b.className="tag-item"+(real.selected===t.key?" sel":"")+(gone?" stale":"")+(zoneColor?" "+zoneColor:"")+(isTagType(t.type)?"":" common-item");
       b.setAttribute("aria-pressed",real.selected===t.key?"true":"false");
       b.style.opacity=String(fadeOf(silence));
-      var badges=(isCommonType(t.type)?'<span class="common-badge">aparelho comum — não é tag</span>':"")+
+      var badges=(isCommonType(t.type)?'<span class="common-badge">aparelho comum — não é tag</span>'
+                  :t.type==="unknown"?'<span class="common-badge">fora da caçada</span>':"")+
                  (zoneColor==="very-near"?'<span class="very-near-badge">MUITO PERTO</span>':"")+
                  (t.key===sus?'<span class="suspect-badge">SUSPEITA Nº 1</span>':"")+
                  (t.separated&&isTagType(t.type)?'<span class="sep-badge">separada do dono</span>'
@@ -17435,6 +17515,7 @@ restoreConsult();
        (iPhone/Mac/AirPods) ou desconhecido nunca vira o sinal */
     if(t&&!isTagType(t.type))t=null;
     if(!t){
+      renderProxPills(null); /* sem tag selecionada, nenhum selo aceso */
       box.style.setProperty("--sig-fade","1");
       $("signal-label").textContent="Sinal da tag";
       $("signal-pct").textContent="—";$("signal-dist").textContent="";
@@ -17459,6 +17540,10 @@ restoreConsult();
     t.rssi=smoothedOf(t,now);
     pushSmoothHist(t,now,t.rssi);
     var silence=now-t.lastSeen,gone=silence>=GONE_MS,pct=pctOf(t.rssi);
+    /* selo aceso só com a caçada ativa de verdade: varrendo, tag
+       selecionada e sinal recente — as mesmas condições da
+       vibração (pulseTarget). Fora disso, volta à legenda. */
+    renderProxPills(real.scanning&&!gone?t.rssi:null);
     box.style.setProperty("--sig-fade",String(fadeOf(silence)));
     $("signal-label").textContent="Sinal · "+t.label;
     $("signal-pct").textContent=pct+"%";
