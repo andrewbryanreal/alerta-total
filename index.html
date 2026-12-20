@@ -2218,6 +2218,13 @@ img,svg{max-width:100%}
 .cap-level[aria-pressed="true"] .cap-pick{color:var(--brand-ink)}
 .cap-trust{display:flex;gap:11px;align-items:flex-start;background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:15px;padding:15px 17px;font-size:15px;line-height:1.6;color:var(--ok-ink);margin:0 0 18px}
 .cap-trust b{color:var(--ok-ink);font-weight:900}
+/* destaque de preço na tela da Capivara: a mais barata do mercado */
+.cap-best{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(155deg,var(--brand),var(--brand2));border:2px solid var(--accent);border-radius:20px;padding:18px 20px;margin:0 0 18px;color:#fff;box-shadow:var(--shadow)}
+.cap-best-ic{flex:none;font-size:34px;line-height:1.1}
+.cap-best-main{margin:0;font-size:17.5px;font-weight:800;line-height:1.45}
+.cap-best-main .hl{color:var(--accent);font-weight:900}
+.cap-best-sub{margin:6px 0 0;color:#c9dcfa;font-size:14.5px;line-height:1.55}
+@media(max-width:560px){.cap-best{padding:16px;gap:11px}.cap-best-ic{font-size:28px}.cap-best-main{font-size:16px}}
 .cap-step-title{margin:22px 0 12px;font-size:16px;color:var(--brand-ink)}
 .cap-step-title:first-of-type{margin-top:0}
 .cap-owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -4354,6 +4361,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
+        <div class="cap-best" role="note">
+          <span class="cap-best-ic" aria-hidden="true">🏆</span>
+          <div>
+            <p class="cap-best-main"><b>Mais por menos:</b> a consulta com gravame + Renajud + roubo <b class="hl">mais barata do mercado</b> — a partir de <b class="hl">R$ 11,90</b></p>
+            <p class="cap-best-sub">Te entregamos mais por menos: ainda mostramos em que etapa está a busca e apreensão do veículo.</p>
+          </div>
+        </div>
+
         <div id="cap-form-view">
           <div class="card" style="padding:28px">
             <div class="plate-lookup" id="cap-lookup">
@@ -4965,7 +4980,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0321";
+const APP_VERSION = "2026-12-20-0327";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
