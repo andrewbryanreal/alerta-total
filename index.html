@@ -71,6 +71,19 @@ h1,h2,h3{letter-spacing:-.02em}
 .legal-body p,.legal-body li{color:var(--ink2);font-size:15.5px;line-height:1.7}
 .legal-body p{margin:0 0 12px}
 .legal-body ul{margin:0 0 14px;padding-left:22px;display:grid;gap:7px}
+.legal-body ol{margin:0 0 18px;padding-left:24px;display:grid;gap:9px}
+.legal-body a{color:var(--brand-ink);font-weight:800;overflow-wrap:anywhere}
+.legal-updated{color:var(--muted)!important;font-weight:700;margin-bottom:20px!important}
+.legal-body .legal-cta{margin:4px 0 20px;padding:16px 22px}
+@media(max-width:560px){.legal-body .legal-cta{width:100%}}
+/* Zona de perigo no fim de Sua conta: exclusão da conta */
+.delete-zone{margin-top:30px;border:1.5px solid var(--bad);background:var(--bad-bg);border-radius:18px;padding:18px}
+.delete-zone h2{margin:0 0 12px;font-size:15px;color:var(--bad)}
+.btn-delete-account{width:100%;background:var(--card);border:1.5px solid var(--bad);color:var(--bad);border-radius:14px;padding:14px 18px;font-weight:900;font-size:15.5px}
+.btn-delete-account:hover{background:var(--bad-bg)}
+.btn-delete-account:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.delete-confirm-input{text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+#delete-account-error{margin:0 2px 14px;font-size:14.5px;line-height:1.55}
 .modal-back{position:fixed;inset:0;background:rgba(16,24,40,.62);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
 .modal-back.open{display:flex}
 .modal{background:var(--card);border-radius:24px;max-width:520px;width:100%;max-height:calc(100vh - 36px);overflow:auto;padding:28px;box-shadow:0 34px 70px -24px rgba(0,0,0,.55)}
@@ -3141,6 +3154,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <button class="link-btn" data-nav="login" data-auth="cadastro" data-free-go="radar" type="button" style="color:#c9dcfa">Criar conta grátis — Radar e Capivara sem plano</button><br>
         <button class="link-btn" data-nav="login" type="button" style="color:#c9dcfa">Entrar na minha conta</button><br>
         <button class="link-btn" data-nav="legal" data-legal="privacidade" type="button" style="color:#c9dcfa">Privacidade</button> ·
+        <button class="link-btn" data-nav="excluir-conta" type="button" style="color:#c9dcfa">Excluir conta</button> ·
         <button class="link-btn" data-nav="legal" data-legal="termos" type="button" style="color:#c9dcfa">Termos de uso</button></p>
         <p style="font-size:13px">Cobertura nacional: varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul.</p>
       </div>
@@ -3846,6 +3860,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
           </nav>
+
+          <div class="delete-zone">
+            <h2>Zona de perigo</h2>
+            <button class="btn-delete-account" id="btn-delete-account" type="button">Excluir minha conta</button>
+          </div>
         </div>
 
         <div class="config-view" data-config-view="imagem" hidden>
@@ -5039,38 +5058,40 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     </div>
   </header>
   <main class="legal-shell">
-    <h1 id="legal-title" style="font-size:clamp(28px,3.6vw,38px);margin:16px 0 6px;font-weight:900">Política de privacidade</h1>
+    <h1 id="legal-title" style="font-size:clamp(28px,3.6vw,38px);margin:16px 0 6px;font-weight:900">Política de Privacidade — Alerta Total</h1>
     <div class="legal-tabs" role="group" aria-label="Privacidade ou termos">
       <button data-legal-tab="privacidade" aria-pressed="true" type="button">Privacidade</button>
       <button data-legal-tab="termos" aria-pressed="false" type="button">Termos de uso</button>
     </div>
 
     <div class="card legal-body" id="legal-privacidade" style="padding:30px 28px">
-      <h2>1. O que o Alerta Total faz</h2>
-      <p>O Alerta Total monitora sinais de localização em processos de busca e apreensão de veículo financiado, enquanto a quitação com o banco não sai. A busca é feita <b>pelo CPF do titular do financiamento</b>, nos <b>tribunais estaduais e federais de todo o Brasil (cobertura nacional, de norte a sul)</b>. Não fazemos busca por nome.</p>
-      <h2>2. Dados que você informa</h2>
+      <p class="legal-updated">Última atualização: 20 de dezembro de 2026</p>
+      <h2>Quem somos</h2>
+      <p>O Alerta Total é um serviço da Facilita Ltda, CNPJ 62.952.059/0001-37, R. Princesa Isabel, 124 — Jardim Belval, Barueri/SP, CEP 06420-450, empresa do Grupo Valoriza. Contato sobre privacidade: <a href="mailto:suporte@alertatotal.app">suporte@alertatotal.app</a>.</p>
+      <h2>O que o Alerta Total faz</h2>
+      <p>Vigia veículos com financiamento ativo e avisa sobre movimentações em processos de busca e apreensão em alienação fiduciária, além de consultas veiculares avulsas (Capivara) e radar de tags Bluetooth (Radar). Utiliza informações de fontes públicas e bases de dados veiculares e processuais.</p>
+      <h2>Dados que coletamos</h2>
       <ul>
-        <li><b>Conta:</b> nome, e-mail, WhatsApp e senha, para você entrar no sistema e receber os alertas.</li>
-        <li><b>Carros da carteira:</b> placa, marca, modelo, ano, cor, combustível, cidade/UF, preço FIPE (preenchidos automaticamente a partir da placa e conferidos por você), banco do financiamento e o CPF e o nome do titular do financiamento. O nome serve apenas para organizar o seu cadastro; a busca nos tribunais é pelo CPF.</li>
-        <li><b>Conta sem plano:</b> criar a conta é grátis e já libera o <b>Radar de tag</b> (grátis, sem mensalidade) e a <b>Capivara do carro</b> (Básica R$ 11,90, Completa R$ 24,90 e Total R$ 54,90 por consulta, paga no Pix ao gerar). Assinar um plano só é necessário para a vigilância do veículo.</li>
-        <li><b>Consulta avulsa por CPF:</b> o CPF do titular informado na consulta, para gerar o relatório com a etapa da procura, e a placa do veículo, quando você adiciona a situação completa do veículo (+R$ 59,89), para mostrar documento, Renajud, gravame, sinistro e leilão.</li>
+        <li><b>Conta:</b> nome, e-mail, senha (armazenada de forma protegida pelo provedor de autenticação; nós não vemos sua senha), WhatsApp confirmado por código, foto de perfil se você enviar.</li>
+        <li><b>Veículo e titular:</b> placa e CPF do titular informados por você; dados obtidos de bases de dados veiculares e processuais (identificação do veículo, FIPE, instituição do gravame, bloqueio Renajud, roubo/furto e, nas consultas completas, débitos, sinistro e leilão); informações de processos de busca e apreensão (número, tribunal, movimentações, estágio).</li>
+        <li><b>Pagamento:</b> processado por provedores de pagamento. Não armazenamos número de cartão; guardamos o registro da compra para entregar o serviço e cumprir obrigações fiscais e contábeis.</li>
+        <li><b>Uso e suporte:</b> alertas, relatórios, histórico de veículos, preferências, mensagens de atendimento e imagens enviadas em chamados; registros técnicos mínimos de funcionamento, sem finalidade publicitária.</li>
+        <li><b>Radar:</b> lê sinais Bluetooth no seu dispositivo para estimar a proximidade de tags. Não coletamos localização por GPS para o Radar e não usamos os sinais para identificar pessoas.</li>
       </ul>
-      <h2>3. O que a gente não coleta</h2>
-      <p>Não rastreamos você nem o veículo e não pedimos onde o carro está — guardado, alugado ou rodando, isso é só seu. A situação de cada carro é montada apenas a partir das <b>movimentações publicadas pelo tribunal</b> no processo (mandado, bloqueio Renajud no Detran, carta precatória, certidões do oficial).</p>
-      <h2>4. Para que os dados são usados</h2>
-      <ul>
-        <li>Realizar as consultas e o monitoramento recorrente nos tribunais de todo o Brasil;</li>
-        <li>Enviar alertas no seu WhatsApp e por e-mail quando um sinal novo for publicado;</li>
-        <li>Manter seu histórico, sua carteira e a cobrança do plano escolhido;</li>
-        <li>Atender você quando pedir a ponte para negociar a quitação com o banco.</li>
-      </ul>
-      <p>Suas consultas são sigilosas: o banco, o tribunal e o antigo dono não são avisados do monitoramento.</p>
-      <h2>5. Compartilhamento</h2>
-      <p>Para funcionar, o serviço consulta fontes de dados processuais e usa provedores de pagamento e de envio de mensagens (WhatsApp e e-mail). Os dados compartilhados com esses provedores são só os necessários para cada função.</p>
-      <h2>6. Seus direitos</h2>
-      <p>Você pode pedir acesso, correção ou exclusão dos seus dados, e cancelar o plano quando quiser, direto na sua conta.</p>
-      <h2>7. Segurança e retenção</h2>
-      <p>Os dados ficam salvos na sua conta enquanto ela estiver ativa, para manter o histórico dos carros monitorados, conforme a LGPD.</p>
+      <h2>Para que usamos</h2>
+      <p>Criar e manter sua conta, confirmar seu WhatsApp, vigiar o veículo e enviar alertas, gerar consultas e relatórios comprados, processar pagamentos e reembolsos cabíveis, atender no suporte, cumprir obrigações legais e prevenir fraude. Não vendemos seus dados pessoais e não usamos para publicidade de terceiros.</p>
+      <h2>Com quem compartilhamos</h2>
+      <p>Apenas o necessário para o serviço funcionar — provedores de infraestrutura e autenticação; prestadores que executam as consultas solicitadas por você (recebem apenas os dados necessários para cada consulta); provedores de pagamento (para processar pagamentos, assinaturas e estornos); WhatsApp Business Platform (Meta) e provedor de e-mail; provedor de inteligência artificial do atendimento e da análise de movimentações; e a Facilita (negociação) somente se você pedir contato para negociar. Também compartilhamos quando exigido por lei ou ordem de autoridade.</p>
+      <h2>Por quanto tempo guardamos</h2>
+      <p>Dados da conta e dos veículos enquanto a conta estiver ativa; relatórios e alertas para seu histórico; registros de pagamento pelo prazo da legislação fiscal e contábil. Ao excluir a conta, apagamos os dados pessoais associados, ressalvados os registros que a lei obriga a manter.</p>
+      <h2>Seus direitos (LGPD)</h2>
+      <p>Pelo e-mail <a href="mailto:suporte@alertatotal.app">suporte@alertatotal.app</a> você pode pedir confirmação e acesso aos seus dados, correção, exclusão, informação sobre compartilhamentos e revogação de consentimentos. A exclusão da conta também pode ser feita dentro do aplicativo e do site, em Sua conta.</p>
+      <h2>Segurança</h2>
+      <p>Criptografia em trânsito (HTTPS), controle de acesso por conta e registro de operações administrativas. Se ocorrer incidente relevante com dados pessoais, comunicaremos os afetados e a autoridade competente conforme a LGPD.</p>
+      <h2>Crianças e adolescentes</h2>
+      <p>O Alerta Total é um serviço para maiores de 18 anos. Não coletamos intencionalmente dados de crianças.</p>
+      <h2>Mudanças nesta política</h2>
+      <p>Publicaremos a nova versão nesta página, com a data de atualização. Mudanças relevantes serão avisadas no aplicativo ou por e-mail.</p>
     </div>
 
     <div class="card legal-body" id="legal-termos" style="padding:30px 28px" hidden>
@@ -5104,6 +5125,32 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <p>Você é responsável pelo acesso à sua conta. Ao cancelar, os alertas param ao fim do período pago e o histórico deixa de ser atualizado.</p>
       <h2>7. Alterações destes termos</h2>
       <p>A versão vigente destes termos será sempre a publicada nesta página.</p>
+    </div>
+  </main>
+</div>
+
+<!-- ================= EXCLUIR CONTA (pública) ================= -->
+<div class="view" id="view-excluir-conta">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="logo" href="#" data-nav="landing">
+        <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Alerta <em>Total</em><small>Segurança até quitar</small></span>
+      </a>
+      <button class="btn btn-ghost btn-sm" id="btn-excluir-back" type="button">← Voltar</button>
+    </div>
+  </header>
+  <main class="legal-shell">
+    <h1 style="font-size:clamp(28px,3.6vw,38px);margin:16px 0 24px;font-weight:900">Excluir sua conta do Alerta Total</h1>
+    <div class="card legal-body" style="padding:30px 28px">
+      <p>Você pode excluir sua conta e seus dados pessoais a qualquer momento. A exclusão apaga sua conta, veículos vigiados, alertas, relatórios e histórico, e cancela a assinatura ativa (sem reembolso da mensalidade já paga). Registros de pagamento exigidos por lei fiscal são mantidos de forma anonimizada.</p>
+      <ol>
+        <li>Entre na sua conta</li>
+        <li>Vá em Sua conta</li>
+        <li>Toque em "Excluir minha conta" e confirme digitando EXCLUIR</li>
+      </ol>
+      <button class="btn btn-brand legal-cta" id="btn-excluir-entrar" type="button">Entrar e excluir minha conta</button>
+      <p>Já desinstalou o aplicativo ou não consegue entrar? Peça a exclusão pelo e-mail <a href="mailto:suporte@alertatotal.app">suporte@alertatotal.app</a>, do mesmo e-mail da conta. Concluímos a exclusão em até 15 dias.</p>
     </div>
   </main>
 </div>
@@ -5155,12 +5202,13 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     else if(route==="consulta")view="consulta";
     else if(route==="vigia-em-acao")view="vigia";
     else if(route==="privacidade"||route==="termos")view="legal";
+    else if(route==="excluir-conta")view="excluir-conta";
     else if(hint&&!/access_token=|code=/.test(h)){
       var last=null;
       try{last=sessionStorage.getItem("alerta_last_route")}catch(e){}
       view="app";tab=(!route&&last&&tabs[last.split("/")[0]])?tabs[last.split("/")[0]]:"painel";
     }
-    ["landing","login","app","consulta","legal","vigia"].forEach(function(v){
+    ["landing","login","app","consulta","legal","vigia","excluir-conta"].forEach(function(v){
       var el=document.getElementById("view-"+v);
       if(el)el.classList.toggle("active",v===view);
     });
@@ -5190,7 +5238,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       var termos=route==="termos";
       document.getElementById("legal-privacidade").hidden=termos;
       document.getElementById("legal-termos").hidden=!termos;
-      document.getElementById("legal-title").textContent=termos?"Termos de uso":"Política de privacidade";
+      document.getElementById("legal-title").textContent=termos?"Termos de uso":"Política de Privacidade — Alerta Total";
     }
   }catch(e){}
 })();
@@ -5201,7 +5249,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0433";
+const APP_VERSION = "2026-12-20-0947";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5408,6 +5456,7 @@ var ROUTES={
   "vigia-em-acao":{view:"vigia"},
   privacidade:{view:"legal",legal:"privacidade"},
   termos:{view:"legal",legal:"termos"},
+  "excluir-conta":{view:"excluir-conta"},
   painel:{view:"app",tab:"painel"},
   carteira:{view:"app",tab:"garagem"},
   capivara:{view:"app",tab:"capivara"},
@@ -5503,6 +5552,7 @@ function currentRoute(){
   if(currentView==="app")return tabRoute(currentTab);
   if(currentView==="login")return currentAuth==="cadastro"?"cadastro":"entrar";
   if(currentView==="legal")return currentLegal;
+  if(currentView==="excluir-conta")return "excluir-conta";
   if(currentView==="consulta")return "consulta";
   if(currentView==="vigia")return "vigia-em-acao";
   return "inicio";
@@ -5585,10 +5635,10 @@ function showView(name,opts){
     return;
   }
   currentView=name;
-  ["landing","login","app","consulta","legal","vigia"].forEach(function(v){
+  ["landing","login","app","consulta","legal","vigia","excluir-conta"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
-  if(name!=="consulta"&&name!=="legal"&&name!=="vigia")lastView=name;
+  if(name!=="consulta"&&name!=="legal"&&name!=="vigia"&&name!=="excluir-conta")lastView=name;
   if(name==="consulta")renderConsultPlanInvite();
   if(name==="app")rememberRoute(currentRoute());
   if(name==="landing"&&!opts.keepPending)clearPendingRoute();
@@ -6737,7 +6787,7 @@ function setLegal(which){
   currentLegal=priv?"privacidade":"termos";
   document.getElementById("legal-privacidade").hidden=!priv;
   document.getElementById("legal-termos").hidden=priv;
-  document.getElementById("legal-title").textContent=priv?"Política de privacidade":"Termos de uso";
+  document.getElementById("legal-title").textContent=priv?"Política de Privacidade — Alerta Total":"Termos de uso";
   document.querySelectorAll("[data-legal-tab]").forEach(function(b){
     b.setAttribute("aria-pressed",b.dataset.legalTab===which?"true":"false");
   });
@@ -6748,6 +6798,15 @@ document.querySelectorAll("[data-legal-tab]").forEach(function(b){
 });
 document.getElementById("btn-legal-back").addEventListener("click",function(){
   showView(lastView==="legal"?"landing":lastView);
+});
+document.getElementById("btn-excluir-back").addEventListener("click",function(){
+  showView(lastView==="legal"||lastView==="excluir-conta"?"landing":lastView);
+});
+document.getElementById("btn-excluir-entrar").addEventListener("click",function(){
+  if(state.logged){showView("app");openConfigSection(null);return}
+  setPendingRoute("configuracoes");
+  setAuthTab("entrar");
+  showView("login");
 });
 
 /* ---------- modal (negociação, cobranças, cancelamento) ---------- */
@@ -11593,7 +11652,7 @@ var enteringApp=null;
 function navigateAfterLogin(){
   if(state.pendingPlan){clearPendingRoute();openContract({replace:true});return}
   if(currentView==="app"){clearPendingRoute();syncHash(true);return}
-  if(currentView==="consulta"||currentView==="legal"||currentView==="vigia"){clearPendingRoute();syncHash(true);return}
+  if(currentView==="consulta"||currentView==="legal"||currentView==="vigia"||currentView==="excluir-conta"){clearPendingRoute();syncHash(true);return}
   if(pendingRoute&&isAppRoute(pendingRoute)){
     var pr=pendingRoute;
     clearPendingRoute();
@@ -12009,6 +12068,50 @@ function doLogout(){
 }
 document.getElementById("btn-logout").addEventListener("click",doLogout);
 document.getElementById("btn-logout-config").addEventListener("click",doLogout);
+
+/* Exclusão da conta (zona de perigo em Sua conta): confirmação forte
+   digitando EXCLUIR. O back (account/delete_account) apaga conta e
+   dados, cancela a assinatura ativa e mantém só o registro fiscal
+   anonimizado; a conta do dono é recusada pelo servidor. */
+function openDeleteAccount(){
+  openModal('<h2 id="modal-title">Excluir sua conta para sempre?</h2>'+
+    '<p class="sub">Isso apaga <b>seus veículos vigiados, seus alertas, seus relatórios, seu histórico e a sua conta</b>. Se você tiver uma <b>assinatura ativa, ela é cancelada junto</b>, sem reembolso da mensalidade já paga. <b>Não tem como desfazer.</b></p>'+
+    '<div class="field"><label class="f" for="delete-confirm-input">Para confirmar, digite EXCLUIR</label>'+
+    '<input class="delete-confirm-input" id="delete-confirm-input" placeholder="EXCLUIR" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"></div>'+
+    '<p class="hint error" id="delete-account-error" role="alert" hidden></p>'+
+    '<div style="display:grid;gap:11px"><button class="btn btn-danger btn-block" id="btn-delete-account-confirm" type="button" style="padding:15px" disabled>Excluir minha conta para sempre</button>'+
+    '<button class="btn btn-ghost btn-block" id="btn-delete-account-cancel" type="button" style="padding:15px">Cancelar</button></div>');
+  var input=document.getElementById("delete-confirm-input");
+  var confirmBtn=document.getElementById("btn-delete-account-confirm");
+  var cancelBtn=document.getElementById("btn-delete-account-cancel");
+  var errorEl=document.getElementById("delete-account-error");
+  input.addEventListener("input",function(){
+    confirmBtn.disabled=input.value.trim()!=="EXCLUIR";
+  });
+  cancelBtn.addEventListener("click",closeModal);
+  confirmBtn.addEventListener("click",function(){
+    if(input.value.trim()!=="EXCLUIR")return;
+    confirmBtn.disabled=true;cancelBtn.disabled=true;input.disabled=true;
+    confirmBtn.textContent="Excluindo sua conta…";
+    errorEl.hidden=true;errorEl.textContent="";
+    invokeFn("account",{action:"delete_account",confirm:"EXCLUIR"}).then(function(){
+      closeModal(true);
+      function done(){
+        clearSessionUI();showView("landing");
+        toast("Sua conta foi excluída.");
+      }
+      if(BACKEND_READY&&sb){sb.auth.signOut().then(done,done)}
+      else done();
+    }).catch(function(err){
+      confirmBtn.disabled=input.value.trim()!=="EXCLUIR";
+      cancelBtn.disabled=false;input.disabled=false;
+      confirmBtn.textContent="Excluir minha conta para sempre";
+      errorEl.textContent=(err&&err.data&&err.data.error)||(err&&err.message)||"Não conseguimos excluir sua conta agora. Tente de novo.";
+      errorEl.hidden=false;
+    });
+  });
+}
+document.getElementById("btn-delete-account").addEventListener("click",openDeleteAccount);
 
 /* ---------- configurações: avatar, tema e senha ---------- */
 function userInitials(name){
