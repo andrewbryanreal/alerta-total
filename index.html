@@ -1500,6 +1500,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .tag-item .tsig{flex:none;text-align:right}
 .tag-item .tsig b{display:block;font-size:17px}
 .tag-item .tsig span{font-size:12px;font-weight:800;color:var(--muted)}
+.tag-item .tsig .tdist{display:block;margin-top:2px;font-size:12.5px;font-weight:900;color:var(--brand-ink);white-space:nowrap}
 .radar-empty{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
 /* cartão "Como caçar, passo a passo" (design do Andrew): cartão
    branco, título com "passo a passo" em azul, 5 passos com
@@ -5200,7 +5201,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0429";
+const APP_VERSION = "2026-12-20-0433";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -16967,8 +16968,10 @@ restoreConsult();
     return Math.max(2,Math.min(100,base+jitter));
   }
   function distText(sig){
-    var m=Math.max(0.3,30*Math.pow(1-sig/100,2));
-    return m<1?"menos de 1 m":("≈ "+m.toFixed(m<10?1:0).replace(".",",")+" m");
+    /* % da demonstração volta para dBm na mesma escala do real
+       (pctOf: 0% = -100 dBm, 100% = -40 dBm) e usa a mesma
+       estimativa de distância da varredura real */
+    return estDistText(sig*0.6-100);
   }
   function setStatus(t,s){$("radar-status-title").textContent=t;$("radar-status-sub").textContent=s}
 
@@ -16983,7 +16986,7 @@ restoreConsult();
       b.setAttribute("aria-pressed",selected===tag.id?"true":"false");
       b.innerHTML='<span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>'+
         '<span class="tinfo"><b>'+tag.name+'</b><span>'+(removed[tag.id]?"Removida por você":tag.kind+" · "+tag.note)+'</span></span>'+
-        '<span class="tsig"><b class="mono">'+(removed[tag.id]?"—":sig+"%")+'</b><span>'+(removed[tag.id]?"fora do carro":distText(sig))+'</span></span>';
+        '<span class="tsig"><b class="mono">'+(removed[tag.id]?"—":sig+"%")+'</b><span class="tdist">'+(removed[tag.id]?"fora do carro":distText(sig))+'</span></span>';
       b.addEventListener("click",function(){select(tag.id)});
       list.appendChild(b);
     });
@@ -16998,7 +17001,7 @@ restoreConsult();
       b.setAttribute("aria-pressed","false");
       b.innerHTML='<span class="tic" style="font-size:20px" aria-hidden="true">'+dev.icon+'</span>'+
         '<span class="tinfo"><b>'+dev.name+'<span class="common-badge">fora da caçada</span></b><span>Aparelho comum — não é tag de rastreio</span></span>'+
-        '<span class="tsig"><b class="mono">'+dev.sig+'%</b><span>'+distText(dev.sig)+'</span></span>';
+        '<span class="tsig"><b class="mono">'+dev.sig+'%</b><span class="tdist">'+distText(dev.sig)+'</span></span>';
       b.addEventListener("click",function(){
         setStatus("Isso não é uma tag",
           dev.name+" é um aparelho comum, não uma tag de rastreio. Ele aparece só porque a Varredura ampla está ligada e fica fora da caçada.");
@@ -17221,6 +17224,17 @@ restoreConsult();
      (0% em -100 dBm, 100% em -40 dBm) e distância coerente com a zona */
   function zoneOf(rssi){return rssi>-50?"Muito perto":rssi>=-65?"Perto":rssi>=-78?"Médio":rssi>=-88?"Longe":"Muito longe"}
   function coarseDist(rssi){return rssi>-50?"menos de 1 m":rssi>=-65?"1 a 3 m":rssi>=-78?"3 a 8 m":rssi>=-88?"8 a 20 m":"mais de 20 m"}
+  /* distância estimada pelo sinal (perda de caminho Bluetooth):
+     distância ≈ 10^((TxPower − RSSI)/(10·n)), com TxPower ≈ −59 dBm
+     a 1 metro e n ≈ 2,2. É estimativa (parede, metal e corpo
+     atrapalham), por isso o "≈"; acima de 30 m o Bluetooth já não
+     alcança na prática, então trava em "mais de 30 m" */
+  function estDistText(rssi){
+    var d=Math.pow(10,(-59-rssi)/22);
+    if(d<1)return "menos de 1 m";
+    if(d>30)return "mais de 30 m";
+    return "≈ "+d.toFixed(d<10?1:0).replace(".",",")+" m";
+  }
   function pctOf(rssi){return Math.max(0,Math.min(100,Math.round((rssi+100)/60*100)))}
   function agoText(ms){var s=Math.max(0,Math.floor(ms/1000));return s<2?"agora":"há "+s+"s"}
   /* silêncio da tag: só declara "sumiu" depois de 30s sem anúncio —
@@ -17535,11 +17549,12 @@ restoreConsult();
         b.type="button";b.dataset.key=t.key;
         b.innerHTML='<span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>'+
           '<span class="tinfo"><b></b><span></span></span>'+
-          '<span class="tsig"><b class="mono"></b><span></span></span>';
+          '<span class="tsig"><b class="mono"></b><span class="tzone"></span><span class="tdist"></span></span>';
         b._title=b.querySelector(".tinfo b");
         b._meta=b.querySelector(".tinfo span");
         b._sig=b.querySelector(".tsig b");
-        b._zone=b.querySelector(".tsig span");
+        b._zone=b.querySelector(".tsig .tzone");
+        b._dist=b.querySelector(".tsig .tdist");
         (function(key){b.addEventListener("click",function(){selectReal(key)})})(t.key);
         real.listEls[t.key]=b;
       }
@@ -17568,6 +17583,7 @@ restoreConsult();
       b._meta.textContent=meta.join(" · ");
       b._sig.textContent=Math.round(t.rssi)+" dBm";
       b._zone.textContent=zoneOf(t.rssi);
+      b._dist.textContent=estDistText(t.rssi);
     });
     /* só reordena se a ordem mudou, para não perder o foco/toque */
     var currentKeys=Array.prototype.map.call(box.children,function(c){return c.dataset.key}).join("|");
