@@ -30,7 +30,7 @@
   --ok:#067647;--ok-bg:#ecfdf3;--bad:#b42318;--bad-bg:#fef3f2;--warn:#b54708;--warn-bg:#fffaeb;
   --pix:#00a884;--renajud:#5b21b6;--renajud-bg:#f4f0ff;--radius:20px;--shadow:0 18px 44px -22px rgba(11,42,91,.35);
   --card2:#fbfcfe;--grey-bg:#f2f4f7;--blue-bg:#eef4ff;--ink2:#344054;--faint:#98a5ba;
-  --brand-ink:#0b2a5b;--line2:#c9dcfa;--track:#e3eaf4;--topbar-bg:rgba(255,255,255,.94);--mobile-cta-bg:rgba(255,255,255,.97);
+  --brand-ink:#0b2a5b;--line2:#c9dcfa;--track:#e3eaf4;--topbar-bg:rgba(255,255,255,.94);
   --bad-ink:#7a271a;--warn-ink:#7a3a06;--ok-ink:#067647;--renajud-ink:#4a2b7a;
 }
 html{scroll-behavior:smooth}
@@ -2025,7 +2025,6 @@ html[data-theme="dark"] .adm-banned-seal{background:#c92a1e}
 html{-webkit-text-size-adjust:100%}
 body{overflow-x:hidden;overflow-x:clip}
 img,svg{max-width:100%}
-.mobile-cta{display:none}
 @media(max-width:760px){
   body{font-size:16px}
   button{min-height:48px}
@@ -2137,15 +2136,8 @@ img,svg{max-width:100%}
   .final-cta h2{font-size:29px}
   .final-cta p{font-size:16.5px}
   .final-cta .btn{width:100%;min-height:58px}
-  .footer{padding:38px 0 calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .footer{padding:38px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .footer p{font-size:15px}
-  /* CTA fixo da home */
-  .mobile-cta{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--mobile-cta-bg);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(11,42,91,.45);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateY(110%);transition:transform .25s ease}
-  .mobile-cta.show{transform:none}
-  .mobile-cta-txt{flex:0 1 auto;min-width:0;line-height:1.25}
-  .mobile-cta-txt b{display:block;font-size:14.5px;color:var(--brand-ink)}
-  .mobile-cta-txt span{font-size:12px;color:var(--muted);font-weight:700}
-  .mobile-cta .btn{flex:1 1 auto;min-width:0;min-height:54px;font-size:15.5px;line-height:1.2;padding:12px 10px;white-space:normal;text-align:center}
   /* login */
   .login-side{padding:22px 18px 24px}
   .login-side .mid{margin:20px 0 0}
@@ -2241,7 +2233,7 @@ img,svg{max-width:100%}
   .modal-back{align-items:flex-end;padding:0}
   .modal{border-radius:24px 24px 0 0;max-height:92dvh;padding:24px 19px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .modal-close{width:44px;height:44px;min-height:44px}
-  .toast{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(100vw - 32px)}
+  .toast{width:calc(100vw - 32px)}
 }
 @media(max-width:380px){
   .topbar .logo{font-size:16px;gap:7px}
@@ -2249,7 +2241,6 @@ img,svg{max-width:100%}
   .top-actions .btn{height:34px;min-height:34px;padding:0 5px;font-size:12.5px;border-radius:10px}
   .hero-lean h1{font-size:32px}
   .logo small{display:none}
-  .mobile-cta-txt{display:none}
   .thermo-labels span{font-size:10.5px}
   .stat-grid{grid-template-columns:1fr 1fr}
 }
@@ -2261,7 +2252,6 @@ img,svg{max-width:100%}
   .top-actions{gap:5px}
   .top-actions .btn{height:32px;min-height:32px;padding:0 4px;font-size:12px;border-radius:10px}
 }
-@media(prefers-reduced-motion:reduce){.mobile-cta{transition:none}}
 
 /* ============ CAPIVARA DO CARRO ============ */
 .capy-ic{font-size:19px;line-height:1}
@@ -2659,7 +2649,7 @@ html[data-theme="dark"]{
   color-scheme:dark;
   --ink:#e9eff8;--muted:#a9bad1;--line:#273a57;--bg:#081222;--card:#101f38;--card2:#0c1a30;
   --grey-bg:#1a2b47;--blue-bg:#152b4e;--ink2:#c6d4e8;--faint:#8ba1bf;--brand-ink:#9cc2f5;
-  --line2:#2e4669;--track:#22365a;--topbar-bg:rgba(8,18,34,.94);--mobile-cta-bg:rgba(8,18,34,.97);
+  --line2:#2e4669;--track:#22365a;--topbar-bg:rgba(8,18,34,.94);
   --ok:#4ade9e;--ok-bg:#0b2e21;--ok-ink:#7fe3b6;
   --bad:#ff9d94;--bad-bg:#38150f;--bad-ink:#ffb4a6;
   --warn:#ffb86b;--warn-bg:#37250b;--warn-ink:#ffcf99;
@@ -3165,10 +3155,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <p class="credit-line"><span class="credit-company">Alerta Total, uma empresa do <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a> · CNPJ 62.952.059/0001-37</span><span class="credit-version">Alerta Total · Versão <span class="app-version">2026-12-15</span> · Criado por <a href="https://wa.me/5511959387047" target="_blank" rel="noopener noreferrer" aria-label="Falar com Andrew no WhatsApp">Andrew</a></span></p>
     </div>
   </footer>
-  <div class="mobile-cta" id="mobile-cta">
-    <div class="mobile-cta-txt"><b>Amanhã pode ser tarde.</b><span>Vigilância por R$ 2,33/dia</span></div>
-    <button class="btn btn-accent" id="btn-mobile-cta" type="button">Não quero perder meu carro</button>
-  </div>
 </div>
 
 <!-- ================= VEJA A VIGIA EM AÇÃO ================= -->
@@ -5120,7 +5106,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-19-1827";
+const APP_VERSION = "2026-12-20-0243";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -18572,50 +18558,6 @@ restoreConsult();
   }
 })();
 
-/* CTA fixo da home no mobile: aparece fora do topo/CTA final e leva aos planos
-   (assinatura). Enquanto a simulação do celular ("vigia em ação") está na tela
-   e ainda não terminou, ele fica escondido para não cobrir as notificações:
-   só aparece depois que a simulação termina ou quando a pessoa rola para
-   baixo passando da seção do celular. Voltou para cima com a simulação
-   ainda rodando, ele esconde de novo. */
-(function(){
-  var bar=document.getElementById("mobile-cta"),btn=document.getElementById("btn-mobile-cta");
-  var form=document.querySelector(".hero"),input=document.getElementById("hero-cpf");
-  if(!bar||!btn||!form||!input)return;
-  btn.addEventListener("click",function(){
-    var planos=document.getElementById("planos");
-    if(planos)planos.scrollIntoView({behavior:"smooth"});
-  });
-  var vigia=document.getElementById("vigia-em-acao-home");
-  var vigiaCta=vigia?vigia.querySelector(".vigia-cta"):null;
-  if("IntersectionObserver" in window){
-    var visible={form:true,final:false,vigia:!!vigia};
-    /* a simulação marca o fim adicionando "show" no CTA final dela (e tira
-       no "ver de novo"/recomeço): é esse o sinal de "terminou" */
-    var vigiaDone=!!(vigiaCta&&vigiaCta.classList.contains("show"));
-    function update(){
-      var simBlocking=visible.vigia&&!vigiaDone;
-      bar.classList.toggle("show",!visible.form&&!visible.final&&!simBlocking);
-    }
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.target===form)visible.form=e.isIntersecting;
-        else if(e.target===vigia)visible.vigia=e.isIntersecting;
-        else visible.final=e.isIntersecting;
-      });update();
-    },{threshold:.12});
-    io.observe(form);
-    if(vigia)io.observe(vigia);
-    var fin=document.querySelector(".final-cta");
-    if(fin)io.observe(fin);
-    if(vigiaCta&&"MutationObserver" in window){
-      new MutationObserver(function(){
-        vigiaDone=vigiaCta.classList.contains("show");
-        update();
-      }).observe(vigiaCta,{attributes:true,attributeFilter:["class"]});
-    }
-  }else{bar.classList.add("show")}
-})();
 
 </script>
 </body>
