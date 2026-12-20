@@ -643,7 +643,7 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .radar-points{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:13px;font-size:15.5px;font-weight:600;line-height:1.45;color:#eaf1fd}
 .radar-points li{display:flex;gap:11px;align-items:flex-start;min-width:0}
 .radar-points li span{flex:none}
-.free-card.radar .radar-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.free-card.radar .radar-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:22px}
 .free-card.radar .radar-price small{color:#5eeaa0;font-size:16px;font-weight:900}
 /* Capivara: chips do que o nível inclui e caixas de preço clicáveis
    (clicar no nível troca os chips) sobre o azul; nível escolhido em
@@ -2983,16 +2983,15 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="free-grid">
         <article class="free-card radar">
           <span class="free-tag">📡 GRÁTIS NA SUA CONTA</span>
-          <div class="radar-kicker">RADAR DE TAG</div>
-          <h3 class="radar-title">🚨 Seu carro pode estar sendo <span>rastreado agora.</span></h3>
-          <p class="radar-desc">Uma tag com ímã cabe <b>em qualquer canto do carro</b>, e você nunca vai ver. O Radar transforma <b>o seu celular num caçador de rastreadores</b>.</p>
+          <div class="radar-kicker">📡 Radar de tag</div>
+          <h3 class="radar-title">Tem uma tag escondida no seu carro? 🚨</h3>
+          <p class="radar-desc">AirTags com ímã cabem em qualquer canto do carro, e você nunca vê. Com o Radar você:</p>
           <ul class="radar-points">
-            <li><span aria-hidden="true">🔍</span>Encontra tags desconhecidas por perto</li>
-            <li><span aria-hidden="true">📳</span>Vibra mais forte quanto mais perto você chega</li>
-            <li><span aria-hidden="true">🎯</span>Te guia até onde a tag está</li>
+            <li><span aria-hidden="true">🔍</span>Varre o carro e vê se tem tag desconhecida por perto</li>
+            <li><span aria-hidden="true">📳</span>Segue o sinal até achar onde ela está</li>
+            <li><span aria-hidden="true">✅</span>Resolve sozinho, sem pagar ninguém</li>
           </ul>
           <div class="free-price radar-price">Grátis <small>sem mensalidade</small></div>
-          <p class="free-note radar-card-note">Liberado na hora em que você cria a conta. Por enquanto, só em Android.</p>
           <button class="btn btn-accent" data-nav="login" data-auth="cadastro" data-free-go="radar" type="button">📡 Escanear meu carro grátis</button>
         </article>
         <article class="free-card capivara">
@@ -5070,7 +5069,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0347";
+const APP_VERSION = "2026-12-20-0354";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
