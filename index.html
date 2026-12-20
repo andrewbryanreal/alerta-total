@@ -1597,19 +1597,23 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .diag-items li.warn .diag-state{color:var(--warn)}
 .diag-items li.bad .diag-state{color:var(--bad)}
 .diag-fix{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:var(--ink2);background:var(--warn-bg);border:1px solid #fedf89;border-radius:12px;padding:10px 12px}
-/* cartão de orientação da caçada (design do Andrew): azul-marinho,
-   selo amarelo, título com destaque, selos de proximidade que
-   acendem pelo sinal da tag selecionada, caixa de dicas e o
-   interruptor da Varredura ampla */
-.real-guide{margin-top:16px;background:linear-gradient(165deg,#0d3268,#081f42);border:1.5px solid rgba(126,166,224,.45);border-radius:22px;padding:20px}
-.real-guide[hidden]{display:none}
-.hunt-kicker{margin:0 0 8px;color:#f5b301;font-size:13px;font-weight:900;letter-spacing:.14em}
-.hunt-title{margin:0 0 16px;color:#fff;font-size:27px;font-weight:900;line-height:1.18;letter-spacing:-.01em}
-.hunt-title .hl{color:#f5b301}
+/* mescla dos dois cartões (pedido do Andrew): o ensino fica só no
+   "Como caçar, passo a passo" aqui embaixo; as partes funcionais
+   (linha da vibração, selos de proximidade que acendem pelo sinal
+   da tag selecionada e o interruptor da Varredura ampla) vivem
+   num bloco azul-marinho no fim do mesmo cartão, e as dicas que
+   só existiam no cartão antigo viram a caixinha "Dicas rápidas" */
+.quick-tips{margin-top:16px;background:var(--warn-bg);border:1px solid var(--line);border-radius:18px;padding:16px}
+.quick-tips-label{margin:0 0 10px;font-size:13px;font-weight:900;letter-spacing:.09em;color:var(--warn-ink)}
+.quick-tips ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.quick-tips li{display:flex;gap:10px;align-items:flex-start;color:var(--ink2);font-size:14.5px;line-height:1.55;min-width:0}
+.quick-tips li>span:first-child{flex:none}
+.quick-tips b{color:var(--ink)}
+.hunt-func{margin-top:16px;background:linear-gradient(165deg,#0d3268,#081f42);border:1.5px solid rgba(126,166,224,.45);border-radius:18px;padding:18px}
 .hunt-lines{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 .hunt-lines li{display:flex;gap:11px;align-items:flex-start;color:#dbe7fb;font-size:15.5px;line-height:1.5;min-width:0}
 .hunt-lines li>span:first-child{flex:none}
-.hunt-lines b,.hunt-tips b,.wide-row b{color:#fff}
+.hunt-lines b,.wide-row b{color:#fff}
 /* selos de proximidade: sem caçada ativa ficam os três acesos como
    legenda; caçando, só o da zona atual fica aceso (anel branco) e
    os outros apagam — quem decide é o RSSI suavizado da tag */
@@ -1617,7 +1621,7 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
    fileira nunca passa da largura do cartão no celular, e a fonte
    acompanha a largura da tela para "Muito perto" caber inteiro
    dentro do selo, sem cortar nem estourar */
-.prox-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 16px;max-width:100%}
+.prox-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0;max-width:100%}
 .prox-pill{min-width:0;max-width:100%;text-align:center;white-space:nowrap;border-radius:999px;padding:11px 1px;font-size:clamp(10.5px,2.9vw,14.5px);letter-spacing:-.03em;font-weight:900;line-height:1.25;transition:opacity .25s,box-shadow .25s}
 .prox-pill .dot{font-size:.82em}
 .prox-pill.p-very{background:#f04438;color:#fff}
@@ -1625,11 +1629,7 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .prox-pill.p-far{background:#12b76a;color:#fff}
 .prox-pills.has-active .prox-pill{opacity:.32}
 .prox-pills.has-active .prox-pill.on{opacity:1;box-shadow:0 0 0 2.5px #fff}
-.hunt-tips{background:rgba(255,255,255,.07);border-radius:16px;padding:15px 16px}
-.hunt-tips ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.hunt-tips li{display:flex;gap:10px;align-items:flex-start;color:#c9dcfa;font-size:14px;line-height:1.55;min-width:0}
-.hunt-tips li>span:first-child{flex:none}
-.wide-row{display:flex;gap:14px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.wide-row{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
 .wide-row .winfo{flex:1;min-width:0}
 .wide-row .wtitle{display:block;color:#fff;font-size:18px;font-weight:900;line-height:1.3}
 .wide-row .wtext{display:block;color:#c9dcfa;font-size:14.5px;line-height:1.55;margin-top:4px}
@@ -1637,8 +1637,8 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .wide-row .switch::after{background:#fff}
 .wide-row .switch[aria-checked="true"]{background:var(--ok)}
 @media(max-width:560px){
-  .real-guide{padding:18px 16px}
-  .hunt-title{font-size:24px}
+  .hunt-func{padding:16px 14px}
+  .quick-tips{padding:15px 14px}
   .prox-pills{gap:5px}
   .prox-pill{padding:10px 1px}
 }
@@ -4446,35 +4446,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <button class="btn btn-white" id="btn-radar-removed" type="button" hidden>Achei e arranquei a tag</button>
             </div>
 
-            <div class="real-guide" id="real-guide">
-              <p class="hunt-kicker">🎯 CAÇADA DE VERDADE</p>
-              <h2 class="hunt-title">Ande ao redor do carro e <span class="hl">siga o sinal.</span></h2>
-              <ul class="hunt-lines">
-                <li><span aria-hidden="true">🚶</span><span><b>Devagar</b>, com o celular na mão.</span></li>
-                <li><span aria-hidden="true">🔥</span><span><b>Esquentou?</b> Está chegando. <b>Esfriou?</b> Volte.</span></li>
-                <li><span aria-hidden="true">📳</span><span>Selecione a tag: <b>o celular vibra mais rápido</b> quanto mais perto.</span></li>
-              </ul>
-              <div class="prox-pills" id="prox-pills" role="status" aria-label="Proximidade da tag selecionada">
-                <span class="prox-pill p-very" id="prox-pill-very" aria-hidden="true"><span class="dot">🔴</span> Muito perto</span>
-                <span class="prox-pill p-near" id="prox-pill-near" aria-hidden="true"><span class="dot">🟡</span> Perto</span>
-                <span class="prox-pill p-far" id="prox-pill-far" aria-hidden="true"><span class="dot">🟢</span> Longe</span>
-              </div>
-              <div class="hunt-tips">
-                <ul>
-                  <li><span aria-hidden="true">📍</span><span>O radar mostra <b>a distância, não a direção.</b></span></li>
-                  <li><span aria-hidden="true">🧲</span><span>Metal, bancos e o seu corpo podem atrapalhar a leitura.</span></li>
-                  <li><span aria-hidden="true">📱</span><span><b>Deixe a tela ligada.</b> Se trocar de app, a busca pausa e volta sozinha.</span></li>
-                </ul>
-              </div>
-              <div class="wide-row">
-                <div class="winfo">
-                  <span class="wtitle">🔎 Varredura ampla</span>
-                  <span class="wtext">Não achou nada? Ligue para ver <b>todo aparelho por perto</b>, não só tags. Celular e fone aparecem, mas ficam fora da caçada.</span>
-                </div>
-                <button class="switch" id="radar-wide" type="button" role="switch" aria-checked="false" aria-label="Varredura ampla"></button>
-              </div>
-            </div>
-
             <div class="walk-box" id="walk-box">
               <span class="lbl">Simulação do protótipo</span>
               <p>Na versão real, o sinal muda conforme você anda ao redor do carro com o celular na mão. Aqui, arraste a barra para simular essa caminhada — ou toque no botão e veja sozinho.</p>
@@ -4541,6 +4512,31 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
                     <h3 id="hide-panel-title"></h3>
                     <p id="hide-panel-tip"></p>
                   </div>
+                </div>
+              </div>
+              <div class="quick-tips">
+                <p class="quick-tips-label">💡 DICAS RÁPIDAS</p>
+                <ul>
+                  <li><span aria-hidden="true">📍</span><span>O radar mostra <b>a distância, não a direção.</b></span></li>
+                  <li><span aria-hidden="true">🧲</span><span>Metal, bancos e o seu corpo podem atrapalhar a leitura.</span></li>
+                  <li><span aria-hidden="true">📱</span><span><b>Deixe a tela ligada.</b> Se trocar de app, a busca pausa e volta sozinha.</span></li>
+                </ul>
+              </div>
+              <div class="hunt-func" id="real-guide">
+                <ul class="hunt-lines">
+                  <li><span aria-hidden="true">📳</span><span>Selecione a tag: <b>o celular vibra mais rápido</b> quanto mais perto.</span></li>
+                </ul>
+                <div class="prox-pills" id="prox-pills" role="status" aria-label="Proximidade da tag selecionada">
+                  <span class="prox-pill p-very" id="prox-pill-very" aria-hidden="true"><span class="dot">🔴</span> Muito perto</span>
+                  <span class="prox-pill p-near" id="prox-pill-near" aria-hidden="true"><span class="dot">🟡</span> Perto</span>
+                  <span class="prox-pill p-far" id="prox-pill-far" aria-hidden="true"><span class="dot">🟢</span> Longe</span>
+                </div>
+                <div class="wide-row">
+                  <div class="winfo">
+                    <span class="wtitle">🔎 Varredura ampla</span>
+                    <span class="wtext">Não achou nada? Ligue para ver <b>todo aparelho por perto</b>, não só tags. Celular e fone aparecem, mas ficam fora da caçada.</span>
+                  </div>
+                  <button class="switch" id="radar-wide" type="button" role="switch" aria-checked="false" aria-label="Varredura ampla"></button>
                 </div>
               </div>
             </div>
@@ -5196,7 +5192,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0417";
+const APP_VERSION = "2026-12-20-0421";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -17293,7 +17289,8 @@ restoreConsult();
     var frac=Math.max(0,Math.min(1,(rssi+95)/55));
     return Math.round(1200-frac*1080);
   }
-  /* selos de proximidade do cartão da caçada: acende o selo da zona
+  /* selos de proximidade do bloco funcional do cartão "Como
+     caçar": acende o selo da zona
      da tag selecionada pelos mesmos limiares das cores do radar
      (Muito perto acima de -50 dBm, Perto de -65 a -50 dBm, Longe
      abaixo de -65 dBm — Médio/Longe/Muito longe caem no verde).
@@ -18652,9 +18649,9 @@ restoreConsult();
       :"DEMONSTRAÇÃO · tags simuladas";
     chip.className="chip "+(mode==="real"?"chip-ok":"chip-warn");
     $("walk-box").hidden=mode!=="demo";
-    /* cartão da caçada visível assim que abre o Radar, nos dois
-       modos — é o bloco de orientação da tela (só some no estado
-       sem Bluetooth, antes de entrar na Demonstração) */
+    /* bloco funcional (selos/vibração/Varredura ampla) no fim do
+       cartão "Como caçar", visível nos dois modos — só some no
+       estado sem Bluetooth, antes de entrar na Demonstração */
     $("real-guide").hidden=false;
     hideRealState();
     updatePermissionNotice();renderDiagnostic();renderCounter(); /* contador só no modo real */
