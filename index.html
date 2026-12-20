@@ -2250,6 +2250,30 @@ img,svg{max-width:100%}
 .cap-example-banner{background:var(--accent);color:var(--accent-ink);border-radius:16px;padding:14px 16px;margin:0 0 16px;text-align:center}
 .cap-example-banner b{display:block;font-size:15.5px;font-weight:900;letter-spacing:.02em;line-height:1.35}
 .cap-example-banner span{display:block;font-size:13.5px;font-weight:600;line-height:1.5;margin-top:3px}
+/* exemplo do relatório: celularzinho (mesma moldura da simulação
+   "vigia em ação") com o PDF dentro, igualzinho ao baixado — o
+   documento de impressão é desenhado em 700px e escalado por JS
+   para caber na largura da tela, rolável na vertical */
+.cap-best[hidden]{display:none}
+.cap-pdf-phone{position:relative;max-width:402px;margin:0 auto;background:#0b141a;border-radius:46px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.cap-pdf-phone::before,.cap-pdf-phone::after{content:"";position:absolute;right:-3px;width:3px;border-radius:3px;background:#263238}
+.cap-pdf-phone::before{top:150px;height:64px}
+.cap-pdf-phone::after{top:228px;height:96px}
+.cap-pdf-screen{position:relative;border-radius:36px;overflow:hidden;background:#dfe8f5}
+.cap-pdf-bar{display:flex;align-items:center;gap:8px;background:#0b2a5b;color:#fff;padding:13px 18px 11px;font-size:14px}
+.cap-pdf-bar .cap-pdf-file{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap-pdf-scroll{height:min(620px,72vh);overflow-y:auto;overflow-x:hidden;background:#dfe8f5;scrollbar-width:thin;scrollbar-color:rgba(11,42,91,.45) transparent}
+.cap-pdf-scroll::-webkit-scrollbar{width:6px}
+.cap-pdf-scroll::-webkit-scrollbar-thumb{background:rgba(11,42,91,.4);border-radius:3px}
+.cap-pdf-stage{position:relative;width:100%}
+.cap-pdf-sheet{position:absolute;top:0;left:0;width:700px;padding:22px 14px;background:#dfe8f5;box-sizing:border-box;transform-origin:0 0}
+.cap-pdf-note{text-align:center;color:var(--muted);font-size:14px;line-height:1.6;margin:16px auto 0;max-width:26rem}
+.cap-pdf-cta{display:block;width:100%;max-width:402px;margin:18px auto 6px}
+@media(max-width:560px){
+  .cap-pdf-phone{border-radius:38px;padding:9px}
+  .cap-pdf-screen{border-radius:30px}
+  .cap-pdf-scroll{height:min(560px,70vh)}
+}
 .cap-step-title{margin:22px 0 12px;font-size:16px;color:var(--brand-ink)}
 .cap-step-title:first-of-type{margin-top:0}
 .cap-owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -4386,7 +4410,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
-        <div class="cap-best" role="note">
+        <div class="cap-best" id="cap-best" role="note">
           <span class="cap-best-ic" aria-hidden="true">🏆</span>
           <div>
             <p class="cap-best-main"><b>Mais por menos:</b> a consulta com gravame + Renajud + roubo <b class="hl">mais barata do mercado</b> — a partir de <b class="hl">R$ 11,90</b></p>
@@ -4485,8 +4509,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
 
         <!-- exemplo do relatório da Capivara Total (a mais completa):
-             só para conhecer, com dados fictícios — não gera Pix, não
-             salva em Minhas capivaras e não oferece PDF -->
+             celularzinho com o PDF igualzinho ao baixado, só para
+             conhecer, com dados fictícios — não gera Pix e não salva
+             em Minhas capivaras -->
         <div id="cap-example-view" hidden>
           <button class="btn btn-ghost btn-sm" id="btn-cap-example-back" type="button">← Voltar para a Capivara</button>
           <div id="capivara-example" style="margin-top:14px"></div>
@@ -5017,7 +5042,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0335";
+const APP_VERSION = "2026-12-20-0342";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13053,6 +13078,11 @@ function capShow(which){
   document.getElementById("cap-pay-view").hidden=which!=="pay";
   document.getElementById("cap-report-view").hidden=which!=="report";
   document.getElementById("cap-example-view").hidden=which!=="example";
+  /* a faixa "mais por menos" é do formulário: na página de exemplo
+     ela não entra — lá vão só o selo, o celularzinho com o PDF e
+     o botão de gerar a Capivara */
+  var capBest=document.getElementById("cap-best");
+  if(capBest)capBest.hidden=which==="example";
   if(which==="form")stopVerifyWait("cap-verify-wait");
   /* relatório aberto: o balão de suporte sobe para não cobrir o
      botão de baixar o PDF; nas outras telas da Capivara volta */
@@ -13576,15 +13606,16 @@ function capRenderReport(w){
 }
 /* ---------- exemplo do relatório (Capivara Total) ----------
    Página só para conhecer o relatório, com dados 100% fictícios do
-   carro de demonstração. Usa os mesmos componentes do relatório
-   real (cabeçalho, selo geral e seções), mas não gera Pix, não
-   salva nada em "Minhas capivaras", não oferece PDF nem correção
-   de placa — e não mexe no relatório real nem na compra. */
+   carro de demonstração, mostrada igualzinha ao PDF baixado: o
+   mesmo documento de impressão (capPrintHTML) dentro de um
+   celularzinho rolável. Não gera Pix, não salva nada em "Minhas
+   capivaras" e não mexe no relatório real nem na compra. */
 function capExampleReport(){
+  var now=new Date().toISOString();
   return {
-    plate:"ABC1D23",level:"total",
+    plate:"ABC1D23",level:"total",created_at:now,completed_at:now,
     report:{
-      plate:"ABC1D23",level:"total",
+      plate:"ABC1D23",level:"total",consulted_at:now,
       overall:{seal:"warn",text:"Tem ponto de atenção neste veículo — financiamento ativo, débitos em aberto e passagem por leilão."},
       vehicle:{brand:"Chevrolet",model:"Onix LT 1.0",year:"2022/2022",color:"Branco",fuel:"Flex",city:"São Paulo/SP",fipe:68900,fipe_mes:"dezembro/2026"},
       photo:{url:"https://commons.wikimedia.org/wiki/Special:FilePath/2023_Chevrolet_Onix_1.2_Ecotec_MT.jpg?width=1100",author:"Just a Man",license:"CC BY 4.0",source_url:"https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Onix_1.2_Ecotec_MT.jpg"},
@@ -13601,28 +13632,86 @@ function capExampleReport(){
     }
   };
 }
+/* o visual do PDF mora no CSS de impressão, que a tela não
+   aplica. Para o exemplo sair igualzinho ao PDF baixado,
+   reaproveita esse mesmo CSS: extrai da folha de estilos da
+   página do mesmo jeito que downloadPrintDoc faz, tira o que só
+   vale para imprimir (a regra de página e o esconde-tudo do
+   body) e escopa cada regra dentro de .cap-pdf-doc, para não
+   vazar para o resto do app. Injeta uma vez só. */
+function capPdfExampleCss(){
+  if(document.getElementById("cap-pdf-example-css"))return;
+  var css="",styles=document.querySelectorAll("style");
+  for(var i=0;i<styles.length;i++){
+    if(styles[i].textContent.indexOf("@media print{")>=0){css=styles[i].textContent;break}
+  }
+  var pi=css.indexOf("@media print{");
+  if(pi<0)return;
+  var printCss=css.slice(pi+"@media print{".length).replace(/\}\s*$/,"")
+    .replace(/\/\*[\s\S]*?\*\//g,"");
+  var out="",re=/([^{}]+)\{([^{}]*)\}/g,m;
+  while((m=re.exec(printCss))!==null){
+    var scoped=[];
+    m[1].split(",").forEach(function(sel){
+      sel=sel.trim();
+      if(!sel||sel.indexOf("@page")===0||sel==="body>*")return;
+      if(sel==="#capivara-print")scoped.push(".cap-pdf-doc");
+      else if(sel.indexOf("#capivara-print ")===0)
+        scoped.push(".cap-pdf-doc "+sel.slice("#capivara-print ".length));
+      else scoped.push(".cap-pdf-doc "+sel);
+    });
+    if(scoped.length)out+=scoped.join(",")+"{"+m[2]+"}\n";
+  }
+  var st=document.createElement("style");
+  st.id="cap-pdf-example-css";
+  st.textContent=out;
+  document.head.appendChild(st);
+}
+/* escala a folha do PDF (desenhada em 700px, igual ao documento
+   baixado) para caber na largura da tela do celularzinho, sem
+   cortar nada, e acerta a altura da área rolável */
+function capFitPdfExample(){
+  var scroll=document.getElementById("cap-pdf-scroll");
+  var stage=document.getElementById("cap-pdf-stage");
+  var sheet=document.getElementById("cap-pdf-sheet");
+  var view=document.getElementById("cap-example-view");
+  if(!scroll||!stage||!sheet||!view||view.hidden)return;
+  var width=scroll.clientWidth;
+  if(!width)return;
+  var scale=width/700;
+  sheet.style.transform="scale("+scale+")";
+  stage.style.height=(sheet.offsetHeight*scale)+"px";
+}
+var capPdfResizeTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(capPdfResizeTimer);
+  capPdfResizeTimer=setTimeout(capFitPdfExample,120);
+});
 function capRenderExample(){
+  capPdfExampleCss();
   var w=capExampleReport();
-  var R=w.report,vehicle=R.vehicle;
-  var details=[vehicle.color,vehicle.fuel,capCityLabel(vehicle.city),"FIPE "+capFipeText(vehicle.fipe)+" (ref. "+vehicle.fipe_mes+")"].join(" · ");
   var html=
     '<div class="cap-example-banner" role="note"><b>📄 RELATÓRIO DE EXEMPLO — dados fictícios</b>'+
-    "<span>É assim que sai a Capivara Total, a mais completa. Os dados abaixo são inventados só para você conhecer o relatório — nenhum carro de verdade foi consultado.</span></div>"+
-    '<div class="cap-report-head"><div class="vehicle-top">'+
-    '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(R.plate)+"</div></div>"+
-    '<div class="vehicle-info" style="color:#fff"><h2>'+vehicleTypeEmojiHTML({vehicleType:"carro"})+esc(vehicle.brand+" "+vehicle.model+" "+vehicle.year)+"</h2><p>"+esc(details)+"</p>"+
-    "<p>Capivara Total (a mais completa) · relatório de exemplo</p></div>"+
-    '<span class="chip chip-warn">EXEMPLO · dados fictícios</span></div>'+
-    capPhotoHTML(w,false)+
-    '<div class="cap-overall"><div>'+capSealChip(R.overall.seal,"Selo geral")+
-    "<b style=\"margin-top:9px\">"+esc(R.overall.text)+"</b>"+
-    "<span>Resumo da Capivara desta placa — os detalhes de cada base estão nas seções abaixo.</span></div></div></div>"+
-    R.sections.map(capSectionHTML).join("")+
-    '<div class="cap-cta"><h3>Quer ver a capivara de um carro de verdade?</h3>'+
-    "<p>É só a placa: você escolhe o tamanho, paga no Pix e o relatório abre nesta tela, com PDF para baixar e guardado em “Minhas capivaras”.</p>"+
-    '<button class="btn btn-accent" data-cap-example-go type="button" style="padding:16px 22px;font-size:16.5px">🦫 Gerar a minha Capivara</button></div>';
+    "<span>É assim que sai o PDF da Capivara Total, a mais completa. Os dados são inventados só para você conhecer o relatório — nenhum carro de verdade foi consultado.</span></div>"+
+    '<div class="cap-pdf-phone"><div class="cap-pdf-screen">'+
+    '<div class="cap-pdf-bar"><span aria-hidden="true">📄</span><span class="cap-pdf-file">Capivara-ABC1D23-Alerta-Total.pdf</span></div>'+
+    '<div class="cap-pdf-scroll" id="cap-pdf-scroll" tabindex="0" role="region" aria-label="Exemplo do PDF da Capivara Total, com dados fictícios. Role para ver o relatório inteiro.">'+
+    '<div class="cap-pdf-stage" id="cap-pdf-stage"><div class="cap-pdf-sheet" id="cap-pdf-sheet">'+
+    '<div class="cap-pdf-doc">'+capPrintHTML(w)+"</div>"+
+    "</div></div></div></div></div>"+
+    '<p class="cap-pdf-note">👆 Role <b>dentro do celularzinho</b> para ver o relatório inteiro — é igualzinho ao PDF que você baixa quando gera a sua Capivara.</p>'+
+    '<button class="btn btn-accent cap-pdf-cta" data-cap-example-go type="button" style="padding:17px 22px;font-size:17px">🦫 Gerar a minha Capivara</button>';
   document.getElementById("capivara-example").innerHTML=html;
   capShow("example");
+  capFitPdfExample();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(capFitPdfExample);
+  /* a foto do modelo pode mudar a altura da folha ao carregar (ou
+     ao falhar e sumir): reajusta a escala para não sobrar vazio */
+  var pdfImg=document.querySelector("#cap-pdf-scroll img");
+  if(pdfImg&&!pdfImg.complete){
+    pdfImg.addEventListener("load",capFitPdfExample);
+    pdfImg.addEventListener("error",capFitPdfExample);
+  }
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function capCloseExample(){
