@@ -726,13 +726,20 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .side-nav .menu-lock{left:27px;top:6px;border:2px solid var(--brand)}
 .side-nav button[aria-current="true"] .menu-lock{border-color:var(--card)}
 .bottom-nav .menu-lock{left:calc(50% - 21px);top:15px;border:2px solid var(--card)}
-.noplan-banner{display:flex;gap:14px;align-items:center;background:var(--warn-bg);border:1.5px solid #f2c94c;border-radius:19px;padding:17px 18px;margin-bottom:18px}
-.noplan-banner .np-ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--accent);display:grid;place-items:center;font-size:21px}
-.noplan-banner .np-txt{flex:1;min-width:0}
-.noplan-banner h2{margin:0 0 4px;font-size:18px;line-height:1.3;color:var(--warn-ink)}
-.noplan-banner p{margin:0;color:var(--warn-ink);font-size:14.5px;line-height:1.55}
-.noplan-banner .btn{flex:none}
-@media(max-width:640px){.noplan-banner{flex-wrap:wrap}.noplan-banner .btn{width:100%}}
+/* cartão "vigilância desligada" (imagem do Andrew): creme com borda
+   amarela e texto marrom nos dois temas, igual ao desenho enviado */
+.noplan-banner{background:linear-gradient(180deg,#fffdf2,#fff6d9);border:2px solid #f2c94c;border-radius:24px;padding:22px;margin-bottom:18px;color:#6b3f06;max-width:700px}
+.noplan-banner .np-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.noplan-banner .np-ic{flex:none;width:54px;height:54px;border-radius:16px;background:var(--accent);display:grid;place-items:center;font-size:27px;box-shadow:0 8px 18px -10px rgba(245,179,1,.9)}
+.noplan-banner .np-seal{display:inline-flex;align-items:center;background:#fdecec;color:#b42318;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:900;letter-spacing:.04em;line-height:1.2}
+.noplan-banner h2{margin:0 0 16px;font-size:clamp(24px,4.5vw,30px);line-height:1.18;font-weight:900;color:#5c3503}
+.noplan-banner .np-lines{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.noplan-banner .np-lines li{display:flex;gap:11px;align-items:flex-start;font-size:16px;line-height:1.5;color:#7a4a12}
+.noplan-banner .np-lines li>span:first-child{flex:none;width:24px;text-align:center}
+.noplan-banner .np-lines b{color:#5c3503}
+.noplan-banner .np-btn{width:100%;padding:17px 18px;border-radius:16px;font-size:17.5px;line-height:1.25}
+.noplan-banner .np-foot{margin:13px 4px 0;text-align:center;font-size:13.5px;line-height:1.45;color:#8a5a1d;font-weight:600}
+@media(max-width:640px){.noplan-banner{padding:18px 16px;border-radius:20px}.noplan-banner .np-ic{width:48px;height:48px;font-size:24px;border-radius:14px}.noplan-banner .np-lines li{font-size:15.5px}.noplan-banner .np-btn{font-size:16.5px}}
 /* sem plano: o conteúdo de Painel, Carteira e Alertas fica fosco
    (vidro fosco — dá para perceber que tem coisa atrás, sem ler) e
    sem clique; só a faixa do cadeado fica nítida, fixa por cima ao
@@ -3435,12 +3442,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
 
         <div class="noplan-banner" data-noplan-banner hidden role="alert">
-          <span class="np-ic" aria-hidden="true">🔒</span>
-          <div class="np-txt">
-            <h2>Você está sem assinatura — a vigilância está desligada</h2>
-            <p>Ninguém está vigiando os tribunais pelo seu carro: se o banco entrar com busca e apreensão, <b>você não recebe nenhum aviso</b>. Assine um plano para ligar a vigilância e ser avisado no WhatsApp. O Radar e a Capivara continuam liberados na sua conta.</p>
+          <div class="np-top">
+            <span class="np-ic" aria-hidden="true">🔓</span>
+            <span class="np-seal">🔴 VIGILÂNCIA DESLIGADA</span>
           </div>
-          <button class="btn btn-accent btn-sm" data-open-plano type="button">Assinar e ligar a vigilância</button>
+          <h2>Neste momento, ninguém está vigiando o seu carro. 🚨</h2>
+          <ul class="np-lines">
+            <li><span aria-hidden="true">⚖️</span><span>Se o banco entrar com busca e apreensão <b>hoje</b>, você não fica sabendo.</span></li>
+            <li><span aria-hidden="true">📄</span><span>Se o mandado sair, <b>ninguém te avisa.</b></span></li>
+            <li><span aria-hidden="true">🚛</span><span>E você descobre do pior jeito: <b>com o guincho na porta.</b></span></li>
+            <li><span aria-hidden="true">🛡️</span><span><b>Ligue a vigia agora</b> e receba cada movimentação no seu WhatsApp, por <b>R$ 2,33/dia.</b></span></li>
+          </ul>
+          <button class="btn btn-accent np-btn" data-open-plano type="button">Assinar e ligar vigilância agora</button>
+          <p class="np-foot">O Radar e a Capivara continuam liberados na sua conta.</p>
         </div>
 
         <div id="painel-transfers"></div>
@@ -3492,12 +3506,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
 
         <div class="noplan-banner" data-noplan-banner hidden role="alert">
-          <span class="np-ic" aria-hidden="true">🔒</span>
-          <div class="np-txt">
-            <h2>Você está sem assinatura — a vigilância está desligada</h2>
-            <p>Ninguém está vigiando os tribunais pelo seu carro: se o banco entrar com busca e apreensão, <b>você não recebe nenhum aviso</b>. Assine um plano para ligar a vigilância e ser avisado no WhatsApp. O Radar e a Capivara continuam liberados na sua conta.</p>
+          <div class="np-top">
+            <span class="np-ic" aria-hidden="true">🔓</span>
+            <span class="np-seal">🔴 VIGILÂNCIA DESLIGADA</span>
           </div>
-          <button class="btn btn-accent btn-sm" data-open-plano type="button">Assinar e ligar a vigilância</button>
+          <h2>Neste momento, ninguém está vigiando o seu carro. 🚨</h2>
+          <ul class="np-lines">
+            <li><span aria-hidden="true">⚖️</span><span>Se o banco entrar com busca e apreensão <b>hoje</b>, você não fica sabendo.</span></li>
+            <li><span aria-hidden="true">📄</span><span>Se o mandado sair, <b>ninguém te avisa.</b></span></li>
+            <li><span aria-hidden="true">🚛</span><span>E você descobre do pior jeito: <b>com o guincho na porta.</b></span></li>
+            <li><span aria-hidden="true">🛡️</span><span><b>Ligue a vigia agora</b> e receba cada movimentação no seu WhatsApp, por <b>R$ 2,33/dia.</b></span></li>
+          </ul>
+          <button class="btn btn-accent np-btn" data-open-plano type="button">Assinar e ligar vigilância agora</button>
+          <p class="np-foot">O Radar e a Capivara continuam liberados na sua conta.</p>
         </div>
 
         <div id="excess-banner"></div>
@@ -3600,12 +3621,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
         <div class="noplan-banner" data-noplan-banner hidden role="alert">
-          <span class="np-ic" aria-hidden="true">🔒</span>
-          <div class="np-txt">
-            <h2>Sem assinatura, os alertas estão desligados</h2>
-            <p>Se o banco se mexer — processo aberto, mandado expedido, oficial na rua — <b>nenhum aviso chega no seu WhatsApp</b>. Assine um plano para ligar a vigilância e receber cada alerta. O Radar e a Capivara continuam liberados na sua conta.</p>
+          <div class="np-top">
+            <span class="np-ic" aria-hidden="true">🔓</span>
+            <span class="np-seal">🔴 VIGILÂNCIA DESLIGADA</span>
           </div>
-          <button class="btn btn-accent btn-sm" data-open-plano type="button">Assinar e ligar os alertas</button>
+          <h2>Neste momento, ninguém está vigiando o seu carro. 🚨</h2>
+          <ul class="np-lines">
+            <li><span aria-hidden="true">⚖️</span><span>Se o banco entrar com busca e apreensão <b>hoje</b>, você não fica sabendo.</span></li>
+            <li><span aria-hidden="true">📄</span><span>Se o mandado sair, <b>ninguém te avisa.</b></span></li>
+            <li><span aria-hidden="true">🚛</span><span>E você descobre do pior jeito: <b>com o guincho na porta.</b></span></li>
+            <li><span aria-hidden="true">🛡️</span><span><b>Ligue a vigia agora</b> e receba cada movimentação no seu WhatsApp, por <b>R$ 2,33/dia.</b></span></li>
+          </ul>
+          <button class="btn btn-accent np-btn" data-open-plano type="button">Assinar e ligar vigilância agora</button>
+          <p class="np-foot">O Radar e a Capivara continuam liberados na sua conta.</p>
         </div>
         <div class="filter-row" role="group" aria-label="Filtrar histórico">
           <button data-filter="all" aria-pressed="true" type="button">Tudo</button>
@@ -5042,7 +5070,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0342";
+const APP_VERSION = "2026-12-20-0345";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
