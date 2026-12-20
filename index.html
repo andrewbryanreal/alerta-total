@@ -719,8 +719,9 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .side-nav button[aria-current="true"]{background:var(--card);color:var(--brand-ink)}
 .side-nav .badge{margin-left:auto;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
 /* sem assinatura: cadeado sobre o ícone do menu nas abas da vigilância
-   (Carteira e Alertas, menu lateral e inferior) + faixa de alerta
-   dentro dessas abas. Radar e Capivara seguem liberados, sem selo. */
+   (Carteira e Alertas, menu lateral e inferior) + faixa de alerta com
+   cadeado dentro de Painel, Carteira e Alertas. Radar e Capivara
+   seguem liberados, sem selo. */
 .menu-lock{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 2px 7px rgba(0,0,0,.4);pointer-events:none;z-index:1}
 .side-nav .menu-lock{left:27px;top:6px;border:2px solid var(--brand)}
 .side-nav button[aria-current="true"] .menu-lock{border-color:var(--card)}
@@ -3377,6 +3378,15 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
+        <div class="noplan-banner" data-noplan-banner hidden role="alert">
+          <span class="np-ic" aria-hidden="true">🔒</span>
+          <div class="np-txt">
+            <h2>Você está sem assinatura — a vigilância está desligada</h2>
+            <p>Ninguém está vigiando os tribunais pelo seu carro: se o banco entrar com busca e apreensão, <b>você não recebe nenhum aviso</b>. Assine um plano para ligar a vigilância e ser avisado no WhatsApp. O Radar e a Capivara continuam liberados na sua conta.</p>
+          </div>
+          <button class="btn btn-accent btn-sm" data-open-plano type="button">Assinar e ligar a vigilância</button>
+        </div>
+
         <div id="painel-transfers"></div>
 
         <div id="painel-admin-msg"></div>
@@ -4955,7 +4965,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0307";
+const APP_VERSION = "2026-12-20-0316";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8383,9 +8393,10 @@ function pollCardSubscription(){
 }
 
 /* Sem assinatura ativa: cadeado sobre o ícone de Carteira e Alertas
-   no menu (lateral e inferior) + faixa de alerta dentro das duas
-   abas convidando a assinar. Radar e Capivara seguem liberados, sem
-   selo. Equipe e acesso liberado contam como plano ativo
+   no menu (lateral e inferior) + faixa de alerta com cadeado dentro
+   de Painel, Carteira e Alertas convidando a assinar. Radar e
+   Capivara seguem liberados, sem selo. Equipe e acesso liberado
+   contam como plano ativo
    (planActiveNow); antes do perfil carregar, nada aparece, para
    assinante não ver cadeado piscando. */
 function updatePlanLockUI(){
