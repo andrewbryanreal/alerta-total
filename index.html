@@ -719,7 +719,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .side-nav button[aria-current="true"]{background:var(--card);color:var(--brand-ink)}
 .side-nav .badge{margin-left:auto;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
 /* sem assinatura: cadeado sobre o ícone do menu nas abas da vigilância
-   (Carteira e Alertas, menu lateral e inferior) + faixa de alerta com
+   (Painel, Carteira e Alertas, menu lateral e inferior) + faixa de alerta com
    cadeado dentro de Painel, Carteira e Alertas. Radar e Capivara
    seguem liberados, sem selo. */
 .menu-lock{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 2px 7px rgba(0,0,0,.4);pointer-events:none;z-index:1}
@@ -733,6 +733,17 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .noplan-banner p{margin:0;color:var(--warn-ink);font-size:14.5px;line-height:1.55}
 .noplan-banner .btn{flex:none}
 @media(max-width:640px){.noplan-banner{flex-wrap:wrap}.noplan-banner .btn{width:100%}}
+/* sem plano: o conteúdo de Painel, Carteira e Alertas fica fosco
+   (vidro fosco — dá para perceber que tem coisa atrás, sem ler) e
+   sem clique; só a faixa do cadeado fica nítida, fixa por cima ao
+   rolar. Radar e Capivara seguem nítidos e usáveis. A classe
+   plan-locked é ligada/desligada pelo updatePlanLockUI, junto com
+   os cadeados do menu e a faixa. */
+#tab-painel>*,#tab-garagem>*,#tab-alertas>*{transition:filter .35s ease,opacity .35s ease}
+.app-tab.plan-locked>*:not(.noplan-banner){filter:blur(8px) saturate(.8);opacity:.72;pointer-events:none;user-select:none;-webkit-user-select:none}
+.app-tab.plan-locked .noplan-banner{position:sticky;top:16px;z-index:6;box-shadow:var(--shadow)}
+@media(max-width:900px){.app-tab.plan-locked .noplan-banner{top:calc(74px + env(safe-area-inset-top,0px))}}
+@media(prefers-reduced-motion:reduce){#tab-painel>*,#tab-garagem>*,#tab-alertas>*{transition:none}}
 .side-plan{margin-top:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px}
 .side-plan .lbl{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#9db9e2}
 .side-plan b{display:block;font-size:18px;margin:4px 0 2px}
@@ -2225,6 +2236,20 @@ img,svg{max-width:100%}
 .cap-best-main .hl{color:var(--accent);font-weight:900}
 .cap-best-sub{margin:6px 0 0;color:#c9dcfa;font-size:14.5px;line-height:1.55}
 @media(max-width:560px){.cap-best{padding:16px;gap:11px}.cap-best-ic{font-size:28px}.cap-best-main{font-size:16px}}
+/* botão para conhecer o relatório: exemplo da Capivara Total,
+   logo abaixo da faixa de destaque, antes do formulário */
+.cap-example-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--blue-bg);border:2px solid var(--accent);border-radius:18px;padding:15px 18px;margin:0 0 18px;color:var(--ink);font:inherit;box-shadow:var(--shadow);transition:background .15s,transform .1s}
+.cap-example-btn:hover{background:var(--card)}
+.cap-example-btn:active{transform:translateY(1px)}
+.cap-example-btn:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.cap-example-btn .ceb-txt{flex:1;min-width:0}
+.cap-example-btn .ceb-txt b{display:block;font-size:17.5px;line-height:1.3;color:var(--brand-ink)}
+.cap-example-btn .ceb-txt span{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
+.cap-example-btn .ceb-arrow{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:20px;font-weight:900;line-height:1}
+/* selo do relatório de exemplo: bem visível no topo da página */
+.cap-example-banner{background:var(--accent);color:var(--accent-ink);border-radius:16px;padding:14px 16px;margin:0 0 16px;text-align:center}
+.cap-example-banner b{display:block;font-size:15.5px;font-weight:900;letter-spacing:.02em;line-height:1.35}
+.cap-example-banner span{display:block;font-size:13.5px;font-weight:600;line-height:1.5;margin-top:3px}
 .cap-step-title{margin:22px 0 12px;font-size:16px;color:var(--brand-ink)}
 .cap-step-title:first-of-type{margin-top:0}
 .cap-owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -3353,7 +3378,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <span>Alerta <em>Total</em><small>Monitoramento de localização</small></span>
       </span>
       <nav class="side-nav" aria-label="Menu do sistema">
-        <button data-tab="painel" aria-current="true" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg>Painel</button>
+        <button data-tab="painel" aria-current="true" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Painel</button>
         <button data-tab="garagem" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Minha carteira</button>
         <button data-tab="alertas" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Alertas e histórico</button>
         <button data-tab="radar" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
@@ -4370,6 +4395,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
 
         <div id="cap-form-view">
+          <button class="cap-example-btn" id="btn-cap-example" type="button">
+            <span class="ceb-txt"><b>📄 Conheça nosso relatório</b><span>Veja um exemplo da Capivara <b>Total</b>, a mais completa — com dados fictícios, sem pagar nada.</span></span>
+            <span class="ceb-arrow" aria-hidden="true">→</span>
+          </button>
           <div class="card" style="padding:28px">
             <div class="plate-lookup" id="cap-lookup">
               <h4 class="cap-step-title" style="margin-top:0">1 · Digite a placa do carro</h4>
@@ -4453,6 +4482,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div id="cap-report-view" hidden>
           <button class="btn btn-ghost btn-sm" id="btn-cap-report-back" type="button">← Voltar para a Capivara</button>
           <div id="capivara-report" style="margin-top:14px"></div>
+        </div>
+
+        <!-- exemplo do relatório da Capivara Total (a mais completa):
+             só para conhecer, com dados fictícios — não gera Pix, não
+             salva em Minhas capivaras e não oferece PDF -->
+        <div id="cap-example-view" hidden>
+          <button class="btn btn-ghost btn-sm" id="btn-cap-example-back" type="button">← Voltar para a Capivara</button>
+          <div id="capivara-example" style="margin-top:14px"></div>
         </div>
       </section>
 
@@ -4662,7 +4699,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   </div>
 
   <nav class="bottom-nav" aria-label="Menu do sistema">
-    <button data-tab="painel" aria-current="true" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg>Painel</button>
+    <button data-tab="painel" aria-current="true" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Painel</button>
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Carteira</button>
     <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="badge" id="alerts-badge" aria-hidden="true" hidden></span>Alertas</button>
     <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
@@ -4980,7 +5017,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0330";
+const APP_VERSION = "2026-12-20-0335";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6093,7 +6130,8 @@ function syncSupportWidget(){
   /* no relatório da Capivara e no contrato, o balão sobe para não
      cobrir os botões de ação no fim da tela */
   var report=document.getElementById("cap-report-view");
-  w.classList.toggle("support-raised",show&&(currentTab==="contrato"||(currentTab==="capivara"&&!!report&&!report.hidden)));
+  var example=document.getElementById("cap-example-view");
+  w.classList.toggle("support-raised",show&&(currentTab==="contrato"||(currentTab==="capivara"&&((!!report&&!report.hidden)||(!!example&&!example.hidden)))));
   if(show&&!w.dataset.seen){
     w.dataset.seen="1";
     document.getElementById("support-fab").classList.add("appear");
@@ -8407,18 +8445,28 @@ function pollCardSubscription(){
   }).catch(function(){/* polling silencioso */});
 }
 
-/* Sem assinatura ativa: cadeado sobre o ícone de Carteira e Alertas
-   no menu (lateral e inferior) + faixa de alerta com cadeado dentro
-   de Painel, Carteira e Alertas convidando a assinar. Radar e
-   Capivara seguem liberados, sem selo. Equipe e acesso liberado
-   contam como plano ativo
-   (planActiveNow); antes do perfil carregar, nada aparece, para
-   assinante não ver cadeado piscando. */
+/* Sem assinatura ativa: cadeado sobre o ícone de Painel, Carteira e
+   Alertas no menu (lateral e inferior) + faixa de alerta com cadeado dentro
+   de Painel, Carteira e Alertas convidando a assinar, com o conteúdo
+   dessas três telas fosco (blur, sem clique nem teclado — inert) e
+   só a faixa nítida por cima. Radar e Capivara seguem liberados,
+   nítidos e sem selo. Equipe e acesso liberado contam como plano
+   ativo (planActiveNow); antes do perfil carregar, nada aparece,
+   para assinante não ver cadeado nem fosco piscando. */
 function updatePlanLockUI(){
   var locked=!!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow();
   document.querySelectorAll("[data-plan-lock]").forEach(function(el){el.hidden=!locked});
   document.querySelectorAll("[data-noplan-banner]").forEach(function(el){el.hidden=!locked});
-  document.querySelectorAll('.side-nav button[data-tab="garagem"],.side-nav button[data-tab="alertas"],.bottom-nav button[data-tab="garagem"],.bottom-nav button[data-tab="alertas"]').forEach(function(btn){
+  ["tab-painel","tab-garagem","tab-alertas"].forEach(function(id){
+    var sec=document.getElementById(id);
+    if(!sec)return;
+    sec.classList.toggle("plan-locked",locked);
+    Array.prototype.forEach.call(sec.children,function(child){
+      if(child.hasAttribute("data-noplan-banner"))return;
+      if("inert" in child)child.inert=locked;
+    });
+  });
+  document.querySelectorAll('.side-nav button[data-tab="painel"],.side-nav button[data-tab="garagem"],.side-nav button[data-tab="alertas"],.bottom-nav button[data-tab="painel"],.bottom-nav button[data-tab="garagem"],.bottom-nav button[data-tab="alertas"]').forEach(function(btn){
     var base=btn.getAttribute("data-lock-label");
     if(!base){base=btn.textContent.trim();btn.setAttribute("data-lock-label",base)}
     if(locked)btn.setAttribute("aria-label",base+" — precisa de plano, vigilância desligada");
@@ -13004,6 +13052,7 @@ function capShow(which){
   document.getElementById("cap-form-view").hidden=which!=="form";
   document.getElementById("cap-pay-view").hidden=which!=="pay";
   document.getElementById("cap-report-view").hidden=which!=="report";
+  document.getElementById("cap-example-view").hidden=which!=="example";
   if(which==="form")stopVerifyWait("cap-verify-wait");
   /* relatório aberto: o balão de suporte sobe para não cobrir o
      botão de baixar o PDF; nas outras telas da Capivara volta */
@@ -13525,6 +13574,66 @@ function capRenderReport(w){
   document.getElementById("capivara-report").innerHTML=html;
   window.scrollTo({top:0,behavior:"smooth"});
 }
+/* ---------- exemplo do relatório (Capivara Total) ----------
+   Página só para conhecer o relatório, com dados 100% fictícios do
+   carro de demonstração. Usa os mesmos componentes do relatório
+   real (cabeçalho, selo geral e seções), mas não gera Pix, não
+   salva nada em "Minhas capivaras", não oferece PDF nem correção
+   de placa — e não mexe no relatório real nem na compra. */
+function capExampleReport(){
+  return {
+    plate:"ABC1D23",level:"total",
+    report:{
+      plate:"ABC1D23",level:"total",
+      overall:{seal:"warn",text:"Tem ponto de atenção neste veículo — financiamento ativo, débitos em aberto e passagem por leilão."},
+      vehicle:{brand:"Chevrolet",model:"Onix LT 1.0",year:"2022/2022",color:"Branco",fuel:"Flex",city:"São Paulo/SP",fipe:68900,fipe_mes:"dezembro/2026"},
+      photo:{url:"https://commons.wikimedia.org/wiki/Special:FilePath/2023_Chevrolet_Onix_1.2_Ecotec_MT.jpg?width=1100",author:"Just a Man",license:"CC BY 4.0",source_url:"https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Onix_1.2_Ecotec_MT.jpg"},
+      sections:[
+        {id:"identificacao",title:"Identificação do veículo",seal:"ok",seal_text:"Identificado",main:"Chevrolet Onix LT 1.0 2022/2022",lines:["<b>Placa:</b> ABC-1D23","<b>Marca/modelo:</b> Chevrolet Onix LT 1.0","<b>Ano:</b> 2022/2022","<b>Cor:</b> Branco · <b>Combustível:</b> Flex","<b>Cidade da placa:</b> São Paulo/SP"]},
+        {id:"fipe",title:"Valor de mercado (FIPE)",seal:"ok",seal_text:"Tabela FIPE",main:"Vale cerca de R$ 68.900",lines:["<b>Valor FIPE:</b> R$ 68.900","<b>Mês de referência:</b> dezembro/2026","É o valor médio de mercado do modelo — o preço real depende do estado do carro. Use como régua para saber se o preço pedido está justo."]},
+        {id:"gravame",title:"Financiamento (gravame)",seal:"warn",seal_text:"Financiado",main:"Carro financiado — alienado a Banco Exemplo S.A. (fictício)",lines:["<b>Financeira:</b> Banco Exemplo S.A. (fictício)","<b>Situação:</b> Alienação fiduciária ativa","<b>Contrato registrado em:</b> 14/03/2023 · <b>UF:</b> SP","Carro com financiamento ativo: quem vende precisa quitar a dívida ou transferir o financiamento com o banco. Sem isso, o carro não transfere para o seu nome."]},
+        {id:"renajud",title:"Bloqueio judicial (Renajud)",seal:"ok",seal_text:"Nada consta",main:"Sem bloqueio judicial",lines:["Nenhum bloqueio Renajud ativo nas bases consultadas.","Sem bloqueio judicial, nada impede a transferência nem o licenciamento por esse motivo."]},
+        {id:"roubo",title:"Roubo e furto",seal:"ok",seal_text:"Nada consta",main:"Sem registro de roubo ou furto",lines:["Nenhuma ocorrência ativa de roubo/furto nas bases consultadas."]},
+        {id:"debitos",title:"Débitos do veículo",seal:"warn",seal_text:"Débitos em aberto",main:"R$ 3.299,55 em débitos em aberto",lines:["<b>IPVA 2026:</b> R$ 2.386,40 em aberto","<b>Licenciamento 2026:</b> R$ 167,74 em aberto","<b>Multas:</b> 3 multas somando R$ 745,41","<b>Total em aberto:</b> R$ 3.299,55","O documento só licencia com tudo quitado — combine com o vendedor quem paga antes de fechar negócio."]},
+        {id:"sinistro",title:"Sinistro (acidente)",seal:"ok",seal_text:"Nada consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro nas bases consultadas. Acidente sem seguro pode não aparecer — inspeção continua valendo."]},
+        {id:"leilao",title:"Leilão",seal:"warn",seal_text:"Passagem por leilão",main:"1 passagem por leilão encontrada",lines:["<b>Data do leilão:</b> 18/08/2024","<b>Leiloeiro:</b> Exemplo Leilões (fictício) · <b>Lote:</b> 042","<b>Cidade do leilão:</b> Campinas/SP","<b>Origem:</b> Retomado de financiamento (fictício)","Carro com passagem por leilão costuma valer menos na revenda e pode ter dificuldade de seguro e financiamento — confira a estrutura e negocie o preço sabendo disso."]}
+      ]
+    }
+  };
+}
+function capRenderExample(){
+  var w=capExampleReport();
+  var R=w.report,vehicle=R.vehicle;
+  var details=[vehicle.color,vehicle.fuel,capCityLabel(vehicle.city),"FIPE "+capFipeText(vehicle.fipe)+" (ref. "+vehicle.fipe_mes+")"].join(" · ");
+  var html=
+    '<div class="cap-example-banner" role="note"><b>📄 RELATÓRIO DE EXEMPLO — dados fictícios</b>'+
+    "<span>É assim que sai a Capivara Total, a mais completa. Os dados abaixo são inventados só para você conhecer o relatório — nenhum carro de verdade foi consultado.</span></div>"+
+    '<div class="cap-report-head"><div class="vehicle-top">'+
+    '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(R.plate)+"</div></div>"+
+    '<div class="vehicle-info" style="color:#fff"><h2>'+vehicleTypeEmojiHTML({vehicleType:"carro"})+esc(vehicle.brand+" "+vehicle.model+" "+vehicle.year)+"</h2><p>"+esc(details)+"</p>"+
+    "<p>Capivara Total (a mais completa) · relatório de exemplo</p></div>"+
+    '<span class="chip chip-warn">EXEMPLO · dados fictícios</span></div>'+
+    capPhotoHTML(w,false)+
+    '<div class="cap-overall"><div>'+capSealChip(R.overall.seal,"Selo geral")+
+    "<b style=\"margin-top:9px\">"+esc(R.overall.text)+"</b>"+
+    "<span>Resumo da Capivara desta placa — os detalhes de cada base estão nas seções abaixo.</span></div></div></div>"+
+    R.sections.map(capSectionHTML).join("")+
+    '<div class="cap-cta"><h3>Quer ver a capivara de um carro de verdade?</h3>'+
+    "<p>É só a placa: você escolhe o tamanho, paga no Pix e o relatório abre nesta tela, com PDF para baixar e guardado em “Minhas capivaras”.</p>"+
+    '<button class="btn btn-accent" data-cap-example-go type="button" style="padding:16px 22px;font-size:16.5px">🦫 Gerar a minha Capivara</button></div>';
+  document.getElementById("capivara-example").innerHTML=html;
+  capShow("example");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function capCloseExample(){
+  capShow("form");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("btn-cap-example").addEventListener("click",capRenderExample);
+document.getElementById("btn-cap-example-back").addEventListener("click",capCloseExample);
+document.addEventListener("click",function(e){
+  if(e.target.closest("[data-cap-example-go]"))capCloseExample();
+});
 /* correção grátis da placa não localizada */
 function capCorrectPlate(){
   var input=document.getElementById("cap-fix-plate");
