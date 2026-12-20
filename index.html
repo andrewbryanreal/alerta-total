@@ -1574,10 +1574,6 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .radar-demo-offer h2{margin:0 0 12px;font-size:17px;line-height:1.35;color:var(--ink)}
 .radar-demo-offer .btn{width:100%;padding:16px;font-size:16px}
 .radar-demo-offer-note{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted);text-align:center}
-/* simulação discreta da tela do iPhone (só no Android / ?simular=iphone) */
-.radar-simulate-row{text-align:center;margin-top:20px}
-.radar-simulate-row[hidden]{display:none}
-.radar-simulate-link{border:0;background:none;padding:12px 16px;min-height:44px;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .radar-permission{margin:0 0 16px;background:var(--warn-bg);border:1.5px solid #fedf89;color:#5c3d05;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55;font-weight:700;scroll-margin-top:84px}
 .radar-permission b{color:var(--warn-ink)}
 .radar-permission-flag{display:block;margin-top:6px}
@@ -4555,10 +4551,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
         </div>
 
-        <!-- só no Android: conferir como a tela fica no iPhone -->
-        <div class="radar-simulate-row" id="radar-simulate-row" hidden>
-          <button class="radar-simulate-link" id="btn-radar-simulate-iphone" type="button" aria-pressed="false">👀 Ver como fica no iPhone</button>
-        </div>
       </section>
 
       <!-- CAPIVARA DO CARRO -->
@@ -5204,7 +5196,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-20-0414";
+const APP_VERSION = "2026-12-20-0417";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -16958,17 +16950,6 @@ restoreConsult();
      com tela de toque): ganha a caixa vermelha no topo do radar */
   var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||"")||
     (/Macintosh/.test(navigator.userAgent||"")&&navigator.maxTouchPoints>1);
-  var isAndroid=/Android/i.test(navigator.userAgent||"");
-  /* Simulação visual da tela do iPhone, para conferir no Android:
-     liga pelo link discreto no fim do Radar ou direto pelo endereço
-     ?simular=iphone (antes do #/radar). Não muda a detecção real:
-     iPhone de verdade vê a caixa vermelha sem tocar em nada. */
-  var simulatingIOS=false;
-  try{
-    simulatingIOS=!isIOS&&
-      (new URLSearchParams(window.location.search||"").get("simular")||"").toLowerCase()==="iphone";
-  }catch(e){}
-  function effectiveIOS(){return isIOS||simulatingIOS}
   var timers=[],walkTimer=null,audioCtx=null,beepTimer=null,lastProx=null;
   var $=function(id){return document.getElementById(id)};
   var walk=$("radar-walk"),scanBtn=$("btn-radar-scan"),beepBtn=$("btn-radar-beep"),
@@ -18600,7 +18581,7 @@ restoreConsult();
     stopRealScan(true);
     panel.classList.remove("scanning");
     var box=$("radar-unsupported");
-    if(effectiveIOS()){
+    if(isIOS){
       box.classList.add("ios");
       $("radar-unsupported-title").textContent="🔴 Infelizmente, o radar só funciona em dispositivos Android por enquanto.";
       $("radar-unsupported-main").textContent="Estamos trabalhando para atualizar e trazer uma nova versão que funcione no seu dispositivo também.";
@@ -18612,10 +18593,10 @@ restoreConsult();
       $("radar-unsupported-main").textContent="O radar procura tags usando o Bluetooth pelo navegador, e este aparelho não libera esse recurso para sites.";
     }
     /* a demonstração fica fora do cartão, no bloco discreto abaixo */
-    $("radar-demo-offer-title").textContent=effectiveIOS()
+    $("radar-demo-offer-title").textContent=isIOS
       ?"Quer ver como o radar funciona no Android?"
       :"Quer ver como a caçada funciona?";
-    $("btn-radar-demo-unsupported").textContent=effectiveIOS()
+    $("btn-radar-demo-unsupported").textContent=isIOS
       ?"Conhecer a demonstração do radar no Android"
       :"Conhecer o radar na demonstração";
     $("radar-demo-offer").hidden=false;
@@ -18635,9 +18616,9 @@ restoreConsult();
     $("real-guide").hidden=true;
     $("walk-box").hidden=true;
     var chip=$("radar-mode-chip");
-    chip.textContent=effectiveIOS()?"SEM VARREDURA NESTE APARELHO":"SEM VARREDURA NESTE NAVEGADOR";
-    chip.className="chip "+(effectiveIOS()?"chip-bad":"chip-warn");
-    $("radar-empty").innerHTML=effectiveIOS()
+    chip.textContent=isIOS?"SEM VARREDURA NESTE APARELHO":"SEM VARREDURA NESTE NAVEGADOR";
+    chip.className="chip "+(isIOS?"chip-bad":"chip-warn");
+    $("radar-empty").innerHTML=isIOS
       ?"A varredura de verdade não funciona neste aparelho. Toque em <b>“Conhecer a demonstração do radar no Android”</b>, logo acima, para ver como a caçada funciona por lá, com tags de exemplo."
       :"A varredura de verdade não funciona neste aparelho. Toque em <b>“Conhecer o radar na demonstração”</b>, logo acima, para ver como a caçada funciona, com tags de exemplo.";
     $("radar-empty").style.display="block";
@@ -18646,7 +18627,7 @@ restoreConsult();
     /* no iPhone/iPad a caixa vermelha continua no topo durante a
        demonstração (o recado segue valendo); só o bloco da oferta some */
     $("radar-demo-offer").hidden=true;
-    if(!effectiveIOS()){
+    if(!isIOS){
       $("radar-unsupported").hidden=true;
     }
     $("radar-status").hidden=false;
@@ -18659,7 +18640,7 @@ restoreConsult();
 
   /* ---------- troca de modo: real x demonstração ---------- */
   function setRadarMode(mode){
-    if(mode==="real"&&(simulatingIOS||!bluetoothWeb)){showUnsupportedState();return}
+    if(mode==="real"&&!bluetoothWeb){showUnsupportedState();return}
     if(mode===radarMode&&mode==="real"){refreshDiagnostic(true);return}
     if(mode!=="real")stopRealScan(true);
     radarMode=mode;
@@ -18854,66 +18835,11 @@ restoreConsult();
     stopRealScan(true);
   });
 
-  /* ---------- simulação da tela do iPhone (conferência) ----------
-     Link discreto no fim do Radar, só no Android (ou quando a
-     simulação veio ligada pelo endereço, para poder voltar).
-     Ligada, a tela se comporta como iPhone: caixa vermelha no
-     topo, sem varredura real, só a Demonstração. Desligada, volta
-     ao comportamento normal do aparelho. */
-  function syncSimulateLink(){
-    var row=$("radar-simulate-row"),btn=$("btn-radar-simulate-iphone");
-    if(!row||!btn)return;
-    row.hidden=isIOS||!(isAndroid||simulatingIOS);
-    btn.textContent=simulatingIOS?"↩️ Voltar ao modo Android":"👀 Ver como fica no iPhone";
-    btn.setAttribute("aria-pressed",simulatingIOS?"true":"false");
-  }
-  function syncSimulateUrl(){
-    try{
-      var params=new URLSearchParams(window.location.search||"");
-      if(simulatingIOS)params.set("simular","iphone");
-      else params.delete("simular");
-      var qs=params.toString();
-      history.replaceState(null,"",window.location.pathname+(qs?"?"+qs:"")+(window.location.hash||""));
-    }catch(e){}
-  }
-  function setSimulatingIOS(on,scroll){
-    simulatingIOS=!!on&&!isIOS;
-    syncSimulateLink();syncSimulateUrl();
-    if(simulatingIOS){
-      /* para qualquer simulação/varredura em andamento */
-      timers.forEach(clearTimeout);timers=[];scanning=false;stopBeep();
-      if(walkTimer){clearInterval(walkTimer);walkTimer=null;walkBtn.textContent="Simular andando ao redor do carro"}
-      panel.classList.remove("scanning");
-      showUnsupportedState();
-      if(scroll){
-        var box=$("radar-unsupported");
-        if(box&&box.scrollIntoView)box.scrollIntoView({behavior:"smooth",block:"start"});
-      }
-    }else{
-      /* volta ao Android: desfaz o estado de aparelho sem varredura */
-      var box2=$("radar-unsupported");
-      box2.hidden=true;box2.classList.remove("ios");
-      $("radar-demo-offer").hidden=true;
-      $("radar-mode-toggle").hidden=false;
-      $("radar-status").hidden=false;
-      $("signal-box").hidden=false;
-      $("radar-actions").hidden=false;
-      $("radar-empty").innerHTML="Nenhuma varredura ainda. Toque em <b>“Iniciar varredura”</b> e as tags Bluetooth ao redor do carro aparecem aqui.";
-      if(bluetoothWeb)setRadarMode("real");
-      else showUnsupportedState();
-    }
-  }
-  var simulateBtn=$("btn-radar-simulate-iphone");
-  if(simulateBtn)simulateBtn.addEventListener("click",function(){
-    setSimulatingIOS(!simulatingIOS,true);
-  });
-  syncSimulateLink();
 
   /* padrão: varredura real se o navegador libera o Bluetooth para
      sites; sem esse recurso (iPhone), estado próprio com a
-     explicação e a oferta da Demonstração. Com ?simular=iphone,
-     abre direto na tela simulada do iPhone. */
-  if(simulatingIOS||!bluetoothWeb){
+     explicação e a oferta da Demonstração. */
+  if(!bluetoothWeb){
     showUnsupportedState();
   }else{
     setRadarMode("real");
