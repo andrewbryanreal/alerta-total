@@ -2888,7 +2888,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .cap-p-section.warn{border-top-color:#f5b301}
   .cap-p-section.bad{border-top-color:#d92d20}
   .cap-p-section.none{border-top-color:#98a5ba}
-  /* título + selo: selo longo (mandado expedido, veículo localizado…)
+  /* título + selo: selo longo (mandado expedido, veículo encontrado…)
      nunca sobrepõe o título — se não couber ao lado, desce para a
      linha de baixo; se ainda for mais largo que a seção, o texto
      quebra dentro do selo */
@@ -3264,7 +3264,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <p>Cada etapa é o oficial <b>um passo mais perto da sua porta</b>. Quem não acompanha só descobre na última, com o guincho já na frente de casa. O <b>termômetro de localização</b> mostra, em 6 etapas e sem juridiquês, <b>quão perto ele está</b>.</p>
       </div>
       <div class="card thermo-card">
-        <div class="thermo lv4"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Etapa 5 de 6 · Veículo localizado</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização na etapa 5 de 6: veículo localizado"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on"></span><span class="seg lv4 on current"></span><span class="seg lv5"></span></div><div class="thermo-labels"><span>Limpo nos tribunais</span><span>Processo aberto</span><span>Mandado expedido</span><span>Oficial na intimação</span><span class="cur">Veículo localizado</span><span>Apreensão iminente</span></div><p class="thermo-alert">🚨 <span class="red">Etapa 5:</span> o veículo foi localizado. O oficial pede autorização ao juiz — <span class="red">a apreensão é a próxima.</span></p></div>
+        <div class="thermo lv4"><div class="thermo-head"><span class="thermo-title">Termômetro de localização</span><span class="thermo-chip">Etapa 5 de 6 · Veículo encontrado</span></div><div class="thermo-track" role="img" aria-label="Termômetro de localização na etapa 5 de 6: veículo encontrado"><span class="seg lv0 on"></span><span class="seg lv1 on"></span><span class="seg lv2 on"></span><span class="seg lv3 on"></span><span class="seg lv4 on current"></span><span class="seg lv5"></span></div><div class="thermo-labels"><span>Limpo nos tribunais</span><span>Processo aberto</span><span>Mandado expedido</span><span>Oficial procurando o veículo</span><span class="cur">Veículo encontrado</span><span>Apreensão iminente</span></div><p class="thermo-alert">🚨 <span class="red">Etapa 5:</span> o veículo foi encontrado. O oficial pede autorização ao juiz — <span class="red">a apreensão é a próxima.</span></p></div>
       </div>
     </div>
   </section>
@@ -3347,7 +3347,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="vigia-steps" id="vigia-steps" aria-hidden="true">
         <span class="vigia-step"><span class="dot"></span>Processo aberto</span>
         <span class="vigia-step"><span class="dot"></span>Mandado expedido</span>
-        <span class="vigia-step"><span class="dot"></span>Veículo localizado</span>
+        <span class="vigia-step"><span class="dot"></span>Veículo encontrado</span>
       </div>
       <div class="vigia-controls">
         <button class="btn-vigia-replay" id="vigia-replay" type="button">↻ Ver de novo</button>
@@ -3372,9 +3372,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     {day:"12 DIAS DEPOIS",time:"11:07",tag:"🔴 Mandado expedido",cls:"lv2",msgCls:"",
      banner:"🔴 Mandado expedido — o oficial já pode ir ao endereço do mandado",
      html:'<h3>🔴 Mandado expedido</h3><p>O juiz autorizou e o oficial já pode ir ao endereço do mandado a qualquer momento.</p><span class="veh">🚗 Onix · placa ABC1D23</span><span class="addr">📍 Endereço informado no processo: Rua das Flores, 123 — Centro</span><p>🚨 <b>Se o veículo está nesse endereço, o oficial vai encontrá-lo. Resolva hoje, antes que ele chegue.</b></p><p>🛡️ A VIGIA segue de olho em cada movimentação.<br>👀 Aqui você não é pego de surpresa: ainda dá tempo de negociar antes de ele achar o carro.</p>'},
-    {day:"20 DIAS DEPOIS",time:"16:58",tag:"🚨 Veículo localizado",cls:"lv3",msgCls:" urgent",
-     banner:"🚨 Veículo localizado — o oficial encontrou o carro",
-     html:'<h3>🚨 Veículo localizado</h3><p>O oficial encontrou o carro e volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>🚨 <b>O oficial volta com autorização para apreender. Resolva hoje — depois da apreensão fica muito mais caro e difícil.</b></p><p>👀 Aqui você não é pego de surpresa: você fica sabendo na hora e ganha tempo para resolver.</p><p>📡 Use o Radar dentro do nosso sistema para verificar se há algum tipo de tag grudada no seu veículo.</p>'}
+    {day:"20 DIAS DEPOIS",time:"16:58",tag:"🚨 Veículo encontrado",cls:"lv3",msgCls:" urgent",
+     banner:"🚨 Veículo encontrado — o oficial encontrou o carro",
+     html:'<h3>🚨 Veículo encontrado</h3><p>O oficial encontrou o carro e volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>🚨 <b>O oficial volta com autorização para apreender. Resolva hoje — depois da apreensão fica muito mais caro e difícil.</b></p><p>👀 Aqui você não é pego de surpresa: você fica sabendo na hora e ganha tempo para resolver.</p><p>📡 Use o Radar dentro do nosso sistema para verificar se há algum tipo de tag grudada no seu veículo.</p>'}
   ];
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var interacted=false;
@@ -4110,7 +4110,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div class="page-head">
             <div>
               <h1>📱 WhatsApp dos alertas</h1>
-              <p>É para esse número que mandamos os alertas do seu veículo (mandado expedido, veículo localizado). O número é <b>obrigatório</b>: sem ele confirmado, a vigia não começa. Ao trocar, mandamos um código de confirmação para o número novo.</p>
+              <p>É para esse número que mandamos os alertas do seu veículo (mandado expedido, veículo encontrado). O número é <b>obrigatório</b>: sem ele confirmado, a vigia não começa. Ao trocar, mandamos um código de confirmação para o número novo.</p>
             </div>
           </div>
           <div class="card config-card acct-narrow">
@@ -4262,7 +4262,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
           </div>
           <div class="card help-answer">
-            <p>Abra o alerta e siga a orientação que está nele. Se o alerta disser que o veículo foi localizado, verifique se há rastreador/tag no carro e fale com a gente aqui no WhatsApp.</p>
+            <p>Abra o alerta e siga a orientação que está nele. Se o alerta disser que o veículo foi encontrado, verifique se há rastreador/tag no carro e fale com a gente aqui no WhatsApp.</p>
           </div>
         </div>
 
@@ -5368,8 +5368,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <div class="cu-tags">
           <span class="cu-tag t-ok">Sem processo</span>
           <span class="cu-tag t-warn">Processo aberto</span>
-          <span class="cu-tag t-orange">Mandado expedido · oficial procurando</span>
-          <span class="cu-tag t-bad">Veículo localizado</span>
+          <span class="cu-tag t-orange">Mandado expedido</span>
+          <span class="cu-tag t-bad">Veículo encontrado</span>
         </div>
         <div class="cu-optional">
           <span class="cu-opt-seal">OPCIONAL</span>
@@ -5793,7 +5793,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1703";
+const APP_VERSION = "2026-12-21-1743";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6365,7 +6365,7 @@ function supportCarAnswer(){
         :isUrgentMax(v)?"🚨 atenção máxima — abra o Painel agora"
         :(typeof v.level==="number"&&v.level===0)?"<b>sem processo de busca e apreensão ativo</b> ✅ — limpo nos tribunais; vamos continuar monitorando, qualquer novidade te avisamos"+(gravameActiveOf(v)?" · financiamento ativo":"")
         :(v.secret===true||v.segredo===true)?"🚨 <b>processo em segredo de justiça</b> — verifique rastreador/tag no carro"
-        :(typeof v.level==="number"&&v.level>=4)?"🚨 <b>veículo localizado — busca e apreensão iminente</b> — verifique rastreador/tag no carro"
+        :(typeof v.level==="number"&&v.level>=4)?"🚨 <b>veículo encontrado — busca e apreensão iminente</b> — verifique rastreador/tag no carro"
         :(typeof v.level==="number"&&v.level>0)?"<b>"+urgencyOf(v).label+"</b>"
         :"verificando…";
       return vehicleTypeEmojiHTML(v)+"<b>"+esc(nome)+"</b> (placa final "+esc(fim)+"): "+etapa;
@@ -6416,7 +6416,7 @@ var SUPPORT_INTENTS=[
   {id:"negociar",
    keys:["negociar","negociacao","renegociar","renegociacao","quero quitar","quitar com o banco","quitar o financiamento","quitar a divida","quitar minha divida","acordo com o banco","fazer acordo","quero um acordo","divida com o banco","parcelar a divida","facilita"],
    answer:function(){return{
-    html:"Isso quem resolve pra você é a <b>Facilita</b> 🤝<br><br>Ela faz a <b>ponte para negociar a dívida e a quitação com o banco</b>: avalia o saldo e busca um acordo de quitação — de preferência <b>antes que o oficial localize o veículo</b>.<br><br>É só pedir aqui embaixo: você informa o carro e o melhor WhatsApp, e a <b>Facilita chama você no WhatsApp</b> para cuidar da negociação. 📲",
+    html:"Isso quem resolve pra você é a <b>Facilita</b> 🤝<br><br>Ela faz a <b>ponte para negociar a dívida e a quitação com o banco</b>: avalia o saldo e busca um acordo de quitação — de preferência <b>antes que o oficial encontre o veículo</b>.<br><br>É só pedir aqui embaixo: você informa o carro e o melhor WhatsApp, e a <b>Facilita chama você no WhatsApp</b> para cuidar da negociação. 📲",
     actions:[{label:"Pedir negociação com a Facilita",go:"negociar"}]}}},
   {id:"quitado",label:"✅ Meu carro está quitado, e agora?",
    keys:["meu carro esta quitado","carro quitado","esta quitado","ta quitado","foi quitado","quitado","quitacao","quitei","baixou o gravame","gravame baixado","gravame baixou","liberar a vaga","liberar vaga","quitado e agora"],
@@ -6447,12 +6447,12 @@ var SUPPORT_INTENTS=[
   {id:"mandado",
    keys:["o que fazer se o mandado sair","se o mandado sair","mandado sair","mandado saiu","saiu o mandado","sair o mandado","mandado expedido","mandado foi expedido","foi expedido o mandado","expediram o mandado","juiz expediu","mandado de busca","oficial procurando","oficial esta procurando","oficial na rua","o que fazer com o mandado"],
    answer:function(){return{
-    html:"Se o mandado sair, é hora de agir com calma — e rápido 🔴<br><br>Mandado expedido quer dizer que o juiz autorizou e o <b>oficial de justiça já está procurando o carro</b>, normalmente no endereço que o banco tem no contrato.<br><br>Enquanto isso:<br>• Mantenha o carro <b>fora do endereço do banco</b> e <b>não estacione na frente de casa</b> 🚗<br>• Fique de olho nos <b>alertas aqui e no WhatsApp</b> — se a procura andar, a gente te avisa 🔔<br>• Procure o banco para <b>acordo ou quitação</b>: é isso que encerra a procura de verdade 🤝<br><br>Isso não é garantia de que o carro não será encontrado, tá? É cuidado para você ganhar tempo e resolver pelo acordo. 🛡️",
+    html:"Se o mandado sair, é hora de agir com calma — e rápido 🔴<br><br>Mandado expedido quer dizer que o juiz autorizou a busca e apreensão e o <b>oficial de justiça pode sair para procurar o carro a qualquer momento</b>, normalmente no endereço que o banco tem no contrato.<br><br>Enquanto isso:<br>• <b>Se o veículo está nesse endereço, o oficial vai encontrá-lo. Resolva hoje, antes que ele chegue.</b> 🚗<br>• Fique de olho nos <b>alertas aqui e no WhatsApp</b> — se a procura andar, a gente te avisa 🔔<br>• Procure o banco para <b>acordo ou quitação</b>: é isso que encerra a procura de verdade 🤝<br><br>Isso não é garantia de que o carro não será encontrado, tá? É cuidado para você ganhar tempo e resolver pelo acordo. 🛡️",
     actions:[{label:"Ver meus alertas",go:"alertas"},{label:"📡 Abrir o Radar",go:"radar"}]}}},
   {id:"alerta",label:"🚨 Recebi um alerta. E agora?",
    keys:["recebi um alerta e agora","alerta","alertta","recebi","chegou mensagem","chegou um aviso","oficial veio","oficial de justica","oficial","mandado","localizaram","localizado","acharam meu carro","encontraram meu carro","vao levar","levar meu carro","apreens","guincho","to com medo","estou com medo","medo","desesperado","preocupado","o que eu faco","que eu faco agora","e agora","urgente","vieram aqui","bateu na porta","intimacao","precatoria","certidao"],
    answer:function(){return{
-    html:"Calma, respira 🛡️<br><br>Abra o alerta e siga a orientação que está nele — ela muda conforme a etapa da procura.<br><br>Se o alerta disser que o <b>veículo foi localizado</b>, verifique se há <b>rastreador/tag</b> escondido no carro. O Radar te ajuda a caçar esse sinal. 📡",
+    html:"Calma, respira 🛡️<br><br>Abra o alerta e siga a orientação que está nele — ela muda conforme a etapa da procura.<br><br>Se o alerta disser que o <b>veículo foi encontrado</b>, verifique se há <b>rastreador/tag</b> escondido no carro. O Radar te ajuda a caçar esse sinal. 📡",
     actions:[{label:"Ver meus alertas",go:"alertas"},{label:"📡 Abrir o Radar",go:"radar"}]}}},
   {id:"login_senha",
    keys:["senha","senhha","esqueci","nao consigo entrar","nao entra","login","logar","acesso a conta","minha conta nao abre","trocar a senha","mudar a senha","redefinir"],
@@ -6518,7 +6518,7 @@ var SUPPORT_INTENTS=[
   {id:"como_funciona",
    keys:["como funciona","o que e isso","que e isso","voces vigiam como","vigiam como","como voces vigiam","e seguro","funciona mesmo","funciona","o que voces fazem","pra que serve","para que serve","termometro","como voces sabem","voces rastreiam","sabem onde esta","onde meu carro esta"],
    answer:function(){return{
-    html:"Funciona assim 🛡️<br><br>A gente <b>vigia os tribunais de todo o Brasil</b> procurando processo de busca e apreensão do seu carro, pelo CPF do titular do financiamento. A <b>tag de cor</b> de cada carro diz o fato: 🟢 sem processo de busca e apreensão ativo (ou finalizada), 🟡 processo de busca e apreensão aberto, 🔴 mandado expedido com o oficial procurando, e se algo aparecer ou mudar, o <b>alerta chega no seu WhatsApp</b>.<br><br>A gente não rastreia seu carro nem sabe onde ele está: vigiamos o processo, não você.",
+    html:"Funciona assim 🛡️<br><br>A gente <b>vigia os tribunais de todo o Brasil</b> procurando processo de busca e apreensão do seu carro, pelo CPF do titular do financiamento. A <b>tag de cor</b> de cada carro diz o fato: 🟢 sem processo de busca e apreensão ativo (ou finalizada), 🟡 processo de busca e apreensão aberto, 🔴 mandado expedido, e se algo aparecer ou mudar, o <b>alerta chega no seu WhatsApp</b>.<br><br>A gente não rastreia seu carro nem sabe onde ele está: vigiamos o processo, não você.",
     actions:[{label:"Ver minha carteira",go:"garagem"}]}}},
   {id:"horario",
    keys:["horario de atendimento","horario","atendem domingo","atende domingo","que horas","quando atendem","atendimento","domingo","feriado","madrugada"],
@@ -7432,7 +7432,7 @@ modalBack.addEventListener("click",function(e){if(e.target===modalBack)closeModa
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 /* ---------- WhatsApp obrigatório com código de confirmação ----------
    Todo usuário precisa de um WhatsApp confirmado: é para ele que vão
-   os alertas (mandado expedido, veículo localizado). Vale para quem
+   os alertas (mandado expedido, veículo encontrado). Vale para quem
    cria conta por e-mail (depois do código do e-mail, o código vai
    para o WhatsApp), para quem entra pelo Google e para usuário
    antigo sem número/sem confirmação — etapa forçada ao entrar, sem
@@ -7507,7 +7507,7 @@ function openWhatsGate(opts){
   }
   function titleHtml(){
     return '<h2 id="modal-title">📱 Confirme seu WhatsApp</h2>'+
-      '<p class="sub">É para ele que mandamos os alertas do seu veículo (<b>mandado expedido</b>, <b>veículo localizado</b>). Sem o número confirmado, a vigia não começa.</p>';
+      '<p class="sub">É para ele que mandamos os alertas do seu veículo (<b>mandado expedido</b>, <b>veículo encontrado</b>). Sem o número confirmado, a vigia não começa.</p>';
   }
   function sendRequest(){
     if(!BACKEND_READY)return Promise.resolve({ok:true,sent:true,demo:true});
@@ -9724,8 +9724,8 @@ document.getElementById("btn-copy-extra").addEventListener("click",function(){
 });
 
 /* ---------- veículos / garagem ---------- */
-var STAGE_LABELS=["Limpo nos tribunais","Processo aberto","Oficial procurando","Foi ao endereço","Localizado"]; /* rótulos de etapa só para descrever o passado/estágio — sem termômetro no app */
-var STAGE_FULL=["Limpo nos tribunais","Processo aberto","Mandado expedido — oficial procurando","Oficial foi ao endereço (certidão)","Veículo localizado / apreendido"];
+var STAGE_LABELS=["Limpo nos tribunais","Processo aberto","Mandado expedido","Oficial procurando o veículo","Veículo encontrado"]; /* rótulos de etapa só para descrever o passado/estágio — sem termômetro no app */
+var STAGE_FULL=["Limpo nos tribunais","Processo aberto","Mandado expedido","Oficial procurando o veículo","Veículo encontrado / apreendido"];
 
 /* Conceito final (Andrew, caso Toro): processo de busca e apreensão
    EXTINTO/finalizado é estado VERDE. Aquele processo não existe mais
@@ -9927,13 +9927,13 @@ function urgencyOf(v){
   if(paidOffOf(v))return {key:"ok",label:"🟢 Financiamento quitado"};
   if(v&&v.closed)return {key:"ok",label:"🟢 Busca e apreensão finalizada"};
   if(v&&(v.secret===true||v.segredo===true))
-    return {key:"critical",label:"🚨 Processo em segredo de justiça — veículo pode ter sido localizado"};
+    return {key:"critical",label:"🚨 Processo em segredo de justiça — veículo pode ter sido encontrado"};
   var level=(v&&typeof v.level==="number")?v.level:-1;
   if(level<0)return {key:"checking",label:"⚪ Verificando busca e apreensão"};
   if(level===0)return {key:"ok",label:"🟢 Sem processo de busca e apreensão ativo"};
   if(level===1)return {key:"warn",label:"🟡 Processo de busca e apreensão aberto"};
   if(level>=4||(v&&v.imminent===true))
-    return {key:"critical",label:"🚨 Veículo localizado — busca e apreensão iminente"};
+    return {key:"critical",label:"🚨 Veículo encontrado — busca e apreensão iminente"};
   return {key:"bad",label:"🔴 Mandado de busca e apreensão expedido — oficial procurando o veículo"};
 }
 function urgencyTagHTML(v){
@@ -9980,11 +9980,11 @@ function urgencyExplanationHTML(v){
   if(v.secret===true||v.segredo===true)
     return sitHTML+"<b>O processo acompanhado sumiu da consulta pública</b> — isso costuma acontecer quando o veículo é encontrado. <b>Verifique agora se há rastreador/tag escondido no carro</b> (o Radar ajuda a caçar esse sinal) e retire se achar.";
   if(level>=4)
-    return sitHTML+"<b>O veículo foi localizado.</b> <b>Verifique agora se há rastreador/tag escondido no carro</b> (o Radar ajuda a caçar esse sinal) e retire se achar — o oficial pode pedir autorização ao juiz e voltar para apreender."+addrHTML;
+    return sitHTML+"<b>O veículo foi encontrado.</b> <b>Verifique agora se há rastreador/tag escondido no carro</b> (o Radar ajuda a caçar esse sinal) e retire se achar — o oficial pode pedir autorização ao juiz e voltar para apreender."+addrHTML;
   if(level===3)
-    return sitHTML+"<b>O oficial já foi ao endereço procurar o carro e não localizou</b> — mas a procura continua: ele pode voltar, e o banco pode indicar outro endereço."+addrHTML+" <b>Hora de agir: use esse tempo a seu favor</b> antes que ele volte e localize o veículo.";
+    return sitHTML+"<b>O oficial já foi ao endereço procurar o carro e não encontrou</b> — mas a procura continua: ele pode voltar, e o banco pode indicar outro endereço."+addrHTML+" <b>Hora de agir: use esse tempo a seu favor</b> antes que ele volte e encontre o veículo.";
   if(level===2)
-    return sitHTML+"<b>O juiz expediu o mandado de busca e apreensão</b> e o oficial já está autorizado a procurar o carro — ele pode ir ao endereço a qualquer momento."+addrHTML+" <b>Hora de agir: use esse tempo a seu favor</b> antes que ele localize o veículo.";
+    return sitHTML+"<b>O juiz expediu o mandado de busca e apreensão</b> e o oficial já está autorizado a procurar o carro — ele pode ir ao endereço a qualquer momento."+addrHTML+" <b>Hora de agir: use esse tempo a seu favor</b> antes que ele encontre o veículo.";
   return sitHTML+"<b>O banco entrou com o processo de busca e apreensão</b> deste carro. Ainda é o começo da procura: <b>use esse tempo a seu favor</b> enquanto a procura ainda está no começo — se o mandado sair, o alerta chega no seu WhatsApp.";
 }
 function urgencyStateTitle(v){
@@ -9993,9 +9993,9 @@ function urgencyStateTitle(v){
   var level=(v&&typeof v.level==="number")?v.level:-1;
   if(level<0)return "Verificando a situação deste carro";
   if(v.secret===true||v.segredo===true)return "Processo em segredo de justiça";
-  if(level>=4)return "Veículo localizado";
-  if(level===3)return "Oficial foi ao endereço";
-  if(level===2)return "Mandado expedido — oficial procurando";
+  if(level>=4)return "Veículo encontrado";
+  if(level===3)return "Oficial procurando o veículo";
+  if(level===2)return "Mandado expedido";
   if(level===1)return "Processo aberto";
   return "Sem processo de busca e apreensão ativo";
 }
@@ -10068,9 +10068,9 @@ function historicalNote(v){
     abertura="A <b>busca e apreensão foi finalizada</b>: o banco desistiu daquele processo"+quando+" e <b>não há processo ativo no tribunal</b>.";
   var passado="";
   if(peak!==null&&peak>=4)
-    passado=" No processo anterior, a procura chegou até <b>“Localizado”</b>.";
+    passado=" No processo anterior, a procura chegou até <b>“Veículo encontrado”</b>.";
   else if(peak!==null)
-    passado=" No processo anterior, a procura chegou até <b>“"+STAGE_LABELS[peak]+"”</b> — o carro nunca foi localizado.";
+    passado=" No processo anterior, a procura chegou até <b>“"+STAGE_LABELS[peak]+"”</b> — o carro nunca foi encontrado.";
   return abertura+passado;
 }
 /* Subtitulo/status vindos do back: usa os novos; se algum texto antigo
@@ -10614,7 +10614,7 @@ function stageChip(v){
   var extra="";
   if(v.closed)extra=gravameActiveOf(v)?"Vigia ativa · financiamento ativo":"Vigia ativa";
   else if(v.level===0)extra=gravameActiveOf(v)?"Financiamento ativo":"Vigilância continua";
-  else if(v.level===3)extra="Oficial foi ao endereço";
+  else if(v.level===3)extra="Oficial procurando o veículo";
   return '<span class="urgency-tag '+u.key+'" style="font-size:13px;padding:7px 13px">'+u.label+'</span>'+
     (extra?'<span class="stage-chip '+(u.key==="ok"?"closed":"lv3")+'">● '+esc(extra)+"</span>":"");
 }
@@ -10792,7 +10792,7 @@ function renderAdminMessage(){
 }
 /* ---------- carrossel de situações do Painel ----------
    O card grande do topo vira um carrossel com um slide por veículo
-   da carteira, sempre na sequência de urgência: veículo localizado
+   da carteira, sempre na sequência de urgência: veículo encontrado
    primeiro, depois mandado expedido, processo aberto, sem processo
    e por último quitado/finalizada. Empate de etapa desempata pela
    movimentação mais recente. Cada slide mantém o visual e os textos
@@ -10914,7 +10914,7 @@ function painelSlideHTML(v){
     var tone=(urgent||level>=2||renajudActiveOf(v))?"":" warn";
     var tag=pending&&level<1?"🟡 Confirmar processo de busca e apreensão deste carro":urgencyOf(v).label;
     var title=urgent?(secret?'O processo <span class="hl">sumiu da consulta pública.</span>':'A apreensão pode acontecer <span class="hl">a qualquer momento.</span>')
-      :level===4?'Seu carro foi <span class="hl">localizado pelo oficial.</span>'
+      :level===4?'Seu carro foi <span class="hl">encontrado pelo oficial.</span>'
       :level===3?'O oficial <span class="hl">está procurando seu carro.</span>'
       :level===2?'O juiz já mandou <span class="hl">procurar seu carro.</span>'
       :level===1?'O banco <span class="hl">abriu processo</span> contra seu carro.'
@@ -10963,7 +10963,7 @@ function painelSubText(v){
     return painelSaudacao()+(urgent
       ?(secret?" Urgente: o processo sumiu da consulta pública. Veja abaixo o que aconteceu. 📲"
               :" Urgente: o banco se mexeu e a apreensão pode estar perto. Veja abaixo o que aconteceu. 📲")
-      :level>=4?" Urgente: um dos seus carros foi localizado. Veja abaixo o que aconteceu. 📲"
+      :level>=4?" Urgente: um dos seus carros foi encontrado. Veja abaixo o que aconteceu. 📲"
       :level===3?" Atenção: o oficial está na procura de um dos seus carros. Veja abaixo o que aconteceu. 📲"
       :level===2?" Atenção: o juiz mandou procurar um dos seus carros. Veja abaixo o que aconteceu. 📲"
       :level===1?" Atenção: o banco abriu processo contra um dos seus carros. Veja abaixo o que aconteceu. 📲"
@@ -13934,7 +13934,7 @@ function cnjFmt(cnj){
 function levelChipText(p){
   if(paidOffOf(p))return "Financiamento quitado";
   if(p.closed)return gravameActiveOf(p)?"Busca e apreensão finalizada":"Sem processo ativo";
-  return ["Limpo nos tribunais","Processo aberto","Mandado expedido","Oficial foi ao endereço","Localizado"][Math.min(p.level||0,4)];
+  return ["Limpo nos tribunais","Processo aberto","Mandado expedido","Oficial procurando o veículo","Veículo encontrado"][Math.min(p.level||0,4)];
 }
 function renajudOf(p){
   var detran=renajudDetranState(p);
@@ -14028,9 +14028,9 @@ function renderReport(report,meta){
     var ren=renajudOf(p);
     var title=paidOffOf(p)||paidOffOf(report)?"Notícia boa: o financiamento foi quitado."
       :allClosed?(gravameActiveOf(p)?"Respira. A busca e apreensão foi finalizada.":"Sem processo ativo hoje"):
-      hottest>=4?"O veículo foi localizado":
-      hottest===3?"O oficial já foi ao endereço — hora de agir":
-      hottest===2?"Mandado expedido: o oficial está procurando":
+      hottest>=4?"O veículo foi encontrado":
+      hottest===3?"Oficial procurando o veículo — hora de agir":
+      hottest===2?"Mandado expedido: o oficial pode sair para procurar o veículo":
       "O banco entrou com o processo";
     html=paidBanner()+
       '<div class="big-alert'+(allClosed?" closed":hottest===1?" warn":"")+'" style="margin-bottom:16px">'+
@@ -18112,19 +18112,19 @@ function seedDemoVehicle(){
   if(BACKEND_READY||state.vehicles.length)return;
   var milestones=[
     {date:"2025-11-03",label:"Banco entrou com a busca e apreensão",desc:"O banco pediu ao juiz a apreensão do carro por falta de pagamento do financiamento.",tone:"hot"},
-    {date:"2025-11-18",label:"Juiz expediu o mandado — oficial procurando",desc:"A liminar foi concedida e o oficial de justiça foi autorizado a procurar o veículo.",tone:"hot"},
-    {date:"2025-12-09",label:"Oficial foi ao endereço e não localizou o carro",desc:"O oficial esteve no endereço do mandado, não achou o veículo e devolveu o mandado com certidão negativa.",tone:""},
+    {date:"2025-11-18",label:"Mandado de busca e apreensão expedido",desc:"O juiz autorizou a busca e apreensão e o oficial de justiça pode sair para procurar o veículo.",tone:"hot"},
+    {date:"2025-12-09",label:"Oficial procurando o veículo — não encontrou o carro",desc:"O oficial esteve no endereço do mandado e não achou o veículo.",tone:""},
     {date:"2026-02-27",label:"Banco desistiu daquele processo",desc:"Após o acordo, o banco pediu a desistência da busca e apreensão.",tone:"good"},
     {date:"2026-03-12",label:"Juiz extinguiu o processo",desc:"A busca e apreensão foi finalizada: não há processo ativo no tribunal.",tone:"good"}
   ];
   var timeline=[
     {date:"03/11/2025",title:"Processo aberto pelo banco",desc:"Distribuição da busca e apreensão em alienação fiduciária."},
     {date:"05/11/2025",title:"Processo concluso para o juiz decidir",desc:"Os autos foram para o juiz analisar o pedido do banco."},
-    {date:"18/11/2025",title:"Liminar concedida e mandado expedido",desc:"O juiz autorizou a procura e a apreensão do veículo."},
+    {date:"18/11/2025",title:"Mandado de busca e apreensão expedido",desc:"O juiz autorizou a procura e a apreensão do veículo."},
     {date:"21/11/2025",title:"Bloqueio Renajud pedido ao Detran",desc:"O juiz mandou bloquear o carro no Detran: sem transferência enquanto durar o bloqueio."},
     {date:"02/12/2025",title:"Mandado entregue ao oficial de justiça",desc:"O oficial recebeu o mandado para cumprir no endereço indicado."},
-    {date:"09/12/2025",title:"Oficial não localizou o veículo",desc:"Certidão negativa: o carro não estava no endereço do mandado."},
-    {date:"15/01/2026",title:"Banco intimado a indicar novo endereço",desc:"Sem localizar o carro, o juiz deu prazo para o banco indicar onde procurar."},
+    {date:"09/12/2025",title:"Oficial não encontrou o veículo",desc:"O carro não estava no endereço do mandado."},
+    {date:"15/01/2026",title:"Juiz pediu novo endereço ao banco",desc:"Sem encontrar o carro, o juiz deu prazo para o banco indicar onde procurar."},
     {date:"27/02/2026",title:"Banco desistiu do processo",desc:"Pedido de desistência após o acordo com o titular."},
     {date:"12/03/2026",title:"Juiz extinguiu o processo",desc:"Busca e apreensão finalizada, sem processo ativo no tribunal."},
     {date:"26/03/2026",title:"Bloqueio Renajud retirado",desc:"O banco retirou o bloqueio: carro sem restrição no Detran."}
@@ -18164,7 +18164,7 @@ function seedDemoVehicle(){
     {id:"demo-admin-msg",type:"admin_message",date:"17/12/2026",title:"Mensagem de exemplo da equipe",desc:"É assim que a mensagem enviada pelo painel ADM aparece para o cliente, em destaque no Painel dele (demonstração). Depois de ler, ele toca no ✕ no canto para tirar da tela."},
     {date:"26/03/2026",title:"Renajud retirado pelo banco",desc:"Bloqueio retirado: carro sem restrição no Detran (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
     {date:"12/03/2026",title:"Busca e apreensão finalizada",desc:"O juiz extinguiu o processo: não há processo ativo no tribunal (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
-    {date:"09/12/2025",title:"Oficial não localizou o carro",desc:"O oficial foi ao endereço do mandado e não achou o veículo (demonstração).",plate:"ABC-1D23",kind:"mov",tone:""}
+    {date:"09/12/2025",title:"Oficial não encontrou o carro",desc:"O oficial procurou no endereço do mandado e não achou o veículo (demonstração).",plate:"ABC-1D23",kind:"mov",tone:""}
   ];
 }
 /* perfil fictício da demonstração: WhatsApp já confirmado, para a
