@@ -2935,17 +2935,34 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .calc-card .calc-money input{padding-left:52px}
 .calc-btn{padding:19px 18px;font-size:18.5px;border-radius:18px;margin-top:3px}
 .calc-foot{margin:14px 4px 2px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
-.calc-result{margin-top:18px;border-radius:26px;padding:24px 20px 20px;box-shadow:var(--shadow)}
-.calc-result h2{margin:0 0 6px;font-size:22px;font-weight:900;color:var(--brand-ink)}
-.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
-.calc-row span{color:var(--muted);font-size:15px;line-height:1.4}
-.calc-row b{font-size:17px;text-align:right;white-space:nowrap}
-.calc-row.calc-total b{font-size:27px;color:var(--ok)}
-.calc-row.calc-save b{color:var(--ok)}
-.calc-note{background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:13px 15px;margin-top:15px;font-size:14.5px;line-height:1.55;font-weight:600}
-.calc-disclaimer{margin:15px 2px 0;color:var(--muted);font-size:13.5px;line-height:1.55;text-align:center}
-.calc-facilita{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
-.calc-facilita p{margin:0 0 13px;font-size:16px;font-weight:800;line-height:1.45}
+/* Resultado da calculadora (print complementar): topo verde com a
+   economia em destaque, linhas de saldo/desconto, caixa azul-clara
+   com o valor de quitação e CTA amarelo da Facilita */
+.calc-result{margin-top:22px;background:var(--card);border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.calc-result-top{background:linear-gradient(165deg,#0a7a4b 0%,#067647 55%,#05603a 100%);color:#fff;text-align:center;padding:26px 20px 24px}
+.calc-result-seal{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:900;letter-spacing:.07em;margin-bottom:16px}
+.calc-result-lead{margin:0;font-size:17px;font-weight:700;color:#d3f8df;line-height:1.4}
+.calc-result-value{margin:4px 0 2px;font-size:clamp(44px,13vw,62px);font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#fff;overflow-wrap:anywhere}
+.calc-result-value .calc-result-currency{font-size:.52em;font-weight:900;letter-spacing:-.01em;margin-right:.14em}
+.calc-result-tail{margin:0;font-size:16px;font-weight:600;color:#d3f8df;line-height:1.4}
+.calc-result-body{padding:8px 18px 22px}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.calc-row span{color:var(--muted);font-size:15px;font-weight:600;line-height:1.4}
+.calc-row b{font-size:16px;font-weight:900;color:var(--brand-ink);text-align:right;white-space:nowrap}
+.calc-row .calc-discount{color:var(--ok)}
+.calc-quit{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--blue-bg);border:2px solid var(--brand-ink);border-radius:18px;padding:15px 14px;margin-top:18px}
+.calc-quit-label{font-size:15.5px;font-weight:900;color:var(--brand-ink);line-height:1.3}
+.calc-quit-label small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.calc-quit-value{font-size:clamp(22px,6vw,34px);font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);white-space:nowrap;margin-left:auto}
+.calc-note{background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:14px 16px;margin-top:18px;font-size:15px;line-height:1.55;font-weight:600}
+.calc-disclaimer{margin:16px 4px 0;color:var(--muted);font-size:13.5px;line-height:1.55;text-align:center}
+.calc-facilita{margin-top:22px;text-align:center}
+.calc-facilita h2{margin:0 0 6px;font-size:20px;font-weight:900;line-height:1.3;color:var(--brand-ink)}
+.calc-facilita .calc-facilita-group{margin:0;font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.calc-facilita .calc-facilita-group a{color:var(--brand3);font-weight:800;text-decoration:none}
+html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
+.calc-facilita .calc-facilita-line{margin:5px 0 16px;font-size:15px;font-weight:600;color:var(--muted);line-height:1.5}
+.calc-facilita-btn{padding:19px 10px;font-size:17px;border-radius:18px}
 .calc-redo{display:block;margin:16px auto 0}
 /* Card de negociação da Facilita no fim do Painel: selo, título,
    destaque e texto de apoio próprios, botão verde; o card inteiro é
@@ -6208,7 +6225,7 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2049";
+const APP_VERSION = "2026-12-21-2055";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9835,6 +9852,7 @@ function calcParseValor(txt){
   var t=String(txt||"").replace(/[R$\s]/g,"");
   if(!t)return NaN;
   if(t.indexOf(",")>=0)t=t.replace(/\./g,"").replace(",",".");
+  else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,""); /* "2.000" = milhar, sem centavos */
   if(!/^\d+(\.\d{1,2})?$/.test(t))return NaN;
   return Number(t);
 }
@@ -9842,6 +9860,12 @@ function calcParseParcelas(txt){
   var t=String(txt||"").trim();
   if(!/^\d+$/.test(t))return NaN;
   return Number(t);
+}
+/* Valor grande do topo verde do resultado, como no print:
+   "R$" menor e o número sem os centavos quando são zero */
+function calcValorDestaque(v){
+  var txt=fmtMoney(v).replace(/,00$/,"").replace(/^R\$\s*/,"");
+  return '<span class="calc-result-currency">R$</span>'+esc(txt);
 }
 function calcErro(campo,msg){
   var input=document.getElementById("calc-"+campo);
@@ -9885,25 +9909,41 @@ function calcErro(campo,msg){
       return;
     }
     var saldo=parcela*faltam;
-    var html='<div class="card calc-result"><h2>Resultado da estimativa</h2>'+
-      '<div class="calc-row"><span>Saldo devedor estimado</span><b>'+esc(fmtMoney(saldo))+'</b></div>';
-    if(banco.regua&&atraso>=12){
-      var quitacao=saldo*(1-banco.regua/100);
-      var economia=saldo-quitacao;
-      html+='<div class="calc-row"><span>Desconto estimado (régua do banco)</span><b>'+banco.regua+'% (− '+esc(fmtMoney(economia))+')</b></div>'+
-        '<div class="calc-row calc-total"><span>Você pagaria cerca de</span><b>'+esc(fmtMoney(quitacao))+'</b></div>'+
-        '<div class="calc-row calc-save"><span>Economia estimada</span><b>'+esc(fmtMoney(economia))+'</b></div>';
+    /* desconto só com régua conhecida e 12+ parcelas em atraso;
+       sem desconto aplicável, o topo verde destaca o saldo, sem
+       prometer economia nem valor de quitação */
+    var aplicavel=!!(banco.regua&&atraso>=12);
+    var quitacao=aplicavel?saldo*(1-banco.regua/100):null;
+    var economia=aplicavel?saldo-quitacao:null;
+    var html='<div class="calc-result">'+
+      '<div class="calc-result-top">'+
+      '<span class="calc-result-seal">🎉 RESULTADO DA SIMULAÇÃO</span>'+
+      (aplicavel
+        ?'<p class="calc-result-lead">Você pode economizar até</p>'+
+         '<p class="calc-result-value">'+calcValorDestaque(economia)+'</p>'+
+         '<p class="calc-result-tail">na quitação do seu carro</p>'
+        :'<p class="calc-result-lead">Seu saldo devedor estimado é de</p>'+
+         '<p class="calc-result-value">'+calcValorDestaque(saldo)+'</p>'+
+         '<p class="calc-result-tail">somando as parcelas que faltam</p>')+
+      '</div><div class="calc-result-body">'+
+      '<div class="calc-row"><span>🧾 Saldo devedor estimado</span><b>'+esc(fmtMoney(saldo))+'</b></div>';
+    if(aplicavel){
+      html+='<div class="calc-row"><span>💰 Desconto estimado</span><b class="calc-discount">até '+banco.regua+'%</b></div>'+
+        '<div class="calc-quit"><span class="calc-quit-label">✅ Você quitaria<small>a partir de</small></span>'+
+        '<span class="calc-quit-value">'+esc(fmtMoney(quitacao))+'</span></div>';
     }else if(banco.regua){
-      html+='<div class="calc-note">O desconto na quitação costuma aparecer a partir de <b>12 parcelas em atraso</b>. '+
+      html+='<div class="calc-note">O desconto de até <b>'+banco.regua+'%</b> costuma aparecer a partir de <b>12 parcelas em atraso</b>. '+
         'Com '+atraso+(atraso===1?" parcela":" parcelas")+' em atraso, ele ainda não costuma valer — '+
         'por isso não aplicamos desconto nesta estimativa.</div>';
     }else{
-      html+='<div class="calc-note">Este banco não tem régua conhecida — a Facilita analisa o seu caso.</div>';
+      html+='<div class="calc-note">Sem régua conhecida para este banco — a Facilita analisa o seu caso.</div>';
     }
-    html+='<p class="calc-disclaimer">Valores estimados. A quitação final é conforme análise e aprovação do banco.</p>'+
-      '<div class="calc-facilita"><p>Quer que a Facilita negocie por você?</p>'+
-      '<button class="btn btn-brand" data-negotiate type="button">Falar com a Facilita</button></div>'+
-      '<button class="btn btn-ghost calc-redo" id="calc-redo" type="button">↩️ Refazer o cálculo</button></div>';
+    html+='<p class="calc-disclaimer">Valores estimados. A proposta final depende da análise e aprovação do banco.</p>'+
+      '<div class="calc-facilita"><h2>🤝 Quer que a Facilita negocie por você?</h2>'+
+      '<p class="calc-facilita-group">Facilita, uma empresa do <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a></p>'+
+      '<p class="calc-facilita-line">A gente negocia com o banco por você, sem compromisso.</p>'+
+      '<button class="btn btn-accent btn-block calc-facilita-btn" data-negotiate type="button">💬 Quero negociar minha quitação</button></div>'+
+      '<button class="btn btn-ghost calc-redo" id="calc-redo" type="button">↩️ Refazer o cálculo</button></div></div>';
     result.innerHTML=html;
     result.scrollIntoView({behavior:"smooth",block:"nearest"});
     var redo=document.getElementById("calc-redo");
