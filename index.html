@@ -5933,7 +5933,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1840";
+const APP_VERSION = "2026-12-21-1852";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10679,6 +10679,33 @@ function renajudIncludedLabel(v){
   }
   return raw?closureDateLabel(raw):"";
 }
+/* Detalhe da restrição Renajud, como o dashboard manda em
+   renajudDetail (processo formatado e vara/órgão, ex.: "Restrição
+   do processo 0807199-22.2025.8.19.0014 · Campos dos Goytacazes —
+   4ª Vara Cível"). Só o detalhe: nunca data nem frequência de
+   verificação ao cliente. Sem renajudDetail, nada muda. */
+function renajudDetailLabel(v){
+  var raw=v&&(v.renajudDetail!==undefined&&v.renajudDetail!==null&&v.renajudDetail!==""
+    ?v.renajudDetail:v.renajud_detail);
+  if((raw===undefined||raw===null||raw==="")&&v&&Array.isArray(v.processes)){
+    for(var i=0;i<v.processes.length&&(raw===undefined||raw===null||raw==="");i++){
+      var pr=v.processes[i];
+      if(pr)raw=(pr.renajudDetail!==undefined&&pr.renajudDetail!==null&&pr.renajudDetail!==""
+        ?pr.renajudDetail:pr.renajud_detail);
+    }
+  }
+  if(typeof raw==="string")return raw.trim();
+  if(raw&&typeof raw==="object"){
+    var text=raw.text||raw.label||raw.detalhe||raw.description||raw.descricao||"";
+    if(String(text).trim())return String(text).trim();
+    var processo=String(raw.processo||raw.process||raw.cnj||raw.numeroProcesso||raw.numero_processo||raw.numero||"").trim();
+    var orgao=String(raw.vara||raw.orgao||raw["órgão"]||raw.comarca||raw.court||"").trim();
+    if(processo&&orgao)return "Restrição do processo "+processo+" · "+orgao;
+    if(processo)return "Restrição do processo "+processo;
+    return orgao;
+  }
+  return "";
+}
 function renajudBlockHTML(v){
   var includedAt=renajudIncludedLabel(v);
   var removedAt=renajudRemovedLabel(v);
@@ -10705,9 +10732,11 @@ function renajudBlockHTML(v){
     key="checking";label="⚪ Renajud em verificação";
     explain="Estamos verificando no Detran se há bloqueio judicial para este carro.";
   }
+  var detail=renajudDetailLabel(v);
   return '<div class="urgency-box '+key+'"><span class="thermo-title" style="display:block;margin-bottom:10px">Renajud</span>'+
     '<span class="urgency-tag '+key+'">'+label+"</span>"+
-    '<p class="urgency-explain" style="margin-top:12px">'+explain+"</p></div>";
+    '<p class="urgency-explain" style="margin-top:12px">'+explain+"</p>"+
+    (detail?'<p class="urgency-explain" style="margin-top:8px">'+esc(detail)+"</p>":"")+"</div>";
 }
 /* Emoji pequeno do tipo do veículo no card (vehicleType do back):
    🏍️ moto · 🚚 caminhão · 🚗 carro (padrão, inclusive demonstração) */
