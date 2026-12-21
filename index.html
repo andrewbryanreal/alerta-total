@@ -3041,7 +3041,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-send-result .ct-send-actions{display:grid;gap:10px;margin-top:12px}
 .ct-send-result .ct-send-actions .btn{text-decoration:none}
 .ct-send-link{width:100%;margin-top:12px}
-/* criação na mesma tela rolável: cartões de modo + seções */
+/* link já gerado: o botão de gerar some; editar um dado traz ele de
+   volta com este aviso (gerar de novo invalida o link anterior) */
+.ct-regen-warn{background:var(--warn-bg);border:1.5px solid #f2d5a7;color:var(--warn-ink);border-radius:14px;padding:13px 15px;font-weight:800;font-size:15px;line-height:1.55;margin:16px 0 0}
+/* criação na página própria (#/contratos/novo): cartões de modo + seções */
 .ct-mode{margin-top:22px}
 .ct-mode>h3{margin:0 0 14px;font-size:20px;line-height:1.3}
 .ct-mode-cards{display:grid;gap:14px}
@@ -4823,8 +4826,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
            Cupons, Operação e Estrutura (só o usuário supremo). Trocar de aba só mostra/esconde o painel;
            os dados já carregados continuam os mesmos. -->
       <!-- CONTRATOS: assinatura eletrônica do contrato do cliente
-           (planos pagos, ilimitado), tudo na mesma tela rolável em
-           #/contratos: anexa o PDF, escolhe o modo nos cartões
+           (planos pagos, ilimitado). #/contratos mostra só a lista e o
+           botão "Anexar meu contrato"; a criação tem página própria
+           (#/contratos/novo): anexa o PDF, escolhe o modo nos cartões
            ("Assinar eu mesmo" ou "Enviar para meu cliente assinar") e
            preenche as seções que abrem embaixo. No envio, a validade
            aparece uma vez só, na seção final, perto do botão. -->
@@ -4846,49 +4850,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
 
           <div id="ct-main" hidden>
-            <div class="card ct-attach">
-              <h2>Anexar seu contrato</h2>
-              <p>Escolha o PDF do seu contrato (até 10 MB). Depois você escolhe: assinar você mesmo ou enviar para o seu cliente assinar pelo link.</p>
-              <input id="ct-file" type="file" accept="application/pdf,.pdf" hidden>
-              <button class="btn btn-accent btn-block" id="ct-btn-attach" type="button" style="padding:18px;font-size:17.5px">📎 Anexar meu contrato</button>
-              <div id="ct-attach-form" hidden>
-                <div class="ct-file-name" style="margin-top:16px"><span aria-hidden="true">📄</span><span id="ct-file-label"></span></div>
-                <div class="field" style="margin-bottom:0">
-                  <label class="f" for="ct-title">Título do contrato</label>
-                  <input id="ct-title" placeholder="Ex.: Contrato de compra e venda" autocomplete="off">
-                  <p class="ct-field-error" id="ct-title-error" role="alert" hidden></p>
-                </div>
-
-                <div class="ct-mode">
-                  <h3>O que você quer fazer com este contrato?</h3>
-                  <div class="ct-mode-cards">
-                    <button class="ct-mode-card" id="ct-mode-self" type="button" aria-pressed="false">
-                      <span class="ct-mode-ic" aria-hidden="true">✍️</span>
-                      <b>Assinar eu mesmo</b>
-                      <span class="ct-mode-desc">Você lê o contrato, desenha a sua assinatura e confirma com código.</span>
-                    </button>
-                    <button class="ct-mode-card" id="ct-mode-send" type="button" aria-pressed="false">
-                      <span class="ct-mode-ic" aria-hidden="true">📤</span>
-                      <b>Enviar para meu cliente assinar</b>
-                      <span class="ct-mode-desc">Você informa quem vai receber, escolhe a sua assinatura e o cliente assina pelo link, sem entrar no sistema.</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="ct-mode-panel" id="ct-self-panel" hidden>
-                  <p>Você é quem assina: lê o contrato inteiro na próxima tela, assina com o dedo e confirma com o código.</p>
-                  <button class="btn btn-brand btn-block" id="ct-btn-create" type="button" style="padding:18px;font-size:17px">Continuar e assinar eu mesmo</button>
-                </div>
-
-                <div class="ct-mode-panel" id="ct-send-panel" hidden>
-                  <div id="ct-new-send-form"></div>
-                  <div class="ct-send-result" id="ct-new-send-result" aria-live="polite"></div>
-                  <button class="btn btn-brand btn-block" id="ct-btn-send-create" type="button" style="margin-top:20px;padding:18px;font-size:17px">Gerar link de assinatura</button>
-                  <p class="hint" style="text-align:center;margin-top:10px">Nada é enviado sozinho: você gera o link e depois escolhe como mandar para o cliente.</p>
-                </div>
-              </div>
-              <p class="hint error" id="ct-attach-error" role="alert" hidden></p>
-            </div>
+            <button class="btn btn-accent btn-block" id="ct-btn-new" type="button" style="padding:18px;font-size:17.5px;margin-bottom:22px">📎 Anexar meu contrato</button>
 
             <div class="sec-title"><h2>Meus contratos</h2></div>
             <div class="card ct-filters" aria-label="Buscar e filtrar contratos">
@@ -4926,6 +4888,58 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               </div>
             </div>
             <div id="ct-list" aria-live="polite"><div class="card ct-empty">Carregando seus contratos…</div></div>
+          </div>
+        </div>
+
+        <!-- página de criação (#/contratos/novo): o fluxo inteiro de
+             anexar, separado da lista -->
+        <div id="ct-view-novo" hidden>
+          <button class="sub-back" id="ct-novo-back" type="button">← Voltar aos contratos</button>
+          <div id="ct-novo-main" hidden>
+            <div class="card ct-attach">
+              <h2>Anexar seu contrato</h2>
+              <p>Escolha o PDF do seu contrato (até 10 MB). Depois você escolhe: assinar você mesmo ou enviar para o seu cliente assinar pelo link.</p>
+              <input id="ct-file" type="file" accept="application/pdf,.pdf" hidden>
+              <button class="btn btn-accent btn-block" id="ct-btn-attach" type="button" style="padding:18px;font-size:17.5px">📎 Anexar meu contrato</button>
+              <div id="ct-attach-form" hidden>
+                <div class="ct-file-name" style="margin-top:16px"><span aria-hidden="true">📄</span><span id="ct-file-label"></span></div>
+                <div class="field" style="margin-bottom:0">
+                  <label class="f" for="ct-title">Título do contrato</label>
+                  <input id="ct-title" placeholder="Ex.: Contrato de compra e venda" autocomplete="off">
+                  <p class="ct-field-error" id="ct-title-error" role="alert" hidden></p>
+                </div>
+
+                <div class="ct-mode">
+                  <h3>O que você quer fazer com este contrato?</h3>
+                  <div class="ct-mode-cards">
+                    <button class="ct-mode-card" id="ct-mode-self" type="button" aria-pressed="false">
+                      <span class="ct-mode-ic" aria-hidden="true">✍️</span>
+                      <b>Assinar eu mesmo</b>
+                      <span class="ct-mode-desc">Você lê o contrato, desenha a sua assinatura e confirma com código.</span>
+                    </button>
+                    <button class="ct-mode-card" id="ct-mode-send" type="button" aria-pressed="false">
+                      <span class="ct-mode-ic" aria-hidden="true">📤</span>
+                      <b>Enviar para meu cliente assinar</b>
+                      <span class="ct-mode-desc">Você informa quem vai receber, escolhe a sua assinatura e o cliente assina pelo link, sem entrar no sistema.</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ct-mode-panel" id="ct-self-panel" hidden>
+                  <p>Você é quem assina: lê o contrato inteiro na próxima tela, assina com o dedo e confirma com o código.</p>
+                  <button class="btn btn-brand btn-block" id="ct-btn-create" type="button" style="padding:18px;font-size:17px">Continuar e assinar eu mesmo</button>
+                </div>
+
+                <div class="ct-mode-panel" id="ct-send-panel" hidden>
+                  <div id="ct-new-send-form"></div>
+                  <div class="ct-send-result" id="ct-new-send-result" aria-live="polite"></div>
+                  <p class="ct-regen-warn" id="ct-new-regen-warn" role="alert" hidden>Você alterou os dados. Gerar um novo link invalida o link anterior.</p>
+                  <button class="btn btn-brand btn-block" id="ct-btn-send-create" type="button" style="margin-top:20px;padding:18px;font-size:17px">Gerar link de assinatura</button>
+                  <p class="hint" id="ct-btn-send-create-hint" style="text-align:center;margin-top:10px">Nada é enviado sozinho: você gera o link e depois escolhe como mandar para o cliente.</p>
+                </div>
+              </div>
+              <p class="hint error" id="ct-attach-error" role="alert" hidden></p>
+            </div>
           </div>
         </div>
 
@@ -5711,6 +5725,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         var hs=["vigilancia","alerta","trocar-carro","cancelar-plano","relatorio","radar","capivara","reembolso","whatsapp"].indexOf(sub2)>=0?sub2:"menu";
         document.querySelectorAll("[data-help-view]").forEach(function(s){s.hidden=s.dataset.helpView!==hs});
       }
+      if(tab==="contratos"&&sub2==="novo"){
+        document.getElementById("ct-view-list").hidden=true;
+        document.getElementById("ct-view-novo").hidden=false;
+      }
     }
     if(view==="login"&&route==="cadastro"){
       document.getElementById("form-login").hidden=true;
@@ -5733,7 +5751,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1322";
+const APP_VERSION = "2026-12-21-1340";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5968,6 +5986,7 @@ var selectedVehiclePlate=null; /* placa do detalhe aberto (#/veiculo/PLACA), sem
 var selectedCapivaraId=null; /* relatório aberto (#/capivara/relatorio/ID) */
 var configSection=null; /* subtela de Sua conta (#/configuracoes/plano etc.); null = menu */
 var helpSection=null; /* subtela da Ajuda (#/ajuda/whatsapp etc.); null = lista */
+var contratosSection=null; /* criação de contrato (#/contratos/novo); null = lista */
 var CONFIG_SECTIONS={plano:1,imagem:1,senha:1,whatsapp:1};
 var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,reembolso:1,whatsapp:1};
 /* Placa para comparar/buscar: maiúsculas, só letras e números.
@@ -5993,9 +6012,11 @@ function routeFromHash(){
   if(r==="alertas"){
     return (parts[1]||"").toLowerCase()==="avisos"?"alertas/avisos":"alertas";
   }
-  /* contratos: tudo em #/contratos, na mesma tela rolável (cartões
-     de modo + seções); qualquer sub-rota antiga cai na mesma tela */
-  if(r==="contratos")return "contratos";
+  /* contratos: #/contratos é só a lista; a criação (anexar o PDF,
+     cartões de modo + seções) tem página própria, #/contratos/novo.
+     Qualquer outra sub-rota cai na lista */
+  if(r==="contratos")
+    return (parts[1]||"").toLowerCase()==="novo"?"contratos/novo":"contratos";
   /* subtelas de Sua conta e da Ajuda: #/configuracoes/plano, #/ajuda/whatsapp... */
   if(r==="configuracoes"){
     var cs=(parts[1]||"").toLowerCase();
@@ -6047,6 +6068,7 @@ function tabRoute(tab){
   if(tab==="capivara"&&selectedCapivaraId)return "capivara/relatorio/"+selectedCapivaraId;
   if(tab==="configuracoes"&&configSection)return "configuracoes/"+configSection;
   if(tab==="ajuda"&&helpSection)return "ajuda/"+helpSection;
+  if(tab==="contratos"&&contratosSection==="novo")return "contratos/novo";
   return TAB_ROUTE[tab]||"painel";
 }
 function currentRoute(){
@@ -6116,7 +6138,7 @@ function syncHash(replace){
 function dispatchScreen(){
   syncSupportWidget();
   try{
-    document.dispatchEvent(new CustomEvent("alerta:screen",{detail:{view:currentView,tab:currentTab,configSection:configSection,helpSection:helpSection}}));
+    document.dispatchEvent(new CustomEvent("alerta:screen",{detail:{view:currentView,tab:currentTab,configSection:configSection,helpSection:helpSection,contratosSection:contratosSection}}));
   }catch(e){}
 }
 function requireLogin(route,silent){
@@ -7086,6 +7108,7 @@ function showTab(tab,opts){
   if(!document.getElementById("tab-"+tab))tab="painel";
   if(tab==="configuracoes")configSection=CONFIG_SECTIONS[opts.configSection]?opts.configSection:null;
   if(tab==="ajuda")helpSection=HELP_SECTIONS[opts.helpSection]?opts.helpSection:null;
+  if(tab==="contratos")contratosSection=opts.contratosSection==="novo"?"novo":null;
   if(tab==="adm"&&BACKEND_READY&&profileLoaded&&!profileIsStaff(state.profile)){
     toast("Área ADM só para a equipe (admin e moderador).");
     tab="painel";
@@ -7155,6 +7178,7 @@ function applyRoute(route,opts){
       var sub=route.split("/")[1]||null;
       if(def.tab==="configuracoes")tabOpts.configSection=def.configSection||(CONFIG_SECTIONS[sub]?sub:null);
       if(def.tab==="ajuda")tabOpts.helpSection=HELP_SECTIONS[sub]?sub:null;
+      if(def.tab==="contratos")tabOpts.contratosSection=sub==="novo"?"novo":null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
       var routeTab=route==="alertas/avisos"?"avisos":def.tab;
@@ -17679,7 +17703,11 @@ function ctChip(status,contract){
 }
 function ctShowView(which){
   if(which!=="sign")ctPdfDestroy();
+  /* a criação é página própria (#/contratos/novo); lista, assinatura
+     e sucesso moram em #/contratos */
+  contratosSection=which==="novo"?"novo":null;
   ctEl("ct-view-list").hidden=which!=="list";
+  ctEl("ct-view-novo").hidden=which!=="novo";
   ctEl("ct-view-sign").hidden=which!=="sign";
   ctEl("ct-view-success").hidden=which!=="success";
   window.scrollTo({top:0,behavior:"smooth"});
@@ -17707,9 +17735,17 @@ function ctDemoContracts(){
 }
 function onContratosTab(){
   ctEl("ct-demo-chip").hidden=BACKEND_READY;
-  ctShowView("list");
+  ctShowView(contratosSection==="novo"?"novo":"list");
   loadContracts();
 }
+/* lista só com o botão: tocar abre a página de criação; voltar (ou
+   concluir o envio) retorna para a lista */
+ctEl("ct-btn-new").addEventListener("click",function(){
+  showTab("contratos",{contratosSection:"novo"});
+});
+ctEl("ct-novo-back").addEventListener("click",function(){
+  showTab("contratos");
+});
 function loadContracts(){
   if(!BACKEND_READY){
     ctState.hasPlan=true;
@@ -17725,6 +17761,7 @@ function loadContracts(){
   },function(err){
     ctEl("ct-locked").hidden=true;
     ctEl("ct-main").hidden=false;
+    ctEl("ct-novo-main").hidden=false;
     ctEl("ct-list").innerHTML='<div class="card ct-empty">'+esc(err.message)+
       '<br><button class="btn btn-ghost btn-sm" id="ct-btn-retry" type="button" style="margin-top:14px">Tentar de novo</button></div>';
     var r=ctEl("ct-btn-retry");
@@ -17904,7 +17941,13 @@ function renderContracts(){
   var locked=ctState.hasPlan===false;
   ctEl("ct-locked").hidden=!locked;
   ctEl("ct-main").hidden=locked;
-  if(locked)return;
+  ctEl("ct-novo-main").hidden=locked;
+  if(locked){
+    /* sem plano pago, a página de criação não abre: volta para a
+       lista, onde o cartão com cadeado explica */
+    if(contratosSection==="novo"){ctShowView("list");syncHash(true)}
+    return;
+  }
   var list=ctState.contracts||[];
   var filtered=ctFilterContracts(list,ctState.filters);
   ctEl("ct-list").innerHTML=!list.length
@@ -17951,6 +17994,7 @@ ctEl("ct-file").addEventListener("change",function(){
   /* ninguém cai direto na assinatura: primeiro escolhe o modo */
   ctSetMode(null);
   ctEl("ct-new-send-result").innerHTML="";
+  if(ctNewRegen)ctNewRegen.reset();
   ctEl("ct-mode-self").scrollIntoView({behavior:"smooth",block:"center"});
 });
 /* escolha do modo logo ao anexar: assinar eu mesmo x enviar ao cliente */
@@ -17979,7 +18023,7 @@ ctEl("ct-btn-create").addEventListener("click",function(){
     ctDemoContracts().unshift(demo);
     if(ctState.demoFileUrl)URL.revokeObjectURL(ctState.demoFileUrl);
     ctState.demoFileUrl=URL.createObjectURL(f);
-    ctState.file=null;ctEl("ct-file").value="";ctEl("ct-attach-form").hidden=true;ctSetMode(null);
+    ctResetNovoForm();
     done();
     openSignContract(demo.id);
     return;
@@ -17990,7 +18034,7 @@ ctEl("ct-btn-create").addEventListener("click",function(){
     var b64=String(reader.result||"").split(",")[1]||"";
     invokeFn("contracts",{action:"create",title:title,pdf_base64:b64,mode:"self",validity_days:(ctNewSendForm&&ctNewSendForm.getValidity?ctNewSendForm.getValidity():7)}).then(function(data){
       done();
-      ctState.file=null;ctEl("ct-file").value="";ctEl("ct-attach-form").hidden=true;ctSetMode(null);
+      ctResetNovoForm();
       var id=data&&data.contract&&data.contract.id;
       if(id)openSignContract(id);
       else{toast("Contrato anexado! Toque em Assinar para continuar.");loadContracts()}
@@ -18397,6 +18441,14 @@ function ctWireSendForm(prefix,pre){
   });
   return {
     getValidity:function(){return Number(els.validity.value)||7},
+    /* envio concluído: limpa quem ia assinar e a validade para o
+       próximo contrato não nascer com o cliente anterior (os dados
+       de quem envia e a assinatura ficam, para não redigitar) */
+    resetRecipient:function(){
+      els.name.value="";els.cpf.value="";els.whats.value="";els.email.value="";
+      els.validity.value="7";
+      ["name","cpf","whats","email","recipient"].forEach(function(k){setErr(k,"")});
+    },
     prefillSenderName:function(){
       var nome=String((state.profile&&state.profile.full_name)||
         (state.userName!=="Cliente"?state.userName:"")||"").trim();
@@ -18523,9 +18575,9 @@ function ctDispatchLink(contractId,signUrl,channel){
     sign_url:signUrl,channel:channel});
 }
 /* telinha "Enviar para o cliente": 4 opções, o dono escolhe — copiar
-   (principal), meu WhatsApp, e-mail (grátis) ou WhatsApp oficial
-   (custo no botão). Cada toque mostra a confirmação. */
-function ctShowDispatch(container,contractId,signUrl,data){
+   (principal), meu WhatsApp, e-mail (grátis) ou WhatsApp oficial.
+   Cada toque mostra a confirmação. */
+function ctShowDispatch(container,contractId,signUrl,data,onDone){
   var d=data.validity_days||7;
   var validityPhrase="vale por "+d+(d===1?" dia":" dias");
   container.innerHTML=
@@ -18537,11 +18589,21 @@ function ctShowDispatch(container,contractId,signUrl,data){
     '<button class="btn btn-accent ct-dispatch-main" data-ct-dispatch="copiar" type="button"><span>📋 Copiar link</span><span class="ct-dispatch-cost">Grátis</span></button>'+
     '<button class="btn btn-pix" data-ct-dispatch="meu_whatsapp" type="button"><span>💬 Enviar pelo meu WhatsApp</span><span class="ct-dispatch-cost">Grátis</span></button>'+
     '<button class="btn btn-brand" data-ct-dispatch="email" type="button"><span>✉️ Enviar por e-mail</span><span class="ct-dispatch-cost">Grátis</span></button>'+
-    '<button class="btn btn-ghost" data-ct-dispatch="whatsapp_oficial" type="button"><span>🛡️ Enviar pelo WhatsApp oficial do Alerta Total</span><span class="ct-dispatch-cost">≈ R$ 0,035 por envio</span></button>'+
+    '<button class="btn btn-ghost" data-ct-dispatch="whatsapp_oficial" type="button"><span>🛡️ Enviar pelo WhatsApp oficial do Alerta Total</span></button>'+
     "</div>"+
     '<div class="ct-dispatch-status" aria-live="polite"></div></div>';
   var status=container.querySelector(".ct-dispatch-status");
   function showStatus(html){status.innerHTML=html}
+  /* envio concluído na página de criação: mostra a confirmação e
+     volta para a lista de contratos (no reenvio da lista, sem
+     onDone, a telinha fica aberta como sempre) */
+  var dispatchDone=false;
+  function conclude(msg,delay){
+    if(!onDone||dispatchDone)return;
+    dispatchDone=true;
+    container.querySelectorAll("[data-ct-dispatch]").forEach(function(b){b.disabled=true});
+    setTimeout(function(){onDone(msg)},delay==null?1200:delay);
+  }
   container.querySelectorAll("[data-ct-dispatch]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var channel=btn.getAttribute("data-ct-dispatch");
@@ -18549,7 +18611,10 @@ function ctShowDispatch(container,contractId,signUrl,data){
         ctCopyText(signUrl).then(function(ok){
           showStatus(ok?'<span class="ok">Link copiado ✓ Cole onde quiser e envie para o cliente.</span>'
             :'<span class="err">Não consegui copiar sozinho. Toque no link acima, segure e copie.</span>');
-          if(ok)ctDispatchLink(contractId,signUrl,"copiar").catch(function(){});
+          if(ok){
+            ctDispatchLink(contractId,signUrl,"copiar").catch(function(){});
+            conclude("Link copiado ✓ O contrato está na sua lista, pendente de assinatura do seu cliente.");
+          }
         });
         return;
       }
@@ -18558,6 +18623,7 @@ function ctShowDispatch(container,contractId,signUrl,data){
         ctDispatchLink(contractId,signUrl,"meu_whatsapp").catch(function(){});
         window.open("https://wa.me/"+data.signer_whatsapp+"?text="+encodeURIComponent(texto),"_blank");
         showStatus('<span class="ok">Abrindo o seu WhatsApp ✓ É só apertar enviar por lá.</span>');
+        conclude("Contrato na sua lista ✓ Pendente de assinatura do seu cliente.",0);
         return;
       }
       btn.disabled=true;
@@ -18565,14 +18631,18 @@ function ctShowDispatch(container,contractId,signUrl,data){
       ctDispatchLink(contractId,signUrl,channel).then(function(res){
         btn.disabled=false;
         if(channel==="email"){
-          if(res&&res.email_sent===true)
+          if(res&&res.email_sent===true){
             showStatus('<span class="ok">E-mail enviado ✓ O link foi para '+esc(data.signer_email)+".</span>");
+            conclude("E-mail enviado ✓ O contrato está na sua lista, pendente de assinatura do seu cliente.");
+          }
           else
             showStatus('<span class="warn">Não consegui enviar o e-mail agora'+((res&&res.email_error)?" ("+esc(res.email_error)+")":"")+'. Copie o link ou envie pelo seu WhatsApp.</span>');
           return;
         }
-        if(res&&res.whatsapp_sent===true)
+        if(res&&res.whatsapp_sent===true){
           showStatus('<span class="ok">WhatsApp enviado ✓ O link saiu pelo número oficial do Alerta Total.</span>');
+          conclude("WhatsApp enviado ✓ O contrato está na sua lista, pendente de assinatura do seu cliente.");
+        }
         else
           showStatus('<span class="warn">O envio automático pelo WhatsApp oficial ainda não foi liberado'+((res&&res.whatsapp_error)?" ("+esc(res.whatsapp_error)+")":"")+'. Copie o link ou envie pelo seu WhatsApp — é grátis.</span>');
       },function(err){
@@ -18583,15 +18653,63 @@ function ctShowDispatch(container,contractId,signUrl,data){
   });
   container.scrollIntoView({behavior:"smooth",block:"start"});
 }
+/* link gerado: o botão "Gerar link de assinatura" some (as opções de
+   envio já estão na tela). Ele só volta se a pessoa editar algum dado
+   do formulário — aí com o aviso de que gerar de novo invalida o
+   link anterior. Vale na criação e no reenvio da lista. */
+function ctWireRegenerate(formEl,btn,hint,warn){
+  var generated=false;
+  function edited(){
+    if(!generated)return;
+    generated=false;
+    btn.hidden=false;
+    if(hint)hint.hidden=false;
+    if(warn)warn.hidden=false;
+  }
+  ["input","change","click","pointerdown"].forEach(function(ev){
+    formEl.addEventListener(ev,edited);
+  });
+  return {
+    linkGenerated:function(){
+      generated=true;
+      btn.hidden=true;
+      if(hint)hint.hidden=true;
+      if(warn)warn.hidden=true;
+    },
+    reset:function(){
+      generated=false;
+      btn.hidden=false;
+      if(hint)hint.hidden=false;
+      if(warn)warn.hidden=true;
+    }
+  };
+}
 /* criação no modo enviar: gera o link (create + send_link) e abre a
    telinha de envio — nada sai sozinho */
-var ctNewSendForm=null;
+var ctNewSendForm=null,ctNewRegen=null;
 (function(){
   var host=ctEl("ct-new-send-form");
   host.className="ct-send-form-scope";
   host.innerHTML=ctSendFormHtml("ct-new",{});
   ctNewSendForm=ctWireSendForm("ct-new",{});
+  ctNewRegen=ctWireRegenerate(host,ctEl("ct-btn-send-create"),
+    ctEl("ct-btn-send-create-hint"),ctEl("ct-new-regen-warn"));
 })();
+/* envio concluído: a página de criação volta ao começo, pronta para
+   o próximo contrato */
+function ctResetNovoForm(){
+  ctState.file=null;
+  ctState.createdSendId=null;
+  ctEl("ct-file").value="";
+  ctEl("ct-file-label").textContent="";
+  ctEl("ct-title").value="";
+  ctEl("ct-attach-form").hidden=true;
+  ctEl("ct-new-send-result").innerHTML="";
+  ctAttachError("");
+  ctSetMode(null);
+  if(ctNewSendForm)ctNewSendForm.resetRecipient();
+  if(ctNewRegen)ctNewRegen.reset();
+}
 ctEl("ct-btn-send-create").addEventListener("click",function(){
   var btn=this;
   var result=ctEl("ct-new-send-result");
@@ -18608,7 +18726,12 @@ ctEl("ct-btn-send-create").addEventListener("click",function(){
         done();
         ctState.createdSendId=contractId;
         loadContracts();
-        ctShowDispatch(result,contractId,(res&&res.sign_url)||"",data);
+        ctShowDispatch(result,contractId,(res&&res.sign_url)||"",data,function(msg){
+          ctResetNovoForm();
+          showTab("contratos");
+          toast(msg);
+        });
+        ctNewRegen.linkGenerated();
       },function(err){
         done();
         /* o contrato já foi criado: guardar o id para tentar de novo
@@ -18616,7 +18739,7 @@ ctEl("ct-btn-send-create").addEventListener("click",function(){
         ctState.createdSendId=contractId;
         loadContracts();
         result.innerHTML='<div class="ct-error" style="margin-top:16px">'+esc(err.message)+
-          "<br>O contrato já ficou salvo na sua lista aqui embaixo — toque em Gerar link de assinatura de novo ou use Enviar para meu cliente na lista.</div>";
+          "<br>O contrato já ficou salvo na sua lista de contratos — toque em Gerar link de assinatura de novo ou use Enviar para meu cliente na lista.</div>";
       });
     }
     if(ctState.createdSendId){prepared(ctState.createdSendId);return}
@@ -18680,10 +18803,13 @@ function ctOpenSendPanel(id){
     '<p class="sub">“'+esc(c.title||"Contrato")+'” — confira quem vai receber, a sua parte e a sua assinatura. Gerar um novo link invalida o link anterior.</p>'+
     '<div class="ct-send-form-scope" id="ct-send-form">'+ctSendFormHtml("ct-send",pre)+"</div>"+
     '<div class="ct-send-result" id="ct-send-result" aria-live="polite"></div>'+
+    '<p class="ct-regen-warn" id="ct-send-regen-warn" role="alert" hidden>Você alterou os dados. Gerar um novo link invalida o link anterior.</p>'+
     '<button class="btn btn-brand btn-block" id="ct-send-generate" type="button" style="margin-top:20px;padding:18px;font-size:17px">Gerar link de assinatura</button>'+
-    '<p class="hint" style="text-align:center;margin-top:10px">Nada é enviado sozinho: você gera o link e depois escolhe como mandar para o cliente.</p>');
+    '<p class="hint" id="ct-send-generate-hint" style="text-align:center;margin-top:10px">Nada é enviado sozinho: você gera o link e depois escolhe como mandar para o cliente.</p>');
   var form=ctWireSendForm("ct-send",pre);
   form.prefillSenderName();
+  var regen=ctWireRegenerate(ctEl("ct-send-form"),ctEl("ct-send-generate"),
+    ctEl("ct-send-generate-hint"),ctEl("ct-send-regen-warn"));
   ctEl("ct-send-generate").addEventListener("click",function(){
     var btn=this;
     var result=ctEl("ct-send-result");
@@ -18695,6 +18821,7 @@ function ctOpenSendPanel(id){
         btn.disabled=false;btn.textContent="Gerar link de assinatura";
         loadContracts();
         ctShowDispatch(result,id,(res&&res.sign_url)||"",data);
+        regen.linkGenerated();
       },function(err){
         btn.disabled=false;btn.textContent="Gerar link de assinatura";
         result.innerHTML='<div class="ct-error" style="margin-top:16px">'+esc(err.message)+"</div>";
@@ -18739,6 +18866,9 @@ function openSignContract(id){
   ctState.signId=id;
   ctResetSignForm();
   ctShowView("sign");
+  /* veio da página de criação: o endereço volta a ser #/contratos
+     (a tela de assinatura não é a de anexar) */
+  syncHash(true);
   ctEl("ct-sign-loading").hidden=false;
   ctEl("ct-sign-loading").textContent="Carregando o contrato…";
   ctEl("ct-sign-body").hidden=true;
@@ -18782,8 +18912,7 @@ function openSignContract(id){
   });
 }
 ctEl("ct-sign-back").addEventListener("click",function(){
-  ctShowView("list");
-  loadContracts();
+  showTab("contratos");
 });
 /* --- contrato renderizado na própria tela com pdf.js ---
    Iframe não mostra PDF inline no Chrome Android (vira um cartão
@@ -19083,8 +19212,7 @@ function ctShowSuccess(contract,downloadUrl){
   ctShowView("success");
 }
 ctEl("ct-success-back").addEventListener("click",function(){
-  ctShowView("list");
-  loadContracts();
+  showTab("contratos");
 });
 ctEl("ct-btn-sign").addEventListener("click",function(){
   if(ctState.signing)return;
