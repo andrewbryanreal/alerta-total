@@ -3160,6 +3160,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <h2>🚨 Seu carro vigiado todos os dias. Não seja pego de surpresa!</h2>
         <div class="monthly-copy">
           <p>🔔 Qualquer movimentação, você recebe o alerta no WhatsApp ou e-mail. Saiba antes, aja antes e não deixe seu carro ser levado de surpresa!</p>
+          <p>🛡️ Vigilância diária do seu processo — aviso no WhatsApp quando o caso andar.</p>
           <p>🚗 Alugue, trabalhe, ande e viva normalmente com seu carro, sem medo de ser surpreendido.</p>
           <p>🔎 Consulta de placa dos seus carros inclusa no plano — sem limite de consultas por mês.</p>
           <p class="monthly-close">🛡️ Com o Alerta Total, você nunca fica no escuro.</p>
@@ -3171,6 +3172,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="p-price"><span class="p-cur">R$</span> 69,86<span class="p-per">/mês</span><small>só R$ 2,33 por dia</small></span>
             </span>
             <span class="p-chip">⚠ Trabalhe, alugue, rode sem medo do guincho.</span>
+            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
             <span class="p-go">Vigiar meu carro</span>
           </button>
           <button class="plan-row main" data-plan="plus" type="button">
@@ -3180,6 +3182,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="p-price"><span class="p-cur">R$</span> 159,99<span class="p-per">/mês</span><small>só R$ 1,07 por dia por carro</small></span>
             </span>
             <span class="p-chip">⚠ A mensalidade não é nada perto de perder o carro e continuar devendo ao banco.</span>
+            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
             <span class="p-go">Vigiar meus carros</span>
           </button>
           <button class="plan-row" data-plan="frota" type="button">
@@ -3188,6 +3191,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="p-price"><span class="p-cur">R$</span> 249,99<span class="p-per">/mês</span><small>só R$ 0,83 por dia por carro</small></span>
             </span>
             <span class="p-chip">⚠ A mensalidade não é nem 0,1% do valor que você perde se levarem seus carros</span>
+            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
             <span class="p-chip p-chip-extra">+ carro extra por R$ 24,90/mês além dos 10 inclusos</span>
             <span class="p-go">Proteger a frota</span>
           </button>
@@ -3196,7 +3200,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <span class="p-info"><b>Operação</b><span>Até 50 carros sob vigia</span></span>
               <span class="p-price"><span class="p-cur">R$</span> 794,23<span class="p-per">/mês</span><small>só R$ 0,53 por dia por carro</small></span>
             </span>
-            <span class="p-chip">✓ Vigia diária · consulta de placa sem limite mensal · assinatura de contratos ilimitada · Radar incluso</span>
+            <span class="p-chip">✓ Vigilância diária · consulta de placa sem limite mensal · assinatura de contratos ilimitada · Radar incluso</span>
+            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
             <span class="p-chip p-chip-extra">+ carro extra por R$ 24,90/mês além dos 50 inclusos</span>
             <span class="p-go">Proteger a operação</span>
           </button>
@@ -5912,7 +5917,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1800";
+const APP_VERSION = "2026-12-21-1830";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8642,7 +8647,7 @@ function planCard(p,inApp){
   else btn='<button class="btn '+(p.featured?"btn-accent":"btn-brand")+' btn-block" data-plan="'+p.id+'" type="button">Assinar e vigiar meu carro — '+p.name+'</button>';
   var extraLis="";
   if(planAllowsExtra(p)){
-    if(p.id==="operacao")extraLis+="<li>"+checkSvg()+"<span><b>Vigia diária</b>, <b>consulta de placa sem limite mensal</b>, <b>assinatura de contratos ilimitada</b> e <b>Radar</b> inclusos</span></li>";
+    if(p.id==="operacao")extraLis+="<li>"+checkSvg()+"<span><b>Consulta de placa sem limite mensal</b>, <b>assinatura de contratos ilimitada</b> e <b>Radar</b> inclusos</span></li>";
     extraLis+="<li>"+checkSvg()+"<span><b>+ carro extra por R$ "+EXTRA_CAR_PRICE+"/mês</b> além dos "+p.slots+" inclusos — adicione em Meu plano quando precisar</span></li>";
   }
   return '<article class="plan'+(p.featured?" featured":"")+'">'+
@@ -8650,7 +8655,8 @@ function planCard(p,inApp){
     "<h3>"+p.name+"</h3><p class=\"for\">"+p.forText+"</p>"+
     '<div class="price"><small>R$</small> '+p.price+'<small>/mês</small></div>'+
     '<p class="per">'+slotsText+" · R$ "+p.perVehicle+" por veículo/mês · sem fidelidade</p><ul>"+
-    "<li>"+checkSvg()+"<span><b>"+slotsText+"</b> na sua carteira, vigiado até quitar</span></li>"+extraLis+
+    "<li>"+checkSvg()+"<span><b>"+slotsText+"</b> na sua carteira, vigiado até quitar</span></li>"+
+    "<li>"+checkSvg()+"<span>🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span></li>"+extraLis+
     "<li>"+checkSvg()+"<span><b>Tag de cor da busca e apreensão</b>: veja quão perto o oficial está de cada carro</span></li>"+
     "<li>"+checkSvg()+"<span><b>Alerta no seu WhatsApp</b> assim que a movimentação for publicada e detectada na varredura: mandado, <b>Renajud</b>, precatória, certidão do oficial</span></li>"+
     "<li>"+checkSvg()+"<span>Busca pelo CPF do titular do financiamento</span></li>"+
