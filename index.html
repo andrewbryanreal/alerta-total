@@ -5020,7 +5020,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <p style="margin-bottom:0">Código de verificação:</p>
             <span class="ct-verify-code" id="ct-success-code">—</span>
             <div class="ct-success-actions">
-              <a class="btn btn-accent btn-block" id="ct-success-download" href="#" target="_blank" rel="noopener noreferrer">⬇️ Baixar PDF assinado</a>
+              <a class="btn btn-accent btn-block" id="ct-success-download" href="#" download="contrato-assinado.pdf">⬇️ Baixar PDF assinado</a>
               <a class="btn btn-ghost btn-block" id="ct-success-verify" href="https://alertatotal.app/verificar-contrato">Ver verificação do contrato</a>
               <button class="btn btn-brand btn-block" id="ct-success-back" type="button">Voltar aos meus contratos</button>
             </div>
@@ -5513,7 +5513,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <h1 id="ps-message-title" style="font-size:26px;margin:0 0 12px;font-weight:900">Assinatura de contrato</h1>
       <p id="ps-message-text" style="color:var(--muted);line-height:1.65;font-size:16px;margin:0 auto 22px;max-width:32rem"></p>
       <div class="ct-success-actions">
-        <a class="btn btn-accent btn-block" id="ps-message-download" href="#" target="_blank" rel="noopener noreferrer" hidden>⬇️ Baixar PDF assinado</a>
+        <a class="btn btn-accent btn-block" id="ps-message-download" href="#" download="contrato-assinado.pdf" hidden>⬇️ Baixar PDF assinado</a>
         <a class="btn btn-ghost btn-block" id="ps-message-verify" href="https://alertatotal.app/verificar-contrato" hidden>Ver verificação do contrato</a>
       </div>
     </div>
@@ -5612,7 +5612,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <p style="margin-bottom:0">Código de verificação:</p>
         <span class="ct-verify-code" id="ps-success-code">—</span>
         <div class="ct-success-actions">
-          <a class="btn btn-accent btn-block" id="ps-success-download" href="#" target="_blank" rel="noopener noreferrer">⬇️ Baixar PDF assinado</a>
+          <a class="btn btn-accent btn-block" id="ps-success-download" href="#" download="contrato-assinado.pdf">⬇️ Baixar PDF assinado</a>
           <a class="btn btn-ghost btn-block" id="ps-success-verify" href="https://alertatotal.app/verificar-contrato">Ver verificação do contrato</a>
         </div>
       </div>
@@ -5751,7 +5751,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1340";
+const APP_VERSION = "2026-12-21-1401";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9884,7 +9884,7 @@ function milestoneItemsOf(p){
 }
 function processPdfButtonHTML(v){
   return '<button class="btn btn-accent btn-block" data-proc-pdf="'+esc(plateKey(v&&v.plate))+'" type="button" style="margin-top:18px;padding:17px;font-size:17px">⬇️ Baixar PDF do processo completo</button>'+
-    '<p class="hint" style="margin:9px 0 0">O botão baixa o processo completo deste carro, desde o início: abra o arquivo e escolha <b>“Salvar como PDF”</b> para guardar.</p>';
+    '<p class="hint" style="margin:9px 0 0">O PDF baixa direto para o seu aparelho, com o processo completo deste carro desde o início.</p>';
 }
 function processHistoryHTML(v,withPdf){
   var procs=(v&&v.processes)||[];
@@ -9912,9 +9912,8 @@ function processHistoryHTML(v,withPdf){
 /* ---------- PDF do processo completo ----------
    Mesmo padrão premium do PDF da Capivara (cabeçalho azul-marinho,
    selos coloridos, blocos por assunto, rodapé com o CNPJ da
-   Facilita) e mesmo caminho de impressão (arquivo que abre chamando
-   "Salvar como PDF"), com marca d'água discreta do Alerta Total
-   repetida em todas as páginas. Só usa os dados já carregados do
+   Facilita), baixado direto como .pdf (generatePdfDownload), com
+   marca d'água discreta do Alerta Total sobre o documento. Só usa os dados já carregados do
    veículo (dashboard: processes/milestones/timeline + updates) —
    nenhuma consulta nova a fornecedor para gerar o PDF. */
 function procDateTs(raw,label){
@@ -10129,10 +10128,11 @@ function procPrintHTML(v){
     '<p class="cap-p-company">Documento gerado pelo Alerta Total · alertatotal.app · <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a> · CNPJ 62.952.059/0001-37</p>'+
     '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+" · Versão "+esc(APP_VERSION)+"</p></div>";
 }
-function procDownloadPdf(v){
+function procDownloadPdf(v,btn){
   if(!v){toast("Abra o carro primeiro para baixar o PDF do processo completo.");return}
-  downloadPrintDoc("Processo-completo-"+plateKey(v.plate)+"-Alerta-Total",
-    "Processo-completo-"+plateKey(v.plate)+"-Alerta-Total.html",procPrintHTML(v));
+  var plate=plateKey(v.plate);
+  generatePdfDownload(plate?"processo-completo-"+plate+".pdf":"processo-completo.pdf",
+    procPrintHTML(v),btn);
 }
 var LOCK_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.4"/></svg>';
 var SHIELD_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -11293,7 +11293,7 @@ document.addEventListener("click",function(e){
   var pp=e.target.closest("[data-proc-pdf]");
   if(pp){
     var pv=state.vehicles.filter(function(v){return plateKey(v.plate)===plateKey(pp.dataset.procPdf)})[0];
-    procDownloadPdf(pv||null);
+    procDownloadPdf(pv||null,pp);
     return;
   }
   var exo=e.target.closest("[data-excess-open]");
@@ -13577,23 +13577,6 @@ function vehicleSituationHTML(){
     vsCard("leilao","Leilão",sit.leilao)+
     '</div><p class="vs-foot">Situação montada a partir das bases consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p></div>';
 }
-function situationText(){
-  var vs=state.report?reportVS(state.report):null;
-  if(!vs||!vs.situation)return "\nSituação do veículo: não incluída nesta consulta (adicional de R$ "+PRICE_UPSELL+" pela placa: documento, Renajud, gravame, sinistro e leilão).\n";
-  var idn=vs.identity||{},sit=vs.situation;
-  function plain(item){
-    if(!item)return "não consultado";
-    return (item.main||"")+" ["+(item.sealText||"")+"] — "+(item.lines||[]).join(" ").replace(/<[^>]+>/g,"");
-  }
-  return "\nSITUAÇÃO DO VEÍCULO · Placa "+(vs.plate||"")+"\n"+
-    (idn.brand?"Dados: "+[idn.brand,idn.model,idn.year].filter(Boolean).join(" ")+" · "+[idn.color,idn.city].filter(Boolean).join(" · ")+(idn.fipe?" · FIPE "+idn.fipe:"")+"\n":(vs.identity_status==="source_failed"?"Dados: a busca dos dados do carro falhou agora — tente de novo mais tarde.\n":"Dados: não encontrados nas bases consultadas.\n"))+
-    "Documento: "+plain(sit.doc)+"\n"+
-    "Renajud: "+plain(sit.renajud)+"\n"+
-    "Gravame: "+plain(sit.gravame)+"\n"+
-    "Roubo e furto: "+plain(sit.roubo)+"\n"+
-    "Sinistro: "+plain(sit.sinistro)+"\n"+
-    "Leilão: "+plain(sit.leilao)+"\n";
-}
 var PAID_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.5l2.7 2.7L16.5 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function paidBanner(text){
   return '<div class="paid">'+PAID_SVG+" "+esc(text||"Pagamento confirmado · varredura concluída")+"</div>";
@@ -13694,7 +13677,7 @@ function renderReport(report,meta){
       "<span><b>Importante saber</b>Este resultado é a foto de hoje, montada a partir das movimentações publicadas pelos tribunais consultados. Enquanto a quitação não sair, a procura pode começar a qualquer momento — com o monitoramento da carteira, o alerta chega pelo WhatsApp assim que o oficial se mexer.</span></div>"+
       slot+
       consultPlanCtaHTML("Ativar a vigilância — R$ 69,86/mês","padding:17px")+
-      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar comprovante da consulta</button>';
+      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">⬇️ Baixar PDF do comprovante</button>';
   }else if(status==="found"&&processes.length){
     var p=processes[0];
     var ren=renajudOf(p);
@@ -13728,7 +13711,7 @@ function renderReport(report,meta){
         :"Esta é a foto de hoje. Amanhã o mandado pode sair, o oficial pode voltar ao endereço e você volta a ficar cego. Com o monitoramento, cada sinal chega no seu WhatsApp assim que a movimentação for publicada e detectada na varredura — a tempo de agir e, se quiser, acionar a ponte com a Facilita.")+"</p>"+
       consultPlanCtaHTML("Proteger meu carro — R$ 69,86/mês")+"</div>"+
       ((allClosed||hottest<4)&&!paidOffOf(p)&&!paidOffOf(report)?'<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px">Quero negociar a quitação com o banco</button>':"")+
-      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar relatório</button>';
+      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">⬇️ Baixar PDF do relatório</button>';
   }else if(status==="multi"&&processes.length){
     var renCount=processes.filter(function(p){return renajudOf(p)===true}).length;
     html=paidBanner()+
@@ -13754,7 +13737,7 @@ function renderReport(report,meta){
       slot+
       consultPlanCtaHTML("Vigiar todos os processos — R$ 69,86/mês","padding:17px")+
       '<button class="btn btn-pix btn-block" data-negotiate type="button" style="padding:17px;margin-top:11px">Quero negociar a quitação com o banco</button>'+
-      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">Baixar relatório</button>';
+      '<button class="btn btn-ghost btn-block" data-download-report type="button" style="margin-top:11px">⬇️ Baixar PDF do relatório</button>';
   }else if(status==="partial"){
     html=paidBanner("Pagamento confirmado · varredura parcial")+
       '<div class="card state-hero warn">'+
@@ -13783,67 +13766,139 @@ function renderReport(report,meta){
   state.consultAdditional=false;
   setConsultStep(3);
 }
-function reportText(){
+/* PDF do relatório/comprovante da consulta única: mesmos dados do
+   relatório da tela, no padrão visual dos outros PDFs do sistema
+   (cabeçalho azul-marinho, placa, selos e blocos por assunto).
+   Baixa direto como .pdf — nada de .txt nem tela de impressão. */
+function reportPrintHTML(){
   var report=state.report||{},meta=state.reportMeta||{};
-  var processes=report.processes||[];
-  var lines=["ALERTA TOTAL — RELATÓRIO DA CONSULTA AVULSA",""];
-  lines.push("CPF do titular: "+(report.cpf_masked||meta.cpf_masked||consultPay.cpfMasked||"—"));
-  lines.push("Data da consulta: "+(report.consulted_at?fmtDateBR(report.consulted_at):new Date().toLocaleDateString("pt-BR")));
-  lines.push("Cobertura nacional: tribunais estaduais e federais de todo o Brasil, de norte a sul. Busca pelo CPF do titular.");
-  lines.push("");
-  if(!processes.length){
-    lines.push("Resultado: sem processo de busca e apreensão ativo. Procuramos em todo o Brasil e não achamos processo de busca e apreensão.");
-    lines.push(paidOffOf(report)
-      ?"Tag: 🟢 Financiamento quitado. Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional. Não há busca e apreensão possível sobre esse carro. Renajud: "+(renajudOf(report)===true?"ativo no Detran — o banco quitou e não retirou o bloqueio; vale cobrar a retirada.":"sem bloqueio no Detran"+(renajudVerifiedLabel(report)?" (conferido no Detran em "+renajudVerifiedLabel(report)+")":"")+".")
-      :"Tag: 🟢 Sem processo de busca e apreensão ativo. Renajud: "+(renajudOf(report)===true?"ativo — bloqueio no Detran.":renajudDetranState(report)===false?"sem bloqueio no Detran"+(renajudVerifiedLabel(report)?" (conferido no Detran em "+renajudVerifiedLabel(report)+")":"")+".":"não detectado."));
-    lines.push("Lembrando: movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023) não gera registro judicial.");
-  }else{
-    var allClosedTxt=processes.every(function(p){return p.closed});
-    lines.push((allClosedTxt?"Processos anteriores de busca e apreensão encontrados: ":"Processos de busca e apreensão encontrados: ")+processes.length);
-    lines.push((paidOffOf(report)||processes.some(paidOffOf))
-      ?"Hoje: Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional. Não há busca e apreensão possível sobre esse carro. Tag: 🟢 Financiamento quitado."
-      :allClosedTxt
-      ?(processes.some(gravameActiveOf)
-        ?"Hoje: busca e apreensão finalizada — não há processo ativo no tribunal. Tag: 🟢 Busca e apreensão finalizada. Financiamento ativo: isso não é quitação — o banco pode abrir um processo novo."
-        :"Hoje: sem processo ativo. Tag: 🟢 Busca e apreensão finalizada.")
-      :"Tag (processo mais urgente): "+urgencyOf({level:report.hottest_level||0}).label+".");
-    processes.forEach(function(p,i){
-      lines.push("");
-      lines.push("PROCESSO "+(i+1));
-      lines.push("Número: "+cnjFmt(p.cnj));
-      lines.push("Classe: "+(p.classe||"Busca e Apreensão em Alienação Fiduciária"));
-      lines.push("Tribunal: "+(p.tribunal||"—")+" · Comarca: "+([p.comarca,p.uf].filter(Boolean).join("/")||"—"));
-      lines.push("Banco autor: "+(p.banco_autor||"—")+" · Valor da causa: "+(p.valor_causa==null?"—":fmtMoney(p.valor_causa)));
-      lines.push("Situação hoje: "+(p.closed?levelChipText(p):(p.stage_label||levelChipText(p)))+" · Renajud: "+(renajudOf(p)===true?"ativo — bloqueio no Detran":renajudOf(p)==="removed"?("retirado pelo banco"+(renajudRemovedLabel(p)?" em "+renajudRemovedLabel(p):"")+" — sem bloqueio no Detran hoje, pode regularizar a documentação e rodar"):"não detectado"));
-      if(p.closed||paidOffOf(p))lines.push("Processo anterior: "+closureSentence(p));
-      if((p.timeline||[]).length){
-        lines.push("Linha do tempo:");
-        p.timeline.forEach(function(m){
-          var item=procItemOf(m,cleanMilestoneText(m.title||m.label||"Movimentação"),
-            cleanMilestoneText(m.desc||m.description||m.descricao||""));
-          lines.push(item.date+" — "+item.label+(item.desc?": "+item.desc:""));
-        });
-      }
-    });
+  var processes=Array.isArray(report.processes)?report.processes:[];
+  var vs=reportVS(report);
+  var plate=(vs&&vs.plate)||meta.plate||consultPay.plate||"";
+  var clear=report.status==="clear"||!processes.length;
+  var allClosed=processes.length>0&&processes.every(function(p){return p.closed});
+  var hottest=typeof report.hottest_level==="number"?report.hottest_level:
+    (processes.length?Math.max.apply(null,processes.map(function(p){return p.level||0})):0);
+  var paidOff=paidOffOf(report)||processes.some(paidOffOf);
+  var urg=urgencyOf({level:clear?0:hottest,closed:allClosed,paidOff:paidOff});
+  var seal=procSealOf(urg.key);
+  var cpf=report.cpf_masked||meta.cpf_masked||consultPay.cpfMasked||"—";
+  var dateTxt=report.consulted_at?fmtDateBR(report.consulted_at):new Date().toLocaleDateString("pt-BR");
+  var idn=(vs&&vs.identity)||{};
+  var model=[idn.brand,idn.model,idn.year].filter(Boolean).join(" ");
+  var details=[idn.color,idn.fuel,idn.city,idn.fipe?"FIPE "+idn.fipe:""].filter(Boolean).join(" · ");
+  function renajudLabel(p){
+    var ren=renajudOf(p);
+    if(ren===true)return "Ativo — bloqueio no Detran";
+    if(ren==="removed")return "Retirado pelo banco"+(renajudRemovedLabel(p)?" em "+renajudRemovedLabel(p):"")+
+      " — sem bloqueio no Detran hoje, pode regularizar a documentação e rodar";
+    return "Não detectado";
   }
-  lines.push("");
-  lines.push("Situação montada a partir das movimentações publicadas pelo tribunal.");
-  return lines.join("\n")+"\n"+situationText();
+  var body="";
+  if(clear){
+    body+=procSection("🔎","Resultado da consulta","ok",
+      paidOff?"Financiamento quitado":"Sem processo ativo",
+      '<p class="cap-p-main">'+(paidOff?"Financiamento quitado":"Sem processo de busca e apreensão ativo")+"</p>"+
+      '<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+
+      (paidOff
+        ?"Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional. Não há busca e apreensão possível sobre esse carro."
+        :"Procuramos em todo o Brasil, de norte a sul, e não achamos processo de busca e apreensão contra o titular deste financiamento.")+
+      " Renajud: "+esc(renajudOf(report)===true
+        ?"ativo no Detran"+(paidOff?" — o banco quitou e não retirou o bloqueio; vale cobrar a retirada.":".")
+        :"sem bloqueio no Detran"+(renajudVerifiedLabel(report)?" (conferido no Detran em "+renajudVerifiedLabel(report)+")":"")+".")+"</p>"+
+      '<p class="proc-p-intro">É a foto de hoje: movimentação ainda não publicada não aparece, processo em segredo de justiça sai da consulta pública e a busca extrajudicial (Lei 14.711/2023), sem processo, não aparece.</p>');
+  }else{
+    body+=processes.map(function(p,i){
+      var pSeal=procSealOf(urgencyOf(p).key);
+      var items=(p.timeline||[]).map(function(m){
+        return procItemOf(m,cleanMilestoneText(m.title||m.label||"Movimentação"),
+          cleanMilestoneText(m.desc||m.description||m.descricao||""));
+      });
+      var html=procSection("⚖️","Processo"+(processes.length>1?" "+(i+1):""),pSeal,
+        p.closed?levelChipText(p):(p.stage_label||levelChipText(p)),
+        procRowsTable([
+          ["Número do processo",cnjFmt(p.cnj)],
+          ["Classe",p.classe||"Busca e Apreensão em Alienação Fiduciária"],
+          ["Tribunal",p.tribunal||""],
+          ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")],
+          ["Banco autor",p.banco_autor||""],
+          ["Valor da causa",(p.valor_causa===null||p.valor_causa===undefined)?"":fmtMoney(p.valor_causa)],
+          ["Situação hoje",p.closed?levelChipText(p):(p.stage_label||levelChipText(p))],
+          ["Bloqueio Renajud",renajudLabel(p)]
+        ])+
+        ((p.closed||paidOffOf(p))&&closureSentence(p)
+          ?'<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+esc(closureSentence(p))+"</p>":""));
+      if(items.length)
+        html+=procSection("🕘","Linha do tempo"+(processes.length>1?" do processo "+(i+1):""),pSeal,
+          items.length+(items.length===1?" movimentação":" movimentações"),
+          '<p class="proc-p-intro">As movimentações publicadas pelo tribunal, em linguagem simples e em ordem cronológica.</p>'+
+          procTimelineHTML(items),true);
+      return html;
+    }).join("");
+  }
+  if(vs&&vs.situation){
+    var sit=vs.situation;
+    function sitRow(label,item){
+      if(!item)return ["",""];
+      var lines=(item.lines||[]).map(function(l){
+        return String(l||"").replace(/<[^>]+>/g,"").trim();
+      }).filter(Boolean).join(" ");
+      return [label,[(item.main||"")+(item.sealText?" ["+item.sealText+"]":""),lines]
+        .filter(Boolean).join(" — ")];
+    }
+    body+=procSection("🚗","Situação do veículo"+(plate?" · placa "+plate:""),seal,"Consulta pela placa",
+      procRowsTable([
+        sitRow("Documento",sit.doc),
+        sitRow("Renajud",sit.renajud),
+        sitRow("Gravame / financiamento",sit.gravame),
+        sitRow("Roubo e furto",sit.roubo),
+        sitRow("Sinistro",sit.sinistro),
+        sitRow("Leilão",sit.leilao)
+      ])+
+      '<p class="proc-p-intro">Situação montada a partir das bases consultadas no momento da consulta. Registro ainda não lançado na base pode não aparecer — “não consta” é o que as bases mostram hoje, não é garantia.</p>');
+  }
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">📄 '+(clear?"Comprovante da consulta":"Relatório da consulta")+'</span><br><span class="cap-p-level">Consulta única veicular</span><span class="cap-p-date">Consultada em '+esc(dateTxt)+"</span></span></div>"+
+    (plate?'<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(plate)+'</span></span>'+
+      '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Veículo</span><h1>'+esc(model||"Consulta única veicular")+"</h1><p>"+
+      esc(details||"Busca pelo CPF do titular, com cobertura nacional")+"</p></span>"+
+      '<span class="cap-p-fipe"><span class="cap-p-fipe-label">CPF do titular</span><span class="cap-p-fipe-value" style="font-size:21px">'+esc(cpf)+'</span>'+
+      '<span class="cap-p-fipe-ref">Consulta em '+esc(dateTxt)+"</span></span></div>":"")+
+    '<div class="cap-p-overall '+seal+'"><span class="cap-p-overall-icon" aria-hidden="true">'+
+    ({ok:"✓",warn:"⚠️",bad:"🚨",none:"🔎"})[seal]+'</span><span>'+
+    '<span class="cap-p-overall-label">Situação atual · tag de cor</span>'+
+    '<div class="cap-p-overall-text">'+esc(urg.label)+"</div>"+
+    '<p class="proc-p-overall-explain">'+(clear
+      ?"Nenhum processo de busca e apreensão ativo encontrado contra o titular na data da consulta."
+      :(allClosed?"Processo anterior de busca e apreensão encontrado — hoje não há processo ativo."
+        :processes.length+(processes.length===1?" processo de busca e apreensão encontrado":" processos de busca e apreensão encontrados")+
+          " contra o titular; a tag mostra o mais urgente."))+"</p>"+
+    "</span></div>"+
+    procSection("🧾","Identificação da consulta",seal,"Consulta única",procRowsTable([
+      ["CPF do titular",cpf],
+      ["Placa",plate],
+      ["Data da consulta",dateTxt],
+      ["Cobertura","Nacional — tribunais estaduais e federais de todo o Brasil, de norte a sul. Busca pelo CPF do titular."]
+    ]))+
+    body+
+    '<div class="cap-p-foot">'+
+    '<div class="cap-p-trust">🛡️ <span class="cap-p-trust-strong">Relatório em linguagem simples:</span> situação montada a partir das <b>movimentações publicadas pelos tribunais</b> — sem juridiquês.</div>'+
+    '<p class="cap-p-honesty">Movimentação ainda não publicada pelo tribunal não aparece neste documento, e processo em segredo de justiça sai da consulta pública. O documento reflete os dados da consulta na data em que foi gerado.</p>'+
+    '<p class="cap-p-company">Documento gerado pelo Alerta Total · alertatotal.app · Grupo Valoriza · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+" · Versão "+esc(APP_VERSION)+"</p></div>";
 }
-function download(name,text){
-  var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+function reportDownloadPdf(btn){
+  var report=state.report||{},meta=state.reportMeta||{};
+  var vs=reportVS(report);
+  var plate=plateKey((vs&&vs.plate)||meta.plate||consultPay.plate||"");
+  var clear=report.status==="clear"||!(report.processes||[]).length;
+  var base=clear?"comprovante-consulta":"relatorio-consulta";
+  generatePdfDownload(plate?base+"-"+plate+".pdf":base+".pdf",reportPrintHTML(),btn);
 }
 document.addEventListener("click",function(e){
   var dl=e.target.closest("[data-download-report]");
-  if(dl){
-    var clear=state.report&&state.report.status==="clear";
-    download(clear?"comprovante-alerta-total.txt":"relatorio-alerta-total.txt",reportText());
-    toast(clear?"Comprovante baixado.":"Relatório baixado.");
-    return;
-  }
+  if(dl){reportDownloadPdf(dl);return}
   var rt=e.target.closest("[data-retry-consult]");
   if(rt){
     var rtLabel=rt.textContent;
@@ -14488,7 +14543,7 @@ function capRenderReport(w){
     '<div class="cap-actions">'+
     '<button class="btn btn-ghost" data-cap-new type="button">Nova Capivara</button></div>'+
     '<button class="btn btn-accent btn-block" data-cap-pdf type="button" style="margin:0 0 16px;padding:17px;font-size:17px">⬇️ Baixar PDF do relatório</button>'+
-    '<p class="hint" style="margin:-6px 0 4px">O botão baixa o relatório: abra o arquivo e escolha <b>“Salvar como PDF”</b> para guardar.</p>';
+    '<p class="hint" style="margin:-6px 0 4px">O PDF baixa direto para o seu aparelho.</p>';
   capShow("report");
   document.getElementById("capivara-report").innerHTML=html;
   window.scrollTo({top:0,behavior:"smooth"});
@@ -14524,7 +14579,7 @@ function capExampleReport(){
 /* o visual do PDF mora no CSS de impressão, que a tela não
    aplica. Para o exemplo sair igualzinho ao PDF baixado,
    reaproveita esse mesmo CSS: extrai da folha de estilos da
-   página do mesmo jeito que downloadPrintDoc faz, tira o que só
+   página do mesmo jeito que atPdfCss faz, tira o que só
    vale para imprimir (a regra de página e o esconde-tudo do
    body) e escopa cada regra dentro de .cap-pdf-doc, para não
    vazar para o resto do app. Injeta uma vez só. */
@@ -14757,16 +14812,138 @@ function capPrintHTML(w){
     '<p class="cap-p-company">Relatório gerado pelo Alerta Total · alertatotal.app · <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a> · CNPJ 62.952.059/0001-37</p>'+
     '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+" · Versão "+esc(APP_VERSION)+"</p></div>";
 }
-function capDownloadPdf(w){
+function capDownloadPdf(w,btn){
   w=w||capivara.currentReport;
   if(!w||!capReportReady(w)){toast("Abra o relatório primeiro para baixar o PDF.");return}
-  var plate=(w.report&&w.report.plate)||w.plate||"capivara";
-  downloadPrintDoc("Capivara-"+plate+"-Alerta-Total","Capivara-"+plate+"-Alerta-Total.html",capPrintHTML(w));
+  var plate=plateKey((w.report&&w.report.plate)||w.plate||"");
+  generatePdfDownload(plate?"capivara-"+plate+".pdf":"capivara.pdf",capPrintHTML(w),btn);
 }
-/* baixa o documento como arquivo: ao abrir, ele chama a tela de
-   impressão para salvar como PDF (funciona também dentro de app).
-   É o mesmo caminho do PDF da Capivara e do processo completo. */
-function downloadPrintDoc(title,filename,bodyHTML){
+/* ---------- download direto de PDF (sem abrir outra tela) ----------
+   Todo "Baixar PDF" baixa o arquivo .pdf direto para o aparelho:
+   - documento gerado na tela (Capivara, processo completo,
+     relatório da consulta): html2pdf.js sob demanda gera o PDF no
+     navegador a partir do mesmo HTML de impressão (capPrintHTML /
+     procPrintHTML / reportPrintHTML) num contêiner fora da tela;
+   - arquivo já pronto (contrato assinado): fetch -> blob -> link
+     temporário com atributo download, sem navegar.
+   Nenhum download usa window.open nem target="_blank". */
+var html2pdfPromise=null;
+function loadHtml2Pdf(){
+  if(window.html2pdf)return Promise.resolve(window.html2pdf);
+  if(html2pdfPromise)return html2pdfPromise;
+  html2pdfPromise=new Promise(function(resolve,reject){
+    var s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+    s.onload=function(){
+      if(window.html2pdf)resolve(window.html2pdf);
+      else{html2pdfPromise=null;s.remove();reject(new Error("html2pdf não carregou"))}
+    };
+    s.onerror=function(){html2pdfPromise=null;s.remove();reject(new Error("html2pdf não carregou"))};
+    document.head.appendChild(s);
+  });
+  return html2pdfPromise;
+}
+/* o visual do PDF mora no CSS de impressão, que a tela não aplica:
+   reaproveita esse mesmo CSS escopado em .at-pdf-doc (mesmo caminho
+   do exemplo da Capivara), para o contêiner fora da tela sair
+   igualzinho ao documento de impressão. Injeta uma vez só. */
+function atPdfCss(){
+  if(document.getElementById("at-pdf-css"))return;
+  var css="",styles=document.querySelectorAll("style");
+  for(var i=0;i<styles.length;i++){
+    if(styles[i].textContent.indexOf("@media print{")>=0){css=styles[i].textContent;break}
+  }
+  var pi=css.indexOf("@media print{");
+  if(pi<0)return;
+  var printCss=css.slice(pi+"@media print{".length).replace(/\}\s*$/,"")
+    .replace(/\/\*[\s\S]*?\*\//g,"");
+  var out="",re=/([^{}]+)\{([^{}]*)\}/g,m;
+  while((m=re.exec(printCss))!==null){
+    var scoped=[];
+    m[1].split(",").forEach(function(sel){
+      sel=sel.trim();
+      if(!sel||sel.indexOf("@page")===0||sel==="body>*")return;
+      if(sel==="#capivara-print")scoped.push(".at-pdf-doc");
+      else if(sel.indexOf("#capivara-print ")===0)
+        scoped.push(".at-pdf-doc "+sel.slice("#capivara-print ".length));
+      else scoped.push(".at-pdf-doc "+sel);
+    });
+    if(scoped.length)out+=scoped.join(",")+"{"+m[2]+"}\n";
+  }
+  /* fora da tela a marca d'água fixa não repete por página: ela
+     fica absoluta sobre o documento inteiro, discreta do mesmo jeito */
+  out+=".at-pdf-doc{position:relative}\n"+
+    ".at-pdf-doc .proc-p-watermark{position:absolute;inset:0}\n";
+  var st=document.createElement("style");
+  st.id="at-pdf-css";
+  st.textContent=out;
+  document.head.appendChild(st);
+}
+function atPdfWaitImages(el){
+  var imgs=[].slice.call(el.querySelectorAll("img")||[]);
+  if(!imgs.length)return Promise.resolve();
+  return Promise.race([
+    Promise.all(imgs.map(function(im){
+      return new Promise(function(resolve){
+        function done(){
+          if(im.complete&&im.naturalWidth===0){
+            var f=im.closest?im.closest("figure"):null;
+            if(f)f.style.display="none";
+          }
+          resolve();
+        }
+        if(im.complete){done();return}
+        im.addEventListener("load",done);
+        im.addEventListener("error",done);
+      });
+    })),
+    new Promise(function(resolve){setTimeout(resolve,4000)})
+  ]);
+}
+/* gera o .pdf no navegador e baixa direto, sem abrir tela nenhuma.
+   Se a biblioteca falhar, cai para o download do HTML como último
+   recurso (downloadPrintDocFallback). */
+function generatePdfDownload(filename,bodyHTML,btn){
+  if(btn&&btn.dataset&&btn.dataset.pdfBusy)return Promise.resolve();
+  var label=btn?btn.textContent:"";
+  if(btn&&btn.dataset)btn.dataset.pdfBusy="1";
+  if(btn)setBtnWaiting(btn,"Gerando PDF…");
+  function done(){
+    if(btn&&btn.dataset)delete btn.dataset.pdfBusy;
+    if(btn)clearBtnWaiting(btn,label);
+  }
+  return loadHtml2Pdf().then(function(html2pdf){
+    atPdfCss();
+    var el=document.createElement("div");
+    el.className="at-pdf-doc";
+    el.setAttribute("aria-hidden","true");
+    el.style.cssText="position:fixed;left:-10000px;top:0;width:794px;"+
+      "background:#ffffff;pointer-events:none";
+    el.innerHTML=bodyHTML;
+    document.body.appendChild(el);
+    return atPdfWaitImages(el).then(function(){
+      return html2pdf().set({
+        margin:[10,10,12,10],
+        filename:filename,
+        image:{type:"jpeg",quality:0.92},
+        html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+        jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+        pagebreak:{mode:["css","legacy"]}
+      }).from(el).save();
+    }).then(function(){
+      el.remove();done();toast("PDF baixado");
+    },function(err){
+      el.remove();throw err;
+    });
+  }).catch(function(){
+    done();
+    downloadPrintDocFallback(filename.replace(/\.pdf$/i,""),
+      filename.replace(/\.pdf$/i,".html"),bodyHTML);
+  });
+}
+/* último recurso, só se o html2pdf não carregar/gerar: baixa o
+   documento como arquivo HTML de impressão, como era antes. */
+function downloadPrintDocFallback(title,filename,bodyHTML){
   var styleEl=document.querySelector("style");
   var css=styleEl?styleEl.textContent:"";
   var printCss="";
@@ -14789,6 +14966,41 @@ function downloadPrintDoc(title,filename,bodyHTML){
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},4000);
   toast("Documento baixado. Abra o arquivo e escolha “Salvar como PDF”.");
+}
+/* arquivo pronto (URL assinada do Storage): baixa direto via blob,
+   sem abrir outra tela. Se o fetch falhar, link temporário com o
+   parâmetro download do Storage (Content-Disposition attachment),
+   também sem navegar nem abrir aba. */
+function downloadUrlAsFile(url,filename,btn){
+  if(!url){toast("O PDF ainda não está pronto. Tente de novo em instantes.");return Promise.resolve()}
+  if(btn&&btn.dataset&&btn.dataset.pdfBusy)return Promise.resolve();
+  var label=btn?btn.textContent:"";
+  if(btn&&btn.dataset)btn.dataset.pdfBusy="1";
+  if(btn)setBtnWaiting(btn,"Baixando PDF…");
+  function done(){
+    if(btn&&btn.dataset)delete btn.dataset.pdfBusy;
+    if(btn)clearBtnWaiting(btn,label);
+  }
+  function saveBlob(blob){
+    var objUrl=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=objUrl;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(objUrl)},4000);
+  }
+  return fetch(url).then(function(res){
+    if(!res.ok)throw new Error("download falhou");
+    return res.blob();
+  }).then(function(blob){
+    saveBlob(blob);done();toast("PDF baixado");
+  }).catch(function(){
+    var sep=url.indexOf("?")>=0?"&":"?";
+    var a=document.createElement("a");
+    a.href=url+sep+"download="+encodeURIComponent(filename);
+    a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+    done();toast("PDF baixado");
+  });
 }
 /* minhas capivaras */
 function capStatusLabel(status){
@@ -14844,18 +15056,19 @@ document.addEventListener("click",function(e){
   var pdfItem=e.target.closest("[data-cap-pdf-item]");
   if(pdfItem){
     var id=pdfItem.dataset.capPdfItem;
-    if(!BACKEND_READY){capDownloadPdf(capDemoReport());return}
+    if(!BACKEND_READY){capDownloadPdf(capDemoReport(),pdfItem);return}
     var label=pdfItem.textContent;
     setBtnWaiting(pdfItem,"Preparando…");
     invokeFn("capivara-get",{report_id:id}).then(function(data){
       clearBtnWaiting(pdfItem,label);
       var w=capUnwrap(data);
-      if(capReportReady(w))capDownloadPdf(w);
+      if(capReportReady(w))capDownloadPdf(w,pdfItem);
       else toast("Este relatório ainda não está pronto para o PDF.");
     }).catch(function(err){clearBtnWaiting(pdfItem,label);toast(err.message)});
     return;
   }
-  if(e.target.closest("[data-cap-pdf]")){capDownloadPdf();return}
+  var capPdfBtn=e.target.closest("[data-cap-pdf]");
+  if(capPdfBtn){capDownloadPdf(null,capPdfBtn);return}
   if(e.target.closest("[data-cap-new]")){
     selectedCapivaraId=null;capivara.currentReport=null;
     capShow("form");capLoadList(true);syncHash();
@@ -18057,21 +18270,61 @@ function ctFindContract(id){
   for(var i=0;i<all.length;i++)if(String(all[i].id)===String(id))return all[i];
   return null;
 }
-function ctDownload(id){
+function ctSignedFilename(code){
+  code=String(code||"").trim();
+  return code?"contrato-assinado-"+code+".pdf":"contrato-assinado.pdf";
+}
+/* baixa o PDF assinado direto para o aparelho (blob + download),
+   sem abrir outra tela nem aba — vale para a lista, para a tela de
+   sucesso do dono e para a página pública de assinatura. */
+function ctDownload(id,btn){
+  var contract=ctFindContract(id);
+  var code=(contract&&contract.verify_code)||"";
   if(!BACKEND_READY){
-    if(ctState.demoFileUrl)window.open(ctState.demoFileUrl,"_blank");
+    if(ctState.demoFileUrl)downloadUrlAsFile(ctState.demoFileUrl,ctSignedFilename(code),btn);
     else toast("Demonstração: o PDF assinado fictício não tem arquivo para baixar.");
     return;
   }
+  if(btn&&btn.dataset&&btn.dataset.pdfBusy)return;
+  var label=btn?btn.textContent:"";
+  if(btn&&btn.dataset)btn.dataset.pdfBusy="1";
+  if(btn)setBtnWaiting(btn,"Baixando PDF…");
+  function done(){
+    if(btn&&btn.dataset)delete btn.dataset.pdfBusy;
+    if(btn)clearBtnWaiting(btn,label);
+  }
   invokeFn("contracts",{action:"download_signed",contract_id:id}).then(function(data){
     var url=data&&data.download_url;
-    if(!url){toast("O PDF assinado ainda não está pronto. Tente de novo em instantes.");return}
-    var opened=window.open(url,"_blank");
-    if(!opened)openModal('<h2 id="modal-title">PDF assinado pronto ✅</h2>'+
-      '<p class="sub">Toque no botão para baixar o PDF do contrato assinado.</p>'+
-      '<a class="btn btn-accent btn-block" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">⬇️ Baixar PDF assinado</a>');
-  },function(err){toast(err.message)});
+    if(!url){done();toast("O PDF assinado ainda não está pronto. Tente de novo em instantes.");return}
+    done();
+    downloadUrlAsFile(url,ctSignedFilename((data&&data.verify_code)||code),btn);
+  },function(err){done();toast(err.message)});
 }
+/* âncoras "Baixar PDF assinado": o clique nunca navega — baixa o
+   arquivo direto pelo mesmo mecanismo blob, com o código no nome */
+function ctWireSignedDownload(el,url,code){
+  if(!el)return;
+  if(url){
+    el.href=url;
+    el.dataset.downloadUrl=url;
+    el.dataset.verifyCode=code||"";
+    el.download=ctSignedFilename(code);
+    el.hidden=false;
+  }else{
+    el.removeAttribute("href");
+    delete el.dataset.downloadUrl;
+    delete el.dataset.verifyCode;
+    el.hidden=true;
+  }
+}
+["ct-success-download","ps-message-download","ps-success-download"].forEach(function(id){
+  var el=ctEl(id);
+  if(!el)return;
+  el.addEventListener("click",function(e){
+    e.preventDefault();
+    downloadUrlAsFile(el.dataset.downloadUrl||"",ctSignedFilename(el.dataset.verifyCode),el);
+  });
+});
 function ctCancel(id,after){
   var c=ctFindContract(id);
   openModal('<h2 id="modal-title">Cancelar este contrato?</h2>'+
@@ -18840,7 +19093,7 @@ ctEl("ct-list").addEventListener("click",function(e){
   var send=e.target.closest("[data-ct-send]");
   if(send){ctOpenSendPanel(send.dataset.ctSend);return}
   var dl=e.target.closest("[data-ct-download]");
-  if(dl){ctDownload(dl.dataset.ctDownload);return}
+  if(dl){ctDownload(dl.dataset.ctDownload,dl);return}
   var cancel=e.target.closest("[data-ct-cancel]");
   if(cancel)ctCancel(cancel.dataset.ctCancel,loadContracts);
 });
@@ -19206,8 +19459,7 @@ ctEl("ct-code").addEventListener("input",function(){
 function ctShowSuccess(contract,downloadUrl){
   var code=(contract&&contract.verify_code)||"";
   ctEl("ct-success-code").textContent=code||"—";
-  var dl=ctEl("ct-success-download");
-  if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
+  ctWireSignedDownload(ctEl("ct-success-download"),downloadUrl,code);
   ctEl("ct-success-verify").href="https://alertatotal.app/verificar-contrato"+(code?"?codigo="+encodeURIComponent(code):"");
   ctShowView("success");
 }
@@ -19285,7 +19537,7 @@ ctEl("adm-contracts-list").addEventListener("click",function(e){
   var del=e.target.closest("[data-ct-delete]");
   if(del){ctDelete(del.dataset.ctDelete,loadAdmContracts);return}
   var dl=e.target.closest("[data-ct-download]");
-  if(dl){ctDownload(dl.dataset.ctDownload);return}
+  if(dl){ctDownload(dl.dataset.ctDownload,dl);return}
   var cancel=e.target.closest("[data-ct-cancel]");
   if(cancel)ctCancel(cancel.dataset.ctCancel,loadAdmContracts);
 });
@@ -19308,8 +19560,7 @@ function psMessage(title,text,downloadUrl,verifyCode){
   ctPdfDestroy();
   ctEl("ps-message-title").textContent=title;
   ctEl("ps-message-text").textContent=text;
-  var dl=ctEl("ps-message-download");
-  if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
+  ctWireSignedDownload(ctEl("ps-message-download"),downloadUrl,verifyCode);
   var vf=ctEl("ps-message-verify");
   if(verifyCode){vf.href="https://alertatotal.app/verificar-contrato?codigo="+encodeURIComponent(verifyCode);vf.hidden=false}else vf.hidden=true;
   psShow("message");
@@ -19686,8 +19937,7 @@ function psShowSuccess(contract,downloadUrl,verifyCode){
   ctPdfDestroy();
   var code=verifyCode||(contract&&contract.verify_code)||"";
   ctEl("ps-success-code").textContent=code||"—";
-  var dl=ctEl("ps-success-download");
-  if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
+  ctWireSignedDownload(ctEl("ps-success-download"),downloadUrl,code);
   var vf=ctEl("ps-success-verify");
   vf.href="https://alertatotal.app/verificar-contrato"+(code?"?codigo="+encodeURIComponent(code):"");
   vf.hidden=!code;
