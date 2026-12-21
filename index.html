@@ -965,7 +965,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .slot-free h3{margin:0 0 6px;font-size:18px}
 .slot-free p{margin:0 auto 16px;color:var(--muted);line-height:1.55;max-width:30rem;font-size:15px}
 /* tela de cadastro dedicada: só o formulário, sem rodapé abaixo */
-.app-main:has(#tab-adicionar.active) .app-credit{display:none}
+.app-main:has(#tab-adicionar.active) .app-credit,.app-main:has(#tab-carro-extra.active) .app-credit{display:none}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .form-grid .full{grid-column:1/-1}
 /* esqueleto de carregamento: a estrutura da tela aparece de imediato,
@@ -1248,6 +1248,14 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .pay-head p{color:var(--muted);margin:0;line-height:1.55}
 .amount{font-size:46px;font-weight:900;letter-spacing:-.02em;margin:16px 0 4px}
 .amount small{font-size:20px;color:var(--muted);font-weight:800}
+/* página dedicada do Pix do carro extra (#/carro-extra): uma coisa
+   por tela, cartão estreito e QR grande, sem plano embaixo */
+.extra-pix-page{max-width:560px;margin:0 auto}
+.extra-pix-card h1{font-size:clamp(24px,6vw,30px);margin:12px 0 4px;font-weight:900;color:var(--brand-ink)}
+.extra-pix-card .qr{width:min(280px,82vw);height:min(280px,82vw)}
+.extra-summary{margin-top:14px}
+.extra-page-phrase{margin:16px 0 0;color:var(--muted);line-height:1.55;font-size:16px}
+.extra-page-actions{display:grid;gap:11px;margin-top:18px}
 .qr{width:216px;height:216px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;position:relative;margin:0 auto}
 .qr svg{width:100%;height:100%;display:block}
 .qr img{width:100%;height:100%;object-fit:contain;display:block}
@@ -2909,19 +2917,36 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .app-card.destaque .app-state.is-free{background:var(--accent);color:var(--accent-ink)}
 .app-card.destaque.locked .app-ic{filter:none;opacity:1}
 .app-featured-tag{display:inline-block;color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
-/* Calculadora de quitação (#/aplicacoes/calculadora) */
-.calc-wrap{max-width:680px}
-.calc-result{margin-top:18px}
-.calc-result h2{margin:0 0 6px;font-size:21px}
+/* Calculadora de quitação (#/aplicacoes/calculadora): visual do
+   print do Andrew — selo verde claro, título azul-marinho/verde,
+   cartão branco arredondado com os 4 campos empilhados */
+.calc-wrap{max-width:620px}
+.calc-seal{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);color:var(--ok-ink);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:900;letter-spacing:.05em;margin-bottom:15px}
+.calc-title{margin:0 0 13px;font-size:clamp(30px,7.5vw,40px);line-height:1.14;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink)}
+.calc-title .calc-green{color:var(--ok)}
+.calc-sub{margin:0 0 22px;font-size:17.5px;line-height:1.5;color:var(--ink2)}
+.calc-sub b{color:var(--ink)}
+.calc-card{border-radius:26px;padding:24px 20px 18px;box-shadow:var(--shadow)}
+.calc-card .field{margin-bottom:19px}
+.calc-card label.f{font-size:16.5px;font-weight:900;color:var(--ink);margin-bottom:9px}
+.calc-card .field input,.calc-card .field select{border-radius:16px;padding:16px;font-size:17px}
+.calc-money{position:relative}
+.calc-money-prefix{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;font-weight:600;pointer-events:none}
+.calc-card .calc-money input{padding-left:52px}
+.calc-btn{padding:19px 18px;font-size:18.5px;border-radius:18px;margin-top:3px}
+.calc-foot{margin:14px 4px 2px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
+.calc-result{margin-top:18px;border-radius:26px;padding:24px 20px 20px;box-shadow:var(--shadow)}
+.calc-result h2{margin:0 0 6px;font-size:22px;font-weight:900;color:var(--brand-ink)}
 .calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
 .calc-row span{color:var(--muted);font-size:15px;line-height:1.4}
 .calc-row b{font-size:17px;text-align:right;white-space:nowrap}
-.calc-row.calc-total b{font-size:25px;color:var(--brand-ink)}
+.calc-row.calc-total b{font-size:27px;color:var(--ok)}
 .calc-row.calc-save b{color:var(--ok)}
 .calc-note{background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:13px 15px;margin-top:15px;font-size:14.5px;line-height:1.55;font-weight:600}
 .calc-disclaimer{margin:15px 2px 0;color:var(--muted);font-size:13.5px;line-height:1.55;text-align:center}
 .calc-facilita{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
 .calc-facilita p{margin:0 0 13px;font-size:16px;font-weight:800;line-height:1.45}
+.calc-redo{display:block;margin:16px auto 0}
 /* Card de negociação da Facilita no fim do Painel: selo, título,
    destaque e texto de apoio próprios, botão verde; o card inteiro é
    um botão (data-negotiate abre o quiz via openNegotiation) */
@@ -4245,24 +4270,7 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
             <div class="kv"><div class="k">Vagas no total</div><div class="v" id="extra-cars-slots">—</div></div>
             <div class="kv"><div class="k">Valor mensal total</div><div class="v" id="extra-cars-total">—</div></div>
           </div>
-          <div id="extra-pix-wrap" hidden>
-            <p id="extra-pix-demo-badge" hidden style="text-align:center;margin:18px 0 0"><span class="chip chip-blue" style="font-size:13px;padding:8px 14px">🧪 Demonstração — nenhum pagamento real</span></p>
-            <p id="extra-pix-amount" style="text-align:center;font-weight:900;font-size:18px;color:var(--brand);margin:18px 0 2px"></p>
-            <p class="hint" id="extra-pix-text" style="text-align:center;margin:6px 0 0"></p>
-            <div class="qr" style="margin-top:12px"><img id="qr-img-extra" alt="QR code Pix do carro extra" hidden><div class="qr-wait" id="qr-wait-extra">Gerando seu código Pix…</div></div>
-            <p class="hint" style="text-align:center;margin-top:15px">Este código vale por <span class="mono" id="extra-pix-timer" style="color:var(--warn);font-weight:700">30:00</span>.</p>
-            <div class="copyrow">
-              <input id="extra-pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola do carro extra">
-              <button id="btn-copy-extra" type="button">Copiar</button>
-            </div>
-            <div class="waiting" id="extra-pix-waiting" hidden style="margin-top:14px"><span class="spinner"></span> Aguardando o pagamento…</div>
-            <button class="btn btn-accent btn-block" id="btn-demo-extra-paid" type="button" hidden style="margin-top:14px;padding:15px">Simular pagamento confirmado (demonstração)</button>
-          </div>
-          <div id="extra-cpf-wrap" hidden style="margin-top:16px">
-            <p id="extra-cpf-text" style="margin:0 0 10px;color:var(--muted);line-height:1.55">Para gerar o Pix do carro extra, informe o CPF do pagador.</p>
-            <div class="field"><label class="f" for="extra-cpf">CPF do pagador</label><input id="extra-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" placeholder="000.000.000-00" maxlength="14" autocomplete="off" aria-describedby="extra-cpf-hint"></div>
-            <p class="hint error" id="extra-cpf-hint" role="status" aria-live="polite" hidden></p>
-          </div>
+          <div class="sub-alert warn" id="extra-pending-wrap" hidden style="margin-top:18px;margin-bottom:0"><div style="flex:1"><b>Você tem um Pix do carro extra aguardando pagamento</b><span>Toque para ver o QR code e terminar o pagamento.</span><br><button class="btn btn-brand btn-sm" id="btn-extra-pending" type="button">Ver o Pix</button></div></div>
           <p class="hint" id="extra-cars-hint" role="status" aria-live="polite" hidden style="margin-top:14px"></p>
           <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:18px">
             <button class="btn btn-accent btn-sm" id="btn-add-extra" type="button">Adicionar carro extra — R$ 24,90/mês</button>
@@ -5343,42 +5351,44 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
         <div class="apps-grid" id="apps-grid"></div>
       </section>
 
-      <!-- CALCULADORA DE QUITAÇÃO: estimativa 100% no front, sem gravar dados -->
+      <!-- CALCULADORA DE QUITAÇÃO (grátis para todos): estimativa
+           100% no front, sem gravar dados. Visual do print do Andrew:
+           selo verde, título em duas cores e cartão branco com os
+           4 campos empilhados. -->
       <section class="app-tab" id="tab-calculadora">
         <button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>
-        <div class="page-head">
-          <div>
-            <h1>🧮 Calculadora de quitação</h1>
-            <p>Estime por quanto o banco pode aceitar quitar o seu financiamento.</p>
-          </div>
-        </div>
         <div class="calc-wrap">
-          <form class="card" id="calc-form" novalidate>
+          <span class="calc-seal">💰 SIMULAÇÃO GRÁTIS</span>
+          <h1 class="calc-title">🧮 Quanto custa <span class="calc-green">quitar o seu carro?</span></h1>
+          <p class="calc-sub">Preencha 4 dados e veja <b>por quanto o banco pode aceitar fechar a dívida.</b></p>
+          <form class="card calc-card" id="calc-form" novalidate>
             <div class="field">
-              <label class="f" for="calc-banco">Banco do financiamento</label>
+              <label class="f" for="calc-banco">🏦 Banco do financiamento</label>
               <select id="calc-banco" aria-describedby="calc-banco-error">
                 <option value="">Selecione o banco</option>
               </select>
               <p class="hint error" id="calc-banco-error" role="alert" hidden></p>
             </div>
             <div class="field">
-              <label class="f" for="calc-parcela">Valor da parcela (R$)</label>
-              <input id="calc-parcela" type="text" inputmode="decimal" placeholder="Ex.: 1.250,00" autocomplete="off" aria-describedby="calc-parcela-error">
+              <label class="f" for="calc-parcela">💵 Valor da parcela</label>
+              <div class="calc-money">
+                <span class="calc-money-prefix" aria-hidden="true">R$</span>
+                <input id="calc-parcela" type="text" inputmode="decimal" placeholder="Ex.: 1.250,00" autocomplete="off" aria-describedby="calc-parcela-error">
+              </div>
               <p class="hint error" id="calc-parcela-error" role="alert" hidden></p>
             </div>
-            <div class="form-grid">
-              <div class="field">
-                <label class="f" for="calc-faltam">Parcelas que faltam</label>
-                <input id="calc-faltam" type="text" inputmode="numeric" placeholder="Ex.: 36" autocomplete="off" aria-describedby="calc-faltam-error">
-                <p class="hint error" id="calc-faltam-error" role="alert" hidden></p>
-              </div>
-              <div class="field">
-                <label class="f" for="calc-atraso">Parcelas em atraso</label>
-                <input id="calc-atraso" type="text" inputmode="numeric" placeholder="Ex.: 14" autocomplete="off" aria-describedby="calc-atraso-error">
-                <p class="hint error" id="calc-atraso-error" role="alert" hidden></p>
-              </div>
+            <div class="field">
+              <label class="f" for="calc-faltam">📅 Parcelas que faltam</label>
+              <input id="calc-faltam" type="text" inputmode="numeric" placeholder="Ex.: 36" autocomplete="off" aria-describedby="calc-faltam-error">
+              <p class="hint error" id="calc-faltam-error" role="alert" hidden></p>
             </div>
-            <button class="btn btn-accent btn-block" type="submit" style="padding:17px;font-size:17px">Calcular</button>
+            <div class="field">
+              <label class="f" for="calc-atraso">⚠️ Parcelas em atraso</label>
+              <input id="calc-atraso" type="text" inputmode="numeric" placeholder="Ex.: 14" autocomplete="off" aria-describedby="calc-atraso-error">
+              <p class="hint error" id="calc-atraso-error" role="alert" hidden></p>
+            </div>
+            <button class="btn btn-accent btn-block calc-btn" type="submit">🧮 Calcular minha quitação</button>
+            <p class="calc-foot">Valor estimado. A proposta final depende da análise do banco.</p>
           </form>
           <div id="calc-result" aria-live="polite"></div>
         </div>
@@ -5616,6 +5626,72 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
           <div class="sec-title"><h2>Estrutura <span class="chip chip-blue">👑 Só você</span></h2></div>
           <p class="est-note">Estrutura de cobrança e de custos do Alerta Total, em organograma: <b>o que entra</b>, <b>o que cada operação custa</b> e <b>por onde o dinheiro sai</b> em cada carro vigiado. Página só sua — nem admin nem moderador enxergam.</p>
           <div id="adm-estrutura-body" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- CARRO EXTRA: página dedicada do Pix (#/carro-extra), só o
+           pagamento — nenhum plano ou outro conteúdo embaixo -->
+      <section class="app-tab" id="tab-carro-extra">
+        <div class="extra-pix-page">
+          <button class="sub-back" id="btn-extra-back" type="button">← Voltar</button>
+          <div class="card extra-pix-card">
+            <span class="chip chip-blue">CARRO EXTRA</span>
+            <h1 id="extra-page-title">🚗 Carro extra — R$ 24,90/mês</h1>
+            <p id="extra-pix-demo-badge" hidden style="margin:10px 0 0"><span class="chip chip-blue" style="font-size:13px;padding:8px 14px">🧪 Demonstração — nenhum pagamento real</span></p>
+            <div id="extra-page-main">
+              <div class="extra-summary" id="extra-page-summary">
+                <div class="summary-row"><span>Plano atual</span><b id="extra-sum-plan">—</b></div>
+                <div class="summary-row"><span>Vagas</span><b id="extra-sum-slots">—</b></div>
+                <div class="summary-row summary-total"><span>Novo valor mensal</span><b id="extra-sum-monthly">—</b></div>
+              </div>
+              <p class="extra-page-phrase" id="extra-page-phrase">Pague este Pix para liberar 1 vaga extra agora. Nos próximos meses o extra entra na mensalidade.</p>
+              <p class="hint" id="extra-page-hint" role="status" aria-live="polite" hidden style="margin-top:14px"></p>
+              <div id="extra-generate-wrap">
+                <div id="extra-cpf-wrap" hidden style="margin-top:16px">
+                  <p id="extra-cpf-text" style="margin:0 0 10px;color:var(--muted);line-height:1.55">Para gerar o Pix do carro extra, informe o CPF do pagador.</p>
+                  <div class="field"><label class="f" for="extra-cpf">CPF do pagador</label><input id="extra-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" placeholder="000.000.000-00" maxlength="14" autocomplete="off" aria-describedby="extra-cpf-hint"></div>
+                  <p class="hint error" id="extra-cpf-hint" role="status" aria-live="polite" hidden></p>
+                </div>
+                <div class="extra-page-actions">
+                  <button class="btn btn-accent btn-block" id="btn-generate-extra-pix" type="button" style="padding:16px;font-size:17px">Gerar Pix de R$ 24,90</button>
+                </div>
+              </div>
+              <div id="extra-pix-wrap" hidden>
+                <p id="extra-pix-amount" style="text-align:center;font-weight:900;font-size:18px;color:var(--brand);margin:18px 0 2px"></p>
+                <p class="hint" id="extra-pix-text" style="text-align:center;margin:6px 0 0"></p>
+                <div class="qr" style="margin-top:12px"><img id="qr-img-extra" alt="QR code Pix do carro extra" hidden><div class="qr-wait" id="qr-wait-extra">Gerando seu código Pix…</div></div>
+                <p class="hint" style="text-align:center;margin-top:15px">Este código vale por <span class="mono" id="extra-pix-timer" style="color:var(--warn);font-weight:700">30:00</span>.</p>
+                <div class="copyrow">
+                  <input id="extra-pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola do carro extra">
+                  <button id="btn-copy-extra" type="button">Copiar código</button>
+                </div>
+                <div class="waiting" id="extra-pix-waiting" hidden style="margin-top:14px"><span class="spinner"></span> Aguardando pagamento…</div>
+                <button class="btn btn-accent btn-block" id="btn-demo-extra-paid" type="button" hidden style="margin-top:14px;padding:15px">Simular pagamento confirmado</button>
+                <div class="extra-page-actions">
+                  <button class="btn btn-ghost btn-block" id="btn-cancel-extra-pix" type="button" style="padding:15px;color:var(--bad)">Cancelar este Pix</button>
+                </div>
+              </div>
+              <div id="extra-pix-expired" hidden>
+                <p id="extra-expired-text" style="text-align:center;font-weight:900;font-size:18px;color:var(--brand-ink);margin:20px 0 0">Este Pix expirou.</p>
+                <div class="extra-page-actions">
+                  <button class="btn btn-accent btn-block" id="btn-regenerate-extra-pix" type="button" style="padding:16px;font-size:17px">Gerar novo Pix</button>
+                </div>
+              </div>
+            </div>
+            <div id="extra-page-success" hidden>
+              <h2 id="extra-success-title" style="margin:16px 0 0;font-size:23px;line-height:1.35;color:var(--brand-ink)">✅ Vaga extra liberada! Agora você pode adicionar mais um carro.</h2>
+              <div class="extra-page-actions">
+                <button class="btn btn-accent btn-block" id="btn-extra-add-now" type="button" style="padding:16px;font-size:17px">Adicionar o carro agora</button>
+                <button class="btn btn-ghost btn-block" id="btn-extra-success-back" type="button" style="padding:15px">Voltar</button>
+              </div>
+            </div>
+            <div id="extra-page-blocked" hidden>
+              <p style="margin:14px 0 0;color:var(--muted);line-height:1.55">O carro extra é para quem tem um plano pago ativo. Escolha um plano para vigiar seus carros — depois, se precisar de mais vagas, é só adicionar o extra aqui.</p>
+              <div class="extra-page-actions">
+                <button class="btn btn-accent btn-block" id="btn-extra-blocked-plans" type="button" style="padding:16px;font-size:17px">Ver planos</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -6132,7 +6208,7 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2037";
+const APP_VERSION = "2026-12-21-2049";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6393,10 +6469,11 @@ var ROUTES={
   "verificar-contrato":{view:"verificar-contrato"},
   assinar:{view:"assinar"},
   pagamento:{view:"app",tab:"pagamento"},
+  "carro-extra":{view:"app",tab:"carro-extra"},
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -7579,7 +7656,7 @@ function showTab(tab,opts){
   /* cadastro e detalhe são telas próprias, mas quem fica aceso no menu é a Carteira;
      idem a página de avisos, que acende Alertas; a assinatura de contratos
      e a calculadora moram em Nossas aplicações, então acendem Aplicações */
-  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":((tab==="contratos"||tab==="calculadora")?"aplicacoes":tab));
+  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":((tab==="contratos"||tab==="calculadora")?"aplicacoes":(tab==="carro-extra"?((typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes"):tab)));
   document.querySelectorAll("[data-tab]").forEach(function(b){
     if(b.closest(".side-nav")||b.closest(".bottom-nav"))b.setAttribute("aria-current",b.dataset.tab===navTab?"true":"false");
   });
@@ -7595,6 +7672,7 @@ function showTab(tab,opts){
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
   if(tab==="alertas")markAlertsRead();
   if(tab==="configuracoes"){renderConfigView();renderConfig()}
+  if(tab==="carro-extra"&&typeof onExtraPageTab==="function")onExtraPageTab();
   if(tab==="ajuda"){renderHelpView();renderHelp()}
   /* contrato/pagamento abertos direto pelo endereço: caixa do cupom
      no plano escolhido e código já digitado de volta no campo */
@@ -9822,11 +9900,18 @@ function calcErro(campo,msg){
     }else{
       html+='<div class="calc-note">Este banco não tem régua conhecida — a Facilita analisa o seu caso.</div>';
     }
-    html+='<p class="calc-disclaimer">Valores estimados — a proposta final depende de análise e aprovação do banco.</p>'+
+    html+='<p class="calc-disclaimer">Valores estimados. A quitação final é conforme análise e aprovação do banco.</p>'+
       '<div class="calc-facilita"><p>Quer que a Facilita negocie por você?</p>'+
-      '<button class="btn btn-brand" data-negotiate type="button">Falar com a Facilita</button></div></div>';
+      '<button class="btn btn-brand" data-negotiate type="button">Falar com a Facilita</button></div>'+
+      '<button class="btn btn-ghost calc-redo" id="calc-redo" type="button">↩️ Refazer o cálculo</button></div>';
     result.innerHTML=html;
     result.scrollIntoView({behavior:"smooth",block:"nearest"});
+    var redo=document.getElementById("calc-redo");
+    if(redo)redo.addEventListener("click",function(){
+      result.innerHTML="";
+      form.scrollIntoView({behavior:"smooth",block:"start"});
+      sel.focus();
+    });
   });
 })();
 renderAplicacoes();
@@ -9865,6 +9950,11 @@ function updatePlanLockUI(){
 function refreshPlanUI(){
   updatePlanLockUI();
   renderExtraSection();
+  /* atualizou direto em #/carro-extra: quando o plano chega, busca o
+     estado dos extras (e um Pix pendente reaparece na página) */
+  if(currentTab==="carro-extra"&&typeof extraCars!=="undefined"&&extraPlanNow()&&
+     !extraCars.status&&!extraCars.loading&&!extraCars.paying&&
+     Date.now()-(extraCars.lastStatusAt||0)>10000)loadExtraStatus(true);
   /* segunda saída da carteira cheia: só Essencial/Plus mostram */
   document.getElementById("btn-slot-plans").hidden=true;
   var p=state.plan,used=state.vehicles.length;
@@ -10001,12 +10091,18 @@ function refreshPlanUI(){
 }
 
 /* ---------- carros extras (todos os planos pagos) ----------
-   Back: Edge Function vehicle-extra {acao:"status"|"adicionar"|"cancelar"}.
+   Back: Edge Function vehicle-extra
+   {acao:"status"|"adicionar"|"cancelar"|"cancelar_pix"}.
    "adicionar" devolve o Pix de R$ 24,90 do primeiro mês; pago, a vaga
    soma sozinha e a mensalidade passa a incluir o extra. "cancelar"
    devolve o novo estado e, no Pix Automático, pode devolver um QR de
-   consentimento para autorizar a mudança no app do banco. */
-var extraCars={status:null,loading:false,busy:false,paying:false,paymentId:null,consentFrom:null,pollInt:null,timerInt:null,expiresAt:null,pollTries:0,needsCpf:false};
+   consentimento para autorizar a mudança no app do banco.
+   O Pix mora numa página só dele (#/carro-extra): em Meu plano fica
+   só o status e o botão — nada de QR no meio dos planos. Voltar não
+   perde o Pix: o status devolve pending_pix e ele reaparece na
+   página enquanto estiver válido. */
+var extraCars={status:null,loading:false,busy:false,paying:false,paymentId:null,consentFrom:null,pollInt:null,timerInt:null,expiresAt:null,pollTries:0,needsCpf:false,
+  mode:null,pixData:null,pageState:"generate",returnTo:"plano",successMode:null,successDemo:false,cancellingPix:false,expiredMsg:"",lastStatusAt:0};
 /* Plano atual com direito a carro extra e assinatura cobrável:
    equipe e acesso liberado não têm mensalidade, então não têm extra. */
 function extraPlanNow(){
@@ -10020,15 +10116,21 @@ function extraPlanNow(){
   return cur;
 }
 function extraHint(msg,kind){
-  var hint=document.getElementById("extra-cars-hint");
-  if(!hint)return;
-  hint.hidden=!msg;
-  hint.className="hint"+(kind?" "+kind:"");
-  hint.textContent=msg||"";
+  /* o aviso aparece onde a pessoa está: na página do Pix ou na
+     seção de Meu plano, nunca nos dois lugares */
+  var onPage=currentTab==="carro-extra";
+  [["extra-cars-hint",!onPage],["extra-page-hint",onPage]].forEach(function(pair){
+    var hint=document.getElementById(pair[0]);
+    if(!hint)return;
+    var show=!!msg&&pair[1];
+    hint.hidden=!show;
+    hint.className="hint"+(kind?" "+kind:"");
+    hint.textContent=show?(msg||""):"";
+  });
 }
 /* Conta ainda sem cliente de pagamento: o back pede o CPF do pagador
-   (needs_cpf) e o campo aparece no próprio cartão/modal — a pessoa
-   completa ali mesmo e gera o Pix, sem procurar outra tela. */
+   (needs_cpf) e o campo aparece na página do Pix, antes de gerar —
+   a pessoa completa ali mesmo, sem procurar outra tela. */
 var EXTRA_CPF_TEXT="Para gerar o Pix do carro extra, informe o CPF do pagador.";
 function extraNeedsCpf(){return !!extraCars.needsCpf&&!extraDemoNow()}
 function setExtraCpfError(msg){
@@ -10045,32 +10147,161 @@ function showExtraCpfField(msg){
   if(text)text.textContent=(msg&&!/complete seus dados de pagamento/i.test(msg))?msg:EXTRA_CPF_TEXT;
   extraHint("");
   renderExtraSection();
-  var card=document.getElementById("extra-cars-card");
-  if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
   var input=document.getElementById("extra-cpf");
-  if(input)input.focus({preventScroll:true});
+  if(input&&currentTab==="carro-extra")input.focus({preventScroll:true});
 }
 function renderExtraSection(){
   var card=document.getElementById("extra-cars-card");
   if(!card)return;
   var plan=extraPlanNow();
   card.hidden=!plan;
-  if(!plan){stopExtraPix();return}
+  if(!plan){stopExtraPix();renderExtraPage();return}
   var st=extraCars.status;
   document.getElementById("extra-cars-desc").innerHTML="Seu plano <b>"+esc(plan.name)+"</b> inclui <b>"+plan.slots+" carros</b>. Precisa vigiar mais? Adicione carro extra por <b>R$ "+EXTRA_CAR_PRICE+"/mês</b> por carro, sem trocar de plano — o valor entra na sua mensalidade.";
   document.getElementById("extra-cars-count").textContent=st&&st.extra_cars!=null?String(st.extra_cars):"—";
   document.getElementById("extra-cars-slots").textContent=st&&st.slots!=null?String(st.slots):"—";
   document.getElementById("extra-cars-total").textContent=st&&st.monthly_total!=null?fmtMoney(st.monthly_total)+"/mês":"—";
+  /* Pix aguardando pagamento: aviso curto aqui, o QR só na página */
+  var pendingWrap=document.getElementById("extra-pending-wrap");
+  if(pendingWrap)pendingWrap.hidden=!extraPixPending();
   var cancelBtn=document.getElementById("btn-cancel-extra");
   cancelBtn.hidden=!(st&&Number(st.extra_cars)>0);
   cancelBtn.disabled=extraCars.busy||extraCars.paying;
-  document.getElementById("btn-add-extra").disabled=extraCars.busy||extraCars.loading||extraCars.paying;
+  document.getElementById("btn-add-extra").disabled=extraCars.busy||extraCars.loading;
+  renderExtraPage();
+}
+/* Pix do carro extra aguardando pagamento (nesta tela ou devolvido
+   pelo back em pending_pix): a seção avisa e a página mostra o QR. */
+function extraPixPending(){
+  if(extraCars.paying&&extraCars.mode==="add")return true;
+  return !!(extraCars.status&&extraCars.status.pending_pix);
+}
+/* Aceita o Pix como o back devolve (adicionar ou pending_pix do
+   status), com os nomes de campo que ele usar. */
+function normalizeExtraPixData(data){
+  if(!data)return null;
+  if(typeof data==="string")return {qr_code:data};
+  if(typeof data!=="object")return null;
+  var src=(data.pending_pix&&typeof data.pending_pix==="object")?data.pending_pix:data;
+  return {
+    payment_id:src.payment_id||src.paymentId||src.id||data.payment_id||null,
+    qr_code:src.qr_code||src.qrCode||src.copy_paste||src.pix_code||src.code||"",
+    qr_code_base64:src.qr_code_base64||src.qrCodeBase64||src.qr_base64||src.qr_image||src.image||"",
+    amount:src.amount!=null?src.amount:(src.value!=null?src.value:data.amount),
+    expires_at:src.expires_at||src.expiresAt||src.expiration||src.expires||data.expires_at||null,
+    new_monthly_total:src.new_monthly_total!=null?src.new_monthly_total:data.new_monthly_total,
+    demo:!!(src.demo||data.demo)
+  };
+}
+function extraPendingPixData(){
+  var st=extraCars.status;
+  if(!st||!st.pending_pix)return null;
+  return normalizeExtraPixData(st.pending_pix===true?{}:st.pending_pix);
+}
+function extraPlanPriceNumber(plan){
+  return parseFloat(String(plan.price).replace(/\./g,"").replace(",","."))||0;
+}
+/* Página dedicada do Pix (#/carro-extra): título, resumo curto e um
+   estado por vez — gerar, aguardando, expirado ou sucesso. */
+function renderExtraPage(){
+  if(typeof extraCars==="undefined"||!extraCars)return;
+  var main=document.getElementById("extra-page-main");
+  if(!main)return;
+  var plan=extraPlanNow();
+  var success=extraCars.pageState==="success";
+  document.getElementById("extra-page-blocked").hidden=!!plan;
+  document.getElementById("extra-page-success").hidden=!(plan&&success);
+  main.hidden=!plan||success;
+  document.getElementById("btn-extra-back").hidden=!!(plan&&success);
+  var badge=document.getElementById("extra-pix-demo-badge");
+  if(badge)badge.hidden=!extraDemoNow();
+  if(!plan)return;
+  var consent=extraCars.mode==="consent"&&(extraCars.pageState==="pix"||extraCars.pageState==="expired");
+  document.getElementById("extra-page-title").textContent=consent
+    ?"Confirmar a mudança no Pix Automático"
+    :"🚗 Carro extra — R$ "+EXTRA_CAR_PRICE+"/mês";
+  var st=extraCars.status;
+  var extraCount=st&&st.extra_cars!=null?Number(st.extra_cars)||0:0;
+  var slotsNow=st&&st.slots!=null?Number(st.slots)
+    :(effectiveSlots()!=null?effectiveSlots():plan.slots+extraCount);
+  var monthlyNow=st&&st.monthly_total!=null?Number(st.monthly_total)
+    :Math.round((extraPlanPriceNumber(plan)+24.9*extraCount)*100)/100;
+  var newMonthly=extraCars.pixData&&extraCars.pixData.new_monthly_total!=null
+    ?Number(extraCars.pixData.new_monthly_total)
+    :Math.round((monthlyNow+24.9)*100)/100;
+  document.getElementById("extra-page-summary").hidden=consent;
+  document.getElementById("extra-sum-plan").textContent=plan.name;
+  document.getElementById("extra-sum-slots").textContent=slotsNow+" → "+(slotsNow+1);
+  document.getElementById("extra-sum-monthly").textContent=fmtMoney(newMonthly)+"/mês";
+  document.getElementById("extra-page-phrase").hidden=consent||extraCars.pageState==="pix";
+  document.getElementById("extra-generate-wrap").hidden=extraCars.pageState!=="generate";
   var cpfWrap=document.getElementById("extra-cpf-wrap");
   if(cpfWrap){
-    cpfWrap.hidden=!(extraNeedsCpf()&&!extraCars.paying);
+    cpfWrap.hidden=!(extraNeedsCpf()&&extraCars.pageState==="generate");
     var cpfInput=document.getElementById("extra-cpf");
     if(cpfInput)cpfInput.disabled=extraCars.busy;
   }
+  var genBtn=document.getElementById("btn-generate-extra-pix");
+  if(genBtn){
+    var pendingNoQr=!!extraPendingPixData()&&!extraCars.paying;
+    genBtn.disabled=extraCars.busy||extraCars.loading;
+    genBtn.textContent=extraCars.busy?"Gerando o Pix do carro extra…"
+      :(pendingNoQr?"Ver o Pix de R$ "+EXTRA_CAR_PRICE:"Gerar Pix de R$ "+EXTRA_CAR_PRICE);
+  }
+  document.getElementById("extra-pix-wrap").hidden=extraCars.pageState!=="pix";
+  var cancelPixBtn=document.getElementById("btn-cancel-extra-pix");
+  if(cancelPixBtn){
+    cancelPixBtn.hidden=consent;
+    cancelPixBtn.disabled=extraCars.cancellingPix;
+    cancelPixBtn.textContent=extraCars.cancellingPix?"Cancelando este Pix…":"Cancelar este Pix";
+  }
+  document.getElementById("extra-pix-expired").hidden=extraCars.pageState!=="expired";
+  var expiredText=document.getElementById("extra-expired-text");
+  if(expiredText)expiredText.textContent=extraCars.expiredMsg||"Este Pix expirou.";
+  var regenBtn=document.getElementById("btn-regenerate-extra-pix");
+  if(regenBtn)regenBtn.hidden=extraCars.mode==="consent";
+  if(success){
+    document.getElementById("extra-success-title").textContent=extraCars.successMode==="consent"
+      ?"✅ Carro extra cancelado. Sua mensalidade já caiu R$ "+EXTRA_CAR_PRICE+"."
+      :"✅ Vaga extra liberada! Agora você pode adicionar mais um carro.";
+    document.getElementById("btn-extra-add-now").hidden=extraCars.successMode==="consent";
+  }
+}
+/* Abre a página do Pix lembrando de onde a pessoa veio (Meu plano ou
+   Carteira) para o Voltar cair no lugar certo. Sucesso antigo não
+   reaparece: tocar em adicionar de novo abre o gerar. */
+function openExtraPage(returnTo,opts){
+  if(returnTo)extraCars.returnTo=returnTo;
+  if(extraCars.pageState==="success"||extraCars.pageState==="expired"){
+    extraCars.pageState="generate";extraCars.pixData=null;extraCars.expiredMsg="";
+  }
+  showView("app",opts);showTab("carro-extra",opts);
+}
+function onExtraPageTab(){
+  renderExtraPage();
+  loadExtraStatus(true);
+}
+function extraPageBack(){
+  if(extraCars.returnTo==="carteira")showTab("garagem");
+  else openPlano();
+  if(extraCars.pageState==="success"){
+    extraCars.pageState="generate";extraCars.pixData=null;renderExtraPage();
+  }
+}
+/* Pix pendente devolvido pelo back: reaparece na página enquanto
+   válido, sem gerar outro. */
+function maybeShowPendingExtraPix(){
+  if(extraCars.paying||extraCars.pageState!=="generate")return;
+  var data=extraPendingPixData();
+  if(!data||!data.qr_code)return;
+  var expiresAt=data.expires_at?new Date(data.expires_at).getTime():0;
+  if(expiresAt&&expiresAt<=Date.now()){
+    extraCars.pageState="expired";extraCars.expiredMsg="Este Pix expirou.";
+    if(extraCars.status)delete extraCars.status.pending_pix;
+    renderExtraSection();
+    return;
+  }
+  showExtraPix(data,"add");
 }
 /* Demonstração (sem back): estado fictício dos extras, sem chamar
    vehicle-extra nem gerar cobrança — só para ver/testar o fluxo. */
@@ -10113,7 +10344,7 @@ function loadExtraStatus(force){
   }
   if(extraCars.loading)return Promise.resolve(extraCars.status);
   if(extraCars.status&&!force){renderExtraSection();return Promise.resolve(extraCars.status)}
-  extraCars.loading=true;renderExtraSection();
+  extraCars.loading=true;extraCars.lastStatusAt=Date.now();renderExtraSection();
   return invokeFn("vehicle-extra",{acao:"status"}).then(function(data){
     extraCars.loading=false;
     extraCars.status=data||null;
@@ -10126,6 +10357,8 @@ function loadExtraStatus(force){
     }
     extraHint("");
     renderExtraSection();
+    /* entrou na página com Pix pendente: ele reaparece aqui */
+    if(currentTab==="carro-extra")maybeShowPendingExtraPix();
     return data;
   }).catch(function(err){
     extraCars.loading=false;
@@ -10138,17 +10371,31 @@ function loadExtraStatus(force){
 function stopExtraPix(){
   clearInterval(extraCars.pollInt);clearInterval(extraCars.timerInt);
   extraCars.pollInt=null;extraCars.timerInt=null;
-  extraCars.paying=false;extraCars.paymentId=null;extraCars.consentFrom=null;
+  extraCars.paying=false;extraCars.paymentId=null;extraCars.consentFrom=null;extraCars.mode=null;
 }
-function showExtraPix(data,mode){
+/* Sai da conta / entra na demonstração: a página do Pix volta ao
+   estado de gerar, sem QR de outra conta aparecendo. */
+function resetExtraPixPage(){
+  stopExtraPix();
+  extraCars.pixData=null;extraCars.pageState="generate";
+  extraCars.successMode=null;extraCars.successDemo=false;
+  extraCars.cancellingPix=false;extraCars.expiredMsg="";extraCars.needsCpf=false;
+  var wrap=document.getElementById("extra-pix-wrap");
+  if(wrap)wrap.hidden=true;
+  renderExtraPage();
+}
+function showExtraPix(rawData,mode){
+  var data=normalizeExtraPixData(rawData)||{};
   stopExtraPix();
   extraCars.paying=true;
+  extraCars.needsCpf=false;
+  extraCars.mode=mode;
+  extraCars.pixData=data;
+  extraCars.pageState="pix";
+  extraCars.expiredMsg="";
   extraCars.pollTries=0;
   extraCars.paymentId=data.payment_id||null;
   extraCars.expiresAt=data.expires_at?new Date(data.expires_at).getTime():Date.now()+30*60*1000;
-  document.getElementById("extra-pix-wrap").hidden=false;
-  var demoBadge=document.getElementById("extra-pix-demo-badge");
-  if(demoBadge)demoBadge.hidden=!data.demo;
   var demoPaidBtn=document.getElementById("btn-demo-extra-paid");
   if(demoPaidBtn)demoPaidBtn.hidden=!data.demo;
   document.getElementById("extra-pix-amount").textContent=mode==="consent"
@@ -10165,12 +10412,15 @@ function showExtraPix(data,mode){
     ?"🧪 Demonstração: este QR e este código são fictícios, nenhum pagamento real é gerado. Toque em “Simular pagamento confirmado” para ver a vaga liberando."
     :'<span class="spinner"></span> '+(mode==="consent"
     ?"Aguardando a confirmação no app do seu banco…"
-    :"Aguardando o pagamento — a vaga libera sozinha assim que confirmar…");
+    :"Aguardando pagamento…");
+  extraHint("");
   renderExtraSection();
   startExtraTimer(mode);
   extraCars.pollInt=setInterval(function(){pollExtraPix(mode)},4000);
   pollExtraPix(mode);
-  document.getElementById("extra-cars-card").scrollIntoView({behavior:"smooth",block:"center"});
+  /* o QR só aparece na página dele — consentimento do cancelamento
+     também vem para cá, nada de Pix no meio dos planos */
+  if(currentTab!=="carro-extra")showTab("carro-extra");
 }
 function startExtraTimer(mode){
   clearInterval(extraCars.timerInt);
@@ -10180,29 +10430,35 @@ function startExtraTimer(mode){
     el.textContent=fmtPixCountdown(left);
     if(left<=0){
       stopExtraPix();
-      document.getElementById("extra-pix-wrap").hidden=true;
+      if(extraCars.status)delete extraCars.status.pending_pix;
+      extraCars.pageState="expired";
+      extraCars.mode=mode;
+      extraCars.expiredMsg=mode==="consent"
+        ?"Este código expirou. Volte para Meu plano para conferir o estado dos seus extras; se o cancelamento não tiver valido, fale com a gente na Ajuda."
+        :"Este Pix expirou.";
       renderExtraSection();
-      if(mode==="consent"){
-        extraHint("Este código expirou. Reabra Meu plano para conferir o estado dos seus extras; se o cancelamento não tiver valido, fale com a gente na Ajuda.","error");
-        loadExtraStatus(true);
-      }else{
-        extraHint("Este código Pix expirou e nada foi cobrado. Toque em Adicionar carro extra para gerar um novo.","error");
-      }
+      if(mode==="consent")loadExtraStatus(true);
     }
   }
   tick();extraCars.timerInt=setInterval(tick,1000);
 }
 function extraPixDone(mode){
   stopExtraPix();
-  document.getElementById("extra-pix-wrap").hidden=true;
+  if(extraCars.status)delete extraCars.status.pending_pix;
+  extraCars.pageState="success";
+  extraCars.successMode=mode;
+  extraCars.successDemo=false;
   extraHint("");
+  renderExtraSection();
   loadDashboard({force:true}).then(function(){return loadExtraStatus(true)}).then(function(){
-    toast(mode==="consent"
+    renderExtraSection();
+    /* na página, quem avisa é a tela de sucesso; fora dela, o toast */
+    if(currentTab!=="carro-extra")toast(mode==="consent"
       ?"Carro extra cancelado. Sua mensalidade já caiu R$ "+EXTRA_CAR_PRICE+"."
       :"Carro extra liberado! A vaga já está na sua carteira.");
   }).catch(function(){
     renderExtraSection();loadExtraStatus(true);
-    toast(mode==="consent"?"Carro extra cancelado.":"Carro extra liberado! A vaga já está na sua carteira.");
+    if(currentTab!=="carro-extra")toast(mode==="consent"?"Carro extra cancelado.":"Carro extra liberado! A vaga já está na sua carteira.");
   });
 }
 function pollExtraPix(mode){
@@ -10214,11 +10470,15 @@ function pollExtraPix(mode){
       if(data.status==="approved")extraPixDone(mode);
       else if(data.status==="rejected"||data.status==="expired"||data.status==="cancelled"||data.status==="refunded"){
         stopExtraPix();
-        document.getElementById("extra-pix-wrap").hidden=true;
+        if(extraCars.status)delete extraCars.status.pending_pix;
+        extraCars.pageState="expired";
+        extraCars.mode=mode;
+        extraCars.expiredMsg=data.status==="expired"&&mode!=="consent"
+          ?"Este Pix expirou."
+          :(mode==="consent"
+            ?"A confirmação não foi concluída. Volte para Meu plano para conferir o estado dos seus extras."
+            :"Pagamento não confirmado e nada foi cobrado.");
         renderExtraSection();
-        extraHint(mode==="consent"
-          ?"A confirmação não foi concluída. Reabra Meu plano para conferir o estado dos seus extras."
-          :"Pagamento não confirmado e nada foi cobrado. Toque em Adicionar carro extra para gerar um novo código.","error");
         if(mode==="consent")loadExtraStatus(true);
       }
     }).catch(function(){/* polling silencioso */});
@@ -10229,7 +10489,7 @@ function pollExtraPix(mode){
     if(extraCars.pollTries>30){
       clearInterval(extraCars.pollInt);extraCars.pollInt=null;
       var wait=document.getElementById("extra-pix-waiting");
-      wait.innerHTML="Se você já autorizou no app do banco, aguarde um pouco e reabra Meu plano para conferir.";
+      wait.innerHTML="Se você já autorizou no app do banco, aguarde um pouco e volte para Meu plano para conferir.";
       return;
     }
     invokeFn("vehicle-extra",{acao:"status"}).then(function(data){
@@ -10241,17 +10501,17 @@ function pollExtraPix(mode){
     }).catch(function(){/* polling silencioso */});
   }
 }
+/* Gerar o Pix: só acontece na página dedicada (#/carro-extra).
+   Se já houver Pix pendente, o back reutiliza o mesmo código. */
 function startAddExtra(){
   if(extraCars.busy)return;
-  if(extraCars.paying){
-    document.getElementById("extra-cars-card").scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
+  if(extraCars.paying){openExtraPage(extraCars.returnTo);return}
   if(!extraPlanNow()){openPlano();return}
+  extraCars.pageState="generate";extraCars.expiredMsg="";
   if(extraDemoNow()){
     /* demonstração: Pix do 1º mês simulado, sem vehicle-extra */
     var demoPlan=extraPlanNow();
-    var demoBase=parseFloat(String(demoPlan.price).replace(/\./g,"").replace(",","."))||0;
+    var demoBase=extraPlanPriceNumber(demoPlan);
     var demoCount=Math.max(0,Number(state.demoExtraCount)||0);
     showExtraPix({demo:true,amount:24.9,
       new_monthly_total:Math.round((demoBase+24.9*(demoCount+1))*100)/100,
@@ -10266,39 +10526,69 @@ function startAddExtra(){
     if(!validCpf(cpf)){
       setExtraCpfError("CPF inválido. Confira os números.");
       document.getElementById("extra-cpf").focus({preventScroll:true});
+      renderExtraPage();
       return;
     }
     setExtraCpfError("");
   }
   extraCars.busy=true;extraHint("");renderExtraSection();
-  var btn=document.getElementById("btn-add-extra");
-  btn.textContent="Gerando o Pix do carro extra…";
   var payload={acao:"adicionar"};
   if(cpf)payload.cpf=cpf;
   invokeFn("vehicle-extra",payload).then(function(data){
     extraCars.busy=false;
-    btn.textContent="Adicionar carro extra — R$ "+EXTRA_CAR_PRICE+"/mês";
-    if(data&&data.needs_cpf===true){showExtraCpfField(data.error||data.message);return}
+    if(data&&data.needs_cpf===true){showExtraCpfField(data.error||data.message);renderExtraSection();return}
     extraCars.needsCpf=false;
     var cpfInput=document.getElementById("extra-cpf");
     if(cpfInput)cpfInput.value="";
     var cpfText=document.getElementById("extra-cpf-text");
     if(cpfText)cpfText.textContent=EXTRA_CPF_TEXT;
-    if(data&&data.qr_code){
+    var pix=normalizeExtraPixData(data);
+    if(pix&&pix.qr_code){
       showExtraPix(data,"add");
     }else{
-      /* sem QR na resposta: a vaga já foi liberada — recarrega tudo */
+      /* sem QR na resposta: a vaga já foi liberada — sucesso aqui
+         na página e recarrega tudo por trás */
       if(data&&data.extra_cars!=null)extraCars.status=data;
+      if(extraCars.status)delete extraCars.status.pending_pix;
+      extraCars.pageState="success";extraCars.successMode="add";extraCars.successDemo=false;
       renderExtraSection();
       loadDashboard({force:true}).then(function(){return loadExtraStatus(true)}).then(function(){
-        toast("Carro extra liberado! A vaga já está na sua carteira.");
+        renderExtraSection();
       }).catch(function(){renderExtraSection()});
     }
   }).catch(function(err){
     extraCars.busy=false;
-    btn.textContent="Adicionar carro extra — R$ "+EXTRA_CAR_PRICE+"/mês";
-    if(err&&err.data&&err.data.needs_cpf===true){showExtraCpfField(err.message);return}
+    if(err&&err.data&&err.data.needs_cpf===true){showExtraCpfField(err.message);renderExtraSection();return}
     renderExtraSection();
+    extraHint(err.message,"error");
+  });
+}
+/* Cancelar este Pix (página dedicada): volta ao estado de gerar,
+   sem cobrar nada. Na demonstração, só limpa o Pix simulado. */
+function cancelExtraPix(){
+  if(!extraCars.paying||extraCars.mode!=="add"||extraCars.cancellingPix)return;
+  if(extraDemoNow()){
+    stopExtraPix();
+    extraCars.pixData=null;extraCars.pageState="generate";
+    renderExtraSection();
+    extraHint("Este Pix foi cancelado. Você pode gerar um novo quando quiser.");
+    return;
+  }
+  extraCars.cancellingPix=true;renderExtraPage();
+  var payload={acao:"cancelar_pix"};
+  if(extraCars.paymentId)payload.payment_id=extraCars.paymentId;
+  invokeFn("vehicle-extra",payload).then(function(data){
+    extraCars.cancellingPix=false;
+    stopExtraPix();
+    if(data&&data.extra_cars!=null)extraCars.status=data;
+    if(extraCars.status)delete extraCars.status.pending_pix;
+    extraCars.pixData=null;extraCars.pageState="generate";
+    renderExtraSection();
+    extraHint("Este Pix foi cancelado e nada foi cobrado. Você pode gerar um novo quando quiser.");
+    loadExtraStatus(true);
+  }).catch(function(err){
+    extraCars.cancellingPix=false;
+    renderExtraPage();
     extraHint(err.message,"error");
   });
 }
@@ -10329,6 +10619,7 @@ function openCancelExtra(){
       if(data&&data.qr_code){
         /* Pix Automático: falta autorizar a mudança no app do banco */
         if(data.extra_cars!=null)extraCars.status=data;
+        extraCars.returnTo="plano";
         renderExtraSection();
         showExtraPix(data,"consent");
         extraCars.consentFrom=before;
@@ -10350,7 +10641,9 @@ function openCancelExtra(){
   });
 }
 /* Vagas cheias num plano com carro extra: em vez de só mandar trocar
-   de plano, oferece o extra e leva ao fluxo de Meu plano. */
+   de plano, oferece o extra. Tocar em adicionar fecha o modal e abre
+   a página dedicada do Pix (#/carro-extra) — CPF, QR e pagamento
+   ficam todos lá, uma coisa por tela. */
 function slotsFullExtraOffer(){
   if(unlimitedWallet()||!planActiveNow())return null;
   var plan=extraPlanNow();
@@ -10362,15 +10655,11 @@ function slotsFullExtraOffer(){
 function openExtraOffer(opts){
   var plan=slotsFullExtraOffer();
   if(!plan)return false;
-  openPlano(opts);
-  var cardCpf=document.getElementById("extra-cpf");
+  /* veio direto pelo endereço do cadastro (#/adicionar-carro) sem
+     vaga: a tela de trás do modal é a Carteira, com o endereço certo */
+  if(opts&&opts.replace)showTab("garagem",{replace:true,instant:opts.instant});
   openModal('<h2 id="modal-title">Sua carteira está cheia no plano '+esc(plan.name)+'</h2>'+
     '<p class="sub">Você já usa todas as <b>'+effectiveSlots()+' vagas</b>. Adicione um <b>carro extra por R$ '+EXTRA_CAR_PRICE+'/mês</b> e continue vigiando sem trocar de plano — a vaga libera assim que o Pix confirmar e o valor entra na sua mensalidade.</p>'+
-    '<div id="modal-extra-cpf-wrap"'+(extraNeedsCpf()?"":" hidden")+' style="margin:0 0 14px;text-align:left">'+
-    '<p style="margin:0 0 10px;color:var(--muted);line-height:1.55">'+EXTRA_CPF_TEXT+'</p>'+
-    '<div class="field"><label class="f" for="modal-extra-cpf">CPF do pagador</label>'+
-    '<input id="modal-extra-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" placeholder="000.000.000-00" maxlength="14" autocomplete="off" aria-describedby="modal-extra-cpf-hint" value="'+esc(cardCpf?cardCpf.value:"")+'"></div>'+
-    '<p class="hint error" id="modal-extra-cpf-hint" role="status" aria-live="polite" hidden></p></div>'+
     '<div style="display:grid;gap:11px"><button class="btn btn-accent btn-block" id="modal-add-extra" type="button" style="padding:15px">Adicionar carro extra — R$ '+EXTRA_CAR_PRICE+'/mês</button>'+
     '<button class="btn btn-ghost btn-block" id="modal-extra-plans" type="button" style="padding:15px">Ver planos maiores</button>'+
     '<button class="btn btn-ghost btn-block" id="modal-extra-later" type="button" style="padding:15px">Agora não</button></div>');
@@ -10381,58 +10670,26 @@ function openExtraOffer(opts){
     var plans=document.getElementById("app-plans");
     if(plans)plans.scrollIntoView({behavior:"smooth",block:"start"});
   });
-  var modalCpf=document.getElementById("modal-extra-cpf");
-  if(modalCpf){
-    modalCpf.addEventListener("input",function(){
-      modalCpf.value=maskCpf(digits(modalCpf.value));
-      modalCpf.classList.remove("err");
-      var h=document.getElementById("modal-extra-cpf-hint");
-      if(h){h.hidden=true;h.textContent=""}
-    });
-    modalCpf.addEventListener("keydown",function(e){
-      if(e.key==="Enter"){e.preventDefault();document.getElementById("modal-add-extra").click()}
-    });
-  }
-  /* status ainda não carregado: busca e, se a conta precisar do CPF,
-     o campo aparece aqui no modal mesmo */
-  if(!extraDemoNow()&&!extraCars.status){
-    loadExtraStatus().then(function(){
-      var wrap=document.getElementById("modal-extra-cpf-wrap");
-      if(wrap&&extraNeedsCpf())wrap.hidden=false;
-    });
-  }
-  if(!extraNeedsCpf())document.getElementById("modal-add-extra").focus({preventScroll:true});
+  document.getElementById("modal-add-extra").focus({preventScroll:true});
   document.getElementById("modal-add-extra").addEventListener("click",function(){
-    var wrap=document.getElementById("modal-extra-cpf-wrap");
-    var input=document.getElementById("modal-extra-cpf");
-    if(wrap&&!wrap.hidden&&input){
-      var cpf=digits(input.value);
-      if(!validCpf(cpf)){
-        var h=document.getElementById("modal-extra-cpf-hint");
-        if(h){h.hidden=false;h.textContent="CPF inválido. Confira os números."}
-        input.classList.add("err");
-        input.focus({preventScroll:true});
-        return;
-      }
-      document.getElementById("extra-cpf").value=maskCpf(cpf);
-      extraCars.needsCpf=true;
-      setExtraCpfError("");
-      closeModal();
-      openPlano();
-      renderExtraSection();
-      startAddExtra();
-    }else{
-      closeModal();
-      openPlano();
-      loadExtraStatus(true);
-      startAddExtra();
-    }
-    var card=document.getElementById("extra-cars-card");
-    if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+    closeModal();
+    openExtraPage("carteira");
   });
   return true;
 }
-document.getElementById("btn-add-extra").addEventListener("click",startAddExtra);
+/* Em Meu plano, adicionar/ver o Pix só navega para a página dele */
+document.getElementById("btn-add-extra").addEventListener("click",function(){openExtraPage("plano")});
+document.getElementById("btn-extra-pending").addEventListener("click",function(){openExtraPage("plano")});
+document.getElementById("btn-generate-extra-pix").addEventListener("click",startAddExtra);
+document.getElementById("btn-regenerate-extra-pix").addEventListener("click",startAddExtra);
+document.getElementById("btn-cancel-extra-pix").addEventListener("click",cancelExtraPix);
+document.getElementById("btn-extra-back").addEventListener("click",extraPageBack);
+document.getElementById("btn-extra-success-back").addEventListener("click",extraPageBack);
+document.getElementById("btn-extra-blocked-plans").addEventListener("click",function(){openPlano()});
+document.getElementById("btn-extra-add-now").addEventListener("click",function(){
+  extraCars.pageState="generate";extraCars.pixData=null;
+  toggleAdd(true);
+});
 (function(){
   var input=document.getElementById("extra-cpf");
   if(!input)return;
@@ -10453,10 +10710,9 @@ document.getElementById("btn-demo-extra-paid").addEventListener("click",function
   state.demoExtraCount=Math.max(0,Number(state.demoExtraCount)||0)+1;
   if(state.subscription&&state.plan)state.subscription.slots_total=state.plan.slots+state.demoExtraCount;
   try{sessionStorage.setItem("alerta_demo_extra_count",String(state.demoExtraCount))}catch(e){}
-  document.getElementById("extra-pix-wrap").hidden=true;
   extraCars.status=demoExtraStatus();
+  extraCars.pageState="success";extraCars.successMode="add";extraCars.successDemo=true;
   renderVehicles();renderExtraSection();
-  toast("Pagamento simulado: carro extra liberado! Agora você tem "+effectiveSlots()+" vagas (demonstração).");
 });
 document.getElementById("btn-copy-extra").addEventListener("click",function(){
   var code=document.getElementById("extra-pix-code");
@@ -13410,7 +13666,7 @@ function clearSessionUI(){
   state.adminUsers=null;state.adminMe=null;state.demoUsers=null;state.demoCoupons=null;state.adminCoupons=null;state.adminTickets=null;state.demoTickets=null;
   updateBannedScreen();
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;state.unreadAlerts=0;renderAlertsBadge();
-  stopExtraPix();extraCars.status=null;extraCars.loading=false;extraCars.busy=false;
+  resetExtraPixPage();extraCars.status=null;extraCars.loading=false;extraCars.busy=false;
   state.transfersPendentes=[];state.transfersEnviadas=[];state.transfersLoadedAt=0;state.demoTransfersSeeded=false;
   state.demoExtraMode=false;state.demoExtraCount=0;
   renderUserCode();
@@ -19391,9 +19647,8 @@ function seedDemoExtraFleet(keepCount){
   state.updates=[
     {id:"demo-extra-msg",type:"admin_message",date:"21/12/2026",title:"Exemplo do carro extra (demonstração)",desc:"Você está vendo um cliente fictício do plano Frota com as 10 vagas ocupadas. Adicione um carro extra por R$ 24,90/mês e simule o Pix do primeiro mês — nenhum pagamento real é gerado."}
   ];
-  stopExtraPix();
+  resetExtraPixPage();
   extraCars.status=null;
-  document.getElementById("extra-pix-wrap").hidden=true;
 }
 function enterDemo(tab){
   seedDemoVehicle();
