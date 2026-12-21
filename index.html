@@ -3010,6 +3010,8 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .fin-conta-row span{color:var(--ink2);font-size:15.5px;font-weight:600;line-height:1.4}
 .fin-conta-row span small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:2px}
 .fin-conta-row b{font-size:16px;font-weight:900;color:var(--brand-ink);text-align:right;white-space:nowrap}
+.fin-conta-row b small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.fin-conta-row b.verde{color:var(--ok)}
 .fin-conta-row.total{border-bottom:0}
 .fin-conta-row.total span{font-weight:900;color:var(--ok-ink);font-size:16.5px}
 .fin-conta-row.total b{color:var(--ok);font-size:19px}
@@ -3033,7 +3035,7 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .fin-hint{margin:7px 2px 0;color:var(--muted);font-size:13px;line-height:1.5}
 .fin-hint.ok{color:var(--ok-ink);font-weight:700}
 .fin-3col{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px}
-.fin-3col .field{margin-bottom:17px}
+.fin-3col .field{margin-bottom:17px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 .fin-atraso-warn input{background:var(--warn-bg);border-color:#f2d492!important}
 .fin-step-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .fin-step-progress{color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
@@ -3060,7 +3062,8 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .fin-calc-bar b{color:var(--brand-ink)}
 .fin-calc-bar .btn{margin-top:10px}
 .grade-novo{flex:none;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:900}
-@media(max-width:380px){.fin-3col{grid-template-columns:1fr 1fr}.fin-minis{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:560px){.fin-3col{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.fin-minis{grid-template-columns:1fr 1fr 1fr}}
 /* Calculadora de quitação (#/aplicacoes/calculadora): visual do
    print do Andrew — selo verde claro, título azul-marinho/verde,
    cartão branco arredondado com os 4 campos empilhados */
@@ -3093,7 +3096,9 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
 .calc-row span{color:var(--muted);font-size:15px;font-weight:600;line-height:1.4}
 .calc-row b{font-size:16px;font-weight:900;color:var(--brand-ink);text-align:right;white-space:nowrap}
+.calc-row b small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
 .calc-row .calc-discount{color:var(--ok)}
+.calc-help{margin:8px 2px 0;color:var(--muted);font-size:13.5px;line-height:1.45}
 .calc-quit{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--blue-bg);border:2px solid var(--brand-ink);border-radius:18px;padding:15px 14px;margin-top:18px}
 .calc-quit-label{font-size:15.5px;font-weight:900;color:var(--brand-ink);line-height:1.3}
 .calc-quit-label small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
@@ -5524,14 +5529,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       <!-- CALCULADORA DE QUITAÇÃO (grátis para todos): estimativa
            100% no front, sem gravar dados. Visual do print do Andrew:
            selo verde, título em duas cores e cartão branco com os
-           4 campos empilhados. -->
+           5 campos empilhados (saldo = parcela × (total − pagas)). -->
       <section class="app-tab" id="tab-calculadora">
         <button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>
         <div class="fin-calc-bar" id="calc-fin-return" hidden></div>
         <div class="calc-wrap">
           <span class="calc-seal">💰 SIMULAÇÃO GRÁTIS</span>
           <h1 class="calc-title">🧮 Quanto custa <span class="calc-green">quitar o seu carro?</span></h1>
-          <p class="calc-sub">Preencha 4 dados e veja <b>por quanto o banco pode aceitar fechar a dívida.</b></p>
+          <p class="calc-sub">Preencha 5 dados e veja <b>por quanto o banco pode aceitar fechar a dívida.</b></p>
           <form class="card calc-card" id="calc-form" novalidate>
             <div class="field">
               <label class="f" for="calc-banco">🏦 Banco do financiamento</label>
@@ -5549,14 +5554,20 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <p class="hint error" id="calc-parcela-error" role="alert" hidden></p>
             </div>
             <div class="field">
-              <label class="f" for="calc-faltam">📅 Parcelas que faltam</label>
-              <input id="calc-faltam" type="text" inputmode="numeric" placeholder="Ex.: 36" autocomplete="off" aria-describedby="calc-faltam-error">
-              <p class="hint error" id="calc-faltam-error" role="alert" hidden></p>
+              <label class="f" for="calc-total">📅 Total de parcelas do financiamento</label>
+              <input id="calc-total" type="text" inputmode="numeric" placeholder="Ex.: 48" autocomplete="off" aria-describedby="calc-total-error">
+              <p class="hint error" id="calc-total-error" role="alert" hidden></p>
             </div>
             <div class="field">
-              <label class="f" for="calc-atraso">⚠️ Parcelas em atraso</label>
-              <input id="calc-atraso" type="text" inputmode="numeric" placeholder="Ex.: 14" autocomplete="off" aria-describedby="calc-atraso-error">
-              <p class="hint error" id="calc-atraso-error" role="alert" hidden></p>
+              <label class="f" for="calc-pagas">✅ Parcelas já pagas</label>
+              <input id="calc-pagas" type="text" inputmode="numeric" placeholder="Ex.: 20" autocomplete="off" aria-describedby="calc-pagas-error">
+              <p class="hint error" id="calc-pagas-error" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label class="f" for="calc-meses">⚠️ Há quantos meses você não paga a parcela?</label>
+              <input id="calc-meses" type="text" inputmode="numeric" placeholder="Ex.: 14" autocomplete="off" aria-describedby="calc-meses-help calc-meses-error">
+              <p class="calc-help" id="calc-meses-help">Se está em dia, coloque 0.</p>
+              <p class="hint error" id="calc-meses-error" role="alert" hidden></p>
             </div>
             <button class="btn btn-accent btn-block calc-btn" type="submit">🧮 Calcular minha quitação</button>
             <p class="calc-foot">Valor estimado. A proposta final depende da análise do banco.</p>
@@ -6387,7 +6398,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2211";
+const APP_VERSION = "2026-12-21-2224";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10035,9 +10046,10 @@ function renderAplicacoes(semPlano){
 
 /* Calculadora de quitação (#/aplicacoes/calculadora): estimativa
    100% no front, nada é gravado nem enviado. Régua = desconto que o
-   banco costuma aceitar sobre o saldo devedor quando há 12 ou mais
-   parcelas em atraso; regua:null = banco sem régua conhecida.
-   Saldo devedor estimado = valor da parcela × parcelas que faltam. */
+   banco costuma aceitar sobre o saldo devedor quando faz 12 meses
+   ou mais que a parcela não é paga; regua:null = banco sem régua
+   conhecida. Saldo devedor estimado = valor da parcela × (total
+   de parcelas − parcelas já pagas) — Andrew, 2026-12-21. */
 var CALC_BANCOS=[
   {nome:"Alfa",regua:70},{nome:"Aymoré",regua:80},{nome:"BB",regua:60},
   {nome:"BMW",regua:null},{nome:"Bradesco",regua:80},{nome:"Bradesco S/A",regua:null},
@@ -10081,6 +10093,37 @@ function calcErro(campo,msg){
   if(erro){erro.textContent=msg||"";erro.hidden=!msg}
   return !msg;
 }
+/* Avisos gentis quando um número passa do limite possível */
+var AJUSTE_PAGAS_MSG="Ajustamos: as parcelas pagas não podem passar do total.";
+var AJUSTE_MESES_MSG="Ajustamos: os meses sem pagar não podem passar das parcelas que faltam.";
+/* Frase simples do papel dos meses sem pagar (sempre presente no
+   resultado, menos quando já está tudo pago) */
+function mesesSemPagarFrase(meses){
+  if(meses>=12)return "Como faz 12 meses ou mais que você não paga, o banco costuma aceitar um desconto grande para fechar a dívida.";
+  if(meses===0)return "O desconto grande costuma aparecer depois de 12 meses sem pagar. Hoje, com as parcelas em dia, a estimativa é sem esse desconto.";
+  return "O desconto grande costuma aparecer depois de 12 meses sem pagar. Hoje, com "+meses+(meses===1?" mês":" meses")+", a estimativa é sem esse desconto.";
+}
+/* A conta da quitação, aberta: financiamento total, já pago e
+   saldo = parcela × (total − pagas). Pagas limitadas ao total e
+   meses limitados às parcelas restantes, com aviso gentil. O
+   desconto da régua só vale com 12+ meses sem pagar. */
+function quitacaoConta(banco,parcela,total,pagas,meses){
+  var ajustes=[];
+  total=Math.max(0,total);pagas=Math.max(0,pagas);meses=Math.max(0,meses);
+  if(pagas>total){pagas=total;ajustes.push(AJUSTE_PAGAS_MSG)}
+  var restantes=total-pagas;
+  if(meses>restantes){meses=restantes;ajustes.push(AJUSTE_MESES_MSG)}
+  var r2=function(v){return Math.round(v*100)/100};
+  var financiamentoTotal=r2(parcela*total);
+  var jaPago=r2(parcela*pagas);
+  var saldo=r2(parcela*restantes);
+  var quitado=restantes===0;
+  var aplicavel=!!(banco&&banco.regua&&meses>=12&&!quitado);
+  var quitacao=aplicavel?r2(saldo*(1-banco.regua/100)):(quitado?0:null);
+  return {total:total,pagas:pagas,meses:meses,restantes:restantes,ajustes:ajustes,
+    financiamentoTotal:financiamentoTotal,jaPago:jaPago,saldo:saldo,quitado:quitado,
+    aplicavel:aplicavel,quitacao:quitacao,economia:aplicavel?r2(saldo-quitacao):null};
+}
 (function initCalculadora(){
   var sel=document.getElementById("calc-banco");
   var form=document.getElementById("calc-form");
@@ -10090,7 +10133,7 @@ function calcErro(campo,msg){
     opt.value=String(i);opt.textContent=b.nome;
     sel.appendChild(opt);
   });
-  ["banco","parcela","faltam","atraso"].forEach(function(campo){
+  ["banco","parcela","total","pagas","meses"].forEach(function(campo){
     document.getElementById("calc-"+campo).addEventListener("input",function(){
       calcErro(campo,"");
     });
@@ -10099,60 +10142,75 @@ function calcErro(campo,msg){
     e.preventDefault();
     var banco=sel.value===""?null:CALC_BANCOS[Number(sel.value)];
     var parcela=calcParseValor(document.getElementById("calc-parcela").value);
-    var faltam=calcParseParcelas(document.getElementById("calc-faltam").value);
-    var atraso=calcParseParcelas(document.getElementById("calc-atraso").value);
+    var total=calcParseParcelas(document.getElementById("calc-total").value);
+    var pagas=calcParseParcelas(document.getElementById("calc-pagas").value);
+    var meses=calcParseParcelas(document.getElementById("calc-meses").value);
     var ok=true,primeiro=null;
     function checa(campo,valido,msg){
       if(!calcErro(campo,valido?"":msg)){ok=false;if(!primeiro)primeiro=campo}
     }
     checa("banco",!!banco,"Selecione o banco do financiamento.");
     checa("parcela",!isNaN(parcela)&&parcela>0,"Informe o valor da parcela, maior que zero. Ex.: 1.250,00");
-    checa("faltam",!isNaN(faltam),"Informe quantas parcelas faltam (0 ou mais), só o número. Ex.: 36");
-    checa("atraso",!isNaN(atraso),"Informe quantas parcelas estão em atraso (0 ou mais), só o número. Ex.: 14");
+    checa("total",!isNaN(total),"Informe o total de parcelas do financiamento (0 ou mais), só o número. Ex.: 48");
+    checa("pagas",!isNaN(pagas),"Informe quantas parcelas você já pagou (0 ou mais), só o número. Ex.: 20");
+    checa("meses",!isNaN(meses),"Informe há quantos meses você não paga a parcela, só o número. Se está em dia, coloque 0.");
     var result=document.getElementById("calc-result");
     if(!ok){
       result.innerHTML="";
       if(primeiro)document.getElementById("calc-"+primeiro).focus();
       return;
     }
-    var saldo=parcela*faltam;
-    /* desconto só com régua conhecida e 12+ parcelas em atraso;
-       sem desconto aplicável, o topo verde destaca o saldo, sem
-       prometer economia nem valor de quitação */
-    var aplicavel=!!(banco.regua&&atraso>=12);
-    var quitacao=aplicavel?saldo*(1-banco.regua/100):null;
-    var economia=aplicavel?saldo-quitacao:null;
+    /* saldo = parcela × (total − pagas); pagas/meses acima do
+       possível são limitados e o campo mostra o valor ajustado */
+    var conta=quitacaoConta(banco,parcela,total,pagas,meses);
+    if(conta.pagas!==pagas)document.getElementById("calc-pagas").value=String(conta.pagas);
+    if(conta.meses!==meses)document.getElementById("calc-meses").value=String(conta.meses);
+    var aplicavel=conta.aplicavel;
     var html='<div class="calc-result">'+
       '<div class="calc-result-top">'+
       '<span class="calc-result-seal">🎉 RESULTADO DA SIMULAÇÃO</span>'+
       (aplicavel
         ?'<p class="calc-result-lead">Você pode economizar até</p>'+
-         '<p class="calc-result-value">'+calcValorDestaque(economia)+'</p>'+
+         '<p class="calc-result-value">'+calcValorDestaque(conta.economia)+'</p>'+
          '<p class="calc-result-tail">na quitação do seu carro</p>'
         :'<p class="calc-result-lead">Seu saldo devedor estimado é de</p>'+
-         '<p class="calc-result-value">'+calcValorDestaque(saldo)+'</p>'+
+         '<p class="calc-result-value">'+calcValorDestaque(conta.saldo)+'</p>'+
          '<p class="calc-result-tail">somando as parcelas que faltam</p>')+
-      '</div><div class="calc-result-body">'+
-      '<div class="calc-row"><span>🧾 Saldo devedor estimado</span><b>'+esc(fmtMoney(saldo))+'</b></div>';
-    if(aplicavel){
-      html+='<div class="calc-row"><span>💰 Desconto estimado</span><b class="calc-discount">até '+banco.regua+'%</b></div>'+
-        '<div class="calc-quit"><span class="calc-quit-label">✅ Você quitaria<small>a partir de</small></span>'+
-        '<span class="calc-quit-value">'+esc(fmtMoney(quitacao))+'</span></div>';
-    }else if(banco.regua){
-      html+='<div class="calc-note">O desconto de até <b>'+banco.regua+'%</b> costuma aparecer a partir de <b>12 parcelas em atraso</b>. '+
-        'Com '+atraso+(atraso===1?" parcela":" parcelas")+' em atraso, ele ainda não costuma valer — '+
-        'por isso não aplicamos desconto nesta estimativa.</div>';
+      '</div><div class="calc-result-body">';
+    conta.ajustes.forEach(function(msg){
+      html+='<div class="calc-note">ℹ️ '+esc(msg)+'</div>';
+    });
+    /* a conta aberta, linha a linha */
+    html+='<div class="calc-row"><span>🧾 Financiamento total</span><b>'+esc(fmtMoney(conta.financiamentoTotal))+
+        '<small>('+conta.total+' × '+esc(fmtMoney(parcela))+')</small></b></div>'+
+      '<div class="calc-row"><span>✅ Você já pagou</span><b>'+esc(fmtMoney(conta.jaPago))+
+        '<small>('+conta.pagas+(conta.pagas===1?" parcela":" parcelas")+')</small></b></div>'+
+      '<div class="calc-row"><span>🧾 Saldo devedor estimado</span><b>'+esc(fmtMoney(conta.saldo))+'</b></div>';
+    if(conta.quitado){
+      html+='<div class="calc-note">✅ Seu financiamento já está quitado pelas parcelas pagas — não há saldo para estimar.</div>';
     }else{
-      html+='<div class="calc-note">Sem régua conhecida para este banco — a Facilita analisa o seu caso.</div>';
+      if(aplicavel){
+        html+='<div class="calc-row"><span>💰 Desconto estimado</span><b class="calc-discount">até '+banco.regua+'%</b></div>'+
+          '<div class="calc-quit"><span class="calc-quit-label">✅ Você quitaria<small>a partir de</small></span>'+
+          '<span class="calc-quit-value">'+esc(fmtMoney(conta.quitacao))+'</span></div>';
+      }
+      if(!banco.regua){
+        html+='<div class="calc-note">Para este banco não temos uma régua de desconto conhecida — a Facilita analisa o seu caso.'+
+          (conta.meses<12?'<br>'+esc(mesesSemPagarFrase(conta.meses)):"")+'</div>';
+      }else{
+        html+='<div class="calc-note">'+esc(mesesSemPagarFrase(conta.meses))+'</div>';
+      }
     }
-    html+='<p class="calc-disclaimer">Valores estimados. A proposta final depende da análise e aprovação do banco.</p>'+
-      '<div class="calc-facilita"><h2>🤝 Quer que a Facilita negocie por você?</h2>'+
-      '<p class="calc-facilita-group">Facilita, uma empresa do <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a></p>'+
-      '<p class="calc-facilita-line">A gente negocia com o banco por você, sem compromisso.</p>'+
-      '<button class="btn btn-accent btn-block calc-facilita-btn" data-negotiate type="button">💬 Quero negociar minha quitação</button></div>'+
-      '<button class="btn btn-ghost calc-redo" id="calc-redo" type="button">↩️ Refazer o cálculo</button></div></div>';
+    html+='<p class="calc-disclaimer">Valores estimados. A proposta final depende da análise e aprovação do banco.</p>';
+    if(!conta.quitado){
+      html+='<div class="calc-facilita"><h2>🤝 Quer que a Facilita negocie por você?</h2>'+
+        '<p class="calc-facilita-group">Facilita, uma empresa do <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a></p>'+
+        '<p class="calc-facilita-line">A gente negocia com o banco por você, sem compromisso.</p>'+
+        '<button class="btn btn-accent btn-block calc-facilita-btn" data-negotiate type="button">💬 Quero negociar minha quitação</button></div>';
+    }
+    html+='<button class="btn btn-ghost calc-redo" id="calc-redo" type="button">↩️ Refazer o cálculo</button></div></div>';
     result.innerHTML=html;
-    if(typeof finOnCalcResult==="function")finOnCalcResult({banco:banco,parcela:parcela,faltam:faltam,atraso:atraso,aplicavel:aplicavel,quitacao:quitacao,saldo:saldo});
+    if(typeof finOnCalcResult==="function")finOnCalcResult({banco:banco,parcela:parcela,total:conta.total,pagas:conta.pagas,meses:conta.meses,restantes:conta.restantes,aplicavel:aplicavel,quitacao:conta.quitacao,saldo:conta.saldo,quitado:conta.quitado,ajustes:conta.ajustes});
     result.scrollIntoView({behavior:"smooth",block:"nearest"});
     var redo=document.getElementById("calc-redo");
     if(redo)redo.addEventListener("click",function(){
@@ -10171,17 +10229,18 @@ renderAplicacoes();
    é obrigação: nada aqui toca Carteira, alertas ou varreduras.
    As contas espelham o back (financeiro.ts/quitacao.ts): investido
    = valor_pago + parcelas_pagas × valor_parcela; lucro = venda −
-   investido − quitação; régua 80/70/60 só com 12+ em atraso. */
-var finState={loaded:false,loading:false,vehicles:[],totals:null,mode:"um",view:"home",vehicleId:null,step:0,draft:{},error:"",calcResult:null,local:false,blocked:false,busy:false};
+   investido − quitação; saldo = parcela × (total − pagas) e a
+   régua 80/70/60 só com 12+ meses sem pagar. */
+var finState={loaded:false,loading:false,vehicles:[],totals:null,mode:"um",view:"home",vehicleId:null,step:0,draft:{},error:"",calcResult:null,local:false,blocked:false,busy:false,ajustes:null};
 var finCalcContext=null;
 var finLocalStore={};
 var FIN_STEPS=[
   {key:"valor_pago",q:"Quanto você pagou nesse carro?",hint:"A entrada e qualquer valor que já pagou por fora.",ex:"Ex.: 18000",type:"money"},
   {key:"banco",q:"Qual é o banco do financiamento?",hint:"Se já sabemos pelo gravame, vem preenchido — é só conferir.",type:"banco"},
   {key:"valor_parcela",q:"Qual é o valor da parcela?",hint:"O valor de uma parcela do financiamento.",ex:"Ex.: 1450",type:"money"},
-  {key:"parcelas_pagas",q:"Quantas parcelas você já pagou?",hint:"Se você já somou tudo no valor que pagou, pode pular.",ex:"Ex.: 5",type:"count"},
-  {key:"parcelas_faltam",q:"Quantas parcelas faltam?",hint:"Quantas ainda faltam pagar até o fim.",ex:"Ex.: 28",type:"count"},
-  {key:"parcelas_atraso",q:"Quantas parcelas estão em atraso?",hint:"Se nenhuma, escreva 0.",ex:"Ex.: 0",type:"count"},
+  {key:"parcelas_total",q:"Qual é o total de parcelas do financiamento?",hint:"Quantas parcelas o financiamento tem no total, do começo ao fim.",ex:"Ex.: 48",type:"count"},
+  {key:"parcelas_pagas",q:"Quantas parcelas você já pagou?",hint:"Se você já somou tudo no valor que pagou, pode pular.",ex:"Ex.: 20",type:"count"},
+  {key:"meses_sem_pagar",q:"Há quantos meses você não paga a parcela?",hint:"Se está em dia, coloque 0.",ex:"Ex.: 0",type:"count"},
   {key:"preco_venda",q:"Por quanto você quer vender?",hint:"O preço que você quer pedir pelo carro.",ex:"Ex.: 42900",type:"money"}
 ];
 function finLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
@@ -10218,8 +10277,44 @@ function finCompute(f){
   if(investido===null)faltam.push("investido");
   if(quitacao===null)faltam.push("quitacao");
   var lucro=(venda!==null&&investido!==null&&quitacao!==null)?finRound2(venda-investido-quitacao):null;
-  var temDados=vendido||[f.valor_pago,f.parcelas_pagas,f.valor_parcela,f.parcelas_faltam,f.parcelas_atraso,f.preco_venda,f.valor_venda_real,f.quitacao_estimada].some(function(v){return finNum(v)!==null})||!!(f.banco&&String(f.banco).trim());
+  var temDados=vendido||[f.valor_pago,f.parcelas_pagas,f.valor_parcela,f.parcelas_total,f.meses_sem_pagar,f.parcelas_faltam,f.parcelas_atraso,f.preco_venda,f.valor_venda_real,f.quitacao_estimada].some(function(v){return finNum(v)!==null})||!!(f.banco&&String(f.banco).trim());
   return {investido:investido,parcelas_valor:parcelasValor,tem_parcelas:pagas!==null&&parcela!==null&&pagas>0,lucro_estimado:vendido?null:lucro,lucro_realizado:vendido?lucro:null,faltam:faltam,tem_dados:temDados};
+}
+/* Total/pagas/meses da ficha, com compatibilidade: ficha antiga só
+   com "faltam" gravado deriva total = pagas + faltam (o back já
+   devolve parcelas_total derivado e parcelas_faltam calculado);
+   meses_sem_pagar cai para o parcelas_atraso antigo. "Faltam" é
+   sempre calculado (total − pagas), nunca digitado. */
+function finParcelas(f){
+  f=f||{};
+  var pagas=finNum(f.parcelas_pagas);
+  var total=finNum(f.parcelas_total);
+  var faltamGravado=finNum(f.parcelas_faltam);
+  if(total===null&&faltamGravado!==null)total=(pagas||0)+faltamGravado;
+  var meses=finNum(f.meses_sem_pagar);
+  if(meses===null)meses=finNum(f.parcelas_atraso);
+  var restantes=(total!==null&&pagas!==null)?Math.max(0,total-pagas):faltamGravado;
+  return {total:total,pagas:pagas,meses:meses,restantes:restantes};
+}
+function finFaltamTexto(restantes){
+  if(restantes===null||restantes===undefined)return "";
+  return restantes===1?"Falta 1 parcela":"Faltam "+restantes+" parcelas";
+}
+/* Ajustes que o back devolve ao salvar/recálcular (pagas/meses
+   acima do possível): guarda para mostrar o aviso gentil na ficha */
+function finCaptureAjustes(data,vehicleId){
+  var fontes=[data&&data.ajustes,data,data&&data.vehicle,data&&data.vehicle&&data.vehicle.finance];
+  var msgs=[];
+  var tem=function(k){return fontes.some(function(x){return x&&x[k]})};
+  if(tem("pagas_limitadas"))msgs.push(AJUSTE_PAGAS_MSG);
+  if(tem("atraso_limitado"))msgs.push(AJUSTE_MESES_MSG);
+  finState.ajustes=msgs.length?{vehicleId:vehicleId,msgs:msgs}:null;
+  return msgs;
+}
+function finAjustesHTML(v){
+  var a=finState.ajustes;
+  if(!a||!v||a.vehicleId!==v.vehicle_id)return "";
+  return a.msgs.map(function(msg){return '<div class="fin-note">ℹ️ '+esc(msg)+'</div>'}).join("");
 }
 function finTotalsLocal(vehicles){
   var t={investido:0,venda_pretendida:0,lucro_potencial:0,quitacoes_estimadas:0,carros_investido:0,carros_venda:0,carros_lucro:0,carros_quitacao:0,vendidos:0,lucro_realizado:0,vendidos_com_lucro:0,carros_total:vehicles.length,carros_com_dados:0,carros_sem_dados:0};
@@ -10309,9 +10404,31 @@ function finLocalCall(body){
   vs.forEach(function(x){if(x.vehicle_id===body.vehicle_id)v=x});
   if(!v)throw new Error("Carro não encontrado.");
   var f=Object.assign({},finLocalStore[v.vehicle_id]||{status:"estoque"});
+  /* espelha o back: deriva o total da ficha antiga, limita pagas
+     ao total e meses às restantes, e devolve os ajustes */
+  function normaliza(){
+    var ajustes={};
+    var parc=finParcelas(f);
+    if(parc.total!==null)f.parcelas_total=parc.total;
+    if(parc.pagas!==null&&parc.total!==null&&parc.pagas>parc.total){
+      f.parcelas_pagas=parc.total;ajustes.pagas_limitadas=true;parc=finParcelas(f);
+    }
+    if(parc.meses!==null){
+      var meses=parc.meses;
+      if(parc.restantes!==null&&meses>parc.restantes){meses=parc.restantes;ajustes.atraso_limitado=true}
+      f.meses_sem_pagar=meses;f.parcelas_atraso=meses;
+    }
+    if(parc.total!==null&&finNum(f.parcelas_pagas)!==null)f.parcelas_faltam=Math.max(0,parc.total-finNum(f.parcelas_pagas));
+    return ajustes;
+  }
   if(body.action==="save"){
-    ["valor_pago","parcelas_pagas","valor_parcela","parcelas_faltam","parcelas_atraso","banco","preco_venda"].forEach(function(k){if(k in body)f[k]=body[k]});
+    ["valor_pago","parcelas_pagas","valor_parcela","parcelas_total","meses_sem_pagar","parcelas_faltam","parcelas_atraso","banco","preco_venda"].forEach(function(k){if(k in body)f[k]=body[k]});
+    if("parcelas_total" in body&&body.parcelas_total===null)f.parcelas_faltam=null;
+    if("meses_sem_pagar" in body&&body.meses_sem_pagar===null)f.parcelas_atraso=null;
     if(!f.banco&&v.bank_gravame)f.banco=v.bank_gravame;
+    var ajustesSave=normaliza();
+    finLocalStore[v.vehicle_id]=f;
+    return {ok:true,ajustes:ajustesSave,vehicle:Object.assign({},v,{finance:f,computed:finCompute(f)})};
   }else if(body.action==="sell"){
     f.status="vendido";f.valor_venda_real=body.valor_venda_real;f.data_venda=body.data_venda;
   }else if(body.action==="unsell"){
@@ -10320,19 +10437,26 @@ function finLocalCall(body){
     delete finLocalStore[v.vehicle_id];
     return {ok:true,vehicle:Object.assign({},v,{finance:null,computed:finCompute(null)})};
   }else if(body.action==="recalc"){
-    ["banco","valor_parcela","parcelas_faltam","parcelas_atraso"].forEach(function(k){if(k in body)f[k]=body[k]});
+    ["banco","valor_parcela","parcelas_total","parcelas_pagas","meses_sem_pagar","parcelas_faltam","parcelas_atraso"].forEach(function(k){if(k in body)f[k]=body[k]});
+    if("parcelas_total" in body&&body.parcelas_total===null)f.parcelas_faltam=null;
+    if("meses_sem_pagar" in body&&body.meses_sem_pagar===null)f.parcelas_atraso=null;
     var idx=finMatchBanco(f.banco||v.bank_gravame);
     var banco=idx>=0?CALC_BANCOS[idx]:{nome:f.banco||"",regua:null};
-    var parcela=finNum(f.valor_parcela),faltam=finNum(f.parcelas_faltam),atraso=finNum(f.parcelas_atraso);
-    if(parcela===null||parcela<=0||faltam===null||atraso===null){
-      var e=new Error("Informe o valor da parcela, quantas parcelas faltam e quantas estão em atraso para calcular a quitação.");e.code="FINANCE_DATA_MISSING";throw e;
+    var parcela=finNum(f.valor_parcela);
+    var parc0=finParcelas(f);
+    if(parcela===null||parcela<=0||parc0.total===null||parc0.pagas===null||parc0.meses===null){
+      var e=new Error("Informe o valor da parcela, o total de parcelas, quantas já pagou e há quantos meses não paga para calcular a quitação.");e.code="FINANCE_DATA_MISSING";throw e;
     }
-    var saldo=finRound2(parcela*faltam);
-    var aplicavel=!!(banco.regua&&atraso>=12);
-    var q={saldo:saldo,quitacao:aplicavel?finRound2(saldo*(1-banco.regua/100)):null,economia:aplicavel?finRound2(saldo-finRound2(saldo*(1-banco.regua/100))):null,regua:banco.regua,aplicavel:aplicavel,banco_nome:banco.nome,banco_conhecido:idx>=0,motivo:aplicavel?"ok":(banco.regua?"atraso_insuficiente":"sem_regua")};
+    var ajustesRecalc=normaliza();
+    var parc=finParcelas(f);
+    var conta=quitacaoConta(banco,parcela,parc.total,parc.pagas,parc.meses);
+    var q={saldo:finRound2(conta.saldo),quitacao:conta.quitacao===null?null:finRound2(conta.quitacao),
+      economia:conta.economia===null?null:finRound2(conta.economia),regua:banco.regua,aplicavel:conta.aplicavel,
+      banco_nome:banco.nome,banco_conhecido:idx>=0,
+      motivo:conta.quitado?"quitado":(conta.aplicavel?"ok":(banco.regua?"atraso_insuficiente":"sem_regua"))};
     f.quitacao_estimada=q.quitacao;f.quitacao_em=new Date().toISOString();
     finLocalStore[v.vehicle_id]=f;
-    return {ok:true,quitacao:q,vehicle:Object.assign({},v,{finance:f,computed:finCompute(f)})};
+    return {ok:true,ajustes:ajustesRecalc,quitacao:q,vehicle:Object.assign({},v,{finance:f,computed:finCompute(f)})};
   }
   finLocalStore[v.vehicle_id]=f;
   return {ok:true,vehicle:Object.assign({},v,{finance:f,computed:finCompute(f)})};
@@ -10370,6 +10494,48 @@ function finContaHTML(f,c){
   return html+'</div>';
 }
 function finAvisoHTML(){return '<div class="fin-note">ℹ️ <b>Valores estimados.</b> A proposta final depende da análise e aprovação do banco.</div>'}
+/* A conta da quitação aberta no resultado do Financeiro:
+   financiamento total, já pago, saldo, desconto e quitação,
+   com a mesma frase simples dos meses sem pagar da calculadora */
+function finQuitacaoContaHTML(f,q){
+  var parc=finParcelas(f);
+  var parcela=finNum(f.valor_parcela);
+  var saldo=finNum(q.saldo);
+  var quitacao=finNum(q.quitacao);
+  var regua=finNum(q.regua);
+  var aplicavel=typeof q.aplicavel==="boolean"?q.aplicavel:(quitacao!==null&&saldo!==null&&saldo>0);
+  var quitado=q.motivo==="quitado"||saldo===0;
+  var html='<div class="fin-conta"><h2>🧮 Conta da quitação</h2>';
+  if(parcela!==null&&parc.total!==null){
+    html+='<div class="fin-conta-row"><span>🧾 Financiamento total</span><b>'+esc(finMoney(parcela*parc.total))+
+      '<small>('+parc.total+' × '+esc(finMoney(parcela))+')</small></b></div>';
+  }
+  if(parcela!==null&&parc.pagas!==null){
+    html+='<div class="fin-conta-row"><span>✅ Você já pagou</span><b>'+esc(finMoney(parcela*parc.pagas))+
+      '<small>('+parc.pagas+(parc.pagas===1?" parcela":" parcelas")+')</small></b></div>';
+  }
+  html+='<div class="fin-conta-row"><span>🧾 Saldo devedor estimado</span><b>'+esc(finMoney(saldo))+'</b></div>';
+  if(quitado){
+    html+='<p class="fin-conta-falta">✅ Seu financiamento já está quitado pelas parcelas pagas — não há saldo para estimar.</p>';
+  }else{
+    if(aplicavel&&regua!==null){
+      html+='<div class="fin-conta-row"><span>💰 Desconto estimado</span><b class="verde">até '+regua+'%</b></div>';
+    }
+    if(aplicavel&&quitacao!==null){
+      html+='<div class="fin-conta-row total"><span>✅ Você quitaria a partir de</span><b>≈ '+esc(finMoney(quitacao))+'</b></div>';
+    }
+  }
+  html+='</div>';
+  if(!quitado){
+    if(!regua){
+      html+='<div class="fin-note">Para este banco não temos uma régua de desconto conhecida — a Facilita analisa o seu caso.'+
+        (parc.meses!==null&&parc.meses<12?'<br>'+esc(mesesSemPagarFrase(parc.meses)):"")+'</div>';
+    }else if(parc.meses!==null){
+      html+='<div class="fin-note">'+esc(mesesSemPagarFrase(parc.meses))+'</div>';
+    }
+  }
+  return html;
+}
 function finFacilitaHTML(v){
   return '<div class="fin-facilita"><h2>🤝 Quer que a Facilita negocie por você?</h2>'+
     '<p>A Facilita, empresa do Grupo Valoriza, negocia a quitação direto com o banco por você, sem compromisso. Desconto de até 80%, conforme análise e aprovação do banco.</p>'+
@@ -10487,6 +10653,7 @@ function finBancoSelectHTML(id,atual,gravame){
 }
 function finFichaHTML(v){
   var f=v.finance||{},c=v.computed||finCompute(f);
+  var parc=finParcelas(f);
   var vendido=f.status==="vendido";
   var val=function(x){return x===null||x===undefined?"":String(x)};
   var html='<button class="sub-back" data-fin-action="home" type="button">← Financeiro da frota</button>'+
@@ -10494,6 +10661,7 @@ function finFichaHTML(v){
   if(vendido){
     html+='<div class="fin-sold-banner">✅ Vendido por '+esc(finMoney(f.valor_venda_real))+(f.data_venda?" em "+esc(fmtDateBR(f.data_venda)):"")+'.<br><span style="font-weight:700">A vigia continua como está na Carteira — pausar é decisão sua por lá.</span></div>';
   }
+  html+=finAjustesHTML(v);
   html+='<div class="fin-form">'+
     '<div class="field"><label class="f" for="fin-f-valor_pago">💸 Quanto você pagou (entrada)</label>'+
     '<div class="fin-money"><span class="fin-money-prefix" aria-hidden="true">R$</span><input id="fin-f-valor_pago" type="text" inputmode="decimal" placeholder="Ex.: 18000" value="'+esc(val(f.valor_pago))+'"></div>'+
@@ -10501,11 +10669,11 @@ function finFichaHTML(v){
     '<div class="field"><label class="f" for="fin-f-banco">🏦 Banco do financiamento</label>'+finBancoSelectHTML("fin-f-banco",f.banco,v.bank_gravame)+'</div>'+
     '<div class="fin-3col">'+
     '<div class="field"><label class="f" for="fin-f-valor_parcela">Valor da parcela</label><input id="fin-f-valor_parcela" type="text" inputmode="decimal" placeholder="Ex.: 1450" value="'+esc(val(f.valor_parcela))+'"></div>'+
-    '<div class="field"><label class="f" for="fin-f-parcelas_pagas">Parcelas pagas</label><input id="fin-f-parcelas_pagas" type="text" inputmode="numeric" placeholder="Ex.: 5" value="'+esc(val(f.parcelas_pagas))+'"></div>'+
-    '<div class="field"><label class="f" for="fin-f-parcelas_faltam">Parcelas faltando</label><input id="fin-f-parcelas_faltam" type="text" inputmode="numeric" placeholder="Ex.: 28" value="'+esc(val(f.parcelas_faltam))+'"></div></div>'+
-    '<div class="fin-3col">'+
-    '<div class="field'+(finNum(f.parcelas_atraso)>0?" fin-atraso-warn":"")+'"><label class="f" for="fin-f-parcelas_atraso">Em atraso</label><input id="fin-f-parcelas_atraso" type="text" inputmode="numeric" placeholder="Ex.: 0" value="'+esc(val(f.parcelas_atraso))+'"></div>'+
-    '<div class="field" style="grid-column:span 2"><label class="f" for="fin-f-preco_venda">🏷️ Por quanto você quer vender</label><div class="fin-money"><span class="fin-money-prefix" aria-hidden="true">R$</span><input id="fin-f-preco_venda" type="text" inputmode="decimal" placeholder="Ex.: 42900" value="'+esc(val(f.preco_venda))+'"></div></div></div>'+
+    '<div class="field"><label class="f" for="fin-f-parcelas_total">Total de parcelas do financiamento</label><input id="fin-f-parcelas_total" type="text" inputmode="numeric" placeholder="Ex.: 48" value="'+esc(val(parc.total))+'"></div>'+
+    '<div class="field"><label class="f" for="fin-f-parcelas_pagas">Parcelas já pagas</label><input id="fin-f-parcelas_pagas" type="text" inputmode="numeric" placeholder="Ex.: 20" value="'+esc(val(f.parcelas_pagas))+'"></div></div>'+
+    '<p class="fin-hint ok" id="fin-faltam-hint" style="margin:-8px 2px 17px"'+(parc.restantes===null?" hidden":"")+'>'+esc(finFaltamTexto(parc.restantes))+'</p>'+
+    '<div class="field'+(parc.meses>0?" fin-atraso-warn":"")+'"><label class="f" for="fin-f-meses_sem_pagar">⚠️ Há quantos meses você não paga a parcela?</label><input id="fin-f-meses_sem_pagar" type="text" inputmode="numeric" placeholder="Ex.: 0" value="'+esc(val(parc.meses))+'" aria-describedby="fin-f-meses-help"><p class="fin-hint" id="fin-f-meses-help">Se está em dia, coloque 0.</p></div>'+
+    '<div class="field"><label class="f" for="fin-f-preco_venda">🏷️ Por quanto você quer vender</label><div class="fin-money"><span class="fin-money-prefix" aria-hidden="true">R$</span><input id="fin-f-preco_venda" type="text" inputmode="decimal" placeholder="Ex.: 42900" value="'+esc(val(f.preco_venda))+'"></div></div>'+
     '<p class="fin-hint">Você pode mudar esses números quando quiser. Nada aqui é obrigatório.</p></div>';
   html+=finContaHTML(f,c);
   html+='<div class="fin-actions">'+
@@ -10521,6 +10689,11 @@ function finGuiadoHTML(v){
   var step=FIN_STEPS[finState.step];
   var f=Object.assign({},v.finance||{},finState.draft);
   var cur=f[step.key];
+  if(cur===null||cur===undefined){
+    var parcG=finParcelas(f);
+    if(step.key==="parcelas_total")cur=parcG.total;
+    else if(step.key==="meses_sem_pagar")cur=parcG.meses;
+  }
   var html='<button class="sub-back" data-fin-action="home" type="button">← Financeiro da frota</button>'+
     '<div class="fin-head"><h1>💰 '+(finState.mode==="um"?"Meu carro":"Financeiro da frota")+'</h1></div>'+finCarCardHTML(v)+
     '<div class="fin-step-card"><div class="fin-step-progress">Passo '+(finState.step+1)+' de '+FIN_STEPS.length+'</div>'+
@@ -10541,21 +10714,27 @@ function finGuiadoHTML(v){
 function finResultadoHTML(v){
   var f=v.finance||{},c=v.computed||finCompute(f);
   var q=finState.calcResult||{};
+  var parc=finParcelas(f);
+  var saldo=finNum(q.saldo),quitacao=finNum(q.quitacao),regua=finNum(q.regua);
+  var aplicavel=typeof q.aplicavel==="boolean"?q.aplicavel:(quitacao!==null&&saldo!==null&&saldo>0);
+  var quitado=q.motivo==="quitado"||saldo===0;
   var html='<button class="sub-back" data-fin-action="ficha" type="button">← '+esc(v.model)+' '+esc(v.plate)+'</button>'+
     '<div class="fin-head"><h1>🧮 Resultado</h1><p>Conta feita com os números da sua ficha.</p></div>';
-  if(q.quitacao!==null&&q.quitacao!==undefined){
+  html+=finAjustesHTML(v);
+  if(aplicavel&&quitacao!==null){
     html+='<div class="fin-result-top"><span class="fin-result-lbl">Quitação estimada hoje</span>'+
-      '<span class="fin-result-val">≈ '+esc(finMoney(q.quitacao))+'</span>'+
-      '<span class="fin-result-sub">'+esc(String(f.parcelas_faltam))+' parcelas de '+esc(finMoney(f.valor_parcela))+', com desconto de quitação de até '+esc(String(q.regua))+'%</span></div>';
-  }else if(q.motivo==="atraso_insuficiente"){
+      '<span class="fin-result-val">≈ '+esc(finMoney(quitacao))+'</span>'+
+      '<span class="fin-result-sub">'+esc(finFaltamTexto(parc.restantes))+' de '+esc(finMoney(f.valor_parcela))+', com desconto de quitação de até '+esc(String(regua))+'%</span></div>';
+  }else if(quitado){
     html+='<div class="fin-result-top"><span class="fin-result-lbl">Saldo devedor estimado</span>'+
-      '<span class="fin-result-val">'+esc(finMoney(q.saldo))+'</span>'+
-      '<span class="fin-result-sub">O desconto de até '+esc(String(q.regua))+'% costuma aparecer a partir de 12 parcelas em atraso. Com '+esc(String(f.parcelas_atraso))+' em atraso, ele ainda não costuma valer.</span></div>';
+      '<span class="fin-result-val">'+esc(finMoney(0))+'</span>'+
+      '<span class="fin-result-sub">Seu financiamento já está quitado pelas parcelas pagas.</span></div>';
   }else{
     html+='<div class="fin-result-top"><span class="fin-result-lbl">Saldo devedor estimado</span>'+
-      '<span class="fin-result-val">'+esc(finMoney(q.saldo))+'</span>'+
-      '<span class="fin-result-sub">Sem régua conhecida para este banco — a Facilita analisa o seu caso.</span></div>';
+      '<span class="fin-result-val">'+esc(finMoney(saldo))+'</span>'+
+      '<span class="fin-result-sub">'+esc(finFaltamTexto(parc.restantes))+' de '+esc(finMoney(f.valor_parcela))+'</span></div>';
   }
+  html+=finQuitacaoContaHTML(f,q);
   html+=finContaHTML(f,c)+finAvisoHTML()+finFacilitaHTML(v);
   html+='<div class="fin-actions"><button class="btn btn-accent" data-fin-action="home" type="button">Salvar no meu financeiro</button>'+
     '<button class="btn btn-ghost" data-fin-action="ficha" type="button">Voltar à ficha</button></div>';
@@ -10606,7 +10785,7 @@ function finParseField(id,kind){
   return {ok:true,value:v};
 }
 function finReadForm(){
-  var fields=[["valor_pago","fin-f-valor_pago","money"],["valor_parcela","fin-f-valor_parcela","money"],["parcelas_pagas","fin-f-parcelas_pagas","count"],["parcelas_faltam","fin-f-parcelas_faltam","count"],["parcelas_atraso","fin-f-parcelas_atraso","count"],["preco_venda","fin-f-preco_venda","money"]];
+  var fields=[["valor_pago","fin-f-valor_pago","money"],["valor_parcela","fin-f-valor_parcela","money"],["parcelas_total","fin-f-parcelas_total","count"],["parcelas_pagas","fin-f-parcelas_pagas","count"],["meses_sem_pagar","fin-f-meses_sem_pagar","count"],["preco_venda","fin-f-preco_venda","money"]];
   var payload={};
   for(var i=0;i<fields.length;i++){
     var r=finParseField(fields[i][1],fields[i][2]);
@@ -10624,7 +10803,7 @@ function finSave(payload,after){
   var v=finVehicle();if(!v)return;
   finBusy(true);
   finCall(Object.assign({action:"save",vehicle_id:v.vehicle_id},payload)).then(function(data){
-    finBusy(false);finReplaceVehicle(data.vehicle);
+    finBusy(false);finReplaceVehicle(data.vehicle);finCaptureAjustes(data,v.vehicle_id);
     if(after)after(data.vehicle);
     else{toast("Ficha salva ✓");finState.view="ficha";renderFinanceiro()}
   }).catch(function(err){finBusy(false);toast(err&&err.message?err.message:"Não consegui salvar agora.")});
@@ -10635,7 +10814,8 @@ function finPrefillCalc(v){
   var idx=finMatchBanco(f.banco||v.bank_gravame||"");
   if(sel)sel.value=idx>=0?String(idx):"";
   var set=function(id,val){var el=document.getElementById(id);if(el)el.value=val===null||val===undefined?"":String(val)};
-  set("calc-parcela",f.valor_parcela);set("calc-faltam",f.parcelas_faltam);set("calc-atraso",f.parcelas_atraso);
+  var parc=finParcelas(f);
+  set("calc-parcela",f.valor_parcela);set("calc-total",parc.total);set("calc-pagas",parc.pagas);set("calc-meses",parc.meses);
   var res=document.getElementById("calc-result");if(res)res.innerHTML="";
   finCalcContext={vehicle_id:v.vehicle_id,plate:v.plate,model:v.model};
   var bar=document.getElementById("calc-fin-return");
@@ -10663,8 +10843,8 @@ function finOnCalcResult(r){
 function finSaveFromCalc(r){
   if(!finCalcContext)return;
   var vid=finCalcContext.vehicle_id;
-  finCall({action:"recalc",vehicle_id:vid,banco:r.banco?r.banco.nome:null,valor_parcela:r.parcela,parcelas_faltam:r.faltam,parcelas_atraso:r.atraso}).then(function(data){
-    finReplaceVehicle(data.vehicle);
+  finCall({action:"recalc",vehicle_id:vid,banco:r.banco?r.banco.nome:null,valor_parcela:r.parcela,parcelas_total:r.total,parcelas_pagas:r.pagas,meses_sem_pagar:r.meses}).then(function(data){
+    finReplaceVehicle(data.vehicle);finCaptureAjustes(data,vid);
     finState.vehicleId=vid;finState.calcResult=data.quitacao;finState.view="resultado";
     finCalcContext=null;
     var bar=document.getElementById("calc-fin-return");if(bar)bar.hidden=true;
@@ -10676,16 +10856,16 @@ function finRecalc(){
   var v=finVehicle();if(!v)return;
   finBusy(true);
   finCall({action:"recalc",vehicle_id:v.vehicle_id}).then(function(data){
-    finBusy(false);finReplaceVehicle(data.vehicle);
+    finBusy(false);finReplaceVehicle(data.vehicle);finCaptureAjustes(data,v.vehicle_id);
     finState.calcResult=data.quitacao;finState.view="resultado";renderFinanceiro();
   }).catch(function(err){
     finBusy(false);
-    if(err&&err.code==="FINANCE_DATA_MISSING"){toast("Complete a parcela, quantas faltam e o atraso para calcular.");finPrefillCalc(v);return}
+    if(err&&err.code==="FINANCE_DATA_MISSING"){toast("Complete a parcela, o total de parcelas, as pagas e os meses sem pagar para calcular.");finPrefillCalc(v);return}
     toast(err&&err.message?err.message:"Não consegui calcular agora.");
   });
 }
 function finOpenVehicle(vid){
-  finState.vehicleId=vid;finState.step=0;finState.draft={};
+  finState.vehicleId=vid;finState.step=0;finState.draft={};finState.ajustes=null;
   var v=finVehicle();
   finState.view=v&&v.computed&&v.computed.tem_dados?"ficha":"guiado";
   renderFinanceiro();window.scrollTo({top:0,behavior:"smooth"});
@@ -10781,9 +10961,15 @@ document.addEventListener("input",function(e){
   if(conta)conta.outerHTML=finContaHTML(merged,c);
   var hint=document.getElementById("fin-investido-hint");
   if(hint)hint.textContent=c.tem_parcelas?("Com as parcelas já pagas: "+finMoney(c.investido)+" investido"):"A entrada e qualquer valor que já pagou por fora.";
+  var faltamHint=document.getElementById("fin-faltam-hint");
+  if(faltamHint){
+    var parcLive=finParcelas(Object.assign({},merged,{parcelas_faltam:null,parcelas_atraso:null}));
+    faltamHint.textContent=finFaltamTexto(parcLive.restantes);
+    faltamHint.hidden=parcLive.restantes===null;
+  }
 });
 function finReadFormSilent(){
-  var fields=[["valor_pago","fin-f-valor_pago","money"],["valor_parcela","fin-f-valor_parcela","money"],["parcelas_pagas","fin-f-parcelas_pagas","count"],["parcelas_faltam","fin-f-parcelas_faltam","count"],["parcelas_atraso","fin-f-parcelas_atraso","count"],["preco_venda","fin-f-preco_venda","money"]];
+  var fields=[["valor_pago","fin-f-valor_pago","money"],["valor_parcela","fin-f-valor_parcela","money"],["parcelas_total","fin-f-parcelas_total","count"],["parcelas_pagas","fin-f-parcelas_pagas","count"],["meses_sem_pagar","fin-f-meses_sem_pagar","count"],["preco_venda","fin-f-preco_venda","money"]];
   var payload={};
   for(var i=0;i<fields.length;i++){
     var r=finParseField(fields[i][1],fields[i][2]);
