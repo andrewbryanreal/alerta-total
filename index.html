@@ -4395,16 +4395,19 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <button class="sub-back" data-config-back type="button">← Voltar</button>
           <div class="page-head">
             <div>
-              <h1>Meu plano</h1>
-              <p>Troque de plano conforme sua carteira cresce ou você vai quitando e regularizando. A mudança vale após o aceite do contrato e a confirmação do pagamento, direto na tela.</p>
+              <h1 id="plan-page-title">Meu plano</h1>
+              <p id="plan-page-sub">Troque de plano conforme sua carteira cresce ou você vai quitando e regularizando. A mudança vale após o aceite do contrato e a confirmação do pagamento, direto na tela.</p>
             </div>
           </div>
           <div id="config-plano">
-        <div class="card" style="margin-bottom:22px">
+        <!-- Cartão do plano atual: só para quem tem plano vigente.
+             Sem plano, a tela abre direto na escolha de planos
+             (refreshPlanUI esconde este cartão e troca o cabeçalho). -->
+        <div class="card" id="current-plan-card" hidden style="margin-bottom:22px">
           <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
             <div>
               <span class="chip chip-blue">PLANO ATUAL</span>
-              <h2 id="current-plan-title" style="margin:10px 0 4px;font-size:26px">Nenhum plano ativo</h2>
+              <h2 id="current-plan-title" style="margin:10px 0 4px;font-size:26px">Seu plano</h2>
               <p style="margin:0;color:var(--muted);line-height:1.55" id="current-plan-desc">Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.</p>
             </div>
             <div style="text-align:right">
@@ -4437,6 +4440,12 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <button class="btn btn-accent btn-sm" id="btn-add-extra" type="button">Adicionar carro extra — R$ 24,90/mês</button>
             <button class="btn btn-ghost btn-sm" id="btn-cancel-extra" type="button" hidden style="color:var(--bad)">Cancelar um extra</button>
           </div>
+        </div>
+        <!-- Plano anterior que já terminou: linha discreta acima dos
+             planos; cobranças anteriores só com pagamento real. -->
+        <div id="plan-previous" hidden style="margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.55">
+          <span id="plan-previous-text"></span>
+          <button class="link-btn" id="btn-previous-invoices" type="button" hidden>Ver cobranças anteriores</button>
         </div>
         <div class="plans" id="app-plans"></div>
         <div class="card coupon-card" id="coupon-card">
@@ -6378,7 +6387,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2123";
+const APP_VERSION = "2026-12-21-2202";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9024,7 +9033,7 @@ function openInvoices(){
     return '<div class="invoice-row"><span>'+esc(fmtDateBR(p.paid_at||p.created_at))+" · "+esc(paymentTypeLabel(p))+(method?" · "+esc(method):"")+'</span><b>'+esc(fmtMoney(p.amount))+" · "+esc(paymentStatusLabel(p.status))+"</b></div>";
   }).join(""):'<p class="sub">Nenhuma cobrança ainda. Quando você assinar um plano, as cobranças aparecem aqui.</p>';
   openModal('<h2 id="modal-title">Suas cobranças</h2>'+
-    '<p class="sub">'+(until&&state.plan?"Seu acesso vai até <b>"+esc(fmtDateBR(until))+"</b>.":"Suas cobranças recentes no Alerta Total.")+"</p>"+rows+
+    '<p class="sub">'+(until&&state.plan&&accessUntilTime(until)>Date.now()?"Seu acesso vai até <b>"+esc(fmtDateBR(until))+"</b>.":"Suas cobranças recentes no Alerta Total.")+"</p>"+rows+
     '<button class="btn btn-brand btn-block" id="modal-ok" type="button" style="padding:15px;margin-top:20px">Entendi</button>');
   document.getElementById("modal-ok").addEventListener("click",closeModal);
 }
@@ -10332,8 +10341,8 @@ function finReplaceVehicle(nv){
   for(var i=0;i<finState.vehicles.length;i++){if(finState.vehicles[i].vehicle_id===nv.vehicle_id){finState.vehicles[i]=nv;break}}
   finState.totals=finTotalsLocal(finState.vehicles);
 }
-function finMoney(v){return v===null||v===undefined?"—":fmtMoney(v)}
-function finAprox(v){return v===null||v===undefined?"—":"≈ "+fmtMoney(v)}
+function finMoney(v){if(v===null||v===undefined)return "—";return fmtMoney(v).replace(/,00$/,"")}
+function finAprox(v){return v===null||v===undefined?"—":"≈ "+finMoney(v)}
 function finCarCardHTML(v,grande){
   var vigia=v.watch_paused?'<span class="fin-vigia pausada">Vigia pausada</span>':'<span class="fin-vigia">🛡️ Vigia ativa</span>';
   return '<div class="fin-car-card"><span class="fin-car-ic" aria-hidden="true">🚗</span>'+
@@ -10345,15 +10354,15 @@ function finContaHTML(f,c){
   var venda=vendido?finNum(f.valor_venda_real):finNum(f.preco_venda);
   var lucro=vendido?c.lucro_realizado:c.lucro_estimado;
   var invSub="";
-  if(c.tem_parcelas&&finNum(f.valor_pago)!==null)invSub="<small>entrada "+esc(fmtMoney(f.valor_pago))+" + "+esc(String(f.parcelas_pagas))+" parcelas de "+esc(fmtMoney(f.valor_parcela))+"</small>";
-  else if(c.tem_parcelas)invSub="<small>"+esc(String(f.parcelas_pagas))+" parcelas de "+esc(fmtMoney(f.valor_parcela))+"</small>";
+  if(c.tem_parcelas&&finNum(f.valor_pago)!==null)invSub="<small>entrada "+esc(finMoney(f.valor_pago))+" + "+esc(String(f.parcelas_pagas))+" parcelas de "+esc(finMoney(f.valor_parcela))+"</small>";
+  else if(c.tem_parcelas)invSub="<small>"+esc(String(f.parcelas_pagas))+" parcelas de "+esc(finMoney(f.valor_parcela))+"</small>";
   var html='<div class="fin-conta" id="fin-conta"><h2>📈 Sua conta do lucro</h2>'+
     '<div class="fin-conta-row"><span>🏷️ '+(vendido?"Você vendeu por":"Venda pretendida")+'</span><b>'+esc(finMoney(venda))+'</b></div>'+
-    '<div class="fin-conta-row"><span>💸 Investido'+invSub+'</span><b>'+(c.investido===null?"—":"− "+esc(fmtMoney(c.investido)))+'</b></div>'+
-    '<div class="fin-conta-row"><span>🧮 Quitação'+(vendido?"":" estimada")+'</span><b>'+(finNum(f.quitacao_estimada)===null?"ainda não calculada":"− "+esc(fmtMoney(f.quitacao_estimada)))+'</b></div>';
+    '<div class="fin-conta-row"><span>💸 Investido'+invSub+'</span><b>'+(c.investido===null?"—":"− "+esc(finMoney(c.investido)))+'</b></div>'+
+    '<div class="fin-conta-row"><span>🧮 Quitação'+(vendido?"":" estimada")+'</span><b>'+(finNum(f.quitacao_estimada)===null?"ainda não calculada":"− "+esc(finMoney(f.quitacao_estimada)))+'</b></div>';
   if(lucro!==null){
-    if(lucro>=0)html+='<div class="fin-conta-row total"><span>✅ '+(vendido?"Você lucrou":"Sobra pra você ≈")+'</span><b>'+esc(fmtMoney(lucro))+'</b></div>';
-    else html+='<div class="fin-conta-row total neg"><span>⚠️ '+(vendido?"Você teve prejuízo de":"Faltaria ≈")+'</span><b>'+esc(fmtMoney(Math.abs(lucro)))+'</b></div>';
+    if(lucro>=0)html+='<div class="fin-conta-row total"><span>✅ '+(vendido?"Você lucrou":"Sobra pra você ≈")+'</span><b>'+esc(finMoney(lucro))+'</b></div>';
+    else html+='<div class="fin-conta-row total neg"><span>⚠️ '+(vendido?"Você teve prejuízo de":"Faltaria ≈")+'</span><b>'+esc(finMoney(Math.abs(lucro)))+'</b></div>';
   }else{
     var faltaTxt=c.faltam.map(function(k){return k==="quitacao"?"calcular a quitação":k==="investido"?"anotar quanto você pagou":(vendido?"anotar por quanto vendeu":"anotar por quanto quer vender")}).join(" · ");
     html+='<p class="fin-conta-falta">Para fechar a conta, falta: '+esc(faltaTxt)+'.</p>';
@@ -10407,11 +10416,11 @@ function finUmHTML(v){
   var lucro=c.lucro_estimado;
   html+='<div class="fin-lines">'+
     '<div class="fin-line"><span class="fin-line-lbl">'+pagouLbl+'</span><span class="fin-line-val">'+esc(finMoney(c.investido))+'</span>'+pagouSub+'</div>'+
-    '<div class="fin-line"><span class="fin-line-lbl">🧮 Quita hoje por</span><span class="fin-line-val">'+(finNum(f.quitacao_estimada)===null?"ainda não calculado":"≈ "+esc(fmtMoney(f.quitacao_estimada)))+'</span></div>'+
+    '<div class="fin-line"><span class="fin-line-lbl">🧮 Quita hoje por</span><span class="fin-line-val">'+(finNum(f.quitacao_estimada)===null?"ainda não calculado":"≈ "+esc(finMoney(f.quitacao_estimada)))+'</span></div>'+
     '<div class="fin-line"><span class="fin-line-lbl">🏷️ Se vender por '+esc(finMoney(f.preco_venda))+'</span>'+
     (lucro===null?'<span class="fin-line-val">—</span><span class="fin-line-sub">Calcule a quitação para ver quanto sobra.</span>'
-      :lucro>=0?'<span class="fin-line-val sobra">sobra pra você ≈ '+esc(fmtMoney(lucro))+'</span>'
-      :'<span class="fin-line-val falta">faltaria ≈ '+esc(fmtMoney(Math.abs(lucro)))+'</span>')+'</div></div>';
+      :lucro>=0?'<span class="fin-line-val sobra">sobra pra você ≈ '+esc(finMoney(lucro))+'</span>'
+      :'<span class="fin-line-val falta">faltaria ≈ '+esc(finMoney(Math.abs(lucro)))+'</span>')+'</div></div>';
   html+=finContaHTML(f,c)+finAvisoHTML();
   html+='<div class="fin-actions"><button class="btn btn-accent" data-fin-action="ficha" type="button">✏️ Atualizar meus números</button>'+
     '<button class="btn btn-brand" data-fin-action="recalc" type="button">🧮 Calcular de novo</button></div>';
@@ -10424,12 +10433,12 @@ function finFrotaHTML(){
     '<div class="fin-totals">'+
     '<div class="fin-total"><span class="fin-total-lbl">💸 Investido</span><span class="fin-total-val">'+esc(finMoney(t.investido))+'</span></div>'+
     '<div class="fin-total"><span class="fin-total-lbl">🏷️ Venda pretendida</span><span class="fin-total-val">'+esc(finMoney(t.venda_pretendida))+'</span></div>'+
-    '<div class="fin-total destaque"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">≈ '+esc(fmtMoney(t.lucro_potencial))+'</span></div>'+
-    '<div class="fin-total"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">≈ '+esc(fmtMoney(t.quitacoes_estimadas))+'</span></div></div>'+
+    '<div class="fin-total destaque"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">≈ '+esc(finMoney(t.lucro_potencial))+'</span></div>'+
+    '<div class="fin-total"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">≈ '+esc(finMoney(t.quitacoes_estimadas))+'</span></div></div>'+
     '<p class="fin-totals-note">Somando só os carros com valores anotados. Toque num carro para anotar ou mudar os números dele.</p>';
   if(t.vendidos>0){
     var neg=t.lucro_realizado<0;
-    html+='<div class="fin-vendidos'+(neg?" prejuizo":"")+'">Já vendidos: '+(neg?"prejuízo realizado de ":"lucro realizado ")+esc(fmtMoney(Math.abs(t.lucro_realizado)))+' ('+t.vendidos+(t.vendidos===1?" carro":" carros")+')</div>';
+    html+='<div class="fin-vendidos'+(neg?" prejuizo":"")+'">Já vendidos: '+(neg?"prejuízo realizado de ":"lucro realizado ")+esc(finMoney(Math.abs(t.lucro_realizado)))+' ('+t.vendidos+(t.vendidos===1?" carro":" carros")+')</div>';
   }
   html+='<h2 class="fin-sec-title">🚗 Meus carros ('+finState.vehicles.length+')</h2>';
   finState.vehicles.forEach(function(v){
@@ -10446,7 +10455,7 @@ function finFrotaHTML(){
       html+='<span class="fin-minis">'+
         '<span class="fin-mini"><span>Investido</span><b>'+esc(finMoney(c.investido))+'</b></span>'+
         '<span class="fin-mini"><span>'+(vendido?"Vendeu por":"Venda")+'</span><b>'+esc(finMoney(vendido?f.valor_venda_real:f.preco_venda))+'</b></span>'+
-        '<span class="fin-mini '+(lucro===null?"":lucro>=0?"lucro":"prejuizo")+'"><span>'+(vendido?"Lucro":"Lucro est.")+'</span><b>'+(lucro===null?"—":"≈ "+esc(fmtMoney(lucro)))+'</b></span></span>';
+        '<span class="fin-mini '+(lucro===null?"":lucro>=0?"lucro":"prejuizo")+'"><span>'+(vendido?"Lucro":"Lucro est.")+'</span><b>'+(lucro===null?"—":"≈ "+esc(finMoney(lucro)))+'</b></span></span>';
     }
     html+='</button>';
   });
@@ -10488,7 +10497,7 @@ function finFichaHTML(v){
   html+='<div class="fin-form">'+
     '<div class="field"><label class="f" for="fin-f-valor_pago">💸 Quanto você pagou (entrada)</label>'+
     '<div class="fin-money"><span class="fin-money-prefix" aria-hidden="true">R$</span><input id="fin-f-valor_pago" type="text" inputmode="decimal" placeholder="Ex.: 18000" value="'+esc(val(f.valor_pago))+'"></div>'+
-    '<p class="fin-hint" id="fin-investido-hint">'+(c.tem_parcelas?"Com as parcelas já pagas: "+esc(fmtMoney(c.investido))+" investido":"A entrada e qualquer valor que já pagou por fora.")+'</p></div>'+
+    '<p class="fin-hint" id="fin-investido-hint">'+(c.tem_parcelas?"Com as parcelas já pagas: "+esc(finMoney(c.investido))+" investido":"A entrada e qualquer valor que já pagou por fora.")+'</p></div>'+
     '<div class="field"><label class="f" for="fin-f-banco">🏦 Banco do financiamento</label>'+finBancoSelectHTML("fin-f-banco",f.banco,v.bank_gravame)+'</div>'+
     '<div class="fin-3col">'+
     '<div class="field"><label class="f" for="fin-f-valor_parcela">Valor da parcela</label><input id="fin-f-valor_parcela" type="text" inputmode="decimal" placeholder="Ex.: 1450" value="'+esc(val(f.valor_parcela))+'"></div>'+
@@ -10536,7 +10545,7 @@ function finResultadoHTML(v){
     '<div class="fin-head"><h1>🧮 Resultado</h1><p>Conta feita com os números da sua ficha.</p></div>';
   if(q.quitacao!==null&&q.quitacao!==undefined){
     html+='<div class="fin-result-top"><span class="fin-result-lbl">Quitação estimada hoje</span>'+
-      '<span class="fin-result-val">≈ '+esc(fmtMoney(q.quitacao))+'</span>'+
+      '<span class="fin-result-val">≈ '+esc(finMoney(q.quitacao))+'</span>'+
       '<span class="fin-result-sub">'+esc(String(f.parcelas_faltam))+' parcelas de '+esc(finMoney(f.valor_parcela))+', com desconto de quitação de até '+esc(String(q.regua))+'%</span></div>';
   }else if(q.motivo==="atraso_insuficiente"){
     html+='<div class="fin-result-top"><span class="fin-result-lbl">Saldo devedor estimado</span>'+
@@ -10720,11 +10729,20 @@ document.addEventListener("click",function(e){
     return;
   }
   if(act==="clear"){
-    if(!window.confirm("Apagar os números financeiros deste carro? A vigia não muda."))return;
-    finBusy(true);
-    finCall({action:"clear",vehicle_id:v.vehicle_id}).then(function(data){
-      finBusy(false);finReplaceVehicle(data.vehicle);finState.view="home";finState.vehicleId=null;renderFinanceiro();toast("Números apagados ✓");
-    }).catch(function(err){finBusy(false);toast(err&&err.message?err.message:"Não consegui apagar agora.")});
+    /* confirmação na própria tela (confirm do navegador não abre
+       dentro do app) */
+    openModal('<h2 id="modal-title">Apagar os números financeiros deste carro?</h2>'+
+      '<p class="sub">A vigia não muda — só os números do Financeiro deste carro são apagados.</p>'+
+      '<div style="display:grid;gap:11px"><button class="btn btn-brand btn-block" id="modal-fin-clear-keep" type="button" style="padding:15px">Manter os números</button>'+
+      '<button class="btn btn-ghost btn-block" id="modal-fin-clear-confirm" type="button" style="padding:15px;color:var(--bad)">Apagar os números</button></div>');
+    document.getElementById("modal-fin-clear-keep").addEventListener("click",closeModal);
+    document.getElementById("modal-fin-clear-confirm").addEventListener("click",function(){
+      closeModal();
+      finBusy(true);
+      finCall({action:"clear",vehicle_id:v.vehicle_id}).then(function(data){
+        finBusy(false);finReplaceVehicle(data.vehicle);finState.view="home";finState.vehicleId=null;renderFinanceiro();toast("Números apagados ✓");
+      }).catch(function(err){finBusy(false);toast(err&&err.message?err.message:"Não consegui apagar agora.")});
+    });
     return;
   }
   if(act==="step-back"){finState.step=Math.max(0,finState.step-1);renderFinanceiro();return}
@@ -10762,7 +10780,7 @@ document.addEventListener("input",function(e){
   var conta=document.getElementById("fin-conta");
   if(conta)conta.outerHTML=finContaHTML(merged,c);
   var hint=document.getElementById("fin-investido-hint");
-  if(hint)hint.textContent=c.tem_parcelas?("Com as parcelas já pagas: "+fmtMoney(c.investido)+" investido"):"A entrada e qualquer valor que já pagou por fora.";
+  if(hint)hint.textContent=c.tem_parcelas?("Com as parcelas já pagas: "+finMoney(c.investido)+" investido"):"A entrada e qualquer valor que já pagou por fora.";
 });
 function finReadFormSilent(){
   var fields=[["valor_pago","fin-f-valor_pago","money"],["valor_parcela","fin-f-valor_parcela","money"],["parcelas_pagas","fin-f-parcelas_pagas","count"],["parcelas_faltam","fin-f-parcelas_faltam","count"],["parcelas_atraso","fin-f-parcelas_atraso","count"],["preco_venda","fin-f-preco_venda","money"]];
@@ -10828,6 +10846,53 @@ function refreshPlanUI(){
   /* equipe e acesso liberado contam como plano ativo, sem cobrança */
   var active=planActiveNow();
   var grantedNoPaid=!admin&&(granted||moderator)&&!paidActive;
+  /* Sem plano vigente, nada de cartão vazio nem botões de cobrança/
+     cancelamento: a tela abre direto na escolha de planos. O cartão
+     do plano atual é só para quem tem plano vigente — pago em dia
+     (inclui past_due/suspended), equipe/acesso liberado, assinatura
+     aguardando autorização/confirmação, ou cancelada ainda dentro do
+     período pago. Plano que já terminou vira uma linha discreta
+     acima dos planos, e "Ver cobranças anteriores" só aparece se
+     houver pagamento real no histórico. */
+  var profNow=state.profile||{};
+  var cancelledAt=(sub&&sub.cancelled_at)||profNow.cancelled_at||null;
+  var accessEnd=(sub&&sub.current_period_end)||profNow.access_until||null;
+  var accessEndTime=accessUntilTime(accessEnd);
+  var accessEnded=!isNaN(accessEndTime)&&accessEndTime<=Date.now();
+  var subInProgress=!!(sub&&(["pending_authorization","pending","refused"].indexOf(subStatus)>=0||sub.needs_new_method));
+  var cancelledStillActive=!!(sub&&(subStatus==="cancelled"||sub.cancel_at_period_end)&&!isNaN(accessEndTime)&&accessEndTime>Date.now());
+  var hasCurrentPlan=admin||grantedNoPaid||paidActive||subInProgress||cancelledStillActive||(!sub&&!!currentPlan());
+  var hadPlan=!!(p||(sub&&(sub.plan||sub.plan_id))||profNow.plan||cancelledAt);
+  var planEnded=!hasCurrentPlan&&hadPlan&&(!!cancelledAt||accessEnded||state.cancelled);
+  var endedDate=accessEnded?accessEnd:((cancelledAt&&accessUntilTime(cancelledAt)<=Date.now())?cancelledAt:null);
+  var hasPaidHistory=(state.payments||[]).some(function(pay){
+    return !!(pay&&(pay.paid_at||["approved","paid","pago"].indexOf(String(pay.status||"").toLowerCase())>=0));
+  });
+  /* antes do dashboard chegar, não afirma que a conta está sem
+     plano: o cartão fica escondido e o cabeçalho segue "Meu plano" */
+  var planKnown=!BACKEND_READY||demoExtraActive()||profileLoaded||!(state.logged||hasSessionHint());
+  var showChoosePlan=planKnown&&!hasCurrentPlan;
+  var currentCard=document.getElementById("current-plan-card");
+  if(currentCard)currentCard.hidden=!hasCurrentPlan;
+  if(showChoosePlan){
+    /* carro extra é dos planos pagos: sem plano vigente, sem seção */
+    var extraCard=document.getElementById("extra-cars-card");
+    if(extraCard)extraCard.hidden=true;
+  }
+  var planPageTitle=document.getElementById("plan-page-title");
+  var planPageSub=document.getElementById("plan-page-sub");
+  if(planPageTitle)planPageTitle.textContent=showChoosePlan?"Escolha seu plano para ligar a vigilância":"Meu plano";
+  if(planPageSub)planPageSub.textContent=showChoosePlan
+    ?"Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira."
+    :"Troque de plano conforme sua carteira cresce ou você vai quitando e regularizando. A mudança vale após o aceite do contrato e a confirmação do pagamento, direto na tela.";
+  var previousBox=document.getElementById("plan-previous");
+  if(previousBox){
+    var showPrevious=showChoosePlan&&planEnded&&(!!endedDate||hasPaidHistory);
+    previousBox.hidden=!showPrevious;
+    document.getElementById("plan-previous-text").textContent=(showPrevious&&endedDate)
+      ?"Seu plano anterior terminou em "+fmtDateBR(endedDate)+".":"";
+    document.getElementById("btn-previous-invoices").hidden=!(showPrevious&&hasPaidHistory);
+  }
   var slotsTotal=effectiveSlots();
   if(slotsTotal==null&&p)slotsTotal=p.slots;
   var until=sub&&sub.current_period_end;
@@ -10848,8 +10913,9 @@ function refreshPlanUI(){
   if(appPlansEl)appPlansEl.hidden=grantedNoPaid;
   var couponCardEl=document.getElementById("coupon-card");
   if(couponCardEl)couponCardEl.hidden=grantedNoPaid;
-  document.getElementById("btn-change-method").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
-  document.getElementById("btn-cancel-plan").hidden=!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
+  document.getElementById("btn-invoices").hidden=!hasCurrentPlan;
+  document.getElementById("btn-change-method").hidden=!hasCurrentPlan||!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
+  document.getElementById("btn-cancel-plan").hidden=!hasCurrentPlan||!sub||subStatus==="cancelled"||!!sub.cancel_at_period_end;
   var alertBox=document.getElementById("plan-sub-alert"),alertTitle=document.getElementById("plan-sub-alert-title"),alertText=document.getElementById("plan-sub-alert-text"),alertBtn=document.getElementById("btn-sub-alert-action");
   alertBox.hidden=true;alertBtn.hidden=true;
   if(grantedNoPaid){
@@ -10881,11 +10947,14 @@ function refreshPlanUI(){
     alertText.textContent="Seu banco não autorizou o débito automático — cadastre um cartão para manter a cobrança automática.";
     alertBtn.hidden=false;
   }
+  /* sem plano vigente, nenhum aviso/botão de cobrança ou cancelamento
+     aparece — plano terminado é só a linha discreta acima dos planos */
+  if(!hasCurrentPlan){alertBox.hidden=true;alertBtn.hidden=true}
   if(!p){
     var free0=slotsTotal==null?null:slotsTotal-used;
     document.getElementById("side-plan-name").textContent=admin?"Administrador":(moderator?"🔧 Moderador":(granted?"Acesso liberado":"Sem plano ativo"));
     document.getElementById("side-plan-usage").textContent=admin?"Veículos ilimitados (administrador)":(grantedNoPaid?(slotsTotal!=null?used+" de "+slotsTotal+(slotsTotal===1?" veículo monitorado":" veículos monitorados")+" · acesso liberado":"Acesso liberado — vigilância ligada"):"Radar e Capivara liberados · assine para vigiar");
-    document.getElementById("current-plan-title").textContent=admin?"Administrador":(moderator?"🔧 Moderador — acesso da equipe":(granted?"🎁 Acesso liberado":"Nenhum plano ativo"));
+    document.getElementById("current-plan-title").textContent=admin?"Administrador":(moderator?"🔧 Moderador — acesso da equipe":(granted?"🎁 Acesso liberado":(subInProgress?"Assinatura aguardando confirmação":"")));
     document.getElementById("current-plan-desc").textContent=admin?"Veículos ilimitados (administrador): adicione quantos carros quiser à carteira, sem limite de vagas.":(grantedNoPaid?"Sua conta tem acesso liberado pela equipe Alerta Total, fora do plano e sem mensalidade"+(slotsTotal!=null?": vigilância automática de até "+slotsTotal+(slotsTotal===1?" carro comprado":" carros comprados")+", com alertas no WhatsApp e e-mail.":", com vigilância automática e alertas no WhatsApp e e-mail."):"Escolha um plano abaixo para ligar a vigilância dos carros da sua carteira.");
     document.getElementById("usage-fill").parentNode.hidden=admin||slotsTotal==null;
     document.getElementById("usage-fill").style.width=slotsTotal?Math.min(100,Math.round(used/slotsTotal*100))+"%":"0%";
@@ -15493,6 +15562,7 @@ document.getElementById("form-config-whats").addEventListener("submit",function(
   openWhatsGate({forced:false,autoSend:true,initial:digits,onDone:renderConfigWhats,onClose:renderConfigWhats});
 });
 document.getElementById("btn-invoices").addEventListener("click",openInvoices);
+document.getElementById("btn-previous-invoices").addEventListener("click",openInvoices);
 document.getElementById("btn-cancel-plan").addEventListener("click",openCancel);
 
 /* ---------- alertas: filtro por placa, filtro de tipo e preferências ---------- */
