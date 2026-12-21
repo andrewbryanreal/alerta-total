@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://xoyngackvjzzljqumntp.supabase.co" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Alex+Brush&family=Allura&family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -3057,14 +3057,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-form-section>h3{margin:0 0 6px;font-size:19px}
 .ct-form-section>p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15px}
 .ct-field-error{color:var(--bad);font-weight:700;font-size:14px;line-height:1.45;margin:7px 2px 0}
-.ct-sig-styles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ct-sig-style{position:relative;display:grid;gap:2px;align-content:center;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:16px 14px 12px;min-height:104px;color:#101828;overflow:hidden}
-.ct-sig-style .ct-sig-name{display:block;font-size:34px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-.ct-sig-style .ct-sig-name.is-placeholder{color:var(--faint)}
-.ct-sig-style .ct-sig-label{display:block;text-align:center;font-family:"Archivo",system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.ct-sig-style[aria-pressed="true"]{border-color:var(--brand);background:var(--blue-bg);box-shadow:0 0 0 3px rgba(18,63,130,.16)}
-.ct-sig-style[aria-pressed="true"]::after{content:"✓ escolhida";position:absolute;top:8px;right:10px;background:var(--brand);color:#fff;font-family:"Archivo",system-ui,sans-serif;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px}
-@media(max-width:560px){.ct-mode-grid,.ct-sig-styles{grid-template-columns:minmax(0,1fr)}.ct-sig-style .ct-sig-name{font-size:38px}}
+@media(max-width:560px){.ct-mode-grid{grid-template-columns:minmax(0,1fr)}}
 /* telinha de envio: o dono escolhe como mandar o link (nada sai sozinho) */
 .ct-dispatch{display:grid;gap:12px;margin-top:16px}
 .ct-dispatch .btn{justify-content:space-between;text-align:left;white-space:normal;line-height:1.35;padding:18px 20px;font-size:16.5px}
@@ -4864,7 +4857,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
                   <button class="ct-mode-card" id="ct-mode-send" type="button" aria-pressed="false">
                     <span class="ct-mode-ic" aria-hidden="true">📤</span>
                     <b>Enviar para meu cliente assinar</b>
-                    <span>Você informa quem vai receber, a sua assinatura vai automática e o cliente assina pelo link, sem entrar no sistema.</span>
+                    <span>Você informa quem vai receber e a sua identificação; o cliente assina pelo link, sem entrar no sistema.</span>
                   </button>
                 </div>
                 <div class="field" style="margin-top:18px">
@@ -5566,6 +5559,17 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <div class="card ct-step">
         <h2>5. Código de confirmação</h2>
         <p>Escolha como quer receber o código de 6 dígitos para confirmar que é você. Se o código não chegar, toque no outro botão para trocar de canal.</p>
+        <div id="ps-contact-fields" hidden>
+          <p style="margin:0 0 14px">Informe o seu WhatsApp (com DDD) e/ou o seu e-mail para receber o código:</p>
+          <div class="field">
+            <label class="f" for="ps-contact-whats">Seu WhatsApp (com DDD)</label>
+            <input id="ps-contact-whats" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label class="f" for="ps-contact-email">Seu e-mail</label>
+            <input id="ps-contact-email" placeholder="voce@email.com" inputmode="email" autocomplete="email">
+          </div>
+        </div>
         <div class="ct-code-btns">
           <button class="btn btn-pix btn-block" id="ps-btn-code-whats" type="button" hidden>Receber código no WhatsApp</button>
           <button class="btn btn-brand btn-block" id="ps-btn-code-email" type="button" hidden>Receber código no e-mail</button>
@@ -5726,7 +5730,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-0615";
+const APP_VERSION = "2026-12-21-1311";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -17613,8 +17617,8 @@ function restoreDemoSession(){
    "Assinar eu mesmo" (lê até o fim, assina com o dedo, confirma com
    código de 6 dígitos no WhatsApp ou e-mail, sem selfie) ou "Enviar
    para meu cliente assinar" (informa nome/CPF/WhatsApp/e-mail de quem
-   recebe, a parte dele em CPF ou CNPJ e escolhe a assinatura
-   automática gerada do nome; o botão só GERA o link — nada sai
+   recebe e a identificação dele em CPF ou CNPJ (quem cria não
+   assina); o botão só GERA o link — nada sai
    sozinho — e ele escolhe como mandar: copiar, meu WhatsApp, e-mail
    ou WhatsApp oficial). Quem assina pelo link público tira selfie ao
    vivo (câmera, sem galeria). Back: Edge Function contracts
@@ -17774,7 +17778,7 @@ function ctItemHtml(c,adm){
   else if(c.signer_name&&!(c.status==="assinado"&&c.signed_at))
     meta.push("Assinante: "+esc(c.signer_name));
   if(c.sender_name)
-    meta.push(adm?("Pré-assinado por: "+esc(c.sender_name)):"Sua parte: assinada ✓");
+    meta.push((adm?"Enviado por: ":"Quem envia: ")+esc(c.sender_name));
   meta.push("Criado em "+esc(fmtDateBR(c.created_at)));
   if(c.status==="assinado"&&c.signed_at)meta.push("Assinado em "+esc(fmtDateBR(c.signed_at))+
     (c.signer_name?" por "+esc(c.signer_name):"")+(c.signer_cpf_masked?" ("+esc(c.signer_cpf_masked)+")":""));
@@ -17786,12 +17790,20 @@ function ctItemHtml(c,adm){
   if(c.link_sent_at)meta.push("Último envio do link em "+esc(fmtDateBR(c.link_sent_at)));
   if(c.verify_code)meta.push("Código de verificação: "+esc(c.verify_code));
   var actions="";
-  if(c.status==="aguardando_assinatura"){
+  var isPending=c.status==="aguardando_assinatura"||/^pendente_/.test(c.display_status||"");
+  if(isPending){
     if(!adm){
-      actions+='<button class="btn btn-accent btn-sm" data-ct-sign="'+esc(c.id)+'" type="button">✍️ Assinar eu mesmo</button>';
-      actions+='<button class="btn btn-brand btn-sm" data-ct-send="'+esc(c.id)+'" type="button">📤 Enviar link</button>';
+      if(c.status==="aguardando_assinatura")
+        actions+='<button class="btn btn-accent btn-sm" data-ct-sign="'+esc(c.id)+'" type="button">✍️ Assinar eu mesmo</button>';
+      /* todo pendente pode ir para o cliente — inclusive contrato
+         antigo em modo "assinar eu mesmo", sem destinatário */
+      var hasClientData=!!(c.signer_contact_name||c.signer_whatsapp||c.signer_email||
+        (c.recipient_prefill&&(c.recipient_prefill.name||c.recipient_prefill.whatsapp||c.recipient_prefill.email)));
+      actions+='<button class="btn btn-brand btn-sm" data-ct-send="'+esc(c.id)+'" type="button">📤 '+
+        (hasClientData?"Enviar para meu cliente":"Completar dados do cliente")+"</button>";
     }
-    actions+='<button class="btn btn-ghost btn-sm" data-ct-cancel="'+esc(c.id)+'" type="button" style="color:var(--bad)">Cancelar</button>';
+    if(c.status==="aguardando_assinatura")
+      actions+='<button class="btn btn-ghost btn-sm" data-ct-cancel="'+esc(c.id)+'" type="button" style="color:var(--bad)">Cancelar</button>';
   }
   if(c.status==="assinado"){
     actions+='<button class="btn btn-brand btn-sm" data-ct-download="'+esc(c.id)+'" type="button">⬇️ Baixar PDF assinado</button>';
@@ -18141,50 +18153,12 @@ function ctCopyText(text){
 /* --- enviar para o cliente assinar pelo link público (#/assinar/TOKEN) ---
    O mesmo formulário completo serve a criação (modo "Enviar para meu
    cliente assinar") e o reenvio da lista: 1) quem vai assinar (nome,
-   CPF, WhatsApp e e-mail — tudo obrigatório), 2) sua parte (CPF ou
-   CNPJ), 3) sua assinatura automática (4 estilos gerados do nome, sem
-   desenho de rúbrica), 4) validade do link. O botão final só GERA o
+   CPF, WhatsApp e e-mail — tudo obrigatório), 2) sua identificação
+   (CPF ou CNPJ — quem cria não assina: nome + documento identificam
+   a parte dele), 3) validade do link. O botão final só GERA o
    link (send_link prepara: salva destinatário/remetente e gera o link,
    nada é enviado); depois o dono escolhe como mandar na telinha
    "Enviar para o cliente" (dispatch_link). Nada sai sozinho. */
-var CT_SIGN_STYLES=[
-  {id:"cursiva-classica",font:"Great Vibes",label:"Clássica"},
-  {id:"cursiva-moderna",font:"Dancing Script",label:"Moderna"},
-  {id:"cursiva-elegante",font:"Alex Brush",label:"Elegante"},
-  {id:"cursiva-fluida",font:"Allura",label:"Fluida"}
-];
-function ctSignStyleById(id){
-  for(var i=0;i<CT_SIGN_STYLES.length;i++)if(CT_SIGN_STYLES[i].id===id)return CT_SIGN_STYLES[i];
-  return null;
-}
-/* desenha o nome no estilo escolhido: canvas com fundo transparente,
-   tinta escura e tamanho ajustado ao nome; devolve o PNG em base64 */
-function ctRenderSignaturePng(name,styleId){
-  var style=ctSignStyleById(styleId)||CT_SIGN_STYLES[0];
-  function draw(){
-    var canvas=document.createElement("canvas");
-    var ctx=canvas.getContext("2d");
-    var size=190;
-    ctx.font=size+'px "'+style.font+'", cursive';
-    var w=ctx.measureText(name).width;
-    var maxW=1040;
-    if(w>maxW){size=Math.max(64,Math.floor(size*maxW/w));ctx.font=size+'px "'+style.font+'", cursive';w=ctx.measureText(name).width}
-    canvas.width=Math.ceil(w)+140;
-    canvas.height=Math.ceil(size*1.9);
-    ctx=canvas.getContext("2d");
-    ctx.font=size+'px "'+style.font+'", cursive';
-    ctx.fillStyle="#101828";
-    ctx.textAlign="center";
-    ctx.textBaseline="middle";
-    ctx.translate(canvas.width/2,canvas.height/2);
-    ctx.rotate(-0.026);
-    ctx.fillText(name,0,size*0.04);
-    return canvas.toDataURL("image/png").split(",")[1]||"";
-  }
-  if(document.fonts&&document.fonts.load)
-    return document.fonts.load('190px "'+style.font+'"',name).then(draw,draw);
-  return Promise.resolve(draw());
-}
 function ctFieldHtml(prefix,key,label,inputHtml,hint){
   return '<div class="field"><label class="f" for="'+prefix+"-"+key+'">'+label+"</label>"+inputHtml+
     (hint?'<p class="hint">'+esc(hint)+"</p>":"")+
@@ -18196,7 +18170,7 @@ function ctSendFormHtml(prefix,pre){
   var validity=(Number(pre.validity_days)>=1&&Number(pre.validity_days)<=7)?Number(pre.validity_days):7;
   return '<div class="ct-form-section">'+
     "<h3>1. Quem vai assinar (seu cliente)</h3>"+
-    "<p>Dados da pessoa que vai <b>receber o contrato</b> e assinar pelo link. O link e o código de confirmação vão para o WhatsApp e o e-mail que você informar aqui.</p>"+
+    "<p>Dados da pessoa que vai <b>receber o contrato</b> e assinar pelo link. O link e o código de confirmação vão para o WhatsApp e o e-mail que você informar aqui. <b>Os quatro dados são obrigatórios.</b></p>"+
     ctFieldHtml(prefix,"name","Nome completo de quem vai assinar",
       '<input id="'+prefix+'-name" placeholder="Nome completo do cliente" autocomplete="off" value="'+esc(pre.signer_name||"")+'">')+
     ctFieldHtml(prefix,"cpf","CPF de quem vai assinar",
@@ -18206,10 +18180,11 @@ function ctSendFormHtml(prefix,pre){
       '<input id="'+prefix+'-whats" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="off" value="'+esc(pre.signer_whatsapp||"")+'">')+
     ctFieldHtml(prefix,"email","E-mail de quem vai receber o contrato",
       '<input id="'+prefix+'-email" placeholder="cliente@email.com" inputmode="email" autocomplete="off" value="'+esc(pre.signer_email||"")+'">')+
+    '<p class="ct-field-error" id="'+prefix+'-err-recipient" role="alert" hidden></p>'+
     "</div>"+
     '<div class="ct-form-section">'+
-    "<h3>2. Sua parte (quem envia)</h3>"+
-    "<p>Quem está enviando o contrato. A sua assinatura entra automática, gerada do seu nome — só o seu cliente assina desenhando.</p>"+
+    "<h3>2. Sua identificação (quem envia)</h3>"+
+    "<p>Seu nome e documento identificam você como a parte que gerou o contrato. Você não assina aqui — só o seu cliente assina, pelo link.</p>"+
     '<div class="field"><span class="f" id="'+prefix+'-doc-label">Você envia como</span>'+
     '<div class="ct-doc-toggle" role="group" aria-labelledby="'+prefix+'-doc-label">'+
     '<button class="btn btn-ghost" id="'+prefix+'-doc-cpf" type="button" aria-pressed="'+(senderIsCnpj?"false":"true")+'">CPF</button>'+
@@ -18232,18 +18207,7 @@ function ctSendFormHtml(prefix,pre){
       '<input id="'+prefix+'-sender-responsible" placeholder="Nome completo do responsável" autocomplete="name" value="'+esc(pre.sender_responsible_name||"")+'">')+
     "</div></div>"+
     '<div class="ct-form-section">'+
-    "<h3>3. Sua assinatura automática</h3>"+
-    "<p>O sistema gera a sua assinatura a partir do seu nome. Toque no estilo que você quer usar:</p>"+
-    '<div class="ct-sig-styles" role="group" aria-label="Estilo da sua assinatura automática">'+
-    CT_SIGN_STYLES.map(function(st){
-      return '<button class="ct-sig-style" type="button" data-ct-sig-style="'+st.id+'" aria-pressed="false" aria-label="Assinatura estilo '+st.label+'">'+
-        '<span class="ct-sig-name is-placeholder" style="font-family:\''+st.font+'\',cursive">Seu nome</span>'+
-        '<span class="ct-sig-label">'+st.label+"</span></button>";
-    }).join("")+"</div>"+
-    '<p class="ct-field-error" id="'+prefix+'-err-style" role="alert" hidden></p>'+
-    "</div>"+
-    '<div class="ct-form-section">'+
-    "<h3>4. Validade do link</h3>"+
+    "<h3>3. Validade do link</h3>"+
     "<p>Por quantos dias o link fica válido para o cliente assinar:</p>"+
     '<div class="field" style="margin-bottom:0"><label class="f" for="'+prefix+'-validity">Validade do link</label>'+
     '<select id="'+prefix+'-validity">'+
@@ -18251,8 +18215,8 @@ function ctSendFormHtml(prefix,pre){
       return '<option value="'+d+'"'+(d===validity?" selected":"")+">"+d+(d===1?" dia":" dias")+"</option>";
     }).join("")+"</select></div></div>";
 }
-/* liga o formulário: máscaras, CPF/CNPJ, estilos ao vivo com o nome
-   digitado e validação com erro em português perto de cada campo */
+/* liga o formulário: máscaras, CPF/CNPJ e validação com erro em
+   português perto de cada campo */
 function ctWireSendForm(prefix,pre){
   pre=pre||{};
   var els={
@@ -18263,7 +18227,6 @@ function ctWireSendForm(prefix,pre){
     senderResp:ctEl(prefix+"-sender-responsible"),validity:ctEl(prefix+"-validity")
   };
   var docType=pre.sender_doc_type==="cnpj"?"cnpj":"cpf";
-  var styleId=ctSignStyleById(pre.sender_signature_style)?pre.sender_signature_style:null;
   function setErr(key,msg){
     var e=ctEl(prefix+"-err-"+key);
     if(e){e.textContent=msg||"";e.hidden=!msg}
@@ -18282,49 +18245,21 @@ function ctWireSendForm(prefix,pre){
   els.senderCnpj.addEventListener("input",function(){ctMaskCnpj(els.senderCnpj)});
   clearErrOnInput(els.name,"name");clearErrOnInput(els.cpf,"cpf");
   clearErrOnInput(els.whats,"whats");clearErrOnInput(els.email,"email");
+  [els.name,els.cpf,els.whats,els.email].forEach(function(el){
+    el.addEventListener("input",function(){setErr("recipient","")});
+  });
   clearErrOnInput(els.senderName,"sender-name");clearErrOnInput(els.senderCpf,"sender-cpf");
   clearErrOnInput(els.senderCompany,"sender-company");clearErrOnInput(els.senderCnpj,"sender-cnpj");
   clearErrOnInput(els.senderResp,"sender-responsible");
-  function signatureName(){
-    return (docType==="cnpj"?els.senderResp.value:els.senderName.value).trim();
-  }
-  function refreshStyles(){
-    var nome=signatureName();
-    var scope=els.validity.closest(".ct-send-form-scope")||document;
-    var btns=scope.querySelectorAll("[data-ct-sig-style]");
-    btns.forEach(function(b){
-      var chosen=b.getAttribute("data-ct-sig-style")===styleId;
-      b.setAttribute("aria-pressed",chosen?"true":"false");
-      var span=b.querySelector(".ct-sig-name");
-      if(span){
-        span.textContent=nome||"Seu nome";
-        span.classList.toggle("is-placeholder",!nome);
-        var len=(nome||"Seu nome").length;
-        span.style.fontSize=(len<=14?36:len<=20?30:len<=26?25:21)+"px";
-      }
-    });
-  }
-  els.senderName.addEventListener("input",refreshStyles);
-  els.senderResp.addEventListener("input",refreshStyles);
-  var scope=els.validity.closest(".ct-send-form-scope")||document;
-  scope.querySelectorAll("[data-ct-sig-style]").forEach(function(b){
-    b.addEventListener("click",function(){
-      styleId=b.getAttribute("data-ct-sig-style");
-      setErr("style","");
-      refreshStyles();
-    });
-  });
   function setDocType(type){
     docType=type;
     ctEl(prefix+"-doc-cpf").setAttribute("aria-pressed",type==="cpf"?"true":"false");
     ctEl(prefix+"-doc-cnpj").setAttribute("aria-pressed",type==="cnpj"?"true":"false");
     ctEl(prefix+"-sender-cpf-fields").hidden=type!=="cpf";
     ctEl(prefix+"-sender-cnpj-fields").hidden=type!=="cnpj";
-    refreshStyles();
   }
   ctEl(prefix+"-doc-cpf").addEventListener("click",function(){setDocType("cpf")});
   ctEl(prefix+"-doc-cnpj").addEventListener("click",function(){setDocType("cnpj")});
-  refreshStyles();
   return {
     setValidity:function(v){
       if(Number(v)>=1&&Number(v)<=7)els.validity.value=String(Number(v));
@@ -18332,10 +18267,10 @@ function ctWireSendForm(prefix,pre){
     prefillSenderName:function(){
       var nome=String((state.profile&&state.profile.full_name)||
         (state.userName!=="Cliente"?state.userName:"")||"").trim();
-      if(nome&&!els.senderName.value){els.senderName.value=nome;refreshStyles()}
+      if(nome&&!els.senderName.value)els.senderName.value=nome;
     },
-    /* valida tudo; se estiver certo, devolve os dados + PNG da
-       assinatura automática do estilo escolhido */
+    /* valida tudo (os 4 dados do cliente são obrigatórios); se
+       estiver certo, devolve os dados para gerar o link */
     collect:function(){
       var firstBad=null;
       function check(key,ok,msg,el){
@@ -18348,6 +18283,14 @@ function ctWireSendForm(prefix,pre){
       var whats=ctWhatsDigits(els.whats.value);
       var email=els.email.value.trim();
       var ok=true;
+      var missing=[];
+      if(!ctFullName(name))missing.push("nome completo do cliente");
+      if(!ctValidCpf(cpf))missing.push("CPF do cliente");
+      if(!ctValidWhatsMobile(els.whats.value))missing.push("WhatsApp do cliente");
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))missing.push("e-mail do cliente");
+      setErr("recipient",missing.length
+        ?"Falta informar: "+missing.join(", ")+". Os quatro dados (nome completo, CPF, WhatsApp e e-mail) são obrigatórios para enviar o contrato."
+        :"");
       ok=check("name",ctFullName(name),"Digite o nome completo de quem vai assinar (nome e sobrenome).",els.name)&&ok;
       ok=check("cpf",ctValidCpf(cpf),"Confira o CPF de quem vai assinar: precisa ser um CPF válido, com os 11 dígitos.",els.cpf)&&ok;
       ok=check("whats",ctValidWhatsMobile(els.whats.value),"Confira o WhatsApp: precisa ser celular com DDD + 9 dígitos, ex.: (11) 99999-9999.",els.whats)&&ok;
@@ -18366,7 +18309,6 @@ function ctWireSendForm(prefix,pre){
         ok=check("sender-cnpj",ctValidCnpj(senderDoc),"Confira o CNPJ: precisa ser um CNPJ válido, com os 14 dígitos.",els.senderCnpj)&&ok;
         ok=check("sender-responsible",ctFullName(senderResp),"Digite o nome completo do responsável pela empresa (nome e sobrenome).",els.senderResp)&&ok;
       }
-      ok=check("style",!!styleId,"Escolha um estilo de assinatura automática tocando em uma das opções acima.",null)&&ok;
       if(!ok){
         if(firstBad){
           firstBad.scrollIntoView({behavior:"smooth",block:"center"});
@@ -18374,21 +18316,27 @@ function ctWireSendForm(prefix,pre){
         }
         return Promise.resolve(null);
       }
-      return ctRenderSignaturePng(signatureName(),styleId).then(function(png){
-        return {
-          signer_name:name,signer_cpf:cpf,signer_whatsapp:whats,signer_email:email,
-          sender_doc_type:docType,sender_name:senderName,sender_doc:senderDoc,
-          sender_responsible_name:senderResp,
-          sender_signature_base64:png,sender_signature_style:styleId,
-          validity_days:Number(els.validity.value)||7
-        };
+      return Promise.resolve({
+        signer_name:name,signer_cpf:cpf,signer_whatsapp:whats,signer_email:email,
+        sender_doc_type:docType,sender_name:senderName,sender_doc:senderDoc,
+        sender_responsible_name:senderResp,
+        validity_days:Number(els.validity.value)||7
       });
     }
   };
 }
-/* send_link só PREPARA: salva destinatário, sua parte com a assinatura
-   automática e gera o link — nada é enviado ainda */
+/* send_link só PREPARA: salva destinatário e a identificação de quem
+   envia e gera o link — nada é enviado ainda. Sem os 4 dados do
+   cliente (nome completo, CPF, WhatsApp e e-mail), nem chama. */
 function ctPrepareLink(contractId,data){
+  var missing=[];
+  if(!ctFullName(data.signer_name))missing.push("nome completo do cliente");
+  if(!ctValidCpf(data.signer_cpf))missing.push("CPF do cliente");
+  if(!ctValidWhatsMobile(data.signer_whatsapp))missing.push("WhatsApp do cliente");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.signer_email||"").trim()))missing.push("e-mail do cliente");
+  if(missing.length)
+    return Promise.reject(new Error("Falta informar: "+missing.join(", ")+
+      ". Os quatro dados (nome completo, CPF, WhatsApp e e-mail) são obrigatórios para enviar o contrato."));
   if(!BACKEND_READY)
     return new Promise(function(resolve){
       setTimeout(function(){resolve({sign_url:"https://alertatotal.app/#/assinar/AT-DEMO"})},400);
@@ -18398,8 +18346,6 @@ function ctPrepareLink(contractId,data){
     signer_whatsapp:data.signer_whatsapp,signer_email:data.signer_email,
     sender_doc_type:data.sender_doc_type,sender_name:data.sender_name,
     sender_doc:data.sender_doc,sender_responsible_name:data.sender_responsible_name||"",
-    sender_signature_base64:data.sender_signature_base64,
-    sender_signature_style:data.sender_signature_style,
     validity_days:data.validity_days});
 }
 /* dispatch_link registra/dispara o envio escolhido pelo dono */
@@ -18509,7 +18455,7 @@ ctEl("ct-btn-send-create").addEventListener("click",function(){
         ctState.createdSendId=contractId;
         loadContracts();
         result.innerHTML='<div class="ct-error" style="margin-top:16px">'+esc(err.message)+
-          "<br>O contrato já ficou salvo na sua lista aqui embaixo — toque em Gerar link de assinatura de novo ou use Enviar link na lista.</div>";
+          "<br>O contrato já ficou salvo na sua lista aqui embaixo — toque em Gerar link de assinatura de novo ou use Enviar para meu cliente na lista.</div>";
       });
     }
     if(ctState.createdSendId){prepared(ctState.createdSendId);return}
@@ -18563,11 +18509,11 @@ function ctOpenSendPanel(id){
     sender_doc_hint:c.sender_doc_masked
       ?"Documento já informado antes: "+c.sender_doc_masked+" — digite completo de novo para gerar o novo link.":"",
     sender_responsible_name:c.sender_responsible_name||"",
-    sender_signature_style:c.sender_signature_style||null,
     validity_days:c.validity_days
   };
-  openModal('<h2 id="modal-title">📤 Enviar para meu cliente assinar</h2>'+
-    '<p class="sub">“'+esc(c.title||"Contrato")+'” — confira quem vai receber, a sua parte e a sua assinatura automática. Gerar um novo link invalida o link anterior.</p>'+
+  var hasClientData=!!(pre.signer_name||pre.signer_whatsapp||pre.signer_email);
+  openModal('<h2 id="modal-title">📤 '+(hasClientData?"Enviar para meu cliente assinar":"Completar dados do cliente")+"</h2>"+
+    '<p class="sub">“'+esc(c.title||"Contrato")+'” — confira quem vai receber e a sua identificação. Gerar um novo link invalida o link anterior.</p>'+
     '<div class="ct-send-form-scope" id="ct-send-form">'+ctSendFormHtml("ct-send",pre)+"</div>"+
     '<div class="ct-send-result" id="ct-send-result" aria-live="polite"></div>'+
     '<button class="btn btn-brand btn-block" id="ct-send-generate" type="button" style="margin-top:20px;padding:18px;font-size:17px">Gerar link de assinatura</button>'+
@@ -19057,7 +19003,7 @@ ctEl("adm-contracts-list").addEventListener("click",function(e){
    os passos. O PDF usa o mesmo renderizador pdf.js da tela do dono. */
 var publicSignToken="";
 var psState={token:null,read:false,hasSignature:false,selfieB64:null,
-  stream:null,signing:false,channel:"whatsapp",codeChannels:null,seq:0};
+  stream:null,signing:false,channel:"whatsapp",codeChannels:null,needsContact:false,forceContact:false,seq:0};
 var PS_PDF_TARGET={wrap:"ps-pdf-wrap",status:"ps-pdf-status",pages:"ps-pdf-pages",readBtn:"ps-btn-read"};
 function psShow(which){
   ctEl("ps-loading").hidden=which!=="loading";
@@ -19084,6 +19030,11 @@ function psReset(){
   ctEl("ps-signer-cpf").value="";
   ctEl("ps-cpf-informed").hidden=true;
   psState.codeChannels=null;
+  psState.needsContact=false;
+  psState.forceContact=false;
+  ctEl("ps-contact-fields").hidden=true;
+  ctEl("ps-contact-whats").value="";
+  ctEl("ps-contact-email").value="";
   ctEl("ps-btn-code-whats").hidden=true;
   ctEl("ps-btn-code-whats").disabled=false;
   ctEl("ps-btn-code-whats").textContent="Receber código no WhatsApp";
@@ -19163,7 +19114,7 @@ function psHandleData(data){
   if(sender&&sender.name){
     var docLabel=sender.doc_type==="cnpj"?"CNPJ":sender.doc_type==="cpf"?"CPF"
       :(String(sender.doc_masked||"").indexOf("/")>=0?"CNPJ":"CPF");
-    senderEl.innerHTML="Enviado e pré-assinado por <b>"+esc(sender.name)+"</b>"+
+    senderEl.innerHTML="Enviado por <b>"+esc(sender.name)+"</b>"+
       (sender.doc_masked?" · "+docLabel+" "+esc(sender.doc_masked):"")+
       (sender.responsible_name
         ?'<span class="ps-sender-resp">Responsável: '+esc(sender.responsible_name)+"</span>":"");
@@ -19191,7 +19142,7 @@ function psHandleData(data){
     cpfInfo.textContent="CPF informado: "+data.signer_prefill.cpf_masked;
     cpfInfo.hidden=false;
   }else cpfInfo.hidden=true;
-  psSetupChannels(data.code_channels);
+  psSetupChannels(data.code_channels,data.needs_contact);
   if(contract.read_completed_at)psMarkReadUi();
   requestAnimationFrame(function(){psInitSignCanvas();psUpdateSignBtn()});
 }
@@ -19327,40 +19278,66 @@ ctEl("ps-btn-capture").addEventListener("click",function(){
 });
 /* código de confirmação: vai para o contato informado no envio —
    o assinante escolhe o canal tocando num dos dois botões (destino
-   mascarado no próprio botão); canal sem contato informado não
-   aparece. Se um canal falhar ou o código não chegar, os dois
-   botões continuam visíveis para trocar de canal. */
-function psSetupChannels(channels){
+   mascarado no próprio botão). NUNCA beco sem saída: se o contrato
+   não tem canal salvo (needs_contact ou nenhum canal), o próprio
+   assinante informa o WhatsApp (com DDD) e/ou o e-mail aqui e pede
+   o código — os campos vão no corpo do request_code. */
+function psShowContactFields(force){
+  psState.needsContact=true;
+  if(force)psState.forceContact=true;
+  ctEl("ps-contact-fields").hidden=false;
+  ctEl("ps-btn-code-whats").hidden=false;
+  ctEl("ps-btn-code-email").hidden=false;
+}
+function psSetupChannels(channels,needsContact){
   psState.codeChannels=channels||{};
   var whatsBtn=ctEl("ps-btn-code-whats"),emailBtn=ctEl("ps-btn-code-email");
   var hasWhats=!!psState.codeChannels.whatsapp;
   var hasEmail=!!psState.codeChannels.email;
-  whatsBtn.hidden=!hasWhats;
-  emailBtn.hidden=!hasEmail;
   whatsBtn.textContent="Receber código no WhatsApp"+
     (psState.codeChannels.whatsapp_masked?" ("+psState.codeChannels.whatsapp_masked+")":"");
   emailBtn.textContent="Receber código no e-mail"+
     (psState.codeChannels.email_masked?" ("+psState.codeChannels.email_masked+")":"");
   var hint=ctEl("ps-code-hint");
-  if(!hasWhats&&!hasEmail){
-    hint.hidden=false;
-    hint.classList.add("error");
-    hint.textContent="Nenhum canal de código foi informado para este contrato. Peça ajuda para quem te enviou o link.";
+  hint.hidden=true;
+  hint.classList.remove("error");
+  if(needsContact||(!hasWhats&&!hasEmail)){
+    psShowContactFields();
   }else{
-    hint.hidden=true;
-    hint.classList.remove("error");
+    psState.needsContact=false;
+    ctEl("ps-contact-fields").hidden=true;
+    whatsBtn.hidden=!hasWhats;
+    emailBtn.hidden=!hasEmail;
   }
 }
 function psRequestCode(channel){
   psState.channel=channel;
   var hint=ctEl("ps-code-hint");
   var btns=[ctEl("ps-btn-code-whats"),ctEl("ps-btn-code-email")];
-  btns.forEach(function(b){b.disabled=true});
   function showHint(msg,isError){
     hint.hidden=false;
     hint.classList.toggle("error",!!isError);
     hint.textContent=msg;
   }
+  /* sem canal salvo, o contato informado aqui é o destino do código */
+  var contactWhats=ctEl("ps-contact-whats").value.trim();
+  var contactEmail=ctEl("ps-contact-email").value.trim();
+  if(psState.needsContact){
+    var saved=psState.codeChannels||{};
+    var needWhats=psState.forceContact||!saved.whatsapp||!!contactWhats;
+    var needEmail=psState.forceContact||!saved.email||!!contactEmail;
+    if(channel==="whatsapp"&&needWhats&&!ctValidWhatsMobile(contactWhats)){
+      showHint("Informe o seu WhatsApp com DDD (celular com 9 dígitos, ex.: (11) 99999-9999) para receber o código.",true);
+      ctEl("ps-contact-whats").focus();
+      return;
+    }
+    if(channel==="email"&&needEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)){
+      showHint("Informe o seu e-mail (ex.: voce@email.com) para receber o código.",true);
+      ctEl("ps-contact-email").focus();
+      return;
+    }
+  }
+  btns.forEach(function(b){b.disabled=true});
   showHint("Enviando o código…",false);
   function sent(contactMasked,extra){
     btns.forEach(function(b){b.disabled=false});
@@ -19371,13 +19348,22 @@ function psRequestCode(channel){
     ctEl("ps-code").focus();
   }
   if(!BACKEND_READY){sent(null," Demonstração: digite qualquer código de 6 dígitos.");return}
-  invokeFn("contracts",{action:"request_code",sign_token:psState.token,
-    channel:channel})
+  var body={action:"request_code",sign_token:psState.token,channel:channel};
+  if(contactWhats)body.contact_whatsapp=ctWhatsDigits(contactWhats);
+  if(contactEmail)body.contact_email=contactEmail;
+  invokeFn("contracts",body)
     .then(function(data){sent(data&&data.contact_masked,"")},function(err){
       btns.forEach(function(b){b.disabled=false});
+      if(err&&err.code==="NEEDS_CONTACT"){
+        psShowContactFields(true);
+        showHint("Informe o seu WhatsApp (com DDD) e/ou o seu e-mail aqui em cima e toque em receber o código.",true);
+        ctEl(channel==="email"?"ps-contact-email":"ps-contact-whats").focus();
+        return;
+      }
       showHint(err.message,true);
     });
 }
+ctEl("ps-contact-whats").addEventListener("input",function(){ctMaskWhats(this)});
 ctEl("ps-btn-code-whats").addEventListener("click",function(){psRequestCode("whatsapp")});
 ctEl("ps-btn-code-email").addEventListener("click",function(){psRequestCode("email")});
 /* validação e assinatura (página pública) */
