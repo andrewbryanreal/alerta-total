@@ -3104,6 +3104,49 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .grade-novo{flex:none;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:900}
 @media(max-width:560px){.fin-3col{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.fin-minis{grid-template-columns:1fr 1fr 1fr}}
+/* Consulta de placa (#/aplicacoes/consulta-placa — Andrew,
+   2026-12-21): consulta cortesia dos planos pagos; mostra só os
+   dados do carro que nunca mudam. Conta grátis vê bloqueada. */
+.cp-wrap{max-width:620px}
+.cp-head h1{margin:0 0 6px;font-size:clamp(27px,7vw,36px);font-weight:900;color:var(--brand-ink);letter-spacing:-.02em}
+.cp-head p{margin:0 0 16px;font-size:16.5px;color:var(--ink2);line-height:1.5}
+.cp-cortesia{background:var(--ok-bg);border:1.5px solid #bfe8d2;border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.cp-cortesia b{display:block;font-size:17px;font-weight:900;color:var(--ok-ink);margin-bottom:6px}
+.cp-cortesia p{margin:0;font-size:15px;color:var(--ink2);line-height:1.55}
+.cp-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.cp-plate-input{width:100%;box-sizing:border-box;font-size:22px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card2);color:var(--brand-ink)}
+.cp-plate-input:focus{outline:3px solid var(--focus,#ffd94d);border-color:var(--brand)}
+.cp-count{margin:12px 2px 0;color:var(--muted);font-size:14.5px;font-weight:700;text-align:center}
+.cp-hero{background:var(--brand);border-radius:24px;padding:20px;color:#fff;margin-bottom:16px;box-shadow:var(--shadow)}
+.cp-hero h2{margin:0 0 4px;font-size:22px;font-weight:900;letter-spacing:-.01em}
+.cp-hero p{margin:0 0 12px;color:#c9dcfa;font-size:15px;font-weight:600}
+.cp-hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.cp-tag-plate{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:900;letter-spacing:.04em}
+.cp-tag-ok{background:var(--ok-bg);color:var(--ok-ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:900}
+.cp-tag-warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:900}
+.cp-tag-bad{background:var(--bad-bg);color:var(--bad-ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:900}
+.cp-sec{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.cp-sec h3{margin:0 0 10px;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.cp-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.cp-row:last-of-type{border-bottom:0}
+.cp-row span{color:var(--muted);font-size:15px;font-weight:600;flex:none}
+.cp-row b{font-size:15.5px;font-weight:900;color:var(--brand-ink);text-align:right;overflow-wrap:anywhere}
+.cp-copy{cursor:pointer}
+.cp-note{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.cp-bridge{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.cp-bridge h3{margin:0 0 8px;font-size:19px;font-weight:900;color:var(--brand-ink)}
+.cp-bridge p{margin:0 0 14px;font-size:15.5px;color:var(--ink2);line-height:1.55}
+.cp-bridge.dark{background:var(--brand);border-color:var(--brand);color:#fff}
+.cp-bridge.dark h3{color:#fff}
+.cp-bridge.dark p{color:#c9dcfa}
+.cp-bridge .btn{margin-bottom:10px}
+.cp-bridge .btn:last-child{margin-bottom:0}
+.cp-empty{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px;text-align:center}
+.cp-empty h2{margin:0 0 8px;font-size:21px;font-weight:900;color:var(--brand-ink)}
+.cp-empty p{margin:0 0 16px;font-size:15.5px;color:var(--ink2);line-height:1.55}
+.cp-blocked-banner{background:var(--bad-bg);border:1.5px solid #f3c6c0;border-radius:20px;padding:16px 18px;margin-bottom:16px;font-size:16px;font-weight:900;color:var(--bad-ink);line-height:1.5}
+.cp-fosca{filter:blur(3px);opacity:.55;pointer-events:none;user-select:none}
+.cp-error{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:15px;font-weight:700;color:var(--warn-ink);line-height:1.5}
 /* Calculadora de quitação (#/aplicacoes/calculadora): visual do
    print do Andrew — selo verde claro, título azul-marinho/verde,
    cartão branco arredondado com os 4 campos empilhados */
@@ -4112,6 +4155,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <button data-tab="radar" type="button"><span class="sc-ic" aria-hidden="true">🎯</span>Radar de tag</button>
           <button data-tab="calculadora" type="button"><span class="sc-ic" aria-hidden="true">🧮</span>Calculadora de quitação</button>
           <button data-tab="financeiro" type="button"><span class="sc-ic" aria-hidden="true">💰</span>Financeiro da frota</button>
+          <button data-tab="consulta-placa" type="button"><span class="sc-ic" aria-hidden="true">🔎</span>Consulta de placa</button>
         </div>
 
         <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
@@ -5625,6 +5669,15 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="fin-wrap" id="fin-root"></div>
       </section>
 
+      <!-- CONSULTA DE PLACA (planos pagos): consulta cortesia do
+           plano — dados do carro que nunca mudam (modelo, ano,
+           cor, chassi, Renavam, motor, placa anterior, cidade/UF).
+           Não mostra restrições atuais, gravame, débitos, sinistro
+           nem processos; conta grátis vê bloqueada. -->
+      <section class="app-tab" id="tab-consulta-placa">
+        <div class="cp-wrap" id="cp-root"></div>
+      </section>
+
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
@@ -6439,7 +6492,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2253";
+const APP_VERSION = "2026-12-21-2326";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6704,7 +6757,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -6754,6 +6807,7 @@ function routeFromHash(){
   if(r==="aplicacoes"||r==="ferramentas"){
     var appSub=(parts[1]||"").toLowerCase();
     if(appSub==="calculadora")return "aplicacoes/calculadora";
+    if(appSub==="consulta-placa")return "aplicacoes/consulta-placa";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
       return finPlate?"aplicacoes/financeiro/"+finPlate:"aplicacoes/financeiro";
@@ -7896,7 +7950,7 @@ function showTab(tab,opts){
   /* cadastro e detalhe são telas próprias, mas quem fica aceso no menu é a Carteira;
      idem a página de avisos, que acende Alertas; a assinatura de contratos
      e a calculadora moram em Nossas aplicações, então acendem Aplicações */
-  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":((tab==="contratos"||tab==="calculadora"||tab==="financeiro")?"aplicacoes":(tab==="carro-extra"?((typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes"):tab)));
+  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":((tab==="contratos"||tab==="calculadora"||tab==="financeiro"||tab==="consulta-placa")?"aplicacoes":(tab==="carro-extra"?((typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes"):tab)));
   document.querySelectorAll("[data-tab]").forEach(function(b){
     if(b.closest(".side-nav")||b.closest(".bottom-nav"))b.setAttribute("aria-current",b.dataset.tab===navTab?"true":"false");
   });
@@ -7908,6 +7962,7 @@ function showTab(tab,opts){
   else if(tab==="contratos"&&typeof onContratosTab==="function")onContratosTab();
   else if(tab==="aplicacoes"&&typeof renderAplicacoes==="function")renderAplicacoes();
   else if(tab==="financeiro"&&typeof onFinanceiroTab==="function")onFinanceiroTab();
+  else if(tab==="consulta-placa"&&typeof onConsultaPlacaTab==="function")onConsultaPlacaTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
@@ -7947,7 +8002,7 @@ function applyRoute(route,opts){
       if(route.indexOf("aplicacoes/financeiro")===0)finRoutePlate=route.split("/")[2]||null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab));
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -10023,7 +10078,10 @@ var APLICACOES=[
    tab:"calculadora",estado:"Grátis",estadoClasse:"is-free"},
   {id:"financeiro",icone:"💰",nome:"Financeiro da frota",
    descricao:"Quanto você investiu, por quanto quita e quanto lucra em cada carro.",
-   tab:"financeiro",precisaPlano:true,seloNovo:true}
+   tab:"financeiro",precisaPlano:true,seloNovo:true},
+  {id:"consulta-placa",icone:"🔎",nome:"Consulta de placa",
+   descricao:"Dados do carro pela placa: modelo, chassi, Renavam e mais.",
+   tab:"consulta-placa",precisaPlano:true,seloNovo:true,seloGrade:"Cortesia do plano"}
 ];
 /* GRADE de aplicações (teste — Andrew, 21/12/2026): true = grade
    de 2 colunas estilo gaveta de apps do celular; false = volta à
@@ -10040,10 +10098,10 @@ function renderAplicacoesLista(grid,locked){
       return '<div class="app-card locked'+(app.destaque?" destaque":"")+'">'+head+
         '<span class="app-lock-actions">'+
         '<span class="app-state is-locked">🔒 Disponível nos planos pagos</span>'+
-        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>')+
+        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>'))+
         '</span></span></div>';
     }
-    var estado=app.precisaPlano?"Liberada no seu plano":app.estado;
+    var estado=app.seloGrade||(app.precisaPlano?"Liberada no seu plano":app.estado);
     var classe=app.precisaPlano?"is-free":(app.estadoClasse||"is-free");
     return '<button class="app-card'+(app.destaque?" destaque":"")+'" data-tab="'+esc(app.tab)+'" type="button">'+head+
       '<span class="app-state '+esc(classe)+'">'+esc(estado)+'</span></span>'+
@@ -10062,11 +10120,11 @@ function renderAplicacoesGrade(grid,locked){
       '<span class="grade-nome">'+esc(app.nome)+'</span>'+
       '<span class="grade-desc">'+esc(app.descricao)+'</span>';
     if(app.precisaPlano&&locked){
-      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':' data-open-plano')+' type="button">'+topo+
+      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':' data-open-plano'))+' type="button">'+topo+
         '<span class="grade-foot"><span class="app-state is-locked">🔒 Planos pagos</span></span>'+
         '<span class="grade-lock-cta">Ver planos →</span></button>';
     }
-    var estado=app.precisaPlano?"Liberada no seu plano":(app.seloGrade||app.estado);
+    var estado=app.seloGrade||(app.precisaPlano?"Liberada no seu plano":app.estado);
     var classe=app.precisaPlano?"is-free":(app.estadoClasse||"is-free");
     return '<button class="grade-card'+(app.destaque?" destaque":"")+'" data-tab="'+esc(app.tab)+'" type="button">'+topo+
       '<span class="grade-foot"><span class="app-state '+esc(classe)+'">'+esc(estado)+'</span>'+
@@ -10261,6 +10319,186 @@ function quitacaoConta(banco,parcela,total,pagas,meses){
   });
 })();
 renderAplicacoes();
+/* ---------- Consulta de placa (#/aplicacoes/consulta-placa) ----------
+   Consulta cortesia dos planos pagos (Andrew, 2026-12-21): mostra
+   só os dados do carro que nunca mudam (modelo, ano, cor, chassi,
+   Renavam, motor, placa anterior, cidade/UF do registro). Não
+   mostra restrições atuais, gravame/banco, débitos, sinistro nem
+   processos — o atual é a Capivara e a vigilância. Conta grátis
+   vê a tela bloqueada (fosca + faixa). Limite de 30 consultas/dia
+   (cache não conta); o back filtra o proprietário no servidor. */
+var cpState={restantes:null,limite:30,loading:false,error:"",result:null,notFoundPlate:"",blocked:false,local:false,localUsed:0};
+function cpLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
+function cpFmtPlate(p){p=plateKey(p);return p.length===7?p.slice(0,3)+"-"+p.slice(3):p}
+function cpTitle(s){
+  if(s===null||s===undefined)return "";
+  s=String(s).trim();if(!s)return "";
+  if(s!==s.toUpperCase())return s;
+  return s.split(/\s+/).map(function(tok){
+    return tok.split("/").map(function(part){
+      if(!part)return part;
+      if(/\d/.test(part))return part;
+      if(part.length<=2)return part;
+      return part.charAt(0)+part.slice(1).toLowerCase();
+    }).join("/");
+  }).join(" ");
+}
+function cpValidPlate(p){return /^[A-Z]{3}[0-9]{4}$/.test(p)||/^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(p)}
+var CP_CORTESIA_HTML='<div class="cp-cortesia"><b>🎁 Consulta cortesia do seu plano</b>'+
+  '<p>Esta consulta puxa os dados do carro que nunca mudam: <b>modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF do registro</b>.</p>'+
+  '<p style="margin-top:8px">Por ser uma cortesia, ela <b>não</b> mostra restrições atuais, gravame/banco, débitos, sinistro nem processos de busca e apreensão — e algumas placas podem não estar na base cortesia. Para a situação atual e completa, use a <b>Capivara</b>.</p></div>';
+function cpSampleVeiculo(){
+  return {placa:"ABC1D23",placa_anterior:"ABC1234",marca_modelo:"GM ONIX 1.0 LT",ano_fabricacao:"2020",ano_modelo:"2021",cor:"PRATA",combustivel:"ALCOOL/GASOLINA",potencia_cv:"82",cilindrada_cc:"999",tipo:"AUTOMOVEL",especie:"PASSAGEIRO",categoria:"PARTICULAR",municipio:"BARUERI",uf:"SP",situacao:"Em circulação",chassi:"9BGKS48T0MG100001",renavam:"01234567890",motor:"ONX100001",leilao_registro:null,roubo_registro:null};
+}
+function cpRow(label,value,copy){
+  if(value===null||value===undefined||value==="")return "";
+  return '<div class="cp-row"><span>'+esc(label)+'</span><b'+(copy?' class="cp-copy" data-cp-copy="'+esc(value)+'" title="Toque para copiar"':"")+'>'+esc(value)+'</b></div>';
+}
+function cpResultHTML(v){
+  var anos=(v.ano_fabricacao&&v.ano_modelo)?(v.ano_fabricacao+" / "+v.ano_modelo):(v.ano_modelo||v.ano_fabricacao||"");
+  var sub=[anos,cpTitle(v.cor),cpTitle(v.combustivel)].filter(Boolean).join(" · ");
+  var potencia=(v.potencia_cv&&v.cilindrada_cc)?(v.potencia_cv+" cv · "+v.cilindrada_cc+" cc"):(v.potencia_cv?v.potencia_cv+" cv":(v.cilindrada_cc?v.cilindrada_cc+" cc":""));
+  var tipo=[cpTitle(v.tipo),cpTitle(v.especie)].filter(Boolean).join(" · ");
+  var registro=[cpTitle(v.municipio),v.uf].filter(Boolean).join("/");
+  var tags='<span class="cp-tag-plate">Placa '+esc(cpFmtPlate(v.placa))+'</span>';
+  if(v.situacao)tags+='<span class="cp-tag-ok">'+esc(v.situacao)+'</span>';
+  if(v.leilao_registro)tags+='<span class="cp-tag-warn">⚠️ Registro de leilão na base</span>';
+  if(v.roubo_registro)tags+='<span class="cp-tag-bad">🚨 Registro de roubo/furto na base</span>';
+  return '<div class="cp-hero"><h2>'+esc(cpTitle(v.marca_modelo)||"Veículo "+cpFmtPlate(v.placa))+'</h2>'+
+    (sub?'<p>'+esc(sub)+'</p>':"")+'<div class="cp-hero-tags">'+tags+'</div></div>'+
+    '<div class="cp-sec"><h3>🚗 O carro</h3>'+
+    cpRow("Marca/modelo",cpTitle(v.marca_modelo))+
+    cpRow("Ano",anos)+
+    cpRow("Cor",cpTitle(v.cor))+
+    cpRow("Combustível",cpTitle(v.combustivel))+
+    cpRow("Potência",potencia)+
+    cpRow("Tipo",tipo)+'</div>'+
+    '<div class="cp-sec"><h3>🔢 Identificação</h3>'+
+    cpRow("Chassi",v.chassi,true)+
+    cpRow("Renavam",v.renavam,true)+
+    cpRow("Motor",v.motor,true)+
+    cpRow("Placa anterior",v.placa_anterior?cpFmtPlate(v.placa_anterior):"",true)+
+    '<p class="cp-note">Toque num número para copiar e conferir com o documento do carro.</p></div>'+
+    '<div class="cp-sec"><h3>📍 Registro</h3>'+
+    cpRow("Cidade/UF",registro)+
+    cpRow("Situação",v.situacao)+
+    cpRow("Categoria",cpTitle(v.categoria))+'</div>'+
+    '<p class="cp-note" style="margin:0 2px 16px">Dados cadastrais do veículo. A consulta cortesia não verifica processo nem restrições atuais — quem verifica é a consulta completa e a vigilância. Se alguma placa não puxar aqui, use a <b>Capivara</b> — ela consulta a base completa e atual.</p>'+
+    '<div class="cp-bridge"><h3>E a situação atual desse carro?</h3>'+
+    '<p>Gravame, Renajud e débitos mudam com o tempo — confira como está hoje:</p>'+
+    '<button class="btn btn-accent btn-block" data-cp-action="capivara" type="button">Ver na Capivara — a partir de R$ '+esc((typeof CAP_LEVELS!=="undefined"&&CAP_LEVELS.basica)?CAP_LEVELS.basica.price:"11,90")+'</button></div>'+
+    '<div class="cp-bridge dark"><h3>Esse carro é financiado?</h3>'+
+    '<p>Descubra se o banco já entrou com busca e apreensão — e seja avisado no WhatsApp quando o caso andar.</p>'+
+    '<button class="btn btn-accent btn-block" data-nav="consulta" type="button">Consultar por R$ '+esc(typeof PRICE_BASE!=="undefined"?PRICE_BASE:"18,90")+'</button>'+
+    '<button class="btn btn-white btn-block" data-open-plano type="button">Conhecer os planos de vigilância</button></div>';
+}
+function cpNotFoundHTML(plate){
+  return '<div class="cp-empty"><h2>Não achamos essa placa</h2>'+
+    '<p>Essa placa não está na base cortesia. Para consultar mesmo assim, use a <b>Capivara</b> — ela consulta a base completa e atual.</p>'+
+    '<button class="btn btn-accent btn-block" data-cp-action="capivara" type="button" style="margin-bottom:10px">Consultar na Capivara</button>'+
+    '<button class="btn btn-block" data-cp-action="retry" type="button">Conferir a placa e tentar de novo</button></div>';
+}
+function cpBlockedHTML(){
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    '<div class="cp-head"><h1>🔎 Consulta de placa</h1><p>Descubra os dados do carro pela placa: modelo, chassi, Renavam e mais.</p></div>'+
+    '<div class="cp-blocked-banner">🔴 CONSULTA BLOQUEADA — A Consulta de placa é dos planos pagos</div>'+
+    CP_CORTESIA_HTML+
+    '<button class="btn btn-accent btn-block" data-open-plano type="button" style="margin-bottom:16px">Assinar um plano</button>'+
+    '<div class="cp-fosca" aria-hidden="true">'+cpResultHTML(cpSampleVeiculo())+'</div>';
+}
+function renderConsultaPlaca(){
+  var root=document.getElementById("cp-root");
+  if(!root)return;
+  if(cpState.blocked){root.innerHTML=cpBlockedHTML();return}
+  var count=cpState.restantes===null?"":('<p class="cp-count">'+(cpState.restantes>0?("Você tem <b>"+cpState.restantes+" consultas</b> hoje"):"Suas consultas de hoje acabaram — amanhã a cota renova")+'</p>');
+  var html='<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    '<div class="cp-head"><h1>🔎 Consulta de placa</h1><p>Descubra os dados do carro pela placa: modelo, chassi, Renavam e mais.</p></div>'+
+    CP_CORTESIA_HTML+
+    '<div class="cp-card"><form id="cp-form" novalidate>'+
+    '<label class="f" for="cp-plate">Placa do veículo</label>'+
+    '<input class="cp-plate-input" id="cp-plate" type="text" placeholder="ABC1D23" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(cpState.result?cpFmtPlate(cpState.result.placa):(cpState.notFoundPlate?cpFmtPlate(cpState.notFoundPlate):""))+'">'+
+    '<button class="btn btn-accent btn-block" type="submit" style="margin-top:14px" '+(cpState.loading?"disabled":"")+'>'+(cpState.loading?"Consultando…":"🔎 Consultar")+'</button>'+
+    count+'</form></div>';
+  if(cpState.error)html+='<div class="cp-error" role="alert">'+esc(cpState.error)+'</div>';
+  if(cpState.result)html+='<h2 class="cp-sec-title" style="font-size:22px;font-weight:900;color:var(--brand-ink);margin:4px 0 14px">Resultado da consulta</h2>'+cpResultHTML(cpState.result);
+  else if(cpState.notFoundPlate)html+=cpNotFoundHTML(cpState.notFoundPlate);
+  root.innerHTML=html;
+  var form=document.getElementById("cp-form");
+  if(form)form.addEventListener("submit",function(e){e.preventDefault();cpConsultar()});
+  var input=document.getElementById("cp-plate");
+  if(input)input.addEventListener("input",function(){input.value=input.value.toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,8)});
+}
+function cpLocalConsultar(plate){
+  /* demonstração sem back: amostra fictícia, nada sai daqui */
+  if(cpState.localUsed>=cpState.limite)return Promise.reject(Object.assign(new Error("Você já usou suas 30 consultas de hoje. Amanhã a cota renova — ou consulte agora na Capivara."),{code:"LIMITE_DIA"}));
+  cpState.localUsed++;
+  var restantes=cpState.limite-cpState.localUsed;
+  if(plate==="ABC1D23")return Promise.resolve({ok:true,found:true,veiculo:cpSampleVeiculo(),restantes:restantes,limite:cpState.limite});
+  return Promise.resolve({ok:true,found:false,restantes:restantes,limite:cpState.limite});
+}
+function cpConsultar(){
+  var input=document.getElementById("cp-plate");
+  var plate=plateKey(input?input.value:"");
+  cpState.error="";
+  if(!cpValidPlate(plate)){
+    cpState.error="Confira a placa: ela tem 7 caracteres, como ABC1D23 ou ABC1234.";
+    renderConsultaPlaca();return;
+  }
+  cpState.loading=true;cpState.result=null;cpState.notFoundPlate="";renderConsultaPlaca();
+  var call=(cpState.local||!BACKEND_READY||demoExtraActive())?cpLocalConsultar(plate):invokeFn("consulta-placa",{action:"consultar",placa:plate});
+  call.then(function(data){
+    cpState.loading=false;
+    if(data&&typeof data.restantes==="number")cpState.restantes=data.restantes;
+    if(data&&data.limite)cpState.limite=data.limite;
+    if(data&&data.found&&data.veiculo){cpState.result=data.veiculo;cpState.notFoundPlate=""}
+    else{cpState.result=null;cpState.notFoundPlate=plate}
+    renderConsultaPlaca();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }).catch(function(err){
+    cpState.loading=false;
+    if(err&&err.code==="PLAN_REQUIRED"){cpState.blocked=true;renderConsultaPlaca();return}
+    if(err&&err.data&&typeof err.data.restantes==="number")cpState.restantes=err.data.restantes;
+    cpState.error=err&&err.message?err.message:"Não consegui consultar agora. Tente de novo.";
+    renderConsultaPlaca();
+  });
+}
+function onConsultaPlacaTab(){
+  if(cpLocked()){cpState.blocked=true;renderConsultaPlaca();return}
+  cpState.blocked=false;
+  cpState.local=!BACKEND_READY||demoExtraActive();
+  renderConsultaPlaca();
+  if(cpState.local){cpState.restantes=cpState.limite-cpState.localUsed;renderConsultaPlaca();return}
+  invokeFn("consulta-placa",{action:"status"}).then(function(data){
+    if(data&&typeof data.restantes==="number")cpState.restantes=data.restantes;
+    if(data&&data.limite)cpState.limite=data.limite;
+    renderConsultaPlaca();
+  }).catch(function(err){
+    if(err&&err.code==="PLAN_REQUIRED"){cpState.blocked=true;renderConsultaPlaca()}
+  });
+}
+document.addEventListener("click",function(e){
+  var copyBtn=e.target.closest?e.target.closest("[data-cp-copy]"):null;
+  if(copyBtn){
+    var val=copyBtn.getAttribute("data-cp-copy")||"";
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(val).then(function(){toast("Copiado ✓")},function(){toast(val)});
+    else toast(val);
+    return;
+  }
+  var btn=e.target.closest?e.target.closest("[data-cp-action]"):null;
+  if(!btn)return;
+  var act=btn.getAttribute("data-cp-action");
+  if(act==="capivara"){
+    var plate=cpState.result?cpState.result.placa:cpState.notFoundPlate;
+    showTab("capivara");
+    if(typeof capPrefillForm==="function")capPrefillForm(plate);
+    return;
+  }
+  if(act==="retry"){
+    var input=document.getElementById("cp-plate");
+    if(input){input.focus();input.select()}
+  }
+});
+
 /* ---------- Financeiro da frota (#/aplicacoes/financeiro) ----------
    Ficha financeira dos carros já cadastrados: quanto pagou, por
    quanto quita e quanto sobra (Andrew, 2026-12-21). Planos pagos
