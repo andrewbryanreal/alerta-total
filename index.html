@@ -5751,7 +5751,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1401";
+const APP_VERSION = "2026-12-21-1441";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14917,7 +14917,7 @@ function generatePdfDownload(filename,bodyHTML,btn){
     var el=document.createElement("div");
     el.className="at-pdf-doc";
     el.setAttribute("aria-hidden","true");
-    el.style.cssText="position:fixed;left:-10000px;top:0;width:794px;"+
+    el.style.cssText="position:fixed;left:0;top:0;z-index:-1;width:860px;"+
       "background:#ffffff;pointer-events:none";
     el.innerHTML=bodyHTML;
     document.body.appendChild(el);
@@ -14926,7 +14926,20 @@ function generatePdfDownload(filename,bodyHTML,btn){
         margin:[10,10,12,10],
         filename:filename,
         image:{type:"jpeg",quality:0.92},
-        html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+        html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",
+          x:0,y:0,width:860,
+          scrollX:0,scrollY:0,windowWidth:860,
+          height:el.scrollHeight,windowHeight:el.scrollHeight+200,
+          onclone:function(clonedDoc){
+            var c=clonedDoc.querySelector(".at-pdf-doc");
+            if(c){
+              c.style.position="fixed";
+              c.style.left="0";
+              c.style.top="0";
+              c.style.width="860px";
+              c.style.background="#ffffff";
+            }
+          }},
         jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
         pagebreak:{mode:["css","legacy"]}
       }).from(el).save();
