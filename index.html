@@ -2917,6 +2917,43 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .app-card.destaque .app-state.is-free{background:var(--accent);color:var(--accent-ink)}
 .app-card.destaque.locked .app-ic{filter:none;opacity:1}
 .app-featured-tag{display:inline-block;color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+/* GRADE de aplicações (teste pedido pelo Andrew em 21/12/2026):
+   a central como gaveta de apps do celular — 2 colunas no celular,
+   cartões lado a lado, ícone grande no topo. Para VOLTAR à lista
+   antiga (cartão principal grande), troque APPS_GRID para false
+   no JS: o CSS .apps-grid/.app-card acima e a função
+   renderAplicacoesLista seguem intactos, nada mais muda. */
+.apps-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+@media(min-width:900px){.apps-grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.grade-card{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:17px 15px 15px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .1s}
+.grade-card:hover{border-color:var(--brand2)}
+.grade-card:active{transform:translateY(1px)}
+.grade-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grade-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;width:100%;min-width:0}
+.grade-ic-wrap{position:relative;flex:none}
+.grade-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:var(--blue-bg);font-size:28px;line-height:1}
+.grade-lock-badge{position:absolute;right:-7px;bottom:-7px;width:25px;height:25px;border-radius:50%;background:var(--accent);border:2.5px solid var(--card);display:grid;place-items:center;font-size:11px;line-height:1}
+.grade-principal{flex:none;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:900;letter-spacing:.03em;line-height:1.2;white-space:nowrap}
+.grade-nome{display:block;margin-top:14px;font-size:17.5px;font-weight:900;line-height:1.22;letter-spacing:-.01em}
+.grade-desc{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.48}
+.grade-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:15px}
+.grade-foot .app-state{font-size:11.5px;padding:6px 10px}
+.grade-go{flex:none;font-size:19px;font-weight:900;color:var(--brand2);line-height:1}
+.grade-lock-cta{display:block;margin-top:10px;font-size:13.5px;font-weight:900;color:var(--brand2)}
+.grade-card.locked{background:var(--card2)}
+.grade-card.locked .grade-ic{filter:grayscale(.55);opacity:.75}
+/* Assinatura de contratos (principal): mesmo tamanho das outras,
+   destaque só no azul-marinho + selo Principal amarelo */
+.grade-card.destaque{background:linear-gradient(155deg,var(--brand),#081f42);border-color:var(--brand);color:#fff}
+.grade-card.destaque:hover{border-color:var(--accent)}
+.grade-card.destaque .grade-ic{background:rgba(255,255,255,.13);filter:none;opacity:1}
+.grade-card.destaque .grade-desc{color:#c9dcfa}
+.grade-card.destaque .grade-go{color:var(--accent)}
+.grade-card.destaque .grade-lock-cta{color:var(--accent)}
+.grade-card.destaque .app-state.is-free{background:var(--accent);color:var(--accent-ink)}
+.grade-card.destaque .grade-lock-badge{border-color:#0a2650}
+@media(max-width:380px){.grade-card{padding:15px 13px 13px}.grade-ic{width:46px;height:46px;border-radius:15px;font-size:25px}.grade-principal{padding:4px 7px;font-size:10px}.grade-nome{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){.grade-card{transition:none}.grade-card:active{transform:none}}
 /* Calculadora de quitação (#/aplicacoes/calculadora): visual do
    print do Andrew — selo verde claro, título azul-marinho/verde,
    cartão branco arredondado com os 4 campos empilhados */
@@ -6225,7 +6262,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2055";
+const APP_VERSION = "2026-12-21-2101";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9792,7 +9829,7 @@ var APLICACOES=[
    tab:"contratos",precisaPlano:true,destaque:true},
   {id:"capivara",icone:"🦫",nome:"Capivara",
    descricao:"Consulta completa da placa: gravame, Renajud, roubo e mais.",
-   tab:"capivara",estado:"Liberada · paga por consulta",estadoClasse:"is-paid"},
+   tab:"capivara",estado:"Liberada · paga por consulta",seloGrade:"Paga por consulta",estadoClasse:"is-paid"},
   {id:"radar",icone:"🎯",nome:"Radar de tag",
    descricao:"Encontre a tag escondida no seu carro.",
    tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
@@ -9800,13 +9837,13 @@ var APLICACOES=[
    descricao:"Descubra quanto pode custar quitar seu financiamento.",
    tab:"calculadora",estado:"Grátis",estadoClasse:"is-free"}
 ];
-function renderAplicacoes(semPlano){
-  var grid=document.getElementById("apps-grid");
-  if(!grid)return;
-  /* mesmo critério do fosco/cadeado: logado, perfil já conferido e
-     sem plano ativo (equipe e acesso liberado contam como plano) */
-  var locked=typeof semPlano==="boolean"?semPlano:
-    (!!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow());
+/* GRADE de aplicações (teste — Andrew, 21/12/2026): true = grade
+   de 2 colunas estilo gaveta de apps do celular; false = volta à
+   lista antiga (renderAplicacoesLista, com o cartão principal
+   grande). Para reverter é só trocar esta flag, nada mais muda. */
+var APPS_GRID=true;
+/* Lista antiga da central, mantida intacta para o retorno fácil */
+function renderAplicacoesLista(grid,locked){
   grid.innerHTML=APLICACOES.map(function(app){
     var head='<span class="app-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
       '<span class="app-card-main">'+(app.destaque?'<span class="app-featured-tag">Aplicação principal</span>':"")+
@@ -9824,6 +9861,40 @@ function renderAplicacoes(semPlano){
       '<span class="app-state '+esc(classe)+'">'+esc(estado)+'</span></span>'+
       '<span class="app-go" aria-hidden="true">→</span></button>';
   }).join("");
+}
+/* Grade nova: cartões lado a lado, ícone grande no topo, nome,
+   frase curta e selo de estado no pé. O cartão inteiro é tocável;
+   bloqueada (conta grátis), o toque abre os planos, como antes. */
+function renderAplicacoesGrade(grid,locked){
+  grid.innerHTML=APLICACOES.map(function(app){
+    var topo='<span class="grade-top"><span class="grade-ic-wrap">'+
+      '<span class="grade-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      (app.precisaPlano&&locked?'<span class="grade-lock-badge" aria-hidden="true">🔒</span>':"")+
+      '</span>'+(app.destaque?'<span class="grade-principal">★ Principal</span>':"")+'</span>'+
+      '<span class="grade-nome">'+esc(app.nome)+'</span>'+
+      '<span class="grade-desc">'+esc(app.descricao)+'</span>';
+    if(app.precisaPlano&&locked){
+      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'" data-open-plano type="button">'+topo+
+        '<span class="grade-foot"><span class="app-state is-locked">🔒 Planos pagos</span></span>'+
+        '<span class="grade-lock-cta">Ver planos →</span></button>';
+    }
+    var estado=app.precisaPlano?"Liberada no seu plano":(app.seloGrade||app.estado);
+    var classe=app.precisaPlano?"is-free":(app.estadoClasse||"is-free");
+    return '<button class="grade-card'+(app.destaque?" destaque":"")+'" data-tab="'+esc(app.tab)+'" type="button">'+topo+
+      '<span class="grade-foot"><span class="app-state '+esc(classe)+'">'+esc(estado)+'</span>'+
+      '<span class="grade-go" aria-hidden="true">→</span></span></button>';
+  }).join("");
+}
+function renderAplicacoes(semPlano){
+  var grid=document.getElementById("apps-grid");
+  if(!grid)return;
+  /* mesmo critério do fosco/cadeado: logado, perfil já conferido e
+     sem plano ativo (equipe e acesso liberado contam como plano) */
+  var locked=typeof semPlano==="boolean"?semPlano:
+    (!!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow());
+  grid.className=APPS_GRID?"apps-grade":"apps-grid";
+  if(APPS_GRID)renderAplicacoesGrade(grid,locked);
+  else renderAplicacoesLista(grid,locked);
 }
 
 /* Calculadora de quitação (#/aplicacoes/calculadora): estimativa
