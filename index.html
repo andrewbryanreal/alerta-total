@@ -1052,7 +1052,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .chip-plate{background:var(--brand);color:#fff;border:2px solid var(--brand);font-size:13.5px;padding:6px 13px}
 .chip-plate .plate-num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14.5px;letter-spacing:.08em}
 .plate-filter-wrap{margin:0 0 12px}
-.plate-filter-label{display:block;font-size:14.5px;font-weight:900;color:var(--brand-ink);margin-bottom:8px}
+.plate-filter-label{display:block;font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 /* Filtro de placas: "Todas" + botão "Placas ▾" que abre um submenu
    embaixo com os veículos (emoji de tipo + modelo curto + placa),
    na ordem de urgência do carrossel do Painel. Nada de fileira
@@ -1076,9 +1076,32 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .plate-menu-item[aria-checked="true"] .plate-num{color:var(--brand-ink)}
 .plate-menu-item .plate-menu-check{flex:none;width:20px;text-align:center;font-weight:900;color:var(--brand-ink)}
 .plate-menu-empty{margin:0;padding:12px 13px;color:var(--muted);font-size:14.5px;line-height:1.5}
-.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
-.filter-row button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:900;font-size:14px;color:var(--muted)}
-.filter-row button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filter-row button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:12px 20px;font-weight:900;font-size:15.5px;color:var(--muted);min-height:50px;box-shadow:0 8px 20px -16px rgba(11,42,91,.4)}
+.filter-row button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.7)}
+/* topo da tela de Alertas: título, explicação curta e as duas
+   pílulas informativas, no mesmo desenho do exemplo aprovado */
+.alerts-head{margin-bottom:22px}
+.alerts-head h1{font-size:clamp(28px,5vw,36px);margin:0 0 8px;font-weight:900;color:var(--ink)}
+.alerts-head>p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.55;max-width:38rem}
+.alerts-head>p b{color:var(--ink)}
+.alerts-pills{display:grid;gap:10px;margin-top:16px;max-width:38rem}
+.alerts-pill{display:flex;gap:9px;align-items:flex-start;margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;font-size:15.5px;line-height:1.45;color:var(--muted);box-shadow:0 8px 20px -16px rgba(11,42,91,.35)}
+.alerts-pill b{color:var(--ink)}
+#tab-alertas .plate-filter-wrap{margin-bottom:16px}
+#tab-alertas .plate-filter>button,#tab-alertas .plate-menu-toggle{padding:12px 20px;font-size:15.5px;min-height:50px;box-shadow:0 8px 20px -16px rgba(11,42,91,.4)}
+#tab-alertas .plate-filter>button[aria-pressed="true"],#tab-alertas .plate-menu-toggle[aria-pressed="true"]{box-shadow:0 10px 20px -12px rgba(11,42,91,.7)}
+/* cartões de status da vigilância, no topo do filtro Verificações */
+.history-status{display:grid;gap:10px;margin:0 0 16px}
+.history-status[hidden]{display:none}
+.history-status-card{display:flex;gap:12px;align-items:flex-start;background:var(--ok-bg);border:1.5px solid var(--line);border-radius:18px;padding:15px 17px}
+.history-status-card.paused{background:var(--warn-bg)}
+.history-status-card .hs-ic{flex:none;font-size:22px;line-height:1.25}
+.history-status-card .hs-txt{min-width:0}
+.history-status-card .hs-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.history-status-card .hs-top b{font-size:16px;color:var(--ink)}
+.history-status-card .hs-car{color:var(--muted);font-size:14px;font-weight:700}
+.history-status-card .hs-sub{display:block;margin-top:3px;color:var(--muted);font-size:15px;line-height:1.5}
 .pref-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
 .pref-row:first-of-type{border-top:0;padding-top:4px}
 .pref-row b{display:block;font-size:16px;margin-bottom:2px}
@@ -3880,10 +3903,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
       <!-- ALERTAS -->
       <section class="app-tab" id="tab-alertas">
-        <div class="page-head">
-          <div>
-            <h1>Alertas e histórico</h1>
-            <p>O histórico completo da sua carteira, em linguagem simples: cada movimentação traduzida para o que ela significa na procura pelo veículo. Você recebe cada novidade no WhatsApp e por e-mail — aqui fica o registro.</p>
+        <div class="alerts-head">
+          <h1>🔔 Alertas e histórico</h1>
+          <p>Tudo o que aconteceu com seus carros, <b>sem juridiquês</b>. Cada movimentação explicada em uma frase.</p>
+          <div class="alerts-pills">
+            <p class="alerts-pill"><span aria-hidden="true">📲</span><span>Cada novidade chega <b>no WhatsApp e no e-mail</b>.</span></p>
+            <p class="alerts-pill"><span aria-hidden="true">📋</span><span>Aqui fica <b>tudo guardado</b>, do primeiro ao último alerta.</span></p>
           </div>
         </div>
         <div class="noplan-banner" data-noplan-banner hidden role="alert">
@@ -3901,18 +3926,20 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <button class="btn btn-accent np-btn" data-open-plano type="button">Assinar e ligar vigilância agora</button>
           <p class="np-foot">O Radar e a Capivara continuam liberados na sua conta.</p>
         </div>
-        <div class="filter-row" role="group" aria-label="Filtrar histórico">
+        <span class="plate-filter-label" id="history-kind-label">Mostrar</span>
+        <div class="filter-row" role="group" aria-labelledby="history-kind-label">
           <button data-filter="all" aria-pressed="true" type="button">Tudo</button>
-          <button data-filter="mov" aria-pressed="false" type="button">Movimentações</button>
-          <button data-filter="check" aria-pressed="false" type="button">Verificações</button>
+          <button data-filter="mov" aria-pressed="false" type="button">⚖️ Movimentações</button>
+          <button data-filter="check" aria-pressed="false" type="button">✅ Verificações</button>
         </div>
         <div class="plate-filter-wrap">
           <span class="plate-filter-label" id="history-plate-filter-label">Filtrar pela placa</span>
-          <div class="plate-filter" id="history-plate-filter" role="group" aria-labelledby="history-plate-filter-label"><button data-plate-filter="all" data-plate-scope="history" aria-pressed="true" type="button">Todas</button><button class="plate-menu-toggle" data-plate-menu-toggle="history" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" aria-label="Escolher uma placa para filtrar" type="button">🔎 Placas<span class="plate-menu-caret" aria-hidden="true">▾</span></button></div>
+          <div class="plate-filter" id="history-plate-filter" role="group" aria-labelledby="history-plate-filter-label"><button data-plate-filter="all" data-plate-scope="history" aria-pressed="true" type="button">Todas</button><button class="plate-menu-toggle" data-plate-menu-toggle="history" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" aria-label="Escolher uma placa para filtrar" type="button">🔎 Escolher placa<span class="plate-menu-caret" aria-hidden="true">▾</span></button></div>
         </div>
-        <div class="card">
+        <div class="history-status" id="history-status" hidden></div>
+        <div class="card" id="history-card">
           <ol class="timeline" id="history-list"></ol>
-          <p id="history-empty" style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nenhuma atualização ainda. As movimentações e verificações dos seus carros aparecem aqui, com a placa de cada um.</p>
+          <p id="history-empty" style="margin:4px 0 2px;color:var(--muted);font-size:15px;line-height:1.55">Nada por aqui ainda. Quando algo acontecer, aparece nesta lista.</p>
         </div>
 
         <!-- Os interruptores de aviso moram numa página própria: aqui
@@ -5941,7 +5968,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1933";
+const APP_VERSION = "2026-12-21-1951";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11045,13 +11072,23 @@ function renderVehicleDetail(){
     :"";
   box.innerHTML=vehicleCard(detailCar,idx,false)+negCard;
 }
+/* Filtro da tela de Alertas: "Movimentações" são os fatos do caso;
+   todo o resto (resumo, vigia ligada/pausada, transferência, mensagem
+   da equipe e qualquer tipo novo) cai em "Verificações". Sem tipo,
+   vale o kind que já vinha no registro. */
+var MOV_UPDATE_TYPES={etapa_mudou:1,processo_aberto:1,processo_voltou:1,caso_encerrado:1,veiculo_localizado:1,segredo_suspeito:1,certidao_negativa:1,renajud:1,renajud_retirado:1,movimentacao:1,quitado:1};
+function updateKindOf(u){
+  var t=String((u&&u.type)||"");
+  if(t)return MOV_UPDATE_TYPES[t]?"mov":"check";
+  return (u&&u.kind)==="check"?"check":"mov";
+}
 /* Cartão da lista de atualizações (Alertas): sem X — o X fica só na
    mensagem da equipe em destaque no Painel. */
 function updateItemHTML(u){
   var tone=u.tone==="hot"?"hot":u.tone==="good"?"good":"";
   var updVeh=u.plate?(state.vehicles||[]).filter(function(v){return plateKey(v.plate)===plateKey(u.plate)})[0]:null;
   var chips=u.plate?'<span class="chip chip-plate veh">'+(updVeh?vehicleTypeEmojiHTML(updVeh):"")+'Placa <span class="plate-num">'+esc(u.plate)+"</span></span>":"";
-  return '<li class="'+tone+'" data-kind="'+esc(u.kind||"mov")+'" data-plate="'+esc(u.plate||"")+'"><span class="pt"></span>'+
+  return '<li class="'+tone+'" data-kind="'+updateKindOf(u)+'" data-plate="'+esc(u.plate||"")+'"><span class="pt"></span>'+
     '<span class="when">'+esc(u.date||"")+"</span><b>"+esc(u.title||"Atualização")+"</b>"+
     (u.desc?'<span class="desc">'+alertBodyHTML(u.desc)+"</span>":"")+
     (chips?'<span class="veh-row">'+chips+"</span>":"")+"</li>";
@@ -13938,7 +13975,7 @@ function renderPlateFilters(){
     var open=!!plateMenuOpen[scope];
     var toggleLabel=sel
       ?vehicleTypeEmojiHTML(sel)+'<span class="plate-num">'+esc(sel.plate)+"</span>"
-      :"🔎 Placas";
+      :(scope==="history"?"🔎 Escolher placa":"🔎 Placas");
     box.innerHTML=
       '<button data-plate-filter="all" data-plate-scope="'+scope+'" aria-pressed="'+(plateFilter[scope]==="all")+'" type="button">Todas</button>'+
       '<button class="plate-menu-toggle" data-plate-menu-toggle="'+scope+'" aria-haspopup="menu" aria-expanded="'+open+'" aria-pressed="'+!!sel+'" aria-label="'+(sel?"Placa selecionada: "+esc(sel.plate)+". Trocar de placa":"Escolher uma placa para filtrar")+'" type="button">'+toggleLabel+'<span class="plate-menu-caret" aria-hidden="true">▾</span></button>'+
@@ -13974,27 +14011,57 @@ function applyPainelPlateFilter(){
   var empty=document.getElementById("painel-updates-empty");
   if(empty)empty.hidden=visible>0;
 }
+/* Cartões de status no topo do filtro Verificações: um por veículo
+   vigiado, do estado real dele — vigia ligada ou pausada. Nunca
+   mostra data nem frequência de verificação ao cliente. Carro com a
+   vigilância encerrada (quitado e sem Renajud) não entra. Respeita o
+   filtro de placa. Devolve quantos cartões ficaram na tela. */
+function renderHistoryStatus(){
+  var box=document.getElementById("history-status");
+  if(!box)return 0;
+  if(historyKind!=="check"||dashSkeletonOn()){box.hidden=true;box.innerHTML="";return 0}
+  var sel=plateFilter.history;
+  var cars=painelCarouselVehicles().filter(function(v){
+    if(!v.plate||v.plate==="—")return false;
+    if(sel!=="all"&&v.plate!==sel)return false;
+    return watchPausedOf(v)||(v.monitoring!==false&&!(paidOffOf(v)&&!renajudActiveOf(v)));
+  });
+  box.innerHTML=cars.map(function(v){
+    var paused=watchPausedOf(v);
+    return '<div class="history-status-card'+(paused?" paused":"")+'">'+
+      '<span class="hs-ic" aria-hidden="true">'+(paused?"⏸️":"🛡️")+"</span>"+
+      '<div class="hs-txt"><span class="hs-top"><b>'+(paused?"Vigilância pausada neste veículo.":"Vigilância ativa")+"</b>"+
+      '<span class="hs-car">'+vehicleTypeEmojiHTML(v)+esc(plateMenuModel(v))+' · placa <span class="plate-num">'+esc(v.plate)+"</span></span></span>"+
+      (paused?"":'<span class="hs-sub">Seu carro está sendo vigiado todos os dias. Sem novidades por enquanto.</span>')+
+      "</div></div>";
+  }).join("");
+  box.hidden=!cars.length;
+  return cars.length;
+}
 function applyHistoryFilters(){
-  if(dashSkeletonOn())return;
-  var sel=plateFilter.history,visible=0,plateVisible=0;
+  if(dashSkeletonOn()){
+    var statusBox=document.getElementById("history-status");
+    if(statusBox)statusBox.hidden=true;
+    var skelCard=document.getElementById("history-card");
+    if(skelCard)skelCard.hidden=false;
+    return;
+  }
+  var sel=plateFilter.history,visible=0;
   document.querySelectorAll("#history-list li").forEach(function(li){
     var plateOk=(sel==="all"||li.dataset.plate===sel);
-    if(plateOk)plateVisible++;
     var show=plateOk&&(historyKind==="all"||li.dataset.kind===historyKind);
     li.style.display=show?"":"none";
     if(show)visible++;
   });
+  var statusCards=renderHistoryStatus();
   var empty=document.getElementById("history-empty");
   if(empty){
-    empty.hidden=visible>0;
-    if(visible===0){
-      empty.innerHTML=!(state.updates||[]).length
-        ?"Nenhuma atualização por aqui. Quando houver novidade dos seus carros, ela aparece nesta tela."
-        :(sel!=="all"&&plateVisible===0)
-        ?"Nenhuma atualização deste carro ainda. Toque em <b>Todas</b> para ver as atualizações de todos os carros."
-        :"Nenhuma verificação avulsa neste caso — o histórico dele é só de movimentações do processo. Toque em <b>Tudo</b> para ver a linha do tempo completa.";
-    }
+    empty.hidden=visible>0||statusCards>0;
+    if(!empty.hidden)empty.textContent="Nada por aqui ainda. Quando algo acontecer, aparece nesta lista.";
   }
+  /* só cartões de status na tela: a caixa da lista não fica vazia */
+  var card=document.getElementById("history-card");
+  if(card)card.hidden=visible===0&&statusCards>0;
 }
 document.addEventListener("click",function(e){
   var toggle=e.target.closest("[data-plate-menu-toggle]");
@@ -18733,9 +18800,11 @@ function seedDemoVehicle(){
   state.subscription={plan:"essencial",subscription_status:"active",slots_total:1,excess_paused:1};
   state.updates=[
     {id:"demo-admin-msg",type:"admin_message",date:"17/12/2026",title:"Mensagem de exemplo da equipe",desc:"É assim que a mensagem enviada pelo painel ADM aparece para o cliente, em destaque no Painel dele (demonstração). Depois de ler, ele toca no ✕ no canto para tirar da tela."},
-    {date:"26/03/2026",title:"Renajud retirado pelo banco",desc:"Bloqueio retirado: carro sem restrição no Detran (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
-    {date:"12/03/2026",title:"Busca e apreensão finalizada",desc:"O juiz extinguiu o processo: não há processo ativo no tribunal (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
-    {date:"09/12/2025",title:"Oficial não encontrou o carro",desc:"O oficial procurou no endereço do mandado e não achou o veículo (demonstração).",plate:"ABC-1D23",kind:"mov",tone:""}
+    {type:"monitoramento_ativo",date:"15/12/2026",title:"🛡️ Vigilância ativa",desc:"Seu carro está sendo vigiado todos os dias. Sem novidades por enquanto. (demonstração)",plate:"ABC-1D23",kind:"check",tone:"good"},
+    {type:"vigia_pausada",date:"14/12/2026",title:"⏸️ Vigilância pausada neste veículo",desc:"A vigia deste carro está pausada porque ele passou das vagas do plano (demonstração).",plate:"DEF2G34",kind:"check",tone:""},
+    {type:"renajud_retirado",date:"26/03/2026",title:"Renajud retirado pelo banco",desc:"Bloqueio retirado: carro sem restrição no Detran (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
+    {type:"caso_encerrado",date:"12/03/2026",title:"Busca e apreensão finalizada",desc:"O juiz extinguiu o processo: não há processo ativo no tribunal (demonstração).",plate:"ABC-1D23",kind:"mov",tone:"good"},
+    {type:"movimentacao",date:"09/12/2025",title:"Oficial não encontrou o carro",desc:"O oficial procurou no endereço do mandado e não achou o veículo (demonstração).",plate:"ABC-1D23",kind:"mov",tone:""}
   ];
 }
 /* perfil fictício da demonstração: WhatsApp já confirmado, para a
