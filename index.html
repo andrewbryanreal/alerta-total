@@ -3599,7 +3599,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <p class="hint" id="login-hint" role="alert"></p>
             <div style="display:flex;gap:11px;flex-wrap:wrap">
               <button class="btn btn-accent" type="submit" style="flex:1.15 1 132px;padding:16px 10px;font-size:16.5px;line-height:1.25">Entrar no sistema</button>
-              <button class="btn btn-brand" id="btn-demo-extra" type="button" hidden style="flex:1 1 132px;padding:16px 10px;font-size:15px;line-height:1.25">Ver exemplo do carro extra</button>
+              <button class="btn btn-brand" id="btn-demo-extra" type="button" style="flex:1 1 132px;padding:16px 10px;font-size:15px;line-height:1.25">Ver exemplo do carro extra</button>
             </div>
             <div class="divider">OU</div>
             <button class="google-btn" id="btn-google" type="button">
@@ -5941,7 +5941,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1906";
+const APP_VERSION = "2026-12-21-1911";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5949,6 +5949,14 @@ const SUPABASE_URL = "https://xoyngackvjzzljqumntp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YhFrudv0DmKZnuKWqbNOQA_Hed7rlVu";
 var BACKEND_READY = SUPABASE_URL.indexOf("__")!==0 && SUPABASE_PUBLISHABLE_KEY.indexOf("__")!==0;
 var sb = null;
+/* Demonstração do carro extra (botão ao lado do Entrar): cliente Frota
+   fictício, 100% simulado no front, também em produção. Enquanto ela
+   está aberta, nenhuma chamada ao back sai daqui (invokeFn barra) e
+   nenhuma sessão real é usada, encerrada ou sobrescrita. */
+function demoExtraActive(){
+  return typeof state!=="undefined"&&!!state&&state.demoExtraMode===true;
+}
+function extraDemoNow(){return !BACKEND_READY||demoExtraActive()}
 if(BACKEND_READY && window.supabase && window.supabase.createClient){
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 }
@@ -5986,6 +5994,8 @@ function backendError(err,fallback){
 /* Chama uma Edge Function; resolve com os dados ou rejeita com Error(mensagem amigável).
    body null chama sem corpo (POST vazio autenticado). */
 function invokeFn(name,body){
+  if(demoExtraActive())
+    return Promise.reject(new Error("Você está na demonstração do carro extra: nada é enviado nem cobrado. Saia da demonstração para usar sua conta de verdade."));
   if(!BACKEND_READY||!sb)return Promise.reject(new Error(ACTIVATION_MSG));
   /* o erro carrega code/data do back (ex.: whatsapp_required,
      unavailable) para a tela reagir sem perder a mensagem */
@@ -6068,6 +6078,8 @@ var state={
   transfersEnviadas:[],
   transfersLoadedAt:0,
   demoTransfersSeeded:false,
+  demoExtraMode:false,
+  demoExtraCount:0,
   vehicles:[]
 };
 /* Memória curta de carregamento (só nesta aba, nada guardado no aparelho):
@@ -6263,6 +6275,7 @@ function isAuthReturnHash(){
    piscar a home; quem confirma o login de verdade é a sessão abaixo. */
 function hasSessionHint(){
   try{
+    if(sessionStorage.getItem("alerta_demo_extra")==="1")return true;
     if(!BACKEND_READY&&sessionStorage.getItem("alerta_demo")==="1")return true;
   }catch(e){}
   try{
@@ -9703,7 +9716,7 @@ function demoQrDataUri(){
 }
 function loadExtraStatus(force){
   if(!extraPlanNow()){renderExtraSection();return Promise.resolve(null)}
-  if(!BACKEND_READY){
+  if(extraDemoNow()){
     extraCars.loading=false;
     extraCars.status=demoExtraStatus();
     extraHint("");
@@ -9803,7 +9816,7 @@ function extraPixDone(mode){
   });
 }
 function pollExtraPix(mode){
-  if(!extraCars.paying)return;
+  if(!extraCars.paying||extraDemoNow())return;
   extraCars.pollTries++;
   if(extraCars.paymentId){
     invokeFn("check-payment",{payment_id:extraCars.paymentId}).then(function(data){
@@ -9845,7 +9858,7 @@ function startAddExtra(){
     return;
   }
   if(!extraPlanNow()){openPlano();return}
-  if(!BACKEND_READY){
+  if(extraDemoNow()){
     /* demonstração: Pix do 1º mês simulado, sem vehicle-extra */
     var demoPlan=extraPlanNow();
     var demoBase=parseFloat(String(demoPlan.price).replace(/\./g,"").replace(",","."))||0;
@@ -9889,7 +9902,7 @@ function openCancelExtra(){
     '<button class="btn btn-ghost btn-block" id="modal-cancel-extra-confirm" type="button" style="padding:15px;color:var(--bad)">Confirmar cancelamento do extra</button></div>');
   document.getElementById("modal-keep-extra").addEventListener("click",closeModal);
   document.getElementById("modal-cancel-extra-confirm").addEventListener("click",function(){
-    if(!BACKEND_READY){
+    if(extraDemoNow()){
       /* demonstração: cancela só nesta tela, sem chamar o back */
       closeModal();
       state.demoExtraCount=Math.max(0,(Number(state.demoExtraCount)||0)-1);
@@ -9968,7 +9981,7 @@ document.getElementById("btn-cancel-extra").addEventListener("click",openCancelE
 /* Demonstração: simula a confirmação do Pix do 1º mês e libera a
    vaga extra só nesta tela — nenhum pagamento real acontece. */
 document.getElementById("btn-demo-extra-paid").addEventListener("click",function(){
-  if(BACKEND_READY)return;
+  if(!extraDemoNow())return;
   stopExtraPix();
   state.demoExtraCount=Math.max(0,Number(state.demoExtraCount)||0)+1;
   if(state.subscription&&state.plan)state.subscription.slots_total=state.plan.slots+state.demoExtraCount;
@@ -11519,7 +11532,7 @@ function renderPainel(){
 }
 function renderVehicles(){
   /* dados reais ainda a caminho: estrutura montando, sem estado vazio falso */
-  if(BACKEND_READY&&!profileLoaded&&!dashCache.failed&&(state.logged||hasSessionHint())){
+  if(BACKEND_READY&&!demoExtraActive()&&!profileLoaded&&!dashCache.failed&&(state.logged||hasSessionHint())){
     showDashboardSkeleton();
     return;
   }
@@ -11612,6 +11625,7 @@ function seedDemoTransfers(){
 }
 function loadTransfers(opts){
   opts=opts||{};
+  if(demoExtraActive())return Promise.resolve(null);
   if(!BACKEND_READY){seedDemoTransfers();return Promise.resolve(null)}
   if(!state.logged)return Promise.resolve(null);
   if(!opts.force&&Date.now()-state.transfersLoadedAt<15000)return Promise.resolve(null);
@@ -12650,7 +12664,7 @@ function markAlertsRead(){
   /* a memória curta guarda a última resposta do dashboard: zera lá
      também para ela não ressuscitar a bolinha */
   if(dashCache.data)dashCache.data.unreadAlerts=0;
-  if(BACKEND_READY&&state.logged)invokeFn("alerts-mark-read",null).catch(function(){});
+  if(BACKEND_READY&&state.logged&&!demoExtraActive())invokeFn("alerts-mark-read",null).catch(function(){});
 }
 function applyDashboard(data){
   dashCache.data=data;dashCache.at=Date.now();dashCache.failed=false;
@@ -12821,6 +12835,7 @@ function clearAdminSkeleton(){
    dados) ignora a memória e busca de novo. */
 function loadDashboard(opts){
   opts=opts||{};
+  if(demoExtraActive())return Promise.resolve(null);
   if(!opts.force&&cacheFresh(dashCache))return Promise.resolve(dashCache.data);
   if(dashCache.inflight){
     if(!opts.force)return dashCache.inflight;
@@ -12847,7 +12862,7 @@ function loadDashboard(opts){
    segundo plano mantendo os dados atuais na tela (sem esqueleto por
    cima de dado já carregado). */
 function maybeRefreshDashboard(){
-  if(!BACKEND_READY||!state.logged||dashCache.inflight)return;
+  if(!BACKEND_READY||demoExtraActive()||!state.logged||dashCache.inflight)return;
   if(cacheFresh(dashCache))return;
   if(!profileLoaded){loadDashboard().catch(function(){});return}
   loadDashboard().catch(function(){dashCache.at=Date.now()});
@@ -12919,6 +12934,7 @@ function clearSessionUI(){
   state.payments=[];state.updates=[];state.vehicles=[];state.plan=null;state.coupon=null;state.cancelled=false;state.admin=null;state.unreadAlerts=0;renderAlertsBadge();
   stopExtraPix();extraCars.status=null;extraCars.loading=false;extraCars.busy=false;
   state.transfersPendentes=[];state.transfersEnviadas=[];state.transfersLoadedAt=0;state.demoTransfersSeeded=false;
+  state.demoExtraMode=false;state.demoExtraCount=0;
   renderUserCode();
   if(typeof clearCouponDraft==="function")clearCouponDraft();
   renderCouponTag();
@@ -13269,11 +13285,15 @@ document.getElementById("btn-otp-resend").addEventListener("click",function(){
   });
 });
 function doLogout(){
+  var wasDemoExtra=demoExtraActive();
   function done(){
-    clearSessionUI();showView("landing");
-    toast("Você saiu. A vigilância da carteira continua ativa e os alertas seguem chegando.");
+    clearSessionUI();showView("landing");updateTopLogin();
+    toast(wasDemoExtra
+      ?"Você saiu da demonstração do carro extra. Nenhum pagamento real foi feito."
+      :"Você saiu. A vigilância da carteira continua ativa e os alertas seguem chegando.");
   }
-  if(BACKEND_READY&&sb){sb.auth.signOut().then(done,done)}
+  /* demonstração do carro extra não tem sessão real para encerrar */
+  if(BACKEND_READY&&sb&&!wasDemoExtra){sb.auth.signOut().then(done,done)}
   else done();
 }
 document.getElementById("btn-logout").addEventListener("click",doLogout);
@@ -13401,13 +13421,14 @@ function markDeleteCodeSent(email,data){
   startDeleteResendCooldown();
 }
 function finishDeleteAccount(){
+  var wasDemoExtra=demoExtraActive();
   resetDeleteFlow();
   configSection=null;
   clearSessionUI();
   updateTopLogin();
   showView("conta-excluida",{replace:true});
   setTimeout(function(){deleteFocus("btn-deleted-home")},60);
-  if(BACKEND_READY&&sb)sb.auth.signOut().catch(function(){});
+  if(BACKEND_READY&&sb&&!wasDemoExtra)sb.auth.signOut().catch(function(){});
 }
 deleteEl("btn-delete-back").addEventListener("click",exitDeleteFlow);
 deleteEl("btn-delete-continue").addEventListener("click",function(){
@@ -13669,7 +13690,7 @@ function renderAvatarChoices(){
 }
 function saveAvatarChoice(value,msg){
   if(state.profile)state.profile.avatar_url=value;
-  if(!BACKEND_READY){
+  if(!BACKEND_READY||demoExtraActive()){
     try{
       if(value)sessionStorage.setItem("alerta_avatar",value);
       else sessionStorage.removeItem("alerta_avatar");
@@ -13761,7 +13782,7 @@ function applyTheme(theme,save){
   if(save){
     try{localStorage.setItem("alerta_theme",theme)}catch(e){}
     /* guarda também na conta, sem travar a tela se falhar */
-    if(BACKEND_READY&&sb&&state.logged){
+    if(BACKEND_READY&&sb&&state.logged&&state.user&&!demoExtraActive()){
       try{sb.auth.updateUser({data:{theme:theme}}).catch(function(){})}catch(e){}
     }
   }
@@ -13829,7 +13850,7 @@ document.getElementById("form-change-pass").addEventListener("submit",function(e
     btn.disabled=false;btn.textContent="Trocar senha";
     toast("Senha trocada! Da próxima vez, entra com a nova senha.");
   }
-  if(!BACKEND_READY||!sb){done();return} /* demonstração: simula a troca */
+  if(!BACKEND_READY||!sb||demoExtraActive()){done();return} /* demonstração: simula a troca */
   btn.disabled=true;btn.textContent="Trocando…";
   sb.auth.signInWithPassword({email:state.userEmail,password:cur}).then(function(res){
     if(res.error){
@@ -16133,6 +16154,7 @@ function initAuth(){
   sb.auth.getSession().then(function(res){
     var session=res.data&&res.data.session;
     authBootDone=true;
+    if(demoExtraActive()){updateTopLogin();return}
     if(session&&session.user){
       state.logged=true;state.user=session.user;state.userEmail=session.user.email||"";
       var meta=session.user.user_metadata||{};
@@ -16147,12 +16169,14 @@ function initAuth(){
     }
   }).catch(function(){
     authBootDone=true;
+    if(demoExtraActive()){updateTopLogin();return}
     if(!state.logged){
       handleNoSession(oauthReturn);
       if(!oauthReturn)restorePendingOtp();
     }
   });
   sb.auth.onAuthStateChange(function(event,session){
+    if(demoExtraActive())return;
     if(event==="SIGNED_IN"&&session&&session.user){
       if(state.logged&&state.user&&state.user.id===session.user.id)return;
       state.logged=true;state.user=session.user;state.userEmail=session.user.email||"";
@@ -16797,8 +16821,12 @@ function updateAdminVisibility(){
   if(demoRadar)demoRadar.hidden=BACKEND_READY;
   var demoCapivara=document.getElementById("btn-demo-capivara");
   if(demoCapivara)demoCapivara.hidden=BACKEND_READY;
+  /* exemplo do carro extra: sempre visível ao lado do Entrar, também
+     em produção — é demonstração simulada no front (Pix fictício com
+     selo, sem chamar o back). Os outros botões de demonstração
+     (ADM, radar, capivara) continuam escondidos em produção. */
   var demoExtra=document.getElementById("btn-demo-extra");
-  if(demoExtra)demoExtra.hidden=BACKEND_READY;
+  if(demoExtra)demoExtra.hidden=false;
 }
 var admFlagSwitch=document.getElementById("adm-visibility-switch");
 if(admFlagSwitch)admFlagSwitch.addEventListener("click",function(){
@@ -18706,7 +18734,7 @@ function seedDemoVehicle(){
 /* perfil fictício da demonstração: WhatsApp já confirmado, para a
    etapa forçada não travar a demo (ela aparece no cadastro demo) */
 function seedDemoProfile(name,whats,verified){
-  if(BACKEND_READY)return;
+  if(BACKEND_READY&&!demoExtraActive())return;
   state.profile={
     full_name:name||"Andrew (demonstração)",
     email:state.userEmail||"cliente@exemplo.com",
@@ -18719,7 +18747,7 @@ function seedDemoProfile(name,whats,verified){
 /* Demonstração do carro extra: cliente Frota fictício com as
    10/10 vagas ocupadas, para testar a inclusão de mais carros. */
 function seedDemoExtraFleet(keepCount){
-  if(BACKEND_READY)return;
+  if(BACKEND_READY&&!demoExtraActive())return;
   var cars=[
     ["ABC1D23","Chevrolet Onix LT 1.0 2022/2022","Branco"],
     ["DEF2G34","Hyundai HB20 1.0 2021/2021","Prata"],
@@ -18776,11 +18804,19 @@ document.getElementById("btn-demo-radar").addEventListener("click",function(){en
 /* Botão do exemplo, do lado do Entrar: abre a demonstração já no
    Frota com 10/10 vagas e a oferta do carro extra na tela. */
 function enterDemoExtra(){
-  if(BACKEND_READY)return;
   try{sessionStorage.removeItem("alerta_demo_extra_count")}catch(e){}
+  /* demonstração isolada: nenhum dado nem sessão da conta real entra */
+  state.demoExtraMode=true;
+  state.user=null;state.userEmail="cliente@exemplo.com";
+  state.payments=[];state.coupon=null;state.cancelled=false;
+  state.pendingPlan=null;state.unreadAlerts=0;renderAlertsBadge();
+  state.transfersPendentes=[];state.transfersEnviadas=[];
+  dashCache.data=null;dashCache.at=0;dashCache.failed=false;
+  profileLoaded=true;
   seedDemoExtraFleet(false);
   enterDemo("garagem");
   try{sessionStorage.setItem("alerta_demo_extra","1")}catch(e){}
+  updateTopLogin();
   renderPlans();
   openExtraOffer();
 }
@@ -18788,11 +18824,18 @@ document.getElementById("btn-demo-extra").addEventListener("click",enterDemoExtr
 /* Sem o serviço ligado (demonstração do desenho), atualizar a página
    também fica na tela: a entrada de demonstração dura a aba aberta. */
 function restoreDemoSession(){
-  if(BACKEND_READY)return;
   var demo=false,demoExtra=false;
   try{demo=sessionStorage.getItem("alerta_demo")==="1";demoExtra=sessionStorage.getItem("alerta_demo_extra")==="1"}catch(e){}
-  if(!demo)return;
-  if(demoExtra)seedDemoExtraFleet(true);else seedDemoVehicle();
+  /* em produção só o exemplo do carro extra restaura ao recarregar;
+     as outras demonstrações continuam só no desenho sem back */
+  if(BACKEND_READY&&!demoExtra)return;
+  if(!demo&&!demoExtra)return;
+  if(demoExtra){
+    state.demoExtraMode=true;
+    state.user=null;state.userEmail="cliente@exemplo.com";
+    profileLoaded=true;
+    seedDemoExtraFleet(true);
+  }else seedDemoVehicle();
   seedDemoTransfers();
   state.logged=true;state.userName="Andrew (demonstração)";
   seedDemoProfile(state.userName);
