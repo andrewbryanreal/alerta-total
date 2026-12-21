@@ -3135,6 +3135,22 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-status-filters{display:flex;gap:9px;flex-wrap:wrap}
 .ct-status-filters button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:900;font-size:14.5px;color:var(--muted)}
 .ct-status-filters button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+/* página de contratos (#/contratos): título, passos numerados, selo
+   verde, botão de anexar e cartão "Meus contratos" com os filtros */
+.ct-head{margin-bottom:18px}
+.ct-head p b{color:var(--ink)}
+.ct-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ct-step-pill{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;font-size:16px;line-height:1.4;color:var(--muted)}
+.ct-step-pill b{color:var(--ink)}
+.ct-step-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:16px}
+.ct-unlimited-seal{display:inline-flex;align-items:center;gap:7px;background:var(--ok-bg);color:var(--ok-ink);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:900;letter-spacing:.03em;margin:16px 0 14px}
+.ct-new-btn{padding:19px 18px;font-size:18px;border-radius:18px}
+.ct-list-title{margin:26px 0 14px}
+.ct-list-title h2{font-size:24px}
+.ct-filters-main{gap:16px;padding:18px}
+.ct-filters-main label.f{font-size:16px;font-weight:900;color:var(--ink);margin-bottom:9px}
+.ct-filters-main .ct-status-filters button{padding:11px 19px;font-size:15px;color:var(--ink2)}
+.ct-filters-main .ct-status-filters button[aria-pressed="true"]{color:#fff}
 .ct-sent-via{font-weight:800;color:var(--brand-ink)}
 .ps-cpf-informed{font-weight:800;color:var(--brand-ink);margin:0 0 10px;font-size:15px}
 .ct-error.ps-error-highlight{font-size:17px;border-width:2.5px;padding:18px}
@@ -5027,10 +5043,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <p class="np-foot">O Radar e a Capivara continuam liberados na sua conta.</p>
         </div>
         <div id="ct-view-list">
-          <div class="page-head">
+          <div class="page-head ct-head">
             <div>
               <h1>📝 Contratos</h1>
-              <p>Anexe o seu contrato em PDF, informe seus dados e os do seu cliente, e envie o link para ele assinar. Ilimitado nos planos pagos.</p>
+              <p>Feche negócio com <b>assinatura digital</b>, sem papel e sem cartório.</p>
               <span class="chip chip-warn" id="ct-demo-chip" hidden>DEMONSTRAÇÃO · dados fictícios</span>
             </div>
           </div>
@@ -5043,41 +5059,34 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           </div>
 
           <div id="ct-main" hidden>
-            <button class="btn btn-accent btn-block" id="ct-btn-new" type="button" style="padding:18px;font-size:17.5px;margin-bottom:22px">📎 Anexar meu contrato</button>
+            <ol class="ct-steps" aria-label="Como funciona">
+              <li class="ct-step-pill"><span class="ct-step-num" aria-hidden="true">1</span><span>📎 <b>Anexe</b> o contrato em PDF</span></li>
+              <li class="ct-step-pill"><span class="ct-step-num" aria-hidden="true">2</span><span>✍️ <b>Preencha</b> os seus dados e os do cliente</span></li>
+              <li class="ct-step-pill"><span class="ct-step-num" aria-hidden="true">3</span><span>🔗 <b>Envie o link</b> e o cliente assina</span></li>
+            </ol>
+            <span class="ct-unlimited-seal">♾️ ILIMITADO NOS PLANOS PAGOS</span>
+            <button class="btn btn-accent btn-block ct-new-btn" id="ct-btn-new" type="button">📎 Anexar meu contrato</button>
 
-            <div class="sec-title"><h2>Meus contratos</h2></div>
-            <div class="card ct-filters" aria-label="Buscar e filtrar contratos">
+            <div class="sec-title ct-list-title"><h2>📂 Meus contratos</h2></div>
+            <div class="card ct-filters ct-filters-main" aria-label="Buscar e filtrar contratos">
               <div class="ct-status-filters" role="group" aria-label="Filtrar por status">
-                <button type="button" data-ct-status-filter="pendentes" aria-pressed="false">Pendentes</button>
-                <button type="button" data-ct-status-filter="assinados" aria-pressed="false">Assinados</button>
-                <button type="button" data-ct-status-filter="expirados" aria-pressed="false">Expirados</button>
                 <button type="button" data-ct-status-filter="todos" aria-pressed="true">Todos</button>
+                <button type="button" data-ct-status-filter="pendentes" aria-pressed="false">⏳ Pendentes</button>
+                <button type="button" data-ct-status-filter="assinados" aria-pressed="false">✅ Assinados</button>
+                <button type="button" data-ct-status-filter="expirados" aria-pressed="false">⏳ Expirados</button>
               </div>
-              <div class="ct-filters-row">
-                <div class="field">
-                  <label class="f" for="ct-filter-q">Buscar por nome</label>
-                  <input id="ct-filter-q" placeholder="Nome do cliente ou título do contrato" autocomplete="off">
-                </div>
-                <div class="field">
-                  <label class="f" for="ct-filter-period">Período</label>
-                  <select id="ct-filter-period">
-                    <option value="todos" selected>Todos</option>
-                    <option value="hoje">Hoje</option>
-                    <option value="7">Últimos 7 dias</option>
-                    <option value="30">Últimos 30 dias</option>
-                    <option value="personalizado">Personalizado</option>
-                  </select>
-                </div>
+              <div class="field">
+                <label class="f" for="ct-filter-q">🔎 Buscar</label>
+                <input id="ct-filter-q" placeholder="Nome do cliente ou título do contrato" autocomplete="off">
               </div>
-              <div class="ct-filter-dates" id="ct-filter-dates" hidden>
-                <div class="field">
-                  <label class="f" for="ct-filter-from">De</label>
-                  <input id="ct-filter-from" type="date">
-                </div>
-                <div class="field">
-                  <label class="f" for="ct-filter-to">Até</label>
-                  <input id="ct-filter-to" type="date">
-                </div>
+              <div class="field">
+                <label class="f" for="ct-filter-period">📅 Período</label>
+                <select id="ct-filter-period">
+                  <option value="todos" selected>Todos</option>
+                  <option value="7">Últimos 7 dias</option>
+                  <option value="30">Últimos 30 dias</option>
+                  <option value="este-mes">Este mês</option>
+                </select>
               </div>
             </div>
             <div id="ct-list" aria-live="polite"><div class="card ct-empty">Carregando seus contratos…</div></div>
@@ -5968,7 +5977,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1951";
+const APP_VERSION = "2026-12-21-1958";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -19158,6 +19167,9 @@ function ctFilterContracts(list,f){
   else if(f.period==="7"||f.period==="30"){
     from=new Date(startToday.getTime()-(Number(f.period)-1)*24*60*60*1000);
     to=endToday;
+  }else if(f.period==="este-mes"){
+    from=new Date(now.getFullYear(),now.getMonth(),1);
+    to=endToday;
   }else if(f.period==="personalizado"){
     if(f.from){var pf=f.from.split("-");from=new Date(Number(pf[0]),Number(pf[1])-1,Number(pf[2]))}
     if(f.to){var pt=f.to.split("-");to=new Date(Number(pt[0]),Number(pt[1])-1,Number(pt[2]),23,59,59,999)}
@@ -19174,7 +19186,8 @@ function ctFilterContracts(list,f){
       if(f.status==="expirados"&&ds!=="expirado")return false;
     }
     if(tokens.length){
-      var hay=ctNormText([c.signer_name,c.signer_contact_name,c.sender_name,c.title]
+      var hay=ctNormText([c.signer_name,c.signer_contact_name,c.sender_name,c.title,
+        c.owner_name,c.recipient_prefill&&c.recipient_prefill.name]
         .filter(Boolean).join(" "));
       for(var i=0;i<tokens.length;i++)if(hay.indexOf(tokens[i])<0)return false;
     }
@@ -19194,25 +19207,28 @@ function ctEmptyFilteredHtml(){
 }
 function ctClearFilters(prefix,f,render){
   f.q="";f.period="todos";f.from="";f.to="";f.status="todos";
-  document.querySelectorAll("[data-ct-status-filter]").forEach(function(b){
+  if(prefix==="ct-filter")document.querySelectorAll("[data-ct-status-filter]").forEach(function(b){
     b.setAttribute("aria-pressed",b.getAttribute("data-ct-status-filter")==="todos"?"true":"false");
   });
   ctEl(prefix+"-q").value="";
   ctEl(prefix+"-period").value="todos";
-  ctEl(prefix+"-from").value="";
-  ctEl(prefix+"-to").value="";
-  ctEl(prefix+"-dates").hidden=true;
+  /* a lista do dono não tem período personalizado (sem De/Até);
+     só o ADM tem — por isso cada campo é opcional aqui */
+  if(ctEl(prefix+"-from"))ctEl(prefix+"-from").value="";
+  if(ctEl(prefix+"-to"))ctEl(prefix+"-to").value="";
+  if(ctEl(prefix+"-dates"))ctEl(prefix+"-dates").hidden=true;
   render();
 }
 function ctWireFilters(prefix,f,render){
   ctEl(prefix+"-q").addEventListener("input",function(){f.q=this.value;render()});
   ctEl(prefix+"-period").addEventListener("change",function(){
     f.period=this.value;
-    ctEl(prefix+"-dates").hidden=f.period!=="personalizado";
+    if(ctEl(prefix+"-dates"))ctEl(prefix+"-dates").hidden=f.period!=="personalizado";
     render();
   });
   ["from","to"].forEach(function(key){
-    ctEl(prefix+"-"+key).addEventListener("change",function(){f[key]=this.value;render()});
+    var el=ctEl(prefix+"-"+key);
+    if(el)el.addEventListener("change",function(){f[key]=this.value;render()});
   });
 }
 function renderContracts(){
