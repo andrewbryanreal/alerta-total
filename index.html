@@ -3111,7 +3111,8 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .cp-head h1{margin:0 0 6px;font-size:clamp(27px,7vw,36px);font-weight:900;color:var(--brand-ink);letter-spacing:-.02em}
 .cp-head p{margin:0 0 16px;font-size:16.5px;color:var(--ink2);line-height:1.5}
 .cp-cortesia{background:var(--ok-bg);border:1.5px solid #bfe8d2;border-radius:20px;padding:16px 18px;margin-bottom:16px}
-.cp-cortesia b{display:block;font-size:17px;font-weight:900;color:var(--ok-ink);margin-bottom:6px}
+.cp-cortesia>b{display:block;font-size:17px;font-weight:900;color:var(--ok-ink);margin-bottom:6px}
+.cp-cortesia p b{color:var(--ok-ink)}
 .cp-cortesia p{margin:0;font-size:15px;color:var(--ink2);line-height:1.55}
 .cp-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
 .cp-plate-input{width:100%;box-sizing:border-box;font-size:22px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card2);color:var(--brand-ink)}
@@ -6492,7 +6493,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2326";
+const APP_VERSION = "2026-12-21-2346";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10334,6 +10335,7 @@ function cpTitle(s){
   if(s===null||s===undefined)return "";
   s=String(s).trim();if(!s)return "";
   if(s!==s.toUpperCase())return s;
+  s=s.replace(/\bAUTOMOVEL\b/g,"AUTOMÓVEL").replace(/\bALCOOL\b/g,"ÁLCOOL").replace(/\bCAMINHAO\b/g,"CAMINHÃO").replace(/\bONIBUS\b/g,"ÔNIBUS");
   return s.split(/\s+/).map(function(tok){
     return tok.split("/").map(function(part){
       if(!part)return part;
