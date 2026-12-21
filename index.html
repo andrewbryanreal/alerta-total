@@ -757,8 +757,8 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .side-nav button[aria-current="true"]{background:var(--card);color:var(--brand-ink)}
 .side-nav .badge{margin-left:auto;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
 /* sem assinatura: cadeado sobre o ícone do menu nas abas da vigilância
-   (Painel, Carteira e Alertas, menu lateral e inferior) + faixa de alerta com
-   cadeado dentro de Painel, Carteira e Alertas. Radar e Capivara
+   (Painel, Carteira, Alertas e Assinatura, menu lateral e inferior) + faixa de alerta com
+   cadeado dentro de Painel, Carteira, Alertas e Assinatura. Radar e Capivara
    seguem liberados, sem selo. */
 .menu-lock{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 2px 7px rgba(0,0,0,.4);pointer-events:none;z-index:1}
 .side-nav .menu-lock{left:27px;top:6px;border:2px solid var(--brand)}
@@ -778,17 +778,17 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .noplan-banner .np-btn{width:100%;padding:17px 18px;border-radius:16px;font-size:17.5px;line-height:1.25}
 .noplan-banner .np-foot{margin:13px 4px 0;text-align:center;font-size:13.5px;line-height:1.45;color:#8a5a1d;font-weight:600}
 @media(max-width:640px){.noplan-banner{padding:18px 16px;border-radius:20px}.noplan-banner .np-ic{width:48px;height:48px;font-size:24px;border-radius:14px}.noplan-banner .np-lines li{font-size:15.5px}.noplan-banner .np-btn{font-size:16.5px}}
-/* sem plano: o conteúdo de Painel, Carteira e Alertas fica fosco
+/* sem plano: o conteúdo de Painel, Carteira, Alertas e Assinatura fica fosco
    (vidro fosco — dá para perceber que tem coisa atrás, sem ler) e
    sem clique; só a faixa do cadeado fica nítida, fixa por cima ao
    rolar. Radar e Capivara seguem nítidos e usáveis. A classe
    plan-locked é ligada/desligada pelo updatePlanLockUI, junto com
    os cadeados do menu e a faixa. */
-#tab-painel>*,#tab-garagem>*,#tab-alertas>*{transition:filter .35s ease,opacity .35s ease}
+#tab-painel>*,#tab-garagem>*,#tab-alertas>*,#tab-contratos>*{transition:filter .35s ease,opacity .35s ease}
 .app-tab.plan-locked>*:not(.noplan-banner){filter:blur(8px) saturate(.8);opacity:.72;pointer-events:none;user-select:none;-webkit-user-select:none}
 .app-tab.plan-locked .noplan-banner{position:sticky;top:16px;z-index:6;box-shadow:var(--shadow)}
 @media(max-width:900px){.app-tab.plan-locked .noplan-banner{top:calc(74px + env(safe-area-inset-top,0px))}}
-@media(prefers-reduced-motion:reduce){#tab-painel>*,#tab-garagem>*,#tab-alertas>*{transition:none}}
+@media(prefers-reduced-motion:reduce){#tab-painel>*,#tab-garagem>*,#tab-alertas>*,#tab-contratos>*{transition:none}}
 .side-plan{margin-top:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px}
 .side-plan .lbl{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#9db9e2}
 .side-plan b{display:block;font-size:18px;margin:4px 0 2px}
@@ -2466,7 +2466,7 @@ img,svg{max-width:100%}
   .cap-levels{grid-template-columns:1fr}
   .cap-level{padding-top:22px}
   .cap-owner-grid{grid-template-columns:1fr}
-  /* menu inferior com 7 itens: rótulo menor e ícone de 20px para caber */
+  /* menu inferior com 6 itens: rótulo menor e ícone de 20px para caber */
   .bottom-nav{padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav button{font-size:10.5px;padding:6px 1px;gap:2px;min-height:54px;border-radius:11px;white-space:nowrap}
   .bottom-nav button svg{width:20px;height:20px}
@@ -3671,6 +3671,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <button data-tab="painel" aria-current="true" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Painel</button>
         <button data-tab="garagem" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Minha carteira</button>
         <button data-tab="alertas" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Alertas e histórico</button>
+        <button data-tab="contratos" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h7.5L18.5 8v12.5h-12.5v-17Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M13.5 3.5V8h5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.6 16.8c1.7-2.7 2.9-2.7 3.5-.7.4 1.4 1.6 1 2.9-1.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Assinatura</button>
         <button data-tab="radar" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
         <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
       </nav>
@@ -4976,6 +4977,20 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
            preenche as seções que abrem embaixo. No envio, a validade
            aparece uma vez só, na seção final, perto do botão. -->
       <section class="app-tab" id="tab-contratos">
+        <div class="noplan-banner" data-noplan-banner hidden role="alert">
+          <div class="np-top">
+            <span class="np-ic" aria-hidden="true">🔓</span>
+            <span class="np-seal">🔴 ASSINATURA BLOQUEADA</span>
+          </div>
+          <h2>A assinatura de contratos é dos planos pagos. 📝</h2>
+          <ul class="np-lines">
+            <li><span aria-hidden="true">📎</span><span>Anexe seu contrato em PDF e <b>assine você mesmo</b> ou envie o link para o seu cliente assinar.</span></li>
+            <li><span aria-hidden="true">✅</span><span><b>Ilimitado</b> nos planos Essencial, Plus, Frota e Operação — sem pagar por contrato.</span></li>
+            <li><span aria-hidden="true">🛡️</span><span>E junto você <b>liga a vigilância do seu carro</b>, com aviso no WhatsApp quando o caso andar.</span></li>
+          </ul>
+          <button class="btn btn-accent np-btn" data-open-plano type="button">Assinar um plano e liberar agora</button>
+          <p class="np-foot">O Radar e a Capivara continuam liberados na sua conta.</p>
+        </div>
         <div id="ct-view-list">
           <div class="page-head">
             <div>
@@ -5414,6 +5429,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     <button data-tab="painel" aria-current="true" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Painel</button>
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Carteira</button>
     <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="badge" id="alerts-badge" aria-hidden="true" hidden></span>Alertas</button>
+    <button data-tab="contratos" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h7.5L18.5 8v12.5h-12.5v-17Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M13.5 3.5V8h5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.6 16.8c1.7-2.7 2.9-2.7 3.5-.7.4 1.4 1.6 1 2.9-1.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Assinatura</button>
     <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
   </nav>
@@ -5917,7 +5933,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1830";
+const APP_VERSION = "2026-12-21-1840";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9442,8 +9458,8 @@ function pollCardSubscription(){
 
 /* Sem assinatura ativa: cadeado sobre o ícone de Painel, Carteira e
    Alertas no menu (lateral e inferior) + faixa de alerta com cadeado dentro
-   de Painel, Carteira e Alertas convidando a assinar, com o conteúdo
-   dessas três telas fosco (blur, sem clique nem teclado — inert) e
+   de Painel, Carteira, Alertas e Assinatura convidando a assinar, com o conteúdo
+   dessas telas fosco (blur, sem clique nem teclado — inert) e
    só a faixa nítida por cima. Radar e Capivara seguem liberados,
    nítidos e sem selo. Equipe e acesso liberado contam como plano
    ativo (planActiveNow); antes do perfil carregar, nada aparece,
@@ -9452,7 +9468,7 @@ function updatePlanLockUI(){
   var locked=!!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow();
   document.querySelectorAll("[data-plan-lock]").forEach(function(el){el.hidden=!locked});
   document.querySelectorAll("[data-noplan-banner]").forEach(function(el){el.hidden=!locked});
-  ["tab-painel","tab-garagem","tab-alertas"].forEach(function(id){
+  ["tab-painel","tab-garagem","tab-alertas","tab-contratos"].forEach(function(id){
     var sec=document.getElementById(id);
     if(!sec)return;
     sec.classList.toggle("plan-locked",locked);
@@ -9461,10 +9477,10 @@ function updatePlanLockUI(){
       if("inert" in child)child.inert=locked;
     });
   });
-  document.querySelectorAll('.side-nav button[data-tab="painel"],.side-nav button[data-tab="garagem"],.side-nav button[data-tab="alertas"],.bottom-nav button[data-tab="painel"],.bottom-nav button[data-tab="garagem"],.bottom-nav button[data-tab="alertas"]').forEach(function(btn){
+  document.querySelectorAll('.side-nav button[data-tab="painel"],.side-nav button[data-tab="garagem"],.side-nav button[data-tab="alertas"],.side-nav button[data-tab="contratos"],.bottom-nav button[data-tab="painel"],.bottom-nav button[data-tab="garagem"],.bottom-nav button[data-tab="alertas"],.bottom-nav button[data-tab="contratos"]').forEach(function(btn){
     var base=btn.getAttribute("data-lock-label");
     if(!base){base=btn.textContent.trim();btn.setAttribute("data-lock-label",base)}
-    if(locked)btn.setAttribute("aria-label",base+" — precisa de plano, vigilância desligada");
+    if(locked)btn.setAttribute("aria-label",base+(btn.dataset.tab==="contratos"?" — precisa de plano, assinatura bloqueada":" — precisa de plano, vigilância desligada"));
     else btn.removeAttribute("aria-label");
   });
 }
