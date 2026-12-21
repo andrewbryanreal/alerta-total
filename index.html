@@ -2881,10 +2881,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .painel-status h2{margin:0 0 3px;font-size:22px;line-height:1.25}
 .painel-status p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
 .painel-tools-head{margin:4px 0 12px}
-.painel-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:22px}
+.painel-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:22px}
 .painel-shortcuts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 8px;font-weight:900;font-size:14.5px;line-height:1.25;color:var(--brand-ink)}
 .painel-shortcuts button .sc-ic{font-size:24px;line-height:1}
-@media(max-width:640px){.painel-shortcuts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.painel-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.painel-shortcuts button:last-child{grid-column:1/-1}}
 /* Central "Nossas aplicações" (#/aplicacoes): cartões das aplicações,
    cada um com estado (liberada, grátis ou bloqueada sem plano pago) */
 .apps-h1{display:flex;align-items:center;gap:13px}
@@ -2924,7 +2924,7 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
    no JS: o CSS .apps-grid/.app-card acima e a função
    renderAplicacoesLista seguem intactos, nada mais muda. */
 .apps-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
-@media(min-width:900px){.apps-grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+@media(min-width:900px){.apps-grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 .grade-card{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:17px 15px 15px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .1s}
 .grade-card:hover{border-color:var(--brand2)}
 .grade-card:active{transform:translateY(1px)}
@@ -3957,7 +3957,6 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="sec-title painel-tools-head"><h2>Nossas aplicações</h2><button class="link-btn" data-tab="aplicacoes" type="button">Ver todas →</button></div>
         <div class="painel-shortcuts" role="group" aria-label="Nossas aplicações">
           <button data-tab="contratos" type="button"><span class="sc-ic" aria-hidden="true">📝</span>Assinar contrato</button>
-          <button data-tab="capivara" type="button"><span class="sc-ic" aria-hidden="true">🦫</span>Capivara</button>
           <button data-tab="radar" type="button"><span class="sc-ic" aria-hidden="true">🎯</span>Radar de tag</button>
           <button data-tab="calculadora" type="button"><span class="sc-ic" aria-hidden="true">🧮</span>Calculadora de quitação</button>
         </div>
@@ -5399,7 +5398,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="page-head">
           <div>
             <h1 class="apps-h1"><span class="apps-h1-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg></span>Nossas aplicações</h1>
-            <p>Assinatura de contratos, consulta da placa, radar e calculadora — tudo num lugar só, direto do celular.</p>
+            <p>Assinatura de contratos, radar e calculadora — tudo num lugar só, direto do celular.</p>
           </div>
         </div>
         <div class="apps-grid" id="apps-grid"></div>
@@ -6262,7 +6261,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2101";
+const APP_VERSION = "2026-12-21-2117";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9827,9 +9826,6 @@ var APLICACOES=[
   {id:"contratos",icone:"📝",nome:"Assinatura de contratos",
    descricao:"Assine contratos com validade jurídica pelo celular.",
    tab:"contratos",precisaPlano:true,destaque:true},
-  {id:"capivara",icone:"🦫",nome:"Capivara",
-   descricao:"Consulta completa da placa: gravame, Renajud, roubo e mais.",
-   tab:"capivara",estado:"Liberada · paga por consulta",seloGrade:"Paga por consulta",estadoClasse:"is-paid"},
   {id:"radar",icone:"🎯",nome:"Radar de tag",
    descricao:"Encontre a tag escondida no seu carro.",
    tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
