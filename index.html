@@ -3180,6 +3180,24 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .ct-filters-main .ct-status-filters{gap:clamp(3.5px,1.1vw,9px);margin:0 -8px;padding:2px 0}
   .ct-filters-main .ct-status-filters button{flex:1 1 auto;padding:11px clamp(4px,1.3vw,19px);font-size:clamp(10px,2.9vw,15px);letter-spacing:-.02em;min-height:44px}
 }
+/* período como aba deslizante: trilho cinza arredondado e "polegar"
+   branco com sombra que desliza para a opção ativa (Todos · 7 dias ·
+   30 dias · Este mês), sempre em uma linha só no celular */
+.ct-filters-main .ct-period-label{display:block;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:9px}
+.ct-period-seg{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#e4e8ef;border-radius:999px;padding:4px}
+.ct-period-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);background:#fff;border-radius:999px;box-shadow:0 2px 8px rgba(16,24,40,.18),0 1px 3px rgba(16,24,40,.12);transition:transform .32s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.ct-period-seg[data-active-index="1"] .ct-period-thumb{transform:translateX(100%)}
+.ct-period-seg[data-active-index="2"] .ct-period-thumb{transform:translateX(200%)}
+.ct-period-seg[data-active-index="3"] .ct-period-thumb{transform:translateX(300%)}
+.ct-period-seg button{position:relative;z-index:1;background:transparent;border:0;border-radius:999px;min-height:44px;padding:10px 4px;font-weight:800;font-size:15px;color:var(--muted);white-space:nowrap;transition:color .2s ease}
+.ct-period-seg button[aria-pressed="true"]{color:var(--ink);font-weight:900}
+.ct-period-seg button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+@media(max-width:640px){
+  .ct-period-seg button{padding:10px 2px;font-size:clamp(12.5px,3.6vw,15px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ct-period-thumb,.ct-period-seg button{transition:none}
+}
 .ct-sent-via{font-weight:800;color:var(--brand-ink)}
 .ps-cpf-informed{font-weight:800;color:var(--brand-ink);margin:0 0 10px;font-size:15px}
 .ct-error.ps-error-highlight{font-size:17px;border-width:2.5px;padding:18px}
@@ -4191,6 +4209,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="waiting" id="extra-pix-waiting" hidden style="margin-top:14px"><span class="spinner"></span> Aguardando o pagamento…</div>
             <button class="btn btn-accent btn-block" id="btn-demo-extra-paid" type="button" hidden style="margin-top:14px;padding:15px">Simular pagamento confirmado (demonstração)</button>
           </div>
+          <div id="extra-cpf-wrap" hidden style="margin-top:16px">
+            <p id="extra-cpf-text" style="margin:0 0 10px;color:var(--muted);line-height:1.55">Para gerar o Pix do carro extra, informe o CPF do pagador.</p>
+            <div class="field"><label class="f" for="extra-cpf">CPF do pagador</label><input id="extra-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" placeholder="000.000.000-00" maxlength="14" autocomplete="off" aria-describedby="extra-cpf-hint"></div>
+            <p class="hint error" id="extra-cpf-hint" role="status" aria-live="polite" hidden></p>
+          </div>
           <p class="hint" id="extra-cars-hint" role="status" aria-live="polite" hidden style="margin-top:14px"></p>
           <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:18px">
             <button class="btn btn-accent btn-sm" id="btn-add-extra" type="button">Adicionar carro extra — R$ 24,90/mês</button>
@@ -5109,13 +5132,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
                 <input id="ct-filter-q" placeholder="Nome do cliente ou título do contrato" autocomplete="off">
               </div>
               <div class="field">
-                <label class="f" for="ct-filter-period">📅 Período</label>
-                <select id="ct-filter-period">
-                  <option value="todos" selected>Todos</option>
-                  <option value="7">Últimos 7 dias</option>
-                  <option value="30">Últimos 30 dias</option>
-                  <option value="este-mes">Este mês</option>
-                </select>
+                <span class="ct-period-label" id="ct-filter-period-label">📅 Período</span>
+                <div class="ct-period-seg" id="ct-filter-period" role="group" aria-labelledby="ct-filter-period-label" data-active-index="0">
+                  <span class="ct-period-thumb" aria-hidden="true"></span>
+                  <button type="button" data-ct-period-filter="todos" aria-pressed="true">Todos</button>
+                  <button type="button" data-ct-period-filter="7" aria-pressed="false" aria-label="Últimos 7 dias">7 dias</button>
+                  <button type="button" data-ct-period-filter="30" aria-pressed="false" aria-label="Últimos 30 dias">30 dias</button>
+                  <button type="button" data-ct-period-filter="este-mes" aria-pressed="false">Este mês</button>
+                </div>
               </div>
             </div>
             <div id="ct-list" aria-live="polite"><div class="card ct-empty">Carregando seus contratos…</div></div>
@@ -6006,7 +6030,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2022";
+const APP_VERSION = "2026-12-21-2030";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9721,7 +9745,7 @@ function refreshPlanUI(){
    soma sozinha e a mensalidade passa a incluir o extra. "cancelar"
    devolve o novo estado e, no Pix Automático, pode devolver um QR de
    consentimento para autorizar a mudança no app do banco. */
-var extraCars={status:null,loading:false,busy:false,paying:false,paymentId:null,consentFrom:null,pollInt:null,timerInt:null,expiresAt:null,pollTries:0};
+var extraCars={status:null,loading:false,busy:false,paying:false,paymentId:null,consentFrom:null,pollInt:null,timerInt:null,expiresAt:null,pollTries:0,needsCpf:false};
 /* Plano atual com direito a carro extra e assinatura cobrável:
    equipe e acesso liberado não têm mensalidade, então não têm extra. */
 function extraPlanNow(){
@@ -9741,6 +9765,30 @@ function extraHint(msg,kind){
   hint.className="hint"+(kind?" "+kind:"");
   hint.textContent=msg||"";
 }
+/* Conta ainda sem cliente de pagamento: o back pede o CPF do pagador
+   (needs_cpf) e o campo aparece no próprio cartão/modal — a pessoa
+   completa ali mesmo e gera o Pix, sem procurar outra tela. */
+var EXTRA_CPF_TEXT="Para gerar o Pix do carro extra, informe o CPF do pagador.";
+function extraNeedsCpf(){return !!extraCars.needsCpf&&!extraDemoNow()}
+function setExtraCpfError(msg){
+  var hint=document.getElementById("extra-cpf-hint");
+  var input=document.getElementById("extra-cpf");
+  if(hint){hint.hidden=!msg;hint.textContent=msg||""}
+  if(input)input.classList.toggle("err",!!msg);
+}
+function showExtraCpfField(msg){
+  extraCars.needsCpf=true;
+  var text=document.getElementById("extra-cpf-text");
+  /* mensagem do back na tela, salvo o texto antigo que mandava
+     procurar outra tela — esse nunca volta */
+  if(text)text.textContent=(msg&&!/complete seus dados de pagamento/i.test(msg))?msg:EXTRA_CPF_TEXT;
+  extraHint("");
+  renderExtraSection();
+  var card=document.getElementById("extra-cars-card");
+  if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+  var input=document.getElementById("extra-cpf");
+  if(input)input.focus({preventScroll:true});
+}
 function renderExtraSection(){
   var card=document.getElementById("extra-cars-card");
   if(!card)return;
@@ -9756,6 +9804,12 @@ function renderExtraSection(){
   cancelBtn.hidden=!(st&&Number(st.extra_cars)>0);
   cancelBtn.disabled=extraCars.busy||extraCars.paying;
   document.getElementById("btn-add-extra").disabled=extraCars.busy||extraCars.loading||extraCars.paying;
+  var cpfWrap=document.getElementById("extra-cpf-wrap");
+  if(cpfWrap){
+    cpfWrap.hidden=!(extraNeedsCpf()&&!extraCars.paying);
+    var cpfInput=document.getElementById("extra-cpf");
+    if(cpfInput)cpfInput.disabled=extraCars.busy;
+  }
 }
 /* Demonstração (sem back): estado fictício dos extras, sem chamar
    vehicle-extra nem gerar cobrança — só para ver/testar o fluxo. */
@@ -9765,7 +9819,7 @@ function demoExtraStatus(){
   var count=Math.max(0,Number(state.demoExtraCount)||0);
   var base=parseFloat(String(plan.price).replace(/\./g,"").replace(",","."))||0;
   return {extra_cars:count,slots:effectiveSlots()||(plan.slots+count),
-    monthly_total:Math.round((base+24.9*count)*100)/100,demo:true};
+    monthly_total:Math.round((base+24.9*count)*100)/100,demo:true,needs_cpf:false};
 }
 /* QR fictício da demonstração: desenho gerado aqui, não é um código
    Pix de verdade e não pode ser pago. */
@@ -9790,6 +9844,7 @@ function loadExtraStatus(force){
   if(!extraPlanNow()){renderExtraSection();return Promise.resolve(null)}
   if(extraDemoNow()){
     extraCars.loading=false;
+    extraCars.needsCpf=false;
     extraCars.status=demoExtraStatus();
     extraHint("");
     renderExtraSection();
@@ -9801,6 +9856,7 @@ function loadExtraStatus(force){
   return invokeFn("vehicle-extra",{acao:"status"}).then(function(data){
     extraCars.loading=false;
     extraCars.status=data||null;
+    if(data&&"needs_cpf" in data)extraCars.needsCpf=data.needs_cpf===true;
     /* consentimento do cancelamento confirmado enquanto a pessoa
        estava fora da tela: fecha o QR e atualiza a carteira */
     if(extraCars.paying&&extraCars.consentFrom!=null&&data&&data.extra_cars!=null&&Number(data.extra_cars)<extraCars.consentFrom){
@@ -9812,6 +9868,7 @@ function loadExtraStatus(force){
     return data;
   }).catch(function(err){
     extraCars.loading=false;
+    if(err&&err.data&&err.data.needs_cpf===true){showExtraCpfField(err.message);return null}
     renderExtraSection();
     extraHint(err.message,"error");
     return null;
@@ -9942,12 +9999,30 @@ function startAddExtra(){
       expires_at:new Date(Date.now()+30*60*1000).toISOString()},"add");
     return;
   }
+  var cpf="";
+  if(extraNeedsCpf()){
+    cpf=digits(document.getElementById("extra-cpf").value);
+    if(!validCpf(cpf)){
+      setExtraCpfError("CPF inválido. Confira os números.");
+      document.getElementById("extra-cpf").focus({preventScroll:true});
+      return;
+    }
+    setExtraCpfError("");
+  }
   extraCars.busy=true;extraHint("");renderExtraSection();
   var btn=document.getElementById("btn-add-extra");
   btn.textContent="Gerando o Pix do carro extra…";
-  invokeFn("vehicle-extra",{acao:"adicionar"}).then(function(data){
+  var payload={acao:"adicionar"};
+  if(cpf)payload.cpf=cpf;
+  invokeFn("vehicle-extra",payload).then(function(data){
     extraCars.busy=false;
     btn.textContent="Adicionar carro extra — R$ "+EXTRA_CAR_PRICE+"/mês";
+    if(data&&data.needs_cpf===true){showExtraCpfField(data.error||data.message);return}
+    extraCars.needsCpf=false;
+    var cpfInput=document.getElementById("extra-cpf");
+    if(cpfInput)cpfInput.value="";
+    var cpfText=document.getElementById("extra-cpf-text");
+    if(cpfText)cpfText.textContent=EXTRA_CPF_TEXT;
     if(data&&data.qr_code){
       showExtraPix(data,"add");
     }else{
@@ -9961,6 +10036,7 @@ function startAddExtra(){
   }).catch(function(err){
     extraCars.busy=false;
     btn.textContent="Adicionar carro extra — R$ "+EXTRA_CAR_PRICE+"/mês";
+    if(err&&err.data&&err.data.needs_cpf===true){showExtraCpfField(err.message);return}
     renderExtraSection();
     extraHint(err.message,"error");
   });
@@ -10026,8 +10102,14 @@ function openExtraOffer(opts){
   var plan=slotsFullExtraOffer();
   if(!plan)return false;
   openPlano(opts);
+  var cardCpf=document.getElementById("extra-cpf");
   openModal('<h2 id="modal-title">Sua carteira está cheia no plano '+esc(plan.name)+'</h2>'+
     '<p class="sub">Você já usa todas as <b>'+effectiveSlots()+' vagas</b>. Adicione um <b>carro extra por R$ '+EXTRA_CAR_PRICE+'/mês</b> e continue vigiando sem trocar de plano — a vaga libera assim que o Pix confirmar e o valor entra na sua mensalidade.</p>'+
+    '<div id="modal-extra-cpf-wrap"'+(extraNeedsCpf()?"":" hidden")+' style="margin:0 0 14px;text-align:left">'+
+    '<p style="margin:0 0 10px;color:var(--muted);line-height:1.55">'+EXTRA_CPF_TEXT+'</p>'+
+    '<div class="field"><label class="f" for="modal-extra-cpf">CPF do pagador</label>'+
+    '<input id="modal-extra-cpf" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" placeholder="000.000.000-00" maxlength="14" autocomplete="off" aria-describedby="modal-extra-cpf-hint" value="'+esc(cardCpf?cardCpf.value:"")+'"></div>'+
+    '<p class="hint error" id="modal-extra-cpf-hint" role="status" aria-live="polite" hidden></p></div>'+
     '<div style="display:grid;gap:11px"><button class="btn btn-accent btn-block" id="modal-add-extra" type="button" style="padding:15px">Adicionar carro extra — R$ '+EXTRA_CAR_PRICE+'/mês</button>'+
     '<button class="btn btn-ghost btn-block" id="modal-extra-plans" type="button" style="padding:15px">Ver planos maiores</button>'+
     '<button class="btn btn-ghost btn-block" id="modal-extra-later" type="button" style="padding:15px">Agora não</button></div>');
@@ -10038,17 +10120,69 @@ function openExtraOffer(opts){
     var plans=document.getElementById("app-plans");
     if(plans)plans.scrollIntoView({behavior:"smooth",block:"start"});
   });
+  var modalCpf=document.getElementById("modal-extra-cpf");
+  if(modalCpf){
+    modalCpf.addEventListener("input",function(){
+      modalCpf.value=maskCpf(digits(modalCpf.value));
+      modalCpf.classList.remove("err");
+      var h=document.getElementById("modal-extra-cpf-hint");
+      if(h){h.hidden=true;h.textContent=""}
+    });
+    modalCpf.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){e.preventDefault();document.getElementById("modal-add-extra").click()}
+    });
+  }
+  /* status ainda não carregado: busca e, se a conta precisar do CPF,
+     o campo aparece aqui no modal mesmo */
+  if(!extraDemoNow()&&!extraCars.status){
+    loadExtraStatus().then(function(){
+      var wrap=document.getElementById("modal-extra-cpf-wrap");
+      if(wrap&&extraNeedsCpf())wrap.hidden=false;
+    });
+  }
+  if(!extraNeedsCpf())document.getElementById("modal-add-extra").focus({preventScroll:true});
   document.getElementById("modal-add-extra").addEventListener("click",function(){
-    closeModal();
-    openPlano();
-    loadExtraStatus(true);
-    startAddExtra();
+    var wrap=document.getElementById("modal-extra-cpf-wrap");
+    var input=document.getElementById("modal-extra-cpf");
+    if(wrap&&!wrap.hidden&&input){
+      var cpf=digits(input.value);
+      if(!validCpf(cpf)){
+        var h=document.getElementById("modal-extra-cpf-hint");
+        if(h){h.hidden=false;h.textContent="CPF inválido. Confira os números."}
+        input.classList.add("err");
+        input.focus({preventScroll:true});
+        return;
+      }
+      document.getElementById("extra-cpf").value=maskCpf(cpf);
+      extraCars.needsCpf=true;
+      setExtraCpfError("");
+      closeModal();
+      openPlano();
+      renderExtraSection();
+      startAddExtra();
+    }else{
+      closeModal();
+      openPlano();
+      loadExtraStatus(true);
+      startAddExtra();
+    }
     var card=document.getElementById("extra-cars-card");
     if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
   });
   return true;
 }
 document.getElementById("btn-add-extra").addEventListener("click",startAddExtra);
+(function(){
+  var input=document.getElementById("extra-cpf");
+  if(!input)return;
+  input.addEventListener("input",function(){
+    input.value=maskCpf(digits(input.value));
+    setExtraCpfError("");
+  });
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();startAddExtra()}
+  });
+})();
 document.getElementById("btn-cancel-extra").addEventListener("click",openCancelExtra);
 /* Demonstração: simula a confirmação do Pix do 1º mês e libera a
    vaga extra só nesta tela — nenhum pagamento real acontece. */
@@ -19336,13 +19470,27 @@ function ctEmptyFilteredHtml(){
   return '<div class="card ct-empty">Nenhum contrato encontrado com esses filtros.<br>'+
     '<button class="btn btn-ghost btn-sm" data-ct-clear-filters type="button" style="margin-top:14px">Limpar filtros</button></div>';
 }
+/* aba deslizante do período (lista do dono): marca a opção ativa e
+   move o polegar branco para cima dela */
+function ctSyncPeriodControl(value){
+  var seg=ctEl("ct-filter-period");
+  if(!seg||seg.tagName==="SELECT")return;
+  seg.querySelectorAll("[data-ct-period-filter]").forEach(function(b,i){
+    var on=b.getAttribute("data-ct-period-filter")===value;
+    b.setAttribute("aria-pressed",on?"true":"false");
+    if(on)seg.setAttribute("data-active-index",String(i));
+  });
+}
 function ctClearFilters(prefix,f,render){
   f.q="";f.period="todos";f.from="";f.to="";f.status="todos";
   if(prefix==="ct-filter")document.querySelectorAll("[data-ct-status-filter]").forEach(function(b){
     b.setAttribute("aria-pressed",b.getAttribute("data-ct-status-filter")==="todos"?"true":"false");
   });
   ctEl(prefix+"-q").value="";
-  ctEl(prefix+"-period").value="todos";
+  /* na lista do dono o período é a aba deslizante; no ADM, o seletor */
+  var periodEl=ctEl(prefix+"-period");
+  if(periodEl.tagName==="SELECT")periodEl.value="todos";
+  else ctSyncPeriodControl("todos");
   /* a lista do dono não tem período personalizado (sem De/Até);
      só o ADM tem — por isso cada campo é opcional aqui */
   if(ctEl(prefix+"-from"))ctEl(prefix+"-from").value="";
@@ -19352,11 +19500,24 @@ function ctClearFilters(prefix,f,render){
 }
 function ctWireFilters(prefix,f,render){
   ctEl(prefix+"-q").addEventListener("input",function(){f.q=this.value;render()});
-  ctEl(prefix+"-period").addEventListener("change",function(){
-    f.period=this.value;
-    if(ctEl(prefix+"-dates"))ctEl(prefix+"-dates").hidden=f.period!=="personalizado";
-    render();
-  });
+  var periodEl=ctEl(prefix+"-period");
+  if(periodEl.tagName==="SELECT"){
+    periodEl.addEventListener("change",function(){
+      f.period=this.value;
+      if(ctEl(prefix+"-dates"))ctEl(prefix+"-dates").hidden=f.period!=="personalizado";
+      render();
+    });
+  }else{
+    /* aba deslizante: tocar numa opção desliza o polegar e filtra
+       com o mesmo período de antes (todos/7/30/este-mes) */
+    periodEl.querySelectorAll("[data-ct-period-filter]").forEach(function(b){
+      b.addEventListener("click",function(){
+        f.period=b.getAttribute("data-ct-period-filter");
+        ctSyncPeriodControl(f.period);
+        render();
+      });
+    });
+  }
   ["from","to"].forEach(function(key){
     var el=ctEl(prefix+"-"+key);
     if(el)el.addEventListener("change",function(){f[key]=this.value;render()});
