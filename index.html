@@ -1807,6 +1807,13 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .adm-recharge.st-baixo{background:var(--warn-bg);border:1.5px solid #fedf89;color:var(--warn-ink)}
 .adm-recharge.st-critico{background:var(--bad-bg);border:1.5px solid #f5c6c0;color:var(--bad-ink)}
 .adm-balance .btn{margin-top:auto;width:100%}
+.adm-balance-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.adm-balance-actions .btn{margin-top:0}
+.adm-esc-details{margin:0 0 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.adm-esc-details p{margin:0}
+.adm-esc-details b{color:var(--brand-ink)}
+.adm-esc-list{margin:0;padding-left:18px}
+.adm-esc-list li{overflow-wrap:anywhere}
 .adm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .adm-list{list-style:none;margin:0;padding:0}
 .adm-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
@@ -5977,7 +5984,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1958";
+const APP_VERSION = "2026-12-21-2005";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -12864,7 +12871,8 @@ function showAdminSkeleton(){
   document.getElementById("adm-balances").innerHTML=skelNote("Carregando saldos e operação…")+
     admBalanceSkel("Vigilant","Varreduras nos tribunais cobertos")+
     admBalanceSkel("getByte","Descoberta nacional e situação do veículo")+
-    admBalanceSkel("Recupera Big Tech","Renajud — restrição judicial do veículo");
+    admBalanceSkel("Recupera Big Tech","Renajud — restrição judicial do veículo")+
+    admBalanceSkel("Escavador","Vigilância diária de processos por CNJ");
   document.getElementById("adm-totals").innerHTML=
     ["Clientes","Assinaturas ativas","Veículos vigiados","Consultas · 30 dias"].map(function(lbl){
       return '<div class="stat" aria-hidden="true"><span class="lbl">'+esc(lbl)+'</span><div class="skel skel-stat"></div>'+skelLines([70])+'</div>';
@@ -16289,7 +16297,16 @@ var DEMO_ADMIN={
   balances:{
     vigilant:{credits:84,estDays:11,status:"baixo",source:"demonstração fictícia"},
     getbyte:{balanceBrl:186.40,estDays:31,status:"ok",source:"demonstração fictícia"},
-    recupera:{balanceBrl:38.50,estDays:26,status:"ok",source:"demonstração fictícia"}
+    recupera:{balanceBrl:38.50,estDays:26,status:"ok",source:"demonstração fictícia"},
+    escavador:{balanceBrl:42.70,estDays:104,status:"ok",source:"demonstração fictícia",
+      creditosValidade:"2026-12-31",recorrenteMesBrl:12.32,
+      precos:{processoDiario:1.76,rede:2.20,leituraCnj:0.15},
+      monitoramentos:{processos:2,novosProcessos:4,lista:[
+        {tipo:"processo",cnj:"1001234-56.2026.8.26.0100"},
+        {tipo:"processo",cnj:"2002345-67.2026.8.09.0051"},
+        {tipo:"novos_processos"},{tipo:"novos_processos"},
+        {tipo:"novos_processos"},{tipo:"novos_processos"}
+      ]}}
   },
   totals:{users:128,subscriptionsActive:96,byPlan:{essencial:54,plus:31,frota:11},vehiclesMonitored:187,alertsPendingWhatsapp:3,alertsPendingEmail:1,consultations30d:214},
   alertsQueue:[
@@ -16939,17 +16956,95 @@ function admDaysText(days){
   if(n<=0)return "Sem cobertura — recarregar já";
   return "≈ "+fmtNum(Math.round(n))+(Math.round(n)===1?" dia":" dias")+" no ritmo atual";
 }
-/* De onde vem o saldo, em português simples (nada de código cru). */
+/* Painel de cada fornecedor (botão Acessar sistema do cartão). */
+var ADM_PROVIDER_PANEL={
+  vigilant:"https://vigilant.trackjud.com.br",
+  getbyte:"https://getbyte.co/login",
+  recupera:"https://www.recuperabigtechmundial.com",
+  escavador:"https://api.escavador.com/painel"
+};
+/* De onde vem o saldo, em português simples (nada de código cru).
+   Vigilant e Escavador: saldo exato da API (source "api") ou o
+   último exato conhecido (source "api_cache", com fetchedAt) —
+   nunca "calculado". getByte e Recupera: calculado pelas
+   recargas e usos registrados. */
 function admSourceLabel(provider,b){
   if(b&&b.loading)return "";
-  var src=String((b&&b.source)||"").toLowerCase();
+  var src=String((b&&b.source)||"").toLowerCase().trim();
   if(src.indexOf("demonstra")>=0)return "Demonstração · dados fictícios";
-  var calculated=src.indexOf("ledger")>=0||src.indexOf("calcul")>=0||src.indexOf("registr")>=0||src.indexOf("manual")>=0;
-  if(provider==="getbyte"||provider==="recupera"||calculated)return "Calculado pelas recargas e usos registrados";
-  if(src||b.status==="ok"||b.status==="baixo"||b.status==="critico")return "Saldo exato, direto da Vigilant";
-  return "";
+  if(provider==="vigilant"||provider==="escavador"){
+    if(src==="api_cache"){
+      var fetched=b&&b.fetchedAt;
+      var when="";
+      if(fetched&&(/^\d{2}\/\d{2}\/\d{4}$/.test(String(fetched))||!isNaN(new Date(fetched).getTime())))
+        when=" · "+fmtDateBR(fetched);
+      return "Último saldo exato da API"+when;
+    }
+    if(src==="api"||b.status==="ok"||b.status==="baixo"||b.status==="critico")
+      return "Saldo exato, direto da API";
+    return "";
+  }
+  return "Calculado pelas recargas e usos registrados";
 }
-function admBalanceCard(provider,title,sub,amountHtml,b){
+function admPickNum(obj,keys){
+  if(!obj)return null;
+  for(var i=0;i<keys.length;i++){
+    var v=obj[keys[i]];
+    if(v!==null&&v!==undefined&&v!==""&&!isNaN(Number(v)))return Number(v);
+  }
+  return null;
+}
+/* CNJ com a pontuação oficial, venha formatado ou só com dígitos. */
+function admFmtCnj(v){
+  var s=String(v||"").trim();
+  var digits=s.replace(/\D/g,"");
+  if(digits.length===20)
+    return digits.slice(0,7)+"-"+digits.slice(7,9)+"."+digits.slice(9,13)+"."+digits.slice(13,14)+"."+digits.slice(14,16)+"."+digits.slice(16,20);
+  return s;
+}
+/* Detalhes do cartão do Escavador: validade dos créditos,
+   monitoramentos ativos (com a lista resumida), custo recorrente
+   e preços por unidade — tudo do balances.escavador do back. */
+function admEscavadorDetails(b){
+  if(!b||b.loading)return "";
+  var lines=[];
+  if(b.creditosValidade){
+    var validade=/^\d{2}\/\d{2}\/\d{4}$/.test(String(b.creditosValidade))||!isNaN(new Date(b.creditosValidade).getTime())
+      ?fmtDateBR(b.creditosValidade):String(b.creditosValidade);
+    lines.push('<p>Créditos válidos até <b>'+esc(validade)+'</b></p>');
+  }
+  var mon=b.monitoramentos||{};
+  var lista=Array.isArray(mon.lista)?mon.lista:[];
+  var processos=admPickNum(mon,["processos"]);
+  var redes=admPickNum(mon,["novosProcessos","novos_processos"]);
+  if(processos===null)processos=lista.filter(function(it){return it&&it.tipo==="processo"}).length;
+  if(redes===null)redes=lista.filter(function(it){return it&&it.tipo==="novos_processos"}).length;
+  if(mon.processos!==undefined||mon.novosProcessos!==undefined||lista.length){
+    lines.push('<p><b>Monitoramentos ativos:</b> '+fmtNum(processos)+(processos===1?" processo diário":" processos diários")+
+      ' · '+fmtNum(redes)+(redes===1?" rede de novos processos":" redes de novos processos")+'</p>');
+    if(lista.length){
+      lines.push('<ul class="adm-esc-list">'+lista.map(function(it){
+        it=it||{};
+        if(it.tipo==="novos_processos")return '<li>Rede de novos processos</li>';
+        var cnj=it.cnj||it.numeroCnj||it.numero_cnj||it.numero||it.processo;
+        if(cnj)return '<li>'+esc(admFmtCnj(cnj))+'</li>';
+        return '<li>'+esc(it.label||it.nome||"Processo diário")+'</li>';
+      }).join("")+'</ul>');
+    }
+  }
+  var recorrente=admPickNum(b,["recorrenteMesBrl"]);
+  if(recorrente!==null)
+    lines.push('<p>Custo recorrente: <b>≈ '+esc(fmtMoney(recorrente))+'/mês</b></p>');
+  var precos=b.precos||{};
+  var precoProcesso=admPickNum(precos,["processoDiario","processo_diario","processo","monitoramentoProcesso","monitoramento","diario"]);
+  var precoRede=admPickNum(precos,["rede","novosProcessos","novos_processos","redeNovosProcessos","monitoramentoNovosProcessos"]);
+  var precoLeitura=admPickNum(precos,["leituraCnj","leitura_cnj","leitura","cnj","consultaCnj"]);
+  lines.push('<p>Processo diário '+esc(fmtMoney(precoProcesso===null?1.76:precoProcesso))+
+    ' · Rede '+esc(fmtMoney(precoRede===null?2.20:precoRede))+
+    ' · Leitura CNJ ≈ '+esc(fmtMoney(precoLeitura===null?0.15:precoLeitura))+'</p>');
+  return '<div class="adm-esc-details">'+lines.join("")+'</div>';
+}
+function admBalanceCard(provider,title,sub,amountHtml,b,extraHtml){
   b=b||{};
   var st=["ok","baixo","critico"].indexOf(b.status)>=0?b.status:"desconhecido";
   var warn="";
@@ -16959,18 +17054,25 @@ function admBalanceCard(provider,title,sub,amountHtml,b){
   else if(st==="desconhecido"&&(provider==="getbyte"||provider==="recupera"))warn='<p class="adm-recharge st-baixo">Primeira vez aqui: abra o painel da '+(provider==="getbyte"?"getByte":"Recupera")+', veja o saldo atual e registre esse valor em Registrar recarga. Daí em diante o saldo fica certo sozinho.</p>';
   else if(st==="desconhecido")warn='<p class="adm-recharge st-baixo">⚠ Sem leitura do saldo: confira no provedor e registre a recarga aqui.</p>';
   var sourceLabel=admSourceLabel(provider,b);
-  /* regra ligada no back: saldo da Recupera abaixo de R$ 15 avisa
-     por e-mail e WhatsApp — a linha lembra disso no cartão */
-  var ruleNote=(provider==="recupera"&&!b.loading)?"🔔 Saldo abaixo de R$ 15: aviso automático por e-mail e WhatsApp.":"";
-  var infoLines=[sourceLabel,ruleNote].filter(Boolean).map(esc).join("<br>");
+  /* regra ligada no back: saldo da Recupera e do Escavador abaixo
+     de R$ 15 avisa por e-mail e WhatsApp — a linha lembra disso
+     no cartão (no Escavador, depois dos detalhes dele) */
+  var ruleNote=((provider==="recupera"||provider==="escavador")&&!b.loading)?"🔔 Saldo abaixo de R$ 15: aviso automático por e-mail e WhatsApp.":"";
+  var infoLines=[sourceLabel,provider==="escavador"?"":ruleNote].filter(Boolean).map(esc).join("<br>");
+  var panelUrl=ADM_PROVIDER_PANEL[provider];
   return '<article class="adm-balance st-'+st+'">'+
     '<div class="adm-balance-top"><div><h3>'+esc(title)+'</h3><p class="adm-sub">'+esc(sub)+'</p></div>'+
     '<span class="adm-seal st-'+st+'">'+esc(b.loading?"● Carregando…":admStatusLabel(st))+'</span></div>'+
     '<p class="adm-amount">'+amountHtml+'</p>'+
     '<p class="adm-days">'+esc(b.loading?"Buscando o saldo…":admDaysText(b.estDays))+'</p>'+
     (infoLines?'<p class="adm-source">'+infoLines+'</p>':'')+
+    (extraHtml||"")+
+    (provider==="escavador"&&ruleNote?'<p class="adm-source">'+esc(ruleNote)+'</p>':'')+
     warn+
+    '<div class="adm-balance-actions">'+
     '<button class="btn '+(st==="ok"?"btn-ghost":"btn-accent")+'" data-adm-recharge="'+provider+'" type="button"'+(b.loading?" disabled":"")+'>Registrar recarga</button>'+
+    (panelUrl?'<a class="btn btn-ghost" href="'+esc(panelUrl)+'" target="_blank" rel="noopener">Acessar sistema ↗</a>':'')+
+    '</div>'+
     '</article>';
 }
 function admPriorityChip(p){
@@ -17046,8 +17148,8 @@ function updateAdmOverview(){
   var lb=document.getElementById("adm-tab-badge-negociacoes");
   if(lb){lb.hidden=!admCounts.leadsNew;lb.textContent=admCounts.leadsNew||""}
   var bal=(state.admin&&state.admin.balances)||{};
-  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{};
-  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0;
+  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{},escBal=bal.escavador||{};
+  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0||["baixo","critico"].indexOf(escBal.status)>=0;
   var ab=document.getElementById("adm-tab-badge-apis");
   if(ab)ab.hidden=!needsRecharge;
   /* cartões de número da Visão geral */
@@ -17089,15 +17191,18 @@ function renderAdmin(data){
   adminCache.data=data;adminCache.at=Date.now();adminCache.skeleton=false;
   document.getElementById("tab-adm").removeAttribute("aria-busy");
   var bal=(data&&data.balances)||{};
-  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{};
+  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{},escBal=bal.escavador||{};
   document.getElementById("adm-balances").innerHTML=
     admBalanceCard("vigilant","Vigilant","Varreduras nos tribunais cobertos",
       (vig.credits===null||vig.credits===undefined?"—":fmtNum(vig.credits))+' <small>créditos</small>',vig)+
     admBalanceCard("getbyte","getByte","Descoberta nacional e situação do veículo",
       (gb.balanceBrl===null||gb.balanceBrl===undefined?"—":esc(fmtMoney(gb.balanceBrl))),gb)+
     admBalanceCard("recupera","Recupera Big Tech","Renajud — restrição judicial do veículo",
-      (rec.balanceBrl===null||rec.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(rec.balanceBrl))),rec);
-  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0;
+      (rec.balanceBrl===null||rec.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(rec.balanceBrl))),rec)+
+    admBalanceCard("escavador","Escavador","Vigilância diária de processos por CNJ",
+      (escBal.balanceBrl===null||escBal.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(escBal.balanceBrl))),escBal,
+      admEscavadorDetails(escBal));
+  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0||["baixo","critico"].indexOf(escBal.status)>=0;
   document.querySelectorAll("[data-adm-badge]").forEach(function(el){el.hidden=!needsRecharge});
   var t=(data&&data.totals)||{},bp=t.byPlan||{};
   document.getElementById("adm-totals").innerHTML=
@@ -17228,16 +17333,17 @@ function scheduleAdminPrefetch(){
 }
 function openRecharge(provider){
   var isVig=provider==="vigilant";
-  var providerName=isVig?"Vigilant":(provider==="recupera"?"Recupera Big Tech":"getByte");
-  var panelName=isVig?"Vigilant":(provider==="recupera"?"Recupera":"getByte");
+  var providerName=isVig?"Vigilant":(provider==="recupera"?"Recupera Big Tech":(provider==="escavador"?"Escavador":"getByte"));
+  var panelName=isVig?"Vigilant":(provider==="recupera"?"Recupera":(provider==="escavador"?"Escavador":"getByte"));
+  var panelArticle=provider==="escavador"?"do":"da";
   var provBalance=state.admin&&state.admin.balances&&state.admin.balances[provider];
   var firstTime=!isVig&&(!provBalance||["ok","baixo","critico"].indexOf(provBalance.status)<0);
   openModal('<h2 id="modal-title">Registrar recarga — '+providerName+'</h2>'+
-    '<p class="sub">'+(firstTime?"Primeira vez aqui: informe o saldo atual que aparece no painel da "+panelName+". Daí em diante o saldo fica certo sozinho.":"Comprou crédito? Registre aqui para o saldo e os dias de cobertura ficarem certos e nunca faltar.")+'</p>'+
+    '<p class="sub">'+(firstTime?"Primeira vez aqui: informe o saldo atual que aparece no painel "+panelArticle+" "+panelName+". Daí em diante o saldo fica certo sozinho.":"Comprou crédito? Registre aqui para o saldo e os dias de cobertura ficarem certos e nunca faltar.")+'</p>'+
     '<form id="form-recharge" novalidate>'+
     '<div class="field"><label class="f" for="rec-credits">Créditos comprados'+(isVig?"":" (se houver)")+'</label><input id="rec-credits" inputmode="numeric" placeholder="Ex.: 200" autocomplete="off"></div>'+
-    '<div class="field"><label class="f" for="rec-amount">'+(firstTime?"Saldo atual no painel da "+panelName+" (R$)":"Valor pago (R$)"+(isVig?" (se quiser anotar)":""))+'</label><input id="rec-amount" inputmode="decimal" placeholder="Ex.: 20,00" autocomplete="off"></div>'+
-    '<p class="hint" id="rec-hint">'+(firstTime?"Informe o saldo atual do painel da "+panelName+" no campo de valor (R$) acima.":"Preencha créditos, valor, ou os dois.")+'</p>'+
+    '<div class="field"><label class="f" for="rec-amount">'+(firstTime?"Saldo atual no painel "+panelArticle+" "+panelName+" (R$)":"Valor pago (R$)"+(isVig?" (se quiser anotar)":""))+'</label><input id="rec-amount" inputmode="decimal" placeholder="Ex.: 20,00" autocomplete="off"></div>'+
+    '<p class="hint" id="rec-hint">'+(firstTime?"Informe o saldo atual do painel "+panelArticle+" "+panelName+" no campo de valor (R$) acima.":"Preencha créditos, valor, ou os dois.")+'</p>'+
     '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Salvar recarga</button></form>');
   document.getElementById("form-recharge").addEventListener("submit",function(e){
     e.preventDefault();
@@ -17265,7 +17371,10 @@ function openRecharge(provider){
       }else{
         var g=data.balances[provider]||(data.balances[provider]={});
         g.balanceBrl=Math.round(((Number(g.balanceBrl)||0)+(amountBrl||0))*100)/100;
-        if(provider==="recupera"){
+        if(provider==="escavador"){
+          g.estDays=Math.max(1,Math.round(g.balanceBrl/(Number(g.recorrenteMesBrl)||12.32)*30));
+          g.status=g.balanceBrl>=15?"ok":(g.balanceBrl>=5?"baixo":"critico");
+        }else if(provider==="recupera"){
           g.estDays=Math.max(1,Math.round(g.balanceBrl/1.5));
           g.status=g.balanceBrl>=15?"ok":(g.balanceBrl>=5?"baixo":"critico");
         }else{
