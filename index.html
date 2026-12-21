@@ -1076,8 +1076,14 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .plate-menu-item[aria-checked="true"] .plate-num{color:var(--brand-ink)}
 .plate-menu-item .plate-menu-check{flex:none;width:20px;text-align:center;font-weight:900;color:var(--brand-ink)}
 .plate-menu-empty{margin:0;padding:12px 13px;color:var(--muted);font-size:14.5px;line-height:1.5}
-.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.filter-row button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:12px 20px;font-weight:900;font-size:15.5px;color:var(--muted);min-height:50px;box-shadow:0 8px 20px -16px rgba(11,42,91,.4)}
+/* chips MOSTRAR sempre em UMA linha: fonte e respiro encolhem com a
+   largura da tela para Tudo + Movimentações + Verificações caberem
+   lado a lado no celular (360–430px), sem cair para a segunda linha.
+   A rolagem lateral só aparece se a fonte do aparelho estiver muito
+   ampliada — no tamanho normal cabe tudo, sem rolar. */
+.filter-row{display:flex;gap:clamp(5px,1.8vw,9px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px -2px 18px}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-row button{flex:none;white-space:nowrap;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:12px clamp(7px,2.4vw,20px);font-weight:900;font-size:clamp(11.5px,3.5vw,15.5px);letter-spacing:-.01em;color:var(--muted);min-height:50px;box-shadow:0 8px 20px -16px rgba(11,42,91,.4)}
 .filter-row button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(11,42,91,.7)}
 /* topo da tela de Alertas: título, explicação curta e as duas
    pílulas informativas, no mesmo desenho do exemplo aprovado */
@@ -1089,7 +1095,10 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .alerts-pill{display:flex;gap:9px;align-items:flex-start;margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;font-size:15.5px;line-height:1.45;color:var(--muted);box-shadow:0 8px 20px -16px rgba(11,42,91,.35)}
 .alerts-pill b{color:var(--ink)}
 #tab-alertas .plate-filter-wrap{margin-bottom:16px}
-#tab-alertas .plate-filter>button,#tab-alertas .plate-menu-toggle{padding:12px 20px;font-size:15.5px;min-height:50px;box-shadow:0 8px 20px -16px rgba(11,42,91,.4)}
+/* FILTRAR PELA PLACA também em uma linha só (Todas + Escolher placa);
+   sem overflow aqui para não cortar o submenu de placas */
+#tab-alertas .plate-filter{flex-wrap:nowrap}
+#tab-alertas .plate-filter>button,#tab-alertas .plate-menu-toggle{flex:0 1 auto;min-width:0;padding:12px 20px;font-size:15.5px;min-height:50px;box-shadow:0 8px 20px -16px rgba(11,42,91,.4)}
 #tab-alertas .plate-filter>button[aria-pressed="true"],#tab-alertas .plate-menu-toggle[aria-pressed="true"]{box-shadow:0 10px 20px -12px rgba(11,42,91,.7)}
 /* cartões de status da vigilância, no topo do filtro Verificações */
 .history-status{display:grid;gap:10px;margin:0 0 16px}
@@ -2302,7 +2311,7 @@ img,svg{max-width:100%}
   .vehicle-chips{align-items:flex-start}
   .renajud-seal{min-height:40px;font-size:13px}
   .card{padding:19px 16px}
-  .filter-row button{min-height:48px;padding:11px 18px;font-size:15px}
+  .filter-row button{min-height:48px;padding:11px clamp(7px,2.4vw,20px);font-size:clamp(11.5px,3.5vw,15.5px)}
   .timeline li{padding-left:34px}
   .timeline b{font-size:16.5px}
   .timeline span.desc{font-size:15.5px}
@@ -5984,7 +5993,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2005";
+const APP_VERSION = "2026-12-21-2015";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
