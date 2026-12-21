@@ -1003,7 +1003,11 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .timeline li.good .pt{border-color:var(--ok);background:#c9f2dc}
 .timeline .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--muted)}
 .timeline b{display:block;font-size:16px;margin:2px 0 3px}
-.timeline span.desc{color:var(--muted);font-size:15px;line-height:1.55;display:block}
+.timeline span.desc{color:var(--muted);font-size:15px;line-height:1.6;display:block;white-space:pre-line}
+/* corpo do alerta estruturado por seções (veículo, 🔎 fato, 📍 lugar,
+   etapa), uma por linha: cada seção é um bloco com respiro entre elas */
+.desc-line{display:block}
+.desc-line+.desc-line{margin-top:8px}
 .timeline .veh{margin-top:7px}
 .timeline .veh-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .timeline .veh-row .veh{margin-top:0}
@@ -1246,6 +1250,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .urgency-explain{margin:7px 0 0;font-size:15px;line-height:1.65;color:var(--ink2)}
 .urgency-explain b{color:var(--ink)}
 .urgency-milestones{margin:11px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.urgency-milestones .desc-inline{white-space:pre-line;line-height:1.6}
 .urgency-source{margin:11px 0 0;font-size:12.5px;line-height:1.45;color:var(--faint);font-weight:600}
 .history-box{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
 .history-box h4{margin:0 0 14px;font-size:17px}
@@ -2983,14 +2988,16 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   .proc-p-timeline li.good .pt{border-color:#12b76a;background:#d3f8df}
   .proc-p-timeline .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700;color:#5b6b82}
   .proc-p-timeline b{display:block;font-size:15.5px;margin:2px 0 3px;color:#101828;line-height:1.35}
-  .proc-p-timeline .desc{display:block;font-size:14px;line-height:1.55;color:#344054}
+  .proc-p-timeline .desc{display:block;font-size:14px;line-height:1.6;color:#344054;white-space:pre-line}
+  .desc-line{display:block}
+  .desc-line+.desc-line{margin-top:7px}
   .proc-p-moves{margin-top:12px;border:1.5px solid #e2e8f2;border-radius:13px;overflow:hidden}
   .proc-p-move{display:flex;gap:16px;padding:10px 14px;border-bottom:1px solid #e8eef6;break-inside:avoid}
   .proc-p-move:last-child{border-bottom:0}
   .proc-p-move:nth-child(even){background:#f7faff}
   .proc-p-move .when{flex:none;width:86px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700;color:#5b6b82;padding-top:2px}
   .proc-p-move b{display:block;font-size:14.5px;line-height:1.4;color:#101828}
-  .proc-p-move .desc{display:block;margin-top:2px;font-size:13.5px;line-height:1.55;color:#344054}
+  .proc-p-move .desc{display:block;margin-top:2px;font-size:13.5px;line-height:1.6;color:#344054;white-space:pre-line}
   .proc-p-empty{margin:12px 0 2px;font-size:14.5px;line-height:1.6;color:#344054;font-weight:600}
 }
 /* ===== Contratos: assinatura eletrônica (planos pagos) ===== */
@@ -5905,7 +5912,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1749";
+const APP_VERSION = "2026-12-21-1800";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6100,6 +6107,17 @@ function unlimitedWallet(){
 var toastEl=document.getElementById("toast"),toastT=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},3800)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* Corpo do alerta vem estruturado por seções separadas por quebra de
+   linha (veículo, 🔎 fato, 📍 lugar, etapa com emoji): cada seção vira
+   um bloco próprio com respiro entre elas (.desc-line), uma informação
+   por linha, em vez de tudo agrupado num bloco só. */
+function alertBodyHTML(text){
+  return String(text||"").split(/\r?\n/)
+    .map(function(line){return line.trim()})
+    .filter(Boolean)
+    .map(function(line){return '<span class="desc-line">'+esc(line)+"</span>"})
+    .join("");
+}
 
 /* ---------- navegação entre telas (roteamento por hash) ----------
    Cada tela tem um endereço estável (#/inicio, #/entrar, #/painel,
@@ -10129,7 +10147,7 @@ function urgencyBlockHTML(v){
   var level=(v&&typeof v.level==="number")?v.level:-1;
   var milestones=(!v.closed&&!paidOffOf(v)&&level>=1)?recentMilestonesOf(v,2):[];
   var milesHTML=milestones.length?'<ul class="urgency-milestones">'+milestones.map(function(m){
-    return "<li>📅 "+(m.date?"<b>"+esc(m.date)+"</b> — ":"")+esc(m.label)+(m.desc?": "+esc(m.desc):"")+"</li>";
+    return "<li>📅 "+(m.date?"<b>"+esc(m.date)+"</b> — ":"")+esc(m.label)+(m.desc?': <span class="desc-inline">'+esc(m.desc)+"</span>":"")+"</li>";
   }).join("")+"</ul>":"";
   var badges=(u.key==="ok")?financingBadgesHTML(v):"";
   return '<div class="urgency-box '+u.key+'">'+urgencyTagHTML(v)+
@@ -10367,7 +10385,7 @@ function processHistoryHTML(v,withPdf){
       var t=String(m.tone||"").toLowerCase();
       var tone=(t==="good"||t==="ok"||t==="positivo")?"good":(t==="hot"||t==="bad"||t==="urgent"||t==="urgente")?"hot":"";
       return '<li class="'+tone+'"><span class="pt"></span>'+(m.date?'<span class="when">'+esc(m.date)+"</span>":"")+"<b>"+esc(m.label)+"</b>"+
-        (m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+"</li>";
+        (m.desc?'<span class="desc">'+alertBodyHTML(m.desc)+"</span>":"")+"</li>";
     }).join("")+"</ol>";
   });
   return html+(withPdf?processPdfButtonHTML(v):"")+"</div>";
@@ -10469,14 +10487,39 @@ function procTimelineHTML(items){
     var t=String(m.tone||"").toLowerCase();
     var tone=(t==="good"||t==="ok"||t==="positivo")?"good":(t==="hot"||t==="bad"||t==="urgent"||t==="urgente")?"hot":"";
     return '<li class="'+tone+'"><span class="pt"></span>'+(m.date?'<span class="when">'+esc(m.date)+"</span>":"")+
-      "<b>"+esc(m.label)+"</b>"+(m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+"</li>";
+      "<b>"+esc(m.label)+"</b>"+(m.desc?'<span class="desc">'+alertBodyHTML(m.desc)+"</span>":"")+"</li>";
   }).join("")+"</ol>";
 }
 function procMovesHTML(items){
   return '<div class="proc-p-moves">'+items.map(function(m){
     return '<div class="proc-p-move"><span class="when">'+esc(m.date||"—")+'</span><span><b>'+esc(m.label)+"</b>"+
-      (m.desc?'<span class="desc">'+esc(m.desc)+"</span>":"")+"</span></div>";
+      (m.desc?'<span class="desc">'+alertBodyHTML(m.desc)+"</span>":"")+"</span></div>";
   }).join("")+"</div>";
+}
+/* Emoji da etapa no PDF do processo completo: prefixa o rótulo da
+   etapa onde ele aparece como texto puro, sem tag de cor ao lado
+   (🟡 processo aberto · 🔴 mandado expedido · 🚨 oficial procurando/
+   veículo localizado · 🟢 encerrado/sem processo). Rótulo que já vem
+   com emoji de cor não ganha outro. */
+function procStageEmoji(p,label){
+  if(p&&(p.closed||paidOffOf(p)))return "🟢";
+  var level=(p&&typeof p.level==="number")?p.level:-1;
+  if(level===1)return "🟡";
+  if(level===2)return "🔴";
+  if(level>=3)return "🚨";
+  if(level===0)return "🟢";
+  var t=procNormText(label);
+  if(/oficial procurando|veiculo (localizado|encontrado)/.test(t))return "🚨";
+  if(/mandado/.test(t))return "🔴";
+  if(/processo aberto/.test(t))return "🟡";
+  if(/encerrad|finalizad|sem processo|quitado|extint|limpo/.test(t))return "🟢";
+  return "";
+}
+function procStageLabel(p,label){
+  var text=String(label||"").trim();
+  if(!text||/^(🟢|🟡|🔴|🚨|⚪)/.test(text))return text;
+  var emoji=procStageEmoji(p,text);
+  return emoji?emoji+" "+text:text;
 }
 function procPrintHTML(v){
   var u=urgencyOf(v),seal=procSealOf(u.key),ren=procRenajudInfo(v);
@@ -10529,7 +10572,7 @@ function procPrintHTML(v){
       ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")],
       ["Banco autor",p.banco_autor||""],
       ["Valor da causa",(p.valor_causa===null||p.valor_causa===undefined)?"":fmtMoney(p.valor_causa)],
-      ["Situação deste processo",p.closed||paidOffOf(p)?levelChipText(p):(p.stage_label||"")]
+      ["Situação deste processo",procStageLabel(p,p.closed||paidOffOf(p)?levelChipText(p):(p.stage_label||""))]
     ]);
     var titleSuffix=g.vehicleFallback?"":(groups.length>1?" "+(g.i+1):"");
     if(idRows&&!g.vehicleFallback)html+=procSection("⚖️","Processo"+titleSuffix,seal,levelChipText(p),idRows);
@@ -10839,7 +10882,7 @@ function updateItemHTML(u){
   var chips=u.plate?'<span class="chip chip-plate veh">'+(updVeh?vehicleTypeEmojiHTML(updVeh):"")+'Placa <span class="plate-num">'+esc(u.plate)+"</span></span>":"";
   return '<li class="'+tone+'" data-kind="'+esc(u.kind||"mov")+'" data-plate="'+esc(u.plate||"")+'"><span class="pt"></span>'+
     '<span class="when">'+esc(u.date||"")+"</span><b>"+esc(u.title||"Atualização")+"</b>"+
-    (u.desc?'<span class="desc">'+esc(u.desc)+"</span>":"")+
+    (u.desc?'<span class="desc">'+alertBodyHTML(u.desc)+"</span>":"")+
     (chips?'<span class="veh-row">'+chips+"</span>":"")+"</li>";
 }
 function vehicleMiniCard(v){
@@ -10911,7 +10954,7 @@ function renderAdminMessage(){
     '<button class="admin-msg-x" data-dismiss-admin-msg="'+esc(u.id==null?"":u.id)+'" type="button" aria-label="Tirar esta mensagem da tela" title="Tirar da tela">✕</button>'+
     '<span class="admin-msg-seal">💬 Mensagem da equipe Alerta Total</span>'+
     "<h2>"+esc(u.title||"Você tem uma mensagem nova")+"</h2>"+
-    (u.desc?"<p>"+esc(u.desc).replace(/\n/g,"<br>")+"</p>":"")+
+    (u.desc?"<p>"+alertBodyHTML(u.desc)+"</p>":"")+
     (meta.length?'<div class="admin-msg-meta">'+meta.join("")+"</div>":"")+
     "</div>";
 }
@@ -14293,7 +14336,7 @@ function timelineHTML(p,plate,limit){
     var item=procItemOf(m,cleanMilestoneText(m.title||m.label||"Movimentação do processo"),
       cleanMilestoneText(m.desc||m.description||m.descricao||""));
     return '<li class="'+tone+'"><span class="pt"></span><span class="when">'+esc(item.date)+"</span><b>"+esc(item.label)+"</b>"+
-      (item.desc?'<span class="desc">'+esc(item.desc)+"</span>":"")+
+      (item.desc?'<span class="desc">'+alertBodyHTML(item.desc)+"</span>":"")+
       (plate?'<span class="veh-row"><span class="chip chip-plate veh">Placa <span class="plate-num">'+esc(plate)+"</span></span></span>":"")+"</li>";
   }).join("")+"</ol>";
   if(items.length>shown.length){
