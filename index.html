@@ -3173,6 +3173,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </span>
             <span class="p-chip">⚠ Trabalhe, alugue, rode sem medo do guincho.</span>
             <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-go">Vigiar meu carro</span>
           </button>
           <button class="plan-row main" data-plan="plus" type="button">
@@ -3183,6 +3184,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </span>
             <span class="p-chip">⚠ A mensalidade não é nada perto de perder o carro e continuar devendo ao banco.</span>
             <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-go">Vigiar meus carros</span>
           </button>
           <button class="plan-row" data-plan="frota" type="button">
@@ -3192,7 +3194,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </span>
             <span class="p-chip">⚠ A mensalidade não é nem 0,1% do valor que você perde se levarem seus carros</span>
             <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
-            <span class="p-chip p-chip-extra">+ carro extra por R$ 24,90/mês além dos 10 inclusos</span>
+            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-go">Proteger a frota</span>
           </button>
           <button class="plan-row" data-plan="operacao" type="button">
@@ -3202,7 +3204,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </span>
             <span class="p-chip">✓ Vigilância diária · consulta de placa sem limite mensal · assinatura de contratos ilimitada · Radar incluso</span>
             <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
-            <span class="p-chip p-chip-extra">+ carro extra por R$ 24,90/mês além dos 50 inclusos</span>
+            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-go">Proteger a operação</span>
           </button>
         </div>
@@ -3595,7 +3597,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <button class="link-btn" id="btn-forgot" type="button">Esqueci minha senha</button>
             </div>
             <p class="hint" id="login-hint" role="alert"></p>
-            <button class="btn btn-accent btn-block" type="submit" style="padding:17px;font-size:17px">Entrar no sistema</button>
+            <div style="display:flex;gap:11px;flex-wrap:wrap">
+              <button class="btn btn-accent" type="submit" style="flex:1.15 1 132px;padding:16px 10px;font-size:16.5px;line-height:1.25">Entrar no sistema</button>
+              <button class="btn btn-brand" id="btn-demo-extra" type="button" hidden style="flex:1 1 132px;padding:16px 10px;font-size:15px;line-height:1.25">Ver exemplo do carro extra</button>
+            </div>
             <div class="divider">OU</div>
             <button class="google-btn" id="btn-google" type="button">
               <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
@@ -3788,6 +3793,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <h3 id="slot-title">Você tem 4 vagas livres no plano Plus</h3>
           <p id="slot-text">Comprou outro carro financiado? Adicione à carteira e ele entra na vigilância automática sem custo extra.</p>
           <button class="btn btn-brand" id="btn-slot-add" type="button">Adicionar carro comprado</button>
+          <button class="btn btn-ghost" id="btn-slot-plans" type="button" hidden style="margin-top:11px">Ver planos maiores</button>
         </div>
         <div class="consulta-transition">
           <p>Acabaram suas vagas? Ou você não quer usar uma vaga só pra conferir um carro? Então olha a oferta abaixo 👇</p>
@@ -4101,6 +4107,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="kv"><div class="k">Valor mensal total</div><div class="v" id="extra-cars-total">—</div></div>
           </div>
           <div id="extra-pix-wrap" hidden>
+            <p id="extra-pix-demo-badge" hidden style="text-align:center;margin:18px 0 0"><span class="chip chip-blue" style="font-size:13px;padding:8px 14px">🧪 Demonstração — nenhum pagamento real</span></p>
             <p id="extra-pix-amount" style="text-align:center;font-weight:900;font-size:18px;color:var(--brand);margin:18px 0 2px"></p>
             <p class="hint" id="extra-pix-text" style="text-align:center;margin:6px 0 0"></p>
             <div class="qr" style="margin-top:12px"><img id="qr-img-extra" alt="QR code Pix do carro extra" hidden><div class="qr-wait" id="qr-wait-extra">Gerando seu código Pix…</div></div>
@@ -4110,6 +4117,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
               <button id="btn-copy-extra" type="button">Copiar</button>
             </div>
             <div class="waiting" id="extra-pix-waiting" hidden style="margin-top:14px"><span class="spinner"></span> Aguardando o pagamento…</div>
+            <button class="btn btn-accent btn-block" id="btn-demo-extra-paid" type="button" hidden style="margin-top:14px;padding:15px">Simular pagamento confirmado (demonstração)</button>
           </div>
           <p class="hint" id="extra-cars-hint" role="status" aria-live="polite" hidden style="margin-top:14px"></p>
           <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:18px">
@@ -4512,7 +4520,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="clauses contract-scroll" tabindex="0" role="region" aria-label="Resumo do contrato — role para ler o texto inteiro">
               <div class="clause"><span><b>Serviço.</b> Monitoramento recorrente e automático dos sinais de localização do veículo (mandado expedido, bloqueio Renajud no Detran, carta precatória, certidões do oficial de justiça e apreensão) em processos de busca e apreensão, varrendo os tribunais estaduais e federais de todo o Brasil (cobertura nacional, de norte a sul) pelo CPF do titular do financiamento de cada carro da sua carteira, com tag de cor por veículo dizendo o fato da busca e apreensão — montada a partir das movimentações publicadas pelo tribunal — enquanto aguarda a quitação.</span></div>
               <div class="clause"><span><b>Alertas.</b> As verificações acontecem em varreduras frequentes. Quando uma delas detectar um sinal de localização novo nas movimentações publicadas, você é avisado no WhatsApp cadastrado (e por e-mail) com a orientação de agir, as tags de cor do carro são atualizadas e a novidade fica registrada no histórico. Se as movimentações indicarem bloqueio Renajud (ofício ao Detran / inserção de restrição judicial), o campo do Renajud ganha a tag vermelha de bloqueio ativo em destaque, com a explicação e as datas em linguagem simples. A busca é feita somente pelo CPF do titular do financiamento; o nome cadastrado serve apenas para organizar a sua carteira.</span></div>
-              <div class="clause"><span><b>Quantidade de veículos.</b> O plano <b id="clause-plan">Plus</b> cobre até <b id="clause-slots">5 veículos</b> da sua carteira monitorados ao mesmo tempo. Carros acima do limite só entram com a troca para um plano maior — ou, nos planos <b>Frota</b> e <b>Operação</b>, como <b>carro extra, por R$ 24,90/mês por carro</b> além dos inclusos, adicionado em Meu plano e somado à mensalidade. Carros quitados e transferidos podem sair da carteira.</span></div>
+              <div class="clause"><span><b>Quantidade de veículos.</b> O plano <b id="clause-plan">Plus</b> cobre até <b id="clause-slots">5 veículos</b> da sua carteira monitorados ao mesmo tempo. Carros acima do limite só entram com a troca para um plano maior — ou, em qualquer plano pago, como <b>carro extra, por R$ 24,90/mês por carro</b> além dos inclusos, adicionado em Meu plano e somado à mensalidade. Carros quitados e transferidos podem sair da carteira.</span></div>
               <div class="clause"><span><b>Valor e cobrança.</b> <b id="clause-price">R$ 159,99 por mês</b>, cobrados todo mês, sempre no mesmo dia, no <b>Pix Automático</b> — após a sua autorização no app do seu banco — ou no <b>cartão de crédito recorrente</b> cadastrado. Se um pagamento falhar, avisamos você para trocar a forma de pagamento e manter a vigilância.</span></div>
               <div class="clause"><span><b>Sem fidelidade.</b> Você pode cancelar ou reduzir o plano quando quiser, direto na sua conta, sem multa — conforme for quitando e regularizando os carros. O monitoramento continua até o fim do período já pago.</span></div>
               <div class="clause"><span><b>Ponte para a quitação.</b> Ao detectar um processo, você pode acionar o atendimento pelo sistema para avaliar a negociação e a quitação com o banco. A negociação depende de análise e acordo com a instituição financeira, sem garantia de resultado.</span></div>
@@ -5637,7 +5645,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <li><b>Plus:</b> R$ 159,99/mês, até 5 veículos monitorados.</li>
         <li><b>Frota:</b> R$ 249,99/mês, até 10 veículos monitorados.</li>
         <li><b>Operação:</b> R$ 794,23/mês, até 50 veículos monitorados.</li>
-        <li><b>Carro extra (Frota e Operação):</b> R$ 24,90/mês por carro além dos inclusos no plano, adicionado em Meu plano; o valor entra na mensalidade da assinatura e pode ser cancelado quando quiser.</li>
+        <li><b>Carro extra (todos os planos pagos):</b> R$ 24,90/mês por carro além dos inclusos no plano, adicionado em Meu plano; o valor entra na mensalidade da assinatura e pode ser cancelado quando quiser.</li>
       </ul>
       <p>Os planos são mensais, sem fidelidade, com aceite do contrato dentro do sistema. A mensalidade é cobrada no <b>Pix Automático</b> (após a sua autorização no app do seu banco) ou no <b>cartão de crédito recorrente</b> cadastrado; a consulta avulsa é paga uma única vez no Pix. Se um pagamento falhar, avisamos você para trocar a forma de pagamento. Você pode trocar de plano ou cancelar quando quiser — ao cancelar, as próximas cobranças param e o monitoramento continua até o fim do período já pago.</p>
       <h2>4. Suas responsabilidades</h2>
@@ -5933,7 +5941,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1856";
+const APP_VERSION = "2026-12-21-1905";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6029,10 +6037,10 @@ var PLANS={
   frota:{id:"frota",name:"Frota",price:"249,99",perVehicle:"25,00",slots:10,forText:"Para assessorias e investidores com carteira de até 10 carros comprados.",featured:false},
   operacao:{id:"operacao",name:"Operação",price:"794,23",perVehicle:"15,88",slots:50,forText:"Para operações e assessorias com carteira de até 50 carros comprados.",featured:false}
 };
-/* Carro extra além dos inclusos: só Frota e Operação, R$ 24,90/mês
+/* Carro extra além dos inclusos: todos os planos pagos, R$ 24,90/mês
    por carro, adicionado em Meu plano (Edge Function vehicle-extra). */
 var EXTRA_CAR_PRICE="24,90";
-function planAllowsExtra(p){return !!p&&(p.id==="frota"||p.id==="operacao")}
+function planAllowsExtra(p){return !!p&&!!PLANS[p.id]}
 var state={
   logged:false,
   user:null,
@@ -6405,7 +6413,7 @@ function renderConfigView(){
   if(cur==="plano"&&lastConfigView!=="plano"){
     var sel=document.getElementById("coupon-plan");
     if(sel)sel.value="essencial";
-    /* abriu Meu plano: busca o estado dos carros extras (Frota/Operação) */
+    /* abriu Meu plano: busca o estado dos carros extras (planos pagos) */
     loadExtraStatus(true);
   }
   lastConfigView=cur;
@@ -6650,7 +6658,7 @@ var SUPPORT_INTENTS=[
     var atual=state.plan?("Seu plano atual é o <b>"+esc(state.plan.name)+"</b>, com até <b>"+vagasAtual+(vagasAtual===1?" carro":" carros")+"</b> na carteira.<br><br>")
       :(!BACKEND_READY?"Na demonstração, seu plano é o <b>Plus</b>, com até <b>5 carros</b> na carteira.<br><br>":"");
     return{
-    html:atual+"Os planos são por tamanho de carteira 📋<br><br>• <b>Essencial</b> — 1 carro · R$ 69,86/mês<br>• <b>Plus</b> — até 5 carros · R$ 159,99/mês<br>• <b>Frota</b> — até 10 carros · R$ 249,99/mês<br>• <b>Operação</b> — até 50 carros · R$ 794,23/mês<br><br>Acabaram suas vagas? Em <b>Meu plano</b> você troca para um plano maior. No <b>Frota</b> e no <b>Operação</b>, dá para adicionar <b>carro extra por R$ 24,90/mês</b> em Meu plano, sem trocar de plano.",
+    html:atual+"Os planos são por tamanho de carteira 📋<br><br>• <b>Essencial</b> — 1 carro · R$ 69,86/mês<br>• <b>Plus</b> — até 5 carros · R$ 159,99/mês<br>• <b>Frota</b> — até 10 carros · R$ 249,99/mês<br>• <b>Operação</b> — até 50 carros · R$ 794,23/mês<br><br>Acabaram suas vagas? Em <b>Meu plano</b> você troca para um plano maior. Em qualquer plano pago, dá para adicionar <b>carro extra por R$ 24,90/mês</b> em Meu plano, sem trocar de plano.",
     actions:[{label:"Ver meu plano",go:"plano"},{label:"Ver minha carteira",go:"garagem"}]}}},
   {id:"adicionar_carro",
    keys:["adicionar carro","adicionar outro","cadastrar carro","cadastrar outro","colocar outro carro","colocar um carro","como cadastro","como adiciono","incluir carro","novo carro","mais um carro","por outro carro"],
@@ -7330,7 +7338,7 @@ function showTab(tab,opts){
     opts={replace:true,instant:opts.instant};
   }
   if(tab==="adicionar"&&BACKEND_READY&&profileLoaded&&addVehicleBlock()){
-    /* vagas cheias no Frota/Operação: oferece o carro extra */
+    /* vagas cheias num plano pago: oferece o carro extra */
     if(!openExtraOffer({replace:true,instant:opts.instant})){
       toast(addVehicleBlock());
       openPlano({replace:true,instant:opts.instant});
@@ -8664,7 +8672,7 @@ function planCard(p,inApp){
   var extraLis="";
   if(planAllowsExtra(p)){
     if(p.id==="operacao")extraLis+="<li>"+checkSvg()+"<span><b>Consulta de placa sem limite mensal</b>, <b>assinatura de contratos ilimitada</b> e <b>Radar</b> inclusos</span></li>";
-    extraLis+="<li>"+checkSvg()+"<span><b>+ carro extra por R$ "+EXTRA_CAR_PRICE+"/mês</b> além dos "+p.slots+" inclusos — adicione em Meu plano quando precisar</span></li>";
+    extraLis+="<li>"+checkSvg()+"<span>➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ "+EXTRA_CAR_PRICE+"/mês cada</span></li>";
   }
   return '<article class="plan'+(p.featured?" featured":"")+'">'+
     (p.featured?'<span class="flag">MAIS ESCOLHIDO</span>':"")+
@@ -9487,6 +9495,8 @@ function updatePlanLockUI(){
 function refreshPlanUI(){
   updatePlanLockUI();
   renderExtraSection();
+  /* segunda saída da carteira cheia: só Essencial/Plus mostram */
+  document.getElementById("btn-slot-plans").hidden=true;
   var p=state.plan,used=state.vehicles.length;
   var admin=unlimitedWallet(); /* carteira ilimitada: sem contagem de vagas */
   var moderator=profileIsModerator(state.profile);
@@ -9607,8 +9617,12 @@ function refreshPlanUI(){
     document.getElementById("slot-title").textContent="Carteira cheia no plano "+p.name;
     document.getElementById("slot-text").textContent=p.id==="frota"
       ?"Suas vagas acabaram. Adicione um carro extra por R$ "+EXTRA_CAR_PRICE+"/mês, sem trocar de plano — ou suba para o Operação e vigie até 50 carros."
-      :"Suas vagas acabaram. Adicione um carro extra por R$ "+EXTRA_CAR_PRICE+"/mês e continue vigiando sem trocar de plano.";
+      :(p.id==="operacao"
+        ?"Suas vagas acabaram. Adicione um carro extra por R$ "+EXTRA_CAR_PRICE+"/mês e continue vigiando sem trocar de plano."
+        :"Suas vagas acabaram. Adicione um carro extra por R$ "+EXTRA_CAR_PRICE+"/mês, sem trocar de plano — ou troque para um plano maior.");
     document.getElementById("btn-slot-add").textContent="Adicionar carro extra — R$ "+EXTRA_CAR_PRICE+"/mês";
+    /* Essencial/Plus: as duas saídas lado a lado na carteira cheia */
+    document.getElementById("btn-slot-plans").hidden=!(p.id==="essencial"||p.id==="plus");
   }else{
     document.getElementById("slot-title").textContent="Carteira cheia no plano "+p.name;
     document.getElementById("slot-text").textContent="Para vigiar mais carros comprados, troque para um plano maior. A mudança vale após assinar e pagar.";
@@ -9616,7 +9630,7 @@ function refreshPlanUI(){
   }
 }
 
-/* ---------- carros extras (Frota e Operação) ----------
+/* ---------- carros extras (todos os planos pagos) ----------
    Back: Edge Function vehicle-extra {acao:"status"|"adicionar"|"cancelar"}.
    "adicionar" devolve o Pix de R$ 24,90 do primeiro mês; pago, a vaga
    soma sozinha e a mensalidade passa a incluir o extra. "cancelar"
@@ -9658,8 +9672,44 @@ function renderExtraSection(){
   cancelBtn.disabled=extraCars.busy||extraCars.paying;
   document.getElementById("btn-add-extra").disabled=extraCars.busy||extraCars.loading||extraCars.paying;
 }
+/* Demonstração (sem back): estado fictício dos extras, sem chamar
+   vehicle-extra nem gerar cobrança — só para ver/testar o fluxo. */
+function demoExtraStatus(){
+  var plan=extraPlanNow();
+  if(!plan)return null;
+  var count=Math.max(0,Number(state.demoExtraCount)||0);
+  var base=parseFloat(String(plan.price).replace(/\./g,"").replace(",","."))||0;
+  return {extra_cars:count,slots:effectiveSlots()||(plan.slots+count),
+    monthly_total:Math.round((base+24.9*count)*100)/100,demo:true};
+}
+/* QR fictício da demonstração: desenho gerado aqui, não é um código
+   Pix de verdade e não pode ser pago. */
+function demoQrDataUri(){
+  var n=25,cell=8,rects="",seed=987654321;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+    if(rnd()>0.52)rects+='<rect x="'+(x*cell)+'" y="'+(y*cell)+'" width="'+cell+'" height="'+cell+'"/>';
+  }
+  function finder(fx,fy){
+    return '<rect x="'+fx+'" y="'+fy+'" width="56" height="56" fill="#fff"/>'+
+      '<rect x="'+fx+'" y="'+fy+'" width="56" height="56"/>'+
+      '<rect x="'+(fx+8)+'" y="'+(fy+8)+'" width="40" height="40" fill="#fff"/>'+
+      '<rect x="'+(fx+16)+'" y="'+(fy+16)+'" width="24" height="24"/>';
+  }
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">'+
+    '<rect width="200" height="200" fill="#fff"/><g fill="#111">'+rects+
+    finder(0,0)+finder(144,0)+finder(0,144)+'</g></svg>';
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(svg);
+}
 function loadExtraStatus(force){
   if(!extraPlanNow()){renderExtraSection();return Promise.resolve(null)}
+  if(!BACKEND_READY){
+    extraCars.loading=false;
+    extraCars.status=demoExtraStatus();
+    extraHint("");
+    renderExtraSection();
+    return Promise.resolve(extraCars.status);
+  }
   if(extraCars.loading)return Promise.resolve(extraCars.status);
   if(extraCars.status&&!force){renderExtraSection();return Promise.resolve(extraCars.status)}
   extraCars.loading=true;renderExtraSection();
@@ -9694,6 +9744,10 @@ function showExtraPix(data,mode){
   extraCars.paymentId=data.payment_id||null;
   extraCars.expiresAt=data.expires_at?new Date(data.expires_at).getTime():Date.now()+30*60*1000;
   document.getElementById("extra-pix-wrap").hidden=false;
+  var demoBadge=document.getElementById("extra-pix-demo-badge");
+  if(demoBadge)demoBadge.hidden=!data.demo;
+  var demoPaidBtn=document.getElementById("btn-demo-extra-paid");
+  if(demoPaidBtn)demoPaidBtn.hidden=!data.demo;
   document.getElementById("extra-pix-amount").textContent=mode==="consent"
     ?"Confirme a mudança no Pix Automático"
     :"Valor deste Pix: "+fmtMoney(data.amount!=null?data.amount:24.9);
@@ -9704,7 +9758,9 @@ function showExtraPix(data,mode){
   setQrImage("qr-img-extra","qr-wait-extra",data.qr_code_base64);
   var wait=document.getElementById("extra-pix-waiting");
   wait.hidden=false;
-  wait.innerHTML='<span class="spinner"></span> '+(mode==="consent"
+  wait.innerHTML=data.demo
+    ?"🧪 Demonstração: este QR e este código são fictícios, nenhum pagamento real é gerado. Toque em “Simular pagamento confirmado” para ver a vaga liberando."
+    :'<span class="spinner"></span> '+(mode==="consent"
     ?"Aguardando a confirmação no app do seu banco…"
     :"Aguardando o pagamento — a vaga libera sozinha assim que confirmar…");
   renderExtraSection();
@@ -9789,6 +9845,18 @@ function startAddExtra(){
     return;
   }
   if(!extraPlanNow()){openPlano();return}
+  if(!BACKEND_READY){
+    /* demonstração: Pix do 1º mês simulado, sem vehicle-extra */
+    var demoPlan=extraPlanNow();
+    var demoBase=parseFloat(String(demoPlan.price).replace(/\./g,"").replace(",","."))||0;
+    var demoCount=Math.max(0,Number(state.demoExtraCount)||0);
+    showExtraPix({demo:true,amount:24.9,
+      new_monthly_total:Math.round((demoBase+24.9*(demoCount+1))*100)/100,
+      qr_code:"PIX-DEMONSTRACAO-CARRO-EXTRA-24-90-NAO-PAGUE",
+      qr_code_base64:demoQrDataUri(),
+      expires_at:new Date(Date.now()+30*60*1000).toISOString()},"add");
+    return;
+  }
   extraCars.busy=true;extraHint("");renderExtraSection();
   var btn=document.getElementById("btn-add-extra");
   btn.textContent="Gerando o Pix do carro extra…";
@@ -9821,6 +9889,17 @@ function openCancelExtra(){
     '<button class="btn btn-ghost btn-block" id="modal-cancel-extra-confirm" type="button" style="padding:15px;color:var(--bad)">Confirmar cancelamento do extra</button></div>');
   document.getElementById("modal-keep-extra").addEventListener("click",closeModal);
   document.getElementById("modal-cancel-extra-confirm").addEventListener("click",function(){
+    if(!BACKEND_READY){
+      /* demonstração: cancela só nesta tela, sem chamar o back */
+      closeModal();
+      state.demoExtraCount=Math.max(0,(Number(state.demoExtraCount)||0)-1);
+      if(state.subscription&&state.plan)state.subscription.slots_total=state.plan.slots+state.demoExtraCount;
+      try{sessionStorage.setItem("alerta_demo_extra_count",String(state.demoExtraCount))}catch(e){}
+      extraCars.status=demoExtraStatus();
+      renderVehicles();renderExtraSection();
+      toast("Carro extra cancelado (demonstração). Sua mensalidade já caiu R$ "+EXTRA_CAR_PRICE+".");
+      return;
+    }
     var btn=this;btn.disabled=true;btn.textContent="Cancelando…";
     var before=Number(st.extra_cars);
     invokeFn("vehicle-extra",{acao:"cancelar"}).then(function(data){
@@ -9865,8 +9944,15 @@ function openExtraOffer(opts){
   openModal('<h2 id="modal-title">Sua carteira está cheia no plano '+esc(plan.name)+'</h2>'+
     '<p class="sub">Você já usa todas as <b>'+effectiveSlots()+' vagas</b>. Adicione um <b>carro extra por R$ '+EXTRA_CAR_PRICE+'/mês</b> e continue vigiando sem trocar de plano — a vaga libera assim que o Pix confirmar e o valor entra na sua mensalidade.</p>'+
     '<div style="display:grid;gap:11px"><button class="btn btn-accent btn-block" id="modal-add-extra" type="button" style="padding:15px">Adicionar carro extra — R$ '+EXTRA_CAR_PRICE+'/mês</button>'+
+    '<button class="btn btn-ghost btn-block" id="modal-extra-plans" type="button" style="padding:15px">Ver planos maiores</button>'+
     '<button class="btn btn-ghost btn-block" id="modal-extra-later" type="button" style="padding:15px">Agora não</button></div>');
   document.getElementById("modal-extra-later").addEventListener("click",closeModal);
+  document.getElementById("modal-extra-plans").addEventListener("click",function(){
+    closeModal();
+    openPlano();
+    var plans=document.getElementById("app-plans");
+    if(plans)plans.scrollIntoView({behavior:"smooth",block:"start"});
+  });
   document.getElementById("modal-add-extra").addEventListener("click",function(){
     closeModal();
     openPlano();
@@ -9879,9 +9965,23 @@ function openExtraOffer(opts){
 }
 document.getElementById("btn-add-extra").addEventListener("click",startAddExtra);
 document.getElementById("btn-cancel-extra").addEventListener("click",openCancelExtra);
+/* Demonstração: simula a confirmação do Pix do 1º mês e libera a
+   vaga extra só nesta tela — nenhum pagamento real acontece. */
+document.getElementById("btn-demo-extra-paid").addEventListener("click",function(){
+  if(BACKEND_READY)return;
+  stopExtraPix();
+  state.demoExtraCount=Math.max(0,Number(state.demoExtraCount)||0)+1;
+  if(state.subscription&&state.plan)state.subscription.slots_total=state.plan.slots+state.demoExtraCount;
+  try{sessionStorage.setItem("alerta_demo_extra_count",String(state.demoExtraCount))}catch(e){}
+  document.getElementById("extra-pix-wrap").hidden=true;
+  extraCars.status=demoExtraStatus();
+  renderVehicles();renderExtraSection();
+  toast("Pagamento simulado: carro extra liberado! Agora você tem "+effectiveSlots()+" vagas (demonstração).");
+});
 document.getElementById("btn-copy-extra").addEventListener("click",function(){
   var code=document.getElementById("extra-pix-code");
   if(!code.value){toast("O código Pix ainda está sendo gerado.");return}
+  if(code.value.indexOf("PIX-DEMONSTRACAO")===0){toast("Este código é só da demonstração — nenhum pagamento real.");return}
   function done(){toast("Código Pix copiado. Cole no aplicativo do seu banco.")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(code.value).then(done,function(){code.select();document.execCommand("copy");done()});
@@ -11883,7 +11983,7 @@ document.addEventListener("click",function(e){
    cancelar ou concluir volta para a Carteira. */
 function toggleAdd(open){
   if(open&&addVehicleBlock()){
-    /* vagas cheias no Frota/Operação: oferece o carro extra */
+    /* vagas cheias num plano pago: oferece o carro extra */
     if(!openExtraOffer()){openPlano();toast(addVehicleBlock())}
     return;
   }
@@ -11892,6 +11992,7 @@ function toggleAdd(open){
 }
 document.getElementById("btn-toggle-add").addEventListener("click",function(){toggleAdd(true)});
 document.getElementById("btn-slot-add").addEventListener("click",function(){toggleAdd(true)});
+document.getElementById("btn-slot-plans").addEventListener("click",function(){openPlano()});
 document.getElementById("btn-cancel-add").addEventListener("click",function(){toggleAdd(false)});
 
 /* ---------- preenchimento automático pela placa ---------- */
@@ -12833,7 +12934,7 @@ function clearSessionUI(){
   }
   endDashboardSkeleton();clearAdminSkeleton();
   clearLastRoute();
-  try{sessionStorage.removeItem("alerta_demo")}catch(e){}
+  try{sessionStorage.removeItem("alerta_demo");sessionStorage.removeItem("alerta_demo_extra");sessionStorage.removeItem("alerta_demo_extra_count")}catch(e){}
   stopPlanPix();planPix.paymentId=null;planPix.subscriptionId=null;clearCardFields();
   stopCapivaraPolling();selectedCapivaraId=null;capivara.currentReport=null;capivara.listLoaded=false;
   try{sessionStorage.removeItem("alerta_capivara")}catch(e){}
@@ -16696,6 +16797,8 @@ function updateAdminVisibility(){
   if(demoRadar)demoRadar.hidden=BACKEND_READY;
   var demoCapivara=document.getElementById("btn-demo-capivara");
   if(demoCapivara)demoCapivara.hidden=BACKEND_READY;
+  var demoExtra=document.getElementById("btn-demo-extra");
+  if(demoExtra)demoExtra.hidden=BACKEND_READY;
 }
 var admFlagSwitch=document.getElementById("adm-visibility-switch");
 if(admFlagSwitch)admFlagSwitch.addEventListener("click",function(){
@@ -18613,13 +18716,53 @@ function seedDemoProfile(name,whats,verified){
     role:"user"
   };
 }
+/* Demonstração do carro extra: cliente Frota fictício com as
+   10/10 vagas ocupadas, para testar a inclusão de mais carros. */
+function seedDemoExtraFleet(keepCount){
+  if(BACKEND_READY)return;
+  var cars=[
+    ["ABC1D23","Chevrolet Onix LT 1.0 2022/2022","Branco"],
+    ["DEF2G34","Hyundai HB20 1.0 2021/2021","Prata"],
+    ["GHI3J45","Fiat Argo Drive 1.0 2023/2023","Preto"],
+    ["JKL4M56","Volkswagen Gol 1.0 2020/2021","Cinza"],
+    ["MNO5P67","Renault Kwid Zen 1.0 2022/2023","Vermelho"],
+    ["PQR6S78","Toyota Corolla GLi 2.0 2021/2022","Branco"],
+    ["STU7V89","Honda Civic LX 2.0 2020/2020","Prata"],
+    ["VWX8Y90","Jeep Renegade Sport 1.8 2021/2021","Preto"],
+    ["YZA9B12","Ford Ka SE 1.0 2019/2020","Azul"],
+    ["BCD0E23","Nissan Kicks S 1.6 2022/2022","Cinza"]
+  ];
+  state.vehicles=cars.map(function(c,i){
+    return normalizeVehicle({
+      id:"demo-frota-"+(i+1),plate:c[0],model:c[1],nickname:"",
+      situation:"Sem processo de busca e apreensão ativo (demonstração, dados fictícios)",
+      bank:"Banco Exemplo S.A. (fictício)",details:c[2]+" · Flex · São Paulo/SP",
+      fipe:"R$ 62.400",cpf:"000.000.000-00",level:0,closed:false,
+      gravameActive:true,paidOff:false,renajudDetran:false,
+      monitoring:true,processes:[]
+    });
+  });
+  var count=0;
+  if(keepCount){
+    try{count=Math.max(0,Number(sessionStorage.getItem("alerta_demo_extra_count"))||0)}catch(e){}
+  }
+  state.demoExtraCount=count;
+  state.plan=PLANS.frota;
+  state.subscription={plan:"frota",subscription_status:"active",slots_total:PLANS.frota.slots+count,excess_paused:0};
+  state.updates=[
+    {id:"demo-extra-msg",type:"admin_message",date:"21/12/2026",title:"Exemplo do carro extra (demonstração)",desc:"Você está vendo um cliente fictício do plano Frota com as 10 vagas ocupadas. Adicione um carro extra por R$ 24,90/mês e simule o Pix do primeiro mês — nenhum pagamento real é gerado."}
+  ];
+  stopExtraPix();
+  extraCars.status=null;
+  document.getElementById("extra-pix-wrap").hidden=true;
+}
 function enterDemo(tab){
   seedDemoVehicle();
   seedDemoTransfers();
   state.logged=true;state.userName="Andrew (demonstração)";
   seedDemoProfile(state.userName);
   renderUserCode();
-  try{sessionStorage.setItem("alerta_demo","1")}catch(e){}
+  try{sessionStorage.setItem("alerta_demo","1");sessionStorage.removeItem("alerta_demo_extra")}catch(e){}
   document.getElementById("user-name").textContent=state.userName;
   renderUserAvatar();
   document.getElementById("greeting").textContent="Olá, Andrew";
@@ -18630,14 +18773,26 @@ function enterDemo(tab){
 }
 document.getElementById("btn-demo-adm").addEventListener("click",function(){enterDemo("adm")});
 document.getElementById("btn-demo-radar").addEventListener("click",function(){enterDemo("radar")});
+/* Botão do exemplo, do lado do Entrar: abre a demonstração já no
+   Frota com 10/10 vagas e a oferta do carro extra na tela. */
+function enterDemoExtra(){
+  if(BACKEND_READY)return;
+  try{sessionStorage.removeItem("alerta_demo_extra_count")}catch(e){}
+  seedDemoExtraFleet(false);
+  enterDemo("garagem");
+  try{sessionStorage.setItem("alerta_demo_extra","1")}catch(e){}
+  renderPlans();
+  openExtraOffer();
+}
+document.getElementById("btn-demo-extra").addEventListener("click",enterDemoExtra);
 /* Sem o serviço ligado (demonstração do desenho), atualizar a página
    também fica na tela: a entrada de demonstração dura a aba aberta. */
 function restoreDemoSession(){
   if(BACKEND_READY)return;
-  var demo=false;
-  try{demo=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
+  var demo=false,demoExtra=false;
+  try{demo=sessionStorage.getItem("alerta_demo")==="1";demoExtra=sessionStorage.getItem("alerta_demo_extra")==="1"}catch(e){}
   if(!demo)return;
-  seedDemoVehicle();
+  if(demoExtra)seedDemoExtraFleet(true);else seedDemoVehicle();
   seedDemoTransfers();
   state.logged=true;state.userName="Andrew (demonstração)";
   seedDemoProfile(state.userName);
