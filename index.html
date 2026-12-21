@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://xoyngackvjzzljqumntp.supabase.co" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Alex+Brush&family=Allura&family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -3041,6 +3041,44 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-send-result .ct-send-actions{display:grid;gap:10px;margin-top:12px}
 .ct-send-result .ct-send-actions .btn{text-decoration:none}
 .ct-send-link{width:100%;margin-top:12px}
+/* escolha do modo ao anexar: assinar eu mesmo x enviar ao cliente */
+.ct-mode-label{font-weight:900;font-size:17px;margin:20px 0 12px}
+.ct-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct-mode-card{display:grid;gap:6px;text-align:left;background:var(--card);border:2.5px solid var(--line);border-radius:18px;padding:20px 18px;color:var(--ink);min-height:118px;align-content:start}
+.ct-mode-card .ct-mode-ic{font-size:30px;line-height:1}
+.ct-mode-card b{font-size:18px;line-height:1.3}
+.ct-mode-card span{color:var(--muted);font-size:14.5px;line-height:1.5;font-weight:600}
+.ct-mode-card[aria-pressed="true"]{border-color:var(--brand);background:var(--blue-bg);box-shadow:0 0 0 3px rgba(18,63,130,.16)}
+.ct-mode-panel{margin-top:20px;border-top:2px solid var(--line);padding-top:20px}
+.ct-mode-panel>p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15.5px}
+/* formulário de envio ao cliente (criação e reenvio da lista) */
+.ct-form-section{border-top:2px solid var(--line);margin-top:22px;padding-top:18px}
+.ct-form-section:first-child{border-top:0;margin-top:0;padding-top:0}
+.ct-form-section>h3{margin:0 0 6px;font-size:19px}
+.ct-form-section>p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15px}
+.ct-field-error{color:var(--bad);font-weight:700;font-size:14px;line-height:1.45;margin:7px 2px 0}
+.ct-sig-styles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct-sig-style{position:relative;display:grid;gap:2px;align-content:center;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:16px 14px 12px;min-height:104px;color:#101828;overflow:hidden}
+.ct-sig-style .ct-sig-name{display:block;font-size:34px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ct-sig-style .ct-sig-name.is-placeholder{color:var(--faint)}
+.ct-sig-style .ct-sig-label{display:block;text-align:center;font-family:"Archivo",system-ui,sans-serif;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.ct-sig-style[aria-pressed="true"]{border-color:var(--brand);background:var(--blue-bg);box-shadow:0 0 0 3px rgba(18,63,130,.16)}
+.ct-sig-style[aria-pressed="true"]::after{content:"✓ escolhida";position:absolute;top:8px;right:10px;background:var(--brand);color:#fff;font-family:"Archivo",system-ui,sans-serif;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px}
+@media(max-width:560px){.ct-mode-grid,.ct-sig-styles{grid-template-columns:minmax(0,1fr)}.ct-sig-style .ct-sig-name{font-size:38px}}
+/* telinha de envio: o dono escolhe como mandar o link (nada sai sozinho) */
+.ct-dispatch{display:grid;gap:12px;margin-top:16px}
+.ct-dispatch .btn{justify-content:space-between;text-align:left;white-space:normal;line-height:1.35;padding:18px 20px;font-size:16.5px}
+.ct-dispatch .btn .ct-dispatch-cost{font-size:13.5px;font-weight:900;opacity:.85;white-space:nowrap;margin-left:12px}
+.ct-dispatch-main{padding:22px 20px!important;font-size:18px!important}
+.ct-dispatch-status{margin-top:14px;font-size:15.5px;line-height:1.6;font-weight:800}
+.ct-dispatch-status .ok{color:var(--ok)}
+.ct-dispatch-status .warn{background:var(--warn-bg);border:1.5px solid #f2d5a7;color:var(--warn);border-radius:14px;padding:13px 15px;display:block}
+.ct-dispatch-status .err{color:var(--bad)}
+/* filtros por status da lista de contratos */
+.ct-status-filters{display:flex;gap:9px;flex-wrap:wrap}
+.ct-status-filters button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:900;font-size:14.5px;color:var(--muted)}
+.ct-status-filters button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.ct-sent-via{font-weight:800;color:var(--brand-ink)}
 .ps-cpf-informed{font-weight:800;color:var(--brand-ink);margin:0 0 10px;font-size:15px}
 .ct-error.ps-error-highlight{font-size:17px;border-width:2.5px;padding:18px}
 @media(max-width:560px){.ct-pdf-wrap{height:50vh}.ct-item-actions .btn{flex:1}.ct-filters-row{grid-template-columns:minmax(0,1fr)}}
@@ -4792,7 +4830,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div class="page-head">
             <div>
               <h1>📝 Contratos</h1>
-              <p>Anexe o seu contrato em PDF, assine aqui mesmo com código de confirmação e baixe o PDF assinado. Ilimitado nos planos pagos.</p>
+              <p>Anexe o seu contrato em PDF e escolha: assine você mesmo aqui ou envie para o seu cliente assinar pelo link. Ilimitado nos planos pagos.</p>
               <span class="chip chip-warn" id="ct-demo-chip" hidden>DEMONSTRAÇÃO · dados fictícios</span>
             </div>
           </div>
@@ -4806,8 +4844,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
           <div id="ct-main" hidden>
             <div class="card ct-attach">
-              <h2>Assinar um contrato novo</h2>
-              <p>Escolha o PDF do seu contrato (até 10 MB). Depois você lê, assina com o dedo e confirma com código — o PDF assinado fica guardado aqui para baixar quando quiser.</p>
+              <h2>Contrato novo</h2>
+              <p>Escolha o PDF do seu contrato (até 10 MB) e depois diga o que você quer fazer: <b>assinar você mesmo</b> aqui, ou <b>enviar para o seu cliente assinar</b> pelo link. O PDF assinado fica guardado aqui para baixar quando quiser.</p>
               <input id="ct-file" type="file" accept="application/pdf,.pdf" hidden>
               <button class="btn btn-accent btn-block" id="ct-btn-attach" type="button">📎 Anexar meu contrato</button>
               <div id="ct-attach-form" hidden>
@@ -4816,13 +4854,54 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
                   <label class="f" for="ct-title">Título do contrato</label>
                   <input id="ct-title" placeholder="Ex.: Contrato de compra e venda" autocomplete="off">
                 </div>
-                <button class="btn btn-brand btn-block" id="ct-btn-create" type="button">Enviar contrato e assinar</button>
+                <p class="ct-mode-label" id="ct-mode-label">O que você quer fazer com este contrato?</p>
+                <div class="ct-mode-grid" role="group" aria-labelledby="ct-mode-label">
+                  <button class="ct-mode-card" id="ct-mode-self" type="button" aria-pressed="false">
+                    <span class="ct-mode-ic" aria-hidden="true">✍️</span>
+                    <b>Assinar eu mesmo</b>
+                    <span>Você lê o contrato, desenha a sua assinatura e confirma com código.</span>
+                  </button>
+                  <button class="ct-mode-card" id="ct-mode-send" type="button" aria-pressed="false">
+                    <span class="ct-mode-ic" aria-hidden="true">📤</span>
+                    <b>Enviar para meu cliente assinar</b>
+                    <span>Você informa quem vai receber, a sua assinatura vai automática e o cliente assina pelo link, sem entrar no sistema.</span>
+                  </button>
+                </div>
+                <div class="field" style="margin-top:18px">
+                  <label class="f" for="ct-upload-validity">Validade (1 a 7 dias)</label>
+                  <select id="ct-upload-validity">
+                    <option value="1">1 dia</option>
+                    <option value="2">2 dias</option>
+                    <option value="3">3 dias</option>
+                    <option value="4">4 dias</option>
+                    <option value="5">5 dias</option>
+                    <option value="6">6 dias</option>
+                    <option value="7" selected>7 dias</option>
+                  </select>
+                  <p class="hint">Se não assinar dentro da validade, o contrato expira sozinho.</p>
+                </div>
+                <div class="ct-mode-panel" id="ct-self-panel" hidden>
+                  <p>Você é quem assina este contrato: na próxima tela você lê o PDF inteiro, confere seus dados, desenha a sua assinatura e confirma com o código do WhatsApp ou e-mail.</p>
+                  <button class="btn btn-brand btn-block" id="ct-btn-create" type="button">Continuar e assinar eu mesmo</button>
+                </div>
+                <div class="ct-mode-panel" id="ct-send-panel" hidden>
+                  <div id="ct-new-send-form"></div>
+                  <div class="ct-send-result" id="ct-new-send-result" aria-live="polite"></div>
+                  <button class="btn btn-brand btn-block" id="ct-btn-send-create" type="button" style="margin-top:20px;padding:18px;font-size:17px">Gerar link de assinatura</button>
+                  <p class="hint" style="text-align:center;margin-top:10px">Nada é enviado sozinho: você gera o link e depois escolhe como mandar para o cliente.</p>
+                </div>
               </div>
               <p class="hint error" id="ct-attach-error" role="alert" hidden></p>
             </div>
 
             <div class="sec-title"><h2>Meus contratos</h2></div>
             <div class="card ct-filters" aria-label="Buscar e filtrar contratos">
+              <div class="ct-status-filters" role="group" aria-label="Filtrar por status">
+                <button type="button" data-ct-status-filter="pendentes" aria-pressed="false">Pendentes</button>
+                <button type="button" data-ct-status-filter="assinados" aria-pressed="false">Assinados</button>
+                <button type="button" data-ct-status-filter="expirados" aria-pressed="false">Expirados</button>
+                <button type="button" data-ct-status-filter="todos" aria-pressed="true">Todos</button>
+              </div>
               <div class="ct-filters-row">
                 <div class="field">
                   <label class="f" for="ct-filter-q">Buscar por nome</label>
@@ -4859,8 +4938,8 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <button class="sub-back" id="ct-sign-back" type="button">← Voltar aos contratos</button>
           <div class="page-head">
             <div>
-              <h1 id="ct-sign-title">Assinar contrato</h1>
-              <p>Leia o contrato inteiro, confira seus dados, assine com o dedo e confirme com o código.</p>
+              <h1 id="ct-sign-title">✍️ Assinar eu mesmo</h1>
+              <p>Você é quem assina este contrato. Leia o contrato inteiro, confira seus dados, assine com o dedo e confirme com o código.</p>
             </div>
           </div>
           <div id="ct-sign-loading" class="card ct-empty">Carregando o contrato…</div>
@@ -4932,7 +5011,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <span class="ct-verify-code" id="ct-success-code">—</span>
             <div class="ct-success-actions">
               <a class="btn btn-accent btn-block" id="ct-success-download" href="#" target="_blank" rel="noopener noreferrer">⬇️ Baixar PDF assinado</a>
-              <a class="btn btn-ghost btn-block" id="ct-success-verify" href="#/verificar-contrato">Ver verificação do contrato</a>
+              <a class="btn btn-ghost btn-block" id="ct-success-verify" href="https://alertatotal.app/verificar-contrato">Ver verificação do contrato</a>
               <button class="btn btn-brand btn-block" id="ct-success-back" type="button">Voltar aos meus contratos</button>
             </div>
           </div>
@@ -5425,7 +5504,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       <p id="ps-message-text" style="color:var(--muted);line-height:1.65;font-size:16px;margin:0 auto 22px;max-width:32rem"></p>
       <div class="ct-success-actions">
         <a class="btn btn-accent btn-block" id="ps-message-download" href="#" target="_blank" rel="noopener noreferrer" hidden>⬇️ Baixar PDF assinado</a>
-        <a class="btn btn-ghost btn-block" id="ps-message-verify" href="#/verificar-contrato" hidden>Ver verificação do contrato</a>
+        <a class="btn btn-ghost btn-block" id="ps-message-verify" href="https://alertatotal.app/verificar-contrato" hidden>Ver verificação do contrato</a>
       </div>
     </div>
 
@@ -5513,7 +5592,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <span class="ct-verify-code" id="ps-success-code">—</span>
         <div class="ct-success-actions">
           <a class="btn btn-accent btn-block" id="ps-success-download" href="#" target="_blank" rel="noopener noreferrer">⬇️ Baixar PDF assinado</a>
-          <a class="btn btn-ghost btn-block" id="ps-success-verify" href="#/verificar-contrato">Ver verificação do contrato</a>
+          <a class="btn btn-ghost btn-block" id="ps-success-verify" href="https://alertatotal.app/verificar-contrato">Ver verificação do contrato</a>
         </div>
       </div>
     </div>
@@ -5647,7 +5726,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-0559";
+const APP_VERSION = "2026-12-21-0615";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -17530,19 +17609,22 @@ function restoreDemoSession(){
   document.getElementById("greeting").textContent="Olá, Andrew";
 }
 /* ===== Contratos: assinatura eletrônica (planos pagos, ilimitado) =====
-   O cliente anexa o PDF do contrato dele, lê até o fim, assina com o
-   dedo, confirma com código de 6 dígitos (WhatsApp ou e-mail) e baixa
-   o PDF assinado — logado, sem selfie. Para o cliente dele assinar
-   pelo link público, o dono pré-assina a parte dele (CPF ou CNPJ +
-   assinatura desenhada) no envio; quem assina pelo link tira selfie
-   ao vivo (câmera, sem galeria). Back: Edge Function contracts
+   Ao anexar o PDF, o dono escolhe o modo ANTES de qualquer assinatura:
+   "Assinar eu mesmo" (lê até o fim, assina com o dedo, confirma com
+   código de 6 dígitos no WhatsApp ou e-mail, sem selfie) ou "Enviar
+   para meu cliente assinar" (informa nome/CPF/WhatsApp/e-mail de quem
+   recebe, a parte dele em CPF ou CNPJ e escolhe a assinatura
+   automática gerada do nome; o botão só GERA o link — nada sai
+   sozinho — e ele escolhe como mandar: copiar, meu WhatsApp, e-mail
+   ou WhatsApp oficial). Quem assina pelo link público tira selfie ao
+   vivo (câmera, sem galeria). Back: Edge Function contracts
    (create/list_mine/get_for_sign/mark_read/request_code/sign/
-   download_signed/cancel/delete/send_link/list_all/verify_public).
-   Sem plano pago, a tela mostra o cartão com cadeado. Na demonstração
-   (sem back), contratos fictícios e fluxo local, sem chamar o back. */
+   download_signed/cancel/delete/send_link/dispatch_link/list_all/
+   verify_public). Sem plano pago, a tela mostra o cartão com cadeado.
+   Na demonstração (sem back), contratos fictícios e fluxo local. */
 var ctState={contracts:[],admContracts:[],hasPlan:null,signId:null,read:false,hasSignature:false,
-  signing:false,file:null,demoContracts:null,demoFileUrl:null,
-  filters:{q:"",period:"todos",from:"",to:""},
+  signing:false,file:null,mode:null,createdSendId:null,demoContracts:null,demoFileUrl:null,
+  filters:{q:"",period:"todos",from:"",to:"",status:"todos"},
   admFilters:{q:"",period:"todos",from:"",to:""}};
 /* estado da exibição do PDF nas telas de assinatura (pdf.js sob demanda);
    o mesmo renderizador serve a tela do dono e a página pública do cliente,
@@ -17559,7 +17641,25 @@ var CT_STATUS={
   excluido:{label:"Excluído",chip:"chip-bad"}
 };
 function ctEl(id){return document.getElementById(id)}
+/* status claros da lista, exatamente como o servidor devolve em
+   display_status (nada de inventar status no front) */
+var CT_DISPLAY_STATUS={
+  pendente_envio:{label:"Pendente de envio",chip:"chip-warn"},
+  pendente_assinatura_cliente:{label:"Pendente de assinatura do seu cliente",chip:"chip-blue"},
+  pendente_sua_assinatura:{label:"Pendente da sua assinatura",chip:"chip-warn"},
+  assinado:{label:"Assinado",chip:"chip-ok"},
+  expirado:{label:"Expirado",chip:"chip-grey"}
+};
+var CT_SENT_VIA={
+  copiar:"link copiado",
+  meu_whatsapp:"enviado no WhatsApp",
+  whatsapp:"enviado no WhatsApp",
+  email:"enviado por e-mail",
+  whatsapp_oficial:"enviado no WhatsApp oficial"
+};
 function ctChip(status,contract){
+  var ds=contract&&CT_DISPLAY_STATUS[contract.display_status];
+  if(ds)return '<span class="chip '+ds.chip+'">'+esc(ds.label)+"</span>";
   /* aguardando, mas o cliente já leu pelo link: o status conta isso */
   if(status==="aguardando_assinatura"&&contract&&contract.read_completed_at)
     return '<span class="chip chip-blue">Leu o contrato</span>';
@@ -17580,12 +17680,15 @@ function ctDemoContracts(){
     created_at:new Date().toISOString(),
     expires_at:new Date(Date.now()+2*24*60*60*1000).toISOString(),
     signer_contact_name:"Maria Cliente",sender_name:"Empresa Demonstração LTDA",
+    display_status:"pendente_assinatura_cliente",sent_via:"meu_whatsapp",mode:"send",
+    days_pending:1,days_to_expire:2,link_sent_at:new Date().toISOString(),
     has_signed_pdf:false,owner_name:"Cliente Demonstração",owner_email:"cliente@demonstracao.com.br"
   },{
     id:"demo-contrato-1",title:"Contrato de compra e venda (demonstração)",
     status:"assinado",verify_code:"AT-DEMO01",
     created_at:"2026-12-18T10:00:00-03:00",signed_at:"2026-12-18T10:24:00-03:00",
     signer_name:"Cliente Demonstração",signer_cpf_masked:"***.456.789-**",
+    display_status:"assinado",mode:"self",
     sender_name:"Empresa Demonstração LTDA",
     has_signed_pdf:true,owner_name:"Cliente Demonstração",owner_email:"cliente@demonstracao.com.br"
   }];
@@ -17627,6 +17730,20 @@ function ctWaitText(c){
     var db=new Date(b.getFullYear(),b.getMonth(),b.getDate());
     return Math.round((db-da)/(24*60*60*1000));
   }
+  /* servidor já manda days_pending/days_to_expire: usa como vêm */
+  if(typeof c.days_pending==="number"||typeof c.days_to_expire==="number"){
+    var p2=[],cls2="ct-wait";
+    if(typeof c.days_pending==="number")
+      p2.push("pendente há "+c.days_pending+(c.days_pending===1?" dia":" dias"));
+    if(typeof c.days_to_expire==="number"){
+      if(c.days_to_expire<=0){p2.push("vence hoje");cls2+=" ct-wait-bad"}
+      else{
+        p2.push("expira em "+c.days_to_expire+(c.days_to_expire===1?" dia":" dias"));
+        if(c.days_to_expire===1)cls2+=" ct-wait-warn";
+      }
+    }
+    return p2.length?'<span class="'+cls2+'">'+esc(p2.join(" · "))+"</span>":"";
+  }
   var now=new Date(),parts=[],cls="ct-wait";
   var ref=c.link_sent_at||c.created_at;
   var refDate=ref?new Date(ref):null;
@@ -17649,6 +17766,8 @@ function ctWaitText(c){
 }
 function ctItemHtml(c,adm){
   var meta=[];
+  if(c.display_status==="pendente_assinatura_cliente"&&c.sent_via&&CT_SENT_VIA[c.sent_via])
+    meta.push('<span class="ct-sent-via">· '+esc(CT_SENT_VIA[c.sent_via])+"</span>");
   if(adm&&(c.owner_name||c.owner_email))
     meta.push("Dono: "+esc(c.owner_name||"—")+(c.owner_email?" · "+esc(c.owner_email):""));
   if(c.signer_contact_name)meta.push("Cliente: "+esc(c.signer_contact_name));
@@ -17659,24 +17778,24 @@ function ctItemHtml(c,adm){
   meta.push("Criado em "+esc(fmtDateBR(c.created_at)));
   if(c.status==="assinado"&&c.signed_at)meta.push("Assinado em "+esc(fmtDateBR(c.signed_at))+
     (c.signer_name?" por "+esc(c.signer_name):"")+(c.signer_cpf_masked?" ("+esc(c.signer_cpf_masked)+")":""));
-  if(c.status==="aguardando_assinatura"){
+  if(c.status==="aguardando_assinatura"||/^pendente_/.test(c.display_status||"")){
     var waitTxt=ctWaitText(c);
     if(waitTxt)meta.push(waitTxt);
     if(c.expires_at)meta.push("Assinar até "+esc(fmtDateBR(c.expires_at)));
   }
-  if(c.link_sent_at)meta.push("Link enviado em "+esc(fmtDateBR(c.link_sent_at)));
+  if(c.link_sent_at)meta.push("Último envio do link em "+esc(fmtDateBR(c.link_sent_at)));
   if(c.verify_code)meta.push("Código de verificação: "+esc(c.verify_code));
   var actions="";
   if(c.status==="aguardando_assinatura"){
     if(!adm){
-      actions+='<button class="btn btn-accent btn-sm" data-ct-sign="'+esc(c.id)+'" type="button">✍️ Assinar</button>';
-      actions+='<button class="btn btn-brand btn-sm" data-ct-send="'+esc(c.id)+'" type="button">📩 Enviar para o cliente assinar</button>';
+      actions+='<button class="btn btn-accent btn-sm" data-ct-sign="'+esc(c.id)+'" type="button">✍️ Assinar eu mesmo</button>';
+      actions+='<button class="btn btn-brand btn-sm" data-ct-send="'+esc(c.id)+'" type="button">📤 Enviar link</button>';
     }
     actions+='<button class="btn btn-ghost btn-sm" data-ct-cancel="'+esc(c.id)+'" type="button" style="color:var(--bad)">Cancelar</button>';
   }
   if(c.status==="assinado"){
     actions+='<button class="btn btn-brand btn-sm" data-ct-download="'+esc(c.id)+'" type="button">⬇️ Baixar PDF assinado</button>';
-    if(c.verify_code)actions+='<a class="btn btn-ghost btn-sm" href="#/verificar-contrato/'+esc(c.verify_code)+'">Ver verificação</a>';
+    if(c.verify_code)actions+='<a class="btn btn-ghost btn-sm" href="https://alertatotal.app/verificar-contrato?codigo='+encodeURIComponent(c.verify_code)+'">Ver verificação</a>';
   }
   /* excluir em todo contrato (inclusive assinado); no ADM, só admin/dono */
   var canDelete=!adm||(isAdminUser()&&!isModeratorUser());
@@ -17711,7 +17830,15 @@ function ctFilterContracts(list,f){
     if(from&&to&&from>to){var swap=from;from=new Date(to.getFullYear(),to.getMonth(),to.getDate());
       to=new Date(swap.getFullYear(),swap.getMonth(),swap.getDate(),23,59,59,999)}
   }
+  var PENDING=["pendente_envio","pendente_assinatura_cliente","pendente_sua_assinatura"];
   return (list||[]).filter(function(c){
+    if(f.status&&f.status!=="todos"){
+      var ds=c.display_status||(c.status==="assinado"?"assinado"
+        :c.status==="expirado"?"expirado":"pendente_sua_assinatura");
+      if(f.status==="pendentes"&&PENDING.indexOf(ds)<0)return false;
+      if(f.status==="assinados"&&ds!=="assinado")return false;
+      if(f.status==="expirados"&&ds!=="expirado")return false;
+    }
     if(tokens.length){
       var hay=ctNormText([c.signer_name,c.signer_contact_name,c.sender_name,c.title]
         .filter(Boolean).join(" "));
@@ -17732,7 +17859,10 @@ function ctEmptyFilteredHtml(){
     '<button class="btn btn-ghost btn-sm" data-ct-clear-filters type="button" style="margin-top:14px">Limpar filtros</button></div>';
 }
 function ctClearFilters(prefix,f,render){
-  f.q="";f.period="todos";f.from="";f.to="";
+  f.q="";f.period="todos";f.from="";f.to="";f.status="todos";
+  document.querySelectorAll("[data-ct-status-filter]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-ct-status-filter")==="todos"?"true":"false");
+  });
   ctEl(prefix+"-q").value="";
   ctEl(prefix+"-period").value="todos";
   ctEl(prefix+"-from").value="";
@@ -17764,6 +17894,15 @@ function renderContracts(){
     : '<div class="ct-list">'+filtered.map(function(c){return ctItemHtml(c,false)}).join("")+"</div>";
 }
 ctWireFilters("ct-filter",ctState.filters,renderContracts);
+document.querySelectorAll("[data-ct-status-filter]").forEach(function(b){
+  b.addEventListener("click",function(){
+    ctState.filters.status=b.getAttribute("data-ct-status-filter");
+    document.querySelectorAll("[data-ct-status-filter]").forEach(function(x){
+      x.setAttribute("aria-pressed",x===b?"true":"false");
+    });
+    renderContracts();
+  });
+});
 ctWireFilters("adm-ct-filter",ctState.admFilters,renderAdmContracts);
 /* --- anexar o contrato --- */
 function ctAttachError(msg){
@@ -17786,10 +17925,31 @@ ctEl("ct-file").addEventListener("change",function(){
     this.value="";return;
   }
   ctState.file=f;
+  ctState.createdSendId=null;
   ctEl("ct-file-label").textContent=f.name;
   ctEl("ct-title").value=f.name.replace(/\.pdf$/i,"").replace(/[_-]+/g," ").trim();
   ctEl("ct-attach-form").hidden=false;
-  ctEl("ct-title").focus();
+  /* ninguém cai direto na assinatura: primeiro escolhe o modo */
+  ctSetMode(null);
+  ctEl("ct-new-send-result").innerHTML="";
+  ctEl("ct-mode-self").scrollIntoView({behavior:"smooth",block:"center"});
+});
+/* escolha do modo logo ao anexar: assinar eu mesmo x enviar ao cliente */
+function ctSetMode(mode){
+  ctState.mode=mode;
+  ctEl("ct-mode-self").setAttribute("aria-pressed",mode==="self"?"true":"false");
+  ctEl("ct-mode-send").setAttribute("aria-pressed",mode==="send"?"true":"false");
+  ctEl("ct-self-panel").hidden=mode!=="self";
+  ctEl("ct-send-panel").hidden=mode!=="send";
+  if(mode==="send"&&ctNewSendForm){
+    ctNewSendForm.prefillSenderName();
+    ctNewSendForm.setValidity(ctEl("ct-upload-validity").value);
+  }
+}
+ctEl("ct-mode-self").addEventListener("click",function(){ctSetMode("self")});
+ctEl("ct-mode-send").addEventListener("click",function(){ctSetMode("send")});
+ctEl("ct-upload-validity").addEventListener("change",function(){
+  if(ctNewSendForm)ctNewSendForm.setValidity(this.value);
 });
 ctEl("ct-btn-create").addEventListener("click",function(){
   var f=ctState.file;
@@ -17797,7 +17957,7 @@ ctEl("ct-btn-create").addEventListener("click",function(){
   var title=ctEl("ct-title").value.trim()||f.name.replace(/\.pdf$/i,"");
   var btn=this;
   btn.disabled=true;btn.textContent="Enviando seu contrato…";
-  function done(){btn.disabled=false;btn.textContent="Enviar contrato e assinar"}
+  function done(){btn.disabled=false;btn.textContent="Continuar e assinar eu mesmo"}
   if(!BACKEND_READY){
     var demo={id:"demo-contrato-"+Date.now(),title:title,status:"aguardando_assinatura",
       verify_code:"AT-DEMO"+String(Math.floor(10+Math.random()*89)),
@@ -17806,7 +17966,7 @@ ctEl("ct-btn-create").addEventListener("click",function(){
     ctDemoContracts().unshift(demo);
     if(ctState.demoFileUrl)URL.revokeObjectURL(ctState.demoFileUrl);
     ctState.demoFileUrl=URL.createObjectURL(f);
-    ctState.file=null;ctEl("ct-file").value="";ctEl("ct-attach-form").hidden=true;
+    ctState.file=null;ctEl("ct-file").value="";ctEl("ct-attach-form").hidden=true;ctSetMode(null);
     done();
     openSignContract(demo.id);
     return;
@@ -17815,9 +17975,9 @@ ctEl("ct-btn-create").addEventListener("click",function(){
   reader.onerror=function(){done();ctAttachError("Não conseguimos ler este arquivo. Tente anexar de novo.")};
   reader.onload=function(){
     var b64=String(reader.result||"").split(",")[1]||"";
-    invokeFn("contracts",{action:"create",title:title,pdf_base64:b64}).then(function(data){
+    invokeFn("contracts",{action:"create",title:title,pdf_base64:b64,mode:"self",validity_days:Number(ctEl("ct-upload-validity").value)||7}).then(function(data){
       done();
-      ctState.file=null;ctEl("ct-file").value="";ctEl("ct-attach-form").hidden=true;
+      ctState.file=null;ctEl("ct-file").value="";ctEl("ct-attach-form").hidden=true;ctSetMode(null);
       var id=data&&data.contract&&data.contract.id;
       if(id)openSignContract(id);
       else{toast("Contrato anexado! Toque em Assinar para continuar.");loadContracts()}
@@ -17978,241 +18138,459 @@ function ctCopyText(text){
     return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback()});
   return Promise.resolve(fallback());
 }
-function ctOpenSendPanel(id){
-  var c=ctFindContract(id);
-  var senderIsCnpj=!!(c&&c.sender_doc_type==="cnpj");
-  var validityDefault=(c&&Number(c.validity_days)>=1&&Number(c.validity_days)<=7)
-    ?Number(c.validity_days):7;
-  openModal('<h2 id="modal-title">Enviar para o cliente assinar</h2>'+
-    '<p class="sub">“'+esc((c&&c.title)||"Contrato")+'” — o cliente recebe um link, lê e assina sem precisar entrar no sistema.</p>'+
-    '<div class="field"><label class="f" for="ct-send-name">Nome completo de quem vai assinar</label>'+
-    '<input id="ct-send-name" placeholder="Nome completo do cliente" autocomplete="off" value="'+esc((c&&(c.signer_contact_name||c.signer_name))||"")+'"></div>'+
-    '<div class="field"><label class="f" for="ct-send-cpf">CPF de quem vai assinar</label>'+
-    '<input id="ct-send-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" value="'+esc((c&&c.signer_cpf)||"")+'"></div>'+
-    '<div class="field"><label class="f" for="ct-send-whats">WhatsApp do cliente</label>'+
-    '<input id="ct-send-whats" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="off" value="'+esc((c&&c.signer_whatsapp)||"")+'"></div>'+
-    '<div class="field"><label class="f" for="ct-send-email">E-mail do cliente (opcional)</label>'+
-    '<input id="ct-send-email" placeholder="cliente@email.com" inputmode="email" autocomplete="off" value="'+esc((c&&c.signer_email)||"")+'"></div>'+
-    '<div class="ct-send-section">'+
-    "<h3>Sua parte (quem envia)</h3>"+
-    "<p>Preencha os seus dados e assine aqui: a sua assinatura já vai no contrato e o cliente só assina a parte dele.</p>"+
-    '<div class="field"><span class="f" id="ct-send-doc-label">Você assina como</span>'+
-    '<div class="ct-doc-toggle" role="group" aria-labelledby="ct-send-doc-label">'+
-    '<button class="btn btn-ghost" id="ct-send-doc-cpf" type="button" aria-pressed="'+(senderIsCnpj?"false":"true")+'">CPF</button>'+
-    '<button class="btn btn-ghost" id="ct-send-doc-cnpj" type="button" aria-pressed="'+(senderIsCnpj?"true":"false")+'">CNPJ</button>'+
+/* --- enviar para o cliente assinar pelo link público (#/assinar/TOKEN) ---
+   O mesmo formulário completo serve a criação (modo "Enviar para meu
+   cliente assinar") e o reenvio da lista: 1) quem vai assinar (nome,
+   CPF, WhatsApp e e-mail — tudo obrigatório), 2) sua parte (CPF ou
+   CNPJ), 3) sua assinatura automática (4 estilos gerados do nome, sem
+   desenho de rúbrica), 4) validade do link. O botão final só GERA o
+   link (send_link prepara: salva destinatário/remetente e gera o link,
+   nada é enviado); depois o dono escolhe como mandar na telinha
+   "Enviar para o cliente" (dispatch_link). Nada sai sozinho. */
+var CT_SIGN_STYLES=[
+  {id:"cursiva-classica",font:"Great Vibes",label:"Clássica"},
+  {id:"cursiva-moderna",font:"Dancing Script",label:"Moderna"},
+  {id:"cursiva-elegante",font:"Alex Brush",label:"Elegante"},
+  {id:"cursiva-fluida",font:"Allura",label:"Fluida"}
+];
+function ctSignStyleById(id){
+  for(var i=0;i<CT_SIGN_STYLES.length;i++)if(CT_SIGN_STYLES[i].id===id)return CT_SIGN_STYLES[i];
+  return null;
+}
+/* desenha o nome no estilo escolhido: canvas com fundo transparente,
+   tinta escura e tamanho ajustado ao nome; devolve o PNG em base64 */
+function ctRenderSignaturePng(name,styleId){
+  var style=ctSignStyleById(styleId)||CT_SIGN_STYLES[0];
+  function draw(){
+    var canvas=document.createElement("canvas");
+    var ctx=canvas.getContext("2d");
+    var size=190;
+    ctx.font=size+'px "'+style.font+'", cursive';
+    var w=ctx.measureText(name).width;
+    var maxW=1040;
+    if(w>maxW){size=Math.max(64,Math.floor(size*maxW/w));ctx.font=size+'px "'+style.font+'", cursive';w=ctx.measureText(name).width}
+    canvas.width=Math.ceil(w)+140;
+    canvas.height=Math.ceil(size*1.9);
+    ctx=canvas.getContext("2d");
+    ctx.font=size+'px "'+style.font+'", cursive';
+    ctx.fillStyle="#101828";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.translate(canvas.width/2,canvas.height/2);
+    ctx.rotate(-0.026);
+    ctx.fillText(name,0,size*0.04);
+    return canvas.toDataURL("image/png").split(",")[1]||"";
+  }
+  if(document.fonts&&document.fonts.load)
+    return document.fonts.load('190px "'+style.font+'"',name).then(draw,draw);
+  return Promise.resolve(draw());
+}
+function ctFieldHtml(prefix,key,label,inputHtml,hint){
+  return '<div class="field"><label class="f" for="'+prefix+"-"+key+'">'+label+"</label>"+inputHtml+
+    (hint?'<p class="hint">'+esc(hint)+"</p>":"")+
+    '<p class="ct-field-error" id="'+prefix+"-err-"+key+'" role="alert" hidden></p></div>';
+}
+function ctSendFormHtml(prefix,pre){
+  pre=pre||{};
+  var senderIsCnpj=pre.sender_doc_type==="cnpj";
+  var validity=(Number(pre.validity_days)>=1&&Number(pre.validity_days)<=7)?Number(pre.validity_days):7;
+  return '<div class="ct-form-section">'+
+    "<h3>1. Quem vai assinar (seu cliente)</h3>"+
+    "<p>Dados da pessoa que vai <b>receber o contrato</b> e assinar pelo link. O link e o código de confirmação vão para o WhatsApp e o e-mail que você informar aqui.</p>"+
+    ctFieldHtml(prefix,"name","Nome completo de quem vai assinar",
+      '<input id="'+prefix+'-name" placeholder="Nome completo do cliente" autocomplete="off" value="'+esc(pre.signer_name||"")+'">')+
+    ctFieldHtml(prefix,"cpf","CPF de quem vai assinar",
+      '<input id="'+prefix+'-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" value="'+esc(pre.signer_cpf||"")+'">',
+      pre.signer_cpf_hint||"")+
+    ctFieldHtml(prefix,"whats","WhatsApp de quem vai receber o contrato",
+      '<input id="'+prefix+'-whats" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="off" value="'+esc(pre.signer_whatsapp||"")+'">')+
+    ctFieldHtml(prefix,"email","E-mail de quem vai receber o contrato",
+      '<input id="'+prefix+'-email" placeholder="cliente@email.com" inputmode="email" autocomplete="off" value="'+esc(pre.signer_email||"")+'">')+
+    "</div>"+
+    '<div class="ct-form-section">'+
+    "<h3>2. Sua parte (quem envia)</h3>"+
+    "<p>Quem está enviando o contrato. A sua assinatura entra automática, gerada do seu nome — só o seu cliente assina desenhando.</p>"+
+    '<div class="field"><span class="f" id="'+prefix+'-doc-label">Você envia como</span>'+
+    '<div class="ct-doc-toggle" role="group" aria-labelledby="'+prefix+'-doc-label">'+
+    '<button class="btn btn-ghost" id="'+prefix+'-doc-cpf" type="button" aria-pressed="'+(senderIsCnpj?"false":"true")+'">CPF</button>'+
+    '<button class="btn btn-ghost" id="'+prefix+'-doc-cnpj" type="button" aria-pressed="'+(senderIsCnpj?"true":"false")+'">CNPJ</button>'+
     "</div></div>"+
-    '<div id="ct-send-sender-cpf-fields"'+(senderIsCnpj?" hidden":"")+">"+
-    '<div class="field"><label class="f" for="ct-send-sender-name">Seu nome completo</label>'+
-    '<input id="ct-send-sender-name" placeholder="Seu nome completo" autocomplete="name" value="'+esc((c&&!senderIsCnpj&&c.sender_name)||"")+'"></div>'+
-    '<div class="field"><label class="f" for="ct-send-sender-cpf">Seu CPF</label>'+
-    '<input id="ct-send-sender-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" value="'+esc((c&&!senderIsCnpj&&c.sender_doc)||"")+'"></div>'+
+    '<div id="'+prefix+'-sender-cpf-fields"'+(senderIsCnpj?" hidden":"")+">"+
+    ctFieldHtml(prefix,"sender-name","Seu nome completo",
+      '<input id="'+prefix+'-sender-name" placeholder="Seu nome completo" autocomplete="name" value="'+esc(!senderIsCnpj?(pre.sender_name||""):"")+'">')+
+    ctFieldHtml(prefix,"sender-cpf","Seu CPF",
+      '<input id="'+prefix+'-sender-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" value="'+esc(!senderIsCnpj?(pre.sender_doc||""):"")+'">',
+      !senderIsCnpj?(pre.sender_doc_hint||""):"")+
     "</div>"+
-    '<div id="ct-send-sender-cnpj-fields"'+(senderIsCnpj?"":" hidden")+">"+
-    '<div class="field"><label class="f" for="ct-send-sender-company">Razão social da sua empresa</label>'+
-    '<input id="ct-send-sender-company" placeholder="Razão social da empresa" autocomplete="organization" value="'+esc((c&&senderIsCnpj&&c.sender_name)||"")+'"></div>'+
-    '<div class="field"><label class="f" for="ct-send-sender-cnpj">CNPJ da sua empresa</label>'+
-    '<input id="ct-send-sender-cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" value="'+esc((c&&senderIsCnpj&&c.sender_doc)||"")+'"></div>'+
-    '<div class="field"><label class="f" for="ct-send-sender-responsible">Nome completo do responsável pela empresa</label>'+
-    '<input id="ct-send-sender-responsible" placeholder="Nome completo do responsável" autocomplete="name" value="'+esc((c&&c.sender_responsible_name)||"")+'"></div>'+
+    '<div id="'+prefix+'-sender-cnpj-fields"'+(senderIsCnpj?"":" hidden")+">"+
+    ctFieldHtml(prefix,"sender-company","Razão social da sua empresa",
+      '<input id="'+prefix+'-sender-company" placeholder="Razão social da empresa" autocomplete="organization" value="'+esc(senderIsCnpj?(pre.sender_name||""):"")+'">')+
+    ctFieldHtml(prefix,"sender-cnpj","CNPJ da sua empresa",
+      '<input id="'+prefix+'-sender-cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" value="'+esc(senderIsCnpj?(pre.sender_doc||""):"")+'">',
+      senderIsCnpj?(pre.sender_doc_hint||""):"")+
+    ctFieldHtml(prefix,"sender-responsible","Nome completo do responsável pela empresa",
+      '<input id="'+prefix+'-sender-responsible" placeholder="Nome completo do responsável" autocomplete="name" value="'+esc(pre.sender_responsible_name||"")+'">')+
+    "</div></div>"+
+    '<div class="ct-form-section">'+
+    "<h3>3. Sua assinatura automática</h3>"+
+    "<p>O sistema gera a sua assinatura a partir do seu nome. Toque no estilo que você quer usar:</p>"+
+    '<div class="ct-sig-styles" role="group" aria-label="Estilo da sua assinatura automática">'+
+    CT_SIGN_STYLES.map(function(st){
+      return '<button class="ct-sig-style" type="button" data-ct-sig-style="'+st.id+'" aria-pressed="false" aria-label="Assinatura estilo '+st.label+'">'+
+        '<span class="ct-sig-name is-placeholder" style="font-family:\''+st.font+'\',cursive">Seu nome</span>'+
+        '<span class="ct-sig-label">'+st.label+"</span></button>";
+    }).join("")+"</div>"+
+    '<p class="ct-field-error" id="'+prefix+'-err-style" role="alert" hidden></p>'+
     "</div>"+
-    '<div class="field" style="margin-bottom:0"><span class="f" id="ct-send-sender-sign-label">Sua assinatura</span>'+
-    '<canvas class="ct-sign-canvas ct-sender-canvas" id="ct-send-sender-canvas" aria-labelledby="ct-send-sender-sign-label"></canvas>'+
-    '<div class="ct-btn-row"><button class="btn btn-ghost btn-sm" id="ct-send-sender-clear" type="button">Limpar</button></div></div>'+
-    "</div>"+
-    '<div class="field" style="margin-top:20px"><label class="f" for="ct-send-validity">Validade do link</label>'+
-    '<select id="ct-send-validity">'+
+    '<div class="ct-form-section">'+
+    "<h3>4. Validade do link</h3>"+
+    "<p>Por quantos dias o link fica válido para o cliente assinar:</p>"+
+    '<div class="field" style="margin-bottom:0"><label class="f" for="'+prefix+'-validity">Validade do link</label>'+
+    '<select id="'+prefix+'-validity">'+
     [1,2,3,4,5,6,7].map(function(d){
-      return '<option value="'+d+'"'+(d===validityDefault?" selected":"")+">"+d+(d===1?" dia":" dias")+"</option>";
-    }).join("")+"</select></div>"+
-    '<div class="ct-send-result" id="ct-send-result" aria-live="polite"></div>'+
-    '<div style="display:grid;gap:10px;margin-top:20px">'+
-    '<button class="btn btn-pix btn-block" id="ct-send-whats-btn" type="button">Enviar no WhatsApp</button>'+
-    '<button class="btn btn-brand btn-block" id="ct-send-email-btn" type="button">Enviar por e-mail</button>'+
-    '<button class="btn btn-ghost btn-block" id="ct-send-link-btn" type="button">Copiar link</button></div>');
-  var nameEl=ctEl("ct-send-name"),cpfEl=ctEl("ct-send-cpf"),
-    whatsEl=ctEl("ct-send-whats"),emailEl=ctEl("ct-send-email");
-  var senderNameEl=ctEl("ct-send-sender-name"),senderCpfEl=ctEl("ct-send-sender-cpf"),
-    senderCompanyEl=ctEl("ct-send-sender-company"),senderCnpjEl=ctEl("ct-send-sender-cnpj"),
-    senderRespEl=ctEl("ct-send-sender-responsible");
-  var validityEl=ctEl("ct-send-validity");
-  var result=ctEl("ct-send-result");
-  var btns=[ctEl("ct-send-whats-btn"),ctEl("ct-send-email-btn"),ctEl("ct-send-link-btn")];
-  var docType=senderIsCnpj?"cnpj":"cpf";
-  if(whatsEl.value)ctMaskWhats(whatsEl);
-  if(cpfEl.value)ctMaskCpf(cpfEl);
-  if(senderCpfEl.value)ctMaskCpf(senderCpfEl);
-  if(senderCnpjEl.value)ctMaskCnpj(senderCnpjEl);
-  whatsEl.addEventListener("input",function(){ctMaskWhats(whatsEl)});
-  cpfEl.addEventListener("input",function(){ctMaskCpf(cpfEl)});
-  senderCpfEl.addEventListener("input",function(){ctMaskCpf(senderCpfEl)});
-  senderCnpjEl.addEventListener("input",function(){ctMaskCnpj(senderCnpjEl)});
+      return '<option value="'+d+'"'+(d===validity?" selected":"")+">"+d+(d===1?" dia":" dias")+"</option>";
+    }).join("")+"</select></div></div>";
+}
+/* liga o formulário: máscaras, CPF/CNPJ, estilos ao vivo com o nome
+   digitado e validação com erro em português perto de cada campo */
+function ctWireSendForm(prefix,pre){
+  pre=pre||{};
+  var els={
+    name:ctEl(prefix+"-name"),cpf:ctEl(prefix+"-cpf"),
+    whats:ctEl(prefix+"-whats"),email:ctEl(prefix+"-email"),
+    senderName:ctEl(prefix+"-sender-name"),senderCpf:ctEl(prefix+"-sender-cpf"),
+    senderCompany:ctEl(prefix+"-sender-company"),senderCnpj:ctEl(prefix+"-sender-cnpj"),
+    senderResp:ctEl(prefix+"-sender-responsible"),validity:ctEl(prefix+"-validity")
+  };
+  var docType=pre.sender_doc_type==="cnpj"?"cnpj":"cpf";
+  var styleId=ctSignStyleById(pre.sender_signature_style)?pre.sender_signature_style:null;
+  function setErr(key,msg){
+    var e=ctEl(prefix+"-err-"+key);
+    if(e){e.textContent=msg||"";e.hidden=!msg}
+    return !msg;
+  }
+  function clearErrOnInput(el,key){
+    el.addEventListener("input",function(){setErr(key,"")});
+  }
+  if(els.whats.value)ctMaskWhats(els.whats);
+  if(els.cpf.value)ctMaskCpf(els.cpf);
+  if(els.senderCpf.value)ctMaskCpf(els.senderCpf);
+  if(els.senderCnpj.value)ctMaskCnpj(els.senderCnpj);
+  els.whats.addEventListener("input",function(){ctMaskWhats(els.whats)});
+  els.cpf.addEventListener("input",function(){ctMaskCpf(els.cpf)});
+  els.senderCpf.addEventListener("input",function(){ctMaskCpf(els.senderCpf)});
+  els.senderCnpj.addEventListener("input",function(){ctMaskCnpj(els.senderCnpj)});
+  clearErrOnInput(els.name,"name");clearErrOnInput(els.cpf,"cpf");
+  clearErrOnInput(els.whats,"whats");clearErrOnInput(els.email,"email");
+  clearErrOnInput(els.senderName,"sender-name");clearErrOnInput(els.senderCpf,"sender-cpf");
+  clearErrOnInput(els.senderCompany,"sender-company");clearErrOnInput(els.senderCnpj,"sender-cnpj");
+  clearErrOnInput(els.senderResp,"sender-responsible");
+  function signatureName(){
+    return (docType==="cnpj"?els.senderResp.value:els.senderName.value).trim();
+  }
+  function refreshStyles(){
+    var nome=signatureName();
+    var scope=els.validity.closest(".ct-send-form-scope")||document;
+    var btns=scope.querySelectorAll("[data-ct-sig-style]");
+    btns.forEach(function(b){
+      var chosen=b.getAttribute("data-ct-sig-style")===styleId;
+      b.setAttribute("aria-pressed",chosen?"true":"false");
+      var span=b.querySelector(".ct-sig-name");
+      if(span){
+        span.textContent=nome||"Seu nome";
+        span.classList.toggle("is-placeholder",!nome);
+        var len=(nome||"Seu nome").length;
+        span.style.fontSize=(len<=14?36:len<=20?30:len<=26?25:21)+"px";
+      }
+    });
+  }
+  els.senderName.addEventListener("input",refreshStyles);
+  els.senderResp.addEventListener("input",refreshStyles);
+  var scope=els.validity.closest(".ct-send-form-scope")||document;
+  scope.querySelectorAll("[data-ct-sig-style]").forEach(function(b){
+    b.addEventListener("click",function(){
+      styleId=b.getAttribute("data-ct-sig-style");
+      setErr("style","");
+      refreshStyles();
+    });
+  });
   function setDocType(type){
     docType=type;
-    ctEl("ct-send-doc-cpf").setAttribute("aria-pressed",type==="cpf"?"true":"false");
-    ctEl("ct-send-doc-cnpj").setAttribute("aria-pressed",type==="cnpj"?"true":"false");
-    ctEl("ct-send-sender-cpf-fields").hidden=type!=="cpf";
-    ctEl("ct-send-sender-cnpj-fields").hidden=type!=="cnpj";
+    ctEl(prefix+"-doc-cpf").setAttribute("aria-pressed",type==="cpf"?"true":"false");
+    ctEl(prefix+"-doc-cnpj").setAttribute("aria-pressed",type==="cnpj"?"true":"false");
+    ctEl(prefix+"-sender-cpf-fields").hidden=type!=="cpf";
+    ctEl(prefix+"-sender-cnpj-fields").hidden=type!=="cnpj";
+    refreshStyles();
   }
-  ctEl("ct-send-doc-cpf").addEventListener("click",function(){setDocType("cpf")});
-  ctEl("ct-send-doc-cnpj").addEventListener("click",function(){setDocType("cnpj")});
-  /* assinatura de quem envia, desenhada no painel (obrigatória) */
-  var senderCanvas=ctEl("ct-send-sender-canvas");
-  var senderCtx=null,senderDrawing=false,senderLast=null,hasSenderSignature=false;
-  function initSenderCanvas(){
-    var w=senderCanvas.clientWidth||320,h=140,dpr=window.devicePixelRatio||1;
-    senderCanvas.width=Math.round(w*dpr);senderCanvas.height=Math.round(h*dpr);
-    senderCtx=senderCanvas.getContext("2d");
-    senderCtx.setTransform(dpr,0,0,dpr,0,0);
-    senderCtx.lineWidth=2.5;senderCtx.lineCap="round";senderCtx.lineJoin="round";
-    senderCtx.strokeStyle="#101828";
-    hasSenderSignature=false;
-  }
-  initSenderCanvas();
-  function senderPoint(e){
-    var r=senderCanvas.getBoundingClientRect();
-    return {x:e.clientX-r.left,y:e.clientY-r.top};
-  }
-  senderCanvas.addEventListener("pointerdown",function(e){
-    if(!senderCtx)initSenderCanvas();
-    e.preventDefault();
-    try{this.setPointerCapture(e.pointerId)}catch(err){}
-    senderDrawing=true;senderLast=senderPoint(e);
-    senderCtx.beginPath();
-    senderCtx.moveTo(senderLast.x,senderLast.y);
-    senderCtx.lineTo(senderLast.x+0.1,senderLast.y+0.1);
-    senderCtx.stroke();
-    hasSenderSignature=true;
-  });
-  senderCanvas.addEventListener("pointermove",function(e){
-    if(!senderDrawing||!senderCtx)return;
-    e.preventDefault();
-    var pt=senderPoint(e);
-    senderCtx.beginPath();
-    senderCtx.moveTo(senderLast.x,senderLast.y);
-    senderCtx.lineTo(pt.x,pt.y);
-    senderCtx.stroke();
-    senderLast=pt;
-  });
-  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
-    senderCanvas.addEventListener(ev,function(){senderDrawing=false});
-  });
-  ctEl("ct-send-sender-clear").addEventListener("click",function(){
-    if(senderCtx)senderCtx.clearRect(0,0,senderCanvas.width,senderCanvas.height);
-    hasSenderSignature=false;
-  });
-  function showError(msg){
-    result.innerHTML='<div class="ct-error" style="margin-top:0">'+esc(msg)+"</div>";
-  }
-  function showLinkBox(signUrl){
-    return '<input class="ct-send-link" id="ct-send-link-text" readonly value="'+esc(signUrl)+'" aria-label="Link de assinatura">';
-  }
-  function validityPhrase(){
-    var d=Number(validityEl.value)||7;
-    return "vale por "+d+(d===1?" dia":" dias");
-  }
-  function copyAndConfirm(signUrl){
-    ctCopyText(signUrl).then(function(ok){
-      result.innerHTML=ok
-        ? '<p class="ct-send-ok" style="margin:0">Link copiado ✓ O link '+validityPhrase()+".</p>"+showLinkBox(signUrl)
-        : '<p style="margin:0;font-weight:800">Copie o link abaixo e envie para o cliente (o link '+validityPhrase()+"):</p>"+showLinkBox(signUrl);
-      var box=ctEl("ct-send-link-text");
-      if(box&&!ok){box.focus();box.select()}
+  ctEl(prefix+"-doc-cpf").addEventListener("click",function(){setDocType("cpf")});
+  ctEl(prefix+"-doc-cnpj").addEventListener("click",function(){setDocType("cnpj")});
+  refreshStyles();
+  return {
+    setValidity:function(v){
+      if(Number(v)>=1&&Number(v)<=7)els.validity.value=String(Number(v));
+    },
+    prefillSenderName:function(){
+      var nome=String((state.profile&&state.profile.full_name)||
+        (state.userName!=="Cliente"?state.userName:"")||"").trim();
+      if(nome&&!els.senderName.value){els.senderName.value=nome;refreshStyles()}
+    },
+    /* valida tudo; se estiver certo, devolve os dados + PNG da
+       assinatura automática do estilo escolhido */
+    collect:function(){
+      var firstBad=null;
+      function check(key,ok,msg,el){
+        setErr(key,ok?"":msg);
+        if(!ok&&!firstBad)firstBad=el||ctEl(prefix+"-err-"+key);
+        return ok;
+      }
+      var name=els.name.value.trim();
+      var cpf=els.cpf.value.replace(/\D/g,"");
+      var whats=ctWhatsDigits(els.whats.value);
+      var email=els.email.value.trim();
+      var ok=true;
+      ok=check("name",ctFullName(name),"Digite o nome completo de quem vai assinar (nome e sobrenome).",els.name)&&ok;
+      ok=check("cpf",ctValidCpf(cpf),"Confira o CPF de quem vai assinar: precisa ser um CPF válido, com os 11 dígitos.",els.cpf)&&ok;
+      ok=check("whats",ctValidWhatsMobile(els.whats.value),"Confira o WhatsApp: precisa ser celular com DDD + 9 dígitos, ex.: (11) 99999-9999.",els.whats)&&ok;
+      ok=check("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),"Digite um e-mail válido de quem vai receber o contrato, ex.: cliente@email.com.",els.email)&&ok;
+      var senderName,senderDoc,senderResp="";
+      if(docType==="cpf"){
+        senderName=els.senderName.value.trim();
+        senderDoc=els.senderCpf.value.replace(/\D/g,"");
+        ok=check("sender-name",ctFullName(senderName),"Digite o seu nome completo (nome e sobrenome).",els.senderName)&&ok;
+        ok=check("sender-cpf",ctValidCpf(senderDoc),"Confira o seu CPF: precisa ser um CPF válido, com os 11 dígitos.",els.senderCpf)&&ok;
+      }else{
+        senderName=els.senderCompany.value.trim();
+        senderDoc=els.senderCnpj.value.replace(/\D/g,"");
+        senderResp=els.senderResp.value.trim();
+        ok=check("sender-company",senderName.length>=3,"Digite a razão social da sua empresa.",els.senderCompany)&&ok;
+        ok=check("sender-cnpj",ctValidCnpj(senderDoc),"Confira o CNPJ: precisa ser um CNPJ válido, com os 14 dígitos.",els.senderCnpj)&&ok;
+        ok=check("sender-responsible",ctFullName(senderResp),"Digite o nome completo do responsável pela empresa (nome e sobrenome).",els.senderResp)&&ok;
+      }
+      ok=check("style",!!styleId,"Escolha um estilo de assinatura automática tocando em uma das opções acima.",null)&&ok;
+      if(!ok){
+        if(firstBad){
+          firstBad.scrollIntoView({behavior:"smooth",block:"center"});
+          if(firstBad.focus)firstBad.focus({preventScroll:true});
+        }
+        return Promise.resolve(null);
+      }
+      return ctRenderSignaturePng(signatureName(),styleId).then(function(png){
+        return {
+          signer_name:name,signer_cpf:cpf,signer_whatsapp:whats,signer_email:email,
+          sender_doc_type:docType,sender_name:senderName,sender_doc:senderDoc,
+          sender_responsible_name:senderResp,
+          sender_signature_base64:png,sender_signature_style:styleId,
+          validity_days:Number(els.validity.value)||7
+        };
+      });
+    }
+  };
+}
+/* send_link só PREPARA: salva destinatário, sua parte com a assinatura
+   automática e gera o link — nada é enviado ainda */
+function ctPrepareLink(contractId,data){
+  if(!BACKEND_READY)
+    return new Promise(function(resolve){
+      setTimeout(function(){resolve({sign_url:"https://alertatotal.app/#/assinar/AT-DEMO"})},400);
     });
-  }
-  function send(channel){
-    var name=nameEl.value.trim();
-    var cpf=cpfEl.value.replace(/\D/g,"");
-    var whats=ctWhatsDigits(whatsEl.value);
-    var email=emailEl.value.trim();
-    if(name.length<3){showError("Digite o nome completo de quem vai assinar.");nameEl.focus();return}
-    if(!ctValidCpf(cpf)){showError("Confira o CPF de quem vai assinar: ele precisa ser um CPF válido, com os 11 dígitos.");cpfEl.focus();return}
-    if(!ctValidWhatsMobile(whatsEl.value)){showError("Confira o WhatsApp do cliente: precisa ser celular com DDD + 9 dígitos, ex.: (11) 99999-9999.");whatsEl.focus();return}
-    if(channel==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      showError("Digite o e-mail do cliente para enviar por e-mail.");emailEl.focus();return;
-    }
-    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      showError("Confira o e-mail do cliente ou deixe o campo vazio.");emailEl.focus();return;
-    }
-    /* sua parte: dados + assinatura desenhada, tudo obrigatório */
-    var senderName,senderDoc,senderResp=null;
-    if(docType==="cpf"){
-      senderName=senderNameEl.value.trim();
-      senderDoc=senderCpfEl.value.replace(/\D/g,"");
-      if(!ctFullName(senderName)){showError("Digite o seu nome completo (nome e sobrenome) na sua parte.");senderNameEl.focus();return}
-      if(!ctValidCpf(senderDoc)){showError("Confira o seu CPF: ele precisa ser um CPF válido, com os 11 dígitos.");senderCpfEl.focus();return}
-    }else{
-      senderName=senderCompanyEl.value.trim();
-      senderDoc=senderCnpjEl.value.replace(/\D/g,"");
-      senderResp=senderRespEl.value.trim();
-      if(senderName.length<3){showError("Digite a razão social da sua empresa.");senderCompanyEl.focus();return}
-      if(!ctValidCnpj(senderDoc)){showError("Confira o CNPJ da sua empresa: ele precisa ser um CNPJ válido, com os 14 dígitos.");senderCnpjEl.focus();return}
-      if(!ctFullName(senderResp)){showError("Digite o nome completo do responsável pela empresa (nome e sobrenome).");senderRespEl.focus();return}
-    }
-    if(!hasSenderSignature){
-      showError("Desenhe a sua assinatura no quadro da sua parte para enviar.");
-      senderCanvas.scrollIntoView({behavior:"smooth",block:"center"});
-      return;
-    }
-    btns.forEach(function(b){b.disabled=true});
-    result.innerHTML='<p style="margin:0;color:var(--muted);font-weight:700">'+
-      (channel==="link"?"Gerando o link…":"Enviando…")+"</p>";
-    function done(){btns.forEach(function(b){b.disabled=false})}
-    function handle(data){
-      done();
-      var signUrl=(data&&data.sign_url)||"";
-      if(c){
-        c.link_sent_at=new Date().toISOString();
-        c.signer_contact_name=name;
-        c.sender_name=senderName;
-      }
-      loadContracts();
-      if(channel==="whatsapp"&&data&&data.whatsapp_sent===true){
-        result.innerHTML='<p class="ct-send-ok" style="margin:0">Link enviado no WhatsApp do cliente ✓</p>';
-        return;
-      }
-      if(channel==="whatsapp"){
-        var texto="Olá "+name+"! Te enviei um contrato para assinar no Alerta Total. Toque no link para ler e assinar (o link "+validityPhrase()+"): "+signUrl;
-        result.innerHTML='<div class="ct-send-warn">O envio automático ainda não está liberado. Envie você mesmo pelo seu WhatsApp:</div>'+
-          '<div class="ct-send-actions">'+
-          '<a class="btn btn-pix btn-block" href="https://wa.me/'+whats+"?text="+encodeURIComponent(texto)+'" target="_blank" rel="noopener noreferrer">Abrir no meu WhatsApp</a>'+
-          '<button class="btn btn-ghost btn-block" id="ct-send-copy-btn" type="button">Copiar link</button></div>';
-        ctEl("ct-send-copy-btn").addEventListener("click",function(){copyAndConfirm(signUrl)});
-        return;
-      }
-      if(channel==="email"&&data&&data.email_sent===false){
-        result.innerHTML='<div class="ct-send-warn">Não consegui enviar o e-mail agora. Copie o link e envie para o cliente:</div>'+
-          '<div class="ct-send-actions">'+
-          '<button class="btn btn-ghost btn-block" id="ct-send-copy-btn" type="button">Copiar link</button></div>';
-        ctEl("ct-send-copy-btn").addEventListener("click",function(){copyAndConfirm(signUrl)});
-        return;
-      }
-      if(channel==="email"){
-        result.innerHTML='<p class="ct-send-ok" style="margin:0">Link enviado por e-mail para '+esc(email)+" ✓</p>";
-        return;
-      }
-      copyAndConfirm(signUrl);
-    }
-    if(!BACKEND_READY){
+  return invokeFn("contracts",{action:"send_link",contract_id:contractId,channel:"whatsapp",
+    signer_name:data.signer_name,signer_cpf:data.signer_cpf,
+    signer_whatsapp:data.signer_whatsapp,signer_email:data.signer_email,
+    sender_doc_type:data.sender_doc_type,sender_name:data.sender_name,
+    sender_doc:data.sender_doc,sender_responsible_name:data.sender_responsible_name||"",
+    sender_signature_base64:data.sender_signature_base64,
+    sender_signature_style:data.sender_signature_style,
+    validity_days:data.validity_days});
+}
+/* dispatch_link registra/dispara o envio escolhido pelo dono */
+function ctDispatchLink(contractId,signUrl,channel){
+  if(!BACKEND_READY)
+    return new Promise(function(resolve){
       setTimeout(function(){
-        handle({sign_url:"https://alertatotal.app/#/assinar/AT-DEMO",
-          whatsapp_sent:false,email_sent:true});
+        resolve({ok:true,channel:channel,
+          email_sent:channel==="email"?true:undefined,
+          whatsapp_sent:channel==="whatsapp_oficial"?false:undefined});
       },400);
+    });
+  return invokeFn("contracts",{action:"dispatch_link",contract_id:contractId,
+    sign_url:signUrl,channel:channel});
+}
+/* telinha "Enviar para o cliente": 4 opções, o dono escolhe — copiar
+   (principal), meu WhatsApp, e-mail (grátis) ou WhatsApp oficial
+   (custo no botão). Cada toque mostra a confirmação. */
+function ctShowDispatch(container,contractId,signUrl,data){
+  var d=data.validity_days||7;
+  var validityPhrase="vale por "+d+(d===1?" dia":" dias");
+  container.innerHTML=
+    '<div class="ct-form-section" style="margin-top:24px">'+
+    "<h3>Enviar para o cliente</h3>"+
+    "<p>Link gerado ✓ Ele "+validityPhrase+". <b>Nada foi enviado ainda</b> — escolha como você quer mandar para <b>"+esc(data.signer_name)+"</b>:</p>"+
+    '<input class="ct-send-link" readonly value="'+esc(signUrl)+'" aria-label="Link de assinatura" style="margin:0 0 4px">'+
+    '<div class="ct-dispatch">'+
+    '<button class="btn btn-accent ct-dispatch-main" data-ct-dispatch="copiar" type="button"><span>📋 Copiar link</span><span class="ct-dispatch-cost">Grátis</span></button>'+
+    '<button class="btn btn-pix" data-ct-dispatch="meu_whatsapp" type="button"><span>💬 Enviar pelo meu WhatsApp</span><span class="ct-dispatch-cost">Grátis</span></button>'+
+    '<button class="btn btn-brand" data-ct-dispatch="email" type="button"><span>✉️ Enviar por e-mail</span><span class="ct-dispatch-cost">Grátis</span></button>'+
+    '<button class="btn btn-ghost" data-ct-dispatch="whatsapp_oficial" type="button"><span>🛡️ Enviar pelo WhatsApp oficial do Alerta Total</span><span class="ct-dispatch-cost">≈ R$ 0,035 por envio</span></button>'+
+    "</div>"+
+    '<div class="ct-dispatch-status" aria-live="polite"></div></div>';
+  var status=container.querySelector(".ct-dispatch-status");
+  function showStatus(html){status.innerHTML=html}
+  container.querySelectorAll("[data-ct-dispatch]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var channel=btn.getAttribute("data-ct-dispatch");
+      if(channel==="copiar"){
+        ctCopyText(signUrl).then(function(ok){
+          showStatus(ok?'<span class="ok">Link copiado ✓ Cole onde quiser e envie para o cliente.</span>'
+            :'<span class="err">Não consegui copiar sozinho. Toque no link acima, segure e copie.</span>');
+          if(ok)ctDispatchLink(contractId,signUrl,"copiar").catch(function(){});
+        });
+        return;
+      }
+      if(channel==="meu_whatsapp"){
+        var texto="Olá "+data.signer_name+"! Te enviei um contrato para assinar no Alerta Total. Toque no link para ler e assinar (o link "+validityPhrase+"): "+signUrl;
+        ctDispatchLink(contractId,signUrl,"meu_whatsapp").catch(function(){});
+        window.open("https://wa.me/"+data.signer_whatsapp+"?text="+encodeURIComponent(texto),"_blank");
+        showStatus('<span class="ok">Abrindo o seu WhatsApp ✓ É só apertar enviar por lá.</span>');
+        return;
+      }
+      btn.disabled=true;
+      showStatus(channel==="email"?"Enviando o e-mail…":"Enviando pelo WhatsApp oficial…");
+      ctDispatchLink(contractId,signUrl,channel).then(function(res){
+        btn.disabled=false;
+        if(channel==="email"){
+          if(res&&res.email_sent===true)
+            showStatus('<span class="ok">E-mail enviado ✓ O link foi para '+esc(data.signer_email)+".</span>");
+          else
+            showStatus('<span class="warn">Não consegui enviar o e-mail agora'+((res&&res.email_error)?" ("+esc(res.email_error)+")":"")+'. Copie o link ou envie pelo seu WhatsApp.</span>');
+          return;
+        }
+        if(res&&res.whatsapp_sent===true)
+          showStatus('<span class="ok">WhatsApp enviado ✓ O link saiu pelo número oficial do Alerta Total.</span>');
+        else
+          showStatus('<span class="warn">O envio automático pelo WhatsApp oficial ainda não foi liberado'+((res&&res.whatsapp_error)?" ("+esc(res.whatsapp_error)+")":"")+'. Copie o link ou envie pelo seu WhatsApp — é grátis.</span>');
+      },function(err){
+        btn.disabled=false;
+        showStatus('<span class="err">'+esc(err.message)+"</span>");
+      });
+    });
+  });
+  container.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* criação no modo enviar: gera o link (create + send_link) e abre a
+   telinha de envio — nada sai sozinho */
+var ctNewSendForm=null;
+(function(){
+  var host=ctEl("ct-new-send-form");
+  host.className="ct-send-form-scope";
+  host.innerHTML=ctSendFormHtml("ct-new",{});
+  ctNewSendForm=ctWireSendForm("ct-new",{});
+})();
+ctEl("ct-btn-send-create").addEventListener("click",function(){
+  var btn=this;
+  var result=ctEl("ct-new-send-result");
+  ctNewSendForm.collect().then(function(data){
+    if(!data)return;
+    var f=ctState.file;
+    if(!f&&!ctState.createdSendId){ctAttachError("Escolha o PDF do seu contrato primeiro.");return}
+    var title=ctEl("ct-title").value.trim()||(f?f.name.replace(/\.pdf$/i,""):"Contrato");
+    btn.disabled=true;btn.textContent="Gerando o link…";
+    result.innerHTML="";
+    function done(){btn.disabled=false;btn.textContent="Gerar link de assinatura"}
+    function prepared(contractId){
+      return ctPrepareLink(contractId,data).then(function(res){
+        done();
+        ctState.createdSendId=contractId;
+        loadContracts();
+        ctShowDispatch(result,contractId,(res&&res.sign_url)||"",data);
+      },function(err){
+        done();
+        /* o contrato já foi criado: guardar o id para tentar de novo
+           sem duplicar, e avisar que dá para reenviar pela lista */
+        ctState.createdSendId=contractId;
+        loadContracts();
+        result.innerHTML='<div class="ct-error" style="margin-top:16px">'+esc(err.message)+
+          "<br>O contrato já ficou salvo na sua lista aqui embaixo — toque em Gerar link de assinatura de novo ou use Enviar link na lista.</div>";
+      });
+    }
+    if(ctState.createdSendId){prepared(ctState.createdSendId);return}
+    if(!BACKEND_READY){
+      var demo={id:"demo-contrato-"+Date.now(),title:title,status:"aguardando_assinatura",
+        verify_code:"AT-DEMO"+String(Math.floor(10+Math.random()*89)),
+        created_at:new Date().toISOString(),expires_at:null,
+        signer_contact_name:data.signer_name,sender_name:data.sender_name,
+        owner_name:"Cliente Demonstração",owner_email:"cliente@demonstracao.com.br"};
+      ctDemoContracts().unshift(demo);
+      prepared(demo.id);
       return;
     }
-    var payload={action:"send_link",contract_id:id,channel:channel,
-      signer_name:name,signer_cpf:cpf,signer_whatsapp:whats,signer_email:email,
-      validity_days:Number(validityEl.value)||7,
-      sender_doc_type:docType,sender_name:senderName,sender_doc:senderDoc,
-      sender_signature_base64:senderCanvas.toDataURL("image/png").split(",")[1]||""};
-    if(docType==="cnpj")payload.sender_responsible_name=senderResp;
-    invokeFn("contracts",payload).then(handle,function(err){
-      done();
-      showError(err.message);
+    var reader=new FileReader();
+    reader.onerror=function(){done();ctAttachError("Não conseguimos ler este arquivo. Tente anexar de novo.")};
+    reader.onload=function(){
+      var b64=String(reader.result||"").split(",")[1]||"";
+      invokeFn("contracts",{action:"create",title:title,pdf_base64:b64,mode:"send",validity_days:data.validity_days}).then(function(res){
+        var id=res&&res.contract&&res.contract.id;
+        if(!id){done();ctAttachError("Não consegui criar o contrato. Tente de novo.");return}
+        prepared(id);
+      },function(err){
+        done();
+        if(err&&err.code==="PLAN_REQUIRED"){
+          ctState.hasPlan=false;renderContracts();
+          toast("Assinatura de contrato é dos planos pagos.");
+          return;
+        }
+        ctAttachError(err.message);
+      });
+    };
+    reader.readAsDataURL(f);
+  });
+});
+/* lista de pendentes: enviar/reenviar abre o MESMO formulário completo,
+   pré-preenchido; CPF e documento do remetente só ficam mascarados no
+   servidor, então precisam ser redigitados (a máscara vai como dica) */
+function ctOpenSendPanel(id){
+  var c=ctFindContract(id)||{};
+  var prefill=c.recipient_prefill||{};
+  var pre={
+    signer_name:prefill.name||c.signer_contact_name||c.signer_name||"",
+    signer_cpf:"",
+    signer_cpf_hint:prefill.cpf_masked
+      ?"CPF já informado antes: "+prefill.cpf_masked+" — digite o CPF completo de novo para gerar o novo link.":"",
+    signer_whatsapp:prefill.whatsapp||c.signer_whatsapp||"",
+    signer_email:prefill.email||c.signer_email||"",
+    sender_doc_type:c.sender_doc_type==="cnpj"?"cnpj":"cpf",
+    sender_name:c.sender_name||"",
+    sender_doc:"",
+    sender_doc_hint:c.sender_doc_masked
+      ?"Documento já informado antes: "+c.sender_doc_masked+" — digite completo de novo para gerar o novo link.":"",
+    sender_responsible_name:c.sender_responsible_name||"",
+    sender_signature_style:c.sender_signature_style||null,
+    validity_days:c.validity_days
+  };
+  openModal('<h2 id="modal-title">📤 Enviar para meu cliente assinar</h2>'+
+    '<p class="sub">“'+esc(c.title||"Contrato")+'” — confira quem vai receber, a sua parte e a sua assinatura automática. Gerar um novo link invalida o link anterior.</p>'+
+    '<div class="ct-send-form-scope" id="ct-send-form">'+ctSendFormHtml("ct-send",pre)+"</div>"+
+    '<div class="ct-send-result" id="ct-send-result" aria-live="polite"></div>'+
+    '<button class="btn btn-brand btn-block" id="ct-send-generate" type="button" style="margin-top:20px;padding:18px;font-size:17px">Gerar link de assinatura</button>'+
+    '<p class="hint" style="text-align:center;margin-top:10px">Nada é enviado sozinho: você gera o link e depois escolhe como mandar para o cliente.</p>');
+  var form=ctWireSendForm("ct-send",pre);
+  form.prefillSenderName();
+  ctEl("ct-send-generate").addEventListener("click",function(){
+    var btn=this;
+    var result=ctEl("ct-send-result");
+    form.collect().then(function(data){
+      if(!data)return;
+      btn.disabled=true;btn.textContent="Gerando o link…";
+      result.innerHTML="";
+      ctPrepareLink(id,data).then(function(res){
+        btn.disabled=false;btn.textContent="Gerar link de assinatura";
+        loadContracts();
+        ctShowDispatch(result,id,(res&&res.sign_url)||"",data);
+      },function(err){
+        btn.disabled=false;btn.textContent="Gerar link de assinatura";
+        result.innerHTML='<div class="ct-error" style="margin-top:16px">'+esc(err.message)+"</div>";
+      });
     });
-  }
-  btns[0].addEventListener("click",function(){send("whatsapp")});
-  btns[1].addEventListener("click",function(){send("email")});
-  btns[2].addEventListener("click",function(){send("link")});
+  });
 }
 ctEl("ct-list").addEventListener("click",function(e){
   if(e.target.closest("[data-ct-clear-filters]")){
@@ -18255,7 +18633,7 @@ function openSignContract(id){
   ctEl("ct-sign-loading").textContent="Carregando o contrato…";
   ctEl("ct-sign-body").hidden=true;
   function show(contract,originalUrl,prefillName,hasWhatsapp,readDone){
-    ctEl("ct-sign-title").textContent="Assinar: "+((contract&&contract.title)||"contrato");
+    ctEl("ct-sign-title").textContent="✍️ Assinar eu mesmo — "+((contract&&contract.title)||"contrato");
     ctEl("ct-sign-loading").hidden=true;
     ctEl("ct-sign-body").hidden=false;
     if(originalUrl){
@@ -18591,7 +18969,7 @@ function ctShowSuccess(contract,downloadUrl){
   ctEl("ct-success-code").textContent=code||"—";
   var dl=ctEl("ct-success-download");
   if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
-  ctEl("ct-success-verify").href="#/verificar-contrato"+(code?"/"+code:"");
+  ctEl("ct-success-verify").href="https://alertatotal.app/verificar-contrato"+(code?"?codigo="+encodeURIComponent(code):"");
   ctShowView("success");
 }
 ctEl("ct-success-back").addEventListener("click",function(){
@@ -18695,7 +19073,7 @@ function psMessage(title,text,downloadUrl,verifyCode){
   var dl=ctEl("ps-message-download");
   if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
   var vf=ctEl("ps-message-verify");
-  if(verifyCode){vf.href="#/verificar-contrato/"+verifyCode;vf.hidden=false}else vf.hidden=true;
+  if(verifyCode){vf.href="https://alertatotal.app/verificar-contrato?codigo="+encodeURIComponent(verifyCode);vf.hidden=false}else vf.hidden=true;
   psShow("message");
 }
 function psReset(){
@@ -19033,7 +19411,7 @@ function psShowSuccess(contract,downloadUrl,verifyCode){
   var dl=ctEl("ps-success-download");
   if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
   var vf=ctEl("ps-success-verify");
-  vf.href="#/verificar-contrato"+(code?"/"+code:"");
+  vf.href="https://alertatotal.app/verificar-contrato"+(code?"?codigo="+encodeURIComponent(code):"");
   vf.hidden=!code;
   psShow("success");
   window.scrollTo({top:0,behavior:"smooth"});
