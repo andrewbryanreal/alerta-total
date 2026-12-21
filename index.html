@@ -2981,8 +2981,27 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-attach>p{margin:0 0 18px;color:var(--muted);line-height:1.6;font-size:15.5px}
 .ct-file-name{display:flex;align-items:center;gap:10px;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;margin-bottom:16px;overflow-wrap:anywhere}
 .ct-list{display:grid;gap:14px}
-.ct-item{display:grid;gap:8px}
-.ct-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ct-item{display:grid;gap:8px;position:relative}
+.ct-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-right:46px}
+.ct-delete{position:absolute;top:14px;right:14px;width:38px;height:38px;min-height:38px;border:2px solid var(--line);background:var(--card);color:var(--bad);border-radius:50%;font-weight:900;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}
+.ct-delete:hover{background:var(--bad-bg);border-color:var(--bad)}
+.ct-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:16px}
+.ct-filters-row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px}
+.ct-filters .field{margin:0;min-width:0}
+.ct-filters input,.ct-filters select{min-width:0}
+.ct-filter-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ct-code-btns{display:grid;gap:10px;margin-bottom:16px}
+.ct-code-btns .btn{white-space:normal;line-height:1.35}
+.ct-send-section{border-top:2px solid var(--line);margin-top:20px;padding-top:18px}
+.ct-send-section h3{margin:0 0 6px;font-size:18px}
+.ct-send-section>p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15px}
+.ct-doc-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ct-doc-toggle .btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ct-sign-canvas.ct-sender-canvas{height:140px}
+.ct-wait{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--grey-bg);color:var(--muted);font-weight:800;margin-top:2px}
+.ct-wait-warn{background:var(--warn-bg);color:var(--warn)}
+.ct-wait-bad{background:var(--bad-bg);color:var(--bad)}
+.ct-send-section span.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .ct-item h3{margin:0;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
 .ct-item-meta{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
 .ct-item-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -3013,15 +3032,9 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-verify-code{font-family:"IBM Plex Mono",monospace;font-weight:900;font-size:20px;letter-spacing:.08em;background:var(--grey-bg);border:1.5px dashed var(--line2);border-radius:13px;padding:13px 18px;display:inline-block;margin:14px 0 22px;overflow-wrap:anywhere}
 .ct-success-actions{display:grid;gap:11px;max-width:420px;margin:0 auto}
 .ct-success-actions .btn{text-decoration:none}
-.verify-result{border-radius:16px;padding:20px;margin-top:20px;line-height:1.65;font-size:16px}
-.verify-result.ok{background:var(--ok-bg);border:1.5px solid #a6e8c5;color:var(--ok-ink)}
-.verify-result.bad{background:var(--bad-bg);border:1.5px solid #f5c6c0;color:var(--bad-ink)}
-.verify-result h2{margin:0 0 8px;font-size:22px}
-.verify-result p{margin:0}
 /* página pública de assinatura (#/assinar/TOKEN): isolada do sistema */
-.ps-sender{font-weight:800;color:var(--brand-ink);margin:0 0 8px;font-size:15.5px}
-.ps-channel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.ps-channel .btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ps-sender{background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:16px;padding:15px 17px;color:var(--brand-ink);margin:0 0 18px;font-size:15.5px;line-height:1.55}
+.ps-sender-resp{display:block;margin-top:3px}
 .ct-send-result{margin-top:16px;line-height:1.6;font-size:15px}
 .ct-send-result .ct-send-ok{color:var(--ok);font-weight:900}
 .ct-send-result .ct-send-warn{background:var(--warn-bg);border:1.5px solid #f2d5a7;color:var(--warn);border-radius:14px;padding:13px 15px;font-weight:800}
@@ -3030,7 +3043,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-send-link{width:100%;margin-top:12px}
 .ps-cpf-informed{font-weight:800;color:var(--brand-ink);margin:0 0 10px;font-size:15px}
 .ct-error.ps-error-highlight{font-size:17px;border-width:2.5px;padding:18px}
-@media(max-width:560px){.ct-pdf-wrap{height:50vh}.ct-item-actions .btn{flex:1}}
+@media(max-width:560px){.ct-pdf-wrap{height:50vh}.ct-item-actions .btn{flex:1}.ct-filters-row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -3889,7 +3902,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </button>
             <button class="acct-item" data-tab="contratos" type="button">
               <span class="ai-ic" aria-hidden="true">📝</span>
-              <span class="ai-txt"><b>Contratos — assinatura eletrônica</b><span>Anexe seu contrato, assine com selfie e baixe o PDF assinado</span></span>
+              <span class="ai-txt"><b>Contratos — assinatura eletrônica</b><span>Anexe seu contrato, assine e baixe o PDF assinado</span></span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
             <button class="acct-item" data-config-go="whatsapp" type="button">
@@ -4771,14 +4784,15 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
            os dados já carregados continuam os mesmos. -->
       <!-- CONTRATOS: assinatura eletrônica do contrato do cliente
            (planos pagos, ilimitado). O cliente anexa o PDF dele,
-           lê, assina com o dedo, tira selfie ao vivo, confirma com
-           código e baixa o PDF assinado. -->
+           lê, assina com o dedo, confirma com código e baixa o PDF
+           assinado. Selfie ao vivo só de quem assina pelo link
+           público (o cliente do cliente). -->
       <section class="app-tab" id="tab-contratos">
         <div id="ct-view-list">
           <div class="page-head">
             <div>
               <h1>📝 Contratos</h1>
-              <p>Anexe o seu contrato em PDF, assine aqui mesmo com selfie e código de confirmação e baixe o PDF assinado. Ilimitado nos planos pagos.</p>
+              <p>Anexe o seu contrato em PDF, assine aqui mesmo com código de confirmação e baixe o PDF assinado. Ilimitado nos planos pagos.</p>
               <span class="chip chip-warn" id="ct-demo-chip" hidden>DEMONSTRAÇÃO · dados fictícios</span>
             </div>
           </div>
@@ -4786,14 +4800,14 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div class="card ct-lock" id="ct-locked" hidden>
             <span class="ct-lock-ic" aria-hidden="true">🔒</span>
             <h2>Assinatura de contrato é dos planos pagos</h2>
-            <p>Anexe seu contrato, assine com selfie e código de confirmação e baixe o PDF assinado — ilimitado nos planos Essencial, Plus e Frota.</p>
+            <p>Anexe seu contrato, assine com código de confirmação e baixe o PDF assinado — ilimitado nos planos Essencial, Plus e Frota.</p>
             <button class="btn btn-accent" data-open-plano type="button">Ver planos</button>
           </div>
 
           <div id="ct-main" hidden>
             <div class="card ct-attach">
               <h2>Assinar um contrato novo</h2>
-              <p>Escolha o PDF do seu contrato (até 10 MB). Depois você lê, assina com o dedo, tira uma selfie ao vivo e confirma com código — o PDF assinado fica guardado aqui para baixar quando quiser.</p>
+              <p>Escolha o PDF do seu contrato (até 10 MB). Depois você lê, assina com o dedo e confirma com código — o PDF assinado fica guardado aqui para baixar quando quiser.</p>
               <input id="ct-file" type="file" accept="application/pdf,.pdf" hidden>
               <button class="btn btn-accent btn-block" id="ct-btn-attach" type="button">📎 Anexar meu contrato</button>
               <div id="ct-attach-form" hidden>
@@ -4808,6 +4822,34 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
 
             <div class="sec-title"><h2>Meus contratos</h2></div>
+            <div class="card ct-filters" aria-label="Buscar e filtrar contratos">
+              <div class="ct-filters-row">
+                <div class="field">
+                  <label class="f" for="ct-filter-q">Buscar por nome</label>
+                  <input id="ct-filter-q" placeholder="Nome do cliente ou título do contrato" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label class="f" for="ct-filter-period">Período</label>
+                  <select id="ct-filter-period">
+                    <option value="todos" selected>Todos</option>
+                    <option value="hoje">Hoje</option>
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="30">Últimos 30 dias</option>
+                    <option value="personalizado">Personalizado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ct-filter-dates" id="ct-filter-dates" hidden>
+                <div class="field">
+                  <label class="f" for="ct-filter-from">De</label>
+                  <input id="ct-filter-from" type="date">
+                </div>
+                <div class="field">
+                  <label class="f" for="ct-filter-to">Até</label>
+                  <input id="ct-filter-to" type="date">
+                </div>
+              </div>
+            </div>
             <div id="ct-list" aria-live="polite"><div class="card ct-empty">Carregando seus contratos…</div></div>
           </div>
         </div>
@@ -4818,7 +4860,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
           <div class="page-head">
             <div>
               <h1 id="ct-sign-title">Assinar contrato</h1>
-              <p>Leia o contrato inteiro, confira seus dados, assine com o dedo, tire a selfie e confirme com o código.</p>
+              <p>Leia o contrato inteiro, confira seus dados, assine com o dedo e confirme com o código.</p>
             </div>
           </div>
           <div id="ct-sign-loading" class="card ct-empty">Carregando o contrato…</div>
@@ -4860,33 +4902,20 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             </div>
 
             <div class="card ct-step">
-              <h2>4. Selfie ao vivo 📸</h2>
-              <p>Sua foto será usada como prova da assinatura e ficará guardada junto ao contrato assinado. A foto é tirada agora, pela câmera — não dá para enviar da galeria.</p>
-              <video class="ct-selfie-video" id="ct-selfie-video" playsinline muted hidden></video>
-              <img class="ct-selfie-img" id="ct-selfie-img" alt="Sua selfie capturada para a assinatura" hidden>
-              <div class="ct-btn-row">
-                <button class="btn btn-brand" id="ct-btn-selfie" type="button">📸 Tirar selfie</button>
-                <button class="btn btn-accent" id="ct-btn-capture" type="button" hidden>Capturar foto</button>
-                <button class="btn btn-ghost" id="ct-btn-retake" type="button" hidden>Tirar de novo</button>
+              <h2>4. Código de confirmação</h2>
+              <p>Escolha como quer receber o código de 6 dígitos e digite aqui para confirmar que é você.</p>
+              <div class="ct-code-btns">
+                <button class="btn btn-pix btn-block" id="ct-btn-code-whats" type="button" hidden>Receber código no WhatsApp</button>
+                <button class="btn btn-brand btn-block" id="ct-btn-code-email" type="button">Receber código no e-mail</button>
               </div>
-              <p class="hint error" id="ct-selfie-error" role="alert" hidden></p>
-            </div>
-
-            <div class="card ct-step">
-              <h2>5. Código de confirmação</h2>
-              <p>Receba um código de 6 dígitos e digite aqui para confirmar que é você.</p>
-              <div class="ct-btn-row" style="margin-top:0;margin-bottom:16px">
-                <button class="btn btn-pix" id="ct-btn-code-whats" type="button" hidden>Receber código no WhatsApp</button>
-                <button class="btn btn-ghost" id="ct-btn-code-email" type="button">Receber código por e-mail</button>
-              </div>
+              <p class="hint" id="ct-code-hint" role="status" aria-live="polite" hidden></p>
               <div class="field" style="margin-bottom:0">
                 <label class="f" for="ct-code">Código de 6 dígitos</label>
                 <input id="ct-code" class="ct-code-input" placeholder="000000" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
-                <p class="hint" id="ct-code-hint" role="status" aria-live="polite" hidden></p>
               </div>
             </div>
 
-            <p class="ct-clause">Ao assinar, você reconhece a validade desta assinatura eletrônica (Lei 14.063/2020) e das evidências registradas (selfie, código de confirmação, IP, data/hora e hash do documento).</p>
+            <p class="ct-clause">Ao assinar, você reconhece a validade desta assinatura eletrônica (Lei 14.063/2020) e das evidências registradas (código de confirmação, IP, data/hora e hash do documento).</p>
             <div class="ct-error" id="ct-sign-error" role="alert" hidden></div>
             <button class="btn btn-accent btn-block" id="ct-btn-sign" type="button" style="margin-top:18px;padding:18px;font-size:17.5px" disabled>✍️ Assinar contrato</button>
             <p class="hint" id="ct-sign-missing" style="text-align:center;margin-top:12px"></p>
@@ -5097,7 +5126,35 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <!-- ===== Contratos (assinatura eletrônica dos clientes) ===== -->
         <div class="adm-panel" role="tabpanel" id="adm-panel-contratos" aria-labelledby="adm-tabbtn-contratos" data-adm-panel="contratos" hidden>
           <div class="sec-title"><h2>Contratos</h2></div>
-          <p class="adm-tickets-note">Contratos anexados e assinados pelos clientes dos planos pagos. Baixe o PDF assinado ou cancele um contrato que ainda aguarda assinatura.</p>
+          <p class="adm-tickets-note">Contratos anexados e assinados pelos clientes dos planos pagos. Baixe o PDF assinado, cancele ou exclua um contrato.</p>
+          <div class="card ct-filters" aria-label="Buscar e filtrar contratos">
+            <div class="ct-filters-row">
+              <div class="field">
+                <label class="f" for="adm-ct-filter-q">Buscar por nome</label>
+                <input id="adm-ct-filter-q" placeholder="Nome do cliente ou título do contrato" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="f" for="adm-ct-filter-period">Período</label>
+                <select id="adm-ct-filter-period">
+                  <option value="todos" selected>Todos</option>
+                  <option value="hoje">Hoje</option>
+                  <option value="7">Últimos 7 dias</option>
+                  <option value="30">Últimos 30 dias</option>
+                  <option value="personalizado">Personalizado</option>
+                </select>
+              </div>
+            </div>
+            <div class="ct-filter-dates" id="adm-ct-filter-dates" hidden>
+              <div class="field">
+                <label class="f" for="adm-ct-filter-from">De</label>
+                <input id="adm-ct-filter-from" type="date">
+              </div>
+              <div class="field">
+                <label class="f" for="adm-ct-filter-to">Até</label>
+                <input id="adm-ct-filter-to" type="date">
+              </div>
+            </div>
+          </div>
           <p class="hint adm-tickets-hint" id="adm-contracts-hint" role="status" aria-live="polite" hidden></p>
           <div id="adm-contracts-list"><div class="card ct-empty">Carregando contratos…</div></div>
         </div>
@@ -5348,33 +5405,6 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   </main>
 </div>
 
-<!-- ================= VERIFICAR CONTRATO (pública) ================= -->
-<div class="view" id="view-verificar-contrato">
-  <header class="topbar">
-    <div class="wrap topbar-in">
-      <a class="logo" href="#" data-nav="landing">
-        <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span>Alerta <em>Total</em><small>Segurança até quitar</small></span>
-      </a>
-      <button class="btn btn-ghost btn-sm" id="btn-verify-back" type="button">← Voltar</button>
-    </div>
-  </header>
-  <main class="legal-shell" style="max-width:680px">
-    <h1 style="font-size:clamp(28px,3.6vw,38px);margin:16px 0 10px;font-weight:900">Verificação de contrato assinado</h1>
-    <p style="color:var(--muted);line-height:1.65;font-size:16px;margin:0 0 24px">Digite o código de verificação que está no PDF assinado para conferir se a assinatura é autêntica e o documento não foi alterado. Não precisa de conta.</p>
-    <div class="card" style="padding:26px">
-      <form id="form-verify-contract" novalidate>
-        <div class="field">
-          <label class="f" for="verify-code">Código de verificação</label>
-          <input id="verify-code" class="mono" placeholder="Ex.: AT-XXXXXX" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase">
-        </div>
-        <button class="btn btn-accent btn-block" id="btn-verify-contract" type="submit" style="padding:16px;font-size:17px">Verificar</button>
-      </form>
-      <div id="verify-result" aria-live="polite"></div>
-    </div>
-  </main>
-</div>
-
 <!-- ================= ASSINAR CONTRATO (pública, pelo link do cliente) =================
      Página isolada: sem menu do sistema, sem login, sem Maria. Só o
      contrato e os passos da assinatura. Nada aqui leva para dentro. -->
@@ -5456,13 +5486,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
       <div class="card ct-step">
         <h2>5. Código de confirmação</h2>
-        <p>Escolha onde quer receber o código de 6 dígitos para confirmar que é você.</p>
-        <div class="ps-channel" role="group" aria-label="Onde receber o código">
-          <button class="btn btn-ghost" id="ps-channel-whats" type="button" aria-pressed="true">WhatsApp</button>
-          <button class="btn btn-ghost" id="ps-channel-email" type="button" aria-pressed="false">E-mail</button>
+        <p>Escolha como quer receber o código de 6 dígitos para confirmar que é você. Se o código não chegar, toque no outro botão para trocar de canal.</p>
+        <div class="ct-code-btns">
+          <button class="btn btn-pix btn-block" id="ps-btn-code-whats" type="button" hidden>Receber código no WhatsApp</button>
+          <button class="btn btn-brand btn-block" id="ps-btn-code-email" type="button" hidden>Receber código no e-mail</button>
         </div>
-        <p class="ps-cpf-informed" id="ps-code-dest" style="margin-bottom:14px"></p>
-        <button class="btn btn-pix btn-block" id="ps-btn-code" type="button">Receber código no WhatsApp</button>
         <p class="hint" id="ps-code-hint" role="status" aria-live="polite" hidden></p>
         <div class="field" style="margin:16px 0 0">
           <label class="f" for="ps-code">Código de 6 dígitos</label>
@@ -5560,6 +5588,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         }
       }catch(e){}
     }
+    if(route==="verificar-contrato"){
+      var vc=String(parts[1]||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
+      window.location.replace("https://alertatotal.app/verificar-contrato"+(vc?"?codigo="+encodeURIComponent(vc):""));
+      return;
+    }
     var view="landing",tab=null;
     if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route]}
     else if(route==="entrar"||route==="cadastro"){view=hint?"app":"login";tab=hint?"painel":null}
@@ -5567,14 +5600,13 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     else if(route==="vigia-em-acao")view="vigia";
     else if(route==="privacidade"||route==="termos")view="legal";
     else if(route==="excluir-conta")view="excluir-conta";
-    else if(route==="verificar-contrato")view="verificar-contrato";
     else if(route==="assinar")view="assinar";
     else if(hint&&!/access_token=|code=/.test(h)){
       var last=null;
       try{last=sessionStorage.getItem("alerta_last_route")}catch(e){}
       view="app";tab=(!route&&last&&tabs[last.split("/")[0]])?tabs[last.split("/")[0]]:"painel";
     }
-    ["landing","login","app","consulta","legal","vigia","excluir-conta","verificar-contrato","assinar"].forEach(function(v){
+    ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
       var el=document.getElementById("view-"+v);
       if(el)el.classList.toggle("active",v===view);
     });
@@ -5615,7 +5647,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-0543";
+const APP_VERSION = "2026-12-21-0559";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5884,7 +5916,8 @@ function routeFromHash(){
     var hs=(parts[1]||"").toLowerCase();
     return HELP_SECTIONS[hs]?"ajuda/"+hs:"ajuda";
   }
-  /* verificação pública de contrato: #/verificar-contrato/CODIGO */
+  /* verificação de contrato: #/verificar-contrato/CODIGO redireciona
+     para a página isolada (alertatotal.app/verificar-contrato) */
   if(r==="verificar-contrato"){
     var vc=String(parts[1]||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
     return vc?"verificar-contrato/"+vc:"verificar-contrato";
@@ -5934,7 +5967,6 @@ function currentRoute(){
   if(currentView==="excluir-conta")return "excluir-conta";
   if(currentView==="consulta")return "consulta";
   if(currentView==="vigia")return "vigia-em-acao";
-  if(currentView==="verificar-contrato")return "verificar-contrato"+(typeof verifyContractCode!=="undefined"&&verifyContractCode?"/"+verifyContractCode:"");
   if(currentView==="assinar")return "assinar"+(typeof publicSignToken!=="undefined"&&publicSignToken?"/"+publicSignToken:"");
   return "inicio";
 }
@@ -6022,10 +6054,10 @@ function showView(name,opts){
   }
   if(name!=="assinar"&&typeof stopPsCamera==="function")stopPsCamera();
   currentView=name;
-  ["landing","login","app","consulta","legal","vigia","excluir-conta","verificar-contrato","assinar"].forEach(function(v){
+  ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
-  if(name!=="consulta"&&name!=="legal"&&name!=="vigia"&&name!=="excluir-conta"&&name!=="verificar-contrato"&&name!=="assinar")lastView=name;
+  if(name!=="consulta"&&name!=="legal"&&name!=="vigia"&&name!=="excluir-conta"&&name!=="assinar")lastView=name;
   if(name==="consulta")renderConsultPlanInvite();
   if(name==="app")rememberRoute(currentRoute());
   if(name==="landing"&&!opts.keepPending)clearPendingRoute();
@@ -6997,7 +7029,6 @@ function showTab(tab,opts){
   if(currentView==="app")rememberRoute(currentRoute());
   window.scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
   syncHash(opts.replace);
-  if(tab!=="contratos"&&typeof stopContractCamera==="function")stopContractCamera();
   if(tab!=="contratos"&&typeof ctPdfDestroy==="function")ctPdfDestroy();
   if(tab==="adm")loadAdmin();
   else if(tab==="contratos"&&typeof onContratosTab==="function")onContratosTab();
@@ -7065,8 +7096,9 @@ function applyRoute(route,opts){
     return;
   }
   if(def.view==="legal")setLegal(def.legal);
-  if(def.view==="verificar-contrato"&&typeof openVerifyContract==="function"){
-    openVerifyContract(route.split("/")[1]||"",opts);
+  if(def.view==="verificar-contrato"){
+    var vc=String(route.split("/")[1]||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
+    window.location.replace("https://alertatotal.app/verificar-contrato"+(vc?"?codigo="+encodeURIComponent(vc):""));
     return;
   }
   if(def.view==="assinar"&&typeof openPublicSign==="function"){
@@ -17499,15 +17531,19 @@ function restoreDemoSession(){
 }
 /* ===== Contratos: assinatura eletrônica (planos pagos, ilimitado) =====
    O cliente anexa o PDF do contrato dele, lê até o fim, assina com o
-   dedo, tira selfie ao vivo (câmera, sem galeria), confirma com código
-   de 6 dígitos (WhatsApp ou e-mail) e baixa o PDF assinado. Back:
-   Edge Function contracts (create/list_mine/get_for_sign/mark_read/
-   request_code/sign/download_signed/cancel/list_all/verify_public).
+   dedo, confirma com código de 6 dígitos (WhatsApp ou e-mail) e baixa
+   o PDF assinado — logado, sem selfie. Para o cliente dele assinar
+   pelo link público, o dono pré-assina a parte dele (CPF ou CNPJ +
+   assinatura desenhada) no envio; quem assina pelo link tira selfie
+   ao vivo (câmera, sem galeria). Back: Edge Function contracts
+   (create/list_mine/get_for_sign/mark_read/request_code/sign/
+   download_signed/cancel/delete/send_link/list_all/verify_public).
    Sem plano pago, a tela mostra o cartão com cadeado. Na demonstração
    (sem back), contratos fictícios e fluxo local, sem chamar o back. */
-var verifyContractCode="";
-var ctState={contracts:[],hasPlan:null,signId:null,read:false,hasSignature:false,
-  selfieB64:null,stream:null,signing:false,file:null,demoContracts:null,demoFileUrl:null};
+var ctState={contracts:[],admContracts:[],hasPlan:null,signId:null,read:false,hasSignature:false,
+  signing:false,file:null,demoContracts:null,demoFileUrl:null,
+  filters:{q:"",period:"todos",from:"",to:""},
+  admFilters:{q:"",period:"todos",from:"",to:""}};
 /* estado da exibição do PDF nas telas de assinatura (pdf.js sob demanda);
    o mesmo renderizador serve a tela do dono e a página pública do cliente,
    só muda o alvo (target) — nunca os dois ao mesmo tempo */
@@ -17519,7 +17555,8 @@ var CT_STATUS={
   aguardando_assinatura:{label:"Aguardando assinatura",chip:"chip-warn"},
   assinado:{label:"Assinado",chip:"chip-ok"},
   expirado:{label:"Expirado",chip:"chip-grey"},
-  cancelado:{label:"Cancelado",chip:"chip-bad"}
+  cancelado:{label:"Cancelado",chip:"chip-bad"},
+  excluido:{label:"Excluído",chip:"chip-bad"}
 };
 function ctEl(id){return document.getElementById(id)}
 function ctChip(status,contract){
@@ -17538,10 +17575,18 @@ function ctShowView(which){
 }
 function ctDemoContracts(){
   if(!ctState.demoContracts)ctState.demoContracts=[{
+    id:"demo-contrato-2",title:"Contrato de prestação de serviços (demonstração)",
+    status:"aguardando_assinatura",verify_code:"AT-DEMO02",
+    created_at:new Date().toISOString(),
+    expires_at:new Date(Date.now()+2*24*60*60*1000).toISOString(),
+    signer_contact_name:"Maria Cliente",sender_name:"Empresa Demonstração LTDA",
+    has_signed_pdf:false,owner_name:"Cliente Demonstração",owner_email:"cliente@demonstracao.com.br"
+  },{
     id:"demo-contrato-1",title:"Contrato de compra e venda (demonstração)",
     status:"assinado",verify_code:"AT-DEMO01",
     created_at:"2026-12-18T10:00:00-03:00",signed_at:"2026-12-18T10:24:00-03:00",
     signer_name:"Cliente Demonstração",signer_cpf_masked:"***.456.789-**",
+    sender_name:"Empresa Demonstração LTDA",
     has_signed_pdf:true,owner_name:"Cliente Demonstração",owner_email:"cliente@demonstracao.com.br"
   }];
   return ctState.demoContracts;
@@ -17572,14 +17617,53 @@ function loadContracts(){
     if(r)r.addEventListener("click",loadContracts);
   });
 }
+/* aguardando há quanto tempo + quanto falta para expirar, em dias
+   corridos: espera de link_sent_at (ou created_at), prazo de
+   expires_at. Último dia (expira amanhã) amarelo; expira hoje ou
+   prazo vencido, vermelho. */
+function ctWaitText(c){
+  function dayDiff(a,b){
+    var da=new Date(a.getFullYear(),a.getMonth(),a.getDate());
+    var db=new Date(b.getFullYear(),b.getMonth(),b.getDate());
+    return Math.round((db-da)/(24*60*60*1000));
+  }
+  var now=new Date(),parts=[],cls="ct-wait";
+  var ref=c.link_sent_at||c.created_at;
+  var refDate=ref?new Date(ref):null;
+  if(refDate&&!isNaN(refDate.getTime())){
+    var waited=Math.max(0,dayDiff(refDate,now));
+    parts.push(waited===0?"aguardando desde hoje"
+      :"aguardando há "+waited+(waited===1?" dia":" dias"));
+  }
+  if(c.expires_at){
+    var exp=new Date(c.expires_at);
+    if(!isNaN(exp.getTime())){
+      var left=dayDiff(now,exp);
+      if(left<0){parts.push("prazo vencido");cls+=" ct-wait-bad"}
+      else if(left===0){parts.push("expira hoje");cls+=" ct-wait-bad"}
+      else if(left===1){parts.push("expira amanhã");cls+=" ct-wait-warn"}
+      else parts.push("expira em "+left+" dias");
+    }
+  }
+  return parts.length?'<span class="'+cls+'">'+esc(parts.join(" · "))+"</span>":"";
+}
 function ctItemHtml(c,adm){
   var meta=[];
   if(adm&&(c.owner_name||c.owner_email))
     meta.push("Dono: "+esc(c.owner_name||"—")+(c.owner_email?" · "+esc(c.owner_email):""));
+  if(c.signer_contact_name)meta.push("Cliente: "+esc(c.signer_contact_name));
+  else if(c.signer_name&&!(c.status==="assinado"&&c.signed_at))
+    meta.push("Assinante: "+esc(c.signer_name));
+  if(c.sender_name)
+    meta.push(adm?("Pré-assinado por: "+esc(c.sender_name)):"Sua parte: assinada ✓");
   meta.push("Criado em "+esc(fmtDateBR(c.created_at)));
   if(c.status==="assinado"&&c.signed_at)meta.push("Assinado em "+esc(fmtDateBR(c.signed_at))+
     (c.signer_name?" por "+esc(c.signer_name):"")+(c.signer_cpf_masked?" ("+esc(c.signer_cpf_masked)+")":""));
-  if(c.status==="aguardando_assinatura"&&c.expires_at)meta.push("Assinar até "+esc(fmtDateBR(c.expires_at)));
+  if(c.status==="aguardando_assinatura"){
+    var waitTxt=ctWaitText(c);
+    if(waitTxt)meta.push(waitTxt);
+    if(c.expires_at)meta.push("Assinar até "+esc(fmtDateBR(c.expires_at)));
+  }
   if(c.link_sent_at)meta.push("Link enviado em "+esc(fmtDateBR(c.link_sent_at)));
   if(c.verify_code)meta.push("Código de verificação: "+esc(c.verify_code));
   var actions="";
@@ -17594,9 +17678,78 @@ function ctItemHtml(c,adm){
     actions+='<button class="btn btn-brand btn-sm" data-ct-download="'+esc(c.id)+'" type="button">⬇️ Baixar PDF assinado</button>';
     if(c.verify_code)actions+='<a class="btn btn-ghost btn-sm" href="#/verificar-contrato/'+esc(c.verify_code)+'">Ver verificação</a>';
   }
-  return '<div class="card ct-item"><div class="ct-item-top"><h3>'+esc(c.title||"Contrato sem título")+
+  /* excluir em todo contrato (inclusive assinado); no ADM, só admin/dono */
+  var canDelete=!adm||(isAdminUser()&&!isModeratorUser());
+  var del=canDelete
+    ? '<button class="ct-delete" data-ct-delete="'+esc(c.id)+'" type="button" aria-label="Excluir contrato '+esc(c.title||"sem título")+'" title="Excluir contrato">✕</button>'
+    : "";
+  return '<div class="card ct-item">'+del+'<div class="ct-item-top"><h3>'+esc(c.title||"Contrato sem título")+
     "</h3>"+ctChip(c.status,c)+'</div><p class="ct-item-meta">'+meta.join("<br>")+"</p>"+
     (actions?'<div class="ct-item-actions">'+actions+"</div>":"")+"</div>";
+}
+/* --- busca por nome + filtro por data (lista do dono e do ADM) ---
+   Filtra a lista já carregada: nome do assinante/cliente
+   (signer_name, signer_contact_name, sender_name) e título, sem
+   acento nem caixa; período pela data de assinatura quando houver,
+   senão pela de criação. Busca e período combinam. */
+function ctNormText(v){
+  return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+function ctFilterContracts(list,f){
+  var tokens=ctNormText(f.q).split(/\s+/).filter(Boolean);
+  var now=new Date();
+  var startToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var endToday=new Date(startToday.getTime()+24*60*60*1000-1);
+  var from=null,to=null;
+  if(f.period==="hoje"){from=startToday;to=endToday}
+  else if(f.period==="7"||f.period==="30"){
+    from=new Date(startToday.getTime()-(Number(f.period)-1)*24*60*60*1000);
+    to=endToday;
+  }else if(f.period==="personalizado"){
+    if(f.from){var pf=f.from.split("-");from=new Date(Number(pf[0]),Number(pf[1])-1,Number(pf[2]))}
+    if(f.to){var pt=f.to.split("-");to=new Date(Number(pt[0]),Number(pt[1])-1,Number(pt[2]),23,59,59,999)}
+    if(from&&to&&from>to){var swap=from;from=new Date(to.getFullYear(),to.getMonth(),to.getDate());
+      to=new Date(swap.getFullYear(),swap.getMonth(),swap.getDate(),23,59,59,999)}
+  }
+  return (list||[]).filter(function(c){
+    if(tokens.length){
+      var hay=ctNormText([c.signer_name,c.signer_contact_name,c.sender_name,c.title]
+        .filter(Boolean).join(" "));
+      for(var i=0;i<tokens.length;i++)if(hay.indexOf(tokens[i])<0)return false;
+    }
+    if(f.period!=="todos"){
+      var ref=c.signed_at||c.created_at;
+      var d=ref?new Date(ref):null;
+      if(!d||isNaN(d.getTime()))return false;
+      if(from&&d<from)return false;
+      if(to&&d>to)return false;
+    }
+    return true;
+  });
+}
+function ctEmptyFilteredHtml(){
+  return '<div class="card ct-empty">Nenhum contrato encontrado com esses filtros.<br>'+
+    '<button class="btn btn-ghost btn-sm" data-ct-clear-filters type="button" style="margin-top:14px">Limpar filtros</button></div>';
+}
+function ctClearFilters(prefix,f,render){
+  f.q="";f.period="todos";f.from="";f.to="";
+  ctEl(prefix+"-q").value="";
+  ctEl(prefix+"-period").value="todos";
+  ctEl(prefix+"-from").value="";
+  ctEl(prefix+"-to").value="";
+  ctEl(prefix+"-dates").hidden=true;
+  render();
+}
+function ctWireFilters(prefix,f,render){
+  ctEl(prefix+"-q").addEventListener("input",function(){f.q=this.value;render()});
+  ctEl(prefix+"-period").addEventListener("change",function(){
+    f.period=this.value;
+    ctEl(prefix+"-dates").hidden=f.period!=="personalizado";
+    render();
+  });
+  ["from","to"].forEach(function(key){
+    ctEl(prefix+"-"+key).addEventListener("change",function(){f[key]=this.value;render()});
+  });
 }
 function renderContracts(){
   var locked=ctState.hasPlan===false;
@@ -17604,10 +17757,14 @@ function renderContracts(){
   ctEl("ct-main").hidden=locked;
   if(locked)return;
   var list=ctState.contracts||[];
-  ctEl("ct-list").innerHTML=list.length
-    ? '<div class="ct-list">'+list.map(function(c){return ctItemHtml(c,false)}).join("")+"</div>"
-    : '<div class="card ct-empty">Nenhum contrato ainda.<br>Anexe o seu primeiro contrato em PDF aqui em cima e assine em minutos. 📝</div>';
+  var filtered=ctFilterContracts(list,ctState.filters);
+  ctEl("ct-list").innerHTML=!list.length
+    ? '<div class="card ct-empty">Nenhum contrato ainda.<br>Anexe o seu primeiro contrato em PDF aqui em cima e assine em minutos. 📝</div>'
+    : !filtered.length?ctEmptyFilteredHtml()
+    : '<div class="ct-list">'+filtered.map(function(c){return ctItemHtml(c,false)}).join("")+"</div>";
 }
+ctWireFilters("ct-filter",ctState.filters,renderContracts);
+ctWireFilters("adm-ct-filter",ctState.admFilters,renderAdmContracts);
 /* --- anexar o contrato --- */
 function ctAttachError(msg){
   var e=ctEl("ct-attach-error");
@@ -17678,7 +17835,8 @@ ctEl("ct-btn-create").addEventListener("click",function(){
 });
 /* --- ações da lista (assinar / baixar / cancelar) --- */
 function ctFindContract(id){
-  var all=(ctState.contracts||[]).concat(BACKEND_READY?[]:ctDemoContracts());
+  var all=(ctState.contracts||[]).concat(ctState.admContracts||[],
+    BACKEND_READY?[]:ctDemoContracts());
   for(var i=0;i<all.length;i++)if(String(all[i].id)===String(id))return all[i];
   return null;
 }
@@ -17718,6 +17876,36 @@ function ctCancel(id,after){
     });
   });
 }
+/* excluir contrato (✕ no cartão): inclusive assinado; o servidor
+   apaga o PDF e o link para de funcionar */
+function ctDelete(id,after){
+  var c=ctFindContract(id);
+  var signed=!!(c&&c.status==="assinado");
+  openModal('<h2 id="modal-title">'+(signed
+      ?"Excluir este contrato assinado? O PDF será apagado."
+      :"Excluir este contrato? Ele sai da sua lista e o link para de funcionar.")+"</h2>"+
+    '<p class="sub">“'+esc((c&&c.title)||"Contrato")+'”</p>'+
+    '<div class="ct-error" id="ct-delete-error" role="alert" hidden style="margin:0 0 16px"></div>'+
+    '<div style="display:grid;gap:11px">'+
+    '<button class="btn btn-ghost btn-block" id="ct-delete-no" type="button">Voltar</button>'+
+    '<button class="btn btn-brand btn-block" id="ct-delete-yes" type="button">Sim, excluir o contrato</button></div>');
+  ctEl("ct-delete-no").addEventListener("click",function(){closeModal()});
+  ctEl("ct-delete-yes").addEventListener("click",function(){
+    var btn=this;btn.disabled=true;btn.textContent="Excluindo…";
+    var errBox=ctEl("ct-delete-error");errBox.hidden=true;
+    function ok(){closeModal(true);toast("Contrato excluído.");if(after)after()}
+    if(!BACKEND_READY){
+      var demo=ctDemoContracts();
+      for(var i=demo.length-1;i>=0;i--)if(String(demo[i].id)===String(id))demo.splice(i,1);
+      ok();return;
+    }
+    invokeFn("contracts",{action:"delete",contract_id:id}).then(ok,function(err){
+      btn.disabled=false;btn.textContent="Sim, excluir o contrato";
+      errBox.textContent=err.message;
+      errBox.hidden=false;
+    });
+  });
+}
 /* --- enviar para o cliente assinar pelo link público (#/assinar/TOKEN) --- */
 function ctWhatsDigits(v){
   var d=String(v||"").replace(/\D/g,"");
@@ -17747,6 +17935,26 @@ function ctMaskCpf(el){
   var d=el.value.replace(/\D/g,"").slice(0,11);
   el.value=d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 }
+function ctValidCnpj(v){
+  var d=String(v||"").replace(/\D/g,"");
+  if(d.length!==14||/^(\d)\1{13}$/.test(d))return false;
+  for(var t=12;t<14;t++){
+    var sum=0,weight=t-7;
+    for(var i=0;i<t;i++){sum+=Number(d[i])*weight;weight=weight===2?9:weight-1}
+    var rem=sum%11;
+    var check=rem<2?0:11-rem;
+    if(check!==Number(d[t]))return false;
+  }
+  return true;
+}
+function ctFullName(v){
+  return String(v||"").trim().split(/\s+/).filter(Boolean).length>=2;
+}
+function ctMaskCnpj(el){
+  var d=el.value.replace(/\D/g,"").slice(0,14);
+  el.value=d.replace(/(\d{2})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2")
+    .replace(/(\d{3})(\d)/,"$1/$2").replace(/(\d{4})(\d{1,2})$/,"$1-$2");
+}
 function ctMaskWhats(el){
   var d=el.value.replace(/\D/g,"");
   if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);
@@ -17772,40 +17980,141 @@ function ctCopyText(text){
 }
 function ctOpenSendPanel(id){
   var c=ctFindContract(id);
+  var senderIsCnpj=!!(c&&c.sender_doc_type==="cnpj");
+  var validityDefault=(c&&Number(c.validity_days)>=1&&Number(c.validity_days)<=7)
+    ?Number(c.validity_days):7;
   openModal('<h2 id="modal-title">Enviar para o cliente assinar</h2>'+
     '<p class="sub">“'+esc((c&&c.title)||"Contrato")+'” — o cliente recebe um link, lê e assina sem precisar entrar no sistema.</p>'+
     '<div class="field"><label class="f" for="ct-send-name">Nome completo de quem vai assinar</label>'+
-    '<input id="ct-send-name" placeholder="Nome completo do cliente" autocomplete="off" value="'+esc((c&&c.signer_name)||"")+'"></div>'+
+    '<input id="ct-send-name" placeholder="Nome completo do cliente" autocomplete="off" value="'+esc((c&&(c.signer_contact_name||c.signer_name))||"")+'"></div>'+
     '<div class="field"><label class="f" for="ct-send-cpf">CPF de quem vai assinar</label>'+
     '<input id="ct-send-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" value="'+esc((c&&c.signer_cpf)||"")+'"></div>'+
     '<div class="field"><label class="f" for="ct-send-whats">WhatsApp do cliente</label>'+
     '<input id="ct-send-whats" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="off" value="'+esc((c&&c.signer_whatsapp)||"")+'"></div>'+
     '<div class="field"><label class="f" for="ct-send-email">E-mail do cliente (opcional)</label>'+
     '<input id="ct-send-email" placeholder="cliente@email.com" inputmode="email" autocomplete="off" value="'+esc((c&&c.signer_email)||"")+'"></div>'+
-    '<div style="display:grid;gap:10px">'+
+    '<div class="ct-send-section">'+
+    "<h3>Sua parte (quem envia)</h3>"+
+    "<p>Preencha os seus dados e assine aqui: a sua assinatura já vai no contrato e o cliente só assina a parte dele.</p>"+
+    '<div class="field"><span class="f" id="ct-send-doc-label">Você assina como</span>'+
+    '<div class="ct-doc-toggle" role="group" aria-labelledby="ct-send-doc-label">'+
+    '<button class="btn btn-ghost" id="ct-send-doc-cpf" type="button" aria-pressed="'+(senderIsCnpj?"false":"true")+'">CPF</button>'+
+    '<button class="btn btn-ghost" id="ct-send-doc-cnpj" type="button" aria-pressed="'+(senderIsCnpj?"true":"false")+'">CNPJ</button>'+
+    "</div></div>"+
+    '<div id="ct-send-sender-cpf-fields"'+(senderIsCnpj?" hidden":"")+">"+
+    '<div class="field"><label class="f" for="ct-send-sender-name">Seu nome completo</label>'+
+    '<input id="ct-send-sender-name" placeholder="Seu nome completo" autocomplete="name" value="'+esc((c&&!senderIsCnpj&&c.sender_name)||"")+'"></div>'+
+    '<div class="field"><label class="f" for="ct-send-sender-cpf">Seu CPF</label>'+
+    '<input id="ct-send-sender-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" value="'+esc((c&&!senderIsCnpj&&c.sender_doc)||"")+'"></div>'+
+    "</div>"+
+    '<div id="ct-send-sender-cnpj-fields"'+(senderIsCnpj?"":" hidden")+">"+
+    '<div class="field"><label class="f" for="ct-send-sender-company">Razão social da sua empresa</label>'+
+    '<input id="ct-send-sender-company" placeholder="Razão social da empresa" autocomplete="organization" value="'+esc((c&&senderIsCnpj&&c.sender_name)||"")+'"></div>'+
+    '<div class="field"><label class="f" for="ct-send-sender-cnpj">CNPJ da sua empresa</label>'+
+    '<input id="ct-send-sender-cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" value="'+esc((c&&senderIsCnpj&&c.sender_doc)||"")+'"></div>'+
+    '<div class="field"><label class="f" for="ct-send-sender-responsible">Nome completo do responsável pela empresa</label>'+
+    '<input id="ct-send-sender-responsible" placeholder="Nome completo do responsável" autocomplete="name" value="'+esc((c&&c.sender_responsible_name)||"")+'"></div>'+
+    "</div>"+
+    '<div class="field" style="margin-bottom:0"><span class="f" id="ct-send-sender-sign-label">Sua assinatura</span>'+
+    '<canvas class="ct-sign-canvas ct-sender-canvas" id="ct-send-sender-canvas" aria-labelledby="ct-send-sender-sign-label"></canvas>'+
+    '<div class="ct-btn-row"><button class="btn btn-ghost btn-sm" id="ct-send-sender-clear" type="button">Limpar</button></div></div>'+
+    "</div>"+
+    '<div class="field" style="margin-top:20px"><label class="f" for="ct-send-validity">Validade do link</label>'+
+    '<select id="ct-send-validity">'+
+    [1,2,3,4,5,6,7].map(function(d){
+      return '<option value="'+d+'"'+(d===validityDefault?" selected":"")+">"+d+(d===1?" dia":" dias")+"</option>";
+    }).join("")+"</select></div>"+
+    '<div class="ct-send-result" id="ct-send-result" aria-live="polite"></div>'+
+    '<div style="display:grid;gap:10px;margin-top:20px">'+
     '<button class="btn btn-pix btn-block" id="ct-send-whats-btn" type="button">Enviar no WhatsApp</button>'+
     '<button class="btn btn-brand btn-block" id="ct-send-email-btn" type="button">Enviar por e-mail</button>'+
-    '<button class="btn btn-ghost btn-block" id="ct-send-link-btn" type="button">Copiar link</button></div>'+
-    '<div class="ct-send-result" id="ct-send-result" aria-live="polite"></div>');
+    '<button class="btn btn-ghost btn-block" id="ct-send-link-btn" type="button">Copiar link</button></div>');
   var nameEl=ctEl("ct-send-name"),cpfEl=ctEl("ct-send-cpf"),
     whatsEl=ctEl("ct-send-whats"),emailEl=ctEl("ct-send-email");
+  var senderNameEl=ctEl("ct-send-sender-name"),senderCpfEl=ctEl("ct-send-sender-cpf"),
+    senderCompanyEl=ctEl("ct-send-sender-company"),senderCnpjEl=ctEl("ct-send-sender-cnpj"),
+    senderRespEl=ctEl("ct-send-sender-responsible");
+  var validityEl=ctEl("ct-send-validity");
   var result=ctEl("ct-send-result");
   var btns=[ctEl("ct-send-whats-btn"),ctEl("ct-send-email-btn"),ctEl("ct-send-link-btn")];
+  var docType=senderIsCnpj?"cnpj":"cpf";
   if(whatsEl.value)ctMaskWhats(whatsEl);
   if(cpfEl.value)ctMaskCpf(cpfEl);
+  if(senderCpfEl.value)ctMaskCpf(senderCpfEl);
+  if(senderCnpjEl.value)ctMaskCnpj(senderCnpjEl);
   whatsEl.addEventListener("input",function(){ctMaskWhats(whatsEl)});
   cpfEl.addEventListener("input",function(){ctMaskCpf(cpfEl)});
+  senderCpfEl.addEventListener("input",function(){ctMaskCpf(senderCpfEl)});
+  senderCnpjEl.addEventListener("input",function(){ctMaskCnpj(senderCnpjEl)});
+  function setDocType(type){
+    docType=type;
+    ctEl("ct-send-doc-cpf").setAttribute("aria-pressed",type==="cpf"?"true":"false");
+    ctEl("ct-send-doc-cnpj").setAttribute("aria-pressed",type==="cnpj"?"true":"false");
+    ctEl("ct-send-sender-cpf-fields").hidden=type!=="cpf";
+    ctEl("ct-send-sender-cnpj-fields").hidden=type!=="cnpj";
+  }
+  ctEl("ct-send-doc-cpf").addEventListener("click",function(){setDocType("cpf")});
+  ctEl("ct-send-doc-cnpj").addEventListener("click",function(){setDocType("cnpj")});
+  /* assinatura de quem envia, desenhada no painel (obrigatória) */
+  var senderCanvas=ctEl("ct-send-sender-canvas");
+  var senderCtx=null,senderDrawing=false,senderLast=null,hasSenderSignature=false;
+  function initSenderCanvas(){
+    var w=senderCanvas.clientWidth||320,h=140,dpr=window.devicePixelRatio||1;
+    senderCanvas.width=Math.round(w*dpr);senderCanvas.height=Math.round(h*dpr);
+    senderCtx=senderCanvas.getContext("2d");
+    senderCtx.setTransform(dpr,0,0,dpr,0,0);
+    senderCtx.lineWidth=2.5;senderCtx.lineCap="round";senderCtx.lineJoin="round";
+    senderCtx.strokeStyle="#101828";
+    hasSenderSignature=false;
+  }
+  initSenderCanvas();
+  function senderPoint(e){
+    var r=senderCanvas.getBoundingClientRect();
+    return {x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+  senderCanvas.addEventListener("pointerdown",function(e){
+    if(!senderCtx)initSenderCanvas();
+    e.preventDefault();
+    try{this.setPointerCapture(e.pointerId)}catch(err){}
+    senderDrawing=true;senderLast=senderPoint(e);
+    senderCtx.beginPath();
+    senderCtx.moveTo(senderLast.x,senderLast.y);
+    senderCtx.lineTo(senderLast.x+0.1,senderLast.y+0.1);
+    senderCtx.stroke();
+    hasSenderSignature=true;
+  });
+  senderCanvas.addEventListener("pointermove",function(e){
+    if(!senderDrawing||!senderCtx)return;
+    e.preventDefault();
+    var pt=senderPoint(e);
+    senderCtx.beginPath();
+    senderCtx.moveTo(senderLast.x,senderLast.y);
+    senderCtx.lineTo(pt.x,pt.y);
+    senderCtx.stroke();
+    senderLast=pt;
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    senderCanvas.addEventListener(ev,function(){senderDrawing=false});
+  });
+  ctEl("ct-send-sender-clear").addEventListener("click",function(){
+    if(senderCtx)senderCtx.clearRect(0,0,senderCanvas.width,senderCanvas.height);
+    hasSenderSignature=false;
+  });
   function showError(msg){
     result.innerHTML='<div class="ct-error" style="margin-top:0">'+esc(msg)+"</div>";
   }
   function showLinkBox(signUrl){
     return '<input class="ct-send-link" id="ct-send-link-text" readonly value="'+esc(signUrl)+'" aria-label="Link de assinatura">';
   }
+  function validityPhrase(){
+    var d=Number(validityEl.value)||7;
+    return "vale por "+d+(d===1?" dia":" dias");
+  }
   function copyAndConfirm(signUrl){
     ctCopyText(signUrl).then(function(ok){
       result.innerHTML=ok
-        ? '<p class="ct-send-ok" style="margin:0">Link copiado ✓</p>'+showLinkBox(signUrl)
-        : '<p style="margin:0;font-weight:800">Copie o link abaixo e envie para o cliente:</p>'+showLinkBox(signUrl);
+        ? '<p class="ct-send-ok" style="margin:0">Link copiado ✓ O link '+validityPhrase()+".</p>"+showLinkBox(signUrl)
+        : '<p style="margin:0;font-weight:800">Copie o link abaixo e envie para o cliente (o link '+validityPhrase()+"):</p>"+showLinkBox(signUrl);
       var box=ctEl("ct-send-link-text");
       if(box&&!ok){box.focus();box.select()}
     });
@@ -17824,6 +18133,26 @@ function ctOpenSendPanel(id){
     if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
       showError("Confira o e-mail do cliente ou deixe o campo vazio.");emailEl.focus();return;
     }
+    /* sua parte: dados + assinatura desenhada, tudo obrigatório */
+    var senderName,senderDoc,senderResp=null;
+    if(docType==="cpf"){
+      senderName=senderNameEl.value.trim();
+      senderDoc=senderCpfEl.value.replace(/\D/g,"");
+      if(!ctFullName(senderName)){showError("Digite o seu nome completo (nome e sobrenome) na sua parte.");senderNameEl.focus();return}
+      if(!ctValidCpf(senderDoc)){showError("Confira o seu CPF: ele precisa ser um CPF válido, com os 11 dígitos.");senderCpfEl.focus();return}
+    }else{
+      senderName=senderCompanyEl.value.trim();
+      senderDoc=senderCnpjEl.value.replace(/\D/g,"");
+      senderResp=senderRespEl.value.trim();
+      if(senderName.length<3){showError("Digite a razão social da sua empresa.");senderCompanyEl.focus();return}
+      if(!ctValidCnpj(senderDoc)){showError("Confira o CNPJ da sua empresa: ele precisa ser um CNPJ válido, com os 14 dígitos.");senderCnpjEl.focus();return}
+      if(!ctFullName(senderResp)){showError("Digite o nome completo do responsável pela empresa (nome e sobrenome).");senderRespEl.focus();return}
+    }
+    if(!hasSenderSignature){
+      showError("Desenhe a sua assinatura no quadro da sua parte para enviar.");
+      senderCanvas.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
     btns.forEach(function(b){b.disabled=true});
     result.innerHTML='<p style="margin:0;color:var(--muted);font-weight:700">'+
       (channel==="link"?"Gerando o link…":"Enviando…")+"</p>";
@@ -17831,14 +18160,18 @@ function ctOpenSendPanel(id){
     function handle(data){
       done();
       var signUrl=(data&&data.sign_url)||"";
-      if(c)c.link_sent_at=new Date().toISOString();
+      if(c){
+        c.link_sent_at=new Date().toISOString();
+        c.signer_contact_name=name;
+        c.sender_name=senderName;
+      }
       loadContracts();
       if(channel==="whatsapp"&&data&&data.whatsapp_sent===true){
         result.innerHTML='<p class="ct-send-ok" style="margin:0">Link enviado no WhatsApp do cliente ✓</p>';
         return;
       }
       if(channel==="whatsapp"){
-        var texto="Olá "+name+"! Te enviei um contrato para assinar no Alerta Total. Toque no link para ler e assinar: "+signUrl;
+        var texto="Olá "+name+"! Te enviei um contrato para assinar no Alerta Total. Toque no link para ler e assinar (o link "+validityPhrase()+"): "+signUrl;
         result.innerHTML='<div class="ct-send-warn">O envio automático ainda não está liberado. Envie você mesmo pelo seu WhatsApp:</div>'+
           '<div class="ct-send-actions">'+
           '<a class="btn btn-pix btn-block" href="https://wa.me/'+whats+"?text="+encodeURIComponent(texto)+'" target="_blank" rel="noopener noreferrer">Abrir no meu WhatsApp</a>'+
@@ -17866,9 +18199,13 @@ function ctOpenSendPanel(id){
       },400);
       return;
     }
-    invokeFn("contracts",{action:"send_link",contract_id:id,channel:channel,
-      signer_name:name,signer_cpf:cpf,signer_whatsapp:whats,signer_email:email})
-    .then(handle,function(err){
+    var payload={action:"send_link",contract_id:id,channel:channel,
+      signer_name:name,signer_cpf:cpf,signer_whatsapp:whats,signer_email:email,
+      validity_days:Number(validityEl.value)||7,
+      sender_doc_type:docType,sender_name:senderName,sender_doc:senderDoc,
+      sender_signature_base64:senderCanvas.toDataURL("image/png").split(",")[1]||""};
+    if(docType==="cnpj")payload.sender_responsible_name=senderResp;
+    invokeFn("contracts",payload).then(handle,function(err){
       done();
       showError(err.message);
     });
@@ -17878,6 +18215,11 @@ function ctOpenSendPanel(id){
   btns[2].addEventListener("click",function(){send("link")});
 }
 ctEl("ct-list").addEventListener("click",function(e){
+  if(e.target.closest("[data-ct-clear-filters]")){
+    ctClearFilters("ct-filter",ctState.filters,renderContracts);return;
+  }
+  var del=e.target.closest("[data-ct-delete]");
+  if(del){ctDelete(del.dataset.ctDelete,loadContracts);return}
   var sign=e.target.closest("[data-ct-sign]");
   if(sign){openSignContract(sign.dataset.ctSign);return}
   var send=e.target.closest("[data-ct-send]");
@@ -17889,24 +18231,19 @@ ctEl("ct-list").addEventListener("click",function(e){
 });
 /* --- tela de assinatura --- */
 function ctResetSignForm(){
-  ctState.read=false;ctState.hasSignature=false;ctState.selfieB64=null;ctState.signing=false;
-  stopContractCamera();
+  ctState.read=false;ctState.hasSignature=false;ctState.signing=false;
   ctPdfDestroy();
   ctEl("ct-signer-name").value="";
   ctEl("ct-signer-cpf").value="";
   ctEl("ct-code").value="";
   ctEl("ct-code-hint").hidden=true;
   ctEl("ct-sign-error").hidden=true;
-  ctEl("ct-selfie-error").hidden=true;
-  ctEl("ct-selfie-img").hidden=true;
-  ctEl("ct-selfie-video").hidden=true;
-  ctEl("ct-btn-capture").hidden=true;
-  ctEl("ct-btn-retake").hidden=true;
-  ctEl("ct-btn-selfie").hidden=false;
   ctEl("ct-read-done").hidden=true;
   ctEl("ct-btn-read").hidden=false;
   ctEl("ct-btn-read").disabled=true;
   ctEl("ct-pdf-wrap").scrollTop=0;
+  ctEl("ct-btn-code-whats").disabled=false;
+  ctEl("ct-btn-code-email").disabled=false;
   var btn=ctEl("ct-btn-sign");
   btn.disabled=true;btn.textContent="✍️ Assinar contrato";
 }
@@ -17957,7 +18294,6 @@ function openSignContract(id){
   });
 }
 ctEl("ct-sign-back").addEventListener("click",function(){
-  stopContractCamera();
   ctShowView("list");
   loadContracts();
 });
@@ -18202,86 +18538,26 @@ ctEl("ct-btn-clear-sign").addEventListener("click",function(){
   if(ctSignCtx)ctSignCtx.clearRect(0,0,canvas.width,canvas.height);
   ctState.hasSignature=false;ctUpdateSignBtn();
 });
-/* selfie ao vivo: câmera na tela, sem upload da galeria */
-function stopContractCamera(){
-  if(ctState.stream){
-    ctState.stream.getTracks().forEach(function(t){t.stop()});
-    ctState.stream=null;
-  }
-  var video=ctEl("ct-selfie-video");
-  if(video){video.srcObject=null;video.hidden=true}
-  var capture=ctEl("ct-btn-capture");
-  if(capture)capture.hidden=true;
-}
-function ctSelfieError(msg){
-  var e=ctEl("ct-selfie-error");
-  e.textContent=msg||"";
-  e.hidden=!msg;
-}
-function ctStartSelfie(){
-  ctSelfieError("");
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    ctSelfieError("Este aparelho/navegador não abriu a câmera aqui. A selfie ao vivo é obrigatória para assinar — abra o Alerta Total no navegador do celular e tente de novo.");
-    return;
-  }
-  navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(stream){
-    ctState.stream=stream;
-    var video=ctEl("ct-selfie-video");
-    video.srcObject=stream;
-    video.hidden=false;
-    ctEl("ct-selfie-img").hidden=true;
-    ctEl("ct-btn-selfie").hidden=true;
-    ctEl("ct-btn-retake").hidden=true;
-    ctEl("ct-btn-capture").hidden=false;
-    var p=video.play();
-    if(p&&p.catch)p.catch(function(){});
-  },function(err){
-    var denied=err&&(err.name==="NotAllowedError"||err.name==="SecurityError");
-    ctSelfieError(denied
-      ? "Você negou o acesso à câmera. A selfie ao vivo é obrigatória — sem ela a assinatura não conclui. Libere a câmera nas permissões do navegador (no cadeado ao lado do endereço) e toque em Tirar selfie de novo."
-      : "Não conseguimos abrir a câmera agora. A selfie ao vivo é obrigatória para assinar — confira se nenhum outro aplicativo está usando a câmera e tente de novo.");
-  });
-}
-ctEl("ct-btn-selfie").addEventListener("click",ctStartSelfie);
-ctEl("ct-btn-retake").addEventListener("click",function(){
-  ctState.selfieB64=null;
-  ctEl("ct-selfie-img").hidden=true;
-  ctEl("ct-btn-retake").hidden=true;
-  ctUpdateSignBtn();
-  ctStartSelfie();
-});
-ctEl("ct-btn-capture").addEventListener("click",function(){
-  var video=ctEl("ct-selfie-video");
-  if(!video.videoWidth){ctSelfieError("A câmera ainda está abrindo. Espere um instante e toque em Capturar foto.");return}
-  var w=Math.min(800,video.videoWidth);
-  var h=Math.round(video.videoHeight*w/video.videoWidth);
-  var canvas=document.createElement("canvas");
-  canvas.width=w;canvas.height=h;
-  canvas.getContext("2d").drawImage(video,0,0,w,h);
-  var dataUrl=canvas.toDataURL("image/jpeg",0.85);
-  ctState.selfieB64=dataUrl.split(",")[1]||"";
-  ctEl("ct-selfie-img").src=dataUrl;
-  ctEl("ct-selfie-img").hidden=false;
-  stopContractCamera();
-  ctEl("ct-btn-selfie").hidden=true;
-  ctEl("ct-btn-retake").hidden=false;
-  ctSelfieError("");
-  ctUpdateSignBtn();
-});
 /* código de confirmação */
 function ctRequestCode(channel){
   var hint=ctEl("ct-code-hint");
+  var btns=[ctEl("ct-btn-code-whats"),ctEl("ct-btn-code-email")];
+  btns.forEach(function(b){b.disabled=true});
   hint.hidden=false;hint.classList.remove("error");
   hint.textContent="Enviando o código…";
-  function sent(extra){
+  function sent(contactMasked,extra){
+    btns.forEach(function(b){b.disabled=false});
     hint.classList.remove("error");
-    hint.textContent="Código enviado"+(channel==="whatsapp"?" para o seu WhatsApp":" para o seu e-mail")+
-      ", vale por 10 minutos."+(extra||"");
+    hint.textContent=(contactMasked
+      ?"Código enviado para "+contactMasked
+      :"Código enviado para o seu "+(channel==="whatsapp"?"WhatsApp":"e-mail"))+
+      ", vale por 10 minutos. Se não chegar, toque no outro botão para trocar de canal."+(extra||"");
     ctEl("ct-code").focus();
   }
-  if(!BACKEND_READY){sent(" Demonstração: digite qualquer código de 6 dígitos.");return}
+  if(!BACKEND_READY){sent(null," Demonstração: digite qualquer código de 6 dígitos.");return}
   invokeFn("contracts",{action:"request_code",contract_id:ctState.signId,channel:channel})
-    .then(function(){sent("")},function(err){
+    .then(function(data){sent(data&&data.contact_masked,"")},function(err){
+      btns.forEach(function(b){b.disabled=false});
       hint.classList.add("error");
       hint.textContent=err.message;
     });
@@ -18296,7 +18572,6 @@ function ctUpdateSignBtn(){
   if(ctEl("ct-signer-name").value.trim().length<3)missing.push("nome completo");
   if(ctCpfDigits().length!==11)missing.push("CPF válido");
   if(!ctState.hasSignature)missing.push("desenhar a assinatura");
-  if(!ctState.selfieB64)missing.push("tirar a selfie");
   if(ctEl("ct-code").value.replace(/\D/g,"").length!==6)missing.push("código de 6 dígitos");
   ctEl("ct-btn-sign").disabled=!!missing.length||ctState.signing;
   ctEl("ct-sign-missing").textContent=missing.length?"Falta: "+missing.join(" · "):"Tudo pronto para assinar ✅";
@@ -18312,7 +18587,6 @@ ctEl("ct-code").addEventListener("input",function(){
   ctUpdateSignBtn();
 });
 function ctShowSuccess(contract,downloadUrl){
-  stopContractCamera();
   var code=(contract&&contract.verify_code)||"";
   ctEl("ct-success-code").textContent=code||"—";
   var dl=ctEl("ct-success-download");
@@ -18358,27 +18632,30 @@ ctEl("ct-btn-sign").addEventListener("click",function(){
     signer_name:ctEl("ct-signer-name").value.trim(),
     signer_cpf:ctCpfDigits(),
     read_complete:true,
-    signature_base64:signatureB64,
-    selfie_base64:ctState.selfieB64
+    signature_base64:signatureB64
   }).then(function(data){
     ctState.signing=false;
     ctShowSuccess((data&&data.contract)||{},data&&data.download_url);
   },function(err){fail(err.message)});
 });
 /* --- ADM: contratos de todos os clientes (admin/dono) --- */
+function renderAdmContracts(){
+  var list=ctState.admContracts||[];
+  var filtered=ctFilterContracts(list,ctState.admFilters);
+  ctEl("adm-contracts-list").innerHTML=!list.length
+    ? '<div class="card ct-empty">Nenhum contrato ainda. Quando um cliente anexar e assinar, ele aparece aqui. 📝</div>'
+    : !filtered.length?ctEmptyFilteredHtml()
+    : '<div class="ct-list">'+filtered.map(function(c){return ctItemHtml(c,true)}).join("")+"</div>";
+}
 function loadAdmContracts(){
   if(typeof isModeratorUser==="function"&&isModeratorUser())return;
   var hint=ctEl("adm-contracts-hint");
-  function render(list){
-    hint.hidden=true;
-    ctEl("adm-contracts-list").innerHTML=list.length
-      ? '<div class="ct-list">'+list.map(function(c){return ctItemHtml(c,true)}).join("")+"</div>"
-      : '<div class="card ct-empty">Nenhum contrato ainda. Quando um cliente anexar e assinar, ele aparece aqui. 📝</div>';
-  }
-  if(!BACKEND_READY){render(ctDemoContracts());return}
+  hint.hidden=true;
+  if(!BACKEND_READY){ctState.admContracts=ctDemoContracts();renderAdmContracts();return}
   ctEl("adm-contracts-list").innerHTML='<div class="card ct-empty">Carregando contratos…</div>';
   invokeFn("contracts",{action:"list_all"}).then(function(data){
-    render((data&&data.contracts)||[]);
+    ctState.admContracts=(data&&data.contracts)||[];
+    renderAdmContracts();
   },function(err){
     hint.hidden=false;
     hint.textContent=err.message;
@@ -18386,72 +18663,16 @@ function loadAdmContracts(){
   });
 }
 ctEl("adm-contracts-list").addEventListener("click",function(e){
+  if(e.target.closest("[data-ct-clear-filters]")){
+    ctClearFilters("adm-ct-filter",ctState.admFilters,renderAdmContracts);return;
+  }
+  var del=e.target.closest("[data-ct-delete]");
+  if(del){ctDelete(del.dataset.ctDelete,loadAdmContracts);return}
   var dl=e.target.closest("[data-ct-download]");
   if(dl){ctDownload(dl.dataset.ctDownload);return}
   var cancel=e.target.closest("[data-ct-cancel]");
   if(cancel)ctCancel(cancel.dataset.ctCancel,loadAdmContracts);
 });
-/* --- verificação pública (sem login) --- */
-function openVerifyContract(code,opts){
-  verifyContractCode=String(code||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
-  showView("verificar-contrato",opts||{});
-  ctEl("verify-code").value=verifyContractCode;
-  ctEl("verify-result").innerHTML="";
-  if(verifyContractCode)ctVerify();
-}
-function ctVerify(){
-  var code=ctEl("verify-code").value.trim().toUpperCase();
-  var box=ctEl("verify-result");
-  if(!code){
-    box.innerHTML='<div class="verify-result bad"><h2>Digite o código</h2><p>O código de verificação fica no PDF assinado e na tela de sucesso da assinatura.</p></div>';
-    return;
-  }
-  verifyContractCode=code;
-  syncHash(true);
-  box.innerHTML='<div class="verify-result ok"><p>Verificando…</p></div>';
-  var btn=ctEl("btn-verify-contract");
-  btn.disabled=true;
-  function done(html){btn.disabled=false;box.innerHTML=html}
-  function validHtml(name,when,vc){
-    return '<div class="verify-result ok"><h2>✅ Assinatura válida</h2><p>Assinado por <b>'+
-      esc(name||"—")+"</b> em <b>"+esc(when||"—")+"</b>.<br>Código de verificação: <b>"+
-      esc(vc||code)+"</b></p></div>";
-  }
-  function invalidHtml(){
-    return '<div class="verify-result bad"><h2>❌ Não encontramos um contrato assinado com este código.</h2>'+
-      "<p>Confira o código digitado — ele fica no PDF assinado, do jeitinho que foi gerado.</p></div>";
-  }
-  if(!BACKEND_READY){
-    var demo=ctDemoContracts().filter(function(c){return c.verify_code===code&&c.status==="assinado"})[0];
-    done(demo?validHtml("Cliente D***********","18/12/2026 às 10:24",code):invalidHtml());
-    return;
-  }
-  fetch(SUPABASE_URL+"/functions/v1/contracts",{
-    method:"POST",
-    headers:{"Content-Type":"application/json",apikey:SUPABASE_PUBLISHABLE_KEY,
-      Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY},
-    body:JSON.stringify({action:"verify_public",code:code})
-  }).then(function(res){
-    return res.json().then(function(data){return {status:res.status,data:data}},
-      function(){return {status:res.status,data:null}});
-  }).then(function(r){
-    var d=r.data||{};
-    if(d.valid)done(validHtml(d.signer_name_masked,d.signed_at_br,d.verify_code));
-    else if(r.status>=500)done('<div class="verify-result bad"><h2>Não conseguimos verificar agora.</h2><p>Tente de novo em instantes.</p></div>');
-    else done(invalidHtml());
-  },function(){
-    done('<div class="verify-result bad"><h2>Sem conexão agora.</h2><p>Confira sua internet e tente de novo.</p></div>');
-  });
-}
-ctEl("form-verify-contract").addEventListener("submit",function(e){
-  e.preventDefault();
-  ctVerify();
-});
-ctEl("btn-verify-back").addEventListener("click",function(){
-  if(state.logged){showView("app");showTab("contratos")}
-  else showView("landing");
-});
-
 /* --- assinatura pública pelo link (#/assinar/TOKEN) ---
    Página isolada para o cliente assinar sem conta: o token do link é a
    chave. Sem menu do sistema, sem login, sem Maria — só o contrato e
@@ -18485,7 +18706,12 @@ function psReset(){
   ctEl("ps-signer-cpf").value="";
   ctEl("ps-cpf-informed").hidden=true;
   psState.codeChannels=null;
-  ctEl("ps-code-dest").textContent="";
+  ctEl("ps-btn-code-whats").hidden=true;
+  ctEl("ps-btn-code-whats").disabled=false;
+  ctEl("ps-btn-code-whats").textContent="Receber código no WhatsApp";
+  ctEl("ps-btn-code-email").hidden=true;
+  ctEl("ps-btn-code-email").disabled=false;
+  ctEl("ps-btn-code-email").textContent="Receber código no e-mail";
   ctEl("ps-code").value="";
   ctEl("ps-code-hint").hidden=true;
   ctEl("ps-sign-error").hidden=true;
@@ -18499,7 +18725,6 @@ function psReset(){
   ctEl("ps-btn-read").hidden=false;
   ctEl("ps-btn-read").disabled=true;
   ctEl("ps-pdf-wrap").scrollTop=0;
-  psSetChannel("whatsapp");
   var btn=ctEl("ps-btn-sign");
   btn.disabled=true;btn.textContent="✍️ Assinar contrato";
 }
@@ -18516,7 +18741,9 @@ function openPublicSign(token,opts){
   }
   if(!BACKEND_READY){
     psHandleData({contract:{title:"Contrato de compra e venda (demonstração)",status:"aguardando_assinatura"},
-      original_url:ctState.demoFileUrl,sender_name:"Cliente Demonstração",
+      original_url:ctState.demoFileUrl,
+      sender:{name:"Empresa Demonstração LTDA",doc_type:"cnpj",
+        doc_masked:"12.345.678/0001-**",responsible_name:"Cliente Demonstração"},
       signer_prefill:{name:"Maria Cliente",cpf_masked:"123.***.***-01"},
       code_channels:{whatsapp:true,email:true,
         whatsapp_masked:"(11) 9****-8888",email_masked:"m***@email.com"}});
@@ -18535,6 +18762,10 @@ function openPublicSign(token,opts){
 }
 function psHandleData(data){
   var contract=data.contract||{};
+  if(data.excluded||contract.status==="excluido"){
+    psMessage("Contrato excluído","Este contrato foi excluído por quem enviou. Peça um novo link.");
+    return;
+  }
   if(data.already_signed||contract.status==="assinado"){
     psMessage("Contrato já assinado","Este contrato já foi assinado.",
       data.download_url,contract.verify_code);
@@ -18549,9 +18780,20 @@ function psHandleData(data){
     return;
   }
   ctEl("ps-title").textContent="Assinar: "+(contract.title||"contrato");
-  var sender=ctEl("ps-sender");
-  if(data.sender_name){sender.textContent="Enviado por: "+data.sender_name;sender.hidden=false}
-  else sender.hidden=true;
+  var senderEl=ctEl("ps-sender");
+  var sender=data.sender;
+  if(sender&&sender.name){
+    var docLabel=sender.doc_type==="cnpj"?"CNPJ":sender.doc_type==="cpf"?"CPF"
+      :(String(sender.doc_masked||"").indexOf("/")>=0?"CNPJ":"CPF");
+    senderEl.innerHTML="Enviado e pré-assinado por <b>"+esc(sender.name)+"</b>"+
+      (sender.doc_masked?" · "+docLabel+" "+esc(sender.doc_masked):"")+
+      (sender.responsible_name
+        ?'<span class="ps-sender-resp">Responsável: '+esc(sender.responsible_name)+"</span>":"");
+    senderEl.hidden=false;
+  }else if(data.sender_name){
+    senderEl.textContent="Enviado por: "+data.sender_name;
+    senderEl.hidden=false;
+  }else senderEl.hidden=true;
   psShow("body");
   if(data.original_url){
     ctEl("ps-pdf-full").href=data.original_url;
@@ -18706,55 +18948,60 @@ ctEl("ps-btn-capture").addEventListener("click",function(){
   psUpdateSignBtn();
 });
 /* código de confirmação: vai para o contato informado no envio —
-   o assinante só escolhe o canal, não digita contato aqui */
+   o assinante escolhe o canal tocando num dos dois botões (destino
+   mascarado no próprio botão); canal sem contato informado não
+   aparece. Se um canal falhar ou o código não chegar, os dois
+   botões continuam visíveis para trocar de canal. */
 function psSetupChannels(channels){
   psState.codeChannels=channels||{};
+  var whatsBtn=ctEl("ps-btn-code-whats"),emailBtn=ctEl("ps-btn-code-email");
   var hasWhats=!!psState.codeChannels.whatsapp;
   var hasEmail=!!psState.codeChannels.email;
-  ctEl("ps-channel-whats").hidden=!hasWhats;
-  ctEl("ps-channel-email").hidden=!hasEmail;
-  ctEl("ps-btn-code").disabled=!hasWhats&&!hasEmail;
-  if(hasWhats)psSetChannel("whatsapp");
-  else if(hasEmail)psSetChannel("email");
-  else ctEl("ps-code-dest").textContent=
-    "Nenhum canal de código foi informado para este contrato. Peça ajuda para quem te enviou o link.";
-}
-function psSetChannel(channel){
-  psState.channel=channel;
-  var whats=channel==="whatsapp";
-  ctEl("ps-channel-whats").setAttribute("aria-pressed",whats?"true":"false");
-  ctEl("ps-channel-email").setAttribute("aria-pressed",whats?"false":"true");
-  var masked=psState.codeChannels
-    ? (whats?psState.codeChannels.whatsapp_masked:psState.codeChannels.email_masked)
-    : null;
-  ctEl("ps-code-dest").textContent=masked
-    ? "O código vai para o "+masked+" informado no envio."
-    : "";
-  var btn=ctEl("ps-btn-code");
-  btn.textContent=whats?"Receber código no WhatsApp":"Receber código por e-mail";
-  btn.className="btn btn-block "+(whats?"btn-pix":"btn-brand");
-  ctEl("ps-code-hint").hidden=true;
-}
-ctEl("ps-channel-whats").addEventListener("click",function(){psSetChannel("whatsapp")});
-ctEl("ps-channel-email").addEventListener("click",function(){psSetChannel("email")});
-ctEl("ps-btn-code").addEventListener("click",function(){
+  whatsBtn.hidden=!hasWhats;
+  emailBtn.hidden=!hasEmail;
+  whatsBtn.textContent="Receber código no WhatsApp"+
+    (psState.codeChannels.whatsapp_masked?" ("+psState.codeChannels.whatsapp_masked+")":"");
+  emailBtn.textContent="Receber código no e-mail"+
+    (psState.codeChannels.email_masked?" ("+psState.codeChannels.email_masked+")":"");
   var hint=ctEl("ps-code-hint");
+  if(!hasWhats&&!hasEmail){
+    hint.hidden=false;
+    hint.classList.add("error");
+    hint.textContent="Nenhum canal de código foi informado para este contrato. Peça ajuda para quem te enviou o link.";
+  }else{
+    hint.hidden=true;
+    hint.classList.remove("error");
+  }
+}
+function psRequestCode(channel){
+  psState.channel=channel;
+  var hint=ctEl("ps-code-hint");
+  var btns=[ctEl("ps-btn-code-whats"),ctEl("ps-btn-code-email")];
+  btns.forEach(function(b){b.disabled=true});
   function showHint(msg,isError){
     hint.hidden=false;
     hint.classList.toggle("error",!!isError);
     hint.textContent=msg;
   }
   showHint("Enviando o código…",false);
-  function sent(extra){
-    showHint("Código enviado"+(psState.channel==="whatsapp"?" para o seu WhatsApp":" para o seu e-mail")+
-      ", vale por 10 minutos."+(extra||""),false);
+  function sent(contactMasked,extra){
+    btns.forEach(function(b){b.disabled=false});
+    showHint((contactMasked
+      ?"Código enviado para "+contactMasked
+      :"Código enviado para o seu "+(channel==="whatsapp"?"WhatsApp":"e-mail"))+
+      ", vale por 10 minutos. Se não chegar, toque no outro botão para trocar de canal."+(extra||""),false);
     ctEl("ps-code").focus();
   }
-  if(!BACKEND_READY){sent(" Demonstração: digite qualquer código de 6 dígitos.");return}
+  if(!BACKEND_READY){sent(null," Demonstração: digite qualquer código de 6 dígitos.");return}
   invokeFn("contracts",{action:"request_code",sign_token:psState.token,
-    channel:psState.channel})
-    .then(function(){sent("")},function(err){showHint(err.message,true)});
-});
+    channel:channel})
+    .then(function(data){sent(data&&data.contact_masked,"")},function(err){
+      btns.forEach(function(b){b.disabled=false});
+      showHint(err.message,true);
+    });
+}
+ctEl("ps-btn-code-whats").addEventListener("click",function(){psRequestCode("whatsapp")});
+ctEl("ps-btn-code-email").addEventListener("click",function(){psRequestCode("email")});
 /* validação e assinatura (página pública) */
 function psCpfDigits(){return ctEl("ps-signer-cpf").value.replace(/\D/g,"")}
 function psUpdateSignBtn(){

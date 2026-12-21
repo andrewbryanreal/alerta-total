@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar contrato — Alerta Total</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0a1f44;color:#14213d;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+.marca{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.marca .nome{color:#fff;font-size:22px;font-weight:800;letter-spacing:.5px}
+.marca .sub{color:#f5b301;font-size:13px;font-weight:600}
+.cartao{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:20px;margin:0 0 6px;color:#0a1f44}
+p.lead{color:#5a6b8c;font-size:14px;margin:0 0 18px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:700;color:#0a1f44;margin-bottom:6px}
+input{width:100%;padding:13px 14px;font-size:16px;border:1.5px solid #c9d4e8;border-radius:10px;text-transform:uppercase;letter-spacing:1px}
+button{width:100%;margin-top:12px;padding:14px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:#f5b301;color:#0a1f44;cursor:pointer}
+button:disabled{opacity:.6}
+.selo{border-radius:12px;padding:16px;text-align:center;font-size:19px;font-weight:800;margin-bottom:18px}
+.selo.ok{background:#e6f6ec;color:#0b6e4f;border:1.5px solid #0b6e4f}
+.selo.erro{background:#fdecec;color:#b3261e;border:1.5px solid #b3261e}
+.linha{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #e4eaf5;font-size:14.5px}
+.linha:last-child{border-bottom:0}
+.linha .rot{color:#5a6b8c;font-weight:600;white-space:nowrap}
+.linha .val{font-weight:700;text-align:right;word-break:break-all}
+.nota{color:#5a6b8c;font-size:12.5px;line-height:1.5;margin-top:16px;text-align:center}
+.rodape{color:#8fa3c8;font-size:12px;margin-top:22px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="marca"><svg width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123a7d"/><path d="M256 72l140 48v118c0 92-60 162-140 202C176 400 116 330 116 238V120z" fill="#0a1f44" stroke="#f5b301" stroke-width="14"/><path d="M196 258l44 44 82-88" fill="none" stroke="#f5b301" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="nome">ALERTA TOTAL</div><div class="sub">Verificação de contrato</div></div></div>
+<div class="cartao">
+<h1>Este contrato é autêntico?</h1>
+<p class="lead">Confira se um contrato assinado pelo Alerta Total é válido. Digite o código impresso na página de evidências do PDF (começa com AT-).</p>
+<div id="formulario">
+<label for="codigo">Código de verificação</label>
+<input id="codigo" placeholder="AT-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+<button id="validar" type="button">Validar contrato</button>
+</div>
+<div id="resultado" hidden></div>
+<p class="nota" id="nota">A verificação confirma apenas se o código existe e o contrato foi assinado. Nenhum dado pessoal completo é exibido.</p>
+</div>
+<div class="rodape">Alerta Total</div>
+<script>
+(function(){
+var API='https://xoyngackvjzzljqumntp.supabase.co/functions/v1/contracts';
+var KEY='sb_publishable_YhFrudv0DmKZnuKWqbNOQA_Hed7rlVu';
+var input=document.getElementById('codigo'),btn=document.getElementById('validar'),res=document.getElementById('resultado'),form=document.getElementById('formulario');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtData(iso){if(!iso)return'—';var d=new Date(iso);if(isNaN(d))return'—';return d.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' (Brasília)'}
+function mostrar(html){res.innerHTML=html;res.hidden=false}
+function validar(codigo){
+codigo=String(codigo||'').trim().toUpperCase();
+if(!codigo){mostrar('<div class="selo erro">Digite o código do contrato</div>');return}
+btn.disabled=true;btn.textContent='Verificando…';
+fetch(API,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'verify_public',verify_code:codigo})})
+.then(function(r){return r.json()})
+.then(function(v){
+btn.disabled=false;btn.textContent='Validar contrato';
+if(v&&v.valid){
+form.hidden=true;
+mostrar('<div class="selo ok">✓ Contrato válido</div>'
++'<div class="linha"><span class="rot">Assinante</span><span class="val">'+esc(v.signer_name_masked||'—')+'</span></div>'
++'<div class="linha"><span class="rot">Assinado em</span><span class="val">'+esc(fmtData(v.signed_at))+'</span></div>'
++'<div class="linha"><span class="rot">Código</span><span class="val">'+esc(v.verify_code||codigo)+'</span></div>'
++(v.hash_curto?'<div class="linha"><span class="rot">Hash do PDF</span><span class="val">'+esc(v.hash_curto)+'</span></div>':''));
+}else{
+mostrar('<div class="selo erro">✕ Não localizado</div><p class="nota">Este código não corresponde a um contrato assinado no Alerta Total. Confira o código impresso no PDF e tente de novo.</p>');
+}
+})
+.catch(function(){btn.disabled=false;btn.textContent='Validar contrato';mostrar('<div class="selo erro">Não foi possível verificar agora</div><p class="nota">Tente novamente em instantes.</p>')});
+}
+btn.addEventListener('click',function(){validar(input.value)});
+input.addEventListener('keydown',function(e){if(e.key==='Enter')validar(input.value)});
+var q=new URLSearchParams(location.search).get('codigo');
+if(q){input.value=q.toUpperCase();validar(q)}
+})();
+</script></body></html>
