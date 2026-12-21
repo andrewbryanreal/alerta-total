@@ -3167,6 +3167,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-filters-main label.f{font-size:16px;font-weight:900;color:var(--ink);margin-bottom:9px}
 .ct-filters-main .ct-status-filters button{padding:11px 19px;font-size:15px;color:var(--ink2)}
 .ct-filters-main .ct-status-filters button[aria-pressed="true"]{color:#fff}
+/* chips de status sempre em UMA linha, igual aos chips dos Alertas:
+   no celular a fonte e o respiro encolhem com a largura da tela para
+   Todos + Pendentes + Assinados + Expirados caberem lado a lado
+   (360–430px), sem cair para a segunda linha. A fileira avança 8px
+   sobre o respiro do cartão para ganhar fôlego; a rolagem lateral só
+   aparece se a fonte do aparelho estiver muito ampliada. */
+.ct-filters-main .ct-status-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.ct-filters-main .ct-status-filters::-webkit-scrollbar{display:none}
+.ct-filters-main .ct-status-filters button{flex:none;white-space:nowrap}
+@media(max-width:640px){
+  .ct-filters-main .ct-status-filters{gap:clamp(3.5px,1.1vw,9px);margin:0 -8px;padding:2px 0}
+  .ct-filters-main .ct-status-filters button{flex:1 1 auto;padding:11px clamp(4px,1.3vw,19px);font-size:clamp(10px,2.9vw,15px);letter-spacing:-.02em;min-height:44px}
+}
 .ct-sent-via{font-weight:800;color:var(--brand-ink)}
 .ps-cpf-informed{font-weight:800;color:var(--brand-ink);margin:0 0 10px;font-size:15px}
 .ct-error.ps-error-highlight{font-size:17px;border-width:2.5px;padding:18px}
@@ -5993,7 +6006,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2015";
+const APP_VERSION = "2026-12-21-2022";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
