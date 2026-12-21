@@ -2989,7 +2989,11 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .ct-item-actions .btn{text-decoration:none}
 .ct-empty{text-align:center;color:var(--muted);line-height:1.65;padding:30px 22px;font-size:15.5px}
 .ct-pdf-wrap{height:55vh;overflow:auto;border:2px solid var(--line);border-radius:16px;background:var(--grey-bg);-webkit-overflow-scrolling:touch}
-.ct-pdf-wrap iframe{display:block;width:100%;height:calc(55vh + 180px);border:0;background:#fff}
+.ct-pdf-status{position:sticky;top:0;z-index:2;padding:16px;text-align:center;color:var(--muted);font-weight:700;font-size:15px;line-height:1.55;background:var(--grey-bg)}
+.ct-pdf-status-error{color:var(--bad-ink);background:var(--bad-bg)}
+#ct-pdf-pages,#ps-pdf-pages{display:grid;gap:18px;padding:6px 14px 16px}
+.ct-pdf-page-label{text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin:0 0 6px}
+.ct-pdf-page canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 10px rgba(16,24,40,.10)}
 .ct-read-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .ct-read-done{color:var(--ok);font-weight:900;font-size:15.5px}
 .ct-step{margin-top:22px}
@@ -3014,7 +3018,19 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .verify-result.bad{background:var(--bad-bg);border:1.5px solid #f5c6c0;color:var(--bad-ink)}
 .verify-result h2{margin:0 0 8px;font-size:22px}
 .verify-result p{margin:0}
-@media(max-width:560px){.ct-pdf-wrap{height:50vh}.ct-pdf-wrap iframe{height:calc(50vh + 180px)}.ct-item-actions .btn{flex:1}}
+/* página pública de assinatura (#/assinar/TOKEN): isolada do sistema */
+.ps-sender{font-weight:800;color:var(--brand-ink);margin:0 0 8px;font-size:15.5px}
+.ps-channel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ps-channel .btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ct-send-result{margin-top:16px;line-height:1.6;font-size:15px}
+.ct-send-result .ct-send-ok{color:var(--ok);font-weight:900}
+.ct-send-result .ct-send-warn{background:var(--warn-bg);border:1.5px solid #f2d5a7;color:var(--warn);border-radius:14px;padding:13px 15px;font-weight:800}
+.ct-send-result .ct-send-actions{display:grid;gap:10px;margin-top:12px}
+.ct-send-result .ct-send-actions .btn{text-decoration:none}
+.ct-send-link{width:100%;margin-top:12px}
+.ps-cpf-informed{font-weight:800;color:var(--brand-ink);margin:0 0 10px;font-size:15px}
+.ct-error.ps-error-highlight{font-size:17px;border-width:2.5px;padding:18px}
+@media(max-width:560px){.ct-pdf-wrap{height:50vh}.ct-item-actions .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -4810,7 +4826,10 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
             <div class="card">
               <h2 style="margin:0 0 6px;font-size:20px">1. Leia o contrato</h2>
               <p style="margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15px">Role o documento até o fim para liberar a assinatura.</p>
-              <div class="ct-pdf-wrap" id="ct-pdf-wrap"><iframe id="ct-pdf-frame" title="Contrato para leitura"></iframe></div>
+              <div class="ct-pdf-wrap" id="ct-pdf-wrap">
+                <div class="ct-pdf-status" id="ct-pdf-status" role="status" aria-live="polite" hidden></div>
+                <div id="ct-pdf-pages"></div>
+              </div>
               <div class="ct-read-row">
                 <a class="btn btn-ghost btn-sm" id="ct-pdf-full" href="#" target="_blank" rel="noopener noreferrer">Abrir PDF em tela cheia</a>
                 <button class="btn btn-brand btn-sm" id="ct-btn-read" type="button" disabled>Li o contrato inteiro</button>
@@ -5356,6 +5375,123 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
   </main>
 </div>
 
+<!-- ================= ASSINAR CONTRATO (pública, pelo link do cliente) =================
+     Página isolada: sem menu do sistema, sem login, sem Maria. Só o
+     contrato e os passos da assinatura. Nada aqui leva para dentro. -->
+<div class="view" id="view-assinar">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <span class="logo">
+        <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Alerta <em>Total</em><small>Assinatura de contrato</small></span>
+      </span>
+    </div>
+  </header>
+  <main class="legal-shell" style="max-width:680px;padding-top:22px">
+    <div id="ps-loading" class="card ct-empty">Carregando o contrato…</div>
+
+    <div id="ps-message" class="card" style="padding:30px 26px;text-align:center" hidden>
+      <h1 id="ps-message-title" style="font-size:26px;margin:0 0 12px;font-weight:900">Assinatura de contrato</h1>
+      <p id="ps-message-text" style="color:var(--muted);line-height:1.65;font-size:16px;margin:0 auto 22px;max-width:32rem"></p>
+      <div class="ct-success-actions">
+        <a class="btn btn-accent btn-block" id="ps-message-download" href="#" target="_blank" rel="noopener noreferrer" hidden>⬇️ Baixar PDF assinado</a>
+        <a class="btn btn-ghost btn-block" id="ps-message-verify" href="#/verificar-contrato" hidden>Ver verificação do contrato</a>
+      </div>
+    </div>
+
+    <div id="ps-body" hidden>
+      <h1 id="ps-title" style="font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;font-weight:900">Assinar contrato</h1>
+      <p class="ps-sender" id="ps-sender" hidden></p>
+      <p style="color:var(--muted);line-height:1.65;font-size:16px;margin:0 0 22px">Leia o contrato inteiro, confira seus dados, assine com o dedo, tire a selfie e confirme com o código. Não precisa de conta.</p>
+
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:20px">1. Leia o contrato</h2>
+        <p style="margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15px">Role o documento até o fim para liberar a assinatura.</p>
+        <div class="ct-pdf-wrap" id="ps-pdf-wrap">
+          <div class="ct-pdf-status" id="ps-pdf-status" role="status" aria-live="polite" hidden></div>
+          <div id="ps-pdf-pages"></div>
+        </div>
+        <div class="ct-read-row">
+          <a class="btn btn-ghost btn-sm" id="ps-pdf-full" href="#" target="_blank" rel="noopener noreferrer">Abrir PDF em tela cheia</a>
+          <button class="btn btn-brand btn-sm" id="ps-btn-read" type="button" disabled>Li o contrato inteiro</button>
+          <span class="ct-read-done" id="ps-read-done" hidden>✓ Leitura concluída</span>
+        </div>
+      </div>
+
+      <div class="card ct-step">
+        <h2>2. Seus dados</h2>
+        <p>Quem está assinando este contrato.</p>
+        <div class="field">
+          <label class="f" for="ps-signer-name">Nome completo</label>
+          <input id="ps-signer-name" placeholder="Seu nome completo" autocomplete="name">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <p class="ps-cpf-informed" id="ps-cpf-informed" hidden></p>
+          <label class="f" for="ps-signer-cpf">Confirme seu CPF</label>
+          <input id="ps-signer-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="card ct-step">
+        <h2>3. Sua assinatura</h2>
+        <p>Desenhe sua assinatura com o dedo (ou o mouse) no quadro abaixo.</p>
+        <canvas class="ct-sign-canvas" id="ps-sign-canvas" aria-label="Quadro para desenhar a assinatura"></canvas>
+        <div class="ct-btn-row">
+          <button class="btn btn-ghost btn-sm" id="ps-btn-clear-sign" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card ct-step">
+        <h2>4. Selfie ao vivo 📸</h2>
+        <p>Sua foto será usada como prova da assinatura e ficará guardada junto ao contrato assinado. Ao tirar a selfie, você concorda com esse uso. A foto é tirada agora, pela câmera — não dá para enviar da galeria.</p>
+        <video class="ct-selfie-video" id="ps-selfie-video" playsinline muted hidden></video>
+        <img class="ct-selfie-img" id="ps-selfie-img" alt="Sua selfie capturada para a assinatura" hidden>
+        <div class="ct-btn-row">
+          <button class="btn btn-brand" id="ps-btn-selfie" type="button">📸 Tirar selfie</button>
+          <button class="btn btn-accent" id="ps-btn-capture" type="button" hidden>Capturar foto</button>
+          <button class="btn btn-ghost" id="ps-btn-retake" type="button" hidden>Tirar de novo</button>
+        </div>
+        <p class="hint error" id="ps-selfie-error" role="alert" hidden></p>
+      </div>
+
+      <div class="card ct-step">
+        <h2>5. Código de confirmação</h2>
+        <p>Escolha onde quer receber o código de 6 dígitos para confirmar que é você.</p>
+        <div class="ps-channel" role="group" aria-label="Onde receber o código">
+          <button class="btn btn-ghost" id="ps-channel-whats" type="button" aria-pressed="true">WhatsApp</button>
+          <button class="btn btn-ghost" id="ps-channel-email" type="button" aria-pressed="false">E-mail</button>
+        </div>
+        <p class="ps-cpf-informed" id="ps-code-dest" style="margin-bottom:14px"></p>
+        <button class="btn btn-pix btn-block" id="ps-btn-code" type="button">Receber código no WhatsApp</button>
+        <p class="hint" id="ps-code-hint" role="status" aria-live="polite" hidden></p>
+        <div class="field" style="margin:16px 0 0">
+          <label class="f" for="ps-code">Código de 6 dígitos</label>
+          <input id="ps-code" class="ct-code-input" placeholder="000000" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+        </div>
+      </div>
+
+      <p class="ct-clause">Ao assinar, você reconhece a validade desta assinatura eletrônica (Lei 14.063/2020) e das evidências registradas (selfie, código de confirmação, IP, data/hora e hash do documento).</p>
+      <div class="ct-error" id="ps-sign-error" role="alert" hidden></div>
+      <button class="btn btn-accent btn-block" id="ps-btn-sign" type="button" style="margin-top:18px;padding:18px;font-size:17.5px" disabled>✍️ Assinar contrato</button>
+      <p class="hint" id="ps-sign-missing" style="text-align:center;margin-top:12px"></p>
+    </div>
+
+    <div id="ps-success" hidden>
+      <div class="card ct-success">
+        <span class="ct-success-ic" aria-hidden="true">✅</span>
+        <h2>Contrato assinado!</h2>
+        <p>Pronto! Seu contrato foi assinado. Baixe o PDF assinado e guarde com você.</p>
+        <p style="margin-bottom:0">Código de verificação:</p>
+        <span class="ct-verify-code" id="ps-success-code">—</span>
+        <div class="ct-success-actions">
+          <a class="btn btn-accent btn-block" id="ps-success-download" href="#" target="_blank" rel="noopener noreferrer">⬇️ Baixar PDF assinado</a>
+          <a class="btn btn-ghost btn-block" id="ps-success-verify" href="#/verificar-contrato">Ver verificação do contrato</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
 <!-- ================= EXCLUIR CONTA (pública) ================= -->
 <div class="view" id="view-excluir-conta">
   <header class="topbar">
@@ -5432,12 +5568,13 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     else if(route==="privacidade"||route==="termos")view="legal";
     else if(route==="excluir-conta")view="excluir-conta";
     else if(route==="verificar-contrato")view="verificar-contrato";
+    else if(route==="assinar")view="assinar";
     else if(hint&&!/access_token=|code=/.test(h)){
       var last=null;
       try{last=sessionStorage.getItem("alerta_last_route")}catch(e){}
       view="app";tab=(!route&&last&&tabs[last.split("/")[0]])?tabs[last.split("/")[0]]:"painel";
     }
-    ["landing","login","app","consulta","legal","vigia","excluir-conta","verificar-contrato"].forEach(function(v){
+    ["landing","login","app","consulta","legal","vigia","excluir-conta","verificar-contrato","assinar"].forEach(function(v){
       var el=document.getElementById("view-"+v);
       if(el)el.classList.toggle("active",v===view);
     });
@@ -5478,7 +5615,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-0526";
+const APP_VERSION = "2026-12-21-0543";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -5700,6 +5837,7 @@ var ROUTES={
   contrato:{view:"app",tab:"contrato"},
   contratos:{view:"app",tab:"contratos"},
   "verificar-contrato":{view:"verificar-contrato"},
+  assinar:{view:"assinar"},
   pagamento:{view:"app",tab:"pagamento"},
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
@@ -5751,6 +5889,11 @@ function routeFromHash(){
     var vc=String(parts[1]||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
     return vc?"verificar-contrato/"+vc:"verificar-contrato";
   }
+  /* assinatura pública pelo link do cliente: #/assinar/TOKEN (sem login) */
+  if(r==="assinar"){
+    var tk=String(parts[1]||"").replace(/[^A-Za-z0-9._~-]/g,"").slice(0,300);
+    return tk?"assinar/"+tk:"assinar";
+  }
   return ROUTES[r]?r:"__unknown__";
 }
 function routeBase(route){return String(route||"").split("/")[0]}
@@ -5792,6 +5935,7 @@ function currentRoute(){
   if(currentView==="consulta")return "consulta";
   if(currentView==="vigia")return "vigia-em-acao";
   if(currentView==="verificar-contrato")return "verificar-contrato"+(typeof verifyContractCode!=="undefined"&&verifyContractCode?"/"+verifyContractCode:"");
+  if(currentView==="assinar")return "assinar"+(typeof publicSignToken!=="undefined"&&publicSignToken?"/"+publicSignToken:"");
   return "inicio";
 }
 function setPendingRoute(route){
@@ -5871,11 +6015,17 @@ function showView(name,opts){
     requireLogin(tabRoute(currentTab));
     return;
   }
+  /* saiu da tela de assinatura (dono ou cliente): para a renderização do PDF */
+  if(typeof ctPdf!=="undefined"&&ctPdf&&ctPdf.target&&typeof ctPdfDestroy==="function"){
+    if(name!=="assinar"&&ctPdf.target.wrap==="ps-pdf-wrap")ctPdfDestroy();
+    else if(name!=="app"&&ctPdf.target.wrap==="ct-pdf-wrap")ctPdfDestroy();
+  }
+  if(name!=="assinar"&&typeof stopPsCamera==="function")stopPsCamera();
   currentView=name;
-  ["landing","login","app","consulta","legal","vigia","excluir-conta","verificar-contrato"].forEach(function(v){
+  ["landing","login","app","consulta","legal","vigia","excluir-conta","verificar-contrato","assinar"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
-  if(name!=="consulta"&&name!=="legal"&&name!=="vigia"&&name!=="excluir-conta"&&name!=="verificar-contrato")lastView=name;
+  if(name!=="consulta"&&name!=="legal"&&name!=="vigia"&&name!=="excluir-conta"&&name!=="verificar-contrato"&&name!=="assinar")lastView=name;
   if(name==="consulta")renderConsultPlanInvite();
   if(name==="app")rememberRoute(currentRoute());
   if(name==="landing"&&!opts.keepPending)clearPendingRoute();
@@ -6848,6 +6998,7 @@ function showTab(tab,opts){
   window.scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
   syncHash(opts.replace);
   if(tab!=="contratos"&&typeof stopContractCamera==="function")stopContractCamera();
+  if(tab!=="contratos"&&typeof ctPdfDestroy==="function")ctPdfDestroy();
   if(tab==="adm")loadAdmin();
   else if(tab==="contratos"&&typeof onContratosTab==="function")onContratosTab();
   else if(tab==="capivara")onCapivaraTab();
@@ -6916,6 +7067,10 @@ function applyRoute(route,opts){
   if(def.view==="legal")setLegal(def.legal);
   if(def.view==="verificar-contrato"&&typeof openVerifyContract==="function"){
     openVerifyContract(route.split("/")[1]||"",opts);
+    return;
+  }
+  if(def.view==="assinar"&&typeof openPublicSign==="function"){
+    openPublicSign(route.split("/")[1]||"",opts);
     return;
   }
   showView(def.view,opts);
@@ -7373,6 +7528,7 @@ function maybeWhatsGate(){
   var autoSend=waAutoSendNext;
   waAutoSendNext=false;
   if(!BACKEND_READY||!state.logged||!profileLoaded||!state.profile)return;
+  if(currentView==="assinar")return; /* página pública do cliente: nada do sistema por cima */
   if(profileIsBanned(state.profile))return;
   if(!whatsappNeedsConfirm(state.profile))return;
   if(waGateDismissed||waGateOpen)return;
@@ -11895,7 +12051,7 @@ var enteringApp=null;
 function navigateAfterLogin(){
   if(state.pendingPlan){clearPendingRoute();openContract({replace:true});return}
   if(currentView==="app"){clearPendingRoute();syncHash(true);return}
-  if(currentView==="consulta"||currentView==="legal"||currentView==="vigia"||currentView==="excluir-conta"){clearPendingRoute();syncHash(true);return}
+  if(currentView==="consulta"||currentView==="legal"||currentView==="vigia"||currentView==="excluir-conta"||currentView==="assinar"){clearPendingRoute();syncHash(true);return}
   if(pendingRoute&&isAppRoute(pendingRoute)){
     var pr=pendingRoute;
     clearPendingRoute();
@@ -17352,6 +17508,13 @@ function restoreDemoSession(){
 var verifyContractCode="";
 var ctState={contracts:[],hasPlan:null,signId:null,read:false,hasSignature:false,
   selfieB64:null,stream:null,signing:false,file:null,demoContracts:null,demoFileUrl:null};
+/* estado da exibição do PDF nas telas de assinatura (pdf.js sob demanda);
+   o mesmo renderizador serve a tela do dono e a página pública do cliente,
+   só muda o alvo (target) — nunca os dois ao mesmo tempo */
+var CT_PDF_OWNER={wrap:"ct-pdf-wrap",status:"ct-pdf-status",pages:"ct-pdf-pages",readBtn:"ct-btn-read"};
+var ctPdf={seq:0,loadingTask:null,doc:null,renderTasks:[],url:null,
+  renderedAll:false,failed:false,lastWidth:0,resizeTimer:null,libPromise:null,
+  target:CT_PDF_OWNER,isRead:null};
 var CT_STATUS={
   aguardando_assinatura:{label:"Aguardando assinatura",chip:"chip-warn"},
   assinado:{label:"Assinado",chip:"chip-ok"},
@@ -17359,11 +17522,15 @@ var CT_STATUS={
   cancelado:{label:"Cancelado",chip:"chip-bad"}
 };
 function ctEl(id){return document.getElementById(id)}
-function ctChip(status){
+function ctChip(status,contract){
+  /* aguardando, mas o cliente já leu pelo link: o status conta isso */
+  if(status==="aguardando_assinatura"&&contract&&contract.read_completed_at)
+    return '<span class="chip chip-blue">Leu o contrato</span>';
   var s=CT_STATUS[status]||{label:String(status||"—"),chip:"chip-grey"};
   return '<span class="chip '+s.chip+'">'+esc(s.label)+"</span>";
 }
 function ctShowView(which){
+  if(which!=="sign")ctPdfDestroy();
   ctEl("ct-view-list").hidden=which!=="list";
   ctEl("ct-view-sign").hidden=which!=="sign";
   ctEl("ct-view-success").hidden=which!=="success";
@@ -17413,10 +17580,14 @@ function ctItemHtml(c,adm){
   if(c.status==="assinado"&&c.signed_at)meta.push("Assinado em "+esc(fmtDateBR(c.signed_at))+
     (c.signer_name?" por "+esc(c.signer_name):"")+(c.signer_cpf_masked?" ("+esc(c.signer_cpf_masked)+")":""));
   if(c.status==="aguardando_assinatura"&&c.expires_at)meta.push("Assinar até "+esc(fmtDateBR(c.expires_at)));
+  if(c.link_sent_at)meta.push("Link enviado em "+esc(fmtDateBR(c.link_sent_at)));
   if(c.verify_code)meta.push("Código de verificação: "+esc(c.verify_code));
   var actions="";
   if(c.status==="aguardando_assinatura"){
-    if(!adm)actions+='<button class="btn btn-accent btn-sm" data-ct-sign="'+esc(c.id)+'" type="button">✍️ Assinar</button>';
+    if(!adm){
+      actions+='<button class="btn btn-accent btn-sm" data-ct-sign="'+esc(c.id)+'" type="button">✍️ Assinar</button>';
+      actions+='<button class="btn btn-brand btn-sm" data-ct-send="'+esc(c.id)+'" type="button">📩 Enviar para o cliente assinar</button>';
+    }
     actions+='<button class="btn btn-ghost btn-sm" data-ct-cancel="'+esc(c.id)+'" type="button" style="color:var(--bad)">Cancelar</button>';
   }
   if(c.status==="assinado"){
@@ -17424,7 +17595,7 @@ function ctItemHtml(c,adm){
     if(c.verify_code)actions+='<a class="btn btn-ghost btn-sm" href="#/verificar-contrato/'+esc(c.verify_code)+'">Ver verificação</a>';
   }
   return '<div class="card ct-item"><div class="ct-item-top"><h3>'+esc(c.title||"Contrato sem título")+
-    "</h3>"+ctChip(c.status)+'</div><p class="ct-item-meta">'+meta.join("<br>")+"</p>"+
+    "</h3>"+ctChip(c.status,c)+'</div><p class="ct-item-meta">'+meta.join("<br>")+"</p>"+
     (actions?'<div class="ct-item-actions">'+actions+"</div>":"")+"</div>";
 }
 function renderContracts(){
@@ -17547,9 +17718,170 @@ function ctCancel(id,after){
     });
   });
 }
+/* --- enviar para o cliente assinar pelo link público (#/assinar/TOKEN) --- */
+function ctWhatsDigits(v){
+  var d=String(v||"").replace(/\D/g,"");
+  if((d.length===12||d.length===13)&&d.indexOf("55")===0)return d;
+  if(d.length===10||d.length===11)return "55"+d;
+  return d;
+}
+function ctValidCpf(v){
+  var d=String(v||"").replace(/\D/g,"");
+  if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;
+  for(var t=9;t<11;t++){
+    var sum=0;
+    for(var i=0;i<t;i++)sum+=Number(d[i])*(t+1-i);
+    var check=(sum*10)%11;
+    if(check===10)check=0;
+    if(check!==Number(d[t]))return false;
+  }
+  return true;
+}
+function ctValidWhatsMobile(v){
+  var d=String(v||"").replace(/\D/g,"");
+  if((d.length===12||d.length===13)&&d.indexOf("55")===0)d=d.slice(2);
+  /* celular BR: DDD (11–99) + 9 dígitos começando com 9 */
+  return d.length===11&&Number(d.slice(0,2))>=11&&d[2]==="9";
+}
+function ctMaskCpf(el){
+  var d=el.value.replace(/\D/g,"").slice(0,11);
+  el.value=d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+}
+function ctMaskWhats(el){
+  var d=el.value.replace(/\D/g,"");
+  if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);
+  d=d.slice(0,11);
+  if(d.length>6)el.value="("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(d.length-4);
+  else if(d.length>2)el.value="("+d.slice(0,2)+") "+d.slice(2);
+  else if(d.length)el.value="("+d;
+  else el.value="";
+}
+function ctCopyText(text){
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    var ok=false;
+    try{ok=document.execCommand("copy")}catch(e){}
+    ta.remove();
+    return ok;
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback()});
+  return Promise.resolve(fallback());
+}
+function ctOpenSendPanel(id){
+  var c=ctFindContract(id);
+  openModal('<h2 id="modal-title">Enviar para o cliente assinar</h2>'+
+    '<p class="sub">“'+esc((c&&c.title)||"Contrato")+'” — o cliente recebe um link, lê e assina sem precisar entrar no sistema.</p>'+
+    '<div class="field"><label class="f" for="ct-send-name">Nome completo de quem vai assinar</label>'+
+    '<input id="ct-send-name" placeholder="Nome completo do cliente" autocomplete="off" value="'+esc((c&&c.signer_name)||"")+'"></div>'+
+    '<div class="field"><label class="f" for="ct-send-cpf">CPF de quem vai assinar</label>'+
+    '<input id="ct-send-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" value="'+esc((c&&c.signer_cpf)||"")+'"></div>'+
+    '<div class="field"><label class="f" for="ct-send-whats">WhatsApp do cliente</label>'+
+    '<input id="ct-send-whats" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="off" value="'+esc((c&&c.signer_whatsapp)||"")+'"></div>'+
+    '<div class="field"><label class="f" for="ct-send-email">E-mail do cliente (opcional)</label>'+
+    '<input id="ct-send-email" placeholder="cliente@email.com" inputmode="email" autocomplete="off" value="'+esc((c&&c.signer_email)||"")+'"></div>'+
+    '<div style="display:grid;gap:10px">'+
+    '<button class="btn btn-pix btn-block" id="ct-send-whats-btn" type="button">Enviar no WhatsApp</button>'+
+    '<button class="btn btn-brand btn-block" id="ct-send-email-btn" type="button">Enviar por e-mail</button>'+
+    '<button class="btn btn-ghost btn-block" id="ct-send-link-btn" type="button">Copiar link</button></div>'+
+    '<div class="ct-send-result" id="ct-send-result" aria-live="polite"></div>');
+  var nameEl=ctEl("ct-send-name"),cpfEl=ctEl("ct-send-cpf"),
+    whatsEl=ctEl("ct-send-whats"),emailEl=ctEl("ct-send-email");
+  var result=ctEl("ct-send-result");
+  var btns=[ctEl("ct-send-whats-btn"),ctEl("ct-send-email-btn"),ctEl("ct-send-link-btn")];
+  if(whatsEl.value)ctMaskWhats(whatsEl);
+  if(cpfEl.value)ctMaskCpf(cpfEl);
+  whatsEl.addEventListener("input",function(){ctMaskWhats(whatsEl)});
+  cpfEl.addEventListener("input",function(){ctMaskCpf(cpfEl)});
+  function showError(msg){
+    result.innerHTML='<div class="ct-error" style="margin-top:0">'+esc(msg)+"</div>";
+  }
+  function showLinkBox(signUrl){
+    return '<input class="ct-send-link" id="ct-send-link-text" readonly value="'+esc(signUrl)+'" aria-label="Link de assinatura">';
+  }
+  function copyAndConfirm(signUrl){
+    ctCopyText(signUrl).then(function(ok){
+      result.innerHTML=ok
+        ? '<p class="ct-send-ok" style="margin:0">Link copiado ✓</p>'+showLinkBox(signUrl)
+        : '<p style="margin:0;font-weight:800">Copie o link abaixo e envie para o cliente:</p>'+showLinkBox(signUrl);
+      var box=ctEl("ct-send-link-text");
+      if(box&&!ok){box.focus();box.select()}
+    });
+  }
+  function send(channel){
+    var name=nameEl.value.trim();
+    var cpf=cpfEl.value.replace(/\D/g,"");
+    var whats=ctWhatsDigits(whatsEl.value);
+    var email=emailEl.value.trim();
+    if(name.length<3){showError("Digite o nome completo de quem vai assinar.");nameEl.focus();return}
+    if(!ctValidCpf(cpf)){showError("Confira o CPF de quem vai assinar: ele precisa ser um CPF válido, com os 11 dígitos.");cpfEl.focus();return}
+    if(!ctValidWhatsMobile(whatsEl.value)){showError("Confira o WhatsApp do cliente: precisa ser celular com DDD + 9 dígitos, ex.: (11) 99999-9999.");whatsEl.focus();return}
+    if(channel==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showError("Digite o e-mail do cliente para enviar por e-mail.");emailEl.focus();return;
+    }
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showError("Confira o e-mail do cliente ou deixe o campo vazio.");emailEl.focus();return;
+    }
+    btns.forEach(function(b){b.disabled=true});
+    result.innerHTML='<p style="margin:0;color:var(--muted);font-weight:700">'+
+      (channel==="link"?"Gerando o link…":"Enviando…")+"</p>";
+    function done(){btns.forEach(function(b){b.disabled=false})}
+    function handle(data){
+      done();
+      var signUrl=(data&&data.sign_url)||"";
+      if(c)c.link_sent_at=new Date().toISOString();
+      loadContracts();
+      if(channel==="whatsapp"&&data&&data.whatsapp_sent===true){
+        result.innerHTML='<p class="ct-send-ok" style="margin:0">Link enviado no WhatsApp do cliente ✓</p>';
+        return;
+      }
+      if(channel==="whatsapp"){
+        var texto="Olá "+name+"! Te enviei um contrato para assinar no Alerta Total. Toque no link para ler e assinar: "+signUrl;
+        result.innerHTML='<div class="ct-send-warn">O envio automático ainda não está liberado. Envie você mesmo pelo seu WhatsApp:</div>'+
+          '<div class="ct-send-actions">'+
+          '<a class="btn btn-pix btn-block" href="https://wa.me/'+whats+"?text="+encodeURIComponent(texto)+'" target="_blank" rel="noopener noreferrer">Abrir no meu WhatsApp</a>'+
+          '<button class="btn btn-ghost btn-block" id="ct-send-copy-btn" type="button">Copiar link</button></div>';
+        ctEl("ct-send-copy-btn").addEventListener("click",function(){copyAndConfirm(signUrl)});
+        return;
+      }
+      if(channel==="email"&&data&&data.email_sent===false){
+        result.innerHTML='<div class="ct-send-warn">Não consegui enviar o e-mail agora. Copie o link e envie para o cliente:</div>'+
+          '<div class="ct-send-actions">'+
+          '<button class="btn btn-ghost btn-block" id="ct-send-copy-btn" type="button">Copiar link</button></div>';
+        ctEl("ct-send-copy-btn").addEventListener("click",function(){copyAndConfirm(signUrl)});
+        return;
+      }
+      if(channel==="email"){
+        result.innerHTML='<p class="ct-send-ok" style="margin:0">Link enviado por e-mail para '+esc(email)+" ✓</p>";
+        return;
+      }
+      copyAndConfirm(signUrl);
+    }
+    if(!BACKEND_READY){
+      setTimeout(function(){
+        handle({sign_url:"https://alertatotal.app/#/assinar/AT-DEMO",
+          whatsapp_sent:false,email_sent:true});
+      },400);
+      return;
+    }
+    invokeFn("contracts",{action:"send_link",contract_id:id,channel:channel,
+      signer_name:name,signer_cpf:cpf,signer_whatsapp:whats,signer_email:email})
+    .then(handle,function(err){
+      done();
+      showError(err.message);
+    });
+  }
+  btns[0].addEventListener("click",function(){send("whatsapp")});
+  btns[1].addEventListener("click",function(){send("email")});
+  btns[2].addEventListener("click",function(){send("link")});
+}
 ctEl("ct-list").addEventListener("click",function(e){
   var sign=e.target.closest("[data-ct-sign]");
   if(sign){openSignContract(sign.dataset.ctSign);return}
+  var send=e.target.closest("[data-ct-send]");
+  if(send){ctOpenSendPanel(send.dataset.ctSend);return}
   var dl=e.target.closest("[data-ct-download]");
   if(dl){ctDownload(dl.dataset.ctDownload);return}
   var cancel=e.target.closest("[data-ct-cancel]");
@@ -17559,6 +17891,7 @@ ctEl("ct-list").addEventListener("click",function(e){
 function ctResetSignForm(){
   ctState.read=false;ctState.hasSignature=false;ctState.selfieB64=null;ctState.signing=false;
   stopContractCamera();
+  ctPdfDestroy();
   ctEl("ct-signer-name").value="";
   ctEl("ct-signer-cpf").value="";
   ctEl("ct-code").value="";
@@ -17588,14 +17921,13 @@ function openSignContract(id){
     ctEl("ct-sign-title").textContent="Assinar: "+((contract&&contract.title)||"contrato");
     ctEl("ct-sign-loading").hidden=true;
     ctEl("ct-sign-body").hidden=false;
-    var frame=ctEl("ct-pdf-frame");
     if(originalUrl){
-      frame.src=originalUrl;
       ctEl("ct-pdf-full").href=originalUrl;
       ctEl("ct-pdf-full").hidden=false;
       ctEl("ct-pdf-wrap").hidden=false;
+      ctPdfStart(originalUrl);
     }else{
-      frame.removeAttribute("src");
+      ctPdfDestroy();
       ctEl("ct-pdf-full").hidden=true;
       ctEl("ct-pdf-wrap").hidden=true;
       ctEl("ct-btn-read").disabled=false;
@@ -17604,10 +17936,6 @@ function openSignContract(id){
     ctEl("ct-btn-code-whats").hidden=!hasWhatsapp;
     if(readDone)ctMarkReadUi();
     requestAnimationFrame(function(){ctInitSignCanvas();ctUpdateSignBtn()});
-    setTimeout(function(){
-      var wrap=ctEl("ct-pdf-wrap");
-      if(!ctState.read&&wrap.scrollHeight<=wrap.clientHeight+24)ctEl("ct-btn-read").disabled=false;
-    },700);
   }
   if(!BACKEND_READY){
     var demo=ctFindContract(id);
@@ -17633,10 +17961,191 @@ ctEl("ct-sign-back").addEventListener("click",function(){
   ctShowView("list");
   loadContracts();
 });
+/* --- contrato renderizado na própria tela com pdf.js ---
+   Iframe não mostra PDF inline no Chrome Android (vira um cartão
+   "original.pdf" com botão Abrir), então as páginas são desenhadas em
+   canvas dentro do ct-pdf-wrap. O pdf.js só carrega ao abrir a tela de
+   assinatura. A leitura só libera com todas as páginas renderizadas E
+   a rolagem no fim; tela cheia é só um extra (fallback se falhar). */
+var CT_PDF_ERR="Não consegui exibir este PDF aqui. Confira o arquivo ou use o botão Abrir PDF em tela cheia.";
+var CT_PDF_ERR_PWD="Este PDF está protegido por senha e não pode ser exibido aqui. Anexe uma cópia sem senha ou use o botão Abrir PDF em tela cheia.";
+function ctPdfEl(key){return ctEl(ctPdf.target[key])}
+function ctPdfReadDone(){return ctPdf.isRead?ctPdf.isRead():ctState.read}
+function ctPdfStatus(text,isError){
+  var s=ctPdfEl("status");
+  if(!s)return;
+  s.textContent=text||"";
+  s.classList.toggle("ct-pdf-status-error",!!isError);
+  s.hidden=!text;
+}
+function ctPdfCancelRenders(){
+  ctPdf.seq++;
+  ctPdf.renderTasks.forEach(function(t){try{t.cancel()}catch(e){}});
+  ctPdf.renderTasks=[];
+  return ctPdf.seq;
+}
+function ctPdfDestroy(){
+  if(typeof ctPdf==="undefined"||!ctPdf)return;
+  ctPdfCancelRenders();
+  if(ctPdf.resizeTimer){clearTimeout(ctPdf.resizeTimer);ctPdf.resizeTimer=null}
+  if(ctPdf.loadingTask){
+    try{var p=ctPdf.loadingTask.destroy();if(p&&p.catch)p.catch(function(){})}catch(e){}
+    ctPdf.loadingTask=null;
+  }
+  ctPdf.doc=null;ctPdf.url=null;ctPdf.renderedAll=false;ctPdf.failed=false;ctPdf.lastWidth=0;
+  var pages=ctPdfEl("pages");
+  if(pages)pages.innerHTML="";
+  ctPdfStatus("");
+  ctPdf.target=CT_PDF_OWNER;ctPdf.isRead=null;
+}
+function ctPdfLoadLib(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(ctPdf.libPromise)return ctPdf.libPromise;
+  ctPdf.libPromise=new Promise(function(resolve,reject){
+    var s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload=function(){
+      if(window.pdfjsLib){
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc=
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        resolve(window.pdfjsLib);
+      }else{ctPdf.libPromise=null;reject(new Error("pdf.js não carregou"))}
+    };
+    s.onerror=function(){ctPdf.libPromise=null;s.remove();reject(new Error("pdf.js não carregou"))};
+    document.head.appendChild(s);
+  });
+  return ctPdf.libPromise;
+}
+function ctPdfCheckRead(){
+  if(ctPdfReadDone()||!ctPdf.renderedAll)return;
+  var wrap=ctPdfEl("wrap");
+  if(wrap.scrollTop+wrap.clientHeight>=wrap.scrollHeight-24)
+    ctPdfEl("readBtn").disabled=false;
+}
+function ctPdfFail(seq,msg){
+  if(seq!==ctPdf.seq)return;
+  ctPdf.failed=true;ctPdf.renderedAll=false;
+  ctPdfEl("pages").innerHTML="";
+  ctPdfStatus(msg,true);
+  if(!ctPdfReadDone())ctPdfEl("readBtn").disabled=true;
+  if(ctPdf.loadingTask){
+    try{var p=ctPdf.loadingTask.destroy();if(p&&p.catch)p.catch(function(){})}catch(e){}
+    ctPdf.loadingTask=null;ctPdf.doc=null;
+  }
+}
+function ctPdfRenderPages(seq,doc,keepReadEnabled,scrollRatio){
+  var total=doc.numPages;
+  var pagesEl=ctPdfEl("pages");
+  pagesEl.innerHTML="";
+  ctPdf.renderedAll=false;
+  ctPdf.lastWidth=ctPdfEl("wrap").clientWidth;
+  function done(){
+    if(seq!==ctPdf.seq)return;
+    ctPdf.renderedAll=true;
+    ctPdf.lastWidth=ctPdfEl("wrap").clientWidth;
+    ctPdfStatus("");
+    var wrap=ctPdfEl("wrap");
+    if(scrollRatio!=null&&wrap.scrollHeight>wrap.clientHeight)
+      wrap.scrollTop=Math.round(scrollRatio*(wrap.scrollHeight-wrap.clientHeight));
+    if(keepReadEnabled&&!ctPdfReadDone())ctPdfEl("readBtn").disabled=false;
+    ctPdfCheckRead();
+  }
+  function renderOne(n){
+    if(seq!==ctPdf.seq)return;
+    if(n>total){done();return}
+    ctPdfStatus("Renderizando página "+n+" de "+total+"…");
+    doc.getPage(n).then(function(page){
+      if(seq!==ctPdf.seq)return;
+      var block=document.createElement("div");
+      block.className="ct-pdf-page";
+      var label=document.createElement("div");
+      label.className="ct-pdf-page-label";
+      label.textContent="Página "+n+" de "+total;
+      var canvas=document.createElement("canvas");
+      canvas.setAttribute("role","img");
+      canvas.setAttribute("aria-label","Página "+n+" de "+total+" do contrato");
+      block.appendChild(label);
+      block.appendChild(canvas);
+      pagesEl.appendChild(block);
+      var base=page.getViewport({scale:1});
+      var cssWidth=block.clientWidth||ctPdfEl("wrap").clientWidth-28;
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var viewport=page.getViewport({scale:(cssWidth/base.width)*dpr});
+      canvas.width=Math.round(viewport.width);
+      canvas.height=Math.round(viewport.height);
+      var ctx=canvas.getContext("2d");
+      ctx.fillStyle="#fff";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      var task=page.render({canvasContext:ctx,viewport:viewport});
+      ctPdf.renderTasks.push(task);
+      task.promise.then(function(){
+        if(seq!==ctPdf.seq)return;
+        renderOne(n+1);
+      },function(err){
+        if(seq!==ctPdf.seq)return;
+        if(err&&err.name==="RenderingCancelledException")return;
+        ctPdfFail(seq,CT_PDF_ERR);
+      });
+    },function(){
+      if(seq===ctPdf.seq)ctPdfFail(seq,CT_PDF_ERR);
+    });
+  }
+  renderOne(1);
+}
+function ctPdfStart(url,target,isRead){
+  ctPdfDestroy();
+  if(target){ctPdf.target=target;ctPdf.isRead=isRead||null}
+  var seq=ctPdf.seq;
+  ctPdf.url=url;ctPdf.failed=false;ctPdf.renderedAll=false;
+  ctPdfEl("wrap").scrollTop=0;
+  if(!ctPdfReadDone())ctPdfEl("readBtn").disabled=true;
+  ctPdfStatus("Carregando o contrato…");
+  var dataPromise=fetch(url).then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.arrayBuffer();
+  });
+  Promise.all([dataPromise,ctPdfLoadLib()]).then(function(results){
+    if(seq!==ctPdf.seq)return;
+    var task=window.pdfjsLib.getDocument({data:results[0]});
+    ctPdf.loadingTask=task;
+    return task.promise.then(function(doc){
+      if(seq!==ctPdf.seq)return;
+      ctPdf.doc=doc;
+      ctPdfRenderPages(seq,doc,false,null);
+    });
+  }).catch(function(err){
+    if(seq!==ctPdf.seq)return;
+    var pwd=err&&(err.name==="PasswordException"||/password/i.test(String(err.message||"")));
+    ctPdfFail(seq,pwd?CT_PDF_ERR_PWD:CT_PDF_ERR);
+  });
+}
+function ctPdfOnResize(){
+  if(!ctPdf.doc||ctPdf.failed)return;
+  var wrap=ctPdfEl("wrap");
+  if(!wrap||wrap.hidden||!wrap.clientWidth||!wrap.offsetParent)return;
+  if(Math.abs(wrap.clientWidth-ctPdf.lastWidth)<8)return;
+  if(ctPdf.resizeTimer)clearTimeout(ctPdf.resizeTimer);
+  ctPdf.resizeTimer=setTimeout(function(){
+    ctPdf.resizeTimer=null;
+    if(!ctPdf.doc||ctPdf.failed)return;
+    var w=ctPdfEl("wrap");
+    if(!w||!w.offsetParent||Math.abs(w.clientWidth-ctPdf.lastWidth)<8)return;
+    var ratio=w.scrollHeight>w.clientHeight?w.scrollTop/(w.scrollHeight-w.clientHeight):0;
+    var keepEnabled=!ctPdfEl("readBtn").disabled;
+    var seq=ctPdfCancelRenders();
+    ctPdfRenderPages(seq,ctPdf.doc,keepEnabled,ratio);
+  },300);
+}
+window.addEventListener("resize",ctPdfOnResize);
+window.addEventListener("orientationchange",ctPdfOnResize);
 ctEl("ct-pdf-wrap").addEventListener("scroll",function(){
-  if(this.scrollTop+this.clientHeight>=this.scrollHeight-24)ctEl("ct-btn-read").disabled=false;
+  if(ctPdf.target.wrap==="ct-pdf-wrap")ctPdfCheckRead();
 });
-ctEl("ct-pdf-full").addEventListener("click",function(){ctEl("ct-btn-read").disabled=false});
+ctEl("ct-pdf-full").addEventListener("click",function(){
+  /* tela cheia é só um extra: só libera a leitura se a exibição aqui falhou */
+  if(ctPdf.target.wrap==="ct-pdf-wrap"&&ctPdf.failed&&!ctState.read)
+    ctEl("ct-btn-read").disabled=false;
+});
 function ctMarkReadUi(){
   ctState.read=true;
   ctEl("ct-btn-read").hidden=true;
@@ -17941,6 +18450,385 @@ ctEl("form-verify-contract").addEventListener("submit",function(e){
 ctEl("btn-verify-back").addEventListener("click",function(){
   if(state.logged){showView("app");showTab("contratos")}
   else showView("landing");
+});
+
+/* --- assinatura pública pelo link (#/assinar/TOKEN) ---
+   Página isolada para o cliente assinar sem conta: o token do link é a
+   chave. Sem menu do sistema, sem login, sem Maria — só o contrato e
+   os passos. O PDF usa o mesmo renderizador pdf.js da tela do dono. */
+var publicSignToken="";
+var psState={token:null,read:false,hasSignature:false,selfieB64:null,
+  stream:null,signing:false,channel:"whatsapp",codeChannels:null,seq:0};
+var PS_PDF_TARGET={wrap:"ps-pdf-wrap",status:"ps-pdf-status",pages:"ps-pdf-pages",readBtn:"ps-btn-read"};
+function psShow(which){
+  ctEl("ps-loading").hidden=which!=="loading";
+  ctEl("ps-message").hidden=which!=="message";
+  ctEl("ps-body").hidden=which!=="body";
+  ctEl("ps-success").hidden=which!=="success";
+}
+function psMessage(title,text,downloadUrl,verifyCode){
+  stopPsCamera();
+  ctPdfDestroy();
+  ctEl("ps-message-title").textContent=title;
+  ctEl("ps-message-text").textContent=text;
+  var dl=ctEl("ps-message-download");
+  if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
+  var vf=ctEl("ps-message-verify");
+  if(verifyCode){vf.href="#/verificar-contrato/"+verifyCode;vf.hidden=false}else vf.hidden=true;
+  psShow("message");
+}
+function psReset(){
+  psState.read=false;psState.hasSignature=false;psState.selfieB64=null;psState.signing=false;
+  stopPsCamera();
+  ctPdfDestroy();
+  ctEl("ps-signer-name").value="";
+  ctEl("ps-signer-cpf").value="";
+  ctEl("ps-cpf-informed").hidden=true;
+  psState.codeChannels=null;
+  ctEl("ps-code-dest").textContent="";
+  ctEl("ps-code").value="";
+  ctEl("ps-code-hint").hidden=true;
+  ctEl("ps-sign-error").hidden=true;
+  ctEl("ps-selfie-error").hidden=true;
+  ctEl("ps-selfie-img").hidden=true;
+  ctEl("ps-selfie-video").hidden=true;
+  ctEl("ps-btn-capture").hidden=true;
+  ctEl("ps-btn-retake").hidden=true;
+  ctEl("ps-btn-selfie").hidden=false;
+  ctEl("ps-read-done").hidden=true;
+  ctEl("ps-btn-read").hidden=false;
+  ctEl("ps-btn-read").disabled=true;
+  ctEl("ps-pdf-wrap").scrollTop=0;
+  psSetChannel("whatsapp");
+  var btn=ctEl("ps-btn-sign");
+  btn.disabled=true;btn.textContent="✍️ Assinar contrato";
+}
+function openPublicSign(token,opts){
+  publicSignToken=String(token||"");
+  psState.token=publicSignToken;
+  var seq=++psState.seq;
+  psReset();
+  showView("assinar",opts||{});
+  psShow("loading");
+  if(!publicSignToken){
+    psMessage("Link inválido","Este link de assinatura não é válido. Peça um novo link para quem te enviou o contrato.");
+    return;
+  }
+  if(!BACKEND_READY){
+    psHandleData({contract:{title:"Contrato de compra e venda (demonstração)",status:"aguardando_assinatura"},
+      original_url:ctState.demoFileUrl,sender_name:"Cliente Demonstração",
+      signer_prefill:{name:"Maria Cliente",cpf_masked:"123.***.***-01"},
+      code_channels:{whatsapp:true,email:true,
+        whatsapp_masked:"(11) 9****-8888",email_masked:"m***@email.com"}});
+    return;
+  }
+  invokeFn("contracts",{action:"get_for_sign",sign_token:publicSignToken}).then(function(data){
+    if(seq!==psState.seq||currentView!=="assinar")return;
+    psHandleData(data||{});
+  },function(err){
+    if(seq!==psState.seq||currentView!=="assinar")return;
+    if(err&&(err.code==="TOKEN_INVALID"||err.status===404))
+      psMessage("Link inválido","Este link de assinatura não é válido. Peça um novo link para quem te enviou o contrato.");
+    else
+      psMessage("Não conseguimos abrir o contrato",err.message);
+  });
+}
+function psHandleData(data){
+  var contract=data.contract||{};
+  if(data.already_signed||contract.status==="assinado"){
+    psMessage("Contrato já assinado","Este contrato já foi assinado.",
+      data.download_url,contract.verify_code);
+    return;
+  }
+  if(contract.status==="expirado"){
+    psMessage("Link expirado","O prazo para assinar este contrato acabou. Peça um novo link.");
+    return;
+  }
+  if(contract.status==="cancelado"){
+    psMessage("Contrato cancelado","Este contrato foi cancelado e não pode mais ser assinado. Peça um novo link para quem te enviou o contrato.");
+    return;
+  }
+  ctEl("ps-title").textContent="Assinar: "+(contract.title||"contrato");
+  var sender=ctEl("ps-sender");
+  if(data.sender_name){sender.textContent="Enviado por: "+data.sender_name;sender.hidden=false}
+  else sender.hidden=true;
+  psShow("body");
+  if(data.original_url){
+    ctEl("ps-pdf-full").href=data.original_url;
+    ctEl("ps-pdf-full").hidden=false;
+    ctEl("ps-pdf-wrap").hidden=false;
+    ctPdfStart(data.original_url,PS_PDF_TARGET,function(){return psState.read});
+  }else{
+    ctPdfDestroy();
+    ctEl("ps-pdf-full").hidden=true;
+    ctEl("ps-pdf-wrap").hidden=true;
+    ctEl("ps-btn-read").disabled=false;
+  }
+  if(data.signer_prefill&&data.signer_prefill.name)
+    ctEl("ps-signer-name").value=data.signer_prefill.name;
+  var cpfInfo=ctEl("ps-cpf-informed");
+  if(data.signer_prefill&&data.signer_prefill.cpf_masked){
+    cpfInfo.textContent="CPF informado: "+data.signer_prefill.cpf_masked;
+    cpfInfo.hidden=false;
+  }else cpfInfo.hidden=true;
+  psSetupChannels(data.code_channels);
+  if(contract.read_completed_at)psMarkReadUi();
+  requestAnimationFrame(function(){psInitSignCanvas();psUpdateSignBtn()});
+}
+function psMarkReadUi(){
+  psState.read=true;
+  ctEl("ps-btn-read").hidden=true;
+  ctEl("ps-read-done").hidden=false;
+  psUpdateSignBtn();
+}
+ctEl("ps-pdf-wrap").addEventListener("scroll",function(){
+  if(ctPdf.target.wrap==="ps-pdf-wrap")ctPdfCheckRead();
+});
+ctEl("ps-pdf-full").addEventListener("click",function(){
+  if(ctPdf.target.wrap==="ps-pdf-wrap"&&ctPdf.failed&&!psState.read)
+    ctEl("ps-btn-read").disabled=false;
+});
+ctEl("ps-btn-read").addEventListener("click",function(){
+  psMarkReadUi();
+  if(BACKEND_READY&&psState.token)
+    invokeFn("contracts",{action:"mark_read",sign_token:psState.token}).catch(function(){});
+});
+/* assinatura desenhada com o dedo/mouse (página pública) */
+var psSignCtx=null,psDrawing=false,psLastPoint=null;
+function psInitSignCanvas(){
+  var canvas=ctEl("ps-sign-canvas");
+  var w=canvas.clientWidth||320,h=160,dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  psSignCtx=canvas.getContext("2d");
+  psSignCtx.setTransform(dpr,0,0,dpr,0,0);
+  psSignCtx.lineWidth=2.5;psSignCtx.lineCap="round";psSignCtx.lineJoin="round";
+  psSignCtx.strokeStyle="#101828";
+  psState.hasSignature=false;
+}
+function psCanvasPoint(e){
+  var r=ctEl("ps-sign-canvas").getBoundingClientRect();
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+ctEl("ps-sign-canvas").addEventListener("pointerdown",function(e){
+  if(!psSignCtx)psInitSignCanvas();
+  e.preventDefault();
+  try{this.setPointerCapture(e.pointerId)}catch(err){}
+  psDrawing=true;psLastPoint=psCanvasPoint(e);
+  psSignCtx.beginPath();
+  psSignCtx.moveTo(psLastPoint.x,psLastPoint.y);
+  psSignCtx.lineTo(psLastPoint.x+0.1,psLastPoint.y+0.1);
+  psSignCtx.stroke();
+  psState.hasSignature=true;psUpdateSignBtn();
+});
+ctEl("ps-sign-canvas").addEventListener("pointermove",function(e){
+  if(!psDrawing||!psSignCtx)return;
+  e.preventDefault();
+  var p=psCanvasPoint(e);
+  psSignCtx.beginPath();
+  psSignCtx.moveTo(psLastPoint.x,psLastPoint.y);
+  psSignCtx.lineTo(p.x,p.y);
+  psSignCtx.stroke();
+  psLastPoint=p;
+});
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+  ctEl("ps-sign-canvas").addEventListener(ev,function(){psDrawing=false});
+});
+ctEl("ps-btn-clear-sign").addEventListener("click",function(){
+  var canvas=ctEl("ps-sign-canvas");
+  if(psSignCtx)psSignCtx.clearRect(0,0,canvas.width,canvas.height);
+  psState.hasSignature=false;psUpdateSignBtn();
+});
+/* selfie ao vivo (página pública): câmera na tela, sem galeria */
+function stopPsCamera(){
+  if(typeof psState==="undefined"||!psState)return;
+  if(psState.stream){
+    psState.stream.getTracks().forEach(function(t){t.stop()});
+    psState.stream=null;
+  }
+  var video=ctEl("ps-selfie-video");
+  if(video){video.srcObject=null;video.hidden=true}
+  var capture=ctEl("ps-btn-capture");
+  if(capture)capture.hidden=true;
+}
+function psSelfieError(msg){
+  var e=ctEl("ps-selfie-error");
+  e.textContent=msg||"";
+  e.hidden=!msg;
+}
+function psStartSelfie(){
+  psSelfieError("");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    psSelfieError("Este aparelho/navegador não abriu a câmera aqui. A selfie ao vivo é obrigatória para assinar — abra o link no navegador do celular e tente de novo.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(stream){
+    psState.stream=stream;
+    var video=ctEl("ps-selfie-video");
+    video.srcObject=stream;
+    video.hidden=false;
+    ctEl("ps-selfie-img").hidden=true;
+    ctEl("ps-btn-selfie").hidden=true;
+    ctEl("ps-btn-retake").hidden=true;
+    ctEl("ps-btn-capture").hidden=false;
+    var p=video.play();
+    if(p&&p.catch)p.catch(function(){});
+  },function(err){
+    var denied=err&&(err.name==="NotAllowedError"||err.name==="SecurityError");
+    psSelfieError(denied
+      ? "Você negou o acesso à câmera. A selfie ao vivo é obrigatória — sem ela a assinatura não conclui. Libere a câmera nas permissões do navegador (no cadeado ao lado do endereço) e toque em Tirar selfie de novo."
+      : "Não conseguimos abrir a câmera agora. A selfie ao vivo é obrigatória para assinar — confira se nenhum outro aplicativo está usando a câmera e tente de novo.");
+  });
+}
+ctEl("ps-btn-selfie").addEventListener("click",psStartSelfie);
+ctEl("ps-btn-retake").addEventListener("click",function(){
+  psState.selfieB64=null;
+  ctEl("ps-selfie-img").hidden=true;
+  ctEl("ps-btn-retake").hidden=true;
+  psUpdateSignBtn();
+  psStartSelfie();
+});
+ctEl("ps-btn-capture").addEventListener("click",function(){
+  var video=ctEl("ps-selfie-video");
+  if(!video.videoWidth){psSelfieError("A câmera ainda está abrindo. Espere um instante e toque em Capturar foto.");return}
+  var w=Math.min(800,video.videoWidth);
+  var h=Math.round(video.videoHeight*w/video.videoWidth);
+  var canvas=document.createElement("canvas");
+  canvas.width=w;canvas.height=h;
+  canvas.getContext("2d").drawImage(video,0,0,w,h);
+  var dataUrl=canvas.toDataURL("image/jpeg",0.85);
+  psState.selfieB64=dataUrl.split(",")[1]||"";
+  ctEl("ps-selfie-img").src=dataUrl;
+  ctEl("ps-selfie-img").hidden=false;
+  stopPsCamera();
+  ctEl("ps-btn-selfie").hidden=true;
+  ctEl("ps-btn-retake").hidden=false;
+  psSelfieError("");
+  psUpdateSignBtn();
+});
+/* código de confirmação: vai para o contato informado no envio —
+   o assinante só escolhe o canal, não digita contato aqui */
+function psSetupChannels(channels){
+  psState.codeChannels=channels||{};
+  var hasWhats=!!psState.codeChannels.whatsapp;
+  var hasEmail=!!psState.codeChannels.email;
+  ctEl("ps-channel-whats").hidden=!hasWhats;
+  ctEl("ps-channel-email").hidden=!hasEmail;
+  ctEl("ps-btn-code").disabled=!hasWhats&&!hasEmail;
+  if(hasWhats)psSetChannel("whatsapp");
+  else if(hasEmail)psSetChannel("email");
+  else ctEl("ps-code-dest").textContent=
+    "Nenhum canal de código foi informado para este contrato. Peça ajuda para quem te enviou o link.";
+}
+function psSetChannel(channel){
+  psState.channel=channel;
+  var whats=channel==="whatsapp";
+  ctEl("ps-channel-whats").setAttribute("aria-pressed",whats?"true":"false");
+  ctEl("ps-channel-email").setAttribute("aria-pressed",whats?"false":"true");
+  var masked=psState.codeChannels
+    ? (whats?psState.codeChannels.whatsapp_masked:psState.codeChannels.email_masked)
+    : null;
+  ctEl("ps-code-dest").textContent=masked
+    ? "O código vai para o "+masked+" informado no envio."
+    : "";
+  var btn=ctEl("ps-btn-code");
+  btn.textContent=whats?"Receber código no WhatsApp":"Receber código por e-mail";
+  btn.className="btn btn-block "+(whats?"btn-pix":"btn-brand");
+  ctEl("ps-code-hint").hidden=true;
+}
+ctEl("ps-channel-whats").addEventListener("click",function(){psSetChannel("whatsapp")});
+ctEl("ps-channel-email").addEventListener("click",function(){psSetChannel("email")});
+ctEl("ps-btn-code").addEventListener("click",function(){
+  var hint=ctEl("ps-code-hint");
+  function showHint(msg,isError){
+    hint.hidden=false;
+    hint.classList.toggle("error",!!isError);
+    hint.textContent=msg;
+  }
+  showHint("Enviando o código…",false);
+  function sent(extra){
+    showHint("Código enviado"+(psState.channel==="whatsapp"?" para o seu WhatsApp":" para o seu e-mail")+
+      ", vale por 10 minutos."+(extra||""),false);
+    ctEl("ps-code").focus();
+  }
+  if(!BACKEND_READY){sent(" Demonstração: digite qualquer código de 6 dígitos.");return}
+  invokeFn("contracts",{action:"request_code",sign_token:psState.token,
+    channel:psState.channel})
+    .then(function(){sent("")},function(err){showHint(err.message,true)});
+});
+/* validação e assinatura (página pública) */
+function psCpfDigits(){return ctEl("ps-signer-cpf").value.replace(/\D/g,"")}
+function psUpdateSignBtn(){
+  var missing=[];
+  if(!psState.read)missing.push("ler o contrato inteiro");
+  if(ctEl("ps-signer-name").value.trim().length<3)missing.push("nome completo");
+  if(psCpfDigits().length!==11)missing.push("CPF válido");
+  if(!psState.hasSignature)missing.push("desenhar a assinatura");
+  if(!psState.selfieB64)missing.push("tirar a selfie");
+  if(ctEl("ps-code").value.replace(/\D/g,"").length!==6)missing.push("código de 6 dígitos");
+  ctEl("ps-btn-sign").disabled=!!missing.length||psState.signing;
+  ctEl("ps-sign-missing").textContent=missing.length?"Falta: "+missing.join(" · "):"Tudo pronto para assinar ✅";
+}
+ctEl("ps-signer-name").addEventListener("input",psUpdateSignBtn);
+ctEl("ps-signer-cpf").addEventListener("input",function(){
+  var d=this.value.replace(/\D/g,"").slice(0,11);
+  this.value=d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+  psUpdateSignBtn();
+});
+ctEl("ps-code").addEventListener("input",function(){
+  this.value=this.value.replace(/\D/g,"").slice(0,6);
+  psUpdateSignBtn();
+});
+function psShowSuccess(contract,downloadUrl,verifyCode){
+  stopPsCamera();
+  ctPdfDestroy();
+  var code=verifyCode||(contract&&contract.verify_code)||"";
+  ctEl("ps-success-code").textContent=code||"—";
+  var dl=ctEl("ps-success-download");
+  if(downloadUrl){dl.href=downloadUrl;dl.hidden=false}else dl.hidden=true;
+  var vf=ctEl("ps-success-verify");
+  vf.href="#/verificar-contrato"+(code?"/"+code:"");
+  vf.hidden=!code;
+  psShow("success");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+ctEl("ps-btn-sign").addEventListener("click",function(){
+  if(psState.signing)return;
+  var errBox=ctEl("ps-sign-error");
+  errBox.hidden=true;
+  errBox.classList.remove("ps-error-highlight");
+  psState.signing=true;
+  var btn=this;
+  btn.disabled=true;btn.textContent="Assinando…";
+  function fail(msg,err){
+    psState.signing=false;
+    btn.textContent="✍️ Assinar contrato";
+    errBox.textContent=msg;
+    errBox.classList.toggle("ps-error-highlight",!!(err&&err.code==="CPF_MISMATCH"));
+    errBox.hidden=false;
+    psUpdateSignBtn();
+    if(err&&err.code==="CPF_MISMATCH"){
+      ctEl("ps-signer-cpf").scrollIntoView({behavior:"smooth",block:"center"});
+      ctEl("ps-signer-cpf").focus();
+    }else errBox.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  if(!BACKEND_READY){
+    psState.signing=false;
+    psShowSuccess({verify_code:"AT-DEMO01"},ctState.demoFileUrl);
+    return;
+  }
+  var signatureB64=ctEl("ps-sign-canvas").toDataURL("image/png").split(",")[1]||"";
+  invokeFn("contracts",{
+    action:"sign",sign_token:psState.token,
+    code:ctEl("ps-code").value.replace(/\D/g,""),
+    signer_name:ctEl("ps-signer-name").value.trim(),
+    signer_cpf:psCpfDigits(),
+    signature_base64:signatureB64,
+    selfie_base64:psState.selfieB64,
+    read_complete:true
+  }).then(function(data){
+    psState.signing=false;
+    psShowSuccess((data&&data.contract)||{},data&&data.download_url,data&&data.verify_code);
+  },function(err){fail(err.message,err)});
 });
 
 restoreDemoSession();
