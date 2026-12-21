@@ -757,9 +757,9 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .side-nav button[aria-current="true"]{background:var(--card);color:var(--brand-ink)}
 .side-nav .badge{margin-left:auto;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
 /* sem assinatura: cadeado sobre o ícone do menu nas abas da vigilância
-   (Painel, Carteira, Alertas e Assinatura, menu lateral e inferior) + faixa de alerta com
-   cadeado dentro de Painel, Carteira, Alertas e Assinatura. Radar e Capivara
-   seguem liberados, sem selo. */
+   (Painel, Carteira e Alertas, menu lateral e inferior) + faixa de alerta com
+   cadeado dentro de Painel, Carteira, Alertas e Contratos. Radar, Capivara
+   e a central Nossas aplicações seguem liberados, sem selo. */
 .menu-lock{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 2px 7px rgba(0,0,0,.4);pointer-events:none;z-index:1}
 .side-nav .menu-lock{left:27px;top:6px;border:2px solid var(--brand)}
 .side-nav button[aria-current="true"] .menu-lock{border-color:var(--card)}
@@ -778,7 +778,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .noplan-banner .np-btn{width:100%;padding:17px 18px;border-radius:16px;font-size:17.5px;line-height:1.25}
 .noplan-banner .np-foot{margin:13px 4px 0;text-align:center;font-size:13.5px;line-height:1.45;color:#8a5a1d;font-weight:600}
 @media(max-width:640px){.noplan-banner{padding:18px 16px;border-radius:20px}.noplan-banner .np-ic{width:48px;height:48px;font-size:24px;border-radius:14px}.noplan-banner .np-lines li{font-size:15.5px}.noplan-banner .np-btn{font-size:16.5px}}
-/* sem plano: o conteúdo de Painel, Carteira, Alertas e Assinatura fica fosco
+/* sem plano: o conteúdo de Painel, Carteira, Alertas e Contratos fica fosco
    (vidro fosco — dá para perceber que tem coisa atrás, sem ler) e
    sem clique; só a faixa do cadeado fica nítida, fixa por cima ao
    rolar. Radar e Capivara seguem nítidos e usáveis. A classe
@@ -2872,9 +2872,56 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 .painel-status .ps-txt{flex:1;min-width:200px}
 .painel-status h2{margin:0 0 3px;font-size:22px;line-height:1.25}
 .painel-status p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-.painel-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px}
-.painel-shortcuts button{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 8px;font-weight:900;font-size:14.5px;color:var(--brand-ink)}
+.painel-tools-head{margin:4px 0 12px}
+.painel-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:22px}
+.painel-shortcuts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 8px;font-weight:900;font-size:14.5px;line-height:1.25;color:var(--brand-ink)}
 .painel-shortcuts button .sc-ic{font-size:24px;line-height:1}
+@media(max-width:640px){.painel-shortcuts{grid-template-columns:repeat(2,1fr)}}
+/* Central "Nossas aplicações" (#/aplicacoes): cartões das aplicações,
+   cada um com estado (liberada, grátis ou bloqueada sem plano pago) */
+.apps-h1{display:flex;align-items:center;gap:13px}
+.apps-h1-ic{flex:none;width:46px;height:46px;border-radius:15px;background:var(--brand);color:#fff;display:grid;place-items:center}
+.apps-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.apps-grid{grid-template-columns:repeat(2,1fr)}}
+.app-card{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;color:var(--ink);font:inherit}
+button.app-card{cursor:pointer;transition:border-color .15s}
+button.app-card:hover{border-color:var(--brand2)}
+button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app-card .app-ic{flex:none;width:56px;height:56px;border-radius:18px;background:var(--blue-bg);display:grid;place-items:center;font-size:28px;line-height:1}
+.app-card .app-card-main{flex:1;min-width:0}
+.app-card h2{margin:2px 0 6px;font-size:20px;line-height:1.2}
+.app-card p{margin:0 0 13px;color:var(--muted);font-size:15px;line-height:1.5}
+.app-card .app-go{flex:none;align-self:center;font-size:22px;font-weight:900;color:var(--brand2)}
+.app-state{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:900;line-height:1.25}
+.app-state.is-free{background:var(--ok-bg);color:var(--ok-ink)}
+.app-state.is-paid{background:var(--blue-bg);color:var(--brand-ink)}
+.app-state.is-locked{background:var(--warn-bg);color:var(--warn-ink)}
+.app-card.locked{background:var(--card2)}
+.app-card.locked .app-ic{filter:grayscale(.55);opacity:.75}
+.app-card .app-lock-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+/* Assinatura de contratos é a aplicação principal: cartão maior,
+   azul-marinho, ocupando a linha inteira da central */
+.app-card.destaque{grid-column:1/-1;background:linear-gradient(150deg,var(--brand),#081f42);border-color:var(--brand);color:#fff;padding:26px 24px}
+.app-card.destaque .app-ic{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.13);font-size:34px}
+.app-card.destaque h2{font-size:26px;margin-top:4px}
+.app-card.destaque p{color:#c9dcfa;font-size:16px;max-width:34rem}
+.app-card.destaque .app-go{color:var(--accent);font-size:26px}
+.app-card.destaque .app-state.is-free{background:var(--accent);color:var(--accent-ink)}
+.app-card.destaque.locked .app-ic{filter:none;opacity:1}
+.app-featured-tag{display:inline-block;color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+/* Calculadora de quitação (#/aplicacoes/calculadora) */
+.calc-wrap{max-width:680px}
+.calc-result{margin-top:18px}
+.calc-result h2{margin:0 0 6px;font-size:21px}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.calc-row span{color:var(--muted);font-size:15px;line-height:1.4}
+.calc-row b{font-size:17px;text-align:right;white-space:nowrap}
+.calc-row.calc-total b{font-size:25px;color:var(--brand-ink)}
+.calc-row.calc-save b{color:var(--ok)}
+.calc-note{background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:13px 15px;margin-top:15px;font-size:14.5px;line-height:1.55;font-weight:600}
+.calc-disclaimer{margin:15px 2px 0;color:var(--muted);font-size:13.5px;line-height:1.55;text-align:center}
+.calc-facilita{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+.calc-facilita p{margin:0 0 13px;font-size:16px;font-weight:800;line-height:1.45}
 /* Card de negociação da Facilita no fim do Painel: selo, título,
    destaque e texto de apoio próprios, botão verde; o card inteiro é
    um botão (data-negotiate abre o quiz via openNegotiation) */
@@ -3762,7 +3809,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         <button data-tab="painel" aria-current="true" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Painel</button>
         <button data-tab="garagem" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Minha carteira</button>
         <button data-tab="alertas" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Alertas e histórico</button>
-        <button data-tab="contratos" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h7.5L18.5 8v12.5h-12.5v-17Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M13.5 3.5V8h5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.6 16.8c1.7-2.7 2.9-2.7 3.5-.7.4 1.4 1.6 1 2.9-1.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Assinatura</button>
+        <button data-tab="aplicacoes" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg>Nossas aplicações</button>
         <button data-tab="radar" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
         <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
       </nav>
@@ -3828,10 +3875,12 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 
         <div id="painel-alert"></div>
 
-        <div class="painel-shortcuts" role="group" aria-label="Atalhos rápidos">
-          <button data-tab="adicionar" type="button"><span class="sc-ic" aria-hidden="true">➕</span>Adicionar carro</button>
+        <div class="sec-title painel-tools-head"><h2>Nossas aplicações</h2><button class="link-btn" data-tab="aplicacoes" type="button">Ver todas →</button></div>
+        <div class="painel-shortcuts" role="group" aria-label="Nossas aplicações">
+          <button data-tab="contratos" type="button"><span class="sc-ic" aria-hidden="true">📝</span>Assinar contrato</button>
           <button data-tab="capivara" type="button"><span class="sc-ic" aria-hidden="true">🦫</span>Capivara</button>
           <button data-tab="radar" type="button"><span class="sc-ic" aria-hidden="true">🎯</span>Radar de tag</button>
+          <button data-tab="calculadora" type="button"><span class="sc-ic" aria-hidden="true">🧮</span>Calculadora de quitação</button>
         </div>
 
         <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
@@ -5283,6 +5332,58 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
         </div>
       </section>
 
+      <!-- NOSSAS APLICAÇÕES: central das aplicações do Alerta Total -->
+      <section class="app-tab" id="tab-aplicacoes">
+        <div class="page-head">
+          <div>
+            <h1 class="apps-h1"><span class="apps-h1-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg></span>Nossas aplicações</h1>
+            <p>Assinatura de contratos, consulta da placa, radar e calculadora — tudo num lugar só, direto do celular.</p>
+          </div>
+        </div>
+        <div class="apps-grid" id="apps-grid"></div>
+      </section>
+
+      <!-- CALCULADORA DE QUITAÇÃO: estimativa 100% no front, sem gravar dados -->
+      <section class="app-tab" id="tab-calculadora">
+        <button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>
+        <div class="page-head">
+          <div>
+            <h1>🧮 Calculadora de quitação</h1>
+            <p>Estime por quanto o banco pode aceitar quitar o seu financiamento.</p>
+          </div>
+        </div>
+        <div class="calc-wrap">
+          <form class="card" id="calc-form" novalidate>
+            <div class="field">
+              <label class="f" for="calc-banco">Banco do financiamento</label>
+              <select id="calc-banco" aria-describedby="calc-banco-error">
+                <option value="">Selecione o banco</option>
+              </select>
+              <p class="hint error" id="calc-banco-error" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label class="f" for="calc-parcela">Valor da parcela (R$)</label>
+              <input id="calc-parcela" type="text" inputmode="decimal" placeholder="Ex.: 1.250,00" autocomplete="off" aria-describedby="calc-parcela-error">
+              <p class="hint error" id="calc-parcela-error" role="alert" hidden></p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label class="f" for="calc-faltam">Parcelas que faltam</label>
+                <input id="calc-faltam" type="text" inputmode="numeric" placeholder="Ex.: 36" autocomplete="off" aria-describedby="calc-faltam-error">
+                <p class="hint error" id="calc-faltam-error" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label class="f" for="calc-atraso">Parcelas em atraso</label>
+                <input id="calc-atraso" type="text" inputmode="numeric" placeholder="Ex.: 14" autocomplete="off" aria-describedby="calc-atraso-error">
+                <p class="hint error" id="calc-atraso-error" role="alert" hidden></p>
+              </div>
+            </div>
+            <button class="btn btn-accent btn-block" type="submit" style="padding:17px;font-size:17px">Calcular</button>
+          </form>
+          <div id="calc-result" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
@@ -5526,7 +5627,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     <button data-tab="painel" aria-current="true" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Painel</button>
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Carteira</button>
     <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="badge" id="alerts-badge" aria-hidden="true" hidden></span>Alertas</button>
-    <button data-tab="contratos" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h7.5L18.5 8v12.5h-12.5v-17Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M13.5 3.5V8h5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.6 16.8c1.7-2.7 2.9-2.7 3.5-.7.4 1.4 1.6 1 2.9-1.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Assinatura</button>
+    <button data-tab="aplicacoes" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg>Aplicações</button>
     <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
   </nav>
@@ -5956,7 +6057,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
     var parts=h.indexOf("#/")===0?h.slice(2).split(/[/?&#]/):[];
     var route=parts.length?parts[0].toLowerCase():null;
     var sub=parts[1]?parts[1].toLowerCase():null;
-    var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"configuracoes",plano:"configuracoes",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+    var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"configuracoes",plano:"configuracoes",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",ferramentas:"aplicacoes",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
     var hint=false;
     try{hint=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
     if(!hint){
@@ -5973,7 +6074,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       return;
     }
     var view="landing",tab=null;
-    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route]}
+    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora"}
     else if(route==="entrar"||route==="cadastro"){view=hint?"app":"login";tab=hint?"painel":null}
     else if(route==="consulta")view="consulta";
     else if(route==="vigia-em-acao")view="vigia";
@@ -5984,6 +6085,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
       var last=null;
       try{last=sessionStorage.getItem("alerta_last_route")}catch(e){}
       view="app";tab=(!route&&last&&tabs[last.split("/")[0]])?tabs[last.split("/")[0]]:"painel";
+      if(!route&&last&&(last==="aplicacoes/calculadora"||last==="ferramentas/calculadora"))tab="calculadora";
     }
     ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
       var el=document.getElementById("view-"+v);
@@ -6030,7 +6132,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-2031";
+const APP_VERSION = "2026-12-21-2037";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6286,13 +6388,15 @@ var ROUTES={
   ajuda:{view:"app",tab:"ajuda"},
   contrato:{view:"app",tab:"contrato"},
   contratos:{view:"app",tab:"contratos"},
+  aplicacoes:{view:"app",tab:"aplicacoes"},
+  ferramentas:{view:"app",tab:"aplicacoes"},
   "verificar-contrato":{view:"verificar-contrato"},
   assinar:{view:"assinar"},
   pagamento:{view:"app",tab:"pagamento"},
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -6335,6 +6439,11 @@ function routeFromHash(){
      Qualquer outra sub-rota cai na lista */
   if(r==="contratos")
     return (parts[1]||"").toLowerCase()==="novo"?"contratos/novo":"contratos";
+  /* central de aplicações: #/aplicacoes e a calculadora dentro dela,
+     #/aplicacoes/calculadora. #/ferramentas (nome antigo) cai na
+     mesma central e o endereço é corrigido para #/aplicacoes */
+  if(r==="aplicacoes"||r==="ferramentas")
+    return (parts[1]||"").toLowerCase()==="calculadora"?"aplicacoes/calculadora":"aplicacoes";
   /* subtelas de Sua conta e da Ajuda: #/configuracoes/plano, #/ajuda/whatsapp... */
   if(r==="configuracoes"){
     var cs=(parts[1]||"").toLowerCase();
@@ -7468,8 +7577,9 @@ function showTab(tab,opts){
   }
   document.querySelectorAll(".app-tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+tab)});
   /* cadastro e detalhe são telas próprias, mas quem fica aceso no menu é a Carteira;
-     idem a página de avisos, que acende Alertas */
-  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":tab);
+     idem a página de avisos, que acende Alertas; a assinatura de contratos
+     e a calculadora moram em Nossas aplicações, então acendem Aplicações */
+  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":((tab==="contratos"||tab==="calculadora")?"aplicacoes":tab));
   document.querySelectorAll("[data-tab]").forEach(function(b){
     if(b.closest(".side-nav")||b.closest(".bottom-nav"))b.setAttribute("aria-current",b.dataset.tab===navTab?"true":"false");
   });
@@ -7479,6 +7589,7 @@ function showTab(tab,opts){
   if(tab!=="contratos"&&typeof ctPdfDestroy==="function")ctPdfDestroy();
   if(tab==="adm")loadAdmin();
   else if(tab==="contratos"&&typeof onContratosTab==="function")onContratosTab();
+  else if(tab==="aplicacoes"&&typeof renderAplicacoes==="function")renderAplicacoes();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
@@ -7516,7 +7627,7 @@ function applyRoute(route,opts){
       if(def.tab==="contratos")tabOpts.contratosSection=sub==="novo"?"novo":null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":def.tab;
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":def.tab);
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -9573,14 +9684,162 @@ function pollCardSubscription(){
   }).catch(function(){/* polling silencioso */});
 }
 
+/* ---------- Nossas aplicações (central) + Calculadora de quitação ----------
+   A central (#/aplicacoes) reúne as aplicações do Alerta Total num
+   lugar só. Para adicionar uma aplicação nova no futuro, basta
+   acrescentar um item nesta lista: ícone, nome, frase, tela (tab) e
+   o estado. precisaPlano:true = só nos planos pagos (conta grátis
+   vê o cartão bloqueado, com botão para ver os planos); sem isso,
+   estado/estadoClasse dizem o selo (grátis, paga por consulta...). */
+var APLICACOES=[
+  {id:"contratos",icone:"📝",nome:"Assinatura de contratos",
+   descricao:"Assine contratos com validade jurídica pelo celular.",
+   tab:"contratos",precisaPlano:true,destaque:true},
+  {id:"capivara",icone:"🦫",nome:"Capivara",
+   descricao:"Consulta completa da placa: gravame, Renajud, roubo e mais.",
+   tab:"capivara",estado:"Liberada · paga por consulta",estadoClasse:"is-paid"},
+  {id:"radar",icone:"🎯",nome:"Radar de tag",
+   descricao:"Encontre a tag escondida no seu carro.",
+   tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
+  {id:"calculadora",icone:"🧮",nome:"Calculadora de quitação",
+   descricao:"Descubra quanto pode custar quitar seu financiamento.",
+   tab:"calculadora",estado:"Grátis",estadoClasse:"is-free"}
+];
+function renderAplicacoes(semPlano){
+  var grid=document.getElementById("apps-grid");
+  if(!grid)return;
+  /* mesmo critério do fosco/cadeado: logado, perfil já conferido e
+     sem plano ativo (equipe e acesso liberado contam como plano) */
+  var locked=typeof semPlano==="boolean"?semPlano:
+    (!!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow());
+  grid.innerHTML=APLICACOES.map(function(app){
+    var head='<span class="app-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      '<span class="app-card-main">'+(app.destaque?'<span class="app-featured-tag">Aplicação principal</span>':"")+
+      '<h2>'+esc(app.nome)+'</h2><p>'+esc(app.descricao)+'</p>';
+    if(app.precisaPlano&&locked){
+      return '<div class="app-card locked'+(app.destaque?" destaque":"")+'">'+head+
+        '<span class="app-lock-actions">'+
+        '<span class="app-state is-locked">🔒 Disponível nos planos pagos</span>'+
+        '<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>'+
+        '</span></span></div>';
+    }
+    var estado=app.precisaPlano?"Liberada no seu plano":app.estado;
+    var classe=app.precisaPlano?"is-free":(app.estadoClasse||"is-free");
+    return '<button class="app-card'+(app.destaque?" destaque":"")+'" data-tab="'+esc(app.tab)+'" type="button">'+head+
+      '<span class="app-state '+esc(classe)+'">'+esc(estado)+'</span></span>'+
+      '<span class="app-go" aria-hidden="true">→</span></button>';
+  }).join("");
+}
+
+/* Calculadora de quitação (#/aplicacoes/calculadora): estimativa
+   100% no front, nada é gravado nem enviado. Régua = desconto que o
+   banco costuma aceitar sobre o saldo devedor quando há 12 ou mais
+   parcelas em atraso; regua:null = banco sem régua conhecida.
+   Saldo devedor estimado = valor da parcela × parcelas que faltam. */
+var CALC_BANCOS=[
+  {nome:"Alfa",regua:70},{nome:"Aymoré",regua:80},{nome:"BB",regua:60},
+  {nome:"BMW",regua:null},{nome:"Bradesco",regua:80},{nome:"Bradesco S/A",regua:null},
+  {nome:"BV Financeira",regua:80},{nome:"C6",regua:null},{nome:"Caixa",regua:60},
+  {nome:"CNH",regua:null},{nome:"Creditas",regua:null},{nome:"Daycoval",regua:70},
+  {nome:"Digi+",regua:70},{nome:"Fiat",regua:70},{nome:"Finamax",regua:70},
+  {nome:"GM/Chevrolet",regua:70},{nome:"Honda",regua:null},{nome:"Honda Consórcio",regua:null},
+  {nome:"HSBC/Bradesco",regua:80},{nome:"Hyundai",regua:null},{nome:"Itaucard",regua:80},
+  {nome:"Itaú",regua:80},{nome:"J.Safra",regua:null},{nome:"Mercantil",regua:60},
+  {nome:"Mercedes-Benz",regua:60},{nome:"Omni",regua:70},{nome:"Pan",regua:70},
+  {nome:"Porto Cartões",regua:null},{nome:"Porto Seguro Financeira",regua:60},
+  {nome:"PSA",regua:80},{nome:"RCI Brasil/Renault",regua:80},{nome:"Renner",regua:70},
+  {nome:"Santander",regua:80},{nome:"Santander Consórcio",regua:null},
+  {nome:"Sicredi",regua:null},{nome:"Sorocred",regua:60},{nome:"Toyota",regua:null},
+  {nome:"Volkswagen",regua:60},{nome:"Votorantim-BV",regua:null},{nome:"Yamaha",regua:70},
+  {nome:"Outro banco",regua:null}
+];
+function calcParseValor(txt){
+  var t=String(txt||"").replace(/[R$\s]/g,"");
+  if(!t)return NaN;
+  if(t.indexOf(",")>=0)t=t.replace(/\./g,"").replace(",",".");
+  if(!/^\d+(\.\d{1,2})?$/.test(t))return NaN;
+  return Number(t);
+}
+function calcParseParcelas(txt){
+  var t=String(txt||"").trim();
+  if(!/^\d+$/.test(t))return NaN;
+  return Number(t);
+}
+function calcErro(campo,msg){
+  var input=document.getElementById("calc-"+campo);
+  var erro=document.getElementById("calc-"+campo+"-error");
+  if(input)input.classList.toggle("err",!!msg);
+  if(erro){erro.textContent=msg||"";erro.hidden=!msg}
+  return !msg;
+}
+(function initCalculadora(){
+  var sel=document.getElementById("calc-banco");
+  var form=document.getElementById("calc-form");
+  if(!sel||!form)return;
+  CALC_BANCOS.forEach(function(b,i){
+    var opt=document.createElement("option");
+    opt.value=String(i);opt.textContent=b.nome;
+    sel.appendChild(opt);
+  });
+  ["banco","parcela","faltam","atraso"].forEach(function(campo){
+    document.getElementById("calc-"+campo).addEventListener("input",function(){
+      calcErro(campo,"");
+    });
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var banco=sel.value===""?null:CALC_BANCOS[Number(sel.value)];
+    var parcela=calcParseValor(document.getElementById("calc-parcela").value);
+    var faltam=calcParseParcelas(document.getElementById("calc-faltam").value);
+    var atraso=calcParseParcelas(document.getElementById("calc-atraso").value);
+    var ok=true,primeiro=null;
+    function checa(campo,valido,msg){
+      if(!calcErro(campo,valido?"":msg)){ok=false;if(!primeiro)primeiro=campo}
+    }
+    checa("banco",!!banco,"Selecione o banco do financiamento.");
+    checa("parcela",!isNaN(parcela)&&parcela>0,"Informe o valor da parcela, maior que zero. Ex.: 1.250,00");
+    checa("faltam",!isNaN(faltam),"Informe quantas parcelas faltam (0 ou mais), só o número. Ex.: 36");
+    checa("atraso",!isNaN(atraso),"Informe quantas parcelas estão em atraso (0 ou mais), só o número. Ex.: 14");
+    var result=document.getElementById("calc-result");
+    if(!ok){
+      result.innerHTML="";
+      if(primeiro)document.getElementById("calc-"+primeiro).focus();
+      return;
+    }
+    var saldo=parcela*faltam;
+    var html='<div class="card calc-result"><h2>Resultado da estimativa</h2>'+
+      '<div class="calc-row"><span>Saldo devedor estimado</span><b>'+esc(fmtMoney(saldo))+'</b></div>';
+    if(banco.regua&&atraso>=12){
+      var quitacao=saldo*(1-banco.regua/100);
+      var economia=saldo-quitacao;
+      html+='<div class="calc-row"><span>Desconto estimado (régua do banco)</span><b>'+banco.regua+'% (− '+esc(fmtMoney(economia))+')</b></div>'+
+        '<div class="calc-row calc-total"><span>Você pagaria cerca de</span><b>'+esc(fmtMoney(quitacao))+'</b></div>'+
+        '<div class="calc-row calc-save"><span>Economia estimada</span><b>'+esc(fmtMoney(economia))+'</b></div>';
+    }else if(banco.regua){
+      html+='<div class="calc-note">O desconto na quitação costuma aparecer a partir de <b>12 parcelas em atraso</b>. '+
+        'Com '+atraso+(atraso===1?" parcela":" parcelas")+' em atraso, ele ainda não costuma valer — '+
+        'por isso não aplicamos desconto nesta estimativa.</div>';
+    }else{
+      html+='<div class="calc-note">Este banco não tem régua conhecida — a Facilita analisa o seu caso.</div>';
+    }
+    html+='<p class="calc-disclaimer">Valores estimados — a proposta final depende de análise e aprovação do banco.</p>'+
+      '<div class="calc-facilita"><p>Quer que a Facilita negocie por você?</p>'+
+      '<button class="btn btn-brand" data-negotiate type="button">Falar com a Facilita</button></div></div>';
+    result.innerHTML=html;
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+})();
+renderAplicacoes();
+
 /* Sem assinatura ativa: cadeado sobre o ícone de Painel, Carteira e
    Alertas no menu (lateral e inferior) + faixa de alerta com cadeado dentro
-   de Painel, Carteira, Alertas e Assinatura convidando a assinar, com o conteúdo
+   de Painel, Carteira, Alertas e Contratos convidando a assinar, com o conteúdo
    dessas telas fosco (blur, sem clique nem teclado — inert) e
-   só a faixa nítida por cima. Radar e Capivara seguem liberados,
-   nítidos e sem selo. Equipe e acesso liberado contam como plano
-   ativo (planActiveNow); antes do perfil carregar, nada aparece,
-   para assinante não ver cadeado nem fosco piscando. */
+   só a faixa nítida por cima. Radar, Capivara e a central Nossas
+   aplicações seguem liberados, nítidos e sem selo. Equipe e acesso
+   liberado contam como plano ativo (planActiveNow); antes do perfil
+   carregar, nada aparece, para assinante não ver cadeado nem fosco
+   piscando. */
 function updatePlanLockUI(){
   var locked=!!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow();
   document.querySelectorAll("[data-plan-lock]").forEach(function(el){el.hidden=!locked});
@@ -9594,12 +9853,14 @@ function updatePlanLockUI(){
       if("inert" in child)child.inert=locked;
     });
   });
-  document.querySelectorAll('.side-nav button[data-tab="painel"],.side-nav button[data-tab="garagem"],.side-nav button[data-tab="alertas"],.side-nav button[data-tab="contratos"],.bottom-nav button[data-tab="painel"],.bottom-nav button[data-tab="garagem"],.bottom-nav button[data-tab="alertas"],.bottom-nav button[data-tab="contratos"]').forEach(function(btn){
+  document.querySelectorAll('.side-nav button[data-tab="painel"],.side-nav button[data-tab="garagem"],.side-nav button[data-tab="alertas"],.bottom-nav button[data-tab="painel"],.bottom-nav button[data-tab="garagem"],.bottom-nav button[data-tab="alertas"]').forEach(function(btn){
     var base=btn.getAttribute("data-lock-label");
     if(!base){base=btn.textContent.trim();btn.setAttribute("data-lock-label",base)}
-    if(locked)btn.setAttribute("aria-label",base+(btn.dataset.tab==="contratos"?" — precisa de plano, assinatura bloqueada":" — precisa de plano, vigilância desligada"));
+    if(locked)btn.setAttribute("aria-label",base+" — precisa de plano, vigilância desligada");
     else btn.removeAttribute("aria-label");
   });
+  /* a central mostra a assinatura bloqueada/liberada conforme o plano */
+  if(typeof renderAplicacoes==="function")renderAplicacoes(locked);
 }
 function refreshPlanUI(){
   updatePlanLockUI();
