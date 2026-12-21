@@ -5941,7 +5941,7 @@ html[data-theme="dark"] .thermo .seg.current{box-shadow:0 0 0 3px var(--card2),0
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-21-1911";
+const APP_VERSION = "2026-12-21-1933";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6033,6 +6033,13 @@ function fmtDateBR(v){
   var d=new Date(v);
   if(isNaN(d.getTime()))return String(v);
   return d.toLocaleDateString("pt-BR");
+}
+function fmtPixCountdown(leftSeconds){
+  var left=Math.floor(Number(leftSeconds)||0);
+  if(left<=0)return "expirado";
+  if(left<3600)return String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+  if(left<86400)return Math.floor(left/3600)+"h"+String(Math.floor((left%3600)/60)).padStart(2,"0");
+  return Math.floor(left/86400)+"d "+Math.floor((left%86400)/3600)+"h";
 }
 function safeLine(html){
   return esc(String(html==null?"":html)).replace(/&lt;(\/?b)&gt;/g,"<$1>");
@@ -9224,7 +9231,7 @@ function startPlanPixTimer(){
   var el=document.getElementById("pay-pix-timer");
   function tick(){
     var left=Math.max(0,Math.round((planPix.expiresAt-Date.now())/1000));
-    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
+    el.textContent=fmtPixCountdown(left);
     if(left<=0){
       stopPlanPix();
       payWaiting("Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.");
@@ -9787,7 +9794,7 @@ function startExtraTimer(mode){
   var el=document.getElementById("extra-pix-timer");
   function tick(){
     var left=Math.max(0,Math.round((extraCars.expiresAt-Date.now())/1000));
-    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
+    el.textContent=fmtPixCountdown(left);
     if(left<=0){
       stopExtraPix();
       document.getElementById("extra-pix-wrap").hidden=true;
@@ -14209,7 +14216,7 @@ function startConsultTimer(){
   function tick(){
     if(consultPay.approved){el.textContent="confirmado";return}
     var left=consultPay.expiresAt?Math.max(0,Math.round((consultPay.expiresAt-Date.now())/1000)):0;
-    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
+    el.textContent=fmtPixCountdown(left);
     if(left<=0){
       stopConsultPolling();
       consultWaiting("O QR expirou e nada foi cobrado. Toque em Gerar um novo código Pix para continuar.");
@@ -15125,7 +15132,7 @@ function capStartTimer(){
   function tick(){
     if(capivara.approved){el.textContent="confirmado";return}
     var left=capivara.expiresAt?Math.max(0,Math.round((capivara.expiresAt-Date.now())/1000)):0;
-    el.textContent=left>0?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"expirado";
+    el.textContent=fmtPixCountdown(left);
     if(left<=0){
       stopCapivaraPolling();
       capWaiting("Este código Pix expirou e nada foi cobrado. Gere um novo código para continuar.");
