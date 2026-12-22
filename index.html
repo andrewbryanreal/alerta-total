@@ -2970,7 +2970,8 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .side-nav .menu-app-ic{width:20px;text-align:center;flex:none;font-size:18px}
 .bottom-nav button{min-width:0}
 @media(max-width:860px){.bottom-nav .menu-app-ic{font-size:19px}}
-.menu-edit-open{margin-top:16px;padding:16px;font-size:16.5px}
+.menu-edit-hint{margin:20px 6px 0;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.45}
+.menu-edit-open{margin-top:10px;padding:16px;font-size:16.5px}
 .menu-edit-wrap{max-width:620px}
 .menu-preview{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 10px 10px;margin-bottom:16px}
 .menu-preview-lbl{margin:0 4px 10px;font-size:15px;font-weight:900;color:var(--brand-ink)}
@@ -5795,6 +5796,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           </div>
         </div>
         <div class="apps-grid" id="apps-grid"></div>
+        <p class="menu-edit-hint">Você pode editar o menu e deixar o aplicativo com a sua cara — escolha os aplicativos que ficam sempre à mão.</p>
         <button class="btn btn-ghost btn-block menu-edit-open" data-tab="editar-menu" type="button">✏️ Editar menu</button>
       </section>
 
@@ -6706,7 +6708,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0325";
+const APP_VERSION = "2026-12-22-0330";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
