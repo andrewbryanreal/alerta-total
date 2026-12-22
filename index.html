@@ -3227,6 +3227,49 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .cp-blocked-banner{background:var(--bad-bg);border:1.5px solid #f3c6c0;border-radius:20px;padding:16px 18px;margin-bottom:16px;font-size:16px;font-weight:900;color:var(--bad-ink);line-height:1.5}
 .cp-fosca{filter:blur(3px);opacity:.55;pointer-events:none;user-select:none}
 .cp-error{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:15px;font-weight:700;color:var(--warn-ink);line-height:1.5}
+/* Peças por placa (#/aplicacoes/pecas-por-placa — Andrew,
+   2026-12-22): grátis nos planos pagos, 2 pesquisas de cortesia
+   por mês; mesmo padrão visual das outras consultas (reusa
+   cp-head/cp-gratis/cp-card/cp-btn/cp-hero/cp-empty). Catálogo de
+   peças compatíveis, sem preço nem estoque. */
+.pp-aviso{background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:15.5px;font-weight:700;color:var(--brand-ink);line-height:1.55}
+.pp-count-slot .cp-count{margin:0 2px 14px}
+.pp-search-wrap{margin-bottom:16px}
+.pp-search-wrap label.f{display:block;font-size:16px;font-weight:900;color:var(--brand-ink);margin-bottom:10px}
+.pp-search{width:100%;box-sizing:border-box;font-size:17px;font-weight:700;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.pp-search::placeholder{color:var(--faint);font-weight:600}
+.pp-search:focus{outline:3px solid var(--focus,#ffd94d);border-color:var(--brand)}
+.pp-atalhos-lbl{margin:0 2px 10px;font-size:15px;font-weight:900;color:var(--brand-ink)}
+.pp-atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pp-atalho{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:999px;padding:11px 16px;font:inherit;font-size:15px;font-weight:900;color:var(--warn-ink);cursor:pointer;min-height:48px}
+.pp-atalho:active{transform:translateY(1px)}
+.pp-atalho:focus-visible,.pp-cat:focus-visible,.pp-codigo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pp-grupo{margin-bottom:20px}
+.pp-grupo h3{margin:0 2px 10px;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.pp-cat-list{display:grid;gap:10px}
+.pp-cat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;color:var(--ink);font:inherit;cursor:pointer;min-height:60px;box-shadow:var(--shadow)}
+.pp-cat:hover{border-color:var(--brand2)}
+.pp-cat:active{transform:translateY(1px)}
+.pp-cat-main{flex:1;min-width:0}
+.pp-cat-nome{display:block;font-size:17px;font-weight:900;line-height:1.3;color:var(--brand-ink);overflow-wrap:anywhere}
+.pp-cat-sub{display:block;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.pp-cat-vista{display:block;margin-top:4px;font-size:13px;font-weight:900;color:var(--ok-ink)}
+.pp-cat-go{flex:none;font-size:20px;font-weight:900;color:var(--brand2)}
+.pp-result-title{margin:0 0 4px;font-size:clamp(25px,6.5vw,32px);font-weight:900;color:var(--brand-ink);letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.pp-total{margin:0 0 16px;font-size:16px;font-weight:800;color:var(--ink2)}
+.pp-peca{display:flex;gap:15px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.pp-peca-foto{flex:none;width:78px;height:78px;border-radius:16px;background:var(--card2);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.pp-peca-foto img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pp-peca-foto.sem-foto{font-size:34px;line-height:1}
+.pp-peca-main{flex:1;min-width:0}
+.pp-peca-marca{margin:1px 0 3px;font-size:18.5px;font-weight:900;color:var(--brand-ink);line-height:1.25;overflow-wrap:anywhere}
+.pp-peca-nome{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--ink2);line-height:1.45;overflow-wrap:anywhere}
+.pp-codigo{display:inline-flex;align-items:center;gap:9px;background:var(--blue-bg);border:1.5px dashed var(--line2);border-radius:13px;padding:9px 13px;font:inherit;cursor:pointer;color:var(--brand-ink);max-width:100%}
+.pp-codigo-lbl{font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pp-codigo b{font-size:16.5px;font-weight:900;letter-spacing:.02em;overflow-wrap:anywhere;text-align:left}
+.pp-codigo-copy{font-size:15px;line-height:1}
+@media(max-width:380px){.pp-peca-foto{width:64px;height:64px;border-radius:14px}.pp-peca{padding:14px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.pp-cat:active,.pp-atalho:active{transform:none}}
 /* Consulta de processos Cível ou Criminal
    (#/aplicacoes/consulta-processos — Andrew, 2026-12-21): grátis
    nos planos pagos, mesmo padrão visual da Consulta de placa
@@ -3512,6 +3555,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
      premium da Capivara (cap-p-*), com aviso de busca e apreensão */
   .cpr-p-aviso{background:#fef3f2;border:1.5px solid #f5c6c0;border-radius:16px;padding:16px 18px;margin-bottom:14px;color:#912018;font-size:15px;line-height:1.55;font-weight:700;break-inside:avoid}
   .cpr-p-aviso b{font-weight:900}
+  .pp-p-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;border:1.5px solid #e2e8f2;border-radius:13px;overflow:hidden}
+  .pp-p-table th{text-align:left;padding:10px 13px;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#5b6b82;background:#eef4ff;border-bottom:1.5px solid #e2e8f2}
+  .pp-p-table td{padding:10px 13px;font-size:13.5px;line-height:1.5;vertical-align:top;border-bottom:1px solid #e8eef6}
+  .pp-p-table tbody tr:last-child td{border-bottom:0}
+  .pp-p-table tbody tr:nth-child(even) td{background:#f7faff}
+  .pp-p-table td.pp-p-marca{font-weight:900;color:#0b2a5b}
+  .pp-p-table td.pp-p-codigo{font-weight:800;color:#101828;overflow-wrap:anywhere}
+  .pp-p-table td.pp-p-nome{font-weight:600;color:#344054}
   .cpr-p-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
   .cpr-p-tag{background:#eef4ff;color:#0b2a5b;border:1.5px solid #c9dcfa;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:900}
   .cpr-p-tag.area{background:#f2f4f7;color:#5b6b82;border-color:#e2e8f2}
@@ -5892,6 +5943,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="cp-wrap" id="cpr-root"></div>
       </section>
 
+      <!-- PEÇAS POR PLACA (planos pagos): grátis no plano, 2
+           pesquisas de cortesia por mês — catálogo de peças que
+           servem no veículo (marca, código e foto), sem preço nem
+           estoque; conta grátis vê bloqueada. -->
+      <section class="app-tab" id="tab-pecas-por-placa">
+        <div class="cp-wrap" id="pp-root"></div>
+      </section>
+
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
@@ -6649,7 +6708,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       return;
     }
     var view="landing",tab=null;
-    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora";if((route==="aplicacoes"||route==="ferramentas")&&sub==="editar-menu")tab="editar-menu"}
+    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora";if((route==="aplicacoes"||route==="ferramentas")&&sub==="editar-menu")tab="editar-menu";if((route==="aplicacoes"||route==="ferramentas")&&sub==="pecas-por-placa")tab="pecas-por-placa"}
     else if(route==="entrar"||route==="cadastro"){view=hint?"app":"login";tab=hint?"painel":null}
     else if(route==="consulta")view="consulta";
     else if(route==="vigia-em-acao")view="vigia";
@@ -6662,6 +6721,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       view="app";tab=(!route&&last&&tabs[last.split("/")[0]])?tabs[last.split("/")[0]]:"painel";
       if(!route&&last&&(last==="aplicacoes/calculadora"||last==="ferramentas/calculadora"))tab="calculadora";
       if(!route&&last&&last==="aplicacoes/editar-menu")tab="editar-menu";
+      if(!route&&last&&last==="aplicacoes/pecas-por-placa")tab="pecas-por-placa";
     }
     ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
       var el=document.getElementById("view-"+v);
@@ -6708,7 +6768,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0333";
+const APP_VERSION = "2026-12-22-0356";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6973,7 +7033,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -7001,6 +7061,7 @@ var MENU_APPS=[
   {id:"financeiro",icone:"💰",curto:"Financeiro",nome:"Financeiro da frota"},
   {id:"consulta-placa",icone:"🔍",curto:"Placa",nome:"Consulta de placa"},
   {id:"consulta-processos",icone:"⚖️",curto:"Processos",nome:"Consulta de processos"},
+  {id:"pecas-por-placa",icone:"🔩",curto:"Peças",nome:"Peças por placa"},
   {id:"calculadora",icone:"🧮",curto:"Calculadora",nome:"Calculadora de quitação"},
   {id:"radar",icone:"🎯",curto:"Radar",nome:"Radar de tag"},
   {id:"capivara",icone:"🦫",curto:"Capivara",nome:"Capivara"}
@@ -7093,6 +7154,7 @@ function routeFromHash(){
     if(appSub==="calculadora")return "aplicacoes/calculadora";
     if(appSub==="consulta-placa")return "aplicacoes/consulta-placa";
     if(appSub==="consulta-processos")return "aplicacoes/consulta-processos";
+    if(appSub==="pecas-por-placa")return "aplicacoes/pecas-por-placa";
     if(appSub==="editar-menu")return "aplicacoes/editar-menu";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
@@ -8250,6 +8312,7 @@ function showTab(tab,opts){
   else if(tab==="financeiro"&&typeof onFinanceiroTab==="function")onFinanceiroTab();
   else if(tab==="consulta-placa"&&typeof onConsultaPlacaTab==="function")onConsultaPlacaTab();
   else if(tab==="consulta-processos"&&typeof onConsultaProcessosTab==="function")onConsultaProcessosTab();
+  else if(tab==="pecas-por-placa"&&typeof onPecasTab==="function")onPecasTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
@@ -8289,7 +8352,7 @@ function applyRoute(route,opts){
       if(route.indexOf("aplicacoes/financeiro")===0)finRoutePlate=route.split("/")[2]||null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))));
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -10383,7 +10446,10 @@ var APLICACOES=[
    tab:"consulta-placa",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
   {id:"consulta-processos",icone:"⚖️",nome:"Consulta de processos",
    descricao:"Cível ou Criminal",
-   tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"}
+   tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
+  {id:"pecas-por-placa",icone:"🔩",nome:"Peças por placa",
+   descricao:"Saiba as peças do seu carro pela placa",
+   tab:"pecas-por-placa",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"}
 ];
 /* GRADE de aplicações (teste — Andrew, 21/12/2026): true = grade
    de 2 colunas estilo gaveta de apps do celular; false = volta à
@@ -10400,7 +10466,7 @@ function renderAplicacoesLista(grid,locked){
       return '<div class="app-card locked'+(app.destaque?" destaque":"")+'">'+head+
         '<span class="app-lock-actions">'+
         '<span class="app-state is-locked">🔒 Disponível nos planos pagos</span>'+
-        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>')))+
+        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':(app.id==="pecas-por-placa"?'<button class="btn btn-accent btn-sm" data-tab="pecas-por-placa" type="button">Ver Peças por placa</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>'))))+
         '</span></span></div>';
     }
     var estado=app.seloGrade||(app.precisaPlano?"Grátis no seu plano":app.estado);
@@ -10422,7 +10488,7 @@ function renderAplicacoesGrade(grid,locked){
       '<span class="grade-nome">'+esc(app.nome)+'</span>'+
       '<span class="grade-desc">'+esc(app.descricao)+'</span>';
     if(app.precisaPlano&&locked){
-      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':' data-open-plano')))+' type="button">'+topo+
+      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':(app.id==="pecas-por-placa"?' data-tab="pecas-por-placa"':' data-open-plano'))))+' type="button">'+topo+
         '<span class="grade-foot"><span class="app-state is-locked">🔒 Planos pagos</span></span>'+
         '<span class="grade-lock-cta">Ver planos →</span></button>';
     }
@@ -11564,6 +11630,605 @@ document.addEventListener("click",function(e){
     if(input)input.focus();
   }
 });
+
+/* ---------- Peças por placa (#/aplicacoes/pecas-por-placa) ----------
+   Grátis nos planos pagos (Andrew, 2026-12-22): "Saiba as peças
+   do seu carro pela placa". 2 pesquisas de cortesia por mês em
+   todos os planos pagos (dono/admin ilimitado); listar as
+   categorias pela placa não gasta cortesia — abrir uma categoria
+   gasta 1 pesquisa, repetir a mesma não gasta de novo (cache na
+   tela + cache do back). É catálogo de peças compatíveis: sem
+   preço e sem estoque, avisado na tela e no PDF. Conta grátis vê
+   a tela bloqueada (fosca + faixa), igual às outras consultas.
+   Erro do back vem em português simples e é mostrado como está —
+   nunca erro cru nem em inglês. */
+var ppState={restantes:null,limite:null,ilimitado:false,blocked:false,local:false,
+  view:"inicio",plate:"",veiculo:null,categorias:[],catBusca:"",
+  categoria:null,pecas:[],total:0,pecaBusca:"",consultadoEm:"",
+  loading:"",loadingSince:0,error:"",localUsed:0,cache:{},seq:0};
+var PP_LOADING_CATS=["Procurando seu carro…","Identificando o veículo pela placa…","Montando a lista de peças…","Organizando as categorias…"];
+var PP_LOADING_PECAS=["Buscando as peças…","Conferindo o que serve no seu carro…","Juntando marcas e códigos…","Organizando a lista…"];
+function ppLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
+function ppNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function ppErroMsg(err){
+  var msg=String((err&&err.message)||"").trim();
+  var ingles=/failed|error|exception|function|fetch|network|timeout|invalid|unauthorized|forbidden|not found|bad request|internal|status code|http \d|jwt|undefined|null/i.test(msg);
+  if(msg&&!ingles)return msg;
+  return "Não conseguimos consultar agora. Tente de novo em alguns minutos — sua pesquisa não foi gasta.";
+}
+function ppCountHTML(){
+  if(ppState.ilimitado)return '<p class="cp-count">Consultas ilimitadas no seu plano</p>';
+  if(ppState.restantes===null||ppState.restantes===undefined)return "";
+  if(ppState.restantes>0)return '<p class="cp-count">Você ainda tem <b>'+ppState.restantes+(ppState.restantes===1?" pesquisa":" pesquisas")+'</b> este mês</p>';
+  return '<p class="cp-count">Suas pesquisas de cortesia deste mês acabaram — no mês que vem você ganha 2 de novo</p>';
+}
+function ppVeiculoNome(v){
+  if(!v)return "";
+  return [cpTitle(v.marca),cpTitle(v.modelo),cpTitle(v.versao)].filter(Boolean).join(" ");
+}
+function ppMotorTxt(v){
+  var cc=Number(v&&v.cilindradas);
+  if(!cc||!isFinite(cc))return "";
+  if(cc>=100)return (Math.round(cc/100)/10).toFixed(1).replace(".",",");
+  return String(cc).replace(".",",");
+}
+function ppVeiculoSub(v){
+  if(!v)return "";
+  var anos="";
+  if(v.fabricado_de&&v.fabricado_ate&&String(v.fabricado_de)!==String(v.fabricado_ate))
+    anos=v.fabricado_de+" a "+v.fabricado_ate;
+  else anos=v.fabricado_de||v.fabricado_ate||"";
+  return [ppMotorTxt(v),v.potencia_cv?(v.potencia_cv+" cv"):"",cpTitle(v.combustivel),anos]
+    .filter(Boolean).join(" · ");
+}
+var PP_HEAD_HTML='<div class="cp-head"><h1>🔩 Peças por placa</h1><p>Saiba as peças do seu carro pela placa.</p></div>';
+function ppGratisHTML(){
+  return '<div class="cp-gratis"><span class="cp-gratis-selo">🎁 GRÁTIS NO SEU PLANO</span>'+
+    '<h2>✅ O que você vê</h2>'+
+    '<div class="cp-chips">'+
+    ["Peças compatíveis","Marca","Código da peça","Foto"].map(function(c){return '<span class="cp-chip">'+c+'</span>'}).join("")+
+    '</div>'+
+    '<div class="cp-gratis-inner">'+
+    '<p>⚠️ Não traz preço nem estoque — é o catálogo de peças que servem no veículo. Confira o código antes de comprar.</p>'+
+    '<p class="cp-capivara">'+(ppState.ilimitado
+      ?"🎁 No seu plano, as pesquisas são ilimitadas."
+      :"🎁 Você tem 2 pesquisas de cortesia por mês no seu plano.")+'</p>'+
+    '</div></div>';
+}
+function ppHeroHTML(){
+  var v=ppState.veiculo||{};
+  var sub=ppVeiculoSub(v);
+  return '<div class="cp-hero"><h2>'+esc(ppVeiculoNome(v)||"Seu carro")+'</h2>'+
+    (sub?'<p>'+esc(sub)+'</p>':"")+
+    '<div class="cp-hero-tags"><span class="cp-tag-plate">Placa '+esc(cpFmtPlate(ppState.plate))+'</span>'+
+    '<span class="cp-tag-ok">✅ Carro identificado</span></div></div>';
+}
+/* demonstração sem back: veículo, categorias e peças fictícios
+   (só a placa ABC1D23, igual à Consulta de placa) */
+function ppSampleVeiculo(){
+  return {marca:"Chevrolet",modelo:"Onix",versao:"1.0 LT",combustivel:"Álcool/Gasolina",
+    potencia_cv:82,cilindradas:999,fabricado_de:2020,fabricado_ate:2021};
+}
+var PP_SAMPLE_CATEGORIAS=[
+  {id:1,nivel:3,nome:"Filtro de óleo",caminho:"Motor > Filtros > Filtro de óleo"},
+  {id:2,nivel:3,nome:"Filtro de ar do motor",caminho:"Motor > Filtros > Filtro de ar do motor"},
+  {id:3,nivel:3,nome:"Filtro de combustível",caminho:"Motor > Filtros > Filtro de combustível"},
+  {id:4,nivel:3,nome:"Correia dentada",caminho:"Motor > Correias > Correia dentada"},
+  {id:5,nivel:3,nome:"Vela de ignição",caminho:"Motor > Ignição > Vela de ignição"},
+  {id:6,nivel:3,nome:"Pastilha de freio dianteira",caminho:"Freios > Pastilhas > Pastilha de freio dianteira"},
+  {id:7,nivel:3,nome:"Disco de freio dianteiro",caminho:"Freios > Discos > Disco de freio dianteiro"},
+  {id:8,nivel:3,nome:"Amortecedor dianteiro",caminho:"Suspensão > Amortecedores > Amortecedor dianteiro"},
+  {id:9,nivel:3,nome:"Amortecedor traseiro",caminho:"Suspensão > Amortecedores > Amortecedor traseiro"},
+  {id:10,nivel:3,nome:"Bateria",caminho:"Elétrica > Bateria > Bateria"},
+  {id:11,nivel:3,nome:"Palheta do limpador",caminho:"Vidros e limpadores > Palhetas > Palheta do limpador"},
+  {id:12,nivel:3,nome:"Lâmpada do farol",caminho:"Elétrica > Iluminação > Lâmpada do farol"},
+  {id:13,nivel:3,nome:"Filtro de ar-condicionado",caminho:"Ar-condicionado > Filtros > Filtro de ar-condicionado"},
+  {id:14,nivel:3,nome:"Kit de embreagem",caminho:"Câmbio > Embreagem > Kit de embreagem"}
+];
+var PP_SAMPLE_PECAS={
+  1:[["Mann-Filter","W 610/9","Filtro de óleo do motor"],["Tecfil","PSL 619","Filtro de óleo do motor"],["Fram","PH 10358","Filtro de óleo do motor"],["Wega","WO-370","Filtro de óleo do motor"],["Bosch","0986AF0168","Filtro de óleo do motor"],["Mahle","OC 90","Filtro de óleo do motor"]],
+  2:[["Mann-Filter","C 27 009","Filtro de ar do motor"],["Tecfil","ARL 4150","Filtro de ar do motor"],["Wega","FAP-3287","Filtro de ar do motor"],["Bosch","0986AF2090","Filtro de ar do motor"]],
+  3:[["Mann-Filter","WK 512","Filtro de combustível"],["Tecfil","GI 04/7","Filtro de combustível"],["Wega","FCI-1630","Filtro de combustível"]],
+  4:[["Gates","5433XS","Correia dentada"],["Dayco","941025","Correia dentada"],["Contitech","CT 1043","Correia dentada"]],
+  5:[["NGK","BKR6E","Vela de ignição"],["Bosch","FR7DC+","Vela de ignição"],["Denso","K20PR-U","Vela de ignição"]],
+  6:[["Fras-le","PD/1232","Pastilha de freio dianteira"],["Cobreq","N-1232","Pastilha de freio dianteira"],["TRW","GDB 1232","Pastilha de freio dianteira"],["Bosch","0986BB0123","Pastilha de freio dianteira"]],
+  7:[["Fremax","BD 1234","Disco de freio dianteiro ventilado"],["TRW","DF 1234","Disco de freio dianteiro ventilado"],["Bosch","0986BD0123","Disco de freio dianteiro ventilado"]],
+  8:[["Monroe","SP 123","Amortecedor dianteiro"],["Cofap","GP 12345","Amortecedor dianteiro"],["Kayaba","333 123","Amortecedor dianteiro"]],
+  9:[["Monroe","SP 124","Amortecedor traseiro"],["Cofap","GB 12345","Amortecedor traseiro"],["Kayaba","343 124","Amortecedor traseiro"]],
+  10:[["Moura","M60GD","Bateria 60Ah"],["Heliar","H60HD","Bateria 60Ah"],["Bosch","S4 60","Bateria 60Ah"]],
+  11:[["Bosch","A 123 S","Palheta do limpador (par)"],["Dyna","DX 123","Palheta do limpador"],["Valeo","VM 123","Palheta do limpador"]],
+  12:[["Philips","H4 12342","Lâmpada do farol H4"],["Osram","64193","Lâmpada do farol H4"],["Bosch","1987302041","Lâmpada do farol H4"]],
+  13:[["Mann-Filter","CU 1234","Filtro de ar-condicionado"],["Tecfil","ACP 123","Filtro de ar-condicionado"],["Wega","AKX-1234","Filtro de ar-condicionado"]],
+  14:[["Luk","620 1234 00","Kit de embreagem"],["Sachs","3000 123 456","Kit de embreagem"],["Valeo","228123","Kit de embreagem"]]
+};
+function ppSamplePecas(cat){
+  var lista=PP_SAMPLE_PECAS[cat.id]||[["Bosch","",cat.nome],["Valeo","",cat.nome]];
+  return lista.map(function(p){return {marca:p[0],codigo:p[1],nome:p[2],imagem:null}});
+}
+function ppLocalQuota(){
+  if(ppState.ilimitado)return {restantes:null,limite:null,ilimitado:true};
+  return {restantes:Math.max(0,2-ppState.localUsed),limite:2,ilimitado:false};
+}
+function ppLocalCategorias(plate){
+  if(plate!=="ABC1D23")
+    return consultaDelay(1800,Object.assign({ok:true,found:false},ppLocalQuota()));
+  return consultaDelay(1800,Object.assign(
+    {ok:true,found:true,veiculo:ppSampleVeiculo(),categorias:PP_SAMPLE_CATEGORIAS},
+    ppLocalQuota()));
+}
+function ppLocalConsultar(cat){
+  if(!ppState.ilimitado&&ppState.localUsed>=2)
+    return Promise.reject(Object.assign(
+      new Error("Suas 2 pesquisas de cortesia deste mês acabaram. No mês que vem você ganha 2 de novo."),
+      {code:"LIMITE_MES",data:{restantes:0,limite:2,ilimitado:false}}));
+  if(!ppState.ilimitado)ppState.localUsed++;
+  var pecas=ppSamplePecas(cat);
+  return consultaDelay(1800,Object.assign(
+    {ok:true,found:true,veiculo:ppSampleVeiculo(),
+     categoria:{id:cat.id,nome:cat.nome},pecas:pecas,total:pecas.length},
+    ppLocalQuota()));
+}
+/* atalhos das mais pedidas: só aparecem quando a categoria existe
+   na lista do veículo (busca sem acento, nome mais curto vence —
+   "filtro de ar" pega o do motor, não o do ar-condicionado) */
+var PP_ATALHOS=[
+  {rotulo:"Filtro de óleo",busca:"filtro de oleo"},
+  {rotulo:"Filtro de ar",busca:"filtro de ar"},
+  {rotulo:"Pastilha de freio",busca:"pastilha"},
+  {rotulo:"Amortecedor",busca:"amortecedor"},
+  {rotulo:"Correia",busca:"correia"},
+  {rotulo:"Vela de ignição",busca:"vela"},
+  {rotulo:"Bateria",busca:"bateria"},
+  {rotulo:"Palheta do limpador",busca:"palheta"}
+];
+function ppAtalhoCat(busca){
+  var melhor=null;
+  ppState.categorias.forEach(function(c){
+    var n=ppNorm(c.nome);
+    if(n.indexOf(busca)>=0&&(!melhor||n.length<ppNorm(melhor.nome).length))melhor=c;
+  });
+  return melhor;
+}
+function ppCaminhoPartes(c){
+  return String((c&&c.caminho)||"").split(/\s*[>\/»|]\s*/)
+    .map(function(p){return p.trim()}).filter(Boolean);
+}
+function ppGrupoDe(c){
+  var partes=ppCaminhoPartes(c);
+  return partes.length>=2?partes[0]:"Outras peças";
+}
+function ppCatSub(c){
+  var partes=ppCaminhoPartes(c);
+  return partes.length>2?partes.slice(1,partes.length-1).join(" › "):"";
+}
+function ppCategoriasFiltradas(){
+  var busca=ppNorm(ppState.catBusca).trim();
+  if(!busca)return ppState.categorias;
+  return ppState.categorias.filter(function(c){
+    return ppNorm(c.nome+" "+(c.caminho||"")).indexOf(busca)>=0;
+  });
+}
+function ppCatListHTML(){
+  if(ppState.loading==="pecas")return consultaLoadingHTML("pp-load",PP_LOADING_PECAS[0]);
+  var lista=ppCategoriasFiltradas();
+  if(!lista.length)
+    return '<div class="cp-empty"><h2>Nenhuma peça com esse nome</h2>'+
+      '<p>Tente outra palavra, como <b>filtro</b>, <b>freio</b> ou <b>amortecedor</b>.</p>'+
+      '<button class="btn btn-block" data-pp-action="limpar-busca-cat" type="button">Limpar a busca</button></div>';
+  var grupos=[],mapa={};
+  lista.forEach(function(c){
+    var g=ppGrupoDe(c);
+    if(!mapa[g]){mapa[g]={nome:g,itens:[]};grupos.push(mapa[g])}
+    mapa[g].itens.push(c);
+  });
+  grupos.sort(function(a,b){return (a.nome==="Outras peças")-(b.nome==="Outras peças")});
+  return grupos.map(function(g){
+    return '<div class="pp-grupo"><h3>'+esc(g.nome)+'</h3><div class="pp-cat-list">'+
+      g.itens.map(function(c){
+        var sub=ppCatSub(c);
+        var jaViu=!!ppState.cache[ppState.plate+":"+c.id];
+        return '<button class="pp-cat" data-pp-cat="'+esc(c.id)+'" type="button">'+
+          '<span class="pp-cat-main"><span class="pp-cat-nome">'+esc(c.nome)+'</span>'+
+          (sub?'<span class="pp-cat-sub">'+esc(sub)+'</span>':"")+
+          (jaViu?'<span class="pp-cat-vista">✅ Já pesquisada — abrir de novo não gasta</span>':"")+
+          '</span><span class="pp-cat-go" aria-hidden="true">→</span></button>';
+      }).join("")+'</div></div>';
+  }).join("");
+}
+function ppPaintCategorias(){
+  var el=document.getElementById("pp-cat-list");
+  if(el)el.innerHTML=ppCatListHTML();
+  if(ppState.loading==="pecas")
+    startConsultaLoading("pp-load",PP_LOADING_PECAS,ppState.loadingSince||Date.now());
+  else stopConsultaLoading("pp-load");
+}
+function ppPecaHTML(p){
+  var foto=p.imagem
+    ?'<span class="pp-peca-foto"><img class="pp-img" src="'+esc(p.imagem)+'" alt="Foto da peça" loading="lazy"></span>'
+    :'<span class="pp-peca-foto sem-foto" aria-hidden="true">🔩</span>';
+  var codigo=String(p.codigo||"").trim();
+  return '<div class="pp-peca">'+foto+'<div class="pp-peca-main">'+
+    '<p class="pp-peca-marca">'+esc(p.marca||"Marca não informada")+'</p>'+
+    (p.nome?'<p class="pp-peca-nome">'+esc(p.nome)+'</p>':"")+
+    (codigo
+      ?'<button class="pp-codigo" data-pp-copy="'+esc(codigo)+'" type="button" title="Toque para copiar o código">'+
+       '<span class="pp-codigo-lbl">Código</span><b>'+esc(codigo)+'</b>'+
+       '<span class="pp-codigo-copy" aria-hidden="true">📋</span></button>'
+      :"")+
+    '</div></div>';
+}
+function ppPecasFiltradas(){
+  var busca=ppNorm(ppState.pecaBusca).trim();
+  if(!busca)return ppState.pecas;
+  return ppState.pecas.filter(function(p){
+    return ppNorm((p.marca||"")+" "+(p.codigo||"")+" "+(p.nome||"")).indexOf(busca)>=0;
+  });
+}
+function ppPecaListHTML(){
+  if(!ppState.pecas.length)
+    return '<div class="cp-empty"><h2>Sem peças aqui</h2>'+
+      '<p>Não achamos peças dessa categoria para este veículo no catálogo.</p></div>';
+  var lista=ppPecasFiltradas();
+  if(!lista.length)
+    return '<div class="cp-empty"><h2>Nenhuma peça com esse nome</h2>'+
+      '<p>Tente buscar pela marca ou por um pedaço do código.</p>'+
+      '<button class="btn btn-block" data-pp-action="limpar-busca-peca" type="button">Limpar a busca</button></div>';
+  return lista.map(ppPecaHTML).join("");
+}
+function ppSampleResultHTML(){
+  var pecas=ppSamplePecas(PP_SAMPLE_CATEGORIAS[0]);
+  return '<div class="cp-hero"><h2>Chevrolet Onix 1.0 LT</h2>'+
+    '<p>1,0 · 82 cv · Álcool/Gasolina · 2020 a 2021</p>'+
+    '<div class="cp-hero-tags"><span class="cp-tag-plate">Placa ABC-1D23</span>'+
+    '<span class="cp-tag-ok">✅ Carro identificado</span></div></div>'+
+    '<h2 class="pp-result-title">🔩 Filtro de óleo</h2>'+
+    '<p class="pp-total">'+pecas.length+' peças servem neste carro</p>'+
+    pecas.map(ppPecaHTML).join("");
+}
+function ppBlockedHTML(){
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    PP_HEAD_HTML+
+    '<div class="cp-blocked-banner">🔴 PEÇAS BLOQUEADAS — Peças por placa é dos planos pagos</div>'+
+    ppGratisHTML()+
+    '<button class="btn btn-accent btn-block" data-open-plano type="button" style="margin-bottom:16px">Assinar um plano</button>'+
+    '<div class="cp-fosca" aria-hidden="true">'+ppSampleResultHTML()+'</div>';
+}
+function ppInicioHTML(){
+  var loading=ppState.loading==="categorias";
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    PP_HEAD_HTML+ppGratisHTML()+
+    '<div class="cp-card"><form id="pp-form" novalidate>'+
+    '<label class="f" for="pp-plate">🚗 Placa do veículo</label>'+
+    '<input class="cp-plate-input" id="pp-plate" type="text" placeholder="ABC1D23" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" '+
+    (loading?"disabled ":"")+'value="'+esc(ppState.plate?cpFmtPlate(ppState.plate):"")+'">'+
+    '<button class="btn btn-accent btn-block cp-btn'+(loading?" is-waiting":"")+'" type="submit" '+
+    (loading?'disabled aria-busy="true"':"")+'>'+
+    (loading?'<span class="btn-spinner" aria-hidden="true"></span><span>Procurando…</span>'
+            :"🔍 Ver peças do meu carro")+'</button>'+
+    ppCountHTML()+
+    (loading?consultaLoadingHTML("pp-load",PP_LOADING_CATS[0]):"")+
+    '</form></div>'+
+    (ppState.error?'<div class="cp-error" role="alert">'+esc(ppState.error)+'</div>':"");
+}
+function ppCategoriasHTML(){
+  var atalhos=PP_ATALHOS.map(function(a){
+    var cat=ppAtalhoCat(a.busca);
+    return cat?{rotulo:a.rotulo,cat:cat}:null;
+  }).filter(Boolean);
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    PP_HEAD_HTML+ppHeroHTML()+
+    '<div class="pp-aviso">'+(ppState.ilimitado
+      ?"🎁 No seu plano as pesquisas são ilimitadas — abra quantas categorias quiser."
+      :"🎁 Cada categoria que você abrir usa <b>1 das suas 2 pesquisas do mês</b>. Repetir a mesma não gasta de novo.")+'</div>'+
+    '<div class="pp-count-slot">'+ppCountHTML()+'</div>'+
+    (ppState.error?'<div class="cp-error" role="alert">'+esc(ppState.error)+'</div>':"")+
+    '<div class="pp-search-wrap"><label class="f" for="pp-cat-search">🔎 Qual peça você procura?</label>'+
+    '<input class="pp-search" id="pp-cat-search" type="search" placeholder="Ex.: filtro de óleo, pastilha, bateria…" autocomplete="off" value="'+esc(ppState.catBusca)+'"></div>'+
+    (atalhos.length
+      ?'<p class="pp-atalhos-lbl">⭐ Mais pedidas</p><div class="pp-atalhos">'+
+       atalhos.map(function(a){
+         return '<button class="pp-atalho" data-pp-cat="'+esc(a.cat.id)+'" type="button">'+esc(a.rotulo)+'</button>';
+       }).join("")+'</div>'
+      :"")+
+    '<div id="pp-cat-list">'+ppCatListHTML()+'</div>'+
+    '<button class="btn btn-ghost btn-block" data-pp-action="outra-placa" type="button">🚗 Pesquisar outra placa</button>';
+}
+function ppResultadoHTML(){
+  var cat=ppState.categoria||{};
+  var total=ppState.total||ppState.pecas.length;
+  return '<button class="sub-back" data-pp-action="voltar-categorias" type="button">← Voltar às categorias</button>'+
+    ppHeroHTML()+
+    '<h2 class="pp-result-title">🔩 '+esc(cat.nome||"Peças")+'</h2>'+
+    '<p class="pp-total">'+(total===1?"1 peça serve neste carro":total+" peças servem neste carro")+'</p>'+
+    '<button class="btn btn-accent btn-block cp-pdf-btn" data-pp-action="pdf" type="button">⬇️ Baixar PDF</button>'+
+    (ppState.pecas.length>3
+      ?'<div class="pp-search-wrap"><label class="f" for="pp-peca-search">🔎 Buscar nesta lista</label>'+
+       '<input class="pp-search" id="pp-peca-search" type="search" placeholder="Marca ou código da peça…" autocomplete="off" value="'+esc(ppState.pecaBusca)+'"></div>'
+      :"")+
+    '<div id="pp-peca-list">'+ppPecaListHTML()+'</div>'+
+    '<p class="cp-note" style="margin:2px 2px 14px">⚠️ Catálogo de peças compatíveis — não traz preço nem estoque. Confira o código antes de comprar.</p>'+
+    '<div class="pp-count-slot">'+ppCountHTML()+'</div>'+
+    '<button class="btn btn-brand btn-block" data-pp-action="voltar-categorias" type="button" style="margin-bottom:10px">← Ver outras categorias</button>'+
+    '<button class="btn btn-ghost btn-block" data-pp-action="outra-placa" type="button">🚗 Pesquisar outra placa</button>';
+}
+function ppForaHTML(){
+  var capPreco=(typeof CAP_LEVELS!=="undefined"&&CAP_LEVELS.basica)?CAP_LEVELS.basica.price:"11,90";
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    PP_HEAD_HTML+
+    '<div class="cp-empty"><h2>Esse veículo ainda não está no catálogo de peças.</h2>'+
+    '<p>Confira se a placa <b>'+esc(cpFmtPlate(ppState.plate))+'</b> está certinha. '+
+    'Se estiver, esse carro ainda não entrou no catálogo — mas você pode ver a identidade dele e a ficha completa:</p>'+
+    '<button class="btn btn-accent btn-block" data-tab="consulta-placa" type="button" style="margin-bottom:10px">🔍 Ver na Consulta de placa</button>'+
+    '<button class="btn btn-brand btn-block" data-pp-action="capivara" type="button" style="margin-bottom:10px">🦫 Ver a ficha completa na Capivara — a partir de R$ '+esc(capPreco)+'</button>'+
+    '<button class="btn btn-block" data-pp-action="outra-placa" type="button">Conferir a placa e tentar de novo</button></div>'+
+    '<div class="pp-count-slot">'+ppCountHTML()+'</div>';
+}
+function renderPecas(){
+  var root=document.getElementById("pp-root");
+  if(!root)return;
+  if(ppState.blocked){
+    root.innerHTML=ppBlockedHTML();
+    stopConsultaLoading("pp-load");
+    return;
+  }
+  if(ppState.view==="categorias")root.innerHTML=ppCategoriasHTML();
+  else if(ppState.view==="resultado")root.innerHTML=ppResultadoHTML();
+  else if(ppState.view==="fora")root.innerHTML=ppForaHTML();
+  else root.innerHTML=ppInicioHTML();
+  if(ppState.loading)
+    startConsultaLoading("pp-load",
+      ppState.loading==="pecas"?PP_LOADING_PECAS:PP_LOADING_CATS,
+      ppState.loadingSince||Date.now());
+  else stopConsultaLoading("pp-load");
+  var form=document.getElementById("pp-form");
+  if(form)form.addEventListener("submit",function(e){e.preventDefault();ppBuscarCategorias()});
+  var input=document.getElementById("pp-plate");
+  if(input)input.addEventListener("input",function(){
+    input.value=input.value.toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,8);
+  });
+  var catSearch=document.getElementById("pp-cat-search");
+  if(catSearch)catSearch.addEventListener("input",function(){
+    ppState.catBusca=catSearch.value;
+    ppPaintCategorias();
+  });
+  var pecaSearch=document.getElementById("pp-peca-search");
+  if(pecaSearch)pecaSearch.addEventListener("input",function(){
+    ppState.pecaBusca=pecaSearch.value;
+    var el=document.getElementById("pp-peca-list");
+    if(el)el.innerHTML=ppPecaListHTML();
+  });
+}
+function ppBuscarCategorias(){
+  var input=document.getElementById("pp-plate");
+  var plate=plateKey(input?input.value:ppState.plate);
+  ppState.error="";
+  if(!cpValidPlate(plate)){
+    ppState.error="Confira a placa: ela tem 7 caracteres, como ABC1D23 ou ABC1234.";
+    ppState.view="inicio";
+    renderPecas();
+    return;
+  }
+  var seq=++ppState.seq;
+  ppState.plate=plate;
+  ppState.loading="categorias";
+  ppState.loadingSince=Date.now();
+  ppState.view="inicio";
+  renderPecas();
+  var call=(ppState.local||!BACKEND_READY||demoExtraActive())
+    ?ppLocalCategorias(plate)
+    :invokeFn("consulta-pecas",{action:"categorias",placa:plate});
+  call.then(function(data){
+    if(seq!==ppState.seq)return;
+    ppState.loading="";
+    consultaApplyQuota(ppState,data);
+    if(data&&data.found&&data.veiculo){
+      ppState.veiculo=data.veiculo;
+      ppState.categorias=Array.isArray(data.categorias)?data.categorias:[];
+      ppState.catBusca="";
+      ppState.categoria=null;
+      ppState.pecas=[];
+      ppState.cache={};
+      ppState.view="categorias";
+    }else{
+      ppState.veiculo=(data&&data.veiculo)||null;
+      ppState.categorias=[];
+      ppState.view="fora";
+    }
+    renderPecas();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }).catch(function(err){
+    if(seq!==ppState.seq)return;
+    ppState.loading="";
+    if(err&&err.code==="PLAN_REQUIRED"){ppState.blocked=true;renderPecas();return}
+    consultaApplyQuota(ppState,err&&err.data);
+    ppState.error=ppErroMsg(err);
+    ppState.view="inicio";
+    renderPecas();
+  });
+}
+function ppAbrirCategoria(id){
+  if(ppState.loading)return;
+  var cat=null;
+  ppState.categorias.forEach(function(c){if(String(c.id)===String(id))cat=c});
+  if(!cat)return;
+  var cacheKey=ppState.plate+":"+cat.id;
+  var cached=ppState.cache[cacheKey];
+  if(cached){
+    ppState.categoria=cached.categoria;
+    ppState.pecas=cached.pecas;
+    ppState.total=cached.total;
+    ppState.consultadoEm=cached.consultadoEm;
+    ppState.pecaBusca="";
+    ppState.error="";
+    ppState.view="resultado";
+    renderPecas();
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  var seq=++ppState.seq;
+  ppState.loading="pecas";
+  ppState.loadingSince=Date.now();
+  ppState.error="";
+  renderPecas();
+  var call=(ppState.local||!BACKEND_READY||demoExtraActive())
+    ?ppLocalConsultar(cat)
+    :invokeFn("consulta-pecas",{action:"consultar",placa:ppState.plate,category_id:cat.id});
+  call.then(function(data){
+    if(seq!==ppState.seq)return;
+    ppState.loading="";
+    consultaApplyQuota(ppState,data);
+    if(data&&data.veiculo)ppState.veiculo=data.veiculo;
+    ppState.categoria=(data&&data.categoria)||{id:cat.id,nome:cat.nome};
+    ppState.pecas=(data&&Array.isArray(data.pecas))?data.pecas:[];
+    ppState.total=(data&&typeof data.total==="number")?data.total:ppState.pecas.length;
+    ppState.consultadoEm=new Date().toISOString();
+    ppState.cache[cacheKey]={categoria:ppState.categoria,pecas:ppState.pecas,
+      total:ppState.total,consultadoEm:ppState.consultadoEm};
+    ppState.pecaBusca="";
+    ppState.view="resultado";
+    renderPecas();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }).catch(function(err){
+    if(seq!==ppState.seq)return;
+    ppState.loading="";
+    if(err&&err.code==="PLAN_REQUIRED"){ppState.blocked=true;renderPecas();return}
+    consultaApplyQuota(ppState,err&&err.data);
+    ppState.error=ppErroMsg(err);
+    ppState.view="categorias";
+    renderPecas();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function onPecasTab(){
+  if(ppLocked()){ppState.blocked=true;renderPecas();return}
+  ppState.blocked=false;
+  ppState.local=!BACKEND_READY||demoExtraActive();
+  renderPecas();
+  if(ppState.local){
+    /* demonstração: espelha a regra do back — dono/admin ilimitado,
+       senão 2 pesquisas de cortesia por mês */
+    if(profileIsAdmin(state.profile)){
+      ppState.ilimitado=true;ppState.limite=null;ppState.restantes=null;
+    }else{
+      ppState.ilimitado=false;ppState.limite=2;
+      ppState.restantes=Math.max(0,2-ppState.localUsed);
+    }
+    renderPecas();
+    return;
+  }
+  invokeFn("consulta-pecas",{action:"status"}).then(function(data){
+    consultaApplyQuota(ppState,data);
+    renderPecas();
+  }).catch(function(err){
+    if(err&&err.code==="PLAN_REQUIRED"){ppState.blocked=true;renderPecas()}
+  });
+}
+/* PDF do resultado (download direto, mesmo gerador/identidade da
+   Capivara): placa, veículo, categoria, data e tabela
+   marca/código/peça, com o aviso sem preço/estoque. Gerado do
+   resultado já entregue — não gasta pesquisa. */
+function ppPrintHTML(){
+  var v=ppState.veiculo||{};
+  var cat=ppState.categoria||{};
+  var plate=plateKey(ppState.plate);
+  var consultado=ppState.consultadoEm?fmtDateTimeBR(ppState.consultadoEm):"";
+  var sub=ppVeiculoSub(v);
+  var tabela=ppState.pecas.length
+    ?'<table class="pp-p-table"><thead><tr><th>Marca</th><th>Código</th><th>Peça</th></tr></thead><tbody>'+
+     ppState.pecas.map(function(p){
+       return '<tr><td class="pp-p-marca">'+esc(p.marca||"—")+'</td>'+
+         '<td class="pp-p-codigo">'+esc(p.codigo||"—")+'</td>'+
+         '<td class="pp-p-nome">'+esc(p.nome||"—")+'</td></tr>';
+     }).join("")+'</tbody></table>'
+    :'<p class="cap-p-main">Não achamos peças dessa categoria para este veículo no catálogo.</p>';
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">🔩 Peças por placa</span><br><span class="cap-p-level">Peças compatíveis</span>'+
+    (consultado?'<span class="cap-p-date">Consultada em '+esc(consultado)+'</span>':"")+'</span></div>'+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(plate||"—")+'</span></span>'+
+    '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Veículo consultado</span><h1>'+
+    esc(ppVeiculoNome(v)||"Veículo "+cpFmtPlate(plate))+'</h1><p>'+
+    esc(sub||"Peças compatíveis com este veículo na tabela abaixo")+'</p></span></div>'+
+    cpPrintSectionHTML("🔎","Dados da consulta",[
+      ["Placa consultada",cpFmtPlate(plate)],
+      ["Categoria",cat.nome||""],
+      ["Peças encontradas",String(ppState.total||ppState.pecas.length)],
+      ["Data da consulta",consultado]
+    ])+
+    '<div class="cpr-p-aviso">⚠️ <b>Catálogo de peças compatíveis com o veículo.</b> Este documento <b>NÃO traz preço nem estoque</b> — confira o código da peça antes de comprar.</div>'+
+    '<div class="cap-p-section"><div class="cap-p-section-top">'+
+    '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">🔩</span><h2>'+esc(cat.nome||"Peças")+'</h2></span></div>'+
+    tabela+'</div>'+
+    '<div class="cap-p-foot">'+
+    '<p class="cap-p-honesty">Este documento mostra as peças compatíveis entregues nesta consulta, na data em que foi gerado. Preço e estoque não fazem parte desta consulta — confirme o código com a loja ou o mecânico antes de comprar.</p>'+
+    '<p class="cap-p-company">Relatório gerado pelo Alerta Total · alertatotal.app · <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a> · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+' · Versão '+esc(APP_VERSION)+'</p></div>';
+}
+function ppDownloadPdf(btn){
+  if(ppState.blocked)return;
+  if(!ppState.categoria){toast("Abra uma categoria primeiro para baixar o PDF.");return}
+  var plate=plateKey(ppState.plate);
+  generatePdfDownload("pecas-por-placa"+(plate?"-"+plate:"")+".pdf",ppPrintHTML(),btn);
+}
+document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var copyBtn=e.target.closest("[data-pp-copy]");
+  if(copyBtn){
+    var val=copyBtn.getAttribute("data-pp-copy")||"";
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(val).then(
+        function(){toast("Código copiado ✓")},function(){toast(val)});
+    else toast(val);
+    return;
+  }
+  var catBtn=e.target.closest("[data-pp-cat]");
+  if(catBtn){ppAbrirCategoria(catBtn.getAttribute("data-pp-cat"));return}
+  var btn=e.target.closest("[data-pp-action]");
+  if(!btn)return;
+  var act=btn.getAttribute("data-pp-action");
+  if(act==="pdf"){ppDownloadPdf(btn);return}
+  if(act==="voltar-categorias"){
+    ppState.view="categorias";ppState.error="";
+    renderPecas();
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  if(act==="outra-placa"){
+    ppState.view="inicio";ppState.error="";ppState.loading="";ppState.seq++;
+    renderPecas();
+    window.scrollTo({top:0,behavior:"smooth"});
+    var input=document.getElementById("pp-plate");
+    if(input){input.focus();input.select()}
+    return;
+  }
+  if(act==="limpar-busca-cat"){
+    ppState.catBusca="";
+    var cs=document.getElementById("pp-cat-search");
+    if(cs){cs.value="";cs.focus()}
+    ppPaintCategorias();
+    return;
+  }
+  if(act==="limpar-busca-peca"){
+    ppState.pecaBusca="";
+    var ps=document.getElementById("pp-peca-search");
+    if(ps){ps.value="";ps.focus()}
+    var el=document.getElementById("pp-peca-list");
+    if(el)el.innerHTML=ppPecaListHTML();
+    return;
+  }
+  if(act==="capivara"){
+    showTab("capivara");
+    if(typeof capPrefillForm==="function")capPrefillForm(ppState.plate);
+  }
+});
+/* foto da peça que não carrega vira o ícone 🔩, nunca imagem quebrada */
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t.classList&&t.classList.contains("pp-img")){
+    var wrap=t.parentNode;
+    if(wrap){wrap.classList.add("sem-foto");wrap.textContent="🔩"}
+  }
+},true);
 
 /* ---------- Financeiro da frota (#/aplicacoes/financeiro) ----------
    Ficha financeira dos veículos já cadastrados: quanto pagou, por
