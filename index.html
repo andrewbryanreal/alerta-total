@@ -3270,6 +3270,99 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pp-codigo-copy{font-size:15px;line-height:1}
 @media(max-width:380px){.pp-peca-foto{width:64px;height:64px;border-radius:14px}.pp-peca{padding:14px;gap:12px}}
 @media(prefers-reduced-motion:reduce){.pp-cat:active,.pp-atalho:active{transform:none}}
+/* Vistoria do carro na compra (#/aplicacoes/vistoria — Andrew,
+   2026-12-22): grátis nos planos pagos, ilimitada. Guia foto a
+   foto + checklist (desenho clicável, luzes, vazamento) +
+   conferência das numerações. Mesmo padrão visual das consultas
+   (reusa cp-head/cp-gratis/cp-card/cp-btn/cp-hero/cp-empty). */
+.vt-aviso{background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:15.5px;font-weight:700;color:var(--brand-ink);line-height:1.55}
+.vt-step{font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--warn-ink)}
+.vt-bar{height:9px;background:var(--line);border-radius:99px;margin:10px 0 16px;overflow:hidden}
+.vt-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.vt-foto-titulo{margin:4px 0 6px;font-size:clamp(24px,6.5vw,30px);font-weight:900;color:var(--brand-ink);letter-spacing:-.02em;line-height:1.15}
+.vt-olhar{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:16px;padding:14px 16px;margin:14px 0;font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.vt-olhar b{color:var(--warn-ink)}
+.vt-slot{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.vt-slot h3{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--brand-ink)}
+.vt-preview{width:100%;max-height:340px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;background:var(--card2)}
+.vt-slot-vazia{border:2.5px dashed var(--line2);border-radius:14px;padding:30px 14px;text-align:center;color:var(--muted);font-weight:800;font-size:15px;margin-bottom:12px;background:var(--card2)}
+.vt-slot-vazia .vt-slot-ic{display:block;font-size:40px;margin-bottom:8px}
+.vt-foto-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vt-foto-btns .btn{padding:15px 8px;font-size:15.5px;border-radius:15px}
+.vt-ok{color:var(--ok-ink);font-weight:900;font-size:14.5px;margin:10px 0 0}
+.vt-enviando{color:var(--muted);font-weight:800;font-size:14.5px;margin:10px 0 0}
+.vt-nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:6px}
+.vt-nav .btn{padding:17px 10px;font-size:16.5px;border-radius:16px}
+.vt-nav .btn:disabled{opacity:.45}
+.vt-num{background:var(--brand);border-radius:20px;padding:18px;color:#fff;margin-bottom:12px}
+.vt-num small{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.vt-num b{display:block;font-size:clamp(19px,5.6vw,25px);font-weight:900;letter-spacing:.06em;margin-top:5px;overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace}
+.vt-num p{margin:9px 0 0;color:#c9dcfa;font-size:14.5px;line-height:1.5;font-weight:600}
+.vt-conf{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.vt-conf h3{margin:0 0 4px;font-size:17.5px;font-weight:900;color:var(--brand-ink)}
+.vt-conf .vt-conf-valor{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:700;color:var(--brand-ink);background:var(--blue-bg);border-radius:10px;padding:8px 11px;margin:8px 0;overflow-wrap:anywhere}
+.vt-conf p{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.5;font-weight:600}
+.vt-yn{display:flex;gap:8px;flex-wrap:wrap}
+.vt-yn button{flex:1;min-width:96px;padding:13px 8px;border-radius:13px;border:2px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;min-height:50px}
+.vt-yn button.on-sim{background:var(--ok-bg);border-color:#a9e5bc;color:var(--ok-ink)}
+.vt-yn button.on-nao{background:var(--bad-bg);border-color:#f3c6c0;color:var(--bad-ink)}
+.vt-yn button.on-meio{background:var(--warn-bg);border-color:#f0dcb0;color:var(--warn-ink)}
+.vt-sec-titulo{margin:24px 2px 6px;font-size:21px;font-weight:900;color:var(--brand-ink);letter-spacing:-.01em}
+.vt-sec-sub{margin:0 2px 14px;color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
+.vt-vistas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vt-vista{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 8px 8px;box-shadow:var(--shadow)}
+.vt-vista.larga{grid-column:1/-1}
+.vt-vista svg{width:100%;height:auto;display:block}
+.vt-vista figcaption{text-align:center;font-size:12.5px;font-weight:900;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.vt-part{fill:#dbe7f7;stroke:#0a2a5e;stroke-width:2;cursor:pointer}
+.vt-part:active{fill:#ffe08a}
+.vt-part.sel{fill:#ffd94d}
+.vt-part.marked{fill:#ffb3b3;stroke:#c62828}
+.vt-part-badge{font-size:15px;pointer-events:none}
+.vt-parte-painel{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:18px;padding:16px;margin-top:14px}
+.vt-parte-painel h3{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--brand-ink)}
+.vt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.vt-chip{padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:15px;font-weight:900;cursor:pointer;min-height:48px}
+.vt-chip.on{background:var(--bad-bg);border-color:#f3c6c0;color:var(--bad-ink)}
+.vt-chip.on-ok{background:var(--ok-bg);border-color:#a9e5bc;color:var(--ok-ink)}
+.vt-obs{width:100%;box-sizing:border-box;font:inherit;font-size:15.5px;font-weight:600;padding:13px 14px;border:2px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);margin-top:12px}
+.vt-obs:focus{outline:3px solid var(--focus,#ffd94d);border-color:var(--brand)}
+.vt-marcados{margin-top:14px;display:grid;gap:8px}
+.vt-marcado{display:flex;align-items:center;gap:10px;background:var(--bad-bg);border:1.5px solid #f3c6c0;border-radius:14px;padding:11px 13px;font-size:14.5px;font-weight:800;color:var(--bad-ink)}
+.vt-marcado span{flex:1;line-height:1.4}
+.vt-marcado button{flex:none;border:0;background:transparent;font-size:17px;cursor:pointer;padding:6px;color:var(--bad-ink);font-weight:900}
+.vt-luzes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vt-luz{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px;font:inherit;font-size:15px;font-weight:900;color:var(--brand-ink);cursor:pointer;min-height:58px;box-shadow:var(--shadow)}
+.vt-luz .vt-luz-ic{font-size:23px;flex:none}
+.vt-luz.on{background:var(--bad-bg);border-color:#f3c6c0;color:var(--bad-ink)}
+.vt-luz-explica{background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:14px;padding:13px 15px;margin-top:12px;font-size:15px;line-height:1.55;color:var(--ink2);font-weight:600}
+.vt-luz-explica b{color:var(--brand-ink)}
+.vt-item{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--shadow);margin-bottom:11px}
+.vt-item h3{margin:0 0 3px;font-size:16.5px;font-weight:900;color:var(--brand-ink)}
+.vt-item p{margin:0 0 11px;color:var(--muted);font-size:14px;line-height:1.45;font-weight:600}
+.vt-hist{display:grid;gap:11px;margin-top:6px}
+.vt-hist-card{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:15px 16px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.vt-hist-ic{flex:none;width:50px;height:50px;border-radius:15px;background:var(--blue-bg);display:grid;place-items:center;font-size:25px}
+.vt-hist-main{flex:1;min-width:0}
+.vt-hist-main b{display:block;font-size:16.5px;color:var(--brand-ink)}
+.vt-hist-main small{display:block;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:2px;line-height:1.4}
+.vt-hist-tag{flex:none;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:900}
+.vt-hist-tag.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.vt-hist-tag.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.vt-hist-tag.bad{background:var(--bad-bg);color:var(--bad-ink)}
+.vt-alerta{background:var(--bad-bg);border:1.5px solid #f3c6c0;border-radius:19px;padding:16px 17px;margin-bottom:13px;font-size:15.5px;line-height:1.6;color:var(--bad-ink)}
+.vt-alerta b{font-size:17px}
+.vt-alerta ul{margin:9px 0 0;padding-left:20px}
+.vt-bom{background:var(--ok-bg);border:1.5px solid #a9e5bc;border-radius:19px;padding:16px 17px;margin-bottom:13px;font-size:15.5px;line-height:1.6;color:var(--ok-ink)}
+.vt-grade-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.vt-grade-fotos figure{margin:0}
+.vt-grade-fotos img{width:100%;height:92px;object-fit:cover;border-radius:13px;display:block;background:var(--card2)}
+.vt-grade-fotos figcaption{font-size:11.5px;font-weight:900;color:var(--muted);text-align:center;margin-top:4px;line-height:1.25}
+.vt-diagrama{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:14px;box-shadow:var(--shadow);margin-bottom:13px}
+.vt-diagrama svg{width:100%;height:auto;display:block}
+.vt-diagrama p{margin:9px 2px 0;color:var(--muted);font-size:14px;line-height:1.5;font-weight:700;text-align:center}
+@media(max-width:380px){.vt-luzes{grid-template-columns:1fr}.vt-grade-fotos{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.vt-bar i{transition:none}}
 /* Consulta de processos Cível ou Criminal
    (#/aplicacoes/consulta-processos — Andrew, 2026-12-21): grátis
    nos planos pagos, mesmo padrão visual da Consulta de placa
@@ -5955,6 +6048,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="cp-wrap" id="pp-root"></div>
       </section>
 
+      <!-- VISTORIA DO CARRO NA COMPRA (planos pagos): grátis no
+           plano, ilimitada — guia foto a foto, conferência das
+           numerações, checklist de apontamentos e PDF; conta
+           grátis vê bloqueada. -->
+      <section class="app-tab" id="tab-vistoria">
+        <div class="cp-wrap" id="vt-root"></div>
+      </section>
+
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
@@ -6726,6 +6827,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       if(!route&&last&&(last==="aplicacoes/calculadora"||last==="ferramentas/calculadora"))tab="calculadora";
       if(!route&&last&&last==="aplicacoes/editar-menu")tab="editar-menu";
       if(!route&&last&&last==="aplicacoes/pecas-por-placa")tab="pecas-por-placa";
+      if(!route&&last&&last==="aplicacoes/vistoria")tab="vistoria";
     }
     ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
       var el=document.getElementById("view-"+v);
@@ -6772,7 +6874,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0444";
+const APP_VERSION = "2026-12-22-0502";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7037,7 +7139,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -7066,6 +7168,7 @@ var MENU_APPS=[
   {id:"consulta-placa",icone:"🔍",curto:"Placa",nome:"Consulta de placa"},
   {id:"consulta-processos",icone:"⚖️",curto:"Processos",nome:"Consulta de processos"},
   {id:"pecas-por-placa",icone:"🔩",curto:"Peças",nome:"Peças por placa"},
+  {id:"vistoria",icone:"🔎",curto:"Vistoria",nome:"Vistoria do carro na compra"},
   {id:"calculadora",icone:"🧮",curto:"Calculadora",nome:"Calculadora de quitação"},
   {id:"radar",icone:"🎯",curto:"Radar",nome:"Radar de tag"},
   {id:"capivara",icone:"🦫",curto:"Capivara",nome:"Capivara"}
@@ -7159,6 +7262,7 @@ function routeFromHash(){
     if(appSub==="consulta-placa")return "aplicacoes/consulta-placa";
     if(appSub==="consulta-processos")return "aplicacoes/consulta-processos";
     if(appSub==="pecas-por-placa")return "aplicacoes/pecas-por-placa";
+    if(appSub==="vistoria")return "aplicacoes/vistoria";
     if(appSub==="editar-menu")return "aplicacoes/editar-menu";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
@@ -8317,6 +8421,7 @@ function showTab(tab,opts){
   else if(tab==="consulta-placa"&&typeof onConsultaPlacaTab==="function")onConsultaPlacaTab();
   else if(tab==="consulta-processos"&&typeof onConsultaProcessosTab==="function")onConsultaProcessosTab();
   else if(tab==="pecas-por-placa"&&typeof onPecasTab==="function")onPecasTab();
+  else if(tab==="vistoria"&&typeof onVistoriaTab==="function")onVistoriaTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
@@ -8356,7 +8461,7 @@ function applyRoute(route,opts){
       if(route.indexOf("aplicacoes/financeiro")===0)finRoutePlate=route.split("/")[2]||null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab))))));
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -10437,6 +10542,9 @@ var APLICACOES=[
   {id:"contratos",icone:"📝",nome:"Assinatura de contratos",
    descricao:"Assine contratos com validade jurídica pelo celular.",
    tab:"contratos",precisaPlano:true},
+  {id:"vistoria",icone:"🔎",nome:"Vistoria do carro na compra",
+   descricao:"Confira o carro foto a foto antes de fechar negócio.",
+   tab:"vistoria",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
   {id:"radar",icone:"🎯",nome:"Radar de tag",
    descricao:"Encontre a tag escondida no seu carro.",
    tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
@@ -10493,7 +10601,7 @@ function renderAplicacoesGrade(grid,locked){
       '<span class="grade-nome">'+esc(app.nome)+'</span>'+
       '<span class="grade-desc">'+esc(app.descricao)+'</span>';
     if(app.precisaPlano&&locked){
-      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':(app.id==="pecas-por-placa"?' data-tab="pecas-por-placa"':' data-open-plano'))))+' type="button">'+topo+
+      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':(app.id==="pecas-por-placa"?' data-tab="pecas-por-placa"':(app.id==="vistoria"?' data-tab="vistoria"':' data-open-plano')))))+' type="button">'+topo+
         '<span class="grade-foot"><span class="app-state is-locked">🔒 Planos pagos</span></span>'+
         '<span class="grade-lock-cta">Ver planos →</span></button>';
     }
@@ -12244,6 +12352,1021 @@ document.addEventListener("error",function(e){
     if(wrap){wrap.classList.add("sem-foto");wrap.textContent="🔩"}
   }
 },true);
+
+/* ---------- Vistoria do carro na compra (#/aplicacoes/vistoria) ----------
+   Grátis nos planos pagos, ilimitada (Andrew, 2026-12-22): placa ->
+   identificação do carro (numerações do documento para conferir) ->
+   10 etapas de fotos obrigatórias -> checklist (desenho clicável,
+   luzes do painel, vazamento, itens) -> resultado com PDF e ponte
+   para a Capivara. Conta grátis vê bloqueada. Na demonstração roda
+   100% no aparelho com dados fictícios (Onix ABC1D23). */
+var VT_HEAD_HTML='<div class="cp-head"><h1>🔎 Vistoria do carro na compra</h1>'+
+  '<p>Vai comprar um carro? A gente te guia foto a foto pra você <b>não cair em golpe</b> e enxergar o estado real do carro.</p></div>';
+var VT_STEPS=[
+  {titulo:"Frente do carro com a placa",icone:"🚗",keys:["frente"],
+   olhar:"a placa da frente tem que ser <b>igualzinha</b> à do documento (CRLV). Olhe se o lacre ou o parafuso da placa foi mexido."},
+  {titulo:"Traseira do carro com a placa",icone:"🚙",keys:["traseira"],
+   olhar:"a placa de trás tem que ser a <b>mesma</b> da frente e do documento. Placa diferente = não compre."},
+  {titulo:"Laterais do carro (os dois lados)",icone:"🚘",keys:["lateral-esquerda","lateral-direita"],
+   olhar:"procure amassado, <b>diferença de cor na pintura</b> (sinal de batida) e porta desalinhada, com vão maior de um lado."},
+  {titulo:"Painel ligado, mostrando a km",icone:"🎛️",keys:["painel"],
+   olhar:"com o carro ligado, veja se tem <b>luz acesa</b> no painel (motor, óleo, bateria). A km bate com o desgaste do volante e do banco?"},
+  {titulo:"Motor",icone:"🔧",keys:["motor"],
+   olhar:"procure <b>vazamento</b>, óleo espalhado na tampa, fio remendado e gambiarra. O número do motor tem que estar legível, sem raspagem."},
+  {titulo:"Número do chassi no para-brisa",icone:"🔢",keys:["chassi-parabrisa"],
+   olhar:"o número gravado no vidro tem que ser <b>igualzinho</b> ao chassi do documento (CRLV). Número raspado, torto ou diferente = <b>não compre</b>, pode ser carro clonado ou roubado."},
+  {titulo:"Etiqueta da porta do motorista",icone:"🏷️",keys:["etiqueta-porta"],
+   olhar:"na coluna da porta tem uma etiqueta com o chassi e o ano. Tem que bater com o documento. Etiqueta arrancada ou recolada = desconfie."},
+  {titulo:"Pneus",icone:"🛞",keys:["pneus"],
+   olhar:"pneu careca, cortado ou um bem mais gasto que o outro pode ser sinal de problema de alinhamento ou suspensão."},
+  {titulo:"Interior do carro",icone:"💺",keys:["interior"],
+   olhar:"banco, volante e pedais gastos demais para a km anunciada? Cheiro forte de mofo pode ser carro de enchente."},
+  {titulo:"Documento do carro (CRLV)",icone:"📄",keys:["crlv"],
+   olhar:"o nome do dono no documento é quem está vendendo? Placa, chassi e ano batem com o carro na sua frente?"}
+];
+var VT_FOTO_NOMES={"frente":"Frente","traseira":"Traseira","lateral-esquerda":"Lateral esquerda",
+  "lateral-direita":"Lateral direita","painel":"Painel ligado","motor":"Motor",
+  "chassi-parabrisa":"Chassi no para-brisa","etiqueta-porta":"Etiqueta da porta",
+  "pneus":"Pneus","interior":"Interior","crlv":"Documento CRLV"};
+var VT_PARTES={
+  "para-choque-dianteiro":"Para-choque dianteiro","capo":"Capô",
+  "farol-esquerdo":"Farol esquerdo","farol-direito":"Farol direito",
+  "para-lama-dianteiro-esquerdo":"Para-lama dianteiro esquerdo",
+  "para-lama-dianteiro-direito":"Para-lama dianteiro direito",
+  "porta-dianteira-esquerda":"Porta dianteira esquerda",
+  "porta-traseira-esquerda":"Porta traseira esquerda",
+  "porta-dianteira-direita":"Porta dianteira direita",
+  "porta-traseira-direita":"Porta traseira direita","teto":"Teto",
+  "vidro-dianteiro":"Para-brisa","vidro-traseiro":"Vidro traseiro",
+  "vidros-laterais-esquerda":"Vidros do lado esquerdo",
+  "vidros-laterais-direita":"Vidros do lado direito",
+  "para-lama-traseiro-esquerdo":"Para-lama traseiro esquerdo",
+  "para-lama-traseiro-direito":"Para-lama traseiro direito",
+  "tampa-porta-malas":"Tampa do porta-malas",
+  "para-choque-traseiro":"Para-choque traseiro",
+  "lanterna-esquerda":"Lanterna esquerda","lanterna-direita":"Lanterna direita",
+  "roda-dianteira-esquerda":"Roda dianteira esquerda",
+  "roda-traseira-esquerda":"Roda traseira esquerda",
+  "roda-dianteira-direita":"Roda dianteira direita",
+  "roda-traseira-direita":"Roda traseira direita"};
+var VT_DANOS={riscado:"Riscado",amassado:"Amassado",quebrado:"Quebrado",repintado:"Repintado"};
+var VT_LUZES=[
+  {id:"motor",icone:"⚙️",nome:"Motor / injeção",
+   explica:"Luz do motor acesa: algum problema no motor ou na injeção. Pode ser coisa simples ou cara — só o aparelho de diagnóstico diz. Não feche sem descobrir."},
+  {id:"oleo",icone:"🛢️",nome:"Óleo",
+   explica:"Luz do óleo acesa com o carro ligado é grave: o motor pode estar sem lubrificação e fundir. Desligue o carro e não compre assim."},
+  {id:"bateria",icone:"🔋",nome:"Bateria",
+   explica:"Luz da bateria acesa: o carro não está carregando. Pode ser alternador, correia ou a própria bateria."},
+  {id:"freio",icone:"🛑",nome:"Freio",
+   explica:"Luz do freio acesa pode ser só o freio de mão puxado. Se continuar acesa com ele solto, pode faltar fluido de freio — perigoso."},
+  {id:"abs",icone:"🅰️",nome:"ABS",
+   explica:"Luz do ABS acesa: o sistema que evita a roda travar na freada está com defeito. O freio comum continua, mas o conserto pode custar caro."},
+  {id:"airbag",icone:"🎈",nome:"Airbag",
+   explica:"Luz do airbag acesa: a bolsa de proteção pode não abrir numa batida. Também pode indicar que o carro já bateu forte."},
+  {id:"temperatura",icone:"🌡️",nome:"Temperatura",
+   explica:"Luz da temperatura acesa: o motor está esquentando demais. Pode ser falta de água, radiador ou junta queimada — conserto caro."},
+  {id:"outra",icone:"💡",nome:"Outra luz",
+   explica:"Qualquer outra luz acesa com o carro ligado merece pergunta ao vendedor e, se possível, foto para mostrar ao mecânico."}
+];
+var VT_VAZ_ONDE={motor:"Motor",cambio:"Câmbio",radiador:"Radiador / água",freio:"Freio",
+  direcao:"Direção","ar-condicionado":"Ar-condicionado","nao-sabe":"Não sei onde"};
+var VT_VAZ_PARECE={"oleo-escuro":"Óleo escuro",agua:"Água / líquido claro",outro:"Outro líquido"};
+var VT_ITENS=[
+  {id:"ar-condicionado",icone:"❄️",titulo:"Ar-condicionado gelando?",
+   sub:"Ligue no máximo por 1 minuto. Tem que gelar de verdade, não só ventilar."},
+  {id:"vidros-travas",icone:"🪟",titulo:"Vidros e travas funcionando?",
+   sub:"Todos os vidros sobem e descem? Todas as portas travam e destravam?"},
+  {id:"pneus",icone:"🛞",titulo:"Pneus bons?",
+   sub:"Sem careca, sem corte na lateral e sem um muito mais gasto que os outros."},
+  {id:"sem-barulho",icone:"🔊",titulo:"Ligou sem barulho estranho?",
+   sub:"Sem batida, chiado ou estalo ao ligar e acelerar de leve."},
+  {id:"sem-fumaca",icone:"💨",titulo:"Sem fumaça no escapamento?",
+   sub:"Fumaça azul ou branca saindo sem parar é sinal de motor cansado."},
+  {id:"sem-cheiro-enchente",icone:"👃",titulo:"Sem cheiro de mofo ou enchente?",
+   sub:"Cheiro forte de mofo, carpete úmido ou barro embaixo do banco = desconfie."},
+  {id:"estepe-macaco",icone:"🧰",titulo:"Tem estepe e macaco?",
+   sub:"Confira no porta-malas: estepe, macaco e chave de roda."}
+];
+function vtChecklistVazio(){
+  var itens={};
+  VT_ITENS.forEach(function(i){itens[i.id]={resposta:null,obs:""}});
+  return {conferencia:{},desenho:[],luzes:[],luz_obs:"",
+    vazamento:{tem:null,onde:[],parece:null,obs:""},itens:itens,km:"",obs_geral:""};
+}
+var vtState={blocked:false,local:false,view:"inicio",plate:"",veiculo:null,identAviso:"",
+  identificando:false,error:"",id:null,step:0,fotos:{},checklist:vtChecklistVazio(),
+  parteSel:null,luzSel:null,historico:[],histCarregado:false,salvando:false,
+  createdAt:null,completedAt:null,apontamentos:0,localSeq:0};
+function vtLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
+function vtErroMsg(err){
+  var msg=String((err&&err.message)||"").trim();
+  var ingles=/failed|error|exception|function|fetch|network|timeout|invalid|unauthorized|forbidden|not found|bad request|internal|status code|http \d|jwt|undefined|null/i.test(msg);
+  if(msg&&!ingles)return msg;
+  return "Algo deu errado. Confira sua internet e tente de novo.";
+}
+function vtGratisHTML(){
+  return '<div class="cp-gratis"><span class="cp-gratis-selo">🎁 GRÁTIS NO SEU PLANO</span>'+
+    '<h2>✅ Como funciona</h2><div class="cp-chips">'+
+    ["📸 10 fotos guiadas","🔢 Conferência do chassi","⚠️ Apontamentos","📄 PDF pra baixar"]
+      .map(function(c){return '<span class="cp-chip">'+c+'</span>'}).join("")+
+    '</div><div class="cp-gratis-inner">'+
+    '<p>Leva uns 5 minutos, com o carro na sua frente. Você tira as fotos, marca o que achou e baixa o relatório.</p>'+
+    '<p class="cp-capivara">🎁 Vistorias ilimitadas no seu plano.</p></div></div>';
+}
+function vtVeiculoNome(v){
+  if(!v)return "";
+  return cpTitle(v.marca_modelo||"");
+}
+function vtVeiculoSub(v){
+  if(!v)return "";
+  var anos=[v.ano_fabricacao,v.ano_modelo].filter(Boolean).join("/");
+  return [anos,cpTitle(v.cor||""),cpTitle(v.combustivel||""),
+    [cpTitle(v.municipio||""),v.uf||""].filter(Boolean).join("/")]
+    .filter(Boolean).join(" · ");
+}
+/* Diagrama simples: onde fica o número do chassi. */
+function vtDiagramaChassiHTML(){
+  return '<div class="vt-diagrama"><svg viewBox="0 0 340 150" role="img" '+
+    'aria-label="Desenho mostrando onde fica o número do chassi: no canto do para-brisa e na etiqueta da porta do motorista">'+
+    '<rect x="30" y="52" width="150" height="62" rx="16" fill="#dbe7f7" stroke="#0a2a5e" stroke-width="2.5"/>'+
+    '<path d="M52 52 L70 22 L140 22 L158 52 Z" fill="#bcd2ef" stroke="#0a2a5e" stroke-width="2.5"/>'+
+    '<rect x="128" y="30" width="24" height="12" rx="2" fill="#ffc400" stroke="#0a2a5e" stroke-width="1.6"/>'+
+    '<circle cx="62" cy="116" r="14" fill="#0a2a5e"/><circle cx="148" cy="116" r="14" fill="#0a2a5e"/>'+
+    '<rect x="72" y="88" width="66" height="20" rx="4" fill="#fff" stroke="#0a2a5e" stroke-width="2"/>'+
+    '<text x="105" y="102" text-anchor="middle" font-size="12" font-weight="900" fill="#0a2a5e">ABC1D23</text>'+
+    '<path d="M152 30 L205 18" stroke="#c62828" stroke-width="2.2"/>'+
+    '<text x="208" y="16" font-size="12.5" font-weight="900" fill="#c62828">Chassi no</text>'+
+    '<text x="208" y="32" font-size="12.5" font-weight="900" fill="#c62828">para-brisa</text>'+
+    '<rect x="238" y="58" width="62" height="62" rx="8" fill="#dbe7f7" stroke="#0a2a5e" stroke-width="2.5"/>'+
+    '<rect x="252" y="74" width="34" height="22" rx="3" fill="#ffc400" stroke="#0a2a5e" stroke-width="1.6"/>'+
+    '<path d="M269 85 h20 M269 91 h14" stroke="#0a2a5e" stroke-width="2"/>'+
+    '<text x="269" y="140" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c62828">Etiqueta da porta</text>'+
+    '</svg><p>O número do chassi fica no canto do para-brisa e na etiqueta da coluna da porta do motorista.</p></div>';
+}
+/* Cartões das numerações para conferir (chassi, Renavam, motor,
+   placa anterior) — cada uma com onde conferir. */
+function vtNumeracoes(){
+  var v=vtState.veiculo||{};
+  var lista=[
+    {id:"placa",icone:"🚗",titulo:"Placa do carro",valor:cpFmtPlate(vtState.plate),
+     onde:"Confira se a placa da frente e a de trás são iguais a esta e iguais às do documento (CRLV)."},
+    {id:"chassi",icone:"🔢",titulo:"Número do chassi",valor:v.chassi||"",
+     onde:v.chassi
+       ?"O número do chassi deste carro é esse. Confira se está igualzinho no para-brisa e no documento — se estiver diferente, não compre."
+       :"Não deu pra puxar o chassi deste carro. Confira o número do para-brisa com o chassi do documento (CRLV): tem que ser igualzinho — se estiver diferente, não compre."},
+    {id:"etiqueta",icone:"🏷️",titulo:"Etiqueta da porta",valor:v.chassi||"",
+     onde:"Na coluna da porta do motorista, a etiqueta traz o mesmo chassi e o ano do carro. Etiqueta arrancada, recolada ou com número diferente = desconfie."},
+    {id:"renavam",icone:"🪪",titulo:"Renavam",valor:v.renavam||"",
+     onde:v.renavam
+       ?"O Renavam é o número de registro do carro. Confira se é o mesmo número que está no documento (CRLV)."
+       :"Confira o Renavam do documento (CRLV) com o que o vendedor te passou. Ele também aparece no aplicativo da CNH digital do dono."},
+    {id:"motor",icone:"🔧",titulo:"Número do motor",valor:v.motor||"",
+     onde:v.motor
+       ?"O número do motor fica gravado no bloco do motor. Confira se bate com o documento e se não está raspado."
+       :"O número do motor fica gravado no bloco do motor e também vem no documento (CRLV). Confira se batem e se não está raspado."}
+  ];
+  if(v.placa_anterior){
+    lista.push({id:"placa-anterior",icone:"🔁",titulo:"Placa anterior",valor:cpFmtPlate(v.placa_anterior),
+      onde:"Este carro já teve outra placa. Isso é normal quando muda de cidade ou entra no padrão novo — só confira se o documento mostra essa troca."});
+  }
+  lista.push({id:"nome-dono",icone:"👤",titulo:"Nome do dono no documento",valor:"",
+    onde:"O nome que está no documento (CRLV) é de quem está vendendo? Se for de outra pessoa, peça a procuração ou desconfie."});
+  return lista;
+}
+function vtConfHTML(comBotoes){
+  return vtNumeracoes().map(function(n){
+    var resp=vtState.checklist.conferencia[n.id]||null;
+    var botoes="";
+    if(comBotoes){
+      botoes='<div class="vt-yn" role="group" aria-label="Conferência: '+esc(n.titulo)+'">'+
+        '<button type="button" data-vt-conf="'+n.id+'" data-vt-resp="confere" class="'+(resp==="confere"?"on-sim":"")+'">✅ Confere</button>'+
+        '<button type="button" data-vt-conf="'+n.id+'" data-vt-resp="diferente" class="'+(resp==="diferente"?"on-nao":"")+'">🚨 Diferente</button>'+
+        '<button type="button" data-vt-conf="'+n.id+'" data-vt-resp="nao-conferi" class="'+(resp==="nao-conferi"?"on-meio":"")+'">🤷 Não consegui</button>'+
+        '</div>';
+    }
+    return '<div class="vt-conf"><h3>'+n.icone+' '+esc(n.titulo)+'</h3>'+
+      (n.valor?'<div class="vt-conf-valor">'+esc(n.valor)+'</div>':"")+
+      '<p>'+esc(n.onde)+'</p>'+botoes+'</div>';
+  }).join("");
+}
+/* Desenho do carro clicável: frente, traseira, laterais e teto.
+   Cada parte é tocável; parte com apontamento fica vermelha. */
+function vtParteMarcada(parte){
+  return vtState.checklist.desenho.some(function(d){return d.parte===parte});
+}
+function vtShape(parte,svg,bx,by){
+  var marcada=vtParteMarcada(parte);
+  var sel=vtState.parteSel===parte;
+  return svg.replace('class="vt-part"',
+      'class="vt-part'+(marcada?" marked":"")+(sel?" sel":"")+'" data-vt-parte="'+parte+
+      '" role="button" tabindex="0" aria-label="'+esc(VT_PARTES[parte]||parte)+'"')+
+    (marcada?'<text class="vt-part-badge" x="'+bx+'" y="'+by+'" text-anchor="middle">⚠️</text>':"");
+}
+function vtDesenhoHTML(){
+  var frente='<figure class="vt-vista"><svg viewBox="0 0 220 152">'+
+    vtShape("vidro-dianteiro",'<polygon class="vt-part" points="55,16 165,16 178,50 42,50"/>',110,38)+
+    vtShape("para-lama-dianteiro-esquerdo",'<rect class="vt-part" x="16" y="50" width="26" height="62" rx="6"/>',29,84)+
+    vtShape("para-lama-dianteiro-direito",'<rect class="vt-part" x="178" y="50" width="26" height="62" rx="6"/>',191,84)+
+    vtShape("capo",'<rect class="vt-part" x="42" y="50" width="136" height="36"/>',110,72)+
+    vtShape("farol-esquerdo",'<rect class="vt-part" x="46" y="90" width="36" height="17" rx="7"/>',64,103)+
+    vtShape("farol-direito",'<rect class="vt-part" x="138" y="90" width="36" height="17" rx="7"/>',156,103)+
+    vtShape("para-choque-dianteiro",'<rect class="vt-part" x="16" y="110" width="188" height="24" rx="10"/>',110,126)+
+    vtShape("roda-dianteira-esquerda",'<rect class="vt-part" x="24" y="130" width="28" height="19" rx="6"/>',38,144)+
+    vtShape("roda-dianteira-direita",'<rect class="vt-part" x="168" y="130" width="28" height="19" rx="6"/>',182,144)+
+    '</svg><figcaption>Frente</figcaption></figure>';
+  var traseira='<figure class="vt-vista"><svg viewBox="0 0 220 152">'+
+    vtShape("vidro-traseiro",'<polygon class="vt-part" points="55,16 165,16 178,50 42,50"/>',110,38)+
+    vtShape("para-lama-traseiro-esquerdo",'<rect class="vt-part" x="16" y="50" width="26" height="62" rx="6"/>',29,84)+
+    vtShape("para-lama-traseiro-direito",'<rect class="vt-part" x="178" y="50" width="26" height="62" rx="6"/>',191,84)+
+    vtShape("tampa-porta-malas",'<rect class="vt-part" x="42" y="50" width="136" height="40"/>',110,74)+
+    vtShape("lanterna-esquerda",'<rect class="vt-part" x="46" y="92" width="36" height="15" rx="6"/>',64,104)+
+    vtShape("lanterna-direita",'<rect class="vt-part" x="138" y="92" width="36" height="15" rx="6"/>',156,104)+
+    vtShape("para-choque-traseiro",'<rect class="vt-part" x="16" y="110" width="188" height="24" rx="10"/>',110,126)+
+    vtShape("roda-traseira-esquerda",'<rect class="vt-part" x="24" y="130" width="28" height="19" rx="6"/>',38,144)+
+    vtShape("roda-traseira-direita",'<rect class="vt-part" x="168" y="130" width="28" height="19" rx="6"/>',182,144)+
+    '</svg><figcaption>Traseira</figcaption></figure>';
+  function lateral(lado){
+    var e=lado==="esquerda";
+    var s=e?"esquerda":"direita";
+    return '<figure class="vt-vista larga"><svg viewBox="0 0 300 152">'+
+      vtShape("teto",'<rect class="vt-part" x="92" y="12" width="112" height="12" rx="6"/>',148,22)+
+      vtShape("vidros-laterais-"+s,'<polygon class="vt-part" points="88,24 204,24 224,58 78,58"/>',150,46)+
+      vtShape("para-choque-dianteiro",'<rect class="vt-part" x="4" y="92" width="24" height="28" rx="8"/>',16,110)+
+      vtShape("para-lama-dianteiro-"+s,'<rect class="vt-part" x="28" y="64" width="52" height="54"/>',54,92)+
+      vtShape("porta-dianteira-"+s,'<rect class="vt-part" x="80" y="58" width="70" height="60"/>',115,92)+
+      vtShape("porta-traseira-"+s,'<rect class="vt-part" x="150" y="58" width="62" height="60"/>',181,92)+
+      vtShape("para-lama-traseiro-"+s,'<rect class="vt-part" x="212" y="64" width="58" height="54"/>',241,92)+
+      vtShape("para-choque-traseiro",'<rect class="vt-part" x="270" y="92" width="26" height="28" rx="8"/>',283,110)+
+      vtShape("roda-dianteira-"+s,'<circle class="vt-part" cx="54" cy="120" r="21"/>',54,126)+
+      vtShape("roda-traseira-"+s,'<circle class="vt-part" cx="241" cy="120" r="21"/>',241,126)+
+      '</svg><figcaption>Lateral '+(e?"esquerda (motorista)":"direita (passageiro)")+'</figcaption></figure>';
+  }
+  var teto='<figure class="vt-vista larga"><svg viewBox="0 0 300 190">'+
+    vtShape("para-choque-dianteiro",'<rect class="vt-part" x="55" y="4" width="190" height="17" rx="8"/>',150,17)+
+    vtShape("capo",'<rect class="vt-part" x="62" y="21" width="176" height="38"/>',150,45)+
+    vtShape("vidro-dianteiro",'<rect class="vt-part" x="70" y="59" width="160" height="22"/>',150,74)+
+    vtShape("teto",'<rect class="vt-part" x="70" y="81" width="160" height="42"/>',150,106)+
+    vtShape("vidro-traseiro",'<rect class="vt-part" x="70" y="123" width="160" height="20"/>',150,137)+
+    vtShape("tampa-porta-malas",'<rect class="vt-part" x="62" y="143" width="176" height="26"/>',150,160)+
+    vtShape("para-choque-traseiro",'<rect class="vt-part" x="55" y="169" width="190" height="17" rx="8"/>',150,182)+
+    '</svg><figcaption>Teto (visto de cima)</figcaption></figure>';
+  return '<div class="vt-vistas">'+frente+traseira+lateral("esquerda")+lateral("direita")+teto+'</div>';
+}
+function vtPartePainelHTML(){
+  var parte=vtState.parteSel;
+  if(!parte)return '<p class="vt-sec-sub" style="margin-top:12px">👆 Toque numa parte do desenho para marcar o problema.</p>';
+  var obs="";
+  vtState.checklist.desenho.forEach(function(d){if(d.parte===parte&&d.obs)obs=d.obs});
+  var chips=Object.keys(VT_DANOS).map(function(tipo){
+    var on=vtState.checklist.desenho.some(function(d){return d.parte===parte&&d.tipo===tipo});
+    return '<button type="button" class="vt-chip'+(on?" on":"")+'" data-vt-dano="'+tipo+'">'+
+      (on?"⚠️ ":"")+VT_DANOS[tipo]+'</button>';
+  }).join("");
+  return '<div class="vt-parte-painel"><h3>'+esc(VT_PARTES[parte]||parte)+' — o que tem?</h3>'+
+    '<div class="vt-chips">'+chips+'</div>'+
+    '<input class="vt-obs" id="vt-parte-obs" type="text" maxlength="200" '+
+    'placeholder="Observação (opcional). Ex.: amassado perto da maçaneta" value="'+esc(obs)+'"></div>';
+}
+function vtMarcadosHTML(){
+  if(!vtState.checklist.desenho.length)return "";
+  return '<div class="vt-marcados">'+vtState.checklist.desenho.map(function(d,i){
+    return '<div class="vt-marcado"><span>⚠️ '+esc(VT_PARTES[d.parte]||d.parte)+' — '+
+      esc((VT_DANOS[d.tipo]||d.tipo).toLowerCase())+(d.obs?": "+esc(d.obs):"")+'</span>'+
+      '<button type="button" data-vt-remover-dano="'+i+'" aria-label="Remover apontamento">✕</button></div>';
+  }).join("")+'</div>';
+}
+function vtApontamentosLinhas(){
+  var c=vtState.checklist,linhas=[];
+  vtNumeracoes().forEach(function(n){
+    if(c.conferencia[n.id]==="diferente")
+      linhas.push("🚨 "+n.titulo+" diferente do documento — risco de carro clonado. Não compre sem esclarecer.");
+  });
+  c.desenho.forEach(function(d){
+    linhas.push("🔨 "+(VT_PARTES[d.parte]||d.parte)+" "+(VT_DANOS[d.tipo]||d.tipo).toLowerCase()+(d.obs?": "+d.obs:""));
+  });
+  c.luzes.forEach(function(id){
+    var luz=VT_LUZES.filter(function(l){return l.id===id})[0];
+    if(luz)linhas.push(luz.icone+" Luz acesa no painel: "+luz.nome);
+  });
+  if(c.luz_obs)linhas.push("💡 "+c.luz_obs);
+  if(c.vazamento.tem===true){
+    var onde=c.vazamento.onde.map(function(o){return VT_VAZ_ONDE[o]||o}).join(", ");
+    linhas.push("💧 Vazamento"+(onde?" ("+onde+")":"")+
+      (c.vazamento.parece?" — parece "+(VT_VAZ_PARECE[c.vazamento.parece]||"").toLowerCase():"")+
+      (c.vazamento.obs?": "+c.vazamento.obs:""));
+  }
+  VT_ITENS.forEach(function(item){
+    var r=c.itens[item.id];
+    if(r&&r.resposta==="nao")
+      linhas.push(item.icone+" "+item.titulo.replace(/\?$/,"")+" — NÃO"+(r.obs?": "+r.obs:""));
+  });
+  return linhas;
+}
+function vtNaoConferidos(){
+  var c=vtState.checklist,lista=[];
+  vtNumeracoes().forEach(function(n){
+    if(c.conferencia[n.id]!=="confere"&&c.conferencia[n.id]!=="diferente")
+      lista.push(n.titulo);
+  });
+  VT_ITENS.forEach(function(item){
+    var r=c.itens[item.id];
+    if(!r||!r.resposta)lista.push(item.titulo.replace(/\?$/,""));
+  });
+  if(c.vazamento.tem===null)lista.push("Vazamento");
+  return lista;
+}
+function vtSampleResultadoHTML(){
+  return '<div class="vt-alerta"><b>🚨 2 apontamentos encontrados</b><ul>'+
+    '<li>🔨 Porta dianteira esquerda amassada</li>'+
+    '<li>⚙️ Luz acesa no painel: Motor / injeção</li></ul></div>'+
+    '<div class="vt-bom">✅ <b>Placa e chassi conferem</b> com o documento nas fotos que você tirou.</div>'+
+    '<div class="cp-card"><b style="color:var(--brand-ink)">📸 Fotos da vistoria</b>'+
+    '<div class="vt-grade-fotos" style="margin-top:12px">'+
+    VT_STEPS.map(function(s){
+      return '<figure><div class="vt-slot-vazia" style="margin:0;padding:20px 4px"><span class="vt-slot-ic" style="font-size:28px">'+s.icone+'</span></div>'+
+        '<figcaption>'+esc(VT_FOTO_NOMES[s.keys[0]])+'</figcaption></figure>';
+    }).join("")+'</div></div>';
+}
+function vtBlockedHTML(){
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    VT_HEAD_HTML+
+    '<div class="cp-blocked-banner">🔴 VISTORIA BLOQUEADA — a Vistoria do carro na compra é dos planos pagos</div>'+
+    vtGratisHTML()+
+    '<button class="btn btn-accent btn-block" data-open-plano type="button" style="margin-bottom:16px">Assinar um plano</button>'+
+    '<div class="cp-fosca" aria-hidden="true">'+vtSampleResultadoHTML()+'</div>';
+}
+function vtHistoricoHTML(){
+  if(!vtState.historico.length)return "";
+  return '<h2 class="vt-sec-titulo">🗂️ Suas vistorias</h2>'+
+    '<p class="vt-sec-sub">Toque para abrir o resultado ou continuar de onde parou.</p>'+
+    '<div class="vt-hist">'+vtState.historico.map(function(v){
+      var tag,classe;
+      if(v.status!=="concluida"){tag="Em andamento";classe="warn"}
+      else if(v.apontamentos>0){tag=v.apontamentos+(v.apontamentos===1?" apontamento":" apontamentos");classe="bad"}
+      else{tag="Sem apontamentos";classe="ok"}
+      var nome=v.veiculo?vtVeiculoNome(v.veiculo):"";
+      var data=v.completed_at||v.created_at;
+      return '<button class="vt-hist-card" data-vt-abrir="'+esc(v.id)+'" type="button">'+
+        '<span class="vt-hist-ic" aria-hidden="true">🔎</span>'+
+        '<span class="vt-hist-main"><b>'+esc(cpFmtPlate(v.placa))+(nome?" · "+esc(nome):"")+'</b>'+
+        '<small>'+(data?esc(fmtDateBR(data)):"")+(v.status!=="concluida"?" · toque para continuar":"")+'</small></span>'+
+        '<span class="vt-hist-tag '+classe+'">'+esc(tag)+'</span></button>';
+    }).join("")+'</div>';
+}
+function vtInicioHTML(){
+  var loading=vtState.identificando;
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    VT_HEAD_HTML+vtGratisHTML()+
+    '<div class="cp-card"><form id="vt-form" novalidate>'+
+    '<label class="f" for="vt-plate">🚗 Placa do carro que você vai comprar</label>'+
+    '<input class="cp-plate-input" id="vt-plate" type="text" placeholder="ABC1D23" maxlength="8" '+
+    'autocomplete="off" autocapitalize="characters" spellcheck="false" '+(loading?"disabled ":"")+
+    'value="'+esc(vtState.plate?cpFmtPlate(vtState.plate):"")+'">'+
+    '<button class="btn btn-accent btn-block cp-btn'+(loading?" is-waiting":"")+'" type="submit" '+
+    (loading?'disabled aria-busy="true"':"")+'>'+
+    (loading?'<span class="btn-spinner" aria-hidden="true"></span><span>Identificando o carro…</span>'
+            :"▶️ Começar a vistoria")+'</button>'+
+    '<p class="cp-count">Leva uns 5 minutos. Faça com o carro na sua frente.</p>'+
+    '</form></div>'+
+    (vtState.error?'<div class="cp-error" role="alert">'+esc(vtState.error)+'</div>':"")+
+    vtHistoricoHTML();
+}
+function vtIdentificadoHTML(){
+  var v=vtState.veiculo;
+  var hero=v
+    ?'<div class="cp-hero"><h2>'+esc(vtVeiculoNome(v)||"Carro identificado")+'</h2>'+
+      (vtVeiculoSub(v)?'<p>'+esc(vtVeiculoSub(v))+'</p>':"")+
+      '<div class="cp-hero-tags"><span class="cp-tag-plate">Placa '+esc(cpFmtPlate(vtState.plate))+'</span>'+
+      '<span class="cp-tag-ok">✅ Carro identificado</span></div></div>'
+    :'<div class="vt-aviso">⚠️ '+esc(vtState.identAviso||
+        "Não deu pra puxar os dados deste carro agora. Sem problema: confira as numerações direto no documento (CRLV).")+'</div>'+
+      '<div class="cp-hero"><h2>Placa '+esc(cpFmtPlate(vtState.plate))+'</h2>'+
+      '<p>Confira as numerações abaixo no carro e no documento.</p></div>';
+  return '<button class="sub-back" data-vt-action="voltar-inicio" type="button">← Trocar a placa</button>'+
+    VT_HEAD_HTML+hero+vtDiagramaChassiHTML()+
+    '<h2 class="vt-sec-titulo">🔢 Numerações deste carro</h2>'+
+    '<p class="vt-sec-sub">Guarde esses números: durante as fotos, você confere cada um no carro e no documento. Número diferente = não compre.</p>'+
+    vtConfHTML(false)+
+    '<button class="btn btn-accent btn-block cp-btn" data-vt-action="comecar-fotos" type="button">📸 Começar as fotos</button>'+
+    (vtState.error?'<div class="cp-error" role="alert" style="margin-top:14px">'+esc(vtState.error)+'</div>':"");
+}
+function vtFotoSlotHTML(key){
+  var foto=vtState.fotos[key];
+  var nome=VT_FOTO_NOMES[key]||key;
+  var corpo;
+  if(foto&&foto.url){
+    corpo='<img class="vt-preview" src="'+esc(foto.url)+'" alt="Foto: '+esc(nome)+'">'+
+      (foto.enviando?'<p class="vt-enviando">⏳ Guardando a foto…</p>'
+        :foto.erro?'<p class="vt-enviando" style="color:var(--bad-ink)">⚠️ '+esc(foto.erro)+'</p>'
+        :'<p class="vt-ok">✅ Foto guardada</p>');
+  }else{
+    corpo='<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">📸</span>'+
+      'Toque em Tirar a foto com o carro na sua frente</div>';
+  }
+  return '<div class="vt-slot"><h3>'+esc(nome)+'</h3>'+corpo+
+    '<div class="vt-foto-btns">'+
+    '<label class="btn btn-accent" for="vt-cam-'+key+'">📸 Tirar a foto</label>'+
+    '<label class="btn btn-ghost" for="vt-gal-'+key+'">🖼️ Da galeria</label>'+
+    '</div>'+
+    '<input id="vt-cam-'+key+'" type="file" accept="image/*" capture="environment" data-vt-foto="'+key+'" hidden>'+
+    '<input id="vt-gal-'+key+'" type="file" accept="image/*" data-vt-foto="'+key+'" hidden>'+
+    (vtState.local&&!(foto&&foto.url)
+      ?'<button class="btn btn-ghost btn-block" data-vt-exemplo="'+key+'" type="button" style="margin-top:10px">Usar foto de exemplo (demonstração)</button>'
+      :"")+
+    (foto&&foto.url&&foto.erro&&!foto.enviando
+      ?'<button class="btn btn-brand btn-block" data-vt-reenviar="'+key+'" type="button" style="margin-top:10px">Tentar guardar de novo</button>'
+      :"")+
+    '</div>';
+}
+function vtFotoHTML(){
+  var step=VT_STEPS[vtState.step];
+  var prontas=step.keys.every(function(k){
+    var f=vtState.fotos[k];return f&&f.url&&!f.enviando&&!f.erro;
+  });
+  var ultima=vtState.step===VT_STEPS.length-1;
+  return '<button class="sub-back" data-vt-action="sair-fotos" type="button">← Sair da vistoria</button>'+
+    '<div class="vt-step">Foto '+(vtState.step+1)+' de '+VT_STEPS.length+' · Placa '+esc(cpFmtPlate(vtState.plate))+'</div>'+
+    '<h1 class="vt-foto-titulo">'+step.icone+' '+esc(step.titulo)+'</h1>'+
+    '<div class="vt-bar" aria-hidden="true"><i style="width:'+Math.round((vtState.step+1)/VT_STEPS.length*100)+'%"></i></div>'+
+    step.keys.map(vtFotoSlotHTML).join("")+
+    '<div class="vt-olhar">👀 <b>O que olhar:</b> '+step.olhar+'</div>'+
+    '<div class="vt-nav">'+
+    '<button class="btn btn-ghost" data-vt-action="foto-anterior" type="button" '+(vtState.step===0?"disabled":"")+'>← Anterior</button>'+
+    '<button class="btn btn-accent" data-vt-action="foto-proxima" type="button" '+(prontas?"":"disabled")+'>'+
+    (ultima?"Ir para os apontamentos →":"Já tirei, próxima foto →")+'</button></div>'+
+    (prontas?"":'<p class="cp-count">Sem a foto não dá pra avançar — ela é a sua prova depois.</p>');
+}
+function vtChecklistHTML(){
+  var c=vtState.checklist;
+  var luzSel=VT_LUZES.filter(function(l){return l.id===vtState.luzSel})[0];
+  var html='<button class="sub-back" data-vt-action="voltar-fotos" type="button">← Voltar às fotos</button>'+
+    '<div class="vt-step">Parte 2 · Apontamentos · Placa '+esc(cpFmtPlate(vtState.plate))+'</div>'+
+    '<h1 class="vt-foto-titulo">O que você achou no carro?</h1>'+
+    '<p class="vt-sec-sub">Marque só o que você viu de verdade. O que ficar sem resposta aparece como “não conferido” no resultado.</p>'+
+    '<h2 class="vt-sec-titulo">🔢 Conferência das numerações</h2>'+
+    '<p class="vt-sec-sub">Compare cada número com o carro e com o documento (CRLV).</p>'+
+    vtDiagramaChassiHTML()+vtConfHTML(true)+
+    '<h2 class="vt-sec-titulo">🚗 Amassado, risco ou repintura?</h2>'+
+    '<p class="vt-sec-sub">Toque na parte do desenho onde está o problema e escolha o tipo. Pode marcar quantos quiser.</p>'+
+    vtDesenhoHTML()+vtPartePainelHTML()+vtMarcadosHTML()+
+    '<h2 class="vt-sec-titulo">⚠️ Luz acesa no painel?</h2>'+
+    '<p class="vt-sec-sub">Com o carro ligado, toque nas luzes que continuam acesas. Toque de novo para desmarcar.</p>'+
+    '<div class="vt-luzes">'+VT_LUZES.map(function(l){
+      var on=c.luzes.indexOf(l.id)>=0;
+      return '<button type="button" class="vt-luz'+(on?" on":"")+'" data-vt-luz="'+l.id+'" aria-pressed="'+on+'">'+
+        '<span class="vt-luz-ic" aria-hidden="true">'+l.icone+'</span>'+esc(l.nome)+'</button>';
+    }).join("")+'</div>'+
+    (luzSel?'<div class="vt-luz-explica"><b>'+luzSel.icone+' '+esc(luzSel.nome)+':</b> '+esc(luzSel.explica)+'</div>':"")+
+    '<input class="vt-obs" id="vt-luz-obs" type="text" maxlength="200" '+
+    'placeholder="Outra luz ou observação (opcional)" value="'+esc(c.luz_obs)+'">'+
+    '<h2 class="vt-sec-titulo">💧 Vazamento?</h2>'+
+    '<p class="vt-sec-sub">Olhe embaixo do carro e no motor: tem óleo ou água pingando ou poça no chão?</p>'+
+    '<div class="vt-item"><div class="vt-yn">'+
+    '<button type="button" data-vt-vaz="sim" class="'+(c.vazamento.tem===true?"on-nao":"")+'">Sim, tem vazamento</button>'+
+    '<button type="button" data-vt-vaz="nao" class="'+(c.vazamento.tem===false?"on-sim":"")+'">Não tem</button>'+
+    '</div>';
+  if(c.vazamento.tem===true){
+    html+='<p style="margin-top:14px"><b style="color:var(--brand-ink)">Onde?</b></p><div class="vt-chips">'+
+      Object.keys(VT_VAZ_ONDE).map(function(o){
+        var on=c.vazamento.onde.indexOf(o)>=0;
+        return '<button type="button" class="vt-chip'+(on?" on":"")+'" data-vt-vaz-onde="'+o+'">'+esc(VT_VAZ_ONDE[o])+'</button>';
+      }).join("")+'</div>'+
+      '<p style="margin-top:14px"><b style="color:var(--brand-ink)">O que parece?</b></p><div class="vt-chips">'+
+      Object.keys(VT_VAZ_PARECE).map(function(p){
+        var on=c.vazamento.parece===p;
+        return '<button type="button" class="vt-chip'+(on?" on":"")+'" data-vt-vaz-parece="'+p+'">'+esc(VT_VAZ_PARECE[p])+'</button>';
+      }).join("")+'</div>'+
+      '<input class="vt-obs" id="vt-vaz-obs" type="text" maxlength="200" '+
+      'placeholder="Observação (opcional). Ex.: poça pequena embaixo do motor" value="'+esc(c.vazamento.obs)+'">';
+  }
+  html+='</div><h2 class="vt-sec-titulo">✅ O resto do carro</h2>'+
+    '<p class="vt-sec-sub">Responda sim ou não. Se tiver problema, escreva o que viu.</p>'+
+    VT_ITENS.map(function(item){
+      var r=c.itens[item.id]||{resposta:null,obs:""};
+      return '<div class="vt-item"><h3>'+item.icone+' '+esc(item.titulo)+'</h3><p>'+esc(item.sub)+'</p>'+
+        '<div class="vt-yn">'+
+        '<button type="button" data-vt-item="'+item.id+'" data-vt-resp="sim" class="'+(r.resposta==="sim"?"on-sim":"")+'">Sim</button>'+
+        '<button type="button" data-vt-item="'+item.id+'" data-vt-resp="nao" class="'+(r.resposta==="nao"?"on-nao":"")+'">Não</button>'+
+        '</div>'+
+        (r.resposta==="nao"
+          ?'<input class="vt-obs" data-vt-item-obs="'+item.id+'" type="text" maxlength="200" '+
+           'placeholder="O que você viu? (opcional)" value="'+esc(r.obs)+'">'
+          :"")+'</div>';
+    }).join("")+
+    '<div class="vt-item"><h3>🎛️ Km do painel</h3><p>A quilometragem que aparece no painel ligado.</p>'+
+    '<input class="vt-obs" id="vt-km" type="text" inputmode="numeric" maxlength="9" '+
+    'placeholder="Ex.: 87450" value="'+esc(c.km)+'" style="margin-top:0"></div>'+
+    '<div class="vt-item"><h3>📝 Observação geral</h3><p>Qualquer outra coisa que você percebeu.</p>'+
+    '<input class="vt-obs" id="vt-obs-geral" type="text" maxlength="500" '+
+    'placeholder="Ex.: vendedor não deixou andar com o carro" value="'+esc(c.obs_geral)+'" style="margin-top:0"></div>'+
+    (vtState.error?'<div class="cp-error" role="alert">'+esc(vtState.error)+'</div>':"")+
+    '<button class="btn btn-accent btn-block cp-btn" data-vt-action="salvar" type="button" '+
+    (vtState.salvando?'disabled aria-busy="true"':"")+'>'+
+    (vtState.salvando?"Guardando…":"📋 Ver o resultado da vistoria")+'</button>';
+  return html;
+}
+function vtResultadoHTML(){
+  var linhas=vtApontamentosLinhas();
+  var naoConf=vtNaoConferidos();
+  var c=vtState.checklist;
+  var capPreco=(typeof CAP_LEVELS!=="undefined"&&CAP_LEVELS.basica)?CAP_LEVELS.basica.price:"11,90";
+  var data=vtState.completedAt||vtState.createdAt;
+  var nome=vtState.veiculo?vtVeiculoNome(vtState.veiculo):"";
+  var fotosOrdem=[];
+  VT_STEPS.forEach(function(s){s.keys.forEach(function(k){fotosOrdem.push(k)})});
+  var conferenciaOk=["placa","chassi"].every(function(id){return c.conferencia[id]==="confere"});
+  var conferenciaDif=["placa","chassi","etiqueta"].some(function(id){return c.conferencia[id]==="diferente"});
+  return '<button class="sub-back" data-vt-action="voltar-inicio" type="button">← Voltar às vistorias</button>'+
+    '<div class="cp-head"><h1>📋 Resultado da vistoria</h1><p>'+
+    (nome?esc(nome)+" · ":"")+'placa <b>'+esc(cpFmtPlate(vtState.plate))+'</b>'+
+    (data?" · "+esc(fmtDateBR(data)):"")+(c.km?" · "+esc(Number(c.km).toLocaleString("pt-BR"))+" km":"")+'</p></div>'+
+    (linhas.length
+      ?'<div class="vt-alerta"><b>🚨 '+linhas.length+(linhas.length===1?" apontamento encontrado":" apontamentos encontrados")+'</b><ul>'+
+        linhas.map(function(l){return '<li>'+esc(l)+'</li>'}).join("")+'</ul></div>'
+      :'<div class="vt-bom">✅ <b>Nenhum apontamento marcado</b> nesta vistoria. Isso mostra o que as suas fotos e respostas mostram — não é garantia de que o carro está sem problema escondido.</div>')+
+    (conferenciaDif
+      ?'<div class="vt-alerta"><b>🚨 Numeração diferente do documento.</b><br>Isso é sinal forte de carro clonado ou adulterado. Não compre sem esclarecer com o Detran.</div>'
+      :conferenciaOk
+        ?'<div class="vt-bom">✅ <b>Placa e chassi conferem</b> com o documento, pelo que você conferiu nas fotos.</div>'
+        :'<div class="vt-aviso">🤷 Placa/chassi não foram marcados como conferidos. Antes de fechar, compare o chassi do para-brisa com o documento.</div>')+
+    '<h2 class="vt-sec-titulo">🔢 Numerações conferidas</h2>'+vtConfHTML(false)+
+    (naoConf.length
+      ?'<div class="vt-aviso">🤷 <b>Não conferido:</b> '+esc(naoConf.join(" · "))+'</div>':"")+
+    '<div class="cp-card"><b style="color:var(--brand-ink);font-size:17px">📸 Fotos da vistoria ('+fotosOrdem.length+')</b>'+
+    '<div class="vt-grade-fotos" style="margin-top:12px">'+
+    fotosOrdem.map(function(k){
+      var f=vtState.fotos[k];
+      return '<figure>'+(f&&f.url
+        ?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener"><img src="'+esc(f.url)+'" alt="Foto: '+esc(VT_FOTO_NOMES[k])+'" loading="lazy"></a>'
+        :'<div class="vt-slot-vazia" style="margin:0;padding:20px 4px">📸</div>')+
+        '<figcaption>'+esc(VT_FOTO_NOMES[k])+'</figcaption></figure>';
+    }).join("")+'</div></div>'+
+    (c.obs_geral?'<div class="vt-aviso">📝 '+esc(c.obs_geral)+'</div>':"")+
+    '<button class="btn btn-accent btn-block cp-pdf-btn" data-vt-action="pdf" type="button">⬇️ Baixar PDF da vistoria</button>'+
+    '<div class="cp-bridge dark"><h3>🦫 Quer a ficha completa deste carro?</h3>'+
+    '<p>A vistoria mostra o que as suas fotos mostram. Pra saber de gravame, Renajud, roubo e restrições na base, use a Capivara — a partir de R$ '+esc(capPreco)+'.</p>'+
+    '<button class="btn btn-accent btn-block" data-vt-action="capivara" type="button">🦫 Ver a ficha na Capivara — R$ '+esc(capPreco)+'</button></div>'+
+    '<button class="btn btn-brand btn-block" data-vt-action="nova" type="button" style="margin-bottom:10px">🔎 Vistoriar outro carro</button>'+
+    '<button class="btn btn-ghost btn-block" data-vt-action="apagar" type="button">🗑️ Apagar esta vistoria</button>';
+}
+function renderVistoria(){
+  var root=document.getElementById("vt-root");
+  if(!root)return;
+  if(vtState.blocked){root.innerHTML=vtBlockedHTML();return}
+  if(vtState.view==="identificado")root.innerHTML=vtIdentificadoHTML();
+  else if(vtState.view==="foto")root.innerHTML=vtFotoHTML();
+  else if(vtState.view==="checklist")root.innerHTML=vtChecklistHTML();
+  else if(vtState.view==="resultado")root.innerHTML=vtResultadoHTML();
+  else root.innerHTML=vtInicioHTML();
+}
+function vtResetFluxo(){
+  vtState.id=null;vtState.step=0;vtState.fotos={};vtState.checklist=vtChecklistVazio();
+  vtState.parteSel=null;vtState.luzSel=null;vtState.error="";
+  vtState.createdAt=null;vtState.completedAt=null;vtState.apontamentos=0;
+}
+function vtCarregarHistorico(){
+  if(vtState.local){renderVistoria();return}
+  invokeFn("vistoria",{action:"listar"}).then(function(data){
+    vtState.historico=data.vistorias||[];
+    vtState.histCarregado=true;
+    if(vtState.view==="inicio")renderVistoria();
+  }).catch(function(err){
+    if(err&&err.code==="PLAN_REQUIRED"){vtState.blocked=true;renderVistoria()}
+  });
+}
+function onVistoriaTab(){
+  if(vtLocked()){vtState.blocked=true;renderVistoria();return}
+  vtState.blocked=false;
+  vtState.local=!BACKEND_READY||demoExtraActive();
+  renderVistoria();
+  if(vtState.view==="inicio")vtCarregarHistorico();
+}
+function vtIdentificar(plate){
+  vtState.plate=plate;vtState.error="";vtState.identificando=true;
+  vtResetFluxo();vtState.plate=plate;
+  renderVistoria();
+  if(vtState.local){
+    vtState.identificando=false;
+    if(plate==="ABC1D23"){
+      vtState.veiculo={placa:plate,placa_anterior:"ABC1234",
+        marca_modelo:"CHEVROLET ONIX 1.0 LT",ano_fabricacao:"2020",ano_modelo:"2021",
+        cor:"PRATA",combustivel:"ÁLCOOL/GASOLINA",municipio:"SÃO PAULO",uf:"SP",
+        chassi:"9BGKS48L0LG123456",renavam:"01234567890",motor:"L3A123456"};
+      vtState.identAviso="";
+    }else{
+      vtState.veiculo=null;
+      vtState.identAviso="Na demonstração, só a placa ABC1D23 tem dados fictícios. Confira as numerações direto no documento (CRLV).";
+    }
+    vtState.view="identificado";renderVistoria();
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  invokeFn("vistoria",{action:"identificar",placa:plate}).then(function(data){
+    vtState.identificando=false;
+    vtState.veiculo=data.veiculo||null;
+    vtState.identAviso=data.aviso||"";
+    vtState.view="identificado";renderVistoria();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }).catch(function(err){
+    vtState.identificando=false;
+    if(err&&err.code==="PLAN_REQUIRED"){vtState.blocked=true;renderVistoria();return}
+    /* identificar nunca bloqueia: segue sem os dados */
+    vtState.veiculo=null;
+    vtState.identAviso="Não deu pra puxar os dados deste carro agora. Sem problema: confira as numerações direto no documento (CRLV).";
+    vtState.view="identificado";renderVistoria();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function vtComecarFotos(){
+  vtState.error="";
+  if(vtState.local){
+    vtState.id="demo-"+(++vtState.localSeq);
+    vtState.createdAt=new Date().toISOString();
+    vtState.step=0;vtState.view="foto";renderVistoria();
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  invokeFn("vistoria",{action:"criar",placa:vtState.plate}).then(function(data){
+    vtState.id=data.vistoria.id;
+    if(data.vistoria.veiculo)vtState.veiculo=data.vistoria.veiculo;
+    vtState.createdAt=data.vistoria.created_at;
+    vtState.step=0;vtState.view="foto";renderVistoria();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }).catch(function(err){
+    if(err&&err.code==="PLAN_REQUIRED"){vtState.blocked=true;renderVistoria();return}
+    vtState.error=vtErroMsg(err);renderVistoria();
+  });
+}
+/* Comprime a foto no aparelho (~1280px, JPEG) antes de guardar. */
+function vtComprimir(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1280;
+        var w=img.naturalWidth,h=img.naturalHeight;
+        var escala=Math.min(1,max/Math.max(w,h));
+        var canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(w*escala));
+        canvas.height=Math.max(1,Math.round(h*escala));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL("image/jpeg",0.82));
+      }catch(e){URL.revokeObjectURL(url);reject(e)}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("foto"))};
+    img.src=url;
+  });
+}
+function vtFotoExemplo(key){
+  var canvas=document.createElement("canvas");
+  canvas.width=960;canvas.height=720;
+  var ctx=canvas.getContext("2d");
+  var grad=ctx.createLinearGradient(0,0,960,720);
+  grad.addColorStop(0,"#bcd2ef");grad.addColorStop(1,"#7fa6d9");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,960,720);
+  ctx.font="180px sans-serif";ctx.textAlign="center";
+  ctx.fillText(VT_STEPS.filter(function(s){return s.keys.indexOf(key)>=0})[0].icone,480,330);
+  ctx.fillStyle="#0a2a5e";ctx.font="900 44px sans-serif";
+  ctx.fillText(VT_FOTO_NOMES[key],480,470);
+  ctx.font="700 34px sans-serif";
+  ctx.fillText("Onix · ABC1D23 · demonstração",480,530);
+  return canvas.toDataURL("image/jpeg",0.85);
+}
+function vtEnviarFoto(key){
+  var foto=vtState.fotos[key];
+  if(!foto||!foto.dataUrl)return;
+  if(vtState.local){foto.enviando=false;foto.erro="";renderVistoria();return}
+  foto.enviando=true;foto.erro="";renderVistoria();
+  invokeFn("vistoria",{action:"foto",id:vtState.id,key:key,
+    foto_base64:foto.dataUrl.split(",")[1]}).then(function(){
+    foto.enviando=false;foto.erro="";
+    if(vtState.view==="foto")renderVistoria();
+  }).catch(function(err){
+    foto.enviando=false;
+    foto.erro=vtErroMsg(err);
+    if(vtState.view==="foto")renderVistoria();
+  });
+}
+function vtReceberFoto(key,dataUrl){
+  vtState.fotos[key]={url:dataUrl,dataUrl:dataUrl,enviando:false,erro:""};
+  renderVistoria();
+  vtEnviarFoto(key);
+}
+function vtSalvar(){
+  vtState.error="";vtState.salvando=true;renderVistoria();
+  var terminar=function(){
+    vtState.salvando=false;
+    vtState.completedAt=vtState.completedAt||new Date().toISOString();
+    vtState.view="resultado";renderVistoria();
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+  if(vtState.local){
+    vtState.apontamentos=vtApontamentosLinhas().length;
+    var entrada={id:vtState.id,placa:vtState.plate,status:"concluida",
+      veiculo:vtState.veiculo,apontamentos:vtState.apontamentos,
+      created_at:vtState.createdAt,completed_at:new Date().toISOString(),
+      fotos:JSON.parse(JSON.stringify(vtState.fotos)),
+      checklist:JSON.parse(JSON.stringify(vtState.checklist))};
+    vtState.historico=vtState.historico.filter(function(v){return v.id!==vtState.id});
+    vtState.historico.unshift(entrada);
+    terminar();
+    return;
+  }
+  invokeFn("vistoria",{action:"salvar",id:vtState.id,checklist:vtState.checklist})
+    .then(function(data){
+      vtState.apontamentos=data.vistoria.apontamentos;
+      vtState.completedAt=data.vistoria.completed_at;
+      terminar();
+    }).catch(function(err){
+      vtState.salvando=false;
+      vtState.error=vtErroMsg(err);renderVistoria();
+    });
+}
+function vtAbrir(id){
+  if(vtState.local){
+    var v=vtState.historico.filter(function(x){return x.id===id})[0];
+    if(!v)return;
+    vtResetFluxo();
+    vtState.id=v.id;vtState.plate=v.placa;vtState.veiculo=v.veiculo;
+    vtState.fotos=v.fotos||{};vtState.checklist=v.checklist||vtChecklistVazio();
+    vtState.createdAt=v.created_at;vtState.completedAt=v.completed_at;
+    vtState.apontamentos=v.apontamentos||0;
+    vtState.view=v.status==="concluida"?"resultado":"foto";
+    renderVistoria();window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  invokeFn("vistoria",{action:"abrir",id:id}).then(function(data){
+    var v=data.vistoria;
+    vtResetFluxo();
+    vtState.id=v.id;vtState.plate=v.placa;vtState.veiculo=v.veiculo;
+    vtState.createdAt=v.created_at;vtState.completedAt=v.completed_at;
+    vtState.apontamentos=v.apontamentos||0;
+    (v.fotos||[]).forEach(function(f){
+      if(f.url)vtState.fotos[f.key]={url:f.url,dataUrl:null,enviando:false,erro:""};
+    });
+    if(v.checklist){
+      var base=vtChecklistVazio();
+      vtState.checklist=Object.assign(base,v.checklist);
+      vtState.checklist.itens=Object.assign(base.itens,v.checklist.itens||{});
+    }
+    if(v.status==="concluida"){
+      vtState.view="resultado";
+    }else{
+      /* continua na primeira etapa sem foto */
+      vtState.step=0;
+      for(var i=0;i<VT_STEPS.length;i++){
+        var completa=VT_STEPS[i].keys.every(function(k){return vtState.fotos[k]});
+        if(!completa){vtState.step=i;break}
+        if(i===VT_STEPS.length-1)vtState.step=i;
+      }
+      vtState.view="foto";
+    }
+    renderVistoria();window.scrollTo({top:0,behavior:"smooth"});
+  }).catch(function(err){toast(vtErroMsg(err))});
+}
+function vtApagar(){
+  if(!window.confirm("Apagar esta vistoria e as fotos dela? Não dá pra desfazer."))return;
+  var depois=function(){
+    vtState.historico=vtState.historico.filter(function(v){return v.id!==vtState.id});
+    vtResetFluxo();vtState.view="inicio";renderVistoria();
+    toast("Vistoria apagada");
+    if(!vtState.local)vtCarregarHistorico();
+  };
+  if(vtState.local){depois();return}
+  invokeFn("vistoria",{action:"apagar",id:vtState.id}).then(depois)
+    .catch(function(err){toast(vtErroMsg(err))});
+}
+/* PDF da vistoria (download direto, mesmo gerador/identidade da
+   Capivara): apontamentos, numerações conferidas e as fotos. */
+function vtPrintHTML(){
+  var linhas=vtApontamentosLinhas();
+  var naoConf=vtNaoConferidos();
+  var c=vtState.checklist;
+  var plate=plateKey(vtState.plate);
+  var data=vtState.completedAt||vtState.createdAt;
+  var nome=vtState.veiculo?vtVeiculoNome(vtState.veiculo):"";
+  var fotosOrdem=[];
+  VT_STEPS.forEach(function(s){s.keys.forEach(function(k){fotosOrdem.push(k)})});
+  var respTexto={confere:"✅ Confere",diferente:"🚨 Diferente","nao-conferi":"🤷 Não consegui conferir"};
+  var sec=function(titulo,corpo){
+    return '<div style="margin-top:22px"><h2 style="margin:0 0 10px;font-size:19px;color:#0a2a5e">'+titulo+'</h2>'+corpo+'</div>';
+  };
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">🔎 Vistoria do carro na compra</span><br>'+
+    '<span class="cap-p-level">'+(linhas.length?linhas.length+(linhas.length===1?" apontamento":" apontamentos"):"Sem apontamentos marcados")+'</span>'+
+    (data?'<span class="cap-p-date">Vistoria de '+esc(fmtDateBR(data))+'</span>':"")+'</span></div>'+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(plate||"—")+'</span></span>'+
+    '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Carro vistoriado</span><h1>'+
+    esc(nome||"Veículo "+cpFmtPlate(plate))+'</h1><p>'+
+    esc([vtVeiculoSub(vtState.veiculo),c.km?Number(c.km).toLocaleString("pt-BR")+" km no painel":""]
+      .filter(Boolean).join(" · ")||"Vistoria guiada foto a foto, feita pelo comprador.")+
+    '</p></span></div>'+
+    sec("⚠️ Apontamentos encontrados",linhas.length
+      ?'<ul style="margin:0;padding-left:22px;font-size:16px;line-height:1.65;color:#7a1f1f">'+
+        linhas.map(function(l){return '<li>'+esc(l)+'</li>'}).join("")+'</ul>'
+      :'<p style="margin:0;font-size:16px;line-height:1.6;color:#05603a">✅ Nenhum apontamento foi marcado nesta vistoria. Isso mostra o que as fotos e respostas mostram — não é garantia de que o carro está sem problema escondido.</p>')+
+    sec("🔢 Numerações conferidas",
+      '<table style="width:100%;border-collapse:collapse;font-size:15.5px">'+
+      vtNumeracoes().map(function(n){
+        var resp=c.conferencia[n.id];
+        return '<tr><td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;color:#5a6b85;font-weight:700">'+
+          n.icone+' '+esc(n.titulo)+'</td>'+
+          '<td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;font-family:monospace;font-weight:700;color:#0a2a5e">'+
+          esc(n.valor||"—")+'</td>'+
+          '<td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;font-weight:800;color:'+
+          (resp==="diferente"?"#c62828":resp==="confere"?"#12803c":"#8a6100")+'">'+
+          esc(respTexto[resp]||"🤷 Não conferido")+'</td></tr>';
+      }).join("")+'</table>'+
+      '<p style="margin:10px 0 0;font-size:14px;line-height:1.55;color:#5a6b85">O número do chassi fica no canto do para-brisa e na etiqueta da coluna da porta do motorista. Renavam e número do motor vêm no documento (CRLV); o número do motor também está gravado no bloco do motor.</p>')+
+    (naoConf.length?sec("🤷 Não conferido",
+      '<p style="margin:0;font-size:15.5px;line-height:1.6;color:#8a6100">'+esc(naoConf.join(" · "))+'</p>'):"")+
+    (c.obs_geral?sec("📝 Observação geral",
+      '<p style="margin:0;font-size:15.5px;line-height:1.6;color:#12233f">'+esc(c.obs_geral)+'</p>'):"")+
+    sec("📸 Fotos da vistoria ("+fotosOrdem.length+")",
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">'+
+      fotosOrdem.map(function(k){
+        var f=vtState.fotos[k];
+        return '<figure style="margin:0">'+(f&&f.url
+          ?'<img src="'+esc(f.url)+'" alt="Foto: '+esc(VT_FOTO_NOMES[k])+'" style="width:100%;height:170px;object-fit:cover;border-radius:12px;display:block">'
+          :'<div style="height:170px;border-radius:12px;background:#eef2f8"></div>')+
+          '<figcaption style="font-size:12.5px;font-weight:800;color:#5a6b85;text-align:center;margin-top:5px">'+
+          esc(VT_FOTO_NOMES[k])+'</figcaption></figure>';
+      }).join("")+'</div>')+
+    '<div style="margin-top:26px;padding:16px;border:1.5px solid #d7e0ee;border-radius:16px;background:#f4f8ff">'+
+    '<p style="margin:0;font-size:14.5px;line-height:1.6;color:#12233f">Esta vistoria mostra o que as fotos e respostas do comprador mostram. Ela <b>não</b> é checagem de roubo, gravame ou Renajud na base — para a ficha completa do carro, use a <b>Capivara</b> no Alerta Total.</p></div>'+
+    '<div class="cap-p-foot"><p>Alerta Total · <a href="https://alertatotal.app">alertatotal.app</a> · Grupo Valoriza · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+' · Versão '+esc(APP_VERSION)+'</p></div>';
+}
+function vtDownloadPdf(btn){
+  var plate=plateKey(vtState.plate);
+  generatePdfDownload("vistoria"+(plate?"-"+plate:"")+".pdf",vtPrintHTML(),btn);
+}
+document.addEventListener("submit",function(e){
+  if(e.target&&e.target.id==="vt-form"){
+    e.preventDefault();
+    var input=document.getElementById("vt-plate");
+    var plate=plateKey(input?input.value:"");
+    if(!cpValidPlate(plate)){
+      vtState.error="Confira a placa: ela tem 7 caracteres, como ABC1D23 ou ABC1234.";
+      renderVistoria();
+      var inp=document.getElementById("vt-plate");
+      if(inp){inp.focus();inp.select()}
+      return;
+    }
+    vtIdentificar(plate);
+  }
+});
+document.addEventListener("change",function(e){
+  var input=e.target;
+  if(!input||!input.getAttribute)return;
+  var key=input.getAttribute("data-vt-foto");
+  if(!key||!input.files||!input.files[0])return;
+  var file=input.files[0];
+  vtComprimir(file).then(function(dataUrl){vtReceberFoto(key,dataUrl)})
+    .catch(function(){toast("Não conseguimos ler essa foto. Tire outra foto.")});
+});
+document.addEventListener("input",function(e){
+  var el=e.target;
+  if(!el||!el.id&&!el.getAttribute)return;
+  if(el.id==="vt-parte-obs"&&vtState.parteSel){
+    vtState.checklist.desenho.forEach(function(d){
+      if(d.parte===vtState.parteSel)d.obs=el.value.slice(0,200);
+    });
+  }
+  else if(el.id==="vt-luz-obs")vtState.checklist.luz_obs=el.value.slice(0,200);
+  else if(el.id==="vt-vaz-obs")vtState.checklist.vazamento.obs=el.value.slice(0,200);
+  else if(el.id==="vt-km")vtState.checklist.km=el.value.replace(/\D/g,"").slice(0,7);
+  else if(el.id==="vt-obs-geral")vtState.checklist.obs_geral=el.value.slice(0,500);
+  else if(el.getAttribute&&el.getAttribute("data-vt-item-obs")){
+    var item=el.getAttribute("data-vt-item-obs");
+    if(vtState.checklist.itens[item])vtState.checklist.itens[item].obs=el.value.slice(0,200);
+  }
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var abrir=e.target.closest("[data-vt-abrir]");
+  if(abrir){vtAbrir(abrir.getAttribute("data-vt-abrir"));return}
+  var exemplo=e.target.closest("[data-vt-exemplo]");
+  if(exemplo){vtReceberFoto(exemplo.getAttribute("data-vt-exemplo"),
+    vtFotoExemplo(exemplo.getAttribute("data-vt-exemplo")));return}
+  var reenviar=e.target.closest("[data-vt-reenviar]");
+  if(reenviar){vtEnviarFoto(reenviar.getAttribute("data-vt-reenviar"));return}
+  var conf=e.target.closest("[data-vt-conf]");
+  if(conf){
+    vtState.checklist.conferencia[conf.getAttribute("data-vt-conf")]=conf.getAttribute("data-vt-resp");
+    renderVistoria();return;
+  }
+  var parte=e.target.closest("[data-vt-parte]");
+  if(parte){
+    vtState.parteSel=parte.getAttribute("data-vt-parte");
+    renderVistoria();
+    var painel=document.querySelector(".vt-parte-painel");
+    if(painel)painel.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  var dano=e.target.closest("[data-vt-dano]");
+  if(dano&&vtState.parteSel){
+    var tipo=dano.getAttribute("data-vt-dano");
+    var existe=vtState.checklist.desenho.some(function(d){
+      return d.parte===vtState.parteSel&&d.tipo===tipo});
+    if(existe){
+      vtState.checklist.desenho=vtState.checklist.desenho.filter(function(d){
+        return !(d.parte===vtState.parteSel&&d.tipo===tipo)});
+    }else{
+      vtState.checklist.desenho.push({parte:vtState.parteSel,tipo:tipo,obs:""});
+    }
+    renderVistoria();return;
+  }
+  var remover=e.target.closest("[data-vt-remover-dano]");
+  if(remover){
+    vtState.checklist.desenho.splice(Number(remover.getAttribute("data-vt-remover-dano")),1);
+    renderVistoria();return;
+  }
+  var luz=e.target.closest("[data-vt-luz]");
+  if(luz){
+    var luzId=luz.getAttribute("data-vt-luz");
+    var idx=vtState.checklist.luzes.indexOf(luzId);
+    if(idx>=0)vtState.checklist.luzes.splice(idx,1);
+    else vtState.checklist.luzes.push(luzId);
+    vtState.luzSel=luzId;
+    renderVistoria();return;
+  }
+  var vaz=e.target.closest("[data-vt-vaz]");
+  if(vaz){
+    vtState.checklist.vazamento.tem=vaz.getAttribute("data-vt-vaz")==="sim";
+    renderVistoria();return;
+  }
+  var vazOnde=e.target.closest("[data-vt-vaz-onde]");
+  if(vazOnde){
+    var onde=vazOnde.getAttribute("data-vt-vaz-onde");
+    var oi=vtState.checklist.vazamento.onde.indexOf(onde);
+    if(oi>=0)vtState.checklist.vazamento.onde.splice(oi,1);
+    else vtState.checklist.vazamento.onde.push(onde);
+    renderVistoria();return;
+  }
+  var vazParece=e.target.closest("[data-vt-vaz-parece]");
+  if(vazParece){
+    vtState.checklist.vazamento.parece=vazParece.getAttribute("data-vt-vaz-parece");
+    renderVistoria();return;
+  }
+  var item=e.target.closest("[data-vt-item]");
+  if(item){
+    var itemId=item.getAttribute("data-vt-item");
+    if(vtState.checklist.itens[itemId])
+      vtState.checklist.itens[itemId].resposta=item.getAttribute("data-vt-resp");
+    renderVistoria();return;
+  }
+  var btn=e.target.closest("[data-vt-action]");
+  if(!btn)return;
+  var act=btn.getAttribute("data-vt-action");
+  if(act==="voltar-inicio"){
+    vtResetFluxo();vtState.view="inicio";renderVistoria();
+    vtCarregarHistorico();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="nova"){
+    vtResetFluxo();vtState.plate="";vtState.veiculo=null;
+    vtState.view="inicio";renderVistoria();vtCarregarHistorico();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="comecar-fotos")vtComecarFotos();
+  else if(act==="sair-fotos"){
+    vtResetFluxo();vtState.view="inicio";renderVistoria();vtCarregarHistorico();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="foto-anterior"){
+    if(vtState.step>0){vtState.step--;renderVistoria();window.scrollTo({top:0,behavior:"smooth"})}
+  }
+  else if(act==="foto-proxima"){
+    if(vtState.step<VT_STEPS.length-1){
+      vtState.step++;renderVistoria();window.scrollTo({top:0,behavior:"smooth"});
+    }else{
+      vtState.view="checklist";renderVistoria();window.scrollTo({top:0,behavior:"smooth"});
+    }
+  }
+  else if(act==="voltar-fotos"){
+    vtState.step=VT_STEPS.length-1;vtState.view="foto";renderVistoria();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="salvar")vtSalvar();
+  else if(act==="pdf")vtDownloadPdf(btn);
+  else if(act==="apagar")vtApagar();
+  else if(act==="capivara"){
+    showTab("capivara");
+    if(typeof capPrefillForm==="function")capPrefillForm(vtState.plate,"basica");
+  }
+});
+document.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&
+     e.target.getAttribute("data-vt-parte")){
+    e.preventDefault();
+    vtState.parteSel=e.target.getAttribute("data-vt-parte");
+    renderVistoria();
+  }
+});
 
 /* ---------- Financeiro da frota (#/aplicacoes/financeiro) ----------
    Ficha financeira dos veículos já cadastrados: quanto pagou, por
