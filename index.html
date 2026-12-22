@@ -2994,10 +2994,11 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .fin-selo{flex:none;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:900}
 .fin-selo.estoque{background:var(--ok-bg);color:var(--ok-ink)}
 .fin-selo.vendido{background:var(--grey-bg);color:var(--muted)}
-.fin-minis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
-.fin-mini{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
-.fin-mini span{display:block;font-size:10.5px;font-weight:900;letter-spacing:.05em;color:var(--faint);text-transform:uppercase;margin-bottom:3px}
-.fin-mini b{display:block;font-size:15px;font-weight:900;color:var(--brand-ink);overflow-wrap:anywhere}
+.fin-minis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fin-mini{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-align:left;min-width:0}
+.fin-mini>span{display:block;font-size:11px;font-weight:900;letter-spacing:.04em;color:var(--faint);text-transform:uppercase;margin-bottom:3px;line-height:1.35}
+.fin-mini b{display:block;font-size:clamp(14px,4.2vw,16.5px);font-weight:900;color:var(--brand-ink);line-height:1.25;letter-spacing:-.01em}
+.fin-mini .fin-mini-sub{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45;text-transform:none;letter-spacing:normal}
 .fin-mini.lucro{background:var(--ok-bg);border-color:#bfe8d2}
 .fin-mini.lucro b{color:var(--ok-ink)}
 .fin-mini.prejuizo{background:var(--bad-bg);border-color:#f3c6c0}
@@ -3115,11 +3116,11 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .fin-custo-val{flex:none;font-size:15.5px;font-weight:900;color:var(--brand-ink);white-space:nowrap}
 .fin-custo-del{flex:none;width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--bad);font-size:16px;font-weight:900;cursor:pointer}
 .fin-custos-vazio{margin:2px 0 10px;color:var(--muted);font-size:14.5px;line-height:1.55}
-.fin-remove-btn{width:100%;padding:15px;font-size:15.5px;border-radius:16px;color:var(--bad);margin-bottom:6px}
+.fin-remove-btn{width:100%;min-height:56px;padding:15px;font-size:15.5px;border-radius:16px;background:var(--card);border-color:var(--line);color:var(--bad);margin-bottom:6px}
 @media(max-width:560px){.fin-chips{gap:6px}.fin-chip{flex:1 1 30%;text-align:center;padding:10px 3px;font-size:clamp(11px,3.2vw,13.5px)}.fin-chip:nth-child(4),.fin-chip:nth-child(5){flex:0 1 auto;padding:10px 14px}}
 .grade-novo{flex:none;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:900}
 @media(max-width:560px){.fin-3col{grid-template-columns:1fr 1fr}}
-@media(max-width:380px){.fin-minis{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:380px){.fin-list-card{padding:15px 14px}.fin-mini{padding:10px}}
 /* Consulta de placa (#/aplicacoes/consulta-placa — Andrew,
    2026-12-21): grátis nos planos pagos; mostra só a identidade
    do carro (dados que nunca mudam). Visual do print dele:
@@ -3677,7 +3678,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <p>🔔 Qualquer movimentação, você recebe o alerta no WhatsApp ou e-mail. Saiba antes, aja antes e não deixe seu carro ser levado de surpresa!</p>
           <p>🛡️ Vigilância diária do seu processo — aviso no WhatsApp quando o caso andar.</p>
           <p>🚗 Alugue, trabalhe, ande e viva normalmente com seu carro, sem medo de ser surpreendido.</p>
-          <p>🔎 Consulta de placa grátis no plano (30/dia): registros de identificação do veículo — modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar.</p>
+          <p>🔎 Consulta de placa grátis no plano (15 a 60/dia, conforme o plano): registros de identificação do veículo — modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar.</p>
           <p class="monthly-close">🛡️ Com o Alerta Total, você nunca fica no escuro.</p>
         </div>
         <div class="plan-rows">
@@ -3690,7 +3691,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <span class="p-benefits">
             <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
-            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (15/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>Consulta de processos Cível ou Criminal grátis (5/dia)</b>, com PDF — não inclui busca e apreensão</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Financeiro da frota</b></span>
@@ -3723,7 +3724,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <span class="p-benefits">
             <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
-            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (45/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>Consulta de processos Cível ou Criminal grátis (20/dia)</b>, com PDF — não inclui busca e apreensão</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Financeiro da frota</b></span>
@@ -3738,7 +3739,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <span class="p-benefits">
             <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
-            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (60/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>Consulta de processos Cível ou Criminal grátis (30/dia)</b>, com PDF — não inclui busca e apreensão</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Financeiro da frota</b></span>
@@ -6633,7 +6634,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0249";
+const APP_VERSION = "2026-12-22-0258";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9417,8 +9418,9 @@ function planCard(p,inApp){
      sem prometer restrições/gravame/débitos), processos com o
      limite do plano, contratos e Financeiro */
   var procLimite={essencial:5,plus:10,frota:20,operacao:30}[p.id]||5;
+  var placaLimite={essencial:15,plus:30,frota:45,operacao:60}[p.id]||15;
   var benefitLis=
-    "<li>"+checkSvg()+"<span>🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span></li>"+
+    "<li>"+checkSvg()+"<span>🔍 <b>Consulta de placa grátis ("+placaLimite+"/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span></li>"+
     "<li>"+checkSvg()+"<span>⚖️ <b>Consulta de processos Cível ou Criminal grátis ("+procLimite+"/dia)</b>, com PDF — não inclui busca e apreensão</span></li>"+
     "<li>"+checkSvg()+"<span>📝 <b>Assinatura de contratos ilimitada</b></span></li>"+
     "<li>"+checkSvg()+"<span>📊 <b>Financeiro da frota</b></span></li>";
@@ -10519,15 +10521,32 @@ function stopConsultaLoading(id){
 function consultaDelay(ms,value){
   return new Promise(function(resolve){setTimeout(function(){resolve(value)},ms)});
 }
+/* Contador das consultas grátis: o limite vem sempre do back
+   (por plano). Dono/admin recebe limite:null + ilimitado:true +
+   restantes:null — aí a tela mostra "Consultas ilimitadas no seu
+   plano", nunca número nem "null" (Andrew, 2026-12-21). */
+function consultaApplyQuota(st,data){
+  if(!st||!data||typeof data!=="object")return;
+  if(data.ilimitado===true){st.ilimitado=true;st.limite=null;st.restantes=null;return}
+  if("ilimitado" in data)st.ilimitado=false;
+  if(typeof data.limite==="number")st.limite=data.limite;
+  if(typeof data.restantes==="number")st.restantes=data.restantes;
+}
+function consultaCountHTML(st){
+  if(st.ilimitado)return '<p class="cp-count">Consultas ilimitadas no seu plano</p>';
+  if(st.restantes===null||st.restantes===undefined)return "";
+  return '<p class="cp-count">'+(st.restantes>0?("Você ainda tem <b>"+st.restantes+(st.restantes===1?" consulta":" consultas")+"</b> hoje"):"Suas consultas de hoje acabaram — amanhã a cota renova")+'</p>';
+}
 /* ---------- Consulta de placa (#/aplicacoes/consulta-placa) ----------
    Grátis nos planos pagos (Andrew, 2026-12-21): mostra só a
    identidade do carro (modelo, ano, cor, chassi, Renavam, motor,
    placa anterior, cidade/UF). Não mostra restrições, gravame,
    débitos, sinistro nem busca e apreensão — a ficha completa é a
    Capivara. Conta grátis vê a tela bloqueada (fosca + faixa).
-   Limite de 30 consultas/dia (cache não conta); o back filtra o
+   Limite por plano (15/30/45/60 por dia; dono/admin ilimitado,
+   cache não conta) sempre vindo do back; o back filtra o
    proprietário no servidor. */
-var cpState={restantes:null,limite:30,loading:false,loadingSince:0,error:"",result:null,notFoundPlate:"",plate:"",consultadoEm:"",blocked:false,local:false,localUsed:0};
+var cpState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",result:null,notFoundPlate:"",plate:"",consultadoEm:"",blocked:false,local:false,localUsed:0};
 var CP_LOADING_MSGS=["Consultando a placa…","Buscando a identidade do carro…","Conferindo modelo, ano e cor…","Organizando o resultado…"];
 function cpLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function cpFmtPlate(p){p=plateKey(p);return p.length===7?p.slice(0,3)+"-"+p.slice(3):p}
@@ -10709,7 +10728,7 @@ function renderConsultaPlaca(){
   var root=document.getElementById("cp-root");
   if(!root)return;
   if(cpState.blocked){root.innerHTML=cpBlockedHTML();return}
-  var count=cpState.restantes===null?"":('<p class="cp-count">'+(cpState.restantes>0?("Você ainda tem <b>"+cpState.restantes+(cpState.restantes===1?" consulta":" consultas")+"</b> hoje"):"Suas consultas de hoje acabaram — amanhã a cota renova")+'</p>');
+  var count=consultaCountHTML(cpState);
   var html='<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
     CP_HEAD_HTML+
     CP_GRATIS_HTML+
@@ -10733,11 +10752,17 @@ function renderConsultaPlaca(){
 }
 function cpLocalConsultar(plate){
   /* demonstração sem back: amostra fictícia, nada sai daqui */
-  if(cpState.localUsed>=cpState.limite)return Promise.reject(Object.assign(new Error("Você já usou suas 30 consultas de hoje. Amanhã a cota renova — ou consulte agora na Capivara."),{code:"LIMITE_DIA"}));
+  if(cpState.ilimitado){
+    var ilimitado={restantes:null,limite:null,ilimitado:true};
+    if(plate==="ABC1D23")return consultaDelay(1800,Object.assign({ok:true,found:true,veiculo:cpSampleVeiculo()},ilimitado));
+    return consultaDelay(1800,Object.assign({ok:true,found:false},ilimitado));
+  }
+  var limite=cpState.limite||15;
+  if(cpState.localUsed>=limite)return Promise.reject(Object.assign(new Error("Você já usou suas consultas de hoje. Amanhã a cota renova — ou consulte agora na Capivara."),{code:"LIMITE_DIA",data:{restantes:0,limite:limite}}));
   cpState.localUsed++;
-  var restantes=cpState.limite-cpState.localUsed;
-  if(plate==="ABC1D23")return consultaDelay(1800,{ok:true,found:true,veiculo:cpSampleVeiculo(),restantes:restantes,limite:cpState.limite});
-  return consultaDelay(1800,{ok:true,found:false,restantes:restantes,limite:cpState.limite});
+  var restantes=limite-cpState.localUsed;
+  if(plate==="ABC1D23")return consultaDelay(1800,{ok:true,found:true,veiculo:cpSampleVeiculo(),restantes:restantes,limite:limite});
+  return consultaDelay(1800,{ok:true,found:false,restantes:restantes,limite:limite});
 }
 function cpConsultar(){
   var input=document.getElementById("cp-plate");
@@ -10752,8 +10777,7 @@ function cpConsultar(){
   var call=(cpState.local||!BACKEND_READY||demoExtraActive())?cpLocalConsultar(plate):invokeFn("consulta-placa",{action:"consultar",placa:plate});
   call.then(function(data){
     cpState.loading=false;
-    if(data&&typeof data.restantes==="number")cpState.restantes=data.restantes;
-    if(data&&data.limite)cpState.limite=data.limite;
+    consultaApplyQuota(cpState,data);
     cpState.consultadoEm=(data&&(data.consultado_em||data.consultadoEm))||new Date().toISOString();
     if(data&&data.found&&data.veiculo){cpState.result=data.veiculo;cpState.notFoundPlate=""}
     else{cpState.result=null;cpState.notFoundPlate=plate}
@@ -10762,7 +10786,7 @@ function cpConsultar(){
   }).catch(function(err){
     cpState.loading=false;
     if(err&&err.code==="PLAN_REQUIRED"){cpState.blocked=true;renderConsultaPlaca();return}
-    if(err&&err.data&&typeof err.data.restantes==="number")cpState.restantes=err.data.restantes;
+    consultaApplyQuota(cpState,err&&err.data);
     cpState.error=consultaErroMsg(err);
     renderConsultaPlaca();
   });
@@ -10772,10 +10796,15 @@ function onConsultaPlacaTab(){
   cpState.blocked=false;
   cpState.local=!BACKEND_READY||demoExtraActive();
   renderConsultaPlaca();
-  if(cpState.local){cpState.restantes=cpState.limite-cpState.localUsed;renderConsultaPlaca();return}
+  if(cpState.local){
+    /* demonstração: espelha a regra do back — dono/admin ilimitado,
+       senão o limite do plano atual */
+    if(profileIsAdmin(state.profile)){cpState.ilimitado=true;cpState.limite=null;cpState.restantes=null}
+    else{cpState.ilimitado=false;cpState.limite={essencial:15,plus:30,frota:45,operacao:60}[(currentPlan()||{}).id]||15;cpState.restantes=Math.max(0,cpState.limite-cpState.localUsed)}
+    renderConsultaPlaca();return;
+  }
   invokeFn("consulta-placa",{action:"status"}).then(function(data){
-    if(data&&typeof data.restantes==="number")cpState.restantes=data.restantes;
-    if(data&&data.limite)cpState.limite=data.limite;
+    consultaApplyQuota(cpState,data);
     renderConsultaPlaca();
   }).catch(function(err){
     if(err&&err.code==="PLAN_REQUIRED"){cpState.blocked=true;renderConsultaPlaca()}
@@ -10817,7 +10846,7 @@ document.addEventListener("click",function(e){
    vem do back (status/consultar); a tela só mostra o contador
    real. Nunca escrever que a pessoa está "limpa": resultado
    vazio é só "não achamos nesta consulta". */
-var cprState={restantes:null,limite:null,loading:false,loadingSince:0,error:"",result:null,blocked:false,local:false,localUsed:0,cpf:"",jobSeq:0,pollTimer:null};
+var cprState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",result:null,blocked:false,local:false,localUsed:0,cpf:"",jobSeq:0,pollTimer:null};
 /* cobertura honesta da consulta (back v3): só estes tribunais —
    TJBA travava e TJPR falhava, foram removidos */
 var CPR_TRIBUNAIS=["TJSP","TJMG","TJRJ","TJGO"];
@@ -11044,10 +11073,11 @@ function renderConsultaProcessos(){
   if(cprState.blocked){root.innerHTML=cprBlockedHTML();return}
   if(cprState.result){
     root.innerHTML='<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+      consultaCountHTML(cprState)+
       cprResultHTML(cprState.result);
     return;
   }
-  var count=cprState.restantes===null?"":('<p class="cp-count">'+(cprState.restantes>0?("Você ainda tem <b>"+cprState.restantes+(cprState.restantes===1?" consulta":" consultas")+"</b> hoje"):"Suas consultas de hoje acabaram — amanhã a cota renova")+'</p>');
+  var count=consultaCountHTML(cprState);
   var html='<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
     CPR_HEAD_HTML+
     CPR_GRATIS_HTML+
@@ -11073,6 +11103,11 @@ function renderConsultaProcessos(){
 }
 function cprLocalConsultar(){
   /* demonstração sem back: amostra fictícia, nada sai daqui */
+  if(cprState.ilimitado){
+    var dataIlimitado=cprSampleResult();
+    dataIlimitado.restantes=null;dataIlimitado.limite=null;dataIlimitado.ilimitado=true;
+    return consultaDelay(2600,dataIlimitado);
+  }
   var limite=cprState.limite||5;
   if(cprState.localUsed>=limite)return Promise.reject(Object.assign(new Error("Você já usou suas consultas de hoje. Amanhã a cota renova."),{code:"LIMITE_DIA",data:{restantes:0,limite:limite}}));
   cprState.localUsed++;
@@ -11093,8 +11128,7 @@ function cprPararEspera(){
 }
 function cprFinishOk(data){
   cprPararEspera();
-  if(data&&typeof data.restantes==="number")cprState.restantes=data.restantes;
-  if(data&&data.limite)cprState.limite=data.limite;
+  consultaApplyQuota(cprState,data);
   cprState.result=data||{processos:[]};
   renderConsultaProcessos();
   window.scrollTo({top:0,behavior:"smooth"});
@@ -11102,8 +11136,7 @@ function cprFinishOk(data){
 function cprFinishErr(err){
   cprPararEspera();
   if(err&&err.code==="PLAN_REQUIRED"){cprState.blocked=true;renderConsultaProcessos();return}
-  if(err&&err.data&&typeof err.data.restantes==="number")cprState.restantes=err.data.restantes;
-  if(err&&err.data&&err.data.limite)cprState.limite=err.data.limite;
+  consultaApplyQuota(cprState,err&&err.data);
   cprState.error=consultaErroMsg(err);
   renderConsultaProcessos();
 }
@@ -11120,8 +11153,7 @@ function cprPollJob(jobId,seq){
     invokeFn("consulta-processos",{action:"consultar_status",job_id:jobId}).then(function(data){
       if(seq!==cprState.jobSeq||!cprState.loading)return;
       if(data&&data.status==="processando"){
-        if(typeof data.restantes==="number")cprState.restantes=data.restantes;
-        if(data.limite)cprState.limite=data.limite;
+        consultaApplyQuota(cprState,data);
         schedule();return;
       }
       if(data&&(data.status==="concluido"||Array.isArray(data.processos))){cprFinishOk(data);return}
@@ -11153,8 +11185,7 @@ function cprConsultar(){
   call.then(function(data){
     if(seq!==cprState.jobSeq)return;
     if(data&&data.status==="processando"&&data.job_id){
-      if(typeof data.restantes==="number")cprState.restantes=data.restantes;
-      if(data.limite)cprState.limite=data.limite;
+      consultaApplyQuota(cprState,data);
       cprPollJob(data.job_id,seq);
       return;
     }
@@ -11251,13 +11282,14 @@ function onConsultaProcessosTab(){
   cprState.local=!BACKEND_READY||demoExtraActive();
   renderConsultaProcessos();
   if(cprState.local){
-    if(!cprState.limite)cprState.limite=5;
-    cprState.restantes=cprState.limite-cprState.localUsed;
+    /* demonstração: espelha a regra do back — dono/admin ilimitado,
+       senão o limite do plano atual */
+    if(profileIsAdmin(state.profile)){cprState.ilimitado=true;cprState.limite=null;cprState.restantes=null}
+    else{cprState.ilimitado=false;cprState.limite={essencial:5,plus:10,frota:20,operacao:30}[(currentPlan()||{}).id]||5;cprState.restantes=Math.max(0,cprState.limite-cprState.localUsed)}
     renderConsultaProcessos();return;
   }
   invokeFn("consulta-processos",{action:"status"}).then(function(data){
-    if(data&&typeof data.restantes==="number")cprState.restantes=data.restantes;
-    if(data&&data.limite)cprState.limite=data.limite;
+    consultaApplyQuota(cprState,data);
     renderConsultaProcessos();
   }).catch(function(err){
     if(err&&err.code==="PLAN_REQUIRED"){cprState.blocked=true;renderConsultaProcessos()}
@@ -11415,31 +11447,45 @@ function finQuitacaoValor(f,c,v){
   if(info.quitacao!==null)return info.quitacao;
   return f&&f.status==="vendido"?finNum(f.quitacao_estimada):null;
 }
-/* Nota de quando a quitação sai sem desconto (saldo cheio) */
+/* Nota curta de quando a quitação sai sem desconto (Andrew,
+   2026-12-21): uma linha só, sem o texto explicativo longo */
 function finQuitacaoNotaTexto(info){
   if(!info)return "";
-  if(info.motivo==="sem_regua")return "Para este banco não temos uma régua de desconto conhecida — a estimativa é o saldo cheio. A Facilita analisa o seu caso.";
-  if(info.motivo==="atraso_insuficiente"){
-    if(info.meses_sem_pagar===null||info.meses_sem_pagar===undefined)
-      return "O desconto grande costuma aparecer depois de 12 meses sem pagar. Sem os meses informados, a estimativa é sem esse desconto.";
-    return mesesSemPagarFrase(info.meses_sem_pagar);
-  }
+  if(info.motivo==="sem_regua")return "Sem desconto ainda para este banco.";
+  if(info.motivo==="atraso_insuficiente")
+    return "Sem desconto ainda — ele costuma aparecer depois de 12 meses sem pagar.";
   return "";
 }
-/* Resumo da conta ao lado da quitação no cartão do veículo e no
-   dashboard: saldo devedor estimado e o desconto aplicado — ou o
-   porquê de ainda não ter desconto. Quitação maior que a FIPE
-   nunca aparece sem essa explicação do lado. */
-function finQuitacaoResumoTexto(f,v){
-  var info=finQuitacaoInfo(f||{},v);
-  if(info.motivo==="dados_insuficientes"||info.motivo==="quitado"||info.saldo===null)return "";
-  var base="Saldo devedor estimado: "+finMoney(info.saldo)+" · ";
-  if(info.aplicavel)return base+"Desconto estimado: até "+info.regua+"%.";
-  if(info.motivo==="sem_regua")return base+"Sem desconto por enquanto: para este banco não temos uma régua de desconto conhecida — a estimativa é o saldo cheio.";
-  var meses=info.meses_sem_pagar;
-  if(meses===null||meses===undefined)return base+"Sem desconto por enquanto: os meses sem pagar não foram informados; o desconto grande costuma aparecer depois de 12 meses sem pagar.";
-  if(meses===0)return base+"Sem desconto por enquanto: a parcela está em dia; o desconto grande costuma aparecer depois de 12 meses sem pagar.";
-  return base+"Sem desconto por enquanto: faz "+meses+(meses===1?" mês":" meses")+" sem pagar; o desconto grande costuma aparecer depois de 12 meses sem pagar.";
+/* Conta curta da quitação, reutilizável (cartão do veículo, modo
+   1 veículo): parcela × parcelas do saldo = saldo, e o desconto
+   em poucas palavras. Sem apresentar parcela como a pagar. */
+function finQuitacaoContaCurtaTexto(f,v){
+  f=f||{};
+  var info=finQuitacaoInfo(f,v);
+  var parcela=finNum(f.valor_parcela);
+  var parc=finParcelas(f);
+  if(info.motivo==="dados_insuficientes"||info.saldo===null||parcela===null||parc.restantes===null)return "";
+  if(info.motivo==="quitado")return "Financiamento quitado pelas parcelas pagas";
+  var base=finMoney(parcela)+" × "+parc.restantes+(parc.restantes===1?" parcela":" parcelas")+" = "+finMoney(info.saldo);
+  if(info.aplicavel&&info.regua!==null)
+    return base+" · desconto de até "+info.regua+"%"+(info.economia!==null?" (− "+finMoney(info.economia)+")":"");
+  return base+" · desconto: nenhum ainda";
+}
+/* Conta curta do lucro do cartão do veículo: só os termos que
+   entram de verdade (zerado/inexistente sai da frase) */
+function finLucroContaCurtaTexto(f,c,v){
+  f=f||{};c=c||finCompute(f,v);
+  var vendido=f.status==="vendido";
+  var lucro=vendido?c.lucro_realizado:c.lucro_estimado;
+  if(lucro===null)return "";
+  var termos=[vendido?"Venda":"FIPE"];
+  if(c.investido)termos.push("investido");
+  var q=finQuitacaoValor(f,c,v);
+  if(q)termos.push("quitação");
+  var custos=finCustosDe(v);
+  var custosTotal=c&&finNum(c.custos_total)!==null?finNum(c.custos_total):custos.total;
+  if(custosTotal)termos.push("custos");
+  return termos.join(" − ");
 }
 /* Sem dado para estimar a quitação: nada de "≈ R$ 0" fingindo
    conta — "—" e aviso tocável listando um a um o que falta */
@@ -11517,10 +11563,6 @@ function finParcelas(f){
   if(meses===null)meses=finNum(f.parcelas_atraso);
   var restantes=(total!==null&&pagas!==null)?Math.max(0,total-pagas):faltamGravado;
   return {total:total,pagas:pagas,meses:meses,restantes:restantes};
-}
-function finFaltamTexto(restantes){
-  if(restantes===null||restantes===undefined)return "";
-  return restantes===1?"Falta 1 parcela":"Faltam "+restantes+" parcelas";
 }
 /* Ajustes que o back devolve ao salvar/recálcular (pagas/meses
    acima do possível): guarda para mostrar o aviso gentil na ficha */
@@ -11801,7 +11843,7 @@ function finContaHTML(f,c,v,opts){
     html+='<div class="fin-conta-row"><span>🧾 Custos operacionais ('+custosQtd+(custosQtd===1?" lançamento":" lançamentos")+')</span><b>− '+esc(finMoney(custosTotal))+'</b></div>';
   }
   if(lucro!==null){
-    if(lucro>=0)html+='<div class="fin-conta-row total"><span>✅ '+(vendido?"Lucro realizado":"Sobra pra você ≈")+'</span><b>'+esc(finMoney(lucro))+'</b></div>';
+    if(lucro>=0)html+='<div class="fin-conta-row total"><span>✅ '+(vendido?"Lucro realizado":"Lucro estimado ≈")+'</span><b>'+esc(finMoney(lucro))+'</b></div>';
     else html+='<div class="fin-conta-row total neg"><span>⚠️ '+(vendido?"Prejuízo realizado de":"Faltaria ≈")+'</span><b>'+esc(finMoney(Math.abs(lucro)))+'</b></div>';
   }else if(finFaltaQuitacao(f,c,v)&&v&&!opts.ocultarAvisoQuitacao){
     html+=finConviteQuitacaoHTML(v.vehicle_id,f,v);
@@ -11815,9 +11857,9 @@ function finContaHTML(f,c,v,opts){
   return html+'</div>';
 }
 function finAvisoHTML(){return '<div class="fin-note">ℹ️ <b>Valores estimados.</b> A proposta final depende da análise e aprovação do banco.</div>'}
-/* A conta da quitação aberta no resultado do Financeiro:
-   financiamento total, já pago, saldo, desconto e quitação,
-   com a mesma frase simples dos meses sem pagar da calculadora */
+/* A conta da quitação aberta (ficha e resultado), curta e visual
+   (Andrew, 2026-12-21): parcela × parcelas do saldo, desconto e
+   total — sem financiamento total, sem já pagas e sem nota longa */
 function finQuitacaoContaHTML(f,q,v){
   var info=finQuitacaoInfo(f,v);
   q=q||{};
@@ -11828,7 +11870,8 @@ function finQuitacaoContaHTML(f,q,v){
   var regua=("regua" in q)?finNum(q.regua):info.regua;
   var aplicavel=typeof q.aplicavel==="boolean"?q.aplicavel:info.aplicavel;
   var motivo=q.motivo||info.motivo;
-  var meses=finNum(q.meses_sem_pagar)!==null?finNum(q.meses_sem_pagar):info.meses_sem_pagar;
+  var economia=finNum(q.economia)!==null?finNum(q.economia):info.economia;
+  if(economia===null&&aplicavel&&saldo!==null&&quitacao!==null)economia=finRound2(saldo-quitacao);
   var faltam=(Array.isArray(q.faltam_campos)&&q.faltam_campos.length)?q.faltam_campos:info.faltam_campos;
   var quitado=motivo==="quitado"||saldo===0;
   var html='<div id="fin-quitacao-conta"><div class="fin-conta"><h2>🧮 Conta da quitação</h2>';
@@ -11837,36 +11880,25 @@ function finQuitacaoContaHTML(f,q,v){
       :'<span class="fin-convite-inline">⚠️ '+finConviteQuitacaoTextoHTML(f,v)+'</span>')+'</div></div>';
     return html;
   }
-  if(parcela!==null&&parc.total!==null){
-    html+='<div class="fin-conta-row"><span>🧾 Financiamento total</span><b>'+esc(finMoney(parcela*parc.total))+
-      '<small>('+parc.total+' × '+esc(finMoney(parcela))+')</small></b></div>';
+  if(parcela!==null&&parc.restantes!==null){
+    html+='<div class="fin-conta-row"><span>🧾 '+esc(finMoney(parcela))+' × '+parc.restantes+(parc.restantes===1?" parcela":" parcelas")+'</span><b>= '+esc(finMoney(saldo))+'</b></div>';
   }
-  if(parcela!==null&&parc.pagas!==null){
-    html+='<div class="fin-conta-row"><span>✅ Já foram pagas</span><b>'+esc(finMoney(parcela*parc.pagas))+
-      '<small>('+parc.pagas+(parc.pagas===1?" parcela":" parcelas")+')</small></b></div>';
-  }
-  html+='<div class="fin-conta-row"><span>🧾 Saldo devedor estimado</span><b>'+esc(finMoney(saldo))+'</b></div>';
   if(quitado){
-    html+='<p class="fin-conta-falta">✅ Esse financiamento já está quitado pelas parcelas pagas — não há saldo para estimar.</p>';
+    html+='<p class="fin-conta-falta">✅ Esse financiamento já está quitado pelas parcelas pagas.</p>';
   }else{
     if(aplicavel&&regua!==null){
-      html+='<div class="fin-conta-row"><span>💰 Desconto estimado</span><b class="verde">até '+regua+'%</b></div>';
+      html+='<div class="fin-conta-row"><span>💰 Desconto estimado: até '+regua+'%</span><b class="verde">'+(economia!==null?"− "+esc(finMoney(economia)):"")+'</b></div>';
+    }else{
+      html+='<div class="fin-conta-row"><span>💰 Desconto: nenhum ainda</span><b>—</b></div>'+
+        '<p class="fin-conta-falta">'+(motivo==="sem_regua"
+          ?"Para este banco não temos régua de desconto conhecida."
+          :"O desconto grande costuma aparecer depois de 12 meses sem pagar.")+'</p>';
     }
     if(quitacao!==null){
       html+='<div class="fin-conta-row total"><span>✅ '+(aplicavel?"Você quitaria a partir de":"Quitação estimada")+'</span><b>≈ '+esc(finMoney(quitacao))+'</b></div>';
     }
   }
-  html+='</div>';
-  if(!quitado){
-    var nota=finQuitacaoNotaTexto({motivo:motivo,meses_sem_pagar:meses});
-    if(nota){
-      html+='<div class="fin-note">ℹ️ '+esc(nota)+
-        (motivo==="sem_regua"&&meses!==null&&meses!==undefined&&meses<12?'<br>'+esc(mesesSemPagarFrase(meses)):"")+'</div>';
-    }else if(meses!==null&&meses!==undefined){
-      html+='<div class="fin-note">'+esc(mesesSemPagarFrase(meses))+'</div>';
-    }
-  }
-  return html+'</div>';
+  return html+'</div></div>';
 }
 function finFacilitaHTML(v){
   return '<div class="fin-facilita"><h2>🤝 Quer que a Facilita negocie por você?</h2>'+
@@ -11880,12 +11912,12 @@ function finBlockedHTML(){
     '<div class="fin-total"><span class="fin-total-lbl">🧾 Custos operacionais</span><span class="fin-total-val">R$ 1.250</span></div>'+
     '<div class="fin-total"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">≈ R$ 9.840</span></div>'+
     '<div class="fin-total destaque"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">≈ R$ 13.810</span></div></div>'+
-    '<div class="fin-lines" aria-hidden="true"><div class="fin-line"><span class="fin-line-lbl">Pela tabela FIPE, ele vale R$ 42.900</span><span class="fin-line-val sobra">sobra pra você ≈ R$ 13.810</span></div></div>';
+    '<div class="fin-lines" aria-hidden="true"><div class="fin-line"><span class="fin-line-lbl">Pela tabela FIPE, ele vale R$ 42.900</span><span class="fin-line-val sobra">lucro estimado ≈ R$ 13.810</span></div></div>';
   return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
     '<div class="fin-head"><h1>💰 Financeiro da frota</h1><p>Quanto você investiu, por quanto quita e quanto lucra em cada veículo.</p></div>'+
     '<div class="fin-block-banner" role="alert"><span class="fin-block-seal">🔴 FINANCEIRO BLOQUEADO</span>'+
     '<h2>O Financeiro da frota é dos planos pagos</h2>'+
-    '<p>Assine um plano para anotar os valores dos seus veículos, calcular a quitação de cada um e ver quanto sobra pra você.</p>'+
+    '<p>Assine um plano para anotar os valores dos seus veículos, calcular a quitação de cada um e ver o lucro estimado.</p>'+
     '<button class="btn btn-accent btn-block" data-open-plano type="button">Assinar agora</button>'+
     '<p style="margin:12px 0 0">A calculadora de quitação continua grátis para todo mundo.</p>'+
     '<button class="btn btn-ghost btn-block" data-tab="calculadora" type="button" style="margin-top:10px">🧮 Abrir calculadora grátis</button></div>'+
@@ -11906,7 +11938,7 @@ function finUmHTML(v){
     return html;
   }
   if(!c.tem_dados){
-    html+='<div class="fin-empty"><p><b>Quer incluir seu veículo no financeiro?</b><br>Aqui você anota quanto pagou nele e vê a FIPE, a quitação estimada e quanto sobra pra você. Um passo de cada vez — você pode pular o que não souber.</p>'+
+    html+='<div class="fin-empty"><p><b>Quer incluir seu veículo no financeiro?</b><br>Aqui você anota quanto pagou nele e vê a FIPE, a quitação estimada e o lucro estimado. Um passo de cada vez — você pode pular o que não souber.</p>'+
       '<div class="fin-add-row" style="margin-bottom:0"><button class="btn btn-accent" data-fin-action="guiado" type="button">➕ Adicionar veículo</button>'+
       '<button class="btn btn-brand" data-fin-action="escolher" type="button">Pendentes (1)</button></div>'+
       '<button class="btn btn-ghost btn-block" data-fin-action="calc-direto" type="button" style="margin-top:10px">🧮 Só calcular a quitação</button></div>';
@@ -11918,15 +11950,16 @@ function finUmHTML(v){
   var qinfo=finQuitacaoInfo(f,v);
   var qnota=finQuitacaoNotaTexto(qinfo);
   var custos=finCustosDe(v);
-  var sobraFalta=c.faltam.indexOf("investido")>=0?"Anote o valor que pagou no veículo para ver quanto sobra."
-    :"Informe o valor do veículo pela tabela FIPE para ver quanto sobra.";
+  var lucroFalta=c.faltam.indexOf("investido")>=0?"Anote o valor que pagou no veículo para ver o lucro estimado."
+    :"Informe o valor do veículo pela tabela FIPE para ver o lucro estimado.";
+  var contaCurta=faltaQ?"":finQuitacaoContaCurtaTexto(f,v);
   html+='<div class="fin-lines">'+
     '<div class="fin-line"><span class="fin-line-lbl">💸 Você pagou no veículo</span><span class="fin-line-val">'+esc(finMoney(c.investido))+'</span></div>'+
-    '<div class="fin-line"><span class="fin-line-lbl">🧮 Quita hoje por</span><span class="fin-line-val">'+(faltaQ?"—":"≈ "+esc(finMoney(finQuitacaoValor(f,c,v))))+'</span>'+(faltaQ?finConviteQuitacaoHTML(v.vehicle_id,f,v):(qnota?'<span class="fin-line-sub">ℹ️ '+esc(qnota)+'</span>':""))+'</div>'+
+    '<div class="fin-line"><span class="fin-line-lbl">🧮 Quitação estimada</span><span class="fin-line-val">'+(faltaQ?"—":"≈ "+esc(finMoney(finQuitacaoValor(f,c,v))))+'</span>'+(faltaQ?finConviteQuitacaoHTML(v.vehicle_id,f,v):(contaCurta?'<span class="fin-line-sub">'+esc(contaCurta)+'</span>':(qnota?'<span class="fin-line-sub">'+esc(qnota)+'</span>':"")))+'</div>'+
     '<div class="fin-line"><span class="fin-line-lbl">🏷️ Pela tabela FIPE, ele vale'+(finVendaFonte(v,f,c)==="ajustado"?" (ajustado por você)":"")+'</span><span class="fin-line-val">'+esc(finMoney(ref))+'</span>'+(ref===null?'<span class="fin-line-sub">Informe o valor do veículo pela tabela FIPE na ficha.</span>':"")+'</div>'+
     (custos.qtd>0?'<div class="fin-line"><span class="fin-line-lbl">🧾 Custos operacionais</span><span class="fin-line-val">− '+esc(finMoney(custos.total))+'</span></div>':"")+
-    '<div class="fin-line"><span class="fin-line-lbl">✅ Sobra pra você</span>'+
-    (lucro===null?'<span class="fin-line-val">—</span>'+(faltaQ?"":'<span class="fin-line-sub">'+esc(sobraFalta)+'</span>')
+    '<div class="fin-line"><span class="fin-line-lbl">✅ Lucro estimado</span>'+
+    (lucro===null?'<span class="fin-line-val">—</span>'+(faltaQ?"":'<span class="fin-line-sub">'+esc(lucroFalta)+'</span>')
       :lucro>=0?'<span class="fin-line-val sobra">≈ '+esc(finMoney(lucro))+'</span>'
       :'<span class="fin-line-val falta">faltaria ≈ '+esc(finMoney(Math.abs(lucro)))+'</span>')+'</div></div>';
   html+=finContaHTML(f,c,v,{ocultarAvisoQuitacao:true})+finAvisoHTML();
@@ -11947,7 +11980,7 @@ function finFrotaHTML(){
   if(!incluidos.length){
     /* estado vazio: convite, sem totais zerados; pendentes só
        aparecem no botão com contador, ao lado do Adicionar */
-    html+='<div class="fin-empty"><p><b>Aqui você anota quanto pagou em cada veículo</b> e vê a FIPE, por quanto quita e quanto sobra pra você.</p>'+
+    html+='<div class="fin-empty"><p><b>Aqui você anota quanto pagou em cada veículo</b> e vê a FIPE, por quanto quita e o lucro estimado.</p>'+
       finAddButtonsHTML(pendentes)+'</div>';
     return html;
   }
@@ -11962,14 +11995,11 @@ function finFrotaHTML(){
   var conviteTotais=incompleto?finConviteQuitacaoTextoHTML(incompleto.finance||{},incompleto):"Complete os dados de um veículo para ver a conta.";
   var comQuitacao=incluidos.filter(function(v){var fv=v.finance||{};return fv.status!=="vendido"&&finQuitacaoValor(fv,v.computed||finCompute(fv,v),v)!==null});
   var semDesconto=comQuitacao.some(function(v){var i=finQuitacaoInfo(v.finance||{},v);return i.motivo==="atraso_insuficiente"||i.motivo==="sem_regua"});
-  var resumoTotais=comQuitacao.length===1?finQuitacaoResumoTexto(comQuitacao[0].finance||{},comQuitacao[0])
-    :(semDesconto?"Inclui veículo sem desconto por enquanto: o desconto grande costuma aparecer depois de 12 meses sem pagar."
-      :(comQuitacao.length?"Com o desconto estimado já aplicado onde ele vale.":""));
   var cartaoQuitacao=completos>0
-    ?'<div class="fin-total"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">≈ '+esc(finMoney(t.quitacoes_estimadas))+'</span>'+(resumoTotais?'<span class="fin-total-sub">ℹ️ '+esc(resumoTotais)+'</span>':"")+'</div>'
+    ?'<div class="fin-total"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">≈ '+esc(finMoney(t.quitacoes_estimadas))+'</span></div>'
     :'<button class="fin-total fin-total-btn" data-fin-action="completar"'+(incompleto?' data-vid="'+esc(incompleto.vehicle_id)+'"':"")+' type="button"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">—</span><span class="fin-total-sub">⚠️ '+esc(conviteTotais)+'</span></button>';
   var cartaoLucro=completos>0
-    ?'<div class="fin-total destaque"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">'+(t.lucro_potencial<0?"− ≈ "+esc(finMoney(Math.abs(t.lucro_potencial))):"≈ "+esc(finMoney(t.lucro_potencial)))+'</span>'+(t.lucro_potencial<0&&semDesconto?'<span class="fin-total-sub">Negativo porque a quitação ainda está sem desconto — o desconto grande costuma aparecer depois de 12 meses sem pagar.</span>':"")+'</div>'
+    ?'<div class="fin-total destaque"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">'+(t.lucro_potencial<0?"− ≈ "+esc(finMoney(Math.abs(t.lucro_potencial))):"≈ "+esc(finMoney(t.lucro_potencial)))+'</span>'+(t.lucro_potencial<0&&semDesconto?'<span class="fin-total-sub">Quitação ainda sem desconto.</span>':"")+'</div>'
     :'<button class="fin-total destaque fin-total-btn" data-fin-action="completar"'+(incompleto?' data-vid="'+esc(incompleto.vehicle_id)+'"':"")+' type="button"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">—</span><span class="fin-total-sub">⚠️ '+esc(conviteTotais)+'</span></button>';
   html+='<div class="fin-totals">'+
     '<div class="fin-total"><span class="fin-total-lbl">💸 Investido</span><span class="fin-total-val">'+esc(finMoney(t.investido))+'</span></div>'+
@@ -11996,15 +12026,15 @@ function finFrotaHTML(){
       '<span class="fin-list-main"><b>'+esc(v.nickname||v.model)+'</b><span>'+esc(v.plate)+'</span></span>'+
       '<span class="fin-selo '+(vendido?"vendido":"estoque")+'">'+(vendido?"Vendido ✓":"Em estoque")+'</span></span>'+
       '<span class="fin-minis">'+
-      '<span class="fin-mini"><span>Investido</span><b>'+esc(finMoney(c.investido))+'</b></span>'+
+      '<span class="fin-mini"><span>💸 Investido</span><b>'+esc(finMoney(c.investido))+'</b></span>'+
       (vendido
-        ?'<span class="fin-mini"><span>Vendeu por</span><b>'+esc(finMoney(f.valor_venda_real))+'</b></span>'
-        :'<span class="fin-mini"><span>FIPE do veículo</span><b>'+esc(finMoney(ref))+'</b></span>')+
-      '<span class="fin-mini '+(lucro===null?"":lucro>=0?"lucro":"prejuizo")+'"><span>'+(vendido?"Lucro":"Sobra")+'</span><b>'+(lucro===null?"—":(lucro<0?"− ≈ "+esc(finMoney(Math.abs(lucro))):"≈ "+esc(finMoney(lucro))))+'</b></span></span>'+
-      (!vendido?'<span class="fin-list-custos">🧮 Quitação estimada: <b>'+(faltaQ?"—":"≈ "+esc(finMoney(finQuitacaoValor(f,c,v))))+'</b>'+(finVendaFonte(v,f,c)==="ajustado"?" · FIPE ajustada por você":"")+'</span>':"")+
-      (!vendido&&!faltaQ&&finQuitacaoResumoTexto(f,v)?'<span class="fin-list-custos">ℹ️ '+esc(finQuitacaoResumoTexto(f,v))+'</span>':"")+
+        ?'<span class="fin-mini"><span>🏷️ Vendeu por</span><b>'+esc(finMoney(f.valor_venda_real))+'</b></span>'
+        :'<span class="fin-mini"><span>🏷️ FIPE do veículo</span><b>'+esc(finMoney(ref))+'</b>'+(finVendaFonte(v,f,c)==="ajustado"?'<span class="fin-mini-sub">ajustada por você</span>':"")+'</span>')+
+      '<span class="fin-mini"><span>🧮 Quitação estimada</span><b>'+(faltaQ||finQuitacaoValor(f,c,v)===null?"—":"≈ "+esc(finMoney(finQuitacaoValor(f,c,v))))+'</b>'+(!vendido&&!faltaQ&&finQuitacaoContaCurtaTexto(f,v)?'<span class="fin-mini-sub">'+esc(finQuitacaoContaCurtaTexto(f,v))+'</span>':"")+'</span>'+
+      '<span class="fin-mini '+(lucro===null?"":lucro>=0?"lucro":"prejuizo")+'"><span>✅ '+(vendido?"Lucro realizado":"Lucro estimado")+'</span><b>'+(lucro===null?"—":(lucro<0?"− ≈ "+esc(finMoney(Math.abs(lucro))):"≈ "+esc(finMoney(lucro))))+'</b>'+(lucro!==null&&finLucroContaCurtaTexto(f,c,v)?'<span class="fin-mini-sub">'+esc(finLucroContaCurtaTexto(f,c,v))+'</span>':"")+'</span></span>'+
       (custos.qtd>0?'<span class="fin-list-custos">🧾 Custos operacionais: − '+esc(finMoney(custos.total))+' ('+custos.qtd+(custos.qtd===1?" lançamento":" lançamentos")+')</span>':"")+
-      (faltaQ?'<span class="fin-convite-inline">⚠️ '+finConviteQuitacaoTextoHTML(f,v)+'<span class="fin-convite-toque">Toque para completar →</span></span>':"")+
+      (faltaQ?'<span class="fin-convite-inline">⚠️ '+finConviteQuitacaoTextoHTML(f,v)+'<span class="fin-convite-toque">Toque para completar →</span></span>'
+        :(lucro===null?'<span class="fin-convite-inline">⚠️ Para fechar a conta ainda falta: '+esc(c.faltam.filter(function(k){return k!=="quitacao"}).map(function(k){return k==="investido"?"anotar o valor que pagou no veículo":(vendido?"anotar por quanto vendeu":"informar o valor do veículo pela tabela FIPE")}).join(" · ")||"completar os dados do veículo")+'<span class="fin-convite-toque">Toque para completar →</span></span>':""))+
       '</button>';
   });
   return html;
@@ -12103,8 +12133,7 @@ function finFichaHTML(v){
     '<div class="field"><label class="f" for="fin-f-valor_parcela">Valor da parcela</label><input id="fin-f-valor_parcela" type="text" inputmode="decimal" placeholder="Ex.: 1450" value="'+esc(val(f.valor_parcela))+'"></div>'+
     '<div class="field"><label class="f" for="fin-f-parcelas_total">Total de parcelas do financiamento</label><input id="fin-f-parcelas_total" type="text" inputmode="numeric" placeholder="Ex.: 48" value="'+esc(val(parc.total))+'"></div>'+
     '<div class="field"><label class="f" for="fin-f-parcelas_pagas">Quantas parcelas já foram pagas?</label><input id="fin-f-parcelas_pagas" type="text" inputmode="numeric" placeholder="Ex.: 20" value="'+esc(val(f.parcelas_pagas))+'" aria-describedby="fin-f-parcelas-pagas-help"></div></div>'+
-    '<p class="fin-hint" id="fin-f-parcelas-pagas-help" style="margin:-8px 2px 0">Do financiamento todo, contando as do dono anterior.</p>'+
-    '<p class="fin-hint ok" id="fin-faltam-hint" style="margin:7px 2px 17px"'+(parc.restantes===null?" hidden":"")+'>'+esc(finFaltamTexto(parc.restantes))+'</p>'+
+    '<p class="fin-hint" id="fin-f-parcelas-pagas-help" style="margin:-8px 2px 17px">Do financiamento todo, contando as do dono anterior.</p>'+
     '<div class="field'+(parc.meses>0?" fin-atraso-warn":"")+'"><label class="f" for="fin-f-meses_sem_pagar">⚠️ Há quantos meses a parcela não é paga?</label><input id="fin-f-meses_sem_pagar" type="text" inputmode="numeric" placeholder="Ex.: 0" value="'+esc(val(parc.meses))+'" aria-describedby="fin-f-meses-help"><p class="fin-hint" id="fin-f-meses-help">Se está em dia, coloque 0.</p></div>'+
     '<div class="field"><label class="f" for="fin-f-preco_venda">🏷️ FIPE do veículo</label><div class="fin-money"><span class="fin-money-prefix" aria-hidden="true">R$</span><input id="fin-f-preco_venda" type="text" inputmode="decimal" placeholder="'+(ref===null?"Informe o valor do veículo pela tabela FIPE":"Ex.: 42900")+'" value="'+esc(val(ref))+'"></div>'+
     '<p class="fin-hint">'+(ref===null?"Informe o valor do veículo pela tabela FIPE.":finVendaFonte(v,f,c)==="ajustado"?"Valor ajustado por você. Apague o campo para voltar à FIPE do cadastro.":"Puxado automaticamente da tabela FIPE do cadastro. Você pode ajustar se quiser.")+' É referência de tabela para entender a margem — não é promessa de venda por esse valor.</p></div>'+
@@ -12116,7 +12145,7 @@ function finFichaHTML(v){
     '<button class="btn btn-accent" data-fin-action="save" type="button">💾 Salvar ficha</button>'+
     (vendido?'<button class="btn btn-ghost" data-fin-action="unsell" type="button">Voltar para estoque</button>'
       :'<button class="btn btn-ghost" data-fin-action="sell-open" type="button">Marcar como vendido</button>')+'</div>'+
-    ((c.tem_dados||finCustosDe(v).qtd>0)?'<button class="btn btn-ghost fin-remove-btn" data-fin-action="clear" type="button">Remover do financeiro</button>':"")+
+    ((c.tem_dados||finCustosDe(v).qtd>0)?'<button class="hold-delete fin-remove-btn fin-hold-clear" type="button" aria-describedby="fin-remove-hint" aria-label="Remover do financeiro. Pressione e segure por 2 segundos para continuar."><span class="hold-fill" aria-hidden="true"></span><span class="hold-label">Remover do financeiro</span><span class="hold-label-fill" aria-hidden="true">Remover do financeiro</span></button><p class="delete-hold-hint" id="fin-remove-hint" style="text-align:center;margin-bottom:6px">Para remover, pressione e segure o botão até ele encher.</p>':"")+
     '<div class="fin-link-row"><button data-fin-action="guiado" type="button">Preencher passo a passo</button></div>';
   return html;
 }
@@ -12188,18 +12217,15 @@ function finResultadoHTML(v){
   var html='<button class="sub-back" data-fin-action="ficha" type="button">← '+esc(v.model)+' '+esc(v.plate)+'</button>'+
     '<div class="fin-head"><h1>🧮 Resultado</h1><p>Conta feita com os números da sua ficha.</p></div>';
   html+=finAjustesHTML(v);
-  if(aplicavel&&quitacao!==null){
-    html+='<div class="fin-result-top"><span class="fin-result-lbl">Quitação estimada hoje</span>'+
-      '<span class="fin-result-val">≈ '+esc(finMoney(quitacao))+'</span>'+
-      '<span class="fin-result-sub">'+esc(finFaltamTexto(parc.restantes))+' de '+esc(finMoney(f.valor_parcela))+', com desconto de quitação de até '+esc(String(regua))+'%</span></div>';
-  }else if(quitado){
-    html+='<div class="fin-result-top"><span class="fin-result-lbl">Saldo devedor estimado</span>'+
+  var contaCurtaResultado=finQuitacaoContaCurtaTexto(f,v);
+  if(quitado){
+    html+='<div class="fin-result-top"><span class="fin-result-lbl">Quitação estimada</span>'+
       '<span class="fin-result-val">'+esc(finMoney(0))+'</span>'+
       '<span class="fin-result-sub">Esse financiamento já está quitado pelas parcelas pagas.</span></div>';
   }else{
-    html+='<div class="fin-result-top"><span class="fin-result-lbl">Saldo devedor estimado</span>'+
-      '<span class="fin-result-val">'+esc(finMoney(saldo))+'</span>'+
-      '<span class="fin-result-sub">'+esc(finFaltamTexto(parc.restantes))+' de '+esc(finMoney(f.valor_parcela))+'</span></div>';
+    html+='<div class="fin-result-top"><span class="fin-result-lbl">Quitação estimada</span>'+
+      '<span class="fin-result-val">≈ '+esc(finMoney(quitacao!==null?quitacao:saldo))+'</span>'+
+      (contaCurtaResultado?'<span class="fin-result-sub">'+esc(contaCurtaResultado)+'</span>':"")+'</div>';
   }
   html+=finQuitacaoContaHTML(f,q,v);
   html+=finContaHTML(f,c,v,{ocultarAvisoQuitacao:true})+finAvisoHTML()+finFacilitaHTML(v);
@@ -12231,6 +12257,8 @@ function renderFinanceiro(){
   else if(finState.view==="vender"&&v)root.innerHTML=finVenderHTML(v);
   else if(finState.view==="escolher")root.innerHTML=finEscolherHTML();
   else root.innerHTML=finHomeHTML();
+  var holdBtn=root.querySelector(".fin-hold-clear");
+  if(holdBtn)attachHoldDelete(holdBtn,function(){finConfirmClear()});
   if(typeof syncHash==="function"&&currentTab==="financeiro")syncHash(true);
 }
 function finReadBanco(prefix){
@@ -12271,6 +12299,25 @@ function finReadForm(){
   }
   payload.banco=finReadBanco("fin-f-banco");
   return finNormalizaAjuste(payload);
+}
+/* Remover do financeiro (Andrew, 2026-12-21): mesmo botão de
+   segurar da exclusão de conta (~2s enchendo; soltar antes
+   cancela) e, ao completar, confirmação com Cancelar em
+   destaque, igual à tela de certeza da exclusão. Sim apaga
+   ficha + custos e o veículo volta para os pendentes. */
+function finConfirmClear(){
+  var v=finVehicle();if(!v)return;
+  openModal('<h2 id="modal-title">Você tem certeza que deseja apagar esse relatório financeiro?</h2>'+
+    '<div style="display:grid;gap:11px;margin-top:16px"><button class="btn btn-brand btn-block" id="modal-fin-clear-keep" type="button" style="padding:15px">Cancelar</button>'+
+    '<button class="btn btn-ghost btn-block" id="modal-fin-clear-confirm" type="button" style="padding:15px;color:var(--bad)">Sim</button></div>');
+  document.getElementById("modal-fin-clear-keep").addEventListener("click",closeModal);
+  document.getElementById("modal-fin-clear-confirm").addEventListener("click",function(){
+    closeModal();
+    finBusy(true);
+    finCall({action:"clear",vehicle_id:v.vehicle_id}).then(function(data){
+      finBusy(false);finReplaceVehicle(data.vehicle);finState.view="home";finState.vehicleId=null;renderFinanceiro();toast("Veículo removido do financeiro ✓");
+    }).catch(function(err){finBusy(false);toast(err&&err.message?err.message:"Não consegui remover agora.")});
+  });
 }
 function finBusy(b){
   finState.busy=b;
@@ -12424,23 +12471,6 @@ document.addEventListener("click",function(e){
     }).catch(function(err){finBusy(false);toast(err&&err.message?err.message:"Não consegui voltar o veículo.")});
     return;
   }
-  if(act==="clear"){
-    /* confirmação na própria tela (confirm do navegador não abre
-       dentro do app) */
-    openModal('<h2 id="modal-title">Remover este veículo do financeiro?</h2>'+
-      '<p class="sub">Os valores anotados serão apagados. A vigia não muda — o veículo volta para os pendentes.</p>'+
-      '<div style="display:grid;gap:11px"><button class="btn btn-brand btn-block" id="modal-fin-clear-keep" type="button" style="padding:15px">Manter no financeiro</button>'+
-      '<button class="btn btn-ghost btn-block" id="modal-fin-clear-confirm" type="button" style="padding:15px;color:var(--bad)">Remover do financeiro</button></div>');
-    document.getElementById("modal-fin-clear-keep").addEventListener("click",closeModal);
-    document.getElementById("modal-fin-clear-confirm").addEventListener("click",function(){
-      closeModal();
-      finBusy(true);
-      finCall({action:"clear",vehicle_id:v.vehicle_id}).then(function(data){
-        finBusy(false);finReplaceVehicle(data.vehicle);finState.view="home";finState.vehicleId=null;renderFinanceiro();toast("Veículo removido do financeiro ✓");
-      }).catch(function(err){finBusy(false);toast(err&&err.message?err.message:"Não consegui remover agora.")});
-    });
-    return;
-  }
   if(act==="step-back"){finState.step=Math.max(0,finState.step-1);renderFinanceiro();return}
   if(act==="step-skip"||act==="step-next"){
     var step=FIN_STEPS[finState.step];
@@ -12479,12 +12509,6 @@ document.addEventListener("input",function(e){
   if(contaQ)contaQ.outerHTML=finQuitacaoContaHTML(merged,finQuitacaoInfo(merged,v),v);
   var hint=document.getElementById("fin-parcelas-info-hint");
   if(hint){hint.textContent=finParcelasInfoTexto(merged,c);hint.hidden=!c.tem_parcelas}
-  var faltamHint=document.getElementById("fin-faltam-hint");
-  if(faltamHint){
-    var parcLive=finParcelas(Object.assign({},merged,{parcelas_faltam:null,parcelas_atraso:null}));
-    faltamHint.textContent=finFaltamTexto(parcLive.restantes);
-    faltamHint.hidden=parcLive.restantes===null;
-  }
 });
 function finReadFormSilent(){
   var fields=[["valor_pago","fin-f-valor_pago","money"],["valor_parcela","fin-f-valor_parcela","money"],["parcelas_total","fin-f-parcelas_total","count"],["parcelas_pagas","fin-f-parcelas_pagas","count"],["meses_sem_pagar","fin-f-meses_sem_pagar","count"],["preco_venda","fin-f-preco_venda","money"]];
@@ -16918,26 +16942,27 @@ deleteEl("form-delete-code").addEventListener("submit",function(e){
 });
 /* Botão de segurar: pressionar (toque, mouse ou Enter/Espaço segurado)
    enche o botão em ~2 segundos; soltou antes, esvazia e nada acontece.
-   Clique simples nunca avança. */
-(function initHoldDelete(){
-  var btn=deleteEl("btn-delete-account");
-  if(!btn)return;
+   Clique simples nunca avança. Reutilizável: exclusão de conta e
+   "Remover do financeiro" usam o mesmo componente/estilo. */
+function attachHoldDelete(btn,onComplete){
+  if(!btn||btn.dataset.holdBound)return function(){};
+  btn.dataset.holdBound="1";
   var HOLD_MS=2000;
   var holding=false,completed=false,rafId=null,startAt=0;
   var activePointerId=null,activeKey=null;
   function setProgress(p){
     btn.style.setProperty("--hold-pct",(p*100)+"%");
   }
-  deleteHoldReset=function(){
+  function resetHold(){
     holding=false;activePointerId=null;activeKey=null;
     if(rafId)cancelAnimationFrame(rafId);
     rafId=null;
     setProgress(0);
     btn.classList.remove("is-holding");
-  };
+  }
   function cancelHold(){
     if(completed)return;
-    deleteHoldReset();
+    resetHold();
   }
   function completeHold(){
     completed=true;holding=false;
@@ -16946,8 +16971,7 @@ deleteEl("form-delete-code").addEventListener("submit",function(e){
     rafId=null;
     setProgress(1);
     try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}
-    resetDeleteFlow();
-    openDeleteStep("excluir","btn-delete-back");
+    onComplete();
     setTimeout(function(){
       completed=false;
       setProgress(0);
@@ -17001,6 +17025,15 @@ deleteEl("form-delete-code").addEventListener("submit",function(e){
   });
   btn.addEventListener("contextmenu",function(e){e.preventDefault()});
   btn.addEventListener("dragstart",function(e){e.preventDefault()});
+  return resetHold;
+}
+(function initHoldDelete(){
+  var btn=deleteEl("btn-delete-account");
+  if(!btn)return;
+  deleteHoldReset=attachHoldDelete(btn,function(){
+    resetDeleteFlow();
+    openDeleteStep("excluir","btn-delete-back");
+  });
 })();
 resetDeleteFlow();
 
