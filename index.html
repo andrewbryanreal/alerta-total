@@ -602,6 +602,13 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .plan-row .p-price small{display:block;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:4px}
 .plan-row .p-chip{display:inline-block;margin-top:14px;background:var(--warn-bg);color:var(--warn-ink);font-size:13.5px;font-weight:800;line-height:1.4;padding:7px 11px;border-radius:9px}
 .plan-row .p-chip-extra{display:block;background:var(--ok-bg);color:var(--ok-ink)}
+/* benefícios incluídos no plano, em linhas curtas com ✓
+   (Andrew, 2026-12-21): legível no celular, sem parede de texto */
+.plan-row .p-benefits{display:block;margin-top:8px}
+.plan-row .p-benefit{display:block;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:14.5px;font-weight:700;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.plan-row .p-benefit:last-child{border-bottom:0}
+.plan-row .p-benefit .p-check{color:#067647;font-weight:900}
+.plan-row .p-benefit b{color:var(--brand-ink);font-weight:900}
 .plan-row .p-go{display:block;width:100%;text-align:center;margin-top:14px;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:16.5px;line-height:1.25;padding:15px 18px;border-radius:13px;box-shadow:0 10px 20px -12px rgba(245,179,1,.95)}
 .hero-monthly .foot{font-size:14px;color:var(--muted);text-align:center;margin:18px 0 0;line-height:1.6}
 .hero-monthly{scroll-margin-top:84px}
@@ -3166,6 +3173,8 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .cp-empty{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px;text-align:center}
 .cp-empty h2{margin:0 0 8px;font-size:21px;font-weight:900;color:var(--brand-ink)}
 .cp-empty p{margin:0 0 16px;font-size:15.5px;color:var(--ink2);line-height:1.55}
+.cp-pdf-btn{margin-bottom:16px;padding:17px;font-size:17px}
+.cp-empty .cp-pdf-btn{margin-bottom:10px}
 .cp-blocked-banner{background:var(--bad-bg);border:1.5px solid #f3c6c0;border-radius:20px;padding:16px 18px;margin-bottom:16px;font-size:16px;font-weight:900;color:var(--bad-ink);line-height:1.5}
 .cp-fosca{filter:blur(3px);opacity:.55;pointer-events:none;user-select:none}
 .cp-error{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:15px;font-weight:700;color:var(--warn-ink);line-height:1.5}
@@ -3668,7 +3677,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <p>🔔 Qualquer movimentação, você recebe o alerta no WhatsApp ou e-mail. Saiba antes, aja antes e não deixe seu carro ser levado de surpresa!</p>
           <p>🛡️ Vigilância diária do seu processo — aviso no WhatsApp quando o caso andar.</p>
           <p>🚗 Alugue, trabalhe, ande e viva normalmente com seu carro, sem medo de ser surpreendido.</p>
-          <p>🔎 Consulta de placa dos seus carros inclusa no plano — sem limite de consultas por mês.</p>
+          <p>🔎 Consulta de placa grátis no plano (30/dia): registros de identificação do veículo — modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar.</p>
           <p class="monthly-close">🛡️ Com o Alerta Total, você nunca fica no escuro.</p>
         </div>
         <div class="plan-rows">
@@ -3678,8 +3687,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <span class="p-price"><span class="p-cur">R$</span> 69,86<span class="p-per">/mês</span><small>só R$ 2,33 por dia</small></span>
             </span>
             <span class="p-chip">⚠ Trabalhe, alugue, rode sem medo do guincho.</span>
-            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
-            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
+<span class="p-benefits">
+            <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>Consulta de processos Cível ou Criminal grátis (5/dia)</b>, com PDF — não inclui busca e apreensão</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Assinatura de contratos ilimitada</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Financeiro da frota</b></span>
+            </span>
             <span class="p-go">Vigiar meu carro</span>
           </button>
           <button class="plan-row main" data-plan="plus" type="button">
@@ -3689,8 +3704,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <span class="p-price"><span class="p-cur">R$</span> 159,99<span class="p-per">/mês</span><small>só R$ 1,07 por dia por carro</small></span>
             </span>
             <span class="p-chip">⚠ A mensalidade não é nada perto de perder o carro e continuar devendo ao banco.</span>
-            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
-            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
+<span class="p-benefits">
+            <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>Consulta de processos Cível ou Criminal grátis (10/dia)</b>, com PDF — não inclui busca e apreensão</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Assinatura de contratos ilimitada</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Financeiro da frota</b></span>
+            </span>
             <span class="p-go">Vigiar meus carros</span>
           </button>
           <button class="plan-row" data-plan="frota" type="button">
@@ -3699,8 +3720,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <span class="p-price"><span class="p-cur">R$</span> 249,99<span class="p-per">/mês</span><small>só R$ 0,83 por dia por carro</small></span>
             </span>
             <span class="p-chip">⚠ A mensalidade não é nem 0,1% do valor que você perde se levarem seus carros</span>
-            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
-            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
+<span class="p-benefits">
+            <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>Consulta de processos Cível ou Criminal grátis (20/dia)</b>, com PDF — não inclui busca e apreensão</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Assinatura de contratos ilimitada</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Financeiro da frota</b></span>
+            </span>
             <span class="p-go">Proteger a frota</span>
           </button>
           <button class="plan-row" data-plan="operacao" type="button">
@@ -3708,9 +3735,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <span class="p-info"><b>Operação</b><span>Até 50 carros sob vigia</span></span>
               <span class="p-price"><span class="p-cur">R$</span> 794,23<span class="p-per">/mês</span><small>só R$ 0,53 por dia por carro</small></span>
             </span>
-            <span class="p-chip">✓ Vigilância diária · consulta de placa sem limite mensal · assinatura de contratos ilimitada · Radar incluso</span>
-            <span class="p-chip">🛡️ Vigilância diária — aviso no WhatsApp quando o caso andar</span>
-            <span class="p-chip p-chip-extra">➕ Adicione mais veículos ao seu plano por apenas R$ 24,90/mês cada</span>
+<span class="p-benefits">
+            <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>Consulta de processos Cível ou Criminal grátis (30/dia)</b>, com PDF — não inclui busca e apreensão</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Assinatura de contratos ilimitada</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Financeiro da frota</b></span>
+            </span>
             <span class="p-go">Proteger a operação</span>
           </button>
         </div>
@@ -6601,7 +6633,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0146";
+const APP_VERSION = "2026-12-22-0249";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9377,16 +9409,26 @@ function planCard(p,inApp){
   else btn='<button class="btn '+(p.featured?"btn-accent":"btn-brand")+' btn-block" data-plan="'+p.id+'" type="button">Assinar e vigiar meu carro — '+p.name+'</button>';
   var extraLis="";
   if(planAllowsExtra(p)){
-    if(p.id==="operacao")extraLis+="<li>"+checkSvg()+"<span><b>Consulta de placa sem limite mensal</b>, <b>assinatura de contratos ilimitada</b> e <b>Radar</b> inclusos</span></li>";
     extraLis+="<li>"+checkSvg()+"<span>➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ "+EXTRA_CAR_PRICE+"/mês cada</span></li>";
   }
+  /* benefícios incluídos em todos os planos pagos (Andrew,
+     2026-12-21): consulta de placa detalhada (registros de
+     identificação do veículo, com PDF — nunca "ficha completa",
+     sem prometer restrições/gravame/débitos), processos com o
+     limite do plano, contratos e Financeiro */
+  var procLimite={essencial:5,plus:10,frota:20,operacao:30}[p.id]||5;
+  var benefitLis=
+    "<li>"+checkSvg()+"<span>🔍 <b>Consulta de placa grátis (30/dia)</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com <b>PDF para baixar</b></span></li>"+
+    "<li>"+checkSvg()+"<span>⚖️ <b>Consulta de processos Cível ou Criminal grátis ("+procLimite+"/dia)</b>, com PDF — não inclui busca e apreensão</span></li>"+
+    "<li>"+checkSvg()+"<span>📝 <b>Assinatura de contratos ilimitada</b></span></li>"+
+    "<li>"+checkSvg()+"<span>📊 <b>Financeiro da frota</b></span></li>";
   return '<article class="plan'+(p.featured?" featured":"")+'">'+
     (p.featured?'<span class="flag">MAIS ESCOLHIDO</span>':"")+
     "<h3>"+p.name+"</h3><p class=\"for\">"+p.forText+"</p>"+
     '<div class="price"><small>R$</small> '+p.price+'<small>/mês</small></div>'+
     '<p class="per">'+slotsText+" · R$ "+p.perVehicle+" por veículo/mês · sem fidelidade</p><ul>"+
     "<li>"+checkSvg()+"<span><b>"+slotsText+"</b> na sua carteira, vigiado até quitar</span></li>"+
-    "<li>"+checkSvg()+"<span>🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span></li>"+extraLis+
+    "<li>"+checkSvg()+"<span>🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span></li>"+extraLis+benefitLis+
     "<li>"+checkSvg()+"<span><b>Tag de cor da busca e apreensão</b>: veja quão perto o oficial está de cada carro</span></li>"+
     "<li>"+checkSvg()+"<span><b>Alerta no seu WhatsApp</b> assim que a movimentação for publicada e detectada na varredura: mandado, <b>Renajud</b>, precatória, certidão do oficial</span></li>"+
     "<li>"+checkSvg()+"<span>Busca pelo CPF do titular do financiamento</span></li>"+
@@ -10485,7 +10527,7 @@ function consultaDelay(ms,value){
    Capivara. Conta grátis vê a tela bloqueada (fosca + faixa).
    Limite de 30 consultas/dia (cache não conta); o back filtra o
    proprietário no servidor. */
-var cpState={restantes:null,limite:30,loading:false,loadingSince:0,error:"",result:null,notFoundPlate:"",plate:"",blocked:false,local:false,localUsed:0};
+var cpState={restantes:null,limite:30,loading:false,loadingSince:0,error:"",result:null,notFoundPlate:"",plate:"",consultadoEm:"",blocked:false,local:false,localUsed:0};
 var CP_LOADING_MSGS=["Consultando a placa…","Buscando a identidade do carro…","Conferindo modelo, ano e cor…","Organizando o resultado…"];
 function cpLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function cpFmtPlate(p){p=plateKey(p);return p.length===7?p.slice(0,3)+"-"+p.slice(3):p}
@@ -10532,6 +10574,7 @@ function cpResultHTML(v){
   if(v.roubo_registro)tags+='<span class="cp-tag-bad">🚨 Registro de roubo/furto na base</span>';
   return '<div class="cp-hero"><h2>'+esc(cpTitle(v.marca_modelo)||"Veículo "+cpFmtPlate(v.placa))+'</h2>'+
     (sub?'<p>'+esc(sub)+'</p>':"")+'<div class="cp-hero-tags">'+tags+'</div></div>'+
+    '<button class="btn btn-accent btn-block cp-pdf-btn" data-cp-action="pdf" type="button">⬇️ Baixar PDF</button>'+
     '<div class="cp-sec"><h3>🚗 O carro</h3>'+
     cpRow("Marca/modelo",cpTitle(v.marca_modelo))+
     cpRow("Ano",anos)+
@@ -10562,7 +10605,96 @@ function cpNotFoundHTML(plate){
   return '<div class="cp-empty"><h2>Não achamos essa placa</h2>'+
     '<p>Algumas placas podem não estar na base. Para consultar mesmo assim, use a <b>Capivara</b> — ela consulta a ficha completa.</p>'+
     '<button class="btn btn-accent btn-block" data-cp-action="capivara" type="button" style="margin-bottom:10px">Consultar na Capivara</button>'+
+    '<button class="btn btn-brand btn-block cp-pdf-btn" data-cp-action="pdf" type="button">⬇️ Baixar PDF</button>'+
     '<button class="btn btn-block" data-cp-action="retry" type="button">Conferir a placa e tentar de novo</button></div>';
+}
+/* PDF do resultado (download direto, mesmo nível/padrão do PDF da
+   Capivara — Andrew, 2026-12-21): gerado no front a partir do
+   resultado já entregue, sem nova consulta e sem gastar cota.
+   Identidade azul-marinho/amarelo com o escudo (cap-p-*), placa em
+   destaque, data, seções iguais às da tela ("O carro",
+   "Identificação" e "Registro") com todos os campos exibidos,
+   aviso honesto do que a consulta cortesia não mostra e ponte
+   para a Capivara. Placa fora da base também gera o PDF honesto,
+   igual à Consulta de processos no vazio. */
+function cpPrintSectionHTML(icon,title,rows){
+  rows=rows.filter(function(r){return r[1]!==null&&r[1]!==undefined&&String(r[1]).trim()!==""});
+  if(!rows.length)return "";
+  return '<div class="cap-p-section"><div class="cap-p-section-top">'+
+    '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">'+icon+'</span><h2>'+esc(title)+'</h2></span></div>'+
+    '<table class="cap-p-table">'+rows.map(function(r){
+      return '<tr><td class="cap-p-k">'+esc(r[0])+'</td><td class="cap-p-v">'+esc(r[1])+'</td></tr>';
+    }).join("")+'</table></div>';
+}
+function cpPrintHTML(v,plate,consultadoEm){
+  v=v||null;
+  plate=plateKey(plate||(v&&v.placa)||"");
+  var consultado=consultadoEm?fmtDateTimeBR(consultadoEm):"";
+  var anos=v?((v.ano_fabricacao&&v.ano_modelo)?(v.ano_fabricacao+" / "+v.ano_modelo):(v.ano_modelo||v.ano_fabricacao||"")):"";
+  var sub=v?[anos,cpTitle(v.cor),cpTitle(v.combustivel)].filter(Boolean).join(" · "):"";
+  var potencia=v?((v.potencia_cv&&v.cilindrada_cc)?(v.potencia_cv+" cv · "+v.cilindrada_cc+" cc"):(v.potencia_cv?v.potencia_cv+" cv":(v.cilindrada_cc?v.cilindrada_cc+" cc":""))):"";
+  var tipo=v?[cpTitle(v.tipo),cpTitle(v.especie)].filter(Boolean).join(" · "):"";
+  var registro=v?[cpTitle(v.municipio),v.uf].filter(Boolean).join("/"):"";
+  var capPreco=(typeof CAP_LEVELS!=="undefined"&&CAP_LEVELS.basica)?CAP_LEVELS.basica.price:"11,90";
+  var secoes="";
+  if(v){
+    secoes=
+      cpPrintSectionHTML("🚗","O carro",[
+        ["Marca/modelo",cpTitle(v.marca_modelo)],
+        ["Ano",anos],
+        ["Cor",cpTitle(v.cor)],
+        ["Combustível",cpTitle(v.combustivel)],
+        ["Potência",potencia],
+        ["Tipo",tipo]
+      ])+
+      cpPrintSectionHTML("🔢","Identificação",[
+        ["Placa",cpFmtPlate(v.placa||plate)],
+        ["Chassi",v.chassi],
+        ["Renavam",v.renavam],
+        ["Motor",v.motor],
+        ["Placa anterior",v.placa_anterior?cpFmtPlate(v.placa_anterior):""]
+      ])+
+      cpPrintSectionHTML("📍","Registro",[
+        ["Cidade/UF",registro],
+        ["Situação",v.situacao],
+        ["Categoria",cpTitle(v.categoria)],
+        ["Registro de leilão",v.leilao_registro?"⚠️ Registro de leilão na base":""],
+        ["Registro de roubo/furto",v.roubo_registro?"🚨 Registro de roubo/furto na base":""]
+      ]);
+  }else{
+    secoes='<div class="cap-p-section warn"><div class="cap-p-section-top">'+
+      '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">🔎</span><h2>Não achamos essa placa</h2></span></div>'+
+      '<p class="cap-p-main">Essa placa não está na base cortesia.</p>'+
+      '<p class="proc-p-intro">Algumas placas podem não estar na base. Para consultar mesmo assim, use a Capivara — ela consulta a ficha completa do carro, só pela placa.</p></div>';
+  }
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">🔍 Consulta de placa</span><br><span class="cap-p-level">Identidade do veículo</span>'+
+    (consultado?'<span class="cap-p-date">Consultada em '+esc(consultado)+'</span>':"")+'</span></div>'+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(plate||"—")+'</span></span>'+
+    '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Veículo consultado</span><h1>'+
+    esc(v?(cpTitle(v.marca_modelo)||"Veículo "+cpFmtPlate(plate)):"Essa placa não está na base cortesia")+"</h1><p>"+
+    esc(v?(sub||"Dados de identificação do veículo nas seções abaixo"):"Não achamos a placa "+cpFmtPlate(plate)+" na base cortesia desta consulta.")+"</p></span></div>"+
+    cpPrintSectionHTML("🔎","Dados da consulta",[
+      ["Placa consultada",cpFmtPlate(plate)],
+      ["Data da consulta",consultado]
+    ])+
+    '<div class="cpr-p-aviso">🚫 <b>Esta é uma consulta cortesia de dados de identificação do veículo.</b> Ela <b>NÃO mostra</b> restrições, gravame, débitos, sinistro nem busca e apreensão. Quem mostra a situação completa do carro é a ficha completa da Capivara e a vigilância, em <b>alertatotal.app</b>.</div>'+
+    secoes+
+    '<div class="cap-p-foot">'+
+    '<div class="cap-p-invite"><h3>🦫 Quer a ficha completa? Use a Capivara</h3>'+
+    '<p>Gravame, Renajud, débitos e a situação atual do carro, só pela placa — a partir de <span class="cap-p-invite-price">R$ '+esc(capPreco)+'</span> em <b>alertatotal.app</b>.</p></div>'+
+    '<p class="cap-p-honesty">Este documento mostra só os dados de identificação entregues nesta consulta, na data em que foi gerado. Situação do veículo (restrições, gravame, débitos e busca e apreensão) não faz parte desta consulta cortesia.</p>'+
+    '<p class="cap-p-company">Relatório gerado pelo Alerta Total · alertatotal.app · <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a> · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+' · Versão '+esc(APP_VERSION)+'</p></div>';
+}
+function cpDownloadPdf(btn){
+  if(cpState.blocked)return;
+  var v=cpState.result||null;
+  var plate=plateKey((v&&v.placa)||cpState.notFoundPlate||"");
+  if(!v&&!plate){toast("Faça a consulta primeiro para baixar o PDF.");return}
+  generatePdfDownload("consulta-placa"+(plate?"-"+plate:"")+".pdf",
+    cpPrintHTML(v,plate,cpState.consultadoEm),btn);
 }
 var CP_HEAD_HTML='<div class="cp-head"><h1>🔍 Consulta de placa</h1><p>Digite a placa e veja <b>a identidade do carro</b>.</p></div>';
 function cpBlockedHTML(){
@@ -10616,12 +10748,13 @@ function cpConsultar(){
     renderConsultaPlaca();return;
   }
   cpState.plate=plate;
-  cpState.loading=true;cpState.loadingSince=Date.now();cpState.result=null;cpState.notFoundPlate="";renderConsultaPlaca();
+  cpState.loading=true;cpState.loadingSince=Date.now();cpState.result=null;cpState.notFoundPlate="";cpState.consultadoEm="";renderConsultaPlaca();
   var call=(cpState.local||!BACKEND_READY||demoExtraActive())?cpLocalConsultar(plate):invokeFn("consulta-placa",{action:"consultar",placa:plate});
   call.then(function(data){
     cpState.loading=false;
     if(data&&typeof data.restantes==="number")cpState.restantes=data.restantes;
     if(data&&data.limite)cpState.limite=data.limite;
+    cpState.consultadoEm=(data&&(data.consultado_em||data.consultadoEm))||new Date().toISOString();
     if(data&&data.found&&data.veiculo){cpState.result=data.veiculo;cpState.notFoundPlate=""}
     else{cpState.result=null;cpState.notFoundPlate=plate}
     renderConsultaPlaca();
@@ -10659,6 +10792,7 @@ document.addEventListener("click",function(e){
   var btn=e.target.closest?e.target.closest("[data-cp-action]"):null;
   if(!btn)return;
   var act=btn.getAttribute("data-cp-action");
+  if(act==="pdf"){cpDownloadPdf(btn);return}
   if(act==="capivara"){
     var plate=cpState.result?cpState.result.placa:cpState.notFoundPlate;
     showTab("capivara");
