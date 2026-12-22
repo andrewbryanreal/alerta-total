@@ -6559,7 +6559,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0020";
+const APP_VERSION = "2026-12-22-0022";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10153,7 +10153,7 @@ var APLICACOES=[
    tab:"consulta-placa",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
   {id:"consulta-processos",icone:"⚖️",nome:"Consulta de processos",
    descricao:"Cível ou Criminal",
-   tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no plano"}
+   tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"}
 ];
 /* GRADE de aplicações (teste — Andrew, 21/12/2026): true = grade
    de 2 colunas estilo gaveta de apps do celular; false = volta à
@@ -10173,7 +10173,7 @@ function renderAplicacoesLista(grid,locked){
         (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>')))+
         '</span></span></div>';
     }
-    var estado=app.seloGrade||(app.precisaPlano?"Liberada no seu plano":app.estado);
+    var estado=app.seloGrade||(app.precisaPlano?"Grátis no seu plano":app.estado);
     var classe=app.precisaPlano?"is-free":(app.estadoClasse||"is-free");
     return '<button class="app-card'+(app.destaque?" destaque":"")+'" data-tab="'+esc(app.tab)+'" type="button">'+head+
       '<span class="app-state '+esc(classe)+'">'+esc(estado)+'</span></span>'+
@@ -10196,7 +10196,7 @@ function renderAplicacoesGrade(grid,locked){
         '<span class="grade-foot"><span class="app-state is-locked">🔒 Planos pagos</span></span>'+
         '<span class="grade-lock-cta">Ver planos →</span></button>';
     }
-    var estado=app.seloGrade||(app.precisaPlano?"Liberada no seu plano":app.estado);
+    var estado=app.seloGrade||(app.precisaPlano?"Grátis no seu plano":app.estado);
     var classe=app.precisaPlano?"is-free":(app.estadoClasse||"is-free");
     return '<button class="grade-card'+(app.destaque?" destaque":"")+'" data-tab="'+esc(app.tab)+'" type="button">'+topo+
       '<span class="grade-foot"><span class="app-state '+esc(classe)+'">'+esc(estado)+'</span>'+
