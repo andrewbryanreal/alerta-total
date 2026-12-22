@@ -6890,7 +6890,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0518";
+const APP_VERSION = "2026-12-22-1550";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -12667,8 +12667,6 @@ function vtDesenhoHTML(){
     vtShape("para-choque-traseiro",'<path class="vt-part" d="M310,38 L318,38 Q330,44 330,66 L330,120 Q330,142 318,148 L310,148 Z"/>',320,97)+
     vtShape("lanterna-esquerda",'<path class="vt-part" d="M310,44 L322,48 Q328,52 328,62 L328,72 L310,72 Z"/>',318,60)+
     vtShape("lanterna-direita",'<path class="vt-part" d="M310,114 L328,114 L328,124 Q328,134 322,138 L310,142 Z"/>',318,130)+
-    '<ellipse class="vt-deco" cx="146" cy="30" rx="14" ry="7"/>'+
-    '<ellipse class="vt-deco" cx="146" cy="156" rx="14" ry="7"/>'+
     '<text class="vt-deco-txt" x="30" y="178" text-anchor="middle">FRENTE</text>'+
     '<text class="vt-deco-txt" x="310" y="178" text-anchor="middle">TRÁS</text>'+
     '</svg><figcaption>Teto (visto de cima)</figcaption></figure>';
@@ -13208,7 +13206,16 @@ function vtAbrir(id){
   }).catch(function(err){toast(vtErroMsg(err))});
 }
 function vtApagar(){
-  if(!window.confirm("Apagar esta vistoria e as fotos dela? Não dá pra desfazer."))return;
+  openModal('<h2 id="modal-title">🗑️ Apagar esta vistoria?</h2>'+
+    '<p class="sub">Apaga a vistoria e as fotos dela. Não dá pra desfazer.</p>'+
+    '<button class="btn btn-danger btn-block" id="vt-apagar-sim" type="button">Apagar vistoria</button>'+
+    '<button class="btn btn-ghost btn-block" id="vt-apagar-nao" type="button" style="margin-top:10px">Cancelar</button>');
+  document.getElementById("vt-apagar-nao").addEventListener("click",function(){closeModal()});
+  document.getElementById("vt-apagar-sim").addEventListener("click",function(){
+    closeModal();vtApagarConfirmado();
+  });
+}
+function vtApagarConfirmado(){
   var depois=function(){
     vtState.historico=vtState.historico.filter(function(v){return v.id!==vtState.id});
     vtResetFluxo();vtState.view="inicio";renderVistoria();
