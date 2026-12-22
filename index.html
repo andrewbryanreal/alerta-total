@@ -3323,6 +3323,18 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .vt-part.sel{fill:#ffd94d}
 .vt-part.marked{fill:#ffb3b3;stroke:#c62828}
 .vt-part-badge{font-size:15px;pointer-events:none}
+.vt-deco{fill:#0a2a5e;pointer-events:none}
+.vt-deco-txt{fill:#7a8aa5;font-size:10px;font-weight:900;letter-spacing:.12em;pointer-events:none}
+.vt-pneus-svg{width:100%;height:auto;display:block;margin-top:6px}
+.vt-pneus-corpo{fill:#dbe7f7;stroke:#0a2a5e;stroke-width:2.5}
+.vt-pneus-vidro{fill:#b9d2f2;stroke:#0a2a5e;stroke-width:1.5}
+.vt-pneu{cursor:pointer}
+.vt-pneu rect,.vt-pneu circle{fill:#22304a;stroke:#0a2a5e;stroke-width:2}
+.vt-pneu .vt-pneu-centro{fill:#dbe7f7}
+.vt-pneu.ruim rect,.vt-pneu.ruim circle{fill:#c62828;stroke:#8e1414}
+.vt-pneu.ruim .vt-pneu-centro{fill:#ffb3b3}
+.vt-pneu text{fill:#fff;font-size:15px;font-weight:900;pointer-events:none}
+.vt-pneus-lista{color:var(--bad-ink,#c62828);font-weight:800;margin:6px 0 0}
 .vt-parte-painel{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:18px;padding:16px;margin-top:14px}
 .vt-parte-painel h3{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--brand-ink)}
 .vt-chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -6878,7 +6890,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0514";
+const APP_VERSION = "2026-12-22-0518";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -12451,11 +12463,45 @@ var VT_ITENS=[
   {id:"estepe-macaco",icone:"🧰",titulo:"Tem estepe e macaco?",
    sub:"Confira no porta-malas: estepe, macaco e chave de roda."}
 ];
+var VT_PNEUS={"dianteiro-esquerdo":"Pneu dianteiro esquerdo",
+  "dianteiro-direito":"Pneu dianteiro direito",
+  "traseiro-esquerdo":"Pneu traseiro esquerdo",
+  "traseiro-direito":"Pneu traseiro direito","estepe":"Estepe"};
 function vtChecklistVazio(){
   var itens={};
   VT_ITENS.forEach(function(i){itens[i.id]={resposta:null,obs:""}});
   return {conferencia:{},desenho:[],luzes:[],luz_obs:"",
-    vazamento:{tem:null,onde:[],parece:null,obs:""},itens:itens,km:"",obs_geral:""};
+    vazamento:{tem:null,onde:[],parece:null,obs:""},itens:itens,
+    pneus_ruins:[],km:"",obs_geral:""};
+}
+function vtPneusHTML(){
+  var ruins=vtState.checklist.pneus_ruins||[];
+  function pneu(id,x,y){
+    var on=ruins.indexOf(id)>=0;
+    return '<g class="vt-pneu'+(on?" ruim":"")+'" data-vt-pneu="'+id+'" role="button" tabindex="0" '+
+      'aria-pressed="'+on+'" aria-label="'+esc(VT_PNEUS[id])+(on?" ruim":"")+'">'+
+      '<rect x="'+x+'" y="'+y+'" width="20" height="38" rx="8"/>'+
+      (on?'<text x="'+(x+10)+'" y="'+(y+25)+'" text-anchor="middle">✕</text>':"")+'</g>';
+  }
+  var estepeOn=ruins.indexOf("estepe")>=0;
+  return '<p style="margin:14px 0 4px"><b style="color:var(--brand-ink)">Quais pneus estão ruins?</b> '+
+    'Toque nos pneus ruins do desenho. Toque de novo para desmarcar.</p>'+
+    '<svg class="vt-pneus-svg" viewBox="0 0 340 190" role="group" aria-label="Desenho do carro visto de cima para marcar os pneus ruins">'+
+    '<path class="vt-pneus-corpo" d="M52,38 Q34,44 32,72 L32,118 Q34,146 52,152 L288,152 Q308,146 310,118 L310,72 Q308,44 288,38 Z"/>'+
+    '<path class="vt-pneus-vidro" d="M128,52 L150,60 L150,130 L128,138 Z"/>'+
+    '<rect class="vt-pneus-vidro" x="150" y="60" width="66" height="70" rx="12"/>'+
+    '<path class="vt-pneus-vidro" d="M216,60 L238,52 L238,138 L216,130 Z"/>'+
+    pneu("dianteiro-esquerdo",44,22)+pneu("dianteiro-direito",44,130)+
+    pneu("traseiro-esquerdo",276,22)+pneu("traseiro-direito",276,130)+
+    '<g class="vt-pneu'+(estepeOn?" ruim":"")+'" data-vt-pneu="estepe" role="button" tabindex="0" '+
+    'aria-pressed="'+estepeOn+'" aria-label="Estepe'+(estepeOn?" ruim":"")+'">'+
+    '<circle cx="270" cy="95" r="17"/><circle class="vt-pneu-centro" cx="270" cy="95" r="7"/>'+
+    (estepeOn?'<text x="270" y="101" text-anchor="middle">✕</text>':"")+'</g>'+
+    '<text class="vt-deco-txt" x="54" y="182" text-anchor="middle">FRENTE</text>'+
+    '<text class="vt-deco-txt" x="286" y="182" text-anchor="middle">TRÁS</text>'+
+    '<text class="vt-deco-txt" x="270" y="128" text-anchor="middle">ESTEPE</text></svg>'+
+    (ruins.length?'<p class="vt-pneus-lista">⚠️ '+ruins.map(function(id){
+      return esc(VT_PNEUS[id]||id)}).join(" · ")+' ruim'+(ruins.length>1?"s":"")+'</p>':"");
 }
 var vtState={blocked:false,local:false,view:"inicio",plate:"",veiculo:null,identAviso:"",
   identificando:false,error:"",id:null,step:0,fotos:{},checklist:vtChecklistVazio(),
@@ -12605,14 +12651,26 @@ function vtDesenhoHTML(){
       vtShape("roda-traseira-"+s,'<circle class="vt-part" cx="241" cy="120" r="21"/>',241,126)+
       '</svg><figcaption>Lateral '+(e?"esquerda (motorista)":"direita (passageiro)")+'</figcaption></figure>';
   }
-  var teto='<figure class="vt-vista larga"><svg viewBox="0 0 300 190">'+
-    vtShape("para-choque-dianteiro",'<rect class="vt-part" x="55" y="4" width="190" height="17" rx="8"/>',150,17)+
-    vtShape("capo",'<rect class="vt-part" x="62" y="21" width="176" height="38"/>',150,45)+
-    vtShape("vidro-dianteiro",'<rect class="vt-part" x="70" y="59" width="160" height="22"/>',150,74)+
-    vtShape("teto",'<rect class="vt-part" x="70" y="81" width="160" height="42"/>',150,106)+
-    vtShape("vidro-traseiro",'<rect class="vt-part" x="70" y="123" width="160" height="20"/>',150,137)+
-    vtShape("tampa-porta-malas",'<rect class="vt-part" x="62" y="143" width="176" height="26"/>',150,160)+
-    vtShape("para-choque-traseiro",'<rect class="vt-part" x="55" y="169" width="190" height="17" rx="8"/>',150,182)+
+  var teto='<figure class="vt-vista larga"><svg viewBox="0 0 340 186">'+
+    '<rect class="vt-deco" x="52" y="14" width="34" height="13" rx="6"/>'+
+    '<rect class="vt-deco" x="52" y="159" width="34" height="13" rx="6"/>'+
+    '<rect class="vt-deco" x="254" y="14" width="34" height="13" rx="6"/>'+
+    '<rect class="vt-deco" x="254" y="159" width="34" height="13" rx="6"/>'+
+    vtShape("para-choque-dianteiro",'<path class="vt-part" d="M38,34 Q14,40 12,66 L12,120 Q14,146 38,152 L48,152 L48,34 Z"/>',30,97)+
+    vtShape("capo",'<path class="vt-part" d="M48,34 L118,28 Q128,28 130,40 L130,146 Q128,158 118,158 L48,152 Z"/>',88,97)+
+    vtShape("farol-esquerdo",'<path class="vt-part" d="M20,42 Q38,36 48,38 L48,58 Q30,58 20,54 Z"/>',34,50)+
+    vtShape("farol-direito",'<path class="vt-part" d="M20,144 Q30,128 48,128 L48,148 Q38,150 20,144 Z"/>',34,140)+
+    vtShape("vidro-dianteiro",'<path class="vt-part" d="M130,40 L152,52 Q158,56 158,64 L158,122 Q158,130 152,134 L130,146 Z"/>',144,97)+
+    vtShape("teto",'<rect class="vt-part" x="158" y="52" width="72" height="82" rx="14"/>',194,97)+
+    vtShape("vidro-traseiro",'<path class="vt-part" d="M230,52 L254,42 Q260,40 260,48 L260,138 Q260,146 254,144 L230,134 Z"/>',245,97)+
+    vtShape("tampa-porta-malas",'<path class="vt-part" d="M260,42 L300,38 Q310,38 310,48 L310,138 Q310,148 300,148 L260,144 Z"/>',285,97)+
+    vtShape("para-choque-traseiro",'<path class="vt-part" d="M310,38 L318,38 Q330,44 330,66 L330,120 Q330,142 318,148 L310,148 Z"/>',320,97)+
+    vtShape("lanterna-esquerda",'<path class="vt-part" d="M310,44 L322,48 Q328,52 328,62 L328,72 L310,72 Z"/>',318,60)+
+    vtShape("lanterna-direita",'<path class="vt-part" d="M310,114 L328,114 L328,124 Q328,134 322,138 L310,142 Z"/>',318,130)+
+    '<ellipse class="vt-deco" cx="146" cy="30" rx="14" ry="7"/>'+
+    '<ellipse class="vt-deco" cx="146" cy="156" rx="14" ry="7"/>'+
+    '<text class="vt-deco-txt" x="30" y="178" text-anchor="middle">FRENTE</text>'+
+    '<text class="vt-deco-txt" x="310" y="178" text-anchor="middle">TRÁS</text>'+
     '</svg><figcaption>Teto (visto de cima)</figcaption></figure>';
   return '<div class="vt-vistas">'+frente+traseira+lateral("esquerda")+lateral("direita")+teto+'</div>';
 }
@@ -12661,8 +12719,16 @@ function vtApontamentosLinhas(){
   }
   VT_ITENS.forEach(function(item){
     var r=c.itens[item.id];
-    if(r&&r.resposta==="nao")
-      linhas.push(item.icone+" "+item.titulo.replace(/\?$/,"")+" — NÃO"+(r.obs?": "+r.obs:""));
+    if(r&&r.resposta==="nao"){
+      if(item.id==="pneus"&&(c.pneus_ruins||[]).length){
+        c.pneus_ruins.forEach(function(id){
+          linhas.push("🛞 "+(VT_PNEUS[id]||id)+" ruim");
+        });
+        if(r.obs)linhas.push("🛞 Pneus: "+r.obs);
+      }else{
+        linhas.push(item.icone+" "+item.titulo.replace(/\?$/,"")+" — NÃO"+(r.obs?": "+r.obs:""));
+      }
+    }
   });
   return linhas;
 }
@@ -12862,6 +12928,7 @@ function vtChecklistHTML(){
         '<button type="button" data-vt-item="'+item.id+'" data-vt-resp="sim" class="'+(r.resposta==="sim"?"on-sim":"")+'">Sim</button>'+
         '<button type="button" data-vt-item="'+item.id+'" data-vt-resp="nao" class="'+(r.resposta==="nao"?"on-nao":"")+'">Não</button>'+
         '</div>'+
+        (r.resposta==="nao"&&item.id==="pneus"?vtPneusHTML():"")+
         (r.resposta==="nao"
           ?'<input class="vt-obs" data-vt-item-obs="'+item.id+'" type="text" maxlength="200" '+
            'placeholder="O que você viu? (opcional)" value="'+esc(r.obs)+'">'
@@ -13326,6 +13393,14 @@ document.addEventListener("click",function(e){
     vtState.checklist.vazamento.parece=vazParece.getAttribute("data-vt-vaz-parece");
     renderVistoria();return;
   }
+  var pneu=e.target.closest("[data-vt-pneu]");
+  if(pneu){
+    var pneuId=pneu.getAttribute("data-vt-pneu");
+    var ruins=vtState.checklist.pneus_ruins||(vtState.checklist.pneus_ruins=[]);
+    var pi=ruins.indexOf(pneuId);
+    if(pi>=0)ruins.splice(pi,1);else ruins.push(pneuId);
+    renderVistoria();return;
+  }
   var item=e.target.closest("[data-vt-item]");
   if(item){
     var itemId=item.getAttribute("data-vt-item");
@@ -13378,6 +13453,15 @@ document.addEventListener("keydown",function(e){
      e.target.getAttribute("data-vt-parte")){
     e.preventDefault();
     vtState.parteSel=e.target.getAttribute("data-vt-parte");
+    renderVistoria();
+  }
+  else if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&
+     e.target.getAttribute("data-vt-pneu")){
+    e.preventDefault();
+    var pneuId=e.target.getAttribute("data-vt-pneu");
+    var ruins=vtState.checklist.pneus_ruins||(vtState.checklist.pneus_ruins=[]);
+    var pi=ruins.indexOf(pneuId);
+    if(pi>=0)ruins.splice(pi,1);else ruins.push(pneuId);
     renderVistoria();
   }
 });
