@@ -3003,6 +3003,10 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .fin-mini.lucro b{color:var(--ok-ink)}
 .fin-mini.prejuizo{background:var(--bad-bg);border-color:#f3c6c0}
 .fin-mini.prejuizo b{color:var(--bad-ink)}
+.fin-mini.largo{grid-column:1/-1}
+.fin-mini[data-fin-action]{cursor:pointer}
+.fin-mini[data-fin-action]:active{opacity:.75}
+.fin-line-btn{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:pointer}
 .fin-convite{margin:2px 0 0;color:var(--muted);font-size:15px;font-weight:700;line-height:1.5}
 .fin-add-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:0 0 18px}
 .fin-add-row .btn{padding:16px 10px;font-size:15.5px;border-radius:17px;line-height:1.3;min-width:0;text-align:center}
@@ -3690,6 +3694,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-chip">⚠ Trabalhe, alugue, rode sem medo do guincho.</span>
 <span class="p-benefits">
             <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ✨ <b>Preenchimento inteligente</b> — cadastre o veículo com um clique: nós descobrimos o gravame e os dados dele para você</span>
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>15 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>5 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
@@ -3707,6 +3712,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-chip">⚠ A mensalidade não é nada perto de perder o carro e continuar devendo ao banco.</span>
 <span class="p-benefits">
             <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ✨ <b>Preenchimento inteligente</b> — cadastre o veículo com um clique: nós descobrimos o gravame e os dados dele para você</span>
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>30 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>10 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
@@ -3723,6 +3729,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-chip">⚠ A mensalidade não é nem 0,1% do valor que você perde se levarem seus carros</span>
 <span class="p-benefits">
             <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ✨ <b>Preenchimento inteligente</b> — cadastre o veículo com um clique: nós descobrimos o gravame e os dados dele para você</span>
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>45 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>20 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
@@ -3738,6 +3745,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </span>
 <span class="p-benefits">
             <span class="p-benefit"><span class="p-check">✓</span> 🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> ✨ <b>Preenchimento inteligente</b> — cadastre o veículo com um clique: nós descobrimos o gravame e os dados dele para você</span>
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>60 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>30 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
@@ -6635,7 +6643,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0307";
+const APP_VERSION = "2026-12-22-0316";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9431,7 +9439,8 @@ function planCard(p,inApp){
     '<div class="price"><small>R$</small> '+p.price+'<small>/mês</small></div>'+
     '<p class="per">'+slotsText+" · R$ "+p.perVehicle+" por veículo/mês · sem fidelidade</p><ul>"+
     "<li>"+checkSvg()+"<span><b>"+slotsText+"</b> na sua carteira, vigiado até quitar</span></li>"+
-    "<li>"+checkSvg()+"<span>🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span></li>"+extraLis+benefitLis+
+    "<li>"+checkSvg()+"<span>🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span></li>"+
+    "<li>"+checkSvg()+"<span>✨ <b>Preenchimento inteligente</b> — cadastre o veículo com um clique: nós descobrimos o gravame e os dados dele para você</span></li>"+extraLis+benefitLis+
     "<li>"+checkSvg()+"<span><b>Tag de cor da busca e apreensão</b>: veja quão perto o oficial está de cada carro</span></li>"+
     "<li>"+checkSvg()+"<span><b>Alerta no seu WhatsApp</b> assim que a movimentação for publicada e detectada na varredura: mandado, <b>Renajud</b>, precatória, certidão do oficial</span></li>"+
     "<li>"+checkSvg()+"<span>Busca pelo CPF do titular do financiamento</span></li>"+
@@ -10362,9 +10371,12 @@ function mesesSemPagarFrase(meses){
 }
 /* A conta da quitação, aberta: financiamento total, já pago e
    saldo = parcela × (total − pagas). Pagas limitadas ao total e
-   meses limitados às parcelas restantes, com aviso gentil. O
-   desconto da régua só vale com 12+ meses sem pagar. */
-function quitacaoConta(banco,parcela,total,pagas,meses){
+   meses limitados às parcelas restantes, com aviso gentil. Na
+   calculadora avulsa o desconto da régua só vale com 12+ meses
+   sem pagar; no Financeiro (descontoDireto) a régua do banco
+   entra direto na estimativa, sem trava de meses (Andrew,
+   2026-12-22). */
+function quitacaoConta(banco,parcela,total,pagas,meses,descontoDireto){
   var ajustes=[];
   total=Math.max(0,total);pagas=Math.max(0,pagas);meses=Math.max(0,meses);
   if(pagas>total){pagas=total;ajustes.push(AJUSTE_PAGAS_MSG)}
@@ -10375,7 +10387,7 @@ function quitacaoConta(banco,parcela,total,pagas,meses){
   var jaPago=r2(parcela*pagas);
   var saldo=r2(parcela*restantes);
   var quitado=restantes===0;
-  var aplicavel=!!(banco&&banco.regua&&meses>=12&&!quitado);
+  var aplicavel=!!(banco&&banco.regua&&(descontoDireto||meses>=12)&&!quitado);
   var quitacao=aplicavel?r2(saldo*(1-banco.regua/100)):(quitado?0:null);
   return {total:total,pagas:pagas,meses:meses,restantes:restantes,ajustes:ajustes,
     financiamentoTotal:financiamentoTotal,jaPago:jaPago,saldo:saldo,quitado:quitado,
@@ -11327,13 +11339,16 @@ document.addEventListener("click",function(e){
    (vehicle.fipe_valor / computed.venda_referencia; o ajuste do
    cliente em preco_venda vira venda_fonte "ajustado"). lucro = FIPE −
    valor pago − quitação − custos operacionais; saldo = parcela ×
-   (total − pagas) e a régua 80/70/60 só com 12+ meses sem
-   pagamento. Sem dado para estimar a quitação, quitação e sobra
+   (total − pagas), com o desconto da régua do banco aplicado
+   direto na estimativa (sem trava de 12 meses — Andrew,
+   2026-12-22; a trava continua só na calculadora avulsa). Sem
+   dado para estimar a quitação, quitação e sobra
    mostram "—" com convite para completar — nunca "≈ R$ 0".
    Salvar a ficha já recalcula a quitação no back (vehicle-finance
-   v7) — não existe botão de calcular: com banco, valor da parcela,
-   total e pagas a estimativa sai sozinha (sem desconto, é o saldo
-   cheio); faltando campo, o aviso lista um a um o que falta.
+   v8) — não existe botão de calcular: com banco, valor da parcela,
+   total e pagas a estimativa sai sozinha, já com o desconto da
+   régua quando o banco tem régua (sem régua, é o saldo cheio);
+   faltando campo, o aviso lista um a um o que falta.
    Custos do veículo (procuração, guincho, manutenção,
    documentação, outro) entram na conta e no dashboard
    (custos_resumo).
@@ -11392,11 +11407,13 @@ function finVendaFonte(v,f,c){
 function finFipeRotulo(v,f,c){
   return "FIPE do veículo"+(finVendaFonte(v,f,c)==="ajustado"?" (ajustado por você)":"");
 }
-/* Quitação automática (back vehicle-finance v7): com banco, valor
+/* Quitação automática (back vehicle-finance v8): com banco, valor
    da parcela, total de parcelas e parcelas pagas a estimativa
-   sempre sai — com o desconto da régua quando ele vale (12+ meses
-   sem pagar) e, sem desconto, o saldo cheio. Meses sem pagar não
-   é obrigatório. Cada veículo traz quitacao_info {motivo, saldo,
+   sempre sai — com o desconto da régua aplicado direto sempre
+   que o banco tiver régua, independente de meses sem pagar
+   (Andrew, 2026-12-22; sem régua conhecida, o saldo cheio).
+   Meses sem pagar não é obrigatório. Cada veículo traz
+   quitacao_info {motivo, saldo,
    quitacao, economia, regua, aplicavel, banco_nome,
    meses_sem_pagar, faltam_campos}; sem ele (demonstração local ou
    edição ao vivo na ficha), o mesmo cálculo é feito aqui. Não
@@ -11420,9 +11437,9 @@ function finQuitacaoInfo(f,v){
   }
   var idx=finMatchBanco(bancoNome);
   var banco=idx>=0?CALC_BANCOS[idx]:{nome:bancoNome,regua:null};
-  var conta=quitacaoConta(banco,parcela,parc.total,parc.pagas,meses===null?0:meses);
+  var conta=quitacaoConta(banco,parcela,parc.total,parc.pagas,meses===null?0:meses,true);
   var saldo=finRound2(conta.saldo);
-  var info={motivo:conta.quitado?"quitado":(conta.aplicavel?"ok":(banco.regua?"atraso_insuficiente":"sem_regua")),
+  var info={motivo:conta.quitado?"quitado":(conta.aplicavel?"ok":"sem_regua"),
     saldo:saldo,quitacao:conta.quitado?0:(conta.aplicavel?finRound2(conta.quitacao):saldo),
     economia:conta.aplicavel?finRound2(conta.economia):null,regua:banco.regua,
     aplicavel:conta.aplicavel,banco_nome:banco.nome,meses_sem_pagar:meses,faltam_campos:[]};
@@ -11431,7 +11448,7 @@ function finQuitacaoInfo(f,v){
      vivo na ficha, e aí vale a conta com o que foi digitado */
   var rawMeses=raw?finNum(raw.meses_sem_pagar):null;
   var rawConsistente=raw&&(!raw.banco_nome||finNormBank(raw.banco_nome)===finNormBank(bancoNome)||finNormBank(raw.banco_nome)===finNormBank(banco.nome))&&(rawMeses===null||meses===null||rawMeses===meses);
-  if(rawConsistente&&finNum(raw.saldo)!==null&&Math.abs(finNum(raw.saldo)-saldo)<0.01&&finNum(raw.quitacao)!==null){
+  if(rawConsistente&&raw.motivo!=="atraso_insuficiente"&&finNum(raw.saldo)!==null&&Math.abs(finNum(raw.saldo)-saldo)<0.01&&finNum(raw.quitacao)!==null){
     if(raw.motivo)info.motivo=raw.motivo;
     info.quitacao=finRound2(finNum(raw.quitacao));
     if(finNum(raw.economia)!==null)info.economia=finRound2(finNum(raw.economia));
@@ -11440,21 +11457,28 @@ function finQuitacaoInfo(f,v){
     if(raw.banco_nome)info.banco_nome=raw.banco_nome;
     if(finNum(raw.meses_sem_pagar)!==null)info.meses_sem_pagar=finNum(raw.meses_sem_pagar);
   }
+  /* banco com régua: a estimativa é sempre com desconto direto —
+     resposta velha/sem desconto não volta para a tela */
+  if(!conta.quitado&&banco.regua){
+    info.motivo="ok";info.aplicavel=true;
+    if(info.quitacao===null||info.quitacao>=saldo){
+      info.quitacao=finRound2(conta.quitacao);info.economia=finRound2(conta.economia);info.regua=banco.regua;
+    }
+  }
   return info;
 }
 function finQuitacaoValor(f,c,v){
-  if(c&&finNum(c.quitacao_valor)!==null)return finNum(c.quitacao_valor);
   var info=finQuitacaoInfo(f||{},v);
-  if(info.quitacao!==null)return info.quitacao;
+  if(info.quitacao!==null&&!(f&&f.status==="vendido"&&c&&finNum(c.quitacao_valor)!==null))return info.quitacao;
+  if(c&&finNum(c.quitacao_valor)!==null)return finNum(c.quitacao_valor);
   return f&&f.status==="vendido"?finNum(f.quitacao_estimada):null;
 }
-/* Nota curta de quando a quitação sai sem desconto (Andrew,
-   2026-12-21): uma linha só, sem o texto explicativo longo */
+/* Nota curta de quando o banco não tem régua conhecida: uma
+   linha só, sem texto explicativo longo. Banco com régua já sai
+   com o desconto direto na conta, sem nota. */
 function finQuitacaoNotaTexto(info){
   if(!info)return "";
-  if(info.motivo==="sem_regua")return "Sem desconto ainda para este banco.";
-  if(info.motivo==="atraso_insuficiente")
-    return "Sem desconto ainda — ele costuma aparecer depois de 12 meses sem pagar.";
+  if(info.motivo==="sem_regua")return "Sem desconto conhecido para este banco.";
   return "";
 }
 /* Conta curta da quitação, reutilizável (cartão do veículo, modo
@@ -11469,8 +11493,8 @@ function finQuitacaoContaCurtaTexto(f,v){
   if(info.motivo==="quitado")return "Financiamento quitado pelas parcelas pagas";
   var base=finMoney(parcela)+" × "+parc.restantes+(parc.restantes===1?" parcela":" parcelas")+" = "+finMoney(info.saldo);
   if(info.aplicavel&&info.regua!==null)
-    return base+" · desconto de até "+info.regua+"%"+(info.economia!==null?" (− "+finMoney(info.economia)+")":"");
-  return base+" · desconto: nenhum ainda";
+    return base+" · desconto de "+info.regua+"% → quitação ≈ "+finMoney(info.quitacao);
+  return base+" · sem desconto conhecido para este banco";
 }
 /* Conta curta do lucro do cartão do veículo: só os termos que
    entram de verdade (zerado/inexistente sai da frase) */
@@ -11653,9 +11677,27 @@ function finRouteSuffix(){
   if(!v||finState.view==="home")return null;
   return plateKey(v.plate_raw||v.plate);
 }
+/* Deixa o veículo consistente com a regra do desconto direto:
+   quitacao_info recalculado aqui e, se o computed veio com a
+   quitação sem desconto, o lucro estimado acompanha a diferença */
+function finNormalizaVeiculo(v){
+  if(!v)return v;
+  var f=v.finance||{};
+  var info=finQuitacaoInfo(f,v);
+  v.quitacao_info=info;
+  var c=v.computed;
+  if(c&&info.quitacao!==null&&f.status!=="vendido"){
+    var antiga=finNum(c.quitacao_valor);
+    if(antiga!==null&&Math.abs(antiga-info.quitacao)>=0.01&&finNum(c.lucro_estimado)!==null)
+      c.lucro_estimado=finRound2(finNum(c.lucro_estimado)+(antiga-info.quitacao));
+    c.quitacao_valor=info.quitacao;
+    c.quitacao_info=info;
+  }
+  return v;
+}
 function finSetVehicles(data){
-  finState.vehicles=data.vehicles||[];
-  finState.totals=data.totals||finTotalsLocal(finState.vehicles);
+  finState.vehicles=(data.vehicles||[]).map(finNormalizaVeiculo);
+  finState.totals=Object.assign({},data.totals||{},finTotalsLocal(finState.vehicles));
   finState.custosResumo=data.custos_resumo||finCustosResumoLocal(finState.vehicles);
   finState.mode=data.mode||(finState.vehicles.length<=1?"um":"frota");
   finState.loaded=true;finState.error="";
@@ -11706,11 +11748,12 @@ function finCall(body){
   if(finState.local||!BACKEND_READY||demoExtraActive())return Promise.resolve(finLocalCall(body));
   return invokeFn("vehicle-finance",body);
 }
-/* Espelho local do back v7: com banco, valor da parcela, total
-   e pagas a quitação estimada sai na hora (com o desconto da
-   régua quando ele vale; sem desconto, o saldo cheio). Meses sem
-   pagar não é obrigatório. Faltando campo, volta a null e a tela
-   lista um a um o que falta — nunca "≈ R$ 0". */
+/* Espelho local do back v8 (demonstração segue a mesma regra):
+   com banco, valor da parcela, total e pagas a quitação estimada
+   sai na hora, com o desconto da régua aplicado direto; sem
+   régua conhecida, o saldo cheio. Meses sem pagar não é
+   obrigatório. Faltando campo, volta a null e a tela lista um a
+   um o que falta — nunca "≈ R$ 0". */
 function finLocalQuitacao(f,v){
   return finQuitacaoInfo(f,v).quitacao;
 }
@@ -11752,7 +11795,7 @@ function finLocalCall(body){
     if("meses_sem_pagar" in body&&body.meses_sem_pagar===null)f.parcelas_atraso=null;
     if(!f.banco&&v.bank_gravame)f.banco=v.bank_gravame;
     var ajustesSave=normaliza();
-    /* salvar já recalcula a quitação (back v7): a estimativa
+    /* salvar já recalcula a quitação (back v8): a estimativa
        atualizada aparece na ficha, sem botão de calcular */
     f.quitacao_estimada=finLocalQuitacao(f,v);
     if(f.quitacao_estimada!==null)f.quitacao_em=new Date().toISOString();
@@ -11799,7 +11842,7 @@ function finReplaceVehicle(nv){
       /* resposta sem costs/fipe não apaga o que já estava na tela */
       if(!Array.isArray(nv.costs)&&Array.isArray(antigo.costs)){nv.costs=antigo.costs;nv.custos=antigo.custos}
       if(finNum(nv.fipe_valor)===null&&finNum(antigo.fipe_valor)!==null)nv.fipe_valor=antigo.fipe_valor;
-      finState.vehicles[i]=nv;break;
+      finState.vehicles[i]=finNormalizaVeiculo(nv);break;
     }
   }
   finState.totals=finTotalsLocal(finState.vehicles);
@@ -11873,6 +11916,11 @@ function finQuitacaoContaHTML(f,q,v){
   var motivo=q.motivo||info.motivo;
   var economia=finNum(q.economia)!==null?finNum(q.economia):info.economia;
   if(economia===null&&aplicavel&&saldo!==null&&quitacao!==null)economia=finRound2(saldo-quitacao);
+  /* resposta velha sem desconto não manda: banco com régua sai
+     com o desconto direto da conta daqui */
+  if(info.motivo==="ok"&&motivo!=="ok"){
+    motivo="ok";aplicavel=true;regua=info.regua;quitacao=info.quitacao;economia=info.economia;
+  }
   var faltam=(Array.isArray(q.faltam_campos)&&q.faltam_campos.length)?q.faltam_campos:info.faltam_campos;
   var quitado=motivo==="quitado"||saldo===0;
   var html='<div id="fin-quitacao-conta"><div class="fin-conta"><h2>🧮 Conta da quitação</h2>';
@@ -11888,12 +11936,9 @@ function finQuitacaoContaHTML(f,q,v){
     html+='<p class="fin-conta-falta">✅ Esse financiamento já está quitado pelas parcelas pagas.</p>';
   }else{
     if(aplicavel&&regua!==null){
-      html+='<div class="fin-conta-row"><span>💰 Desconto estimado: até '+regua+'%</span><b class="verde">'+(economia!==null?"− "+esc(finMoney(economia)):"")+'</b></div>';
+      html+='<div class="fin-conta-row"><span>💰 Desconto de '+regua+'%</span><b class="verde">'+(economia!==null?"− "+esc(finMoney(economia)):"")+'</b></div>';
     }else{
-      html+='<div class="fin-conta-row"><span>💰 Desconto: nenhum ainda</span><b>—</b></div>'+
-        '<p class="fin-conta-falta">'+(motivo==="sem_regua"
-          ?"Para este banco não temos régua de desconto conhecida."
-          :"O desconto grande costuma aparecer depois de 12 meses sem pagar.")+'</p>';
+      html+='<div class="fin-conta-row"><span>💰 Sem desconto conhecido para este banco</span><b>—</b></div>';
     }
     if(quitacao!==null){
       html+='<div class="fin-conta-row total"><span>✅ '+(aplicavel?"Você quitaria a partir de":"Quitação estimada")+'</span><b>≈ '+esc(finMoney(quitacao))+'</b></div>';
@@ -11958,7 +12003,7 @@ function finUmHTML(v){
     '<div class="fin-line"><span class="fin-line-lbl">💸 Você pagou no veículo</span><span class="fin-line-val">'+esc(finMoney(c.investido))+'</span></div>'+
     '<div class="fin-line"><span class="fin-line-lbl">🧮 Quitação estimada</span><span class="fin-line-val">'+(faltaQ?"—":"≈ "+esc(finMoney(finQuitacaoValor(f,c,v))))+'</span>'+(faltaQ?finConviteQuitacaoHTML(v.vehicle_id,f,v):(contaCurta?'<span class="fin-line-sub">'+esc(contaCurta)+'</span>':(qnota?'<span class="fin-line-sub">'+esc(qnota)+'</span>':"")))+'</div>'+
     '<div class="fin-line"><span class="fin-line-lbl">🏷️ Pela tabela FIPE, ele vale'+(finVendaFonte(v,f,c)==="ajustado"?" (ajustado por você)":"")+'</span><span class="fin-line-val">'+esc(finMoney(ref))+'</span>'+(ref===null?'<span class="fin-line-sub">Informe o valor do veículo pela tabela FIPE na ficha.</span>':"")+'</div>'+
-    (custos.qtd>0?'<div class="fin-line"><span class="fin-line-lbl">🧾 Custos operacionais</span><span class="fin-line-val">− '+esc(finMoney(custos.total))+'</span></div>':"")+
+    '<button class="fin-line fin-line-btn" data-fin-action="custo-abrir" type="button"><span class="fin-line-lbl">🧾 Custos operacionais</span><span class="fin-line-val">'+(custos.total>0?"− ":"")+esc(finMoney(custos.total))+'</span><span class="fin-line-sub">Toque para ver os custos →</span></button>'+
     '<div class="fin-line"><span class="fin-line-lbl">✅ Lucro estimado</span>'+
     (lucro===null?'<span class="fin-line-val">—</span>'+(faltaQ?"":'<span class="fin-line-sub">'+esc(lucroFalta)+'</span>')
       :lucro>=0?'<span class="fin-line-val sobra">≈ '+esc(finMoney(lucro))+'</span>'
@@ -11994,13 +12039,11 @@ function finFrotaHTML(){
   var incompleto=null;
   incluidos.forEach(function(v){if(!incompleto&&finFaltaQuitacao(v.finance||{},v.computed||finCompute(v.finance,v),v))incompleto=v});
   var conviteTotais=incompleto?finConviteQuitacaoTextoHTML(incompleto.finance||{},incompleto):"Complete os dados de um veículo para ver a conta.";
-  var comQuitacao=incluidos.filter(function(v){var fv=v.finance||{};return fv.status!=="vendido"&&finQuitacaoValor(fv,v.computed||finCompute(fv,v),v)!==null});
-  var semDesconto=comQuitacao.some(function(v){var i=finQuitacaoInfo(v.finance||{},v);return i.motivo==="atraso_insuficiente"||i.motivo==="sem_regua"});
   var cartaoQuitacao=completos>0
     ?'<div class="fin-total"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">≈ '+esc(finMoney(t.quitacoes_estimadas))+'</span></div>'
     :'<button class="fin-total fin-total-btn" data-fin-action="completar"'+(incompleto?' data-vid="'+esc(incompleto.vehicle_id)+'"':"")+' type="button"><span class="fin-total-lbl">🧮 Quitações estimadas</span><span class="fin-total-val">—</span><span class="fin-total-sub">⚠️ '+esc(conviteTotais)+'</span></button>';
   var cartaoLucro=completos>0
-    ?'<div class="fin-total destaque"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">'+(t.lucro_potencial<0?"− ≈ "+esc(finMoney(Math.abs(t.lucro_potencial))):"≈ "+esc(finMoney(t.lucro_potencial)))+'</span>'+(t.lucro_potencial<0&&semDesconto?'<span class="fin-total-sub">Quitação ainda sem desconto.</span>':"")+'</div>'
+    ?'<div class="fin-total destaque"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">'+(t.lucro_potencial<0?"− ≈ "+esc(finMoney(Math.abs(t.lucro_potencial))):"≈ "+esc(finMoney(t.lucro_potencial)))+'</span></div>'
     :'<button class="fin-total destaque fin-total-btn" data-fin-action="completar"'+(incompleto?' data-vid="'+esc(incompleto.vehicle_id)+'"':"")+' type="button"><span class="fin-total-lbl">✅ Lucro potencial</span><span class="fin-total-val">—</span><span class="fin-total-sub">⚠️ '+esc(conviteTotais)+'</span></button>';
   html+='<div class="fin-totals">'+
     '<div class="fin-total"><span class="fin-total-lbl">💸 Investido</span><span class="fin-total-val">'+esc(finMoney(t.investido))+'</span></div>'+
@@ -12032,8 +12075,8 @@ function finFrotaHTML(){
         ?'<span class="fin-mini"><span>🏷️ Vendeu por</span><b>'+esc(finMoney(f.valor_venda_real))+'</b></span>'
         :'<span class="fin-mini"><span>🏷️ FIPE do veículo</span><b>'+esc(finMoney(ref))+'</b>'+(finVendaFonte(v,f,c)==="ajustado"?'<span class="fin-mini-sub">ajustada por você</span>':"")+'</span>')+
       '<span class="fin-mini"><span>🧮 Quitação estimada</span><b>'+(faltaQ||finQuitacaoValor(f,c,v)===null?"—":"≈ "+esc(finMoney(finQuitacaoValor(f,c,v))))+'</b>'+(!vendido&&!faltaQ&&finQuitacaoContaCurtaTexto(f,v)?'<span class="fin-mini-sub">'+esc(finQuitacaoContaCurtaTexto(f,v))+'</span>':"")+'</span>'+
-      '<span class="fin-mini '+(lucro===null?"":lucro>=0?"lucro":"prejuizo")+'"><span>✅ '+(vendido?"Lucro realizado":"Lucro estimado")+'</span><b>'+(lucro===null?"—":(lucro<0?"− ≈ "+esc(finMoney(Math.abs(lucro))):"≈ "+esc(finMoney(lucro))))+'</b>'+(lucro!==null&&finLucroContaCurtaTexto(f,c,v)?'<span class="fin-mini-sub">'+esc(finLucroContaCurtaTexto(f,c,v))+'</span>':"")+'</span></span>'+
-      (custos.qtd>0?'<span class="fin-list-custos">🧾 Custos operacionais: − '+esc(finMoney(custos.total))+' ('+custos.qtd+(custos.qtd===1?" lançamento":" lançamentos")+')</span>':"")+
+      '<span class="fin-mini '+(lucro===null?"":lucro>=0?"lucro":"prejuizo")+'"><span>✅ '+(vendido?"Lucro realizado":"Lucro estimado")+'</span><b>'+(lucro===null?"—":(lucro<0?"− ≈ "+esc(finMoney(Math.abs(lucro))):"≈ "+esc(finMoney(lucro))))+'</b>'+(lucro!==null&&finLucroContaCurtaTexto(f,c,v)?'<span class="fin-mini-sub">'+esc(finLucroContaCurtaTexto(f,c,v))+'</span>':"")+'</span>'+
+      '<span class="fin-mini largo" data-fin-action="custos-veiculo" data-vid="'+esc(v.vehicle_id)+'" title="Ver os custos deste veículo"><span>🧾 Custos operacionais</span><b>'+esc(finMoney(custos.total))+'</b><span class="fin-mini-sub">'+(custos.qtd>0?custos.qtd+(custos.qtd===1?" lançamento":" lançamentos")+" · ":"")+'Toque para ver os custos →</span></span></span>'+
       (faltaQ?'<span class="fin-convite-inline">⚠️ '+finConviteQuitacaoTextoHTML(f,v)+'<span class="fin-convite-toque">Toque para completar →</span></span>'
         :(lucro===null?'<span class="fin-convite-inline">⚠️ Para fechar a conta ainda falta: '+esc(c.faltam.filter(function(k){return k!=="quitacao"}).map(function(k){return k==="investido"?"anotar o valor que pagou no veículo":(vendido?"anotar por quanto vendeu":"informar o valor do veículo pela tabela FIPE")}).join(" · ")||"completar os dados do veículo")+'<span class="fin-convite-toque">Toque para completar →</span></span>':""))+
       '</button>';
@@ -12218,6 +12261,8 @@ function finResultadoHTML(v){
   var html='<button class="sub-back" data-fin-action="ficha" type="button">← '+esc(v.model)+' '+esc(v.plate)+'</button>'+
     '<div class="fin-head"><h1>🧮 Resultado</h1><p>Conta feita com os números da sua ficha.</p></div>';
   html+=finAjustesHTML(v);
+  var infoResultado=finQuitacaoInfo(f,v);
+  if(infoResultado.quitacao!==null&&(quitacao===null||q.motivo==="atraso_insuficiente"||(infoResultado.aplicavel&&saldo!==null&&saldo>0&&quitacao>=saldo)))quitacao=infoResultado.quitacao;
   var contaCurtaResultado=finQuitacaoContaCurtaTexto(f,v);
   if(quitado){
     html+='<div class="fin-result-top"><span class="fin-result-lbl">Quitação estimada</span>'+
@@ -12390,6 +12435,15 @@ document.addEventListener("click",function(e){
   var v=finVehicle();
   if(act==="retry"){finState.error="";finState.loaded=false;finLoad(true);return}
   if(act==="open"){finOpenVehicle(b.getAttribute("data-vid"));return}
+  if(act==="custos-veiculo"){
+    finState.vehicleId=b.getAttribute("data-vid");finState.step=0;finState.draft={};finState.ajustes=null;
+    finState.view="ficha";renderFinanceiro();
+    setTimeout(function(){
+      var sec=document.getElementById("fin-custos");
+      if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+    },60);
+    return;
+  }
   if(act==="home"){finState.view="home";finState.vehicleId=null;renderFinanceiro();window.scrollTo({top:0,behavior:"smooth"});return}
   if(act==="escolher"){finState.view="escolher";finState.vehicleId=null;renderFinanceiro();window.scrollTo({top:0,behavior:"smooth"});return}
   if(act==="custos-resumo"){finState.custosAberto=!finState.custosAberto;renderFinanceiro();return}
