@@ -3793,6 +3793,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>15 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>5 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             </span>
@@ -3811,6 +3812,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>30 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>10 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             </span>
@@ -3828,6 +3830,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>45 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>20 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             </span>
@@ -3844,6 +3847,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> ➕ <b>Adicione mais veículos</b> ao seu plano por apenas R$ 24,90/mês cada</span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔍 <b>60 consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> ⚖️ <b>30 consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             </span>
@@ -6768,7 +6772,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0438";
+const APP_VERSION = "2026-12-22-0442";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9628,6 +9632,7 @@ function planCard(p,inApp){
   var benefitLis=
     "<li>"+checkSvg()+"<span>🔍 <b>"+placaLimite+" consultas de placa grátis</b> — registros de identificação do veículo: modelo, ano, cor, chassi, Renavam, motor, placa anterior e cidade/UF, com PDF para baixar</span></li>"+
     "<li>"+checkSvg()+"<span>⚖️ <b>"+procLimite+" consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span></li>"+
+    "<li>"+checkSvg()+"<span>🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span></li>"+
     "<li>"+checkSvg()+"<span>📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span></li>"+
     "<li>"+checkSvg()+"<span>📊 <b>Aplicativo controle financeiro</b></span></li>";
   return '<article class="plan'+(p.featured?" featured":"")+'">'+
