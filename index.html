@@ -3204,6 +3204,40 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .cpr-bridge .btn{margin-bottom:10px}
 .cpr-bridge .btn:last-child{margin-bottom:0}
 .cpr-nova{margin-bottom:16px}
+.cpr-tribunais{margin-top:12px!important;font-size:15px!important;font-weight:700;color:var(--brand-ink)!important}
+.cpr-result-tribunais{margin:-6px 0 14px;font-size:15px;font-weight:700;color:var(--brand-ink);line-height:1.5}
+.cpr-pdf-btn{margin-bottom:16px;padding:17px;font-size:17px}
+.cpr-proc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.cpr-tag-assunto{background:var(--blue-bg);color:var(--brand-ink);border:1.5px solid var(--line2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:900;overflow-wrap:anywhere}
+.cpr-tag-area{background:var(--grey-bg);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:900;overflow-wrap:anywhere}
+.cpr-proc-detalhe{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.cpr-proc-rows{margin-top:10px}
+.cpr-proc-row{display:flex;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cpr-proc-row:last-child{border-bottom:0}
+.cpr-proc-row span{flex:none;color:var(--muted);font-size:14px;font-weight:700}
+.cpr-proc-row b{flex:1;min-width:0;font-size:15px;font-weight:800;color:var(--brand-ink);text-align:right;overflow-wrap:anywhere}
+.cpr-partes,.cpr-movs{margin-top:14px}
+.cpr-partes h4,.cpr-movs h4{margin:0 0 6px;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.cpr-parte{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.cpr-parte:last-child{border-bottom:0}
+.cpr-parte b{flex:1;min-width:0;font-size:15px;font-weight:800;color:var(--ink2);line-height:1.45;overflow-wrap:anywhere}
+.cpr-parte span{flex:none;background:var(--grey-bg);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:900}
+.cpr-movs ul{list-style:none;margin:0;padding:0}
+.cpr-movs li{display:flex;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.cpr-movs li:last-child{border-bottom:0}
+.cpr-movs .cpr-mov-data{flex:none;font-weight:900;color:var(--muted);font-size:13.5px;padding-top:1px}
+.cpr-movs .cpr-mov-texto{flex:1;min-width:0;overflow-wrap:anywhere}
+/* carregamento animado das consultas (placa e processos): spinner,
+   barra em loop, mensagem rotativa e contador de segundos — a
+   pessoa sempre sabe que ainda está carregando (Andrew, 21/12) */
+.cp-loading{margin-top:16px;background:var(--blue-bg);border:2px solid var(--line2);border-radius:20px;padding:24px 18px 20px;text-align:center}
+.cp-load-spinner{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;border:7px solid var(--line2);border-top-color:var(--brand);border-right-color:var(--accent);animation:spin .75s linear infinite}
+.cp-load-msg{margin:0;font-size:19px;font-weight:900;color:var(--brand-ink);line-height:1.35;min-height:26px}
+.cp-load-bar{margin:16px auto 0;max-width:320px;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.cp-load-bar span{display:block;height:100%;width:42%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--accent));animation:cpLoadBar 1.4s ease-in-out infinite}
+@keyframes cpLoadBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+.cp-load-secs{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.cp-load-spinner,.cp-load-bar span{animation:none}.cp-load-bar span{width:100%;opacity:.55}}
 /* Calculadora de quitação (#/aplicacoes/calculadora): visual do
    print do Andrew — selo verde claro, título azul-marinho/verde,
    cartão branco arredondado com os 4 campos empilhados */
@@ -3416,6 +3450,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
   .proc-p-move b{display:block;font-size:14.5px;line-height:1.4;color:#101828}
   .proc-p-move .desc{display:block;margin-top:2px;font-size:13.5px;line-height:1.6;color:#344054;white-space:pre-line}
   .proc-p-empty{margin:12px 0 2px;font-size:14.5px;line-height:1.6;color:#344054;font-weight:600}
+  /* PDF da Consulta de processos Cível ou Criminal: mesmo padrão
+     premium da Capivara (cap-p-*), com aviso de busca e apreensão */
+  .cpr-p-aviso{background:#fef3f2;border:1.5px solid #f5c6c0;border-radius:16px;padding:16px 18px;margin-bottom:14px;color:#912018;font-size:15px;line-height:1.55;font-weight:700;break-inside:avoid}
+  .cpr-p-aviso b{font-weight:900}
+  .cpr-p-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .cpr-p-tag{background:#eef4ff;color:#0b2a5b;border:1.5px solid #c9dcfa;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:900}
+  .cpr-p-tag.area{background:#f2f4f7;color:#5b6b82;border-color:#e2e8f2}
+  .cpr-p-sub{margin:14px 0 4px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#0b2a5b}
 }
 /* ===== Contratos: assinatura eletrônica (planos pagos) ===== */
 .ct-lock{text-align:center;padding:34px 26px}
@@ -6559,7 +6601,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0022";
+const APP_VERSION = "2026-12-22-0146";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10391,6 +10433,50 @@ function quitacaoConta(banco,parcela,total,pagas,meses){
   });
 })();
 renderAplicacoes();
+/* ---------- carregamento animado das consultas ----------
+   Consulta de placa e Consulta de processos esperam do mesmo jeito
+   (Andrew, 2026-12-21): spinner + barra em loop + mensagens em
+   linguagem simples trocando a cada ~3s + contador de segundos
+   discreto. Nada de texto estático parado. Erro também nunca sai
+   cru nem em inglês: falha de rede/Edge Function vira a mensagem
+   simples abaixo, nas duas consultas. */
+var CONSULTA_ERRO_MSG="Não conseguimos consultar agora. Tente de novo em alguns minutos — sua consulta de hoje não foi gasta.";
+function consultaErroMsg(err){
+  var code=err&&err.code?String(err.code):"";
+  if(code==="CPF_INVALIDO")return "Confira o CPF: ele tem 11 números, como 000.000.000-00.";
+  if(code==="CONSULTA_PAUSADA")return "A consulta está pausada agora. Tente de novo em alguns minutos — sua consulta de hoje não foi gasta.";
+  var msg=String((err&&err.message)||"").trim();
+  var ingles=/failed|error|exception|function|fetch|network|timeout|invalid|unauthorized|forbidden|not found|bad request|internal|status code|http \d|jwt|undefined|null/i.test(msg);
+  if(msg&&!ingles&&/[ãõçáéíóúâêôà]|não|consulta|tente|você|hoje|amanhã|acabaram|pausad|confira/i.test(msg))return msg;
+  return CONSULTA_ERRO_MSG;
+}
+var consultaLoadTimers={};
+function consultaLoadingHTML(id,primeiraMsg){
+  return '<div class="cp-loading" role="status">'+
+    '<div class="cp-load-spinner" aria-hidden="true"></div>'+
+    '<p class="cp-load-msg" id="'+id+'-msg" aria-live="polite">'+esc(primeiraMsg)+'</p>'+
+    '<div class="cp-load-bar" aria-hidden="true"><span></span></div>'+
+    '<p class="cp-load-secs" id="'+id+'-secs" aria-hidden="true"></p></div>';
+}
+function startConsultaLoading(id,msgs,since){
+  stopConsultaLoading(id);
+  function paint(){
+    var msgEl=document.getElementById(id+"-msg"),secsEl=document.getElementById(id+"-secs");
+    if(!msgEl||!secsEl){stopConsultaLoading(id);return}
+    var secs=Math.max(0,Math.floor((Date.now()-since)/1000));
+    var msg=msgs[Math.floor(secs/3)%msgs.length];
+    if(msgEl.textContent!==msg)msgEl.textContent=msg;
+    secsEl.textContent=secs===1?"1 segundo…":secs+" segundos…";
+  }
+  paint();
+  consultaLoadTimers[id]=setInterval(paint,500);
+}
+function stopConsultaLoading(id){
+  if(consultaLoadTimers[id]){clearInterval(consultaLoadTimers[id]);delete consultaLoadTimers[id]}
+}
+function consultaDelay(ms,value){
+  return new Promise(function(resolve){setTimeout(function(){resolve(value)},ms)});
+}
 /* ---------- Consulta de placa (#/aplicacoes/consulta-placa) ----------
    Grátis nos planos pagos (Andrew, 2026-12-21): mostra só a
    identidade do carro (modelo, ano, cor, chassi, Renavam, motor,
@@ -10399,7 +10485,8 @@ renderAplicacoes();
    Capivara. Conta grátis vê a tela bloqueada (fosca + faixa).
    Limite de 30 consultas/dia (cache não conta); o back filtra o
    proprietário no servidor. */
-var cpState={restantes:null,limite:30,loading:false,error:"",result:null,notFoundPlate:"",blocked:false,local:false,localUsed:0};
+var cpState={restantes:null,limite:30,loading:false,loadingSince:0,error:"",result:null,notFoundPlate:"",plate:"",blocked:false,local:false,localUsed:0};
+var CP_LOADING_MSGS=["Consultando a placa…","Buscando a identidade do carro…","Conferindo modelo, ano e cor…","Organizando o resultado…"];
 function cpLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function cpFmtPlate(p){p=plateKey(p);return p.length===7?p.slice(0,3)+"-"+p.slice(3):p}
 function cpTitle(s){
@@ -10496,13 +10583,17 @@ function renderConsultaPlaca(){
     CP_GRATIS_HTML+
     '<div class="cp-card"><form id="cp-form" novalidate>'+
     '<label class="f" for="cp-plate">🚗 Placa do veículo</label>'+
-    '<input class="cp-plate-input" id="cp-plate" type="text" placeholder="ABC1D23" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(cpState.result?cpFmtPlate(cpState.result.placa):(cpState.notFoundPlate?cpFmtPlate(cpState.notFoundPlate):""))+'">'+
-    '<button class="btn btn-accent btn-block cp-btn" type="submit" '+(cpState.loading?"disabled":"")+'>'+(cpState.loading?"Consultando…":"🔍 Consultar grátis")+'</button>'+
-    count+'</form></div>';
+    '<input class="cp-plate-input" id="cp-plate" type="text" placeholder="ABC1D23" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" '+(cpState.loading?"disabled ":"")+'value="'+esc(cpState.result?cpFmtPlate(cpState.result.placa):(cpState.notFoundPlate?cpFmtPlate(cpState.notFoundPlate):cpFmtPlate(cpState.plate)))+'">'+
+    '<button class="btn btn-accent btn-block cp-btn'+(cpState.loading?" is-waiting":"")+'" type="submit" '+(cpState.loading?'disabled aria-busy="true"':"")+'>'+(cpState.loading?'<span class="btn-spinner" aria-hidden="true"></span><span>Consultando…</span>':"🔍 Consultar grátis")+'</button>'+
+    count+
+    (cpState.loading?consultaLoadingHTML("cp-load",CP_LOADING_MSGS[0]):"")+
+    '</form></div>';
   if(cpState.error)html+='<div class="cp-error" role="alert">'+esc(cpState.error)+'</div>';
   if(cpState.result)html+='<h2 class="cp-sec-title" style="font-size:22px;font-weight:900;color:var(--brand-ink);margin:4px 0 14px">Resultado da consulta</h2>'+cpResultHTML(cpState.result);
   else if(cpState.notFoundPlate)html+=cpNotFoundHTML(cpState.notFoundPlate);
   root.innerHTML=html;
+  if(cpState.loading)startConsultaLoading("cp-load",CP_LOADING_MSGS,cpState.loadingSince||Date.now());
+  else stopConsultaLoading("cp-load");
   var form=document.getElementById("cp-form");
   if(form)form.addEventListener("submit",function(e){e.preventDefault();cpConsultar()});
   var input=document.getElementById("cp-plate");
@@ -10513,8 +10604,8 @@ function cpLocalConsultar(plate){
   if(cpState.localUsed>=cpState.limite)return Promise.reject(Object.assign(new Error("Você já usou suas 30 consultas de hoje. Amanhã a cota renova — ou consulte agora na Capivara."),{code:"LIMITE_DIA"}));
   cpState.localUsed++;
   var restantes=cpState.limite-cpState.localUsed;
-  if(plate==="ABC1D23")return Promise.resolve({ok:true,found:true,veiculo:cpSampleVeiculo(),restantes:restantes,limite:cpState.limite});
-  return Promise.resolve({ok:true,found:false,restantes:restantes,limite:cpState.limite});
+  if(plate==="ABC1D23")return consultaDelay(1800,{ok:true,found:true,veiculo:cpSampleVeiculo(),restantes:restantes,limite:cpState.limite});
+  return consultaDelay(1800,{ok:true,found:false,restantes:restantes,limite:cpState.limite});
 }
 function cpConsultar(){
   var input=document.getElementById("cp-plate");
@@ -10524,7 +10615,8 @@ function cpConsultar(){
     cpState.error="Confira a placa: ela tem 7 caracteres, como ABC1D23 ou ABC1234.";
     renderConsultaPlaca();return;
   }
-  cpState.loading=true;cpState.result=null;cpState.notFoundPlate="";renderConsultaPlaca();
+  cpState.plate=plate;
+  cpState.loading=true;cpState.loadingSince=Date.now();cpState.result=null;cpState.notFoundPlate="";renderConsultaPlaca();
   var call=(cpState.local||!BACKEND_READY||demoExtraActive())?cpLocalConsultar(plate):invokeFn("consulta-placa",{action:"consultar",placa:plate});
   call.then(function(data){
     cpState.loading=false;
@@ -10538,7 +10630,7 @@ function cpConsultar(){
     cpState.loading=false;
     if(err&&err.code==="PLAN_REQUIRED"){cpState.blocked=true;renderConsultaPlaca();return}
     if(err&&err.data&&typeof err.data.restantes==="number")cpState.restantes=err.data.restantes;
-    cpState.error=err&&err.message?err.message:"Não consegui consultar agora. Tente de novo.";
+    cpState.error=consultaErroMsg(err);
     renderConsultaPlaca();
   });
 }
@@ -10591,7 +10683,17 @@ document.addEventListener("click",function(e){
    vem do back (status/consultar); a tela só mostra o contador
    real. Nunca escrever que a pessoa está "limpa": resultado
    vazio é só "não achamos nesta consulta". */
-var cprState={restantes:null,limite:null,loading:false,error:"",result:null,blocked:false,local:false,localUsed:0,cpf:""};
+var cprState={restantes:null,limite:null,loading:false,loadingSince:0,error:"",result:null,blocked:false,local:false,localUsed:0,cpf:"",jobSeq:0,pollTimer:null};
+/* cobertura honesta da consulta (back v3): só estes tribunais —
+   TJBA travava e TJPR falhava, foram removidos */
+var CPR_TRIBUNAIS=["TJSP","TJMG","TJRJ","TJGO"];
+var CPR_LOADING_MSGS=["Consultando os tribunais…","Buscando processos cíveis…","Buscando processos criminais…","Organizando o resultado…"];
+function cprListaTribunais(lista){
+  var arr=(Array.isArray(lista)&&lista.length?lista:CPR_TRIBUNAIS)
+    .map(function(t){return String(t||"").trim()}).filter(Boolean);
+  if(arr.length<=1)return arr.join("");
+  return arr.slice(0,-1).join(", ")+" e "+arr[arr.length-1];
+}
 function cprLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function cprDigits(v){return String(v||"").replace(/\D/g,"").slice(0,11)}
 function cprMaskCpf(v){
@@ -10612,31 +10714,48 @@ function cprDataBR(v){
 var CPR_GRATIS_HTML='<div class="cp-gratis"><span class="cp-gratis-selo">🎁 GRÁTIS NO SEU PLANO</span>'+
   '<h2>✅ O que você vê</h2>'+
   '<div class="cp-chips">'+
-  ["Criminal","Cível","Trabalhista","Família","Execução","Cobrança"].map(function(c){return '<span class="cp-chip">'+c+'</span>'}).join("")+
+  ["Criminal","Cível","Família","Execução","Cobrança"].map(function(c){return '<span class="cp-chip">'+c+'</span>'}).join("")+
   '</div>'+
   '<div class="cp-gratis-inner">'+
   '<p class="cpr-nao-big">🚫 Não mostra busca e apreensão de veículo.</p>'+
   '<p class="cpr-nao-sub">Para isso, use a vigilância ou a consulta única.</p>'+
+  '<p class="cpr-tribunais">⚖️ Tribunais consultados: <b>TJSP, TJMG, TJRJ e TJGO</b>.</p>'+
   '</div></div>';
 var CPR_HEAD_HTML='<div class="cp-head"><h1>⚖️ Consulta de processos Cível ou Criminal</h1><p>Digite o CPF e veja os processos comuns da pessoa.</p></div>';
 function cprSampleResult(){
-  return {ok:true,cpf_mascarado:"final 789-00",parcial:false,tribunais_consultados:[],
+  return {ok:true,status:"concluido",cpf_mascarado:"final 789-00",parcial:false,
+    tribunais_consultados:["TJSP","TJMG","TJRJ","TJGO"],
     consultado_em:new Date().toISOString(),
     processos:[
       {numero:"1001234-56.2025.8.26.0068",tribunal:"TJSP",vara:"2ª Vara Cível de Barueri",
-       classe:"Procedimento Comum Cível",tipo:"Cobrança",
-       partes:[{nome:"Banco Exemplo S.A.",polo:"autor"},{nome:"Maria Exemplo da Silva",polo:"réu"}],
+       classe:"Procedimento Comum Cível",tipo:"Cível",titulo:"Processo cível",
+       detalhe:"Procedimento Comum Cível",assunto:"Cobrança",area:"Cível",
+       comecou_em:"2025-03-14",valor_causa:18450.90,fase:"Conhecimento",
+       partes:[{nome:"Banco Exemplo S.A.",polo:"Quem processa"},{nome:"Maria Exemplo da Silva",polo:"Quem é processado"}],
        ultima_movimentacao:{data:"2026-12-10",texto:"Juntada de petição de manifestação"},
+       movimentacoes:[
+         {data:"2026-12-10",texto:"Juntada de petição de manifestação"},
+         {data:"2026-11-02",texto:"Audiência de conciliação realizada — sem acordo"},
+         {data:"2025-03-14",texto:"Distribuído por sorteio"}],
        situacao:"Em andamento"},
       {numero:"1509876-54.2024.8.26.0405",tribunal:"TJSP",vara:"1ª Vara Criminal de Osasco",
-       classe:"Ação Penal - Procedimento Ordinário",tipo:"Criminal",
-       partes:[{nome:"Ministério Público",polo:"autor"},{nome:"João Exemplo Santos",polo:"réu"}],
+       classe:"Ação Penal - Procedimento Ordinário",tipo:"Criminal",titulo:"Processo criminal",
+       detalhe:"Procedimento Comum · Ação Penal - Procedimento Ordinário",assunto:"Ameaça",area:"Criminal",
+       comecou_em:"2024-08-22",valor_causa:null,fase:"Instrução",
+       partes:[{nome:"Ministério Público",polo:"Quem processa"},{nome:"João Exemplo Santos",polo:"Quem é processado"}],
        ultima_movimentacao:{data:"2026-11-28",texto:"Designada audiência de instrução e julgamento"},
+       movimentacoes:[
+         {data:"2026-11-28",texto:"Designada audiência de instrução e julgamento"},
+         {data:"2026-10-15",texto:"Recebida a denúncia"}],
        situacao:"Em andamento"},
-      {numero:"1000456-78.2023.5.02.0003",tribunal:"TRT da 2ª Região",vara:"3ª Vara do Trabalho de São Paulo",
-       classe:"Reclamação Trabalhista",tipo:"Trabalhista",
-       partes:[{nome:"Carlos Exemplo Oliveira",polo:"reclamante"},{nome:"Empresa Exemplo Ltda.",polo:"reclamada"}],
+      {numero:"1000456-78.2023.8.19.0001",tribunal:"TJRJ",vara:"1ª Vara de Família do Rio de Janeiro",
+       classe:"Procedimento Comum Cível",tipo:"Família",titulo:"Processo de família",
+       detalhe:"Procedimento Comum Cível",assunto:"Guarda",area:"Família",
+       comecou_em:"2023-05-09",valor_causa:null,fase:"Encerrado",
+       partes:[{nome:"Carlos Exemplo Oliveira",polo:"Quem processa"},{nome:"Ana Exemplo Oliveira",polo:"Quem é processado"}],
        ultima_movimentacao:{data:"2026-09-15",texto:"Arquivados os autos definitivamente"},
+       movimentacoes:[
+         {data:"2026-09-15",texto:"Arquivados os autos definitivamente"}],
        situacao:"Encerrado"}
     ]};
 }
@@ -10649,33 +10768,105 @@ function cprSituacaoHTML(s){
     return '<span class="cpr-sit cpr-sit-andamento">Em andamento</span>';
   return '<span class="cpr-sit cpr-sit-andamento">'+esc(s)+'</span>';
 }
-function cprPartesTexto(partes){
-  if(!Array.isArray(partes))return "";
-  var lista=partes.filter(function(p){return p&&String(p.nome||"").trim()});
-  if(!lista.length)return "";
+/* cartão enriquecido (back v3): título simples em destaque, etiqueta
+   de assunto/área, detalhe técnico menor, linhas de tribunal/vara,
+   número, começo, valor da causa, fase e situação, partes com papel
+   e até 5 últimas movimentações. Campo ausente não aparece e código
+   cru nunca vira título. */
+function cprLimpaClasse(s){
+  return String(s||"").trim()
+    .replace(/^\d+\s*[-–]\s*/,"")
+    .replace(/\s*->\s*/g," · ")
+    .replace(/\s+/g," ");
+}
+function cprTitulo(p){
+  var titulo=String(p.titulo||"").trim();
+  if(titulo&&!/^\d+\s*[-–]/.test(titulo))return titulo;
+  var tipo=String(p.tipo||"").trim();
+  if(tipo)return /^processo/i.test(tipo)?tipo:("Processo "+tipo.charAt(0).toLowerCase()+tipo.slice(1));
+  var classe=cprLimpaClasse(p.classe);
+  if(classe)return classe.split(" · ").pop();
+  return "Processo";
+}
+function cprDetalhe(p,titulo){
+  var detalhe=cprLimpaClasse(p.detalhe);
+  if(detalhe&&detalhe!==titulo)return detalhe;
+  var classe=cprLimpaClasse(p.classe);
+  if(classe&&classe!==titulo&&classe.split(" · ").pop()!==titulo)return classe;
+  return "";
+}
+function cprPoloLabel(polo){
+  var p=String(polo||"").trim(),low=p.toLowerCase();
+  if(/^(autor|requerente|exequente|reclamante|impetrante)$/.test(low))return "Quem processa";
+  if(/^(réu|reu|requerido|executado|reclamado|reclamada|impetrado)$/.test(low))return "Quem é processado";
+  return p;
+}
+function cprPartesOrdenadas(partes){
+  if(!Array.isArray(partes))return [];
   function rank(p){
-    var polo=String(p.polo||"").toLowerCase();
-    if(/autor|requerente|exequente|reclamante|impetrante/.test(polo))return 0;
-    if(/réu|reu|requerido|executado|reclamado|impetrado/.test(polo))return 2;
+    var polo=cprPoloLabel(p.polo);
+    if(polo==="Quem processa")return 0;
+    if(polo==="Quem é processado")return 2;
     return 1;
   }
-  lista=lista.slice().sort(function(a,b){return rank(a)-rank(b)});
-  return lista.map(function(p){return String(p.nome).trim()}).join(" × ");
+  return partes.filter(function(p){return p&&String(p.nome||"").trim()})
+    .slice().sort(function(a,b){return rank(a)-rank(b)});
+}
+function cprMovimentacoes(p){
+  var lista=Array.isArray(p.movimentacoes)?p.movimentacoes:[];
+  lista=lista.filter(function(m){return m&&(String(m.texto||"").trim()||m.data)}).slice(0,5);
+  if(lista.length)return lista;
+  var mov=p.ultima_movimentacao;
+  if(mov&&(String(mov.texto||"").trim()||mov.data))return [mov];
+  return [];
+}
+function cprProcRows(p){
+  var rows=[];
+  var tribunal=[String(p.tribunal||"").trim(),String(p.vara||"").trim()].filter(Boolean).join(" · ");
+  if(tribunal)rows.push(["Tribunal",tribunal]);
+  if(p.numero)rows.push(["Número",String(p.numero).trim()]);
+  var comecou=cprDataBR(p.comecou_em);
+  if(comecou)rows.push(["Começou em",comecou]);
+  var valor=(p.valor_causa===null||p.valor_causa===undefined||p.valor_causa==="")?null:Number(p.valor_causa);
+  if(valor!==null&&isFinite(valor)&&valor>0)rows.push(["Valor da causa",fmtMoney(valor)]);
+  if(String(p.fase||"").trim())rows.push(["Fase",String(p.fase).trim()]);
+  var situacao=String(p.situacao||"").trim();
+  /* o selo do topo já diz "Em andamento"/"Encerrado"; a linha só
+     entra quando a situação traz algo a mais que o selo */
+  if(situacao&&!/^(em andamento|andamento|ativo|tramitando|encerrado|arquivado|baixado)$/i.test(situacao))
+    rows.push(["Situação",situacao]);
+  return rows;
 }
 function cprProcHTML(p){
   p=p||{};
-  var titulo=String(p.classe||"").trim()||String(p.tipo||"").trim()||"Processo";
-  var meta=[String(p.tribunal||"").trim(),String(p.vara||"").trim()].filter(Boolean).join(" · ");
-  var partes=cprPartesTexto(p.partes);
-  var mov=p.ultima_movimentacao||null;
-  var movData=mov?cprDataBR(mov.data):"";
-  var movTexto=mov?String(mov.texto||"").trim():"";
+  var titulo=cprTitulo(p);
+  var detalhe=cprDetalhe(p,titulo);
+  var assunto=String(p.assunto||"").trim();
+  var area=String(p.area||"").trim();
+  var tags="";
+  if(assunto)tags+='<span class="cpr-tag-assunto">'+esc(assunto)+'</span>';
+  if(area&&area.toLowerCase()!==assunto.toLowerCase())tags+='<span class="cpr-tag-area">'+esc(area)+'</span>';
+  var rows=cprProcRows(p);
+  var partes=cprPartesOrdenadas(p.partes);
+  var movs=cprMovimentacoes(p);
   return '<div class="cpr-proc">'+
     '<div class="cpr-proc-top"><h3>'+esc(titulo)+'</h3>'+cprSituacaoHTML(p.situacao)+'</div>'+
-    (meta?'<p class="cpr-proc-meta">'+esc(meta)+'</p>':"")+
-    (p.numero?'<p class="cpr-proc-num">'+esc(p.numero)+'</p>':"")+
-    (partes?'<p class="cpr-proc-partes">'+esc(partes)+'</p>':"")+
-    ((movData||movTexto)?'<p class="cpr-proc-mov"><b>Última movimentação:</b> '+esc([movData,movTexto].filter(Boolean).join(" — "))+'</p>':"")+
+    (tags?'<div class="cpr-proc-tags">'+tags+'</div>':"")+
+    (detalhe?'<p class="cpr-proc-detalhe">'+esc(detalhe)+'</p>':"")+
+    (rows.length?'<div class="cpr-proc-rows">'+rows.map(function(r){
+      return '<div class="cpr-proc-row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';
+    }).join("")+'</div>':"")+
+    (partes.length?'<div class="cpr-partes"><h4>Quem está no processo</h4>'+partes.map(function(parte){
+      var polo=cprPoloLabel(parte.polo);
+      return '<div class="cpr-parte"><b>'+esc(String(parte.nome).trim())+'</b>'+
+        (polo?'<span>'+esc(polo)+'</span>':"")+'</div>';
+    }).join("")+'</div>':"")+
+    (movs.length?'<div class="cpr-movs"><h4>'+(movs.length===1?"Última movimentação":"Últimas movimentações")+'</h4><ul>'+
+      movs.map(function(m){
+        var data=cprDataBR(m.data),texto=String(m.texto||"").trim();
+        return '<li>'+(data?'<span class="cpr-mov-data">'+esc(data)+'</span>':"")+
+          '<span class="cpr-mov-texto">'+esc(texto)+'</span></li>';
+      }).join("")+'</ul></div>':"")+
     '</div>';
 }
 function cprBridgeHTML(){
@@ -10692,8 +10883,10 @@ function cprResultHTML(data){
     data.consultado_em?("Consultado em "+cprDataBR(data.consultado_em)):""].filter(function(s){return s&&s!=="CPF "}).join(" · ");
   var html='<h1 class="cpr-result-title">'+(n?"Processos encontrados":"Nenhum processo comum encontrado")+'</h1>'+
     (meta?'<p class="cpr-result-meta">'+esc(meta)+'</p>':"")+
+    '<p class="cpr-result-tribunais">⚖️ Tribunais consultados: '+esc(cprListaTribunais(data.tribunais_consultados))+'.</p>'+
     (n?'<span class="cpr-selo-ok">'+n+(n===1?" processo comum encontrado":" processos comuns encontrados")+'</span>':"")+
-    (data.parcial?'<div class="cpr-parcial" role="alert">⚠️ Alguns tribunais não responderam agora — o resultado pode estar incompleto.</div>':"");
+    (data.parcial?'<div class="cpr-parcial" role="alert">⚠️ Alguns tribunais não responderam agora — o resultado pode estar incompleto.</div>':"")+
+    '<button class="btn btn-accent btn-block cpr-pdf-btn" data-cpr-action="pdf" type="button">⬇️ Baixar PDF do relatório</button>';
   if(n){
     html+=processos.map(cprProcHTML).join("");
   }else{
@@ -10726,12 +10919,16 @@ function renderConsultaProcessos(){
     CPR_GRATIS_HTML+
     '<div class="cp-card"><form id="cpr-form" novalidate>'+
     '<label class="f" for="cpr-cpf">CPF DA PESSOA</label>'+
-    '<input class="cpr-cpf-input" id="cpr-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" autocomplete="off" spellcheck="false" value="'+esc(cprState.cpf)+'">'+
-    '<button class="btn btn-accent btn-block cp-btn" type="submit" '+(cprState.loading?'disabled style="font-size:16.5px"':"")+'>'+(cprState.loading?"Consultando… pode levar até 1 minuto":"⚖️ Consultar grátis")+'</button>'+
-    count+'</form></div>';
+    '<input class="cpr-cpf-input" id="cpr-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" autocomplete="off" spellcheck="false" '+(cprState.loading?"disabled ":"")+'value="'+esc(cprState.cpf)+'">'+
+    '<button class="btn btn-accent btn-block cp-btn'+(cprState.loading?" is-waiting":"")+'" type="submit" '+(cprState.loading?'disabled aria-busy="true"':"")+'>'+(cprState.loading?'<span class="btn-spinner" aria-hidden="true"></span><span>Consultando…</span>':"⚖️ Consultar grátis")+'</button>'+
+    count+
+    (cprState.loading?consultaLoadingHTML("cpr-load",CPR_LOADING_MSGS[0]):"")+
+    '</form></div>';
   if(cprState.error)html+='<div class="cp-error" role="alert">'+esc(cprState.error)+'</div>';
   html+='<p class="cpr-foot">Use para fins legítimos — por exemplo, conhecer quem vai comprar, vender ou trabalhar com você.</p>';
   root.innerHTML=html;
+  if(cprState.loading)startConsultaLoading("cpr-load",CPR_LOADING_MSGS,cprState.loadingSince||Date.now());
+  else stopConsultaLoading("cpr-load");
   var form=document.getElementById("cpr-form");
   if(form)form.addEventListener("submit",function(e){e.preventDefault();cprConsultar()});
   var input=document.getElementById("cpr-cpf");
@@ -10748,9 +10945,65 @@ function cprLocalConsultar(){
   var data=cprSampleResult();
   data.restantes=limite-cprState.localUsed;
   data.limite=limite;
-  return Promise.resolve(data);
+  return consultaDelay(2600,data);
+}
+/* consulta assíncrona (back v3): "consultar" responde rápido —
+   "concluido" (cache) ou "processando" com job_id; processando, o
+   front pergunta "consultar_status" a cada ~3s até concluir ou dar
+   erro, com teto de espera de ~4,5 minutos. A animação de espera
+   roda o tempo todo; erro nunca sai cru nem em inglês. */
+function cprPararEspera(){
+  cprState.loading=false;
+  stopConsultaLoading("cpr-load");
+  if(cprState.pollTimer){clearTimeout(cprState.pollTimer);cprState.pollTimer=null}
+}
+function cprFinishOk(data){
+  cprPararEspera();
+  if(data&&typeof data.restantes==="number")cprState.restantes=data.restantes;
+  if(data&&data.limite)cprState.limite=data.limite;
+  cprState.result=data||{processos:[]};
+  renderConsultaProcessos();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function cprFinishErr(err){
+  cprPararEspera();
+  if(err&&err.code==="PLAN_REQUIRED"){cprState.blocked=true;renderConsultaProcessos();return}
+  if(err&&err.data&&typeof err.data.restantes==="number")cprState.restantes=err.data.restantes;
+  if(err&&err.data&&err.data.limite)cprState.limite=err.data.limite;
+  cprState.error=consultaErroMsg(err);
+  renderConsultaProcessos();
+}
+function cprPollJob(jobId,seq){
+  var deadline=cprState.loadingSince+270000; /* ~4,5 minutos */
+  function schedule(){
+    if(seq!==cprState.jobSeq||!cprState.loading)return;
+    if(Date.now()>=deadline){cprFinishErr(new Error(CONSULTA_ERRO_MSG));return}
+    cprState.pollTimer=setTimeout(tick,3000);
+  }
+  function tick(){
+    if(seq!==cprState.jobSeq||!cprState.loading)return;
+    if(Date.now()>=deadline){cprFinishErr(new Error(CONSULTA_ERRO_MSG));return}
+    invokeFn("consulta-processos",{action:"consultar_status",job_id:jobId}).then(function(data){
+      if(seq!==cprState.jobSeq||!cprState.loading)return;
+      if(data&&data.status==="processando"){
+        if(typeof data.restantes==="number")cprState.restantes=data.restantes;
+        if(data.limite)cprState.limite=data.limite;
+        schedule();return;
+      }
+      if(data&&(data.status==="concluido"||Array.isArray(data.processos))){cprFinishOk(data);return}
+      schedule();
+    }).catch(function(err){
+      if(seq!==cprState.jobSeq||!cprState.loading)return;
+      /* erro de negócio do back encerra; falha de rede no meio da
+         espera só tenta de novo até o teto */
+      if(err&&err.code){cprFinishErr(err);return}
+      schedule();
+    });
+  }
+  schedule();
 }
 function cprConsultar(){
+  if(cprState.loading)return;
   var input=document.getElementById("cpr-cpf");
   var cpf=cprDigits(input?input.value:cprState.cpf);
   cprState.error="";
@@ -10759,23 +11012,104 @@ function cprConsultar(){
     renderConsultaProcessos();return;
   }
   cprState.cpf=cprMaskCpf(cpf);
-  cprState.loading=true;cprState.result=null;renderConsultaProcessos();
+  cprState.loading=true;cprState.loadingSince=Date.now();cprState.result=null;
+  var seq=++cprState.jobSeq;
+  renderConsultaProcessos();
   var call=(cprState.local||!BACKEND_READY||demoExtraActive())?cprLocalConsultar():invokeFn("consulta-processos",{action:"consultar",cpf:cpf});
   call.then(function(data){
-    cprState.loading=false;
-    if(data&&typeof data.restantes==="number")cprState.restantes=data.restantes;
-    if(data&&data.limite)cprState.limite=data.limite;
-    cprState.result=data||{processos:[]};
-    renderConsultaProcessos();
-    window.scrollTo({top:0,behavior:"smooth"});
+    if(seq!==cprState.jobSeq)return;
+    if(data&&data.status==="processando"&&data.job_id){
+      if(typeof data.restantes==="number")cprState.restantes=data.restantes;
+      if(data.limite)cprState.limite=data.limite;
+      cprPollJob(data.job_id,seq);
+      return;
+    }
+    if(data&&(data.status==="concluido"||Array.isArray(data.processos))){cprFinishOk(data);return}
+    cprFinishErr(new Error(CONSULTA_ERRO_MSG));
   }).catch(function(err){
-    cprState.loading=false;
-    if(err&&err.code==="PLAN_REQUIRED"){cprState.blocked=true;renderConsultaProcessos();return}
-    if(err&&err.data&&typeof err.data.restantes==="number")cprState.restantes=err.data.restantes;
-    if(err&&err.data&&err.data.limite)cprState.limite=err.data.limite;
-    cprState.error=err&&err.message?err.message:"Não consegui consultar agora. Tente de novo.";
-    renderConsultaProcessos();
+    if(seq!==cprState.jobSeq)return;
+    cprFinishErr(err);
   });
+}
+/* PDF do resultado (download direto, igual aos outros PDFs do
+   sistema): gerado no front a partir do resultado já entregue, sem
+   nova consulta. Identidade azul-marinho/amarelo com o escudo,
+   CPF mascarado, data, tribunais consultados, aviso de que NÃO
+   inclui busca e apreensão e cada processo com todos os campos. */
+function cprPrintProcHTML(p){
+  p=p||{};
+  var titulo=cprTitulo(p);
+  var detalhe=cprDetalhe(p,titulo);
+  var assunto=String(p.assunto||"").trim();
+  var area=String(p.area||"").trim();
+  var tags="";
+  if(assunto)tags+='<span class="cpr-p-tag">'+esc(assunto)+'</span>';
+  if(area&&area.toLowerCase()!==assunto.toLowerCase())tags+='<span class="cpr-p-tag area">'+esc(area)+'</span>';
+  var rows=cprProcRows(p);
+  if(String(p.situacao||"").trim()&&!rows.some(function(r){return r[0]==="Situação"}))
+    rows.push(["Situação",String(p.situacao).trim()]);
+  var partes=cprPartesOrdenadas(p.partes);
+  var movs=cprMovimentacoes(p);
+  var situacao=String(p.situacao||"").trim();
+  var seal=/encerr|arquiv|baixad|extint|transitad/i.test(situacao)?"ok":"warn";
+  return '<div class="cap-p-section '+seal+'"><div class="cap-p-section-top">'+
+    '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">⚖️</span><h2>'+esc(titulo)+'</h2></span>'+
+    (situacao?'<span class="cap-p-seal '+seal+'">'+esc(situacao)+'</span>':"")+'</div>'+
+    (tags?'<div class="cpr-p-tags">'+tags+'</div>':"")+
+    (detalhe?'<p class="cap-p-main">'+esc(detalhe)+'</p>':"")+
+    (rows.length?'<table class="cap-p-table">'+rows.map(function(r){
+      return '<tr><td class="cap-p-k">'+esc(r[0])+'</td><td class="cap-p-v">'+esc(r[1])+'</td></tr>';
+    }).join("")+'</table>':"")+
+    (partes.length?'<p class="cpr-p-sub">Quem está no processo</p><table class="cap-p-table">'+
+      partes.map(function(parte){
+        return '<tr><td class="cap-p-k">'+esc(cprPoloLabel(parte.polo)||"Parte")+'</td><td class="cap-p-v">'+esc(String(parte.nome).trim())+'</td></tr>';
+      }).join("")+'</table>':"")+
+    (movs.length?'<p class="cpr-p-sub">'+(movs.length===1?"Última movimentação":"Últimas movimentações")+'</p><table class="cap-p-table">'+
+      movs.map(function(m){
+        return '<tr><td class="cap-p-k">'+esc(cprDataBR(m.data)||"—")+'</td><td class="cap-p-v">'+esc(String(m.texto||"").trim())+'</td></tr>';
+      }).join("")+'</table>':"")+
+    '</div>';
+}
+function cprPrintHTML(data){
+  data=data||{};
+  var processos=Array.isArray(data.processos)?data.processos:[];
+  var n=processos.length;
+  var consultado=data.consultado_em?fmtDateTimeBR(data.consultado_em):"";
+  var infoRows=[
+    ["CPF consultado","CPF "+String(data.cpf_mascarado||"").trim()],
+    ["Data da consulta",consultado||cprDataBR(data.consultado_em)],
+    ["Tribunais consultados",cprListaTribunais(data.tribunais_consultados)]
+  ].filter(function(r){return String(r[1]||"").trim()&&r[1]!=="CPF "});
+  if(data.parcial)infoRows.push(["Aviso","Alguns tribunais não responderam agora — o resultado pode estar incompleto."]);
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">⚖️ Consulta de processos</span><br><span class="cap-p-level">Cível ou Criminal</span>'+
+    (consultado?'<span class="cap-p-date">Consultado em '+esc(consultado)+'</span>':"")+'</span></div>'+
+    '<div class="cap-p-overall '+(n?"":"ok")+'"><span class="cap-p-overall-icon" aria-hidden="true">'+(n?"⚖️":"✓")+'</span><span>'+
+    '<span class="cap-p-overall-label">Consulta de processos Cível ou Criminal</span>'+
+    '<div class="cap-p-overall-text">'+(n?(n+(n===1?" processo comum encontrado":" processos comuns encontrados")):"Nenhum processo comum encontrado nos tribunais consultados")+'</div>'+
+    '</span></div>'+
+    '<div class="cap-p-section"><div class="cap-p-section-top">'+
+    '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">🔎</span><h2>Dados da consulta</h2></span></div>'+
+    '<table class="cap-p-table">'+infoRows.map(function(r){
+      return '<tr><td class="cap-p-k">'+esc(r[0])+'</td><td class="cap-p-v">'+esc(r[1])+'</td></tr>';
+    }).join("")+'</table></div>'+
+    '<div class="cpr-p-aviso">🚫 <b>Esta consulta NÃO inclui busca e apreensão de veículo.</b> Ela mostra só processos comuns (cível, criminal, família, execução e cobrança) nos tribunais consultados. Para saber de busca e apreensão, use a vigilância ou a consulta única em <b>alertatotal.app</b>.</div>'+
+    (n?processos.map(cprPrintProcHTML).join("")
+      :'<div class="cap-p-section ok"><div class="cap-p-section-top">'+
+       '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">✓</span><h2>Nenhum processo comum encontrado</h2></span></div>'+
+       '<p class="cap-p-main">Não achamos processos comuns para esse CPF nos tribunais consultados ('+esc(cprListaTribunais(data.tribunais_consultados))+').</p>'+
+       '<p class="proc-p-intro">Isso não quer dizer que a pessoa não tenha processos em outros tribunais — e esta consulta não inclui busca e apreensão de veículo.</p></div>')+
+    '<div class="cap-p-foot">'+
+    '<p class="cap-p-honesty">Movimentação ainda não publicada pelo tribunal não aparece neste documento, e processo em segredo de justiça sai da consulta pública. O documento reflete os dados da consulta na data em que foi gerado.</p>'+
+    '<p class="cap-p-company">Relatório gerado pelo Alerta Total · alertatotal.app · <a href="https://www.instagram.com/grupovaloriza_?cnvx=MWxoNnBnenVieWRiNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Grupo Valoriza">Grupo Valoriza</a> · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+' · Versão '+esc(APP_VERSION)+'</p></div>';
+}
+function cprDownloadPdf(btn){
+  var data=cprState.result;
+  if(!data){toast("Faça a consulta primeiro para baixar o PDF.");return}
+  var fim=String(data.cpf_mascarado||"").replace(/\D/g,"").slice(-5);
+  generatePdfDownload("consulta-processos"+(fim?"-"+fim:"")+".pdf",cprPrintHTML(data),btn);
 }
 function onConsultaProcessosTab(){
   if(cprLocked()){cprState.blocked=true;renderConsultaProcessos();return}
@@ -10798,7 +11132,12 @@ function onConsultaProcessosTab(){
 document.addEventListener("click",function(e){
   var btn=e.target.closest?e.target.closest("[data-cpr-action]"):null;
   if(!btn)return;
+  if(btn.getAttribute("data-cpr-action")==="pdf"){
+    if(!cprState.blocked)cprDownloadPdf(btn);
+    return;
+  }
   if(btn.getAttribute("data-cpr-action")==="nova"){
+    cprState.jobSeq++;cprPararEspera();
     cprState.result=null;cprState.error="";cprState.cpf="";
     renderConsultaProcessos();
     window.scrollTo({top:0,behavior:"smooth"});
