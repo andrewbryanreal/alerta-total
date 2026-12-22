@@ -6708,7 +6708,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0330";
+const APP_VERSION = "2026-12-22-0333";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -16783,7 +16783,7 @@ function goOtpFromLogin(email){
 document.getElementById("form-login").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("login-email").value.trim();
-  if(email.toLowerCase()==="andrew")email="andrew2001bryan@gmail.com";
+  if(email.toLowerCase()==="andrew")email="andrew@alertatotal.app";
   var pass=document.getElementById("login-pass").value;
   var hint=document.getElementById("login-hint");
   function fail(msg){hint.classList.add("error");hint.textContent=msg}
