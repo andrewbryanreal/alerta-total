@@ -2961,6 +2961,49 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .grade-card.destaque .grade-lock-badge{border-color:#0a2650}
 @media(max-width:380px){.grade-card{padding:15px 13px 13px}.grade-ic{width:46px;height:46px;border-radius:15px;font-size:25px}.grade-principal{padding:4px 7px;font-size:10px}.grade-nome{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.grade-card{transition:none}.grade-card:active{transform:none}}
+/* Menu editável (Andrew, 22/12/2026): os dois últimos lugares do
+   menu (inferior e lateral) são escolhidos pela pessoa em
+   #/aplicacoes/editar-menu; Painel, Carteira, Alertas e Aplicações
+   ficam fixos. Ícone em emoji dos aplicativos no menu + tela
+   "Seu menu" com prévia, os dois lugares e a lista dos 7. */
+.menu-app-ic{font-size:20px;line-height:1}
+.side-nav .menu-app-ic{width:20px;text-align:center;flex:none;font-size:18px}
+.bottom-nav button{min-width:0}
+@media(max-width:860px){.bottom-nav .menu-app-ic{font-size:19px}}
+.menu-edit-open{margin-top:16px;padding:16px;font-size:16.5px}
+.menu-edit-wrap{max-width:620px}
+.menu-preview{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 10px 10px;margin-bottom:16px}
+.menu-preview-lbl{margin:0 4px 10px;font-size:15px;font-weight:900;color:var(--brand-ink)}
+.menu-preview-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.menu-preview-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;font-size:10px;font-weight:900;color:var(--muted);line-height:1.15;text-align:center;min-width:0;letter-spacing:-.01em}
+.menu-preview-item .mpi-ic{font-size:19px;line-height:1;height:22px;display:grid;place-items:center}
+.menu-preview-item svg{width:20px;height:20px}
+button.menu-preview-item{background:none;border:2px solid transparent;font:inherit;font-size:10px;font-weight:900;cursor:pointer;min-height:56px}
+button.menu-preview-item.is-slot{color:var(--brand-ink);background:var(--blue-bg)}
+button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn-bg)}
+.menu-slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-slot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:122px;min-width:0}
+.menu-slot.is-sel{border-color:var(--accent);background:var(--warn-bg);box-shadow:0 10px 22px -14px rgba(245,179,1,.9)}
+.menu-slot-lbl{font-size:13px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.menu-slot.is-sel .menu-slot-lbl{color:var(--warn-ink)}
+.menu-slot-ic{font-size:32px;line-height:1}
+.menu-slot-nome{font-size:17px;font-weight:900;line-height:1.25;color:var(--brand-ink)}
+.menu-slot-state{font-size:13px;font-weight:800;color:var(--muted);line-height:1.35}
+.menu-slot.is-sel .menu-slot-state{color:var(--warn-ink)}
+.menu-edit-step{margin:16px 2px 12px;font-size:16px;font-weight:800;color:var(--brand-ink);line-height:1.45}
+.menu-app-list{display:grid;gap:10px;margin-bottom:20px}
+.menu-app-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;color:var(--ink);font:inherit;cursor:pointer;min-height:72px}
+.menu-app-row:hover{border-color:var(--brand2)}
+.menu-app-row.is-in{border-color:var(--ok)}
+.menu-app-row:focus-visible,.menu-slot:focus-visible,button.menu-preview-item:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu-app-row .ma-ic{flex:none;width:48px;height:48px;border-radius:15px;background:var(--blue-bg);display:grid;place-items:center;font-size:25px;line-height:1}
+.menu-app-row .ma-nome{flex:1;min-width:0;font-size:17px;font-weight:900;line-height:1.3}
+.menu-app-row .ma-badge{flex:none;background:var(--ok-bg);color:var(--ok-ink);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:900;white-space:nowrap}
+.menu-app-row .ma-go{flex:none;font-size:20px;font-weight:900;color:var(--brand2)}
+.menu-edit-save{padding:17px;font-size:17px}
+.menu-edit-save[disabled]{opacity:.55;cursor:wait}
+.menu-edit-reset{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;padding:12px;min-height:48px}
+@media(max-width:380px){.menu-slot{padding:14px}.menu-slot-nome{font-size:16px}.menu-app-row .ma-nome{font-size:16px}.menu-preview-item,button.menu-preview-item{font-size:9px}}
 /* Financeiro da frota (#/aplicacoes/financeiro — Andrew, 2026-12-21):
    cartões de totais, modo 1 veículo, ficha guiada e conta do lucro,
    fiéis aos stills aprovados. Linguagem ultra-simples, mobile primeiro. */
@@ -4224,8 +4267,10 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <button data-tab="garagem" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Minha carteira</button>
         <button data-tab="alertas" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Alertas e histórico</button>
         <button data-tab="aplicacoes" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg>Nossas aplicações</button>
-        <button data-tab="radar" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
-        <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
+        <!-- dois últimos lugares do menu: a pessoa escolhe o aplicativo
+             de cada um em #/aplicacoes/editar-menu (padrão Radar + Capivara) -->
+        <button data-tab="radar" data-menu-slot="0" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
+        <button data-tab="capivara" data-menu-slot="1" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
       </nav>
       <div class="side-plan">
         <span class="lbl">Plano atual</span>
@@ -5750,6 +5795,22 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           </div>
         </div>
         <div class="apps-grid" id="apps-grid"></div>
+        <button class="btn btn-ghost btn-block menu-edit-open" data-tab="editar-menu" type="button">✏️ Editar menu</button>
+      </section>
+
+      <!-- SEU MENU (#/aplicacoes/editar-menu): a pessoa escolhe os
+           2 aplicativos dos dois últimos lugares do menu -->
+      <section class="app-tab" id="tab-editar-menu">
+        <button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>
+        <div class="menu-edit-wrap">
+          <div class="page-head">
+            <div>
+              <h1>✏️ Seu menu</h1>
+              <p>Escolha os 2 aplicativos que ficam no seu menu, do lado de Painel, Carteira, Alertas e Aplicações.</p>
+            </div>
+          </div>
+          <div id="menu-edit-root"></div>
+        </div>
       </section>
 
       <!-- CALCULADORA DE QUITAÇÃO (grátis para todos): estimativa
@@ -6139,8 +6200,9 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Carteira</button>
     <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="badge" id="alerts-badge" aria-hidden="true" hidden></span>Alertas</button>
     <button data-tab="aplicacoes" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg>Aplicações</button>
-    <button data-tab="radar" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
-    <button data-tab="capivara" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
+    <!-- dois últimos lugares do menu: editáveis em #/aplicacoes/editar-menu -->
+    <button data-tab="radar" data-menu-slot="0" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
+    <button data-tab="capivara" data-menu-slot="1" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
   </nav>
 
   <!-- SUPORTE GUIADO: balãozinho flutuante discreto (só o ícone, sem
@@ -6585,7 +6647,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       return;
     }
     var view="landing",tab=null;
-    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora"}
+    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora";if((route==="aplicacoes"||route==="ferramentas")&&sub==="editar-menu")tab="editar-menu"}
     else if(route==="entrar"||route==="cadastro"){view=hint?"app":"login";tab=hint?"painel":null}
     else if(route==="consulta")view="consulta";
     else if(route==="vigia-em-acao")view="vigia";
@@ -6597,6 +6659,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       try{last=sessionStorage.getItem("alerta_last_route")}catch(e){}
       view="app";tab=(!route&&last&&tabs[last.split("/")[0]])?tabs[last.split("/")[0]]:"painel";
       if(!route&&last&&(last==="aplicacoes/calculadora"||last==="ferramentas/calculadora"))tab="calculadora";
+      if(!route&&last&&last==="aplicacoes/editar-menu")tab="editar-menu";
     }
     ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
       var el=document.getElementById("view-"+v);
@@ -6643,7 +6706,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0316";
+const APP_VERSION = "2026-12-22-0325";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -6908,7 +6971,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -6924,6 +6987,74 @@ var CONFIG_SECTIONS={plano:1,imagem:1,senha:1,whatsapp:1,excluir:1,"excluir-emai
    sem ter segurado cai no menu de Sua conta. */
 var deleteFlowUnlocked=false;
 var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,reembolso:1,whatsapp:1};
+/* Menu editável (Andrew, 22/12/2026): Painel, Carteira, Alertas e
+   Aplicações são fixos; os dois últimos lugares do menu (inferior
+   no celular e lateral no desktop) a pessoa escolhe em
+   #/aplicacoes/editar-menu. A escolha salva vem no dashboard
+   (profile.menu_slots) e é gravada em account/save_menu_slots.
+   Antes do perfil carregar, na demonstração e ao sair da conta,
+   vale o padrão Radar + Capivara. */
+var MENU_APPS=[
+  {id:"contratos",icone:"📝",curto:"Contratos",nome:"Assinatura de contratos"},
+  {id:"financeiro",icone:"💰",curto:"Financeiro",nome:"Financeiro da frota"},
+  {id:"consulta-placa",icone:"🔍",curto:"Placa",nome:"Consulta de placa"},
+  {id:"consulta-processos",icone:"⚖️",curto:"Processos",nome:"Consulta de processos"},
+  {id:"calculadora",icone:"🧮",curto:"Calculadora",nome:"Calculadora de quitação"},
+  {id:"radar",icone:"🎯",curto:"Radar",nome:"Radar de tag"},
+  {id:"capivara",icone:"🦫",curto:"Capivara",nome:"Capivara"}
+];
+var MENU_SLOTS_PADRAO=["radar","capivara"];
+var menuSlots=MENU_SLOTS_PADRAO.slice();
+function menuApp(id){
+  for(var i=0;i<MENU_APPS.length;i++)if(MENU_APPS[i].id===id)return MENU_APPS[i];
+  return null;
+}
+/* só aceita 2 aplicativos diferentes da lista; qualquer outra coisa
+   (sem perfil, resposta antiga, dado estranho) volta ao padrão */
+function validMenuSlots(slots){
+  if(!Array.isArray(slots)||slots.length!==2)return null;
+  if(!menuApp(slots[0])||!menuApp(slots[1])||slots[0]===slots[1])return null;
+  return [slots[0],slots[1]];
+}
+function menuAppIcon(app,side){
+  if(app.id==="radar")
+    return '<svg width="'+(side?20:22)+'" height="'+(side?20:22)+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+  if(app.id==="capivara")return '<span class="capy-ic" aria-hidden="true">🦫</span>';
+  return '<span class="menu-app-ic" aria-hidden="true">'+app.icone+'</span>';
+}
+/* quem acende no menu para cada tela: aplicativo que está num dos
+   dois lugares acende o botão dele; aplicativo fora do menu acende
+   Aplicações. Cadastro/detalhe acendem Carteira, avisos acendem
+   Alertas, como sempre. */
+function menuNavTab(tab){
+  if(tab==="adicionar"||tab==="veiculo")return "garagem";
+  if(tab==="avisos")return "alertas";
+  if(tab==="carro-extra")
+    return (typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes";
+  if(menuApp(tab))return menuSlots.indexOf(tab)>=0?tab:"aplicacoes";
+  if(tab==="editar-menu")return "aplicacoes";
+  return tab;
+}
+function renderMenuSlots(){
+  document.querySelectorAll("[data-menu-slot]").forEach(function(btn){
+    var idx=Number(btn.dataset.menuSlot)||0;
+    var app=menuApp(menuSlots[idx])||menuApp(MENU_SLOTS_PADRAO[idx]);
+    var side=!!btn.closest(".side-nav");
+    btn.dataset.tab=app.id;
+    btn.innerHTML=menuAppIcon(app,side)+esc(side?app.nome:app.curto)+
+      (side&&app.id==="radar"?'<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span>':"");
+  });
+  /* reacende o botão certo da tela em que a pessoa já está */
+  var navTab=menuNavTab(currentTab);
+  document.querySelectorAll("[data-tab]").forEach(function(b){
+    if(b.closest(".side-nav")||b.closest(".bottom-nav"))
+      b.setAttribute("aria-current",b.dataset.tab===navTab?"true":"false");
+  });
+}
+function applyMenuSlots(slots){
+  menuSlots=validMenuSlots(slots)||MENU_SLOTS_PADRAO.slice();
+  renderMenuSlots();
+}
 /* Placa para comparar/buscar: maiúsculas, só letras e números.
    O cartão mostra a placa formatada ("ABC-1D23") e o endereço guarda
    sem hífen ("ABC1D23") — sem normalizar, o detalhe não acha o carro. */
@@ -6960,6 +7091,7 @@ function routeFromHash(){
     if(appSub==="calculadora")return "aplicacoes/calculadora";
     if(appSub==="consulta-placa")return "aplicacoes/consulta-placa";
     if(appSub==="consulta-processos")return "aplicacoes/consulta-processos";
+    if(appSub==="editar-menu")return "aplicacoes/editar-menu";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
       return finPlate?"aplicacoes/financeiro/"+finPlate:"aplicacoes/financeiro";
@@ -8099,10 +8231,9 @@ function showTab(tab,opts){
     return;
   }
   document.querySelectorAll(".app-tab").forEach(function(s){s.classList.toggle("active",s.id==="tab-"+tab)});
-  /* cadastro e detalhe são telas próprias, mas quem fica aceso no menu é a Carteira;
-     idem a página de avisos, que acende Alertas; a assinatura de contratos
-     e a calculadora moram em Nossas aplicações, então acendem Aplicações */
-  var navTab=(tab==="adicionar"||tab==="veiculo")?"garagem":(tab==="avisos"?"alertas":((tab==="contratos"||tab==="calculadora"||tab==="financeiro"||tab==="consulta-placa"||tab==="consulta-processos")?"aplicacoes":(tab==="carro-extra"?((typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes"):tab)));
+  /* quem acende no menu: ver menuNavTab (aplicativo num dos dois
+     lugares editáveis acende o botão dele; fora do menu, Aplicações) */
+  var navTab=menuNavTab(tab);
   document.querySelectorAll("[data-tab]").forEach(function(b){
     if(b.closest(".side-nav")||b.closest(".bottom-nav"))b.setAttribute("aria-current",b.dataset.tab===navTab?"true":"false");
   });
@@ -8113,6 +8244,7 @@ function showTab(tab,opts){
   if(tab==="adm")loadAdmin();
   else if(tab==="contratos"&&typeof onContratosTab==="function")onContratosTab();
   else if(tab==="aplicacoes"&&typeof renderAplicacoes==="function")renderAplicacoes();
+  else if(tab==="editar-menu"&&typeof onEditarMenuTab==="function")onEditarMenuTab();
   else if(tab==="financeiro"&&typeof onFinanceiroTab==="function")onFinanceiroTab();
   else if(tab==="consulta-placa"&&typeof onConsultaPlacaTab==="function")onConsultaPlacaTab();
   else if(tab==="consulta-processos"&&typeof onConsultaProcessosTab==="function")onConsultaProcessosTab();
@@ -8155,7 +8287,7 @@ function applyRoute(route,opts){
       if(route.indexOf("aplicacoes/financeiro")===0)finRoutePlate=route.split("/")[2]||null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab))));
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -10310,6 +10442,112 @@ function renderAplicacoes(semPlano){
   if(APPS_GRID)renderAplicacoesGrade(grid,locked);
   else renderAplicacoesLista(grid,locked);
 }
+
+/* ---------- Seu menu (#/aplicacoes/editar-menu) ----------
+   A pessoa toca num dos dois lugares, depois toca no aplicativo
+   que vai para ele. Escolher um aplicativo que já está no outro
+   lugar troca os dois de lugar — nunca o mesmo nos dois. A prévia
+   mostra na hora como o menu fica; só o botão Salvar grava
+   (account/save_menu_slots). Na demonstração, salva só na tela. */
+var menuEditSlots=MENU_SLOTS_PADRAO.slice();
+var menuEditSel=0;
+var menuEditBusy=false;
+function onEditarMenuTab(){
+  menuEditSlots=menuSlots.slice();
+  menuEditSel=0;
+  menuEditBusy=false;
+  renderMenuEdit();
+}
+function renderMenuEdit(){
+  var root=document.getElementById("menu-edit-root");
+  if(!root)return;
+  var sel=menuEditSel;
+  var fixos=
+    '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg></span>Painel</span>'+
+    '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Carteira</span>'+
+    '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>Alertas</span>'+
+    '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg></span>Aplicações</span>';
+  var previa=menuEditSlots.map(function(id,i){
+    var app=menuApp(id);
+    return '<button class="menu-preview-item is-slot'+(i===sel?" is-sel":"")+'" data-menu-edit-slot="'+i+'" type="button" aria-pressed="'+(i===sel)+'" aria-label="Prévia do menu, lugar '+(i+1)+': '+esc(app.nome)+(i===sel?". Escolhendo agora":". Toque para escolher")+'">'+
+      '<span class="mpi-ic" aria-hidden="true">'+menuAppIcon(app,false)+'</span>'+esc(app.curto)+'</button>';
+  }).join("");
+  var lugares=menuEditSlots.map(function(id,i){
+    var app=menuApp(id);
+    return '<button class="menu-slot'+(i===sel?" is-sel":"")+'" data-menu-edit-slot="'+i+'" type="button" aria-pressed="'+(i===sel)+'" aria-label="Lugar '+(i+1)+' do menu: '+esc(app.nome)+(i===sel?". Escolhendo agora":". Toque para escolher")+'">'+
+      '<span class="menu-slot-lbl">Lugar '+(i+1)+'</span>'+
+      '<span class="menu-slot-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      '<span class="menu-slot-nome">'+esc(app.nome)+'</span>'+
+      '<span class="menu-slot-state">'+(i===sel?"👇 Escolhendo agora":"Toque para escolher")+'</span>'+
+      '</button>';
+  }).join("");
+  var lista=MENU_APPS.map(function(app){
+    var lugar=menuEditSlots.indexOf(app.id);
+    return '<button class="menu-app-row'+(lugar>=0?" is-in":"")+'" data-menu-edit-app="'+esc(app.id)+'" type="button" aria-label="Colocar '+esc(app.nome)+' no lugar '+(sel+1)+' do menu">'+
+      '<span class="ma-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      '<span class="ma-nome">'+esc(app.nome)+'</span>'+
+      (lugar>=0
+        ?'<span class="ma-badge">✅ No lugar '+(lugar+1)+'</span>'
+        :'<span class="ma-go" aria-hidden="true">→</span>')+
+      '</button>';
+  }).join("");
+  root.innerHTML=
+    '<div class="menu-preview"><p class="menu-preview-lbl">Seu menu fica assim:</p>'+
+    '<div class="menu-preview-bar">'+fixos+previa+'</div></div>'+
+    '<div class="menu-slots">'+lugares+'</div>'+
+    '<p class="menu-edit-step">👆 Toque num aplicativo abaixo para colocar no <b>lugar '+(sel+1)+'</b> do menu.</p>'+
+    '<div class="menu-app-list">'+lista+'</div>'+
+    '<button class="btn btn-accent btn-block menu-edit-save" id="btn-menu-edit-save" type="button"'+(menuEditBusy?" disabled":"")+'>'+
+    (menuEditBusy?"Salvando seu menu…":"Salvar meu menu")+'</button>'+
+    '<button class="menu-edit-reset" id="btn-menu-edit-reset" type="button">Voltar ao padrão (Radar + Capivara)</button>';
+}
+function menuEditPick(appId){
+  if(menuEditBusy||!menuApp(appId))return;
+  var sel=menuEditSel,other=1-sel;
+  if(menuEditSlots[sel]===appId){renderMenuEdit();return}
+  /* já está no outro lugar: os dois trocam de lugar */
+  if(menuEditSlots[other]===appId)menuEditSlots[other]=menuEditSlots[sel];
+  menuEditSlots[sel]=appId;
+  renderMenuEdit();
+}
+function saveMenuEdit(){
+  if(menuEditBusy)return;
+  var slots=menuEditSlots.slice();
+  function done(saved){
+    applyMenuSlots(saved);
+    if(state.profile)state.profile.menu_slots=menuSlots.slice();
+    if(dashCache.data&&dashCache.data.profile)
+      dashCache.data.profile.menu_slots=menuSlots.slice();
+    toast("✅ Menu salvo!");
+    showTab("aplicacoes");
+  }
+  /* demonstração: salva só na tela, sem chamar o back */
+  if(!BACKEND_READY||demoExtraActive()){done(slots);return}
+  menuEditBusy=true;
+  renderMenuEdit();
+  invokeFn("account",{action:"save_menu_slots",slots:slots}).then(function(res){
+    menuEditBusy=false;
+    done(res&&res.menu_slots?res.menu_slots:slots);
+  }).catch(function(err){
+    /* falhou: o menu antigo continua como estava */
+    menuEditBusy=false;
+    renderMenuEdit();
+    toast(err&&err.message?err.message:"Não conseguimos salvar seu menu agora. Tente de novo.");
+  });
+}
+document.getElementById("menu-edit-root").addEventListener("click",function(e){
+  var slotBtn=e.target.closest("[data-menu-edit-slot]");
+  if(slotBtn){menuEditSel=Number(slotBtn.dataset.menuEditSlot)||0;renderMenuEdit();return}
+  var appBtn=e.target.closest("[data-menu-edit-app]");
+  if(appBtn){menuEditPick(appBtn.dataset.menuEditApp);return}
+  if(e.target.closest("#btn-menu-edit-save")){saveMenuEdit();return}
+  if(e.target.closest("#btn-menu-edit-reset")){
+    if(menuEditBusy)return;
+    menuEditSlots=MENU_SLOTS_PADRAO.slice();
+    menuEditSel=0;
+    renderMenuEdit();
+  }
+});
 
 /* Calculadora de quitação (#/aplicacoes/calculadora): estimativa
    100% no front, nada é gravado nem enviado. Régua = desconto que o
@@ -16147,6 +16385,10 @@ function applyDashboard(data){
     }
   });
   profileLoaded=true;
+  /* menu editável: aplica os dois lugares salvos da pessoa */
+  applyMenuSlots(state.profile&&state.profile.menu_slots);
+  if(currentTab==="editar-menu"&&typeof onEditarMenuTab==="function"&&!menuEditBusy)
+    onEditarMenuTab();
   renderPlans();renderVehicles();
   loadTransfers({force:true});
   updateAdminVisibility();
@@ -16386,6 +16628,8 @@ function clearSessionUI(){
   if(typeof clearCouponDraft==="function")clearCouponDraft();
   renderCouponTag();
   profileLoaded=false;
+  /* saiu da conta: menu volta ao padrão Radar + Capivara */
+  applyMenuSlots(null);
   updatePlanLockUI();
   /* sair da conta limpa as memórias curtas e os esqueletos */
   dashCache.data=null;dashCache.at=0;dashCache.inflight=null;dashCache.failed=false;
@@ -22331,7 +22575,9 @@ function seedDemoProfile(name,whats,verified){
     whatsapp:validWhats(waDigits(whats))?waDigits(whats):"11900000000",
     whatsapp_verified:verified!==false,
     user_code:"AT-0000",
-    role:"user"
+    role:"user",
+    /* menu editável na demonstração: mantém a escolha feita na tela */
+    menu_slots:menuSlots.slice()
   };
 }
 /* Demonstração do carro extra: cliente Frota fictício com as
