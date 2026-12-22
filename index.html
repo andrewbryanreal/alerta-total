@@ -3282,6 +3282,10 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .vt-foto-titulo{margin:4px 0 6px;font-size:clamp(24px,6.5vw,30px);font-weight:900;color:var(--brand-ink);letter-spacing:-.02em;line-height:1.15}
 .vt-olhar{background:var(--warn-bg);border:1.5px solid #f0dcb0;border-radius:16px;padding:14px 16px;margin:14px 0;font-size:15.5px;line-height:1.55;color:var(--ink2)}
 .vt-olhar b{color:var(--warn-ink)}
+.vt-chassi-conf{background:var(--brand);border-radius:18px;padding:16px;margin:14px 0;text-align:center;box-shadow:var(--shadow)}
+.vt-chassi-conf small{display:block;color:#ffd84d;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.vt-chassi-num{color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(20px,6vw,27px);font-weight:800;letter-spacing:.08em;word-break:break-all;line-height:1.35}
+.vt-chassi-conf p{color:#dbe7f5;font-size:14.5px;line-height:1.5;margin:10px 0 0}
 .vt-slot{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
 .vt-slot h3{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--brand-ink)}
 .vt-preview{width:100%;max-height:340px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;background:var(--card2)}
@@ -6874,7 +6878,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0502";
+const APP_VERSION = "2026-12-22-0514";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -12778,6 +12782,15 @@ function vtFotoSlotHTML(key){
       :"")+
     '</div>';
 }
+function vtChassiFotoHTML(){
+  var chassi=vtState.veiculo&&vtState.veiculo.chassi?String(vtState.veiculo.chassi).trim():"";
+  if(!chassi){
+    return '<div class="vt-olhar">⚠️ <b>Não deu pra puxar o chassi deste carro.</b> Confira o número do para-brisa com o chassi do documento (CRLV): tem que ser igualzinho.</div>';
+  }
+  return '<div class="vt-chassi-conf"><small>🔢 Chassi deste carro</small>'+
+    '<div class="vt-chassi-num">'+esc(chassi)+'</div>'+
+    '<p>Tire a foto e confira: o número gravado no para-brisa tem que ser <b>igualzinho</b> a esse.</p></div>';
+}
 function vtFotoHTML(){
   var step=VT_STEPS[vtState.step];
   var prontas=step.keys.every(function(k){
@@ -12788,6 +12801,7 @@ function vtFotoHTML(){
     '<div class="vt-step">Foto '+(vtState.step+1)+' de '+VT_STEPS.length+' · Placa '+esc(cpFmtPlate(vtState.plate))+'</div>'+
     '<h1 class="vt-foto-titulo">'+step.icone+' '+esc(step.titulo)+'</h1>'+
     '<div class="vt-bar" aria-hidden="true"><i style="width:'+Math.round((vtState.step+1)/VT_STEPS.length*100)+'%"></i></div>'+
+    (step.keys.indexOf("chassi-parabrisa")>=0?vtChassiFotoHTML():"")+
     step.keys.map(vtFotoSlotHTML).join("")+
     '<div class="vt-olhar">👀 <b>O que olhar:</b> '+step.olhar+'</div>'+
     '<div class="vt-nav">'+
