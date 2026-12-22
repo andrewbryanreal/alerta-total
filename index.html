@@ -6768,7 +6768,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-22-0356";
+const APP_VERSION = "2026-12-22-0438";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11723,7 +11723,8 @@ var PP_SAMPLE_CATEGORIAS=[
   {id:11,nivel:3,nome:"Palheta do limpador",caminho:"Vidros e limpadores > Palhetas > Palheta do limpador"},
   {id:12,nivel:3,nome:"Lâmpada do farol",caminho:"Elétrica > Iluminação > Lâmpada do farol"},
   {id:13,nivel:3,nome:"Filtro de ar-condicionado",caminho:"Ar-condicionado > Filtros > Filtro de ar-condicionado"},
-  {id:14,nivel:3,nome:"Kit de embreagem",caminho:"Câmbio > Embreagem > Kit de embreagem"}
+  {id:14,nivel:3,nome:"Kit de embreagem",caminho:"Câmbio > Embreagem > Kit de embreagem"},
+  {id:15,nivel:3,nome:"Óleos",caminho:"Motor > Lubrificação > Óleos"}
 ];
 var PP_SAMPLE_PECAS={
   1:[["Mann-Filter","W 610/9","Filtro de óleo do motor"],["Tecfil","PSL 619","Filtro de óleo do motor"],["Fram","PH 10358","Filtro de óleo do motor"],["Wega","WO-370","Filtro de óleo do motor"],["Bosch","0986AF0168","Filtro de óleo do motor"],["Mahle","OC 90","Filtro de óleo do motor"]],
@@ -11739,7 +11740,8 @@ var PP_SAMPLE_PECAS={
   11:[["Bosch","A 123 S","Palheta do limpador (par)"],["Dyna","DX 123","Palheta do limpador"],["Valeo","VM 123","Palheta do limpador"]],
   12:[["Philips","H4 12342","Lâmpada do farol H4"],["Osram","64193","Lâmpada do farol H4"],["Bosch","1987302041","Lâmpada do farol H4"]],
   13:[["Mann-Filter","CU 1234","Filtro de ar-condicionado"],["Tecfil","ACP 123","Filtro de ar-condicionado"],["Wega","AKX-1234","Filtro de ar-condicionado"]],
-  14:[["Luk","620 1234 00","Kit de embreagem"],["Sachs","3000 123 456","Kit de embreagem"],["Valeo","228123","Kit de embreagem"]]
+  14:[["Luk","620 1234 00","Kit de embreagem"],["Sachs","3000 123 456","Kit de embreagem"],["Valeo","228123","Kit de embreagem"]],
+  15:[["Mobil","5W30","Óleo do motor 5W30 sintético"],["Castrol","Magnatec 5W30","Óleo do motor 5W30 sintético"],["Shell","Helix HX8 5W30","Óleo do motor 5W30 sintético"],["Petronas","Syntium 5W30","Óleo do motor 5W30 sintético"]]
 };
 function ppSamplePecas(cat){
   var lista=PP_SAMPLE_PECAS[cat.id]||[["Bosch","",cat.nome],["Valeo","",cat.nome]];
@@ -11773,6 +11775,7 @@ function ppLocalConsultar(cat){
    "filtro de ar" pega o do motor, não o do ar-condicionado) */
 var PP_ATALHOS=[
   {rotulo:"Filtro de óleo",busca:"filtro de oleo"},
+  {rotulo:"Óleo do motor",busca:"oleos",caminho:"motor > lubrificacao"},
   {rotulo:"Filtro de ar",busca:"filtro de ar"},
   {rotulo:"Pastilha de freio",busca:"pastilha"},
   {rotulo:"Amortecedor",busca:"amortecedor"},
@@ -11781,9 +11784,10 @@ var PP_ATALHOS=[
   {rotulo:"Bateria",busca:"bateria"},
   {rotulo:"Palheta do limpador",busca:"palheta"}
 ];
-function ppAtalhoCat(busca){
+function ppAtalhoCat(busca,caminhoPref){
   var melhor=null;
   ppState.categorias.forEach(function(c){
+    if(caminhoPref&&ppNorm(c.caminho).indexOf(caminhoPref)<0)return;
     var n=ppNorm(c.nome);
     if(n.indexOf(busca)>=0&&(!melhor||n.length<ppNorm(melhor.nome).length))melhor=c;
   });
@@ -11896,7 +11900,13 @@ function ppBlockedHTML(){
 function ppInicioHTML(){
   var loading=ppState.loading==="categorias";
   return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
-    PP_HEAD_HTML+ppGratisHTML()+
+    PP_HEAD_HTML+
+    '<div class="pp-aviso"><b>Como funciona:</b> digite a placa do seu carro, escolha a peça que você procura e veja as peças que servem nele, com marca e código pra comprar na loja ou na oficina. '+
+    (ppState.ilimitado
+      ?"No seu plano, as pesquisas são ilimitadas."
+      :"Você tem 2 pesquisas de cortesia por mês — repetir a mesma peça não gasta de novo.")+
+    ' Dá pra baixar o PDF do resultado.</div>'+
+    ppGratisHTML()+
     '<div class="cp-card"><form id="pp-form" novalidate>'+
     '<label class="f" for="pp-plate">🚗 Placa do veículo</label>'+
     '<input class="cp-plate-input" id="pp-plate" type="text" placeholder="ABC1D23" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" '+
@@ -11912,7 +11922,7 @@ function ppInicioHTML(){
 }
 function ppCategoriasHTML(){
   var atalhos=PP_ATALHOS.map(function(a){
-    var cat=ppAtalhoCat(a.busca);
+    var cat=ppAtalhoCat(a.busca,a.caminho);
     return cat?{rotulo:a.rotulo,cat:cat}:null;
   }).filter(Boolean);
   return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
