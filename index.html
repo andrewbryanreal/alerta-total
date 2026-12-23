@@ -1809,6 +1809,33 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 }
 @media(prefers-reduced-motion:reduce){.radar-panel.scanning .radar-sweep{animation:none}.radar-blip.hot .bdot{animation:none}}
 
+/* ============ INDIQUE E GANHE (afiliação) ============ */
+.aff-hero{background:linear-gradient(135deg,var(--brand),#123f7d);color:#fff;border-radius:22px;padding:22px;margin-bottom:16px}
+.aff-hero h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+.aff-hero p{margin:0;line-height:1.55;opacity:.94}
+.aff-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
+.aff-stat{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.aff-stat small{display:block;color:var(--muted);font-weight:800;margin-bottom:5px}
+.aff-stat b{font-size:23px}
+.aff-stat span{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+.aff-link-box{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.aff-link-box input{flex:1 1 220px;min-width:0;padding:14px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font-weight:700}
+.aff-code-big{font-size:27px;font-weight:900;letter-spacing:2px}
+.aff-row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.aff-row:last-child{border-bottom:0}
+.aff-row small{display:block;color:var(--muted);margin-top:3px;line-height:1.45}
+.aff-amount{font-weight:900;white-space:nowrap;text-align:right}
+.aff-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:900;background:var(--blue-bg);color:var(--brand-ink)}
+.aff-chip.ok{background:#e5f6ec;color:#14713c}
+.aff-chip.warn{background:#fff3d6;color:#8a6100}
+.aff-chip.bad{background:#fde8e5;color:#b42318}
+html[data-theme="dark"] .aff-chip.ok{background:#123526;color:#7ee2a8}
+html[data-theme="dark"] .aff-chip.warn{background:#3d2f08;color:#ffd166}
+html[data-theme="dark"] .aff-chip.bad{background:#3d1712;color:#ffb4a8}
+.adm-aff-pct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.adm-aff-pct input{width:92px;padding:11px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font-weight:800}
+.adm-aff-search{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font-weight:700;margin-bottom:12px}
+
 /* ============ ÁREA ADM ============ */
 .adm-balances{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .adm-balance{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--line2);border-radius:22px;padding:22px;display:flex;flex-direction:column}
@@ -4642,6 +4669,11 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <input id="cad-pass" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
               <p class="hint" id="cad-hint">Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.</p>
             </div>
+            <div class="field">
+              <label class="f" for="cad-ref">Código de indicação (se alguém te indicou)</label>
+              <input id="cad-ref" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: ABCD2345">
+              <p class="hint">Veio pelo link de alguém? O código já entra preenchido. Se não tiver, deixe vazio.</p>
+            </div>
             <button class="btn btn-accent btn-block" type="submit" style="padding:17px;font-size:17px">Criar conta e receber o código</button>
             <p class="hint" style="text-align:center;margin-top:13px">Ao criar a conta, você concorda com os <button class="link-btn" data-nav="legal" data-legal="termos" type="button">Termos de uso</button> e a <button class="link-btn" data-nav="legal" data-legal="privacidade" type="button">Política de privacidade</button> do Alerta Total.</p>
             </div>
@@ -5015,6 +5047,11 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <button class="acct-item" data-tab="ajuda" type="button">
               <span class="ai-ic" aria-hidden="true">🛟</span>
               <span class="ai-txt"><b>Ajuda e suporte</b><span>Dúvidas frequentes e falar com a gente no WhatsApp</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="acct-item" data-tab="afiliados" type="button">
+              <span class="ai-ic" aria-hidden="true">🎁</span>
+              <span class="ai-txt"><b>Indique e ganhe</b><span>Seu link de indicação e quanto você já ganhou</span></span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
             <button class="acct-item" id="btn-install-app" type="button">
@@ -6201,6 +6238,22 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <button class="btn btn-ghost btn-block menu-edit-open" data-tab="editar-menu" type="button">✏️ Editar menu</button>
       </section>
 
+      <!-- INDIQUE E GANHE (#/indique-e-ganhe — afiliação, Andrew
+           2026-12-23): entrada em Sua conta, junto de Ajuda e
+           suporte/Instalar aplicativo/Trocar senha. A porcentagem é
+           sobre o que sobra do lucro da operação; custo interno não
+           aparece nesta tela. -->
+      <section class="app-tab" id="tab-afiliados">
+        <button class="sub-back" data-tab="configuracoes" type="button">← Voltar para Sua conta</button>
+        <div class="page-head">
+          <div>
+            <h1>🎁 Indique e ganhe</h1>
+            <p>Indique o Alerta Total e ganhe todo mês que a pessoa indicada pagar o plano.</p>
+          </div>
+        </div>
+        <div id="aff-root"><div class="card"><p class="adm-empty">Carregando seu link de indicação…</p></div></div>
+      </section>
+
       <!-- SEU MENU (#/aplicacoes/editar-menu): a pessoa escolhe os
            2 aplicativos dos dois últimos lugares do menu -->
       <section class="app-tab" id="tab-editar-menu">
@@ -6345,6 +6398,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-chamados" aria-selected="false" aria-controls="adm-panel-chamados" data-adm-tab="chamados" type="button">🎫 Chamados<span class="adm-tab-badge" id="adm-tab-badge-chamados" hidden></span></button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-negociacoes" aria-selected="false" aria-controls="adm-panel-negociacoes" data-adm-tab="negociacoes" type="button">🤝 Negociações<span class="adm-tab-badge" id="adm-tab-badge-negociacoes" hidden></span></button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-cupons" aria-selected="false" aria-controls="adm-panel-cupons" data-adm-tab="cupons" type="button">🎟️ Cupons</button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-afiliados" aria-selected="false" aria-controls="adm-panel-afiliados" data-adm-tab="afiliados" type="button">🎁 Afiliados<span class="adm-tab-badge" id="adm-tab-badge-afiliados" hidden></span></button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-operacao" aria-selected="false" aria-controls="adm-panel-operacao" data-adm-tab="operacao" type="button">⚙️ Operação</button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-contratos" aria-selected="false" aria-controls="adm-panel-contratos" data-adm-tab="contratos" type="button">📝 Contratos</button>
             <!-- Estrutura: SÓ usuário supremo (is_super_admin) — nem admin
@@ -6488,6 +6542,23 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         </div>
 
         <!-- ===== Operação ===== -->
+        <div class="adm-panel" role="tabpanel" id="adm-panel-afiliados" aria-labelledby="adm-tabbtn-afiliados" data-adm-panel="afiliados" hidden>
+          <div class="sec-title"><h2>🎁 Afiliados</h2></div>
+          <div class="card" style="margin-bottom:14px">
+            <p style="margin:0 0 6px;line-height:1.6"><b>Como a comissão é calculada:</b> porcentagem sobre o <b>lucro do mês do indicado</b> = mensalidade paga − custos variáveis dele no ciclo (varreduras/vigia registradas, vigia mensal Escavador por carro, Peças por placa, Consulta de processos, WhatsApp enviado e taxa do pagamento quando registrada). Pacote fixo de consulta de placa, IA de suporte, Capivara/consulta avulsa e custos fixos ficam fora. Lucro zero ou negativo = comissão zero no mês. A tela do afiliado não mostra custo interno.</p>
+            <div class="adm-aff-pct">
+              <label for="adm-aff-default"><b>Porcentagem padrão de todos (%)</b></label>
+              <input id="adm-aff-default" inputmode="decimal" placeholder="10">
+              <button class="btn btn-brand btn-sm" id="adm-aff-default-save" type="button">Salvar padrão</button>
+              <span class="hint" id="adm-aff-default-hint" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          <input class="adm-aff-search" id="adm-aff-q" type="search" placeholder="Buscar afiliado por nome, e-mail ou código…" autocomplete="off" aria-label="Buscar afiliado">
+          <div id="adm-aff-list"><div class="card"><p class="adm-empty">Carregando afiliados…</p></div></div>
+          <div class="sec-title" style="margin-top:20px"><h2>💸 Saques</h2></div>
+          <div id="adm-aff-payouts"><div class="card"><p class="adm-empty">Carregando saques…</p></div></div>
+        </div>
+
         <div class="adm-panel" role="tabpanel" id="adm-panel-operacao" aria-labelledby="adm-tabbtn-operacao" data-adm-panel="operacao" hidden>
           <div class="sec-title"><h2>Resumo</h2></div>
           <div class="stat-grid" id="adm-totals"></div>
@@ -7074,7 +7145,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     var parts=h.indexOf("#/")===0?h.slice(2).split(/[/?&#]/):[];
     var route=parts.length?parts[0].toLowerCase():null;
     var sub=parts[1]?parts[1].toLowerCase():null;
-    var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"configuracoes",plano:"configuracoes",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",ferramentas:"aplicacoes",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
+    var tabs={painel:"painel",carteira:"garagem",capivara:"capivara","adicionar-carro":"adicionar",veiculo:"veiculo",alertas:"alertas",radar:"radar",planos:"configuracoes",plano:"configuracoes",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",ferramentas:"aplicacoes","indique-e-ganhe":"afiliados",pagamento:"pagamento",sucesso:"sucesso",adm:"adm"};
     var hint=false;
     try{hint=sessionStorage.getItem("alerta_demo")==="1"}catch(e){}
     if(!hint){
@@ -7154,7 +7225,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1705";
+const APP_VERSION = "2026-12-23-1907";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7412,6 +7483,7 @@ var ROUTES={
   contratos:{view:"app",tab:"contratos"},
   aplicacoes:{view:"app",tab:"aplicacoes"},
   ferramentas:{view:"app",tab:"aplicacoes"},
+  "indique-e-ganhe":{view:"app",tab:"afiliados"},
   "verificar-contrato":{view:"verificar-contrato"},
   assinar:{view:"assinar"},
   recebimento:{view:"recebimento"},
@@ -7420,7 +7492,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",afiliados:"indique-e-ganhe",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -7485,6 +7557,7 @@ function menuNavTab(tab){
     return (typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes";
   if(menuApp(tab))return menuSlots.indexOf(tab)>=0?tab:"aplicacoes";
   if(tab==="editar-menu")return "aplicacoes";
+  if(tab==="afiliados")return "configuracoes";
   return tab;
 }
 function renderMenuSlots(){
@@ -8712,6 +8785,7 @@ function showTab(tab,opts){
   else if(tab==="pecas-por-placa"&&typeof onPecasTab==="function")onPecasTab();
   else if(tab==="vistoria"&&typeof onVistoriaTab==="function")onVistoriaTab();
   else if(tab==="controle-locacao"&&typeof onControleLocacaoTab==="function")onControleLocacaoTab();
+  else if(tab==="afiliados"&&typeof onAfiliadosTab==="function")onAfiliadosTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   /* parte "Manutenções" do Painel recarrega ao entrar (o dashboard
@@ -22206,6 +22280,7 @@ function enterApp(user){
   if(BACKEND_READY&&(currentTab==="adm"||pendingRoute==="adm"))loadAdmin({speculative:true});
   enteringApp=loadDashboard().then(function(){
     enteringApp=null;
+    claimAffiliateRef();
     navigateAfterLogin();
     /* sem WhatsApp confirmado (Google, usuário antigo, cadastro
        novo): etapa forçada antes de usar o app */
@@ -22255,6 +22330,37 @@ function clearSessionUI(){
   renderPlans();renderVehicles();updateAdminVisibility();
 }
 function pageUrl(){return "https://alertatotal.app/"}
+/* Indicação (afiliação): o link ?ref=CODIGO guarda o código neste
+   aparelho e preenche o cadastro; depois de entrar, o vínculo é
+   gravado uma vez (conta nova; quem já tem indicador não troca). */
+var AFF_REF_KEY="alerta_ref";
+function captureAffiliateRef(){
+  try{
+    var code="";
+    var m=String(window.location.search||"").match(/[?&]ref=([A-Za-z0-9]+)/);
+    if(m)code=m[1];
+    if(!code){
+      var h=String(window.location.hash||"").match(/[?&]ref=([A-Za-z0-9]+)/);
+      if(h)code=h[1];
+    }
+    code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);
+    if(code)localStorage.setItem(AFF_REF_KEY,code);
+    var saved=localStorage.getItem(AFF_REF_KEY)||"";
+    var field=document.getElementById("cad-ref");
+    if(field&&saved&&!field.value)field.value=saved;
+    return saved;
+  }catch(e){return ""}
+}
+function claimAffiliateRef(){
+  if(!BACKEND_READY||!state.logged)return;
+  var code="";
+  try{code=localStorage.getItem(AFF_REF_KEY)||""}catch(e){}
+  if(!code)return;
+  invokeFn("affiliate",{action:"claim_ref",code:code}).then(function(){
+    try{localStorage.removeItem(AFF_REF_KEY)}catch(e){}
+  }).catch(function(){});
+}
+captureAffiliateRef();
 /* Confirmação de cadastro por CÓDIGO de 6 dígitos enviado ao e-mail
    (não é link: a pessoa copia o código e digita aqui). */
 var pendingOtpEmail="";
@@ -22473,7 +22579,9 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
   if(!sb)return fail(ACTIVATION_MSG);
   hint.classList.remove("error");hint.textContent="Criando sua conta…";
   var btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
-  sb.auth.signUp({email:email,password:pass,options:{data:{full_name:name,whatsapp:whats}}}).then(function(res){
+  var refCode=String((document.getElementById("cad-ref")||{}).value||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);
+  try{if(refCode)localStorage.setItem(AFF_REF_KEY,refCode)}catch(e){}
+  sb.auth.signUp({email:email,password:pass,options:{data:{full_name:name,whatsapp:whats,ref_code:refCode||undefined}}}).then(function(res){
     btn.disabled=false;
     if(res.error)return Promise.resolve(backendError(res.error)).then(fail);
       if(res.data&&res.data.session){
@@ -26421,6 +26529,7 @@ function setAdmTab(name,opts){
   /* Estrutura: conteúdo só do servidor, só para o supremo */
   if(name==="estrutura")loadEstrutura();
   if(name==="contratos"&&typeof loadAdmContracts==="function")loadAdmContracts();
+  if(name==="afiliados"&&typeof loadAdminAfiliados==="function")loadAdminAfiliados();
   if(opts.scroll){
     var wrap=document.querySelector(".adm-tabs-wrap");
     if(wrap){
@@ -26576,7 +26685,7 @@ function loadAdmin(opts){
      são só do admin — nem chama, para não tomar erro do back) */
   if(currentTab==="adm"){
     loadAdminUsers();loadAdminTickets();
-    if(isAdminUser()){loadAdminLeads();loadAdminCoupons()}
+    if(isAdminUser()){loadAdminLeads();loadAdminCoupons();if(typeof loadAdminAfiliados==="function")loadAdminAfiliados()}
     if(admCurrentTab==="contratos"&&typeof loadAdmContracts==="function")loadAdmContracts();
   }
   if(isModeratorUser()){
@@ -27079,6 +27188,315 @@ function loadAdminCoupons(){
     return null;
   });
 }
+
+/* ============ INDIQUE E GANHE (afiliação) ============
+   Tela do afiliado em Sua conta. Copy simples: a porcentagem é
+   sobre o que sobra do lucro da operação, podendo variar conforme
+   os custos — custo interno NÃO aparece aqui (Andrew, 2026-12-23).
+   Mostra quanto ganhou (mês/total/saldo/histórico) e, resumido,
+   quanto deixou de ganhar no mês. */
+var affState={loaded:false,loading:false,data:null};
+function affPctLabel(pct){
+  var n=Number(pct)||0;
+  return (n%1===0?String(n):String(n).replace(".",","))+"%";
+}
+function affStatusChip(c){
+  if(c.kind==="ajuste_estorno")return '<span class="aff-chip bad">Ajuste de estorno</span>';
+  if(c.status==="paga")return '<span class="aff-chip ok">✅ Paga</span>';
+  if(c.status==="estornada")return '<span class="aff-chip bad">Estornada</span>';
+  if(c.status==="sem_lucro")return '<span class="aff-chip warn">Sem ganho neste mês</span>';
+  if(c.in_payout)return '<span class="aff-chip warn">💸 Em saque</span>';
+  if(c.status==="disponivel")return '<span class="aff-chip ok">Disponível para saque</span>';
+  return '<span class="aff-chip warn">⏳ Em conferência</span>';
+}
+function affPayoutChip(status){
+  if(status==="pago")return '<span class="aff-chip ok">✅ Pago</span>';
+  if(status==="recusado")return '<span class="aff-chip bad">Recusado</span>';
+  return '<span class="aff-chip warn">⏳ Aguardando pagamento</span>';
+}
+function onAfiliadosTab(){loadAfiliados()}
+function loadAfiliados(force){
+  var root=document.getElementById("aff-root");
+  if(!root)return;
+  if(affState.loading)return;
+  if(affState.loaded&&!force){renderAfiliados(affState.data);return}
+  if(!BACKEND_READY){
+    renderAfiliados({
+      code:"DEMO2345",link:"https://alertatotal.app/?ref=DEMO2345#/cadastro",pct:10,
+      pix_key:null,pix_key_type:null,min_payout:20,hold_days:7,
+      referred_total:3,referred_active:2,
+      referred:[{name:"Carlos",plan_name:"Essencial",active:true,since:new Date().toISOString()},
+        {name:"Maria",plan_name:"Plus",active:true,since:new Date().toISOString()},
+        {name:"João",plan_name:null,active:false,since:new Date().toISOString()}],
+      summary:{balance:42.5,pending:6.2,inPayout:0,paidOut:35,earnedThisMonth:18.7,earnedTotal:83.7},
+      missed_this_month:2.4,
+      commissions:[{id:"d1",kind:"comissao",plan_name:"Plus",pct:10,amount:12.5,status:"disponivel",in_payout:false,created_at:new Date().toISOString()},
+        {id:"d2",kind:"comissao",plan_name:"Essencial",pct:10,amount:6.2,status:"pendente",in_payout:false,created_at:new Date().toISOString()}],
+      payouts:[{id:"p1",amount:35,status:"pago",requested_at:new Date().toISOString(),decided_at:new Date().toISOString()}]
+    },true);
+    return;
+  }
+  affState.loading=true;
+  root.innerHTML='<div class="card"><p class="adm-empty">Carregando seu link de indicação…</p></div>';
+  invokeFn("affiliate",{action:"me"}).then(function(data){
+    affState.loading=false;affState.loaded=true;affState.data=data;
+    renderAfiliados(data);
+  }).catch(function(err){
+    affState.loading=false;
+    root.innerHTML='<div class="card"><p class="adm-empty">'+esc(err.message)+'</p>'+
+      '<button class="btn btn-brand btn-sm" id="aff-retry" type="button" style="margin-top:12px">Tentar de novo</button></div>';
+    var b=document.getElementById("aff-retry");
+    if(b)b.addEventListener("click",function(){loadAfiliados(true)});
+  });
+}
+function renderAfiliados(d,demo){
+  var root=document.getElementById("aff-root");
+  if(!root||!d)return;
+  var sum=d.summary||{};
+  var pct=affPctLabel(d.pct);
+  var h="";
+  h+='<div class="aff-hero"><h2>🎁 Você ganha '+esc(pct)+' do que sobra do lucro</h2>'+
+    '<p>Compartilhe seu link. Todo mês que a pessoa indicada pagar o plano, você ganha <b>'+esc(pct)+'</b> em cima do que sobra do lucro da operação — esse valor pode variar conforme os custos do mês. Quanto mais gente indicada pagando, mais você ganha, mês após mês.</p></div>';
+  if(demo)h+='<div class="sub-alert info"><div style="flex:1"><b>Demonstração</b><span>Dados fictícios para ver a tela.</span></div></div>';
+  h+='<div class="aff-stats">'+
+    '<div class="aff-stat"><small>💰 Saldo para sacar</small><b>'+esc(fmtMoney(sum.balance))+'</b><span>Saque a partir de '+esc(fmtMoney(d.min_payout))+'</span></div>'+
+    '<div class="aff-stat"><small>📅 Ganhou este mês</small><b>'+esc(fmtMoney(sum.earnedThisMonth))+'</b>'+
+      (Number(d.missed_this_month)>0?'<span>Se fosse sobre o valor cheio, seria '+esc(fmtMoney((Number(sum.earnedThisMonth)||0)+(Number(d.missed_this_month)||0)))+' — a diferença de '+esc(fmtMoney(d.missed_this_month))+' é porque a conta é sobre o que sobra do lucro.</span>':"")+'</div>'+
+    '<div class="aff-stat"><small>🏆 Ganhou no total</small><b>'+esc(fmtMoney(sum.earnedTotal))+'</b><span>Já pago para você: '+esc(fmtMoney(sum.paidOut))+'</span></div>'+
+    '<div class="aff-stat"><small>👥 Seus indicados</small><b>'+esc(String(d.referred_active||0))+' pagando</b><span>'+esc(String(d.referred_total||0))+' pessoa(s) entraram pelo seu link</span></div>'+
+    '</div>';
+  if(Number(sum.pending)>0)h+='<div class="sub-alert info"><div style="flex:1"><b>⏳ '+esc(fmtMoney(sum.pending))+' em conferência</b><span>Comissão nova fica alguns dias em conferência e depois vira saldo para saque.</span></div></div>';
+  if(Number(sum.inPayout)>0)h+='<div class="sub-alert info"><div style="flex:1"><b>💸 '+esc(fmtMoney(sum.inPayout))+' em saque</b><span>Seu saque foi solicitado e está aguardando o pagamento.</span></div></div>';
+
+  h+='<div class="sec-title"><h2>🔗 Seu link de indicação</h2></div><div class="card">'+
+    '<p style="margin:0;line-height:1.6">Mande este link para quem tem carro financiado. A pessoa cria a conta por ele e fica ligada a você.</p>'+
+    '<div class="aff-link-box"><input id="aff-link" readonly value="'+esc(d.link)+'" aria-label="Seu link de indicação">'+
+    '<button class="btn btn-accent" id="aff-copy-link" type="button">Copiar link</button></div>'+
+    '<div class="aff-row"><div><small>Seu código (a pessoa também pode digitar no cadastro)</small><span class="aff-code-big">'+esc(d.code)+'</span></div>'+
+    '<button class="btn btn-ghost btn-sm" id="aff-copy-code" type="button">Copiar código</button></div>'+
+    '<button class="btn btn-brand btn-block" id="aff-share" type="button" style="margin-top:14px">📲 Compartilhar no WhatsApp</button>'+
+    '</div>';
+
+  h+='<div class="sec-title" style="margin-top:20px"><h2>👥 Quem você indicou</h2></div><div class="card">';
+  if((d.referred||[]).length){
+    h+=d.referred.map(function(r){
+      return '<div class="aff-row"><div><b>'+esc(r.name)+'</b><small>Entrou em '+esc(fmtDateBR(r.since))+'</small></div>'+
+        '<div class="aff-amount">'+(r.active?'<span class="aff-chip ok">✅ Pagando '+(r.plan_name?esc(r.plan_name):"")+'</span>':'<span class="aff-chip">Ainda sem plano</span>')+'</div></div>';
+    }).join("");
+  }else{
+    h+='<p class="adm-empty">Ninguém entrou pelo seu link ainda. Compartilhe e comece a ganhar. 🎁</p>';
+  }
+  h+='</div>';
+
+  h+='<div class="sec-title" style="margin-top:20px"><h2>🧾 Suas comissões</h2></div><div class="card">';
+  if((d.commissions||[]).length){
+    h+=d.commissions.map(function(c){
+      return '<div class="aff-row"><div><b>'+esc(fmtDateBR(c.created_at))+' · Plano '+esc(c.plan_name)+'</b>'+
+        '<small>Sua parte: '+esc(affPctLabel(c.pct))+' do que sobrou do lucro</small>'+affStatusChip(c)+'</div>'+
+        '<div class="aff-amount">'+esc(fmtMoney(c.amount))+'</div></div>';
+    }).join("");
+  }else{
+    h+='<p class="adm-empty">Nenhuma comissão ainda. Ela aparece aqui quando um indicado pagar a mensalidade.</p>';
+  }
+  h+='</div>';
+
+  var pixTypes=[["cpf","CPF"],["cnpj","CNPJ"],["email","E-mail"],["telefone","Telefone"],["aleatoria","Chave aleatória"]];
+  h+='<div class="sec-title" style="margin-top:20px"><h2>💸 Receber seu dinheiro</h2></div><div class="card">'+
+    '<p style="margin:0 0 14px;line-height:1.6">Cadastre sua chave Pix e solicite o saque quando o saldo chegar a <b>'+esc(fmtMoney(d.min_payout))+'</b>. A gente paga no seu Pix e avisa aqui no histórico.</p>'+
+    '<div class="field"><label class="f" for="aff-pix-type">Tipo da chave Pix</label><select id="aff-pix-type">'+
+    pixTypes.map(function(t){return '<option value="'+t[0]+'"'+(d.pix_key_type===t[0]?" selected":"")+'>'+t[1]+'</option>'}).join("")+
+    '</select></div>'+
+    '<div class="field"><label class="f" for="aff-pix-key">Sua chave Pix</label>'+
+    '<input id="aff-pix-key" autocomplete="off" placeholder="Digite sua chave Pix" value="'+esc(d.pix_key||"")+'"></div>'+
+    '<p class="hint" id="aff-pix-hint" role="status" aria-live="polite"></p>'+
+    '<div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:6px">'+
+    '<button class="btn btn-ghost" id="aff-save-pix" type="button" style="flex:1 1 150px">Salvar chave Pix</button>'+
+    '<button class="btn btn-accent" id="aff-request-payout" type="button" style="flex:1 1 150px">Solicitar saque de '+esc(fmtMoney(sum.balance))+'</button>'+
+    '</div></div>';
+
+  h+='<div class="sec-title" style="margin-top:20px"><h2>📜 Histórico de saques</h2></div><div class="card">';
+  if((d.payouts||[]).length){
+    h+=d.payouts.map(function(p){
+      return '<div class="aff-row"><div><b>'+esc(fmtMoney(p.amount))+'</b><small>Solicitado em '+esc(fmtDateBR(p.requested_at))+
+        (p.decided_at?' · decidido em '+esc(fmtDateBR(p.decided_at)):"")+
+        (p.status==="recusado"&&p.reject_reason?'<br>'+esc(p.reject_reason):"")+'</small></div>'+
+        '<div class="aff-amount">'+affPayoutChip(p.status)+'</div></div>';
+    }).join("");
+  }else{
+    h+='<p class="adm-empty">Nenhum saque solicitado ainda.</p>';
+  }
+  h+='</div>';
+  root.innerHTML=h;
+
+  function copyText(text,msg){
+    function done(){toast(msg)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){toast("Copie manualmente: "+text)});
+    }else toast("Copie manualmente: "+text);
+  }
+  var copyLink=document.getElementById("aff-copy-link");
+  if(copyLink)copyLink.addEventListener("click",function(){copyText(d.link,"Link copiado! É só mandar para quem você quer indicar. 🎁")});
+  var copyCode=document.getElementById("aff-copy-code");
+  if(copyCode)copyCode.addEventListener("click",function(){copyText(d.code,"Código copiado!")});
+  var share=document.getElementById("aff-share");
+  if(share)share.addEventListener("click",function(){
+    var text="Conhece o Alerta Total? Ele vigia se o banco está procurando seu carro financiado e avisa no WhatsApp antes do guincho. Cria sua conta pelo meu link: "+d.link;
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  });
+  var savePix=document.getElementById("aff-save-pix");
+  if(savePix)savePix.addEventListener("click",function(){
+    var key=document.getElementById("aff-pix-key").value.trim();
+    var type=document.getElementById("aff-pix-type").value;
+    var hint=document.getElementById("aff-pix-hint");
+    if(!key){hint.textContent="Digite sua chave Pix.";return}
+    if(!BACKEND_READY){toast("Demonstração: chave Pix salva.");return}
+    savePix.disabled=true;
+    invokeFn("affiliate",{action:"save_pix",pix_key:key,pix_key_type:type}).then(function(){
+      savePix.disabled=false;hint.textContent="";toast("Chave Pix salva! ✅");
+      affState.loaded=false;loadAfiliados(true);
+    }).catch(function(err){savePix.disabled=false;hint.textContent=err.message});
+  });
+  var reqBtn=document.getElementById("aff-request-payout");
+  if(reqBtn)reqBtn.addEventListener("click",function(){
+    if(!BACKEND_READY){toast("Demonstração: saque solicitado.");return}
+    reqBtn.disabled=true;reqBtn.textContent="Solicitando…";
+    invokeFn("affiliate",{action:"request_payout"}).then(function(){
+      toast("Saque solicitado! A gente paga no seu Pix e o histórico fica aqui. 💸");
+      affState.loaded=false;loadAfiliados(true);
+    }).catch(function(err){
+      reqBtn.disabled=false;reqBtn.textContent="Solicitar saque";
+      toast(err.message);
+    });
+  });
+}
+
+/* ============ ADM · Afiliados (só dono/admin) ============ */
+var admAffState={data:null,loading:false,q:""};
+function loadAdminAfiliados(){
+  if(!isAdminUser()||admAffState.loading)return;
+  var list=document.getElementById("adm-aff-list");
+  if(!list)return;
+  if(!BACKEND_READY){
+    renderAdminAfiliados({settings:{default_pct:10,min_payout:20,hold_days:7},
+      affiliates:[{user_id:"demo1",name:"Influenciador Exemplo",email:"exemplo@email.com",code:"DEMO2345",commission_pct:25,effective_pct:25,pix_key:"exemplo@email.com",referred_total:12,referred_active:9,balance:180.4,pending:22.1,in_payout:0,paid_out:350,earned_total:552.5,gross_total:4200,costs_total:1988,profit_total:2212}],
+      payouts:[{id:"dp1",amount:180.4,status:"solicitado",pix_key:"exemplo@email.com",affiliate_name:"Influenciador Exemplo",affiliate_email:"exemplo@email.com",requested_at:new Date().toISOString()}]});
+    return;
+  }
+  admAffState.loading=true;
+  invokeFn("affiliate",{action:"admin_list"}).then(function(data){
+    admAffState.loading=false;admAffState.data=data;
+    renderAdminAfiliados(data);
+  }).catch(function(err){
+    admAffState.loading=false;
+    list.innerHTML='<div class="card"><p class="adm-empty">'+esc(err.message)+'</p>'+
+      '<button class="btn btn-ghost btn-sm" id="adm-aff-retry" type="button" style="margin-top:10px">Tentar de novo</button></div>';
+    var b=document.getElementById("adm-aff-retry");
+    if(b)b.addEventListener("click",function(){loadAdminAfiliados()});
+  });
+}
+function renderAdminAfiliados(data){
+  var list=document.getElementById("adm-aff-list");
+  var payoutsBox=document.getElementById("adm-aff-payouts");
+  if(!list||!data)return;
+  var settings=data.settings||{};
+  var defInput=document.getElementById("adm-aff-default");
+  if(defInput&&document.activeElement!==defInput)defInput.value=String(settings.default_pct==null?10:settings.default_pct).replace(".",",");
+  var q=String(admAffState.q||"").toLowerCase();
+  var affiliates=(data.affiliates||[]).filter(function(a){
+    if(!q)return true;
+    return (String(a.name||"")+" "+String(a.email||"")+" "+String(a.code||"")).toLowerCase().indexOf(q)>=0;
+  });
+  if(!affiliates.length){
+    list.innerHTML='<div class="card"><p class="adm-empty">Nenhum afiliado ainda. Assim que alguém abrir "Indique e ganhe" ou indicar um cliente, aparece aqui.</p></div>';
+  }else{
+    list.innerHTML=affiliates.map(function(a){
+      return '<div class="card" style="margin-bottom:12px">'+
+        '<div class="aff-row"><div><b>'+esc(a.name)+'</b><small>'+esc(a.email)+' · código '+esc(a.code)+'</small>'+
+        '<small>'+esc(String(a.referred_active))+' indicado(s) pagando de '+esc(String(a.referred_total))+' no total</small></div>'+
+        '<div class="aff-amount">'+esc(fmtMoney(a.balance))+'<small>a pagar</small></div></div>'+
+        '<div class="aff-row"><div><small>Em conferência '+esc(fmtMoney(a.pending))+' · em saque '+esc(fmtMoney(a.in_payout))+' · já pago '+esc(fmtMoney(a.paid_out))+' · ganhou no total '+esc(fmtMoney(a.earned_total))+'</small>'+
+        '<small>Conta do lucro: mensalidades '+esc(fmtMoney(a.gross_total))+' − custos '+esc(fmtMoney(a.costs_total))+' = lucro '+esc(fmtMoney(a.profit_total))+'</small>'+
+        (a.pix_key?'<small>Pix: '+esc(a.pix_key)+'</small>':'<small>Sem chave Pix cadastrada</small>')+'</div></div>'+
+        '<div class="adm-aff-pct"><label><b>Porcentagem desta conta (%)</b></label>'+
+        '<input inputmode="decimal" placeholder="Padrão '+esc(affPctLabel(settings.default_pct))+'" value="'+(a.commission_pct==null?"":esc(String(a.commission_pct).replace(".",",")))+'" data-aff-pct-input="'+esc(a.user_id)+'" aria-label="Porcentagem de '+esc(a.name)+'">'+
+        '<button class="btn btn-brand btn-sm" type="button" data-aff-pct-save="'+esc(a.user_id)+'">Salvar</button>'+
+        '<span class="hint">Valendo agora: <b>'+esc(affPctLabel(a.effective_pct))+'</b> · vazio = padrão de todos</span></div>'+
+        '</div>';
+    }).join("");
+  }
+  var payouts=data.payouts||[];
+  var open=payouts.filter(function(p){return p.status==="solicitado"});
+  var badge=document.getElementById("adm-tab-badge-afiliados");
+  if(badge){badge.hidden=!open.length;badge.textContent=open.length||""}
+  if(!payouts.length){
+    payoutsBox.innerHTML='<div class="card"><p class="adm-empty">Nenhum saque solicitado ainda.</p></div>';
+  }else{
+    payoutsBox.innerHTML=payouts.map(function(p){
+      var actions=p.status==="solicitado"
+        ? '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px">'+
+          '<button class="btn btn-accent btn-sm" type="button" data-aff-payout-paid="'+esc(p.id)+'">✅ Marcar como pago</button>'+
+          '<button class="btn btn-ghost btn-sm" type="button" data-aff-payout-reject="'+esc(p.id)+'">Recusar</button></div>'
+        : "";
+      return '<div class="card" style="margin-bottom:12px"><div class="aff-row"><div>'+
+        '<b>'+esc(p.affiliate_name)+'</b><small>'+esc(p.affiliate_email)+'</small>'+
+        '<small>Pix: '+esc(p.pix_key)+'</small>'+
+        '<small>Solicitado em '+esc(fmtDateTimeBR(p.requested_at))+(p.decided_at?' · decidido em '+esc(fmtDateTimeBR(p.decided_at)):"")+
+        (p.status==="recusado"&&p.reject_reason?'<br>Motivo: '+esc(p.reject_reason):"")+'</small></div>'+
+        '<div class="aff-amount">'+esc(fmtMoney(p.amount))+'<br>'+affPayoutChip(p.status)+'</div></div>'+actions+'</div>';
+    }).join("");
+  }
+  list.querySelectorAll("[data-aff-pct-save]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var userId=btn.dataset.affPctSave;
+      var input=list.querySelector('[data-aff-pct-input="'+userId+'"]');
+      var raw=input?input.value.trim():"";
+      btn.disabled=true;
+      invokeFn("affiliate",{action:"admin_set_pct",user_id:userId,pct:raw===""?null:raw.replace(",",".")}).then(function(){
+        toast(raw===""?"Conta voltou para a porcentagem padrão.":"Porcentagem salva! Vale para as próximas comissões.");
+        loadAdminAfiliados();
+      }).catch(function(err){btn.disabled=false;toast(err.message)});
+    });
+  });
+  payoutsBox.querySelectorAll("[data-aff-payout-paid]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(!window.confirm("Você já pagou este saque no Pix do afiliado? Marcar como pago fecha a solicitação."))return;
+      btn.disabled=true;
+      invokeFn("affiliate",{action:"admin_payout_decide",payout_id:btn.dataset.affPayoutPaid,decision:"pago"}).then(function(){
+        toast("Saque marcado como pago. ✅");loadAdminAfiliados();
+      }).catch(function(err){btn.disabled=false;toast(err.message)});
+    });
+  });
+  payoutsBox.querySelectorAll("[data-aff-payout-reject]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var reason=window.prompt("Motivo da recusa (o afiliado vai ler):");
+      if(reason===null)return;
+      if(!reason.trim()){toast("Informe o motivo da recusa.");return}
+      btn.disabled=true;
+      invokeFn("affiliate",{action:"admin_payout_decide",payout_id:btn.dataset.affPayoutReject,decision:"recusado",reason:reason.trim()}).then(function(){
+        toast("Saque recusado e saldo liberado de volta para o afiliado.");loadAdminAfiliados();
+      }).catch(function(err){btn.disabled=false;toast(err.message)});
+    });
+  });
+}
+var admAffSearch=document.getElementById("adm-aff-q");
+if(admAffSearch)admAffSearch.addEventListener("input",function(){
+  admAffState.q=admAffSearch.value;
+  if(admAffState.data)renderAdminAfiliados(admAffState.data);
+});
+var admAffDefaultSave=document.getElementById("adm-aff-default-save");
+if(admAffDefaultSave)admAffDefaultSave.addEventListener("click",function(){
+  var input=document.getElementById("adm-aff-default");
+  var hint=document.getElementById("adm-aff-default-hint");
+  var raw=input?input.value.trim():"";
+  if(!raw){hint.textContent="Informe a porcentagem padrão.";return}
+  admAffDefaultSave.disabled=true;
+  invokeFn("affiliate",{action:"admin_set_default",pct:raw.replace(",",".")}).then(function(){
+    admAffDefaultSave.disabled=false;hint.textContent="Padrão salvo para as próximas comissões.";
+    toast("Porcentagem padrão salva!");
+    loadAdminAfiliados();
+  }).catch(function(err){admAffDefaultSave.disabled=false;hint.textContent=err.message});
+});
+
 function admCouponHint(msg,kind){
   var hint=document.getElementById("adm-coupon-hint");
   if(!hint)return;
