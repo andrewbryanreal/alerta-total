@@ -3339,6 +3339,12 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .vt-nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:6px}
 .vt-nav .btn{padding:17px 10px;font-size:16.5px;border-radius:16px}
 .vt-nav .btn:disabled{opacity:.45}
+/* Checklist da locação: respiro embaixo dos botões Anterior/Próxima
+   para a pessoa conseguir rolar a tela até eles ficarem livres do
+   balão da Maria (fixo no canto inferior direito) e da barra
+   inferior — sem isso o balão cobria o canto do "Próxima" e o
+   toque não avançava (Andrew, 2026-12-23). */
+.loc-check-nav{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .vt-num{background:var(--brand);border-radius:20px;padding:18px;color:#fff;margin-bottom:12px}
 .vt-num small{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .vt-num b{display:block;font-size:clamp(19px,5.6vw,25px);font-weight:900;letter-spacing:.06em;margin-top:5px;overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace}
@@ -7225,7 +7231,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1907";
+const APP_VERSION = "2026-12-23-2130";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13830,6 +13836,11 @@ document.addEventListener("keydown",function(e){
     if(pi>=0)ruins.splice(pi,1);else ruins.push(pneuId);
     renderVistoria();
   }
+  else if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&
+     e.target.getAttribute("data-loc-pneu-avaria")){
+    e.preventDefault();
+    locTogglePneuAvaria(e.target.getAttribute("data-loc-pneu-avaria"));
+  }
 });
 
 /* ---------- Controle de locação (#/aplicacoes/controle-locacao) ----------
@@ -13863,7 +13874,42 @@ var LOC_FOTOS=[
 var LOC_FOTO_NOMES={"frente":"Frente com placa","traseira":"Traseira",
   "lateral-esquerda":"Lateral esquerda","lateral-direita":"Lateral direita",
   "painel":"Painel ligado","interior":"Interior","pneus":"Pneus",
+  "avaria-frente":"Avaria — Frente","avaria-traseira":"Avaria — Traseira",
+  "avaria-lateral-esquerda":"Avaria — Lateral esquerda",
+  "avaria-lateral-direita":"Avaria — Lateral direita",
+  "avaria-painel":"Avaria — Painel","avaria-interior":"Avaria — Interior",
+  "avaria-pneus":"Avaria — Pneus",
+  "avaria-pneu-dianteiro-esquerdo":"Avaria — pneu dianteiro esquerdo",
+  "avaria-pneu-dianteiro-direito":"Avaria — pneu dianteiro direito",
+  "avaria-pneu-traseiro-esquerdo":"Avaria — pneu traseiro esquerdo",
+  "avaria-pneu-traseiro-direito":"Avaria — pneu traseiro direito",
+  "avaria-pneu-estepe":"Avaria — estepe",
   "avaria-1":"Avaria 1","avaria-2":"Avaria 2","avaria-3":"Avaria 3","avaria-4":"Avaria 4"};
+/* Pneus que podem ter foto de avaria própria na etapa dos pneus:
+   a pessoa toca no pneu no desenho do carro (visto de cima, igual
+   ao seletor da Vistoria) e a foto fica guardada com a chave
+   avaria-pneu-<id>, com o nome do pneu acompanhando a foto. */
+var LOC_AVARIA_PNEUS=[
+  {id:"dianteiro-esquerdo",nome:"pneu dianteiro esquerdo"},
+  {id:"dianteiro-direito",nome:"pneu dianteiro direito"},
+  {id:"traseiro-esquerdo",nome:"pneu traseiro esquerdo"},
+  {id:"traseiro-direito",nome:"pneu traseiro direito"},
+  {id:"estepe",nome:"estepe"}
+];
+/* Ordem de todas as fotos do checklist: cada foto obrigatória,
+   logo depois a foto de avaria daquela parte (nos pneus, a de cada
+   pneu marcado) e por fim as avarias avulsas da etapa final. */
+function locFotoOrdem(){
+  var ordem=[];
+  LOC_FOTOS.forEach(function(f){
+    ordem.push(f.key);
+    if(f.key==="pneus"){
+      ordem.push("avaria-pneus");
+      LOC_AVARIA_PNEUS.forEach(function(p){ordem.push("avaria-pneu-"+p.id)});
+    }else ordem.push("avaria-"+f.key);
+  });
+  return ordem.concat(["avaria-1","avaria-2","avaria-3","avaria-4"]);
+}
 var LOC_ITENS=[
   {id:"documento",icone:"📄",titulo:"Documento do carro entregue?",
    sub:"O CRLV foi junto com o carro?"},
@@ -15084,9 +15130,9 @@ function locComparacaoHTML(loc){
     var f=chk.fotos.filter(function(x){return x.key===key})[0];
     return f&&f.url?f.url:null;
   }
-  var keys=LOC_FOTOS.map(function(f){return f.key});
-  ["avaria-1","avaria-2","avaria-3","avaria-4"].forEach(function(k){
-    if(fotoDe(ent,k)||fotoDe(dev,k))keys.push(k);
+  var obrigatorias=LOC_FOTOS.map(function(f){return f.key});
+  var keys=locFotoOrdem().filter(function(k){
+    return obrigatorias.indexOf(k)>=0||fotoDe(ent,k)||fotoDe(dev,k);
   });
   var html='<h2 class="vt-sec-titulo">🔍 Entrega × devolução</h2>'+
     '<p class="vt-sec-sub">Lado a lado: como o carro saiu e como ele voltou.</p>'+
@@ -15419,17 +15465,21 @@ function locAbrirChecklist(tipo){
   for(var i=0;i<LOC_FOTOS.length;i++){
     if(!fotos[LOC_FOTOS[i].key]){step=i;break}
   }
+  /* pneus já fotografados voltam marcados no desenho */
+  var pneusAvariaSel=LOC_AVARIA_PNEUS.filter(function(p){
+    return !!fotos["avaria-pneu-"+p.id];
+  }).map(function(p){return p.id});
   locState.check={tipo:tipo,step:step,fotos:fotos,estado:estado,
-    erro:"",salvando:false};
+    pneusAvariaSel:pneusAvariaSel,erro:"",salvando:false};
   locState.bannerChecklist=null;
   locState.view="checklist";
   locRender();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function locFotoSlotHTML(key){
+function locFotoSlotHTML(key,titulo){
   var check=locState.check;
   var foto=check.fotos[key];
-  var nome=LOC_FOTO_NOMES[key]||key;
+  var nome=(typeof titulo==="string"&&titulo)?titulo:(LOC_FOTO_NOMES[key]||key);
   var corpo;
   if(foto&&foto.url){
     corpo='<img class="vt-preview" src="'+esc(foto.url)+'" alt="Foto: '+esc(nome)+'">'+
@@ -15455,6 +15505,68 @@ function locFotoSlotHTML(key){
       ?'<button class="btn btn-brand btn-block" data-loc-reenviar="'+key+'" type="button" style="margin-top:10px">Tentar guardar de novo</button>'
       :"")+
     '</div>';
+}
+/* Etapa dos pneus: desenho do carro visto de cima (4 pneus +
+   estepe, igual ao seletor da Vistoria) para marcar qual pneu está
+   com avaria. Cada pneu marcado abre a foto dele aqui embaixo, com
+   o nome do pneu. Opcional e não bloqueia o avanço. */
+function locPneusAvariaHTML(){
+  var sel=locState.check.pneusAvariaSel||[];
+  function pneu(id,x,y){
+    var on=sel.indexOf(id)>=0;
+    var p=LOC_AVARIA_PNEUS.filter(function(q){return q.id===id})[0];
+    return '<g class="vt-pneu'+(on?" ruim":"")+'" data-loc-pneu-avaria="'+id+
+      '" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+
+      esc(p?p.nome:id)+(on?" com avaria marcado":"")+'">'+
+      '<rect x="'+x+'" y="'+y+'" width="20" height="38" rx="8"/>'+
+      (on?'<text x="'+(x+10)+'" y="'+(y+25)+'" text-anchor="middle">✕</text>':"")+'</g>';
+  }
+  var estepeOn=sel.indexOf("estepe")>=0;
+  var marcados=LOC_AVARIA_PNEUS.filter(function(p){
+    return sel.indexOf(p.id)>=0});
+  return '<div class="vt-slot"><h3>🔨 Foto de avaria desta parte (opcional)</h3>'+
+    '<p style="margin:0 0 4px;color:var(--muted);font-size:15px;line-height:1.55;font-weight:600">'+
+    'Algum pneu com avaria? <b style="color:var(--brand-ink)">Toque no pneu no desenho</b> '+
+    'e tire a foto dele de perto. Pode marcar mais de um. Se está tudo certo, é só avançar.</p>'+
+    '<svg class="vt-pneus-svg" viewBox="0 0 340 190" role="group" aria-label="Desenho do carro visto de cima para marcar o pneu com avaria">'+
+    '<path class="vt-pneus-corpo" d="M52,38 Q34,44 32,72 L32,118 Q34,146 52,152 L288,152 Q308,146 310,118 L310,72 Q308,44 288,38 Z"/>'+
+    '<path class="vt-pneus-vidro" d="M128,52 L150,60 L150,130 L128,138 Z"/>'+
+    '<rect class="vt-pneus-vidro" x="150" y="60" width="66" height="70" rx="12"/>'+
+    '<path class="vt-pneus-vidro" d="M216,60 L238,52 L238,138 L216,130 Z"/>'+
+    /* frente para a esquerda: o lado esquerdo do carro é a borda
+       de baixo do desenho, o direito é a de cima */
+    pneu("dianteiro-direito",44,22)+pneu("dianteiro-esquerdo",44,130)+
+    pneu("traseiro-direito",276,22)+pneu("traseiro-esquerdo",276,130)+
+    '<g class="vt-pneu'+(estepeOn?" ruim":"")+'" data-loc-pneu-avaria="estepe" role="button" tabindex="0" '+
+    'aria-pressed="'+estepeOn+'" aria-label="estepe'+(estepeOn?" com avaria marcado":"")+'">'+
+    '<circle cx="270" cy="95" r="17"/><circle class="vt-pneu-centro" cx="270" cy="95" r="7"/>'+
+    (estepeOn?'<text x="270" y="101" text-anchor="middle">✕</text>':"")+'</g>'+
+    '<text class="vt-deco-txt" x="54" y="182" text-anchor="middle">FRENTE</text>'+
+    '<text class="vt-deco-txt" x="286" y="182" text-anchor="middle">TRÁS</text>'+
+    '<text class="vt-deco-txt" x="270" y="128" text-anchor="middle">ESTEPE</text></svg>'+
+    (marcados.length
+      ?'<p class="vt-pneus-lista">🔨 Marcado: '+marcados.map(function(p){
+          return esc(p.nome)}).join(" · ")+
+        '. Tire a foto de cada um aqui embaixo.</p>'
+      :'<p style="margin:6px 0 0;color:var(--muted);font-size:14.5px;font-weight:700">Nenhum pneu marcado.</p>')+
+    '</div>'+
+    marcados.map(function(p){
+      return locFotoSlotHTML("avaria-pneu-"+p.id);
+    }).join("");
+}
+function locTogglePneuAvaria(id){
+  if(!locState.check)return;
+  var sel=locState.check.pneusAvariaSel||(locState.check.pneusAvariaSel=[]);
+  var i=sel.indexOf(id);
+  if(i>=0){
+    var foto=locState.check.fotos["avaria-pneu-"+id];
+    if(foto&&foto.url){
+      toast("Essa foto já está guardada. Se quiser, refaça a foto dela aqui embaixo.");
+      return;
+    }
+    sel.splice(i,1);
+  }else sel.push(id);
+  locRender();
 }
 function locChecklistEstadoHTML(){
   var estado=locState.check.estado;
@@ -15524,7 +15636,11 @@ function locChecklistHTML(){
     html+='<h1 class="vt-foto-titulo">'+foto.icone+' '+esc(foto.titulo)+'</h1>'+
       locFotoSlotHTML(foto.key)+
       '<div class="vt-olhar">👀 <b>O que olhar:</b> '+foto.olhar+'</div>'+
-      '<div class="vt-nav">'+
+      (foto.key==="pneus"
+        ?locPneusAvariaHTML()
+        :locFotoSlotHTML("avaria-"+foto.key,
+            "🔨 Foto de avaria desta parte (opcional)"))+
+      '<div class="vt-nav loc-check-nav">'+
       '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button" '+
       (check.step===0?"disabled":"")+'>← Anterior</button>'+
       '<button class="btn btn-accent" data-loc-action="check-proxima" type="button" '+
@@ -15535,13 +15651,13 @@ function locChecklistHTML(){
     html+='<h1 class="vt-foto-titulo">🔨 Tem alguma avaria?</h1>'+
       '<p class="vt-sec-sub">Se o carro tem risco, amassado ou qualquer marca, fotografe de perto (até 4 fotos). Se está tudo certo, é só avançar.</p>'+
       ["avaria-1","avaria-2","avaria-3","avaria-4"].map(locFotoSlotHTML).join("")+
-      '<div class="vt-nav">'+
+      '<div class="vt-nav loc-check-nav">'+
       '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button">← Anterior</button>'+
       '<button class="btn btn-accent" data-loc-action="check-proxima" type="button">Continuar →</button></div>';
   }else{
     html+=locChecklistEstadoHTML()+
       (check.erro?'<div class="cp-error" role="alert">'+esc(check.erro)+'</div>':"")+
-      '<div class="vt-nav">'+
+      '<div class="vt-nav loc-check-nav">'+
       '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button">← Anterior</button>'+
       '<button class="btn btn-accent'+(check.salvando?" is-waiting":"")+
       '" data-loc-action="check-salvar" type="button" '+
@@ -15979,8 +16095,7 @@ function locSalvarChecklist(){
    fotos e estado, entrega × devolução. Custo R$ 0. */
 function locPrintFotosHTML(chk,titulo){
   if(!chk||!chk.fotos.length)return "";
-  var ordem=LOC_FOTOS.map(function(f){return f.key})
-    .concat(["avaria-1","avaria-2","avaria-3","avaria-4"]);
+  var ordem=locFotoOrdem();
   var fotos=ordem.map(function(k){
     var f=chk.fotos.filter(function(x){return x.key===k})[0];
     return f&&f.url?{key:k,url:f.url}:null;
@@ -16053,7 +16168,14 @@ function locPrintHTML(){
   var dev=loc.checklists?loc.checklists.devolucao:null;
   var compara="";
   if(ent&&dev&&ent.fotos.length&&dev.fotos.length){
-    var keys=LOC_FOTOS.map(function(f){return f.key});
+    var obrigatoriasPdf=LOC_FOTOS.map(function(f){return f.key});
+    var keys=locFotoOrdem().filter(function(k){
+      function tem(chk){
+        var f=chk.fotos.filter(function(x){return x.key===k})[0];
+        return !!(f&&f.url);
+      }
+      return obrigatoriasPdf.indexOf(k)>=0||tem(ent)||tem(dev);
+    });
     compara=sec("🔍 Entrega × devolução",
       '<table style="width:100%;border-collapse:collapse"><tr>'+
       '<th style="padding:8px;color:#5a6b85;text-align:left;font-size:13px">Foto</th>'+
@@ -16243,6 +16365,11 @@ document.addEventListener("click",function(e){
   }
   var checklist=e.target.closest("[data-loc-checklist]");
   if(checklist){locAbrirChecklist(checklist.getAttribute("data-loc-checklist"));return}
+  var pneuAvaria=e.target.closest("[data-loc-pneu-avaria]");
+  if(pneuAvaria&&locState.check){
+    locTogglePneuAvaria(pneuAvaria.getAttribute("data-loc-pneu-avaria"));
+    return;
+  }
   var exemplo=e.target.closest("[data-loc-exemplo]");
   if(exemplo&&locState.check){
     var exKey=exemplo.getAttribute("data-loc-exemplo");
