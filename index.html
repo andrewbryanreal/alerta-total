@@ -6998,7 +6998,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1408";
+const APP_VERSION = "2026-12-23-1423";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10673,6 +10673,9 @@ var APLICACOES=[
   {id:"vistoria",icone:"🔎",nome:"Vistoria do carro na compra",
    descricao:"Confira o carro foto a foto antes de fechar negócio.",
    tab:"vistoria",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
+  {id:"controle-locacao",icone:"🔑",nome:"Controle de locação",
+   descricao:"Alugou seu carro? Controle pagamentos, fotos e devolução.",
+   tab:"controle-locacao",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
   {id:"radar",icone:"🎯",nome:"Radar de tag",
    descricao:"Encontre a tag escondida no seu carro.",
    tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
@@ -10690,10 +10693,7 @@ var APLICACOES=[
    tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
   {id:"pecas-por-placa",icone:"🔩",nome:"Peças por placa",
    descricao:"Saiba as peças do seu carro pela placa",
-   tab:"pecas-por-placa",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
-  {id:"controle-locacao",icone:"🔑",nome:"Controle de locação",
-   descricao:"Alugou seu carro? Controle pagamentos, fotos e devolução.",
-   tab:"controle-locacao",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"}
+   tab:"pecas-por-placa",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"}
 ];
 /* GRADE de aplicações (teste — Andrew, 21/12/2026): true = grade
    de 2 colunas estilo gaveta de apps do celular; false = volta à
