@@ -3497,6 +3497,34 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .loc-perigo .hold-delete{width:100%;margin-bottom:10px}
 @media(max-width:380px){.loc-periodos{grid-template-columns:1fr}.loc-periodo{min-height:64px}.loc-comb{grid-template-columns:repeat(3,1fr)}.loc-datas{grid-template-columns:1fr}.loc-semana{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.loc-card,.loc-veiculo,.loc-periodo{transition:none}}
+/* Recebimento Automático Alerta Total (Andrew, 2026-12-23): card
+   com botão deslizante no fim da Nova locação, tela de passos com
+   envio manual do link, seção no detalhe e página pública de
+   autorização do locatário (#/recebimento/TOKEN). */
+.loc-rec-card{background:var(--card);border:2px solid var(--line2);border-radius:21px;padding:18px;box-shadow:var(--shadow);margin:22px 0 16px}
+.loc-rec-card.on{border-color:var(--ok);background:var(--ok-bg)}
+.loc-rec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.loc-rec-head h2{margin:0;font-size:20px;font-weight:900;color:var(--brand-ink);line-height:1.3}
+.loc-rec-card .switch{flex:none;margin-top:2px}
+.loc-rec-card .switch:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.loc-rec-card p{margin:11px 0 0;color:var(--ink2);font-size:15.5px;line-height:1.55;font-weight:600}
+.loc-rec-card p b{color:var(--brand-ink)}
+.loc-rec-exemplo{background:var(--blue-bg);border-radius:14px;padding:13px 15px;font-weight:800!important;color:var(--brand-ink)!important}
+.loc-rec-card.on .loc-rec-exemplo{background:var(--card)}
+.loc-rec-estado{font-size:14.5px!important;color:var(--muted)!important}
+.loc-rec-obrig{background:var(--warn-bg);border:1.5px solid #f2d5a7;border-radius:14px;padding:12px 14px;margin:0 0 14px;color:var(--warn-ink);font-size:14.5px;font-weight:700;line-height:1.5}
+.loc-rec-passo{display:flex;gap:13px;background:var(--card);border:1.5px solid var(--line);border-radius:21px;padding:17px 18px;box-shadow:var(--shadow);margin-bottom:13px}
+.loc-rec-passo>div{flex:1;min-width:0}
+.loc-rec-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900}
+.loc-rec-passo h2{margin:4px 0 6px;font-size:18px;font-weight:900;color:var(--brand-ink);line-height:1.35}
+.loc-rec-passo p{margin:0 0 12px;color:var(--ink2);font-size:15px;line-height:1.55;font-weight:600}
+.loc-rec-passo p:last-child{margin-bottom:0}
+.loc-rec-envios{display:grid;gap:10px;margin-top:12px}
+.loc-rec-envio-btn{padding:16px 18px;font-size:16.5px;text-decoration:none}
+.loc-rec-nota{margin:12px 0 0;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.55}
+.rec-pub-aceite{display:flex;gap:12px;align-items:flex-start;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:16px;padding:16px;cursor:pointer;font-size:16px;line-height:1.5;color:var(--ink2)}
+.rec-pub-aceite input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:var(--brand)}
+@media(prefers-reduced-motion:reduce){.loc-rec-card .switch{transition:none}}
 /* Manutenções (Andrew, 2026-12-23): registrar custo de manutenção
    dentro de cada carro + parte "Manutenções" no Painel (total e por
    carro). Grátis nos planos pagos; conta grátis vê cadeado discreto.
@@ -6952,6 +6980,23 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
   </main>
 </div>
 
+<!-- ================= RECEBIMENTO AUTOMÁTICO (pública, pelo link do locatário) =================
+     Página isolada: sem menu do sistema, sem login, sem Maria. Só o
+     resumo da locação e o aceite do débito automático via Pix. -->
+<div class="view" id="view-recebimento">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <span class="logo">
+        <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Alerta <em>Total</em><small>Recebimento Automático</small></span>
+      </span>
+    </div>
+  </header>
+  <main class="legal-shell" style="max-width:680px;padding-top:22px">
+    <div id="rec-root"><div class="card ct-empty">Carregando a autorização…</div></div>
+  </main>
+</div>
+
 <!-- ================= EXCLUIR CONTA (pública) ================= -->
 <div class="view" id="view-excluir-conta">
   <header class="topbar">
@@ -7053,6 +7098,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     else if(route==="privacidade"||route==="termos")view="legal";
     else if(route==="excluir-conta")view="excluir-conta";
     else if(route==="assinar")view="assinar";
+    else if(route==="recebimento")view="recebimento";
     else if(hint&&!/access_token=|code=/.test(h)){
       var last=null;
       try{last=sessionStorage.getItem("alerta_last_route")}catch(e){}
@@ -7063,7 +7109,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       if(!route&&last&&last==="aplicacoes/vistoria")tab="vistoria";
       if(!route&&last&&last==="aplicacoes/controle-locacao")tab="controle-locacao";
     }
-    ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
+    ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar","recebimento"].forEach(function(v){
       var el=document.getElementById("view-"+v);
       if(el)el.classList.toggle("active",v===view);
     });
@@ -7108,7 +7154,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1625";
+const APP_VERSION = "2026-12-23-1639";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7368,6 +7414,7 @@ var ROUTES={
   ferramentas:{view:"app",tab:"aplicacoes"},
   "verificar-contrato":{view:"verificar-contrato"},
   assinar:{view:"assinar"},
+  recebimento:{view:"recebimento"},
   pagamento:{view:"app",tab:"pagamento"},
   "carro-extra":{view:"app",tab:"carro-extra"},
   sucesso:{view:"app",tab:"sucesso"},
@@ -7526,6 +7573,11 @@ function routeFromHash(){
     var tk=String(parts[1]||"").replace(/[^A-Za-z0-9._~-]/g,"").slice(0,300);
     return tk?"assinar/"+tk:"assinar";
   }
+  /* autorização pública do locatário: #/recebimento/TOKEN (sem login) */
+  if(r==="recebimento"){
+    var rk=String(parts[1]||"").replace(/[^A-Za-z0-9._~-]/g,"").slice(0,300);
+    return rk?"recebimento/"+rk:"recebimento";
+  }
   return ROUTES[r]?r:"__unknown__";
 }
 function routeBase(route){return String(route||"").split("/")[0]}
@@ -7570,6 +7622,7 @@ function currentRoute(){
   if(currentView==="consulta")return "consulta";
   if(currentView==="vigia")return "vigia-em-acao";
   if(currentView==="assinar")return "assinar"+(typeof publicSignToken!=="undefined"&&publicSignToken?"/"+publicSignToken:"");
+  if(currentView==="recebimento")return "recebimento"+(typeof publicRecToken!=="undefined"&&publicRecToken?"/"+publicRecToken:"");
   return "inicio";
 }
 function setPendingRoute(route){
@@ -7656,10 +7709,10 @@ function showView(name,opts){
   }
   if(name!=="assinar"&&typeof stopPsCamera==="function")stopPsCamera();
   currentView=name;
-  ["landing","login","app","consulta","legal","vigia","excluir-conta","conta-excluida","assinar"].forEach(function(v){
+  ["landing","login","app","consulta","legal","vigia","excluir-conta","conta-excluida","assinar","recebimento"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
-  if(name!=="consulta"&&name!=="legal"&&name!=="vigia"&&name!=="excluir-conta"&&name!=="conta-excluida"&&name!=="assinar")lastView=name;
+  if(name!=="consulta"&&name!=="legal"&&name!=="vigia"&&name!=="excluir-conta"&&name!=="conta-excluida"&&name!=="assinar"&&name!=="recebimento")lastView=name;
   if(name==="consulta")renderConsultPlanInvite();
   if(name==="app")rememberRoute(currentRoute());
   if(name==="landing"&&!opts.keepPending)clearPendingRoute();
@@ -8738,6 +8791,10 @@ function applyRoute(route,opts){
     openPublicSign(route.split("/")[1]||"",opts);
     return;
   }
+  if(def.view==="recebimento"&&typeof openPublicRecebimento==="function"){
+    openPublicRecebimento(route.split("/")[1]||"",opts);
+    return;
+  }
   showView(def.view,opts);
 }
 function applyInitialRoute(){
@@ -9193,7 +9250,7 @@ function maybeWhatsGate(){
   var autoSend=waAutoSendNext;
   waAutoSendNext=false;
   if(!BACKEND_READY||!state.logged||!profileLoaded||!state.profile)return;
-  if(currentView==="assinar")return; /* página pública do cliente: nada do sistema por cima */
+  if(currentView==="assinar"||currentView==="recebimento")return; /* página pública do cliente: nada do sistema por cima */
   if(profileIsBanned(state.profile))return;
   if(!whatsappNeedsConfirm(state.profile))return;
   if(waGateDismissed||waGateOpen)return;
@@ -13762,7 +13819,7 @@ function locEstadoVazio(){
   return {combustivel:null,km:null,avarias:"",itens:itens,obs:""};
 }
 function locNovaDraft(){
-  return {vehicle_id:"",nome:"",whatsapp:"",cpf:"",cnhDataUrl:"",
+  return {vehicle_id:"",nome:"",whatsapp:"",email:"",recebimento:false,cpf:"",cnhDataUrl:"",
     cnhPdfDataUrl:"",cnhPdfNome:"",
     periodo:"",valor:"",caucao:"",dia_pagamento:null,inicio:locHojeISO(),
     fim_previsto:"",observacoes:""};
@@ -13936,7 +13993,8 @@ var locState={blocked:false,local:false,view:"inicio",carregando:false,
   encAberto:false,encData:"",encObs:"",encCaucaoDevolvido:null,
   encCaucaoValor:"",encCaucaoData:"",caucaoAberto:false,
   caucaoValor:"",caucaoData:"",bannerChecklist:null,check:null,
-  dashboard:null,dashGrafico:"",dashCarregando:false};
+  dashboard:null,dashGrafico:"",dashCarregando:false,
+  recToken:null,recTokenLocId:null,recBusy:false,recErro:"",recCopiado:false};
 function locLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function locErroMsg(err){
   var msg=String((err&&err.message)||"").trim();
@@ -14003,6 +14061,151 @@ function locMoneyInputValor(n){
 function locVeiculoNome(v){
   if(!v)return "Veículo";
   return v.apelido||v.modelo||"Veículo";
+}
+/* ---------- Recebimento Automático Alerta Total (Andrew, 2026-12-23) ----------
+   Card no fim da Nova locação com botão deslizante: ligado, o Pix é
+   debitado direto da conta do locatário (ele autoriza uma vez só
+   pelo link público #/recebimento/TOKEN) e o dinheiro cai na conta
+   do dono, menos nossa taxa de R$ 20 por pagamento recebido, com
+   aviso de vencimento no WhatsApp e no e-mail incluído. Ligado,
+   WhatsApp e e-mail do locatário são obrigatórios; desligado,
+   opcionais. O envio do link é sempre manual, com toque do dono
+   (igual aos contratos). A ativação do débito ainda está sendo
+   concluída: a tela registra a autorização e avisa quando o
+   primeiro débito for programado — nunca promete que já debita.
+   Back: Edge `locacao` (criar com locatario_email +
+   recebimento_automatico, gerar_link_recebimento,
+   autorizacao_info, autorizacao_confirmar). */
+var LOC_REC_TAXA=20;
+function locEmailValido(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email||"").trim());
+}
+function locWhatsDigitos(w){
+  var d=String(w||"").replace(/\D/g,"");
+  if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);
+  return d;
+}
+function locRecLink(token){
+  return "https://alertatotal.app/#/recebimento/"+String(token||"");
+}
+function locRecExemploTexto(valorRaw){
+  var valor=calcParseValor(valorRaw);
+  if(!isNaN(valor)&&valor>LOC_REC_TAXA)
+    return "💡 Com o seu valor: locação de "+fmtMoney(valor)+
+      " → cai "+fmtMoney(valor-LOC_REC_TAXA)+" na sua conta.";
+  return "💡 Exemplo: locação de R$ 1.500,00 → cai R$ 1.480,00 na sua conta.";
+}
+function locRecStatusTexto(rec){
+  if(!rec||!rec.ligado)return "⚪ Desligado";
+  if(rec.status==="autorizacao_registrada")
+    return "✅ Autorização registrada"+
+      (rec.autorizado_em?" em "+locDataBR(rec.autorizado_em):"");
+  if(rec.status==="cancelado")
+    return "⚪ Autorização cancelada pelo locatário";
+  return "⏳ Aguardando o locatário autorizar";
+}
+/* card de oferta no fim da Nova locação (antes do botão Criar) */
+function locRecCardHTML(d){
+  var on=!!d.recebimento;
+  return '<div class="loc-rec-card'+(on?" on":"")+'">'+
+    '<div class="loc-rec-head"><h2>💸 Recebimento Automático Alerta Total</h2>'+
+    '<button class="switch" role="switch" aria-checked="'+on+'" '+
+    'aria-label="Ligar o Recebimento Automático" data-loc-rec-toggle type="button"></button></div>'+
+    '<p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só.</p>'+
+    '<p><b>Nossa taxa: R$ 20 por pagamento recebido.</b> Se o locatário não pagar, você não paga nada.</p>'+
+    '<p>📲 A gente avisa seu locatário no WhatsApp e no e-mail antes de vencer — já incluído.</p>'+
+    '<p class="loc-rec-exemplo" id="loc-rec-exemplo">'+esc(locRecExemploTexto(d.valor))+'</p>'+
+    '<p class="loc-rec-estado">'+(on
+      ?"✅ <b>Ligado.</b> O WhatsApp e o e-mail do locatário viram obrigatórios aqui em cima. Depois de criar, você envia o link de autorização pra ele."
+      :"Desligado. Toque no botão para ligar e receber automático.")+'</p>'+
+    '</div>';
+}
+/* botões de envio manual do link de autorização (nada sai sozinho):
+   pelo WhatsApp do dono, pelo e-mail do dono (mailto) ou copiar */
+function locRecEnvioHTML(loc,token){
+  var link=locRecLink(token);
+  var nome=(loc.locatario&&loc.locatario.nome)||"";
+  var modelo=(loc.veiculo&&loc.veiculo.modelo)||"carro";
+  var placa=(loc.veiculo&&loc.veiculo.placa)||"";
+  var texto="Olá, "+nome+"! Para facilitar o pagamento da locação do "+
+    modelo+(placa?" ("+placa+")":"")+
+    ", autorize o débito automático via Pix neste link: "+link+
+    " É uma autorização só — depois o pagamento cai automático na data combinada.";
+  var whats=locWhatsDigitos(loc.locatario&&loc.locatario.whatsapp);
+  var email=String((loc.locatario&&loc.locatario.email)||"").trim();
+  var html='<input class="ct-send-link" readonly value="'+esc(link)+
+    '" aria-label="Link de autorização do débito automático" style="margin:0 0 4px">'+
+    '<div class="loc-rec-envios">';
+  if(whats)
+    html+='<a class="loc-wa-btn" href="https://wa.me/55'+whats+'?text='+
+      encodeURIComponent(texto)+'" target="_blank" rel="noopener noreferrer">'+
+      '💬 Enviar pelo meu WhatsApp</a>';
+  if(email)
+    html+='<a class="btn btn-brand btn-block loc-rec-envio-btn" href="mailto:'+
+      esc(email)+'?subject='+
+      encodeURIComponent("Autorização de débito automático — locação do "+modelo)+
+      '&body='+encodeURIComponent(texto.replace(link,"\n\n"+link+"\n"))+
+      '">✉️ Enviar por e-mail</a>';
+  html+='<button class="btn btn-ghost btn-block loc-rec-envio-btn" '+
+    'data-loc-rec-copiar="'+esc(link)+'" type="button">'+
+    (locState.recCopiado?"✅ Link copiado!":"📋 Copiar link")+'</button></div>';
+  return html;
+}
+/* tela de passos logo depois de criar com o recebimento ligado */
+function locRecPassosHTML(){
+  var loc=locState.atual;
+  if(!loc)return locInicioHTML();
+  var nome=(loc.locatario&&loc.locatario.nome)||"o locatário";
+  return '<button class="sub-back" data-loc-action="voltar-lista" type="button">← Voltar às locações</button>'+
+    '<div class="cp-head"><h1>💸 Recebimento Automático</h1>'+
+    '<p>Locação criada! ✅ Falta só <b>'+esc(nome)+'</b> autorizar o débito. São 3 passos rapidinhos:</p></div>'+
+    '<div class="loc-rec-passo"><span class="loc-rec-num" aria-hidden="true">1</span><div>'+
+    '<h2>Envie o link de autorização pro locatário</h2>'+
+    '<p><b>Nada é enviado sozinho.</b> Escolha como você quer mandar o link pra '+esc(nome)+':</p>'+
+    locRecEnvioHTML(loc,locState.recToken)+
+    '</div></div>'+
+    '<div class="loc-rec-passo"><span class="loc-rec-num" aria-hidden="true">2</span><div>'+
+    '<h2>O locatário abre o link e autoriza uma vez só</h2>'+
+    '<p>Ele confere o carro, o valor e o dia do pagamento e toca em autorizar. Não precisa criar conta nem baixar nada.</p>'+
+    '</div></div>'+
+    '<div class="loc-rec-passo"><span class="loc-rec-num" aria-hidden="true">3</span><div>'+
+    '<h2>O débito cai automático na data combinada</h2>'+
+    '<p>Todo período o Pix é debitado direto da conta do locatário e cai na sua conta, menos nossa taxa de <b>R$ 20</b> por pagamento recebido. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer — já incluído.</p>'+
+    '</div></div>'+
+    '<div class="vt-aviso">⏳ <b>Estamos concluindo a ativação do débito automático.</b> A autorização do locatário já fica registrada e a gente te avisa quando o primeiro débito for programado. Até lá, combine o pagamento do jeito de sempre.</div>'+
+    '<button class="btn btn-accent btn-block cp-btn" data-loc-checklist="entrega" type="button">📸 Seguir para o checklist de entrega</button>'+
+    '<button class="btn btn-ghost btn-block" data-loc-action="rec-ver-locacao" type="button" style="margin-top:10px;padding:16px;font-size:16.5px">Ver a locação</button>'+
+    '<p class="cp-count">Se precisar enviar o link de novo, ele fica na locação, em Recebimento Automático.</p>';
+}
+/* seção do Recebimento Automático no detalhe (só quando ligado) */
+function locRecDetalheHTML(loc){
+  var rec=loc.recebimento;
+  if(!rec||!rec.ligado)return "";
+  var encerrada=loc.status==="encerrada"||loc.status==="cancelada";
+  var temLink=!!(locState.recToken&&locState.recTokenLocId===loc.id);
+  var html='<h2 class="vt-sec-titulo">💸 Recebimento Automático</h2><div class="cp-card">'+
+    '<div class="cp-row"><span>Situação</span><b>'+esc(locRecStatusTexto(rec))+'</b></div>'+
+    '<div class="cp-row"><span>Nossa taxa</span><b>'+
+    esc(fmtMoney(rec.taxa||LOC_REC_TAXA))+' por pagamento recebido</b></div>';
+  if(rec.status==="autorizacao_registrada")
+    html+='<p class="loc-rec-nota">⏳ Estamos concluindo a ativação do débito automático. A gente te avisa quando o primeiro débito for programado — até lá, combine o pagamento do jeito de sempre.</p>';
+  else if(!encerrada)
+    html+='<p class="loc-rec-nota">Envie o link de autorização pro locatário: ele autoriza uma vez só e o débito cai automático na data combinada. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer.</p>';
+  if(locState.recErro)
+    html+='<div class="cp-error" role="alert" style="margin:12px 0 0">'+esc(locState.recErro)+'</div>';
+  if(!encerrada){
+    if(temLink)html+='<div style="margin-top:14px">'+locRecEnvioHTML(loc,locState.recToken)+'</div>';
+    html+='<button class="btn '+(temLink?"btn-ghost":"btn-accent")+' btn-block'+
+      (locState.recBusy?" is-waiting":"")+
+      '" data-loc-action="rec-gerar-link" type="button" style="margin-top:12px;padding:16px;font-size:16.5px" '+
+      (locState.recBusy?'disabled aria-busy="true"':"")+'>'+
+      (locState.recBusy
+        ?'<span class="btn-spinner" aria-hidden="true"></span><span>Gerando o link…</span>'
+        :temLink?"🔗 Gerar outro link de autorização":"🔗 Gerar novo link de autorização")+
+      '</button>'+
+      '<p class="loc-rec-nota" style="margin-bottom:0">Gerar um link novo faz o link anterior parar de valer. O envio é sempre manual, só quando você toca.</p>';
+  }
+  return html+'</div>';
 }
 function locCall(body){
   if(locState.local)return locLocalCall(body);
@@ -14084,10 +14287,13 @@ function locDemoInit(){
     locacoes:[
       {id:"demo-loc-1",vehicle_id:"demo-onix",
        veiculo:{vehicle_id:"demo-onix",placa:"ABC-1D23",placa_raw:"ABC1D23",modelo:"Chevrolet Onix 1.0"},
-       locatario:{nome:"João Exemplo",whatsapp:"11987654321",cpf:"52998224725",cpf_mascarado:"***.***.247-25",cnh_guardada:true,cnh_tipo:"foto",cnh_nome:"cnh-locatario.jpg",cnh_url:locDemoFotoExemplo("cnh","CNH · demonstração"),cnh_download_url:locDemoFotoExemplo("cnh","CNH · demonstração")},
+       locatario:{nome:"João Exemplo",whatsapp:"11987654321",email:"joao.exemplo@email.com",cpf:"52998224725",cpf_mascarado:"***.***.247-25",cnh_guardada:true,cnh_tipo:"foto",cnh_nome:"cnh-locatario.jpg",cnh_url:locDemoFotoExemplo("cnh","CNH · demonstração"),cnh_download_url:locDemoFotoExemplo("cnh","CNH · demonstração")},
        periodo:"mes",valor:1500,dia_pagamento:diaHoje,inicio:inicioOnix,
        fim_previsto:null,status_gravado:"ativa",observacoes:"Limite de 3.000 km por mês.",
        caucao_valor:1500,caucao_devolvido:false,
+       recebimento:{ligado:true,status:"aguardando_autorizacao",taxa:20,
+         autorizado_em:null,link_expira_em:locISOAddDias(hoje,7)},
+       _recToken:"demo-autorizacao-1",
        caucao_devolucao_valor:null,caucao_devolucao_data:null,
        data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
        pagamentos:[{id:"demo-pag-1",data:inicioOnix,valor:1500,
@@ -14101,11 +14307,13 @@ function locDemoInit(){
        created_at:inicioOnix+"T12:00:00",updated_at:inicioOnix+"T12:00:00"},
       {id:"demo-loc-2",vehicle_id:"demo-gol",
        veiculo:{vehicle_id:"demo-gol",placa:"DEF-2G34",placa_raw:"DEF2G34",modelo:"Volkswagen Gol 1.6"},
-       locatario:{nome:"Maria Exemplo",whatsapp:"11912345678",cpf:"11144477735",cpf_mascarado:"***.***.777-35",cnh_guardada:false,cnh_tipo:null,cnh_nome:null,cnh_url:null,cnh_download_url:null},
+       locatario:{nome:"Maria Exemplo",whatsapp:"11912345678",email:null,cpf:"11144477735",cpf_mascarado:"***.***.777-35",cnh_guardada:false,cnh_tipo:null,cnh_nome:null,cnh_url:null,cnh_download_url:null},
        periodo:"semana",valor:450,
        dia_pagamento:(new Date().getDay()+4)%7,inicio:inicioGol,
        fim_previsto:null,status_gravado:"ativa",observacoes:null,
        caucao_valor:0,caucao_devolvido:false,
+       recebimento:{ligado:false,status:"desligado",taxa:20,
+         autorizado_em:null,link_expira_em:null},
        caucao_devolucao_valor:null,caucao_devolucao_data:null,
        data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
        pagamentos:[{id:"demo-pag-2",data:inicioGol,valor:450,
@@ -14214,6 +14422,8 @@ function locDerivar(loc,detalhe){
     caucao_devolucao_valor:loc.caucao_devolucao_valor===undefined
       ?null:loc.caucao_devolucao_valor,
     caucao_devolucao_data:loc.caucao_devolucao_data||null,
+    recebimento:loc.recebimento||{ligado:false,status:"desligado",
+      taxa:LOC_REC_TAXA,autorizado_em:null,link_expira_em:null},
     data_devolucao:loc.data_devolucao,
     observacao_encerramento:loc.observacao_encerramento,
     encerrada_em:loc.encerrada_em,proximo_vencimento:proximo,
@@ -14293,8 +14503,17 @@ function locDemoAcao(demo,body){
       var err=locDemoErro("Esse carro já está alugado para "+ocupada.locatario.nome+".","VEICULO_EM_LOCACAO");
       err.data={locacao_id:ocupada.id};throw err;
     }
-    var whats=String(body.locatario_whatsapp||"").replace(/\D/g,"");
-    if(whats.length>11&&whats.indexOf("55")===0)whats=whats.slice(2);
+    var whats=locWhatsDigitos(body.locatario_whatsapp);
+    var emailDemo=String(body.locatario_email||"").trim();
+    var recLigadoDemo=!!body.recebimento_automatico;
+    if(recLigadoDemo&&!whats)
+      throw locDemoErro("Com o Recebimento Automático ligado, o WhatsApp do locatário é obrigatório.","DADOS_INVALIDOS");
+    if(whats&&(whats.length<10||whats.length>11))
+      throw locDemoErro("Confira o WhatsApp do locatário: precisa ter DDD e o número, como (11) 91234-5678.","DADOS_INVALIDOS");
+    if(recLigadoDemo&&!emailDemo)
+      throw locDemoErro("Com o Recebimento Automático ligado, o e-mail do locatário é obrigatório.","DADOS_INVALIDOS");
+    if(emailDemo&&!locEmailValido(emailDemo))
+      throw locDemoErro("Confira o e-mail do locatário: ele parece inválido. Ex.: joao@email.com","DADOS_INVALIDOS");
     var cpf=body.locatario_cpf?String(body.locatario_cpf).replace(/\D/g,""):"";
     if(!cpf)throw locDemoErro("Informe o CPF de quem vai alugar: ele é obrigatório.","DADOS_INVALIDOS");
     if(!locCpfValido(cpf))throw locDemoErro("Confira o CPF de quem vai alugar: ele parece inválido.","DADOS_INVALIDOS");
@@ -14315,7 +14534,8 @@ function locDemoAcao(demo,body){
     var loc={id:"demo-loc-"+(++demo.seq),vehicle_id:veiculo.vehicle_id,
       veiculo:{vehicle_id:veiculo.vehicle_id,placa:veiculo.placa,
         placa_raw:veiculo.placa_raw,modelo:veiculo.modelo},
-      locatario:{nome:String(body.locatario_nome||"").trim(),whatsapp:whats,
+      locatario:{nome:String(body.locatario_nome||"").trim(),
+        whatsapp:whats||null,email:emailDemo||null,
         cpf:cpf,cpf_mascarado:"***.***."+cpf.slice(6,9)+"-"+cpf.slice(9),
         cnh_guardada:!!cnhTipoDemo,cnh_tipo:cnhTipoDemo,
         cnh_nome:cnhTipoDemo==="pdf"?"cnh-locatario.pdf"
@@ -14328,11 +14548,17 @@ function locDemoAcao(demo,body){
       caucao_valor:Math.round(caucaoValorDemo*100)/100,
       caucao_devolvido:false,caucao_devolucao_valor:null,
       caucao_devolucao_data:null,
+      recebimento:{ligado:recLigadoDemo,
+        status:recLigadoDemo?"aguardando_autorizacao":"desligado",
+        taxa:LOC_REC_TAXA,autorizado_em:null,
+        link_expira_em:recLigadoDemo?locISOAddDias(locHojeISO(),7):null},
       data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
       pagamentos:[],checklists:{entrega:null,devolucao:null},
       created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+    if(recLigadoDemo)loc._recToken="demo-autorizacao-"+(++demo.seq);
     demo.locacoes.unshift(loc);
-    return {ok:true,locacao:locDerivar(loc,true)};
+    return {ok:true,locacao:locDerivar(loc,true),
+      recebimento_token:recLigadoDemo?loc._recToken:null};
   }
   if(acao==="detalhar")return {ok:true,locacao:locDerivar(achar(body.id),true)};
   if(acao==="salvar_cnh"){
@@ -14452,6 +14678,29 @@ function locDemoAcao(demo,body){
     achar(body.id);
     demo.locacoes=demo.locacoes.filter(function(l){return l.id!==body.id});
     return {ok:true,excluida:true};
+  }
+  if(acao==="gerar_link_recebimento"){
+    var lr=achar(body.id);
+    if(!lr.recebimento||!lr.recebimento.ligado)
+      throw locDemoErro("O Recebimento Automático não está ligado nesta locação.","DADOS_INVALIDOS");
+    lr._recToken="demo-autorizacao-"+(++demo.seq);
+    if(lr.recebimento.status==="cancelado")
+      lr.recebimento.status="aguardando_autorizacao";
+    lr.recebimento.link_expira_em=locISOAddDias(locHojeISO(),7);
+    return {ok:true,recebimento_token:lr._recToken,
+      locacao:locDerivar(lr,true)};
+  }
+  if(acao==="autorizacao_info"||acao==="autorizacao_confirmar"){
+    var la=demo.locacoes.filter(function(l){
+      return l._recToken&&l._recToken===body.token})[0];
+    if(!la)throw locDemoErro("Este link de autorização não é válido ou já venceu.","TOKEN_INVALIDO");
+    if(acao==="autorizacao_confirmar"){
+      if(la.recebimento&&la.recebimento.status==="autorizacao_registrada")
+        throw locDemoErro("Essa autorização já foi registrada. Não precisa fazer nada de novo.","JA_AUTORIZADO");
+      la.recebimento.status="autorizacao_registrada";
+      la.recebimento.autorizado_em=new Date().toISOString();
+    }
+    return {ok:true,autorizacao:locRecInfoDemo(la)};
   }
   throw locDemoErro("Algo deu errado. Tente de novo.","ACAO_INVALIDA");
 }
@@ -14588,14 +14837,22 @@ function locNovaHTML(){
     }).join("")+'</div>';
   }
   html+='<h2 class="loc-form-sec">👤 Quem alugou?</h2>'+
-    '<p class="loc-form-sub">Nome, WhatsApp e CPF de quem vai ficar com o carro.</p>'+
+    '<p class="loc-form-sub">Nome, WhatsApp, e-mail e CPF de quem vai ficar com o carro.</p>'+
     locAntecedentesHTML()+
     '<div class="field"><label class="f" for="loc-n-nome">Nome completo do locatário</label>'+
     '<input id="loc-n-nome" data-loc-nova="nome" type="text" autocomplete="off" '+
     'placeholder="Ex.: João da Silva" value="'+esc(d.nome)+'"></div>'+
-    '<div class="field"><label class="f" for="loc-n-whats">📱 WhatsApp do locatário</label>'+
+    (d.recebimento
+      ?'<p class="loc-rec-obrig">💸 Com o Recebimento Automático ligado, o WhatsApp e o e-mail do locatário são <b>obrigatórios</b> — é por eles que a gente avisa o vencimento.</p>'
+      :"")+
+    '<div class="field"><label class="f" for="loc-n-whats">📱 WhatsApp do locatário'+
+    (d.recebimento?"":" (opcional)")+'</label>'+
     '<input id="loc-n-whats" data-loc-nova="whatsapp" type="tel" inputmode="tel" '+
     'autocomplete="off" placeholder="(11) 91234-5678" value="'+esc(d.whatsapp)+'"></div>'+
+    '<div class="field"><label class="f" for="loc-n-email">✉️ E-mail do locatário'+
+    (d.recebimento?"":" (opcional)")+'</label>'+
+    '<input id="loc-n-email" data-loc-nova="email" type="email" inputmode="email" '+
+    'autocomplete="off" placeholder="Ex.: joao@email.com" value="'+esc(d.email)+'"></div>'+
     '<div class="field"><label class="f" for="loc-n-cpf">CPF do locatário</label>'+
     '<input id="loc-n-cpf" data-loc-nova="cpf" type="text" inputmode="numeric" '+
     'autocomplete="off" placeholder="000.000.000-00" value="'+esc(d.cpf)+'"></div>'+
@@ -14690,12 +14947,15 @@ function locNovaHTML(){
     '<textarea id="loc-n-obs" data-loc-nova="observacoes" maxlength="500" '+
     'placeholder="Ex.: limite de 3.000 km por mês">'+
     esc(d.observacoes)+'</textarea></div>'+
+    locRecCardHTML(d)+
     '<button class="btn btn-accent btn-block cp-btn'+(locState.busy?" is-waiting":"")+
     '" type="submit" '+(locState.busy?'disabled aria-busy="true"':"")+'>'+
     (locState.busy
       ?'<span class="btn-spinner" aria-hidden="true"></span><span>Criando a locação…</span>'
       :"✅ Criar locação")+'</button>'+
-    '<p class="cp-count">Depois de criar, a gente te mostra o checklist de fotos da entrega.</p>'+
+    '<p class="cp-count">'+(d.recebimento
+      ?"Depois de criar, você envia o link de autorização pro locatário e depois faz o checklist de fotos da entrega."
+      :"Depois de criar, a gente te mostra o checklist de fotos da entrega.")+'</p>'+
     '</form>';
   return html;
 }
@@ -14856,7 +15116,7 @@ function locDetalheHTML(){
     '</span></div>'+
     '<div class="loc-hero-box"><small>Locatário</small><b>'+
     esc(loc.locatario.nome)+'</b><span class="sub">'+
-    esc(locWhatsFmt(loc.locatario.whatsapp))+'</span></div>'+
+    esc(locWhatsFmt(loc.locatario.whatsapp)||loc.locatario.email||"")+'</span></div>'+
     '</div></div>';
   if(loc.observacoes)
     html+='<div class="vt-aviso">📝 '+esc(loc.observacoes)+'</div>';
@@ -14894,11 +15154,16 @@ function locDetalheHTML(){
         :'<button class="btn btn-accent btn-block" data-loc-action="caucao-abrir" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">💵 Registrar devolução do caução</button>')
       :"")+
     '</div>';
+  /* Recebimento Automático (só quando ligado) */
+  html+=locRecDetalheHTML(loc);
   /* locatário */
-  var whatsDigitos=String(loc.locatario.whatsapp||"").replace(/\D/g,"");
+  var whatsDigitos=locWhatsDigitos(loc.locatario.whatsapp);
   html+='<h2 class="vt-sec-titulo">👤 Locatário</h2><div class="cp-card">'+
     '<div class="cp-row"><span>Nome</span><b>'+esc(loc.locatario.nome)+'</b></div>'+
-    '<div class="cp-row"><span>WhatsApp</span><b>'+esc(locWhatsFmt(loc.locatario.whatsapp))+'</b></div>'+
+    (loc.locatario.whatsapp
+      ?'<div class="cp-row"><span>WhatsApp</span><b>'+esc(locWhatsFmt(loc.locatario.whatsapp))+'</b></div>':"")+
+    (loc.locatario.email
+      ?'<div class="cp-row"><span>E-mail</span><b>'+esc(loc.locatario.email)+'</b></div>':"")+
     (loc.locatario.cpf_mascarado
       ?'<div class="cp-row"><span>CPF</span><b>'+esc(loc.locatario.cpf_mascarado)+'</b></div>':"")+
     '<div style="margin-top:14px"><h3 style="margin:0 0 10px;font-size:17px;font-weight:900;color:var(--brand-ink)">🪪 CNH do locatário</h3>'+
@@ -15219,6 +15484,7 @@ function locRender(){
   if(locState.blocked){root.innerHTML=locBlockedHTML();return}
   if(locState.view==="nova")root.innerHTML=locNovaHTML();
   else if(locState.view==="detalhe")root.innerHTML=locDetalheHTML();
+  else if(locState.view==="recebimento-passos")root.innerHTML=locRecPassosHTML();
   else if(locState.view==="checklist")root.innerHTML=locChecklistHTML();
   else root.innerHTML=locInicioHTML();
   /* botões de segurar do detalhe (cancelar/excluir) */
@@ -15274,6 +15540,8 @@ function onControleLocacaoTab(){
 function locAbrirDetalhe(id){
   locState.view="detalhe";
   locState.carregandoDetalhe=true;
+  locState.recToken=null;locState.recTokenLocId=null;
+  locState.recErro="";locState.recCopiado=false;
   locState.pagAberto=false;locState.encAberto=false;
   locState.encCaucaoDevolvido=null;locState.caucaoAberto=false;
   locRender();
@@ -15305,10 +15573,17 @@ function locCriar(){
     return erro("Escolha qual carro foi alugado, tocando no carro da lista.");
   if(String(d.nome||"").trim().length<3)
     return erro("Escreva o nome completo de quem alugou o carro.","loc-n-nome");
-  var whats=String(d.whatsapp||"").replace(/\D/g,"");
-  if(whats.length>11&&whats.indexOf("55")===0)whats=whats.slice(2);
-  if(whats.length<10||whats.length>11)
+  var whats=locWhatsDigitos(d.whatsapp);
+  var email=String(d.email||"").trim();
+  var recLigado=!!d.recebimento;
+  if(recLigado&&!whats)
+    return erro("Com o Recebimento Automático ligado, o WhatsApp do locatário é obrigatório. Escreva o WhatsApp dele com DDD, como (11) 91234-5678.","loc-n-whats");
+  if(whats&&(whats.length<10||whats.length>11))
     return erro("Confira o WhatsApp do locatário: precisa ter DDD e o número, como (11) 91234-5678.","loc-n-whats");
+  if(recLigado&&!email)
+    return erro("Com o Recebimento Automático ligado, o e-mail do locatário é obrigatório. Escreva o e-mail dele, como joao@email.com.","loc-n-email");
+  if(email&&!locEmailValido(email))
+    return erro("Confira o e-mail do locatário: ele parece inválido. Ex.: joao@email.com","loc-n-email");
   var cpf=String(d.cpf||"").replace(/\D/g,"");
   if(!cpf)
     return erro("Informe o CPF do locatário: ele é obrigatório.","loc-n-cpf");
@@ -15333,6 +15608,7 @@ function locCriar(){
   locState.novaError="";locState.busy=true;locRender();
   locCall({action:"criar",vehicle_id:d.vehicle_id,
     locatario_nome:String(d.nome).trim(),locatario_whatsapp:whats,
+    locatario_email:email,recebimento_automatico:recLigado,
     locatario_cpf:cpf,
     cnh_foto_base64:d.cnhDataUrl?d.cnhDataUrl.split(",")[1]:null,
     cnh_pdf_base64:d.cnhPdfDataUrl?d.cnhPdfDataUrl.split(",")[1]:null,
@@ -15344,11 +15620,22 @@ function locCriar(){
     locState.busy=false;
     locState.atual=data.locacao;
     locState.carregado=false;
+    var recToken=(data&&data.recebimento_token)||null;
     locState.nova=locNovaDraft();
-    locState.view="detalhe";
     locState.bannerChecklist="entrega";
     locState.pagAberto=false;locState.encAberto=false;
     locState.encCaucaoDevolvido=null;locState.caucaoAberto=false;
+    locState.recErro="";locState.recCopiado=false;
+    /* com o recebimento ligado, primeiro a tela de passos do link
+       de autorização; o checklist vem logo depois dela */
+    if(recLigado&&recToken){
+      locState.recToken=recToken;
+      locState.recTokenLocId=data.locacao.id;
+      locState.view="recebimento-passos";
+    }else{
+      locState.recToken=null;locState.recTokenLocId=null;
+      locState.view="detalhe";
+    }
     locRender();
     window.scrollTo({top:0,behavior:"smooth"});
     toast("✅ Locação criada!");
@@ -15362,6 +15649,26 @@ function locCriar(){
       return;
     }
     erro(locErroMsg(err));
+  });
+}
+/* gerar um link novo de autorização (o anterior para de valer);
+   o envio continua manual, pelos botões da seção */
+function locRecGerarLink(){
+  var loc=locState.atual;
+  if(!loc||locState.recBusy)return;
+  locState.recBusy=true;locState.recErro="";locRender();
+  locCall({action:"gerar_link_recebimento",id:loc.id}).then(function(data){
+    locState.recBusy=false;locState.recCopiado=false;
+    locAtualizarAtual(data);
+    locState.recToken=(data&&data.recebimento_token)||null;
+    locState.recTokenLocId=loc.id;
+    if(!locState.recToken)
+      locState.recErro="Não conseguimos gerar o link agora. Tente de novo.";
+    locRender();
+  }).catch(function(err){
+    locState.recBusy=false;
+    if(locTratarErro(err))return;
+    locState.recErro=locErroMsg(err);locRender();
   });
 }
 function locSalvarCnh(dataUrl){
@@ -15702,8 +16009,9 @@ function locPrintHTML(){
     esc(plate||"—")+'</span></span>'+
     '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Carro alugado</span><h1>'+
     esc(v.modelo||"Veículo "+cpFmtPlate(plate))+'</h1><p>'+
-    esc("Locatário: "+loc.locatario.nome+" · WhatsApp "+
-      locWhatsFmt(loc.locatario.whatsapp)+
+    esc("Locatário: "+loc.locatario.nome+
+      (loc.locatario.whatsapp?" · WhatsApp "+locWhatsFmt(loc.locatario.whatsapp):"")+
+      (loc.locatario.email?" · E-mail "+loc.locatario.email:"")+
       (loc.locatario.cpf_mascarado?" · CPF "+loc.locatario.cpf_mascarado:""))+
     '</p></span></div>'+
     sec("🔑 Resumo da locação",
@@ -15800,7 +16108,15 @@ document.addEventListener("input",function(e){
   var el=e.target;
   if(!el||!el.getAttribute)return;
   var campo=el.getAttribute("data-loc-nova");
-  if(campo){locState.nova[campo]=el.value;return}
+  if(campo){
+    locState.nova[campo]=el.value;
+    /* exemplo do card acompanha o valor digitado, sem redesenhar */
+    if(campo==="valor"){
+      var exemplo=document.getElementById("loc-rec-exemplo");
+      if(exemplo)exemplo.textContent=locRecExemploTexto(el.value);
+    }
+    return;
+  }
   if(el.id==="loc-e-data"){locState.encData=el.value;return}
   if(el.id==="loc-e-obs"){locState.encObs=el.value;return}
   if(el.id==="loc-e-caucao-valor"){locState.encCaucaoValor=el.value;return}
@@ -15885,6 +16201,22 @@ document.addEventListener("click",function(e){
     locState.dashGrafico=locState.dashGrafico===gid?"":gid;
     locRender();return;
   }
+  var recToggle=e.target.closest("[data-loc-rec-toggle]");
+  if(recToggle){
+    locState.nova.recebimento=!locState.nova.recebimento;
+    locRender();
+    var novoToggle=document.querySelector("[data-loc-rec-toggle]");
+    if(novoToggle)novoToggle.focus({preventScroll:true});
+    return;
+  }
+  var recCopiar=e.target.closest("[data-loc-rec-copiar]");
+  if(recCopiar){
+    ctCopyText(recCopiar.getAttribute("data-loc-rec-copiar")).then(function(ok){
+      if(ok){locState.recCopiado=true;locRender();toast("✅ Link copiado!")}
+      else toast("Não consegui copiar sozinho. Toque no link, segure e copie.");
+    });
+    return;
+  }
   var btn=e.target.closest("[data-loc-action]");
   if(!btn)return;
   var act=btn.getAttribute("data-loc-action");
@@ -15941,7 +16273,194 @@ document.addEventListener("click",function(e){
       window.scrollTo({top:0,behavior:"smooth"});
     }
   }
+  else if(act==="rec-gerar-link")locRecGerarLink();
+  else if(act==="rec-ver-locacao"){
+    locState.view="detalhe";locRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
   else if(act==="check-salvar")locSalvarChecklist();
+});
+
+/* ---------- autorização pública do locatário (#/recebimento/TOKEN) ----------
+   Página isolada para o locatário autorizar o débito automático via
+   Pix sem conta: o token do link é a chave. Sem menu do sistema,
+   sem login, sem Maria — só o resumo da locação e o aceite. Erro do
+   back aparece em português simples, sempre com a saída de pedir um
+   novo link. Na demonstração roda com dados fictícios. */
+var publicRecToken="";
+var recPubState={token:"",info:null,aceite:false,confirmando:false,
+  erro:"",sucesso:false,demo:false,seq:0};
+function locRecInfoDemo(loc){
+  return {locatario_nome:loc.locatario.nome,
+    veiculo_modelo:loc.veiculo.modelo,veiculo_placa:loc.veiculo.placa,
+    periodo:loc.periodo,
+    periodo_label:{dia:"por dia",semana:"por semana",mes:"por mês"}[loc.periodo],
+    valor:loc.valor,dia_pagamento:loc.dia_pagamento,inicio:loc.inicio,
+    status:(loc.recebimento&&loc.recebimento.status)||"aguardando_autorizacao"};
+}
+function recPubMensagem(titulo,texto){
+  document.getElementById("rec-root").innerHTML=
+    '<div class="card" style="padding:30px 26px;text-align:center">'+
+    '<h1 style="font-size:26px;margin:0 0 12px;font-weight:900">'+esc(titulo)+'</h1>'+
+    '<p style="color:var(--muted);line-height:1.65;font-size:16px;margin:0">'+
+    esc(texto)+'</p></div>';
+}
+function recPubDiaTexto(info){
+  if(info.periodo==="mes"&&info.dia_pagamento)
+    return "Todo dia "+info.dia_pagamento;
+  if(info.periodo==="semana"&&info.dia_pagamento!==null&&
+     info.dia_pagamento!==undefined)
+    return (LOC_SEMANA_TODA[info.dia_pagamento]||"toda semana")
+      .replace(/^t/,"T");
+  if(info.periodo==="dia")return "Todo dia";
+  return "Na data combinada";
+}
+function recPubRender(){
+  var info=recPubState.info;
+  var root=document.getElementById("rec-root");
+  if(!info||!root)return;
+  if(recPubState.sucesso||info.status==="autorizacao_registrada"){
+    root.innerHTML='<div class="card ct-success">'+
+      '<span class="ct-success-ic" aria-hidden="true">✅</span>'+
+      '<h2>Autorização registrada!</h2>'+
+      '<p>Autorização registrada. O débito começa quando a ativação for concluída; você será avisado antes do primeiro débito.</p>'+
+      '<p style="margin-bottom:0">🚗 '+esc(info.veiculo_modelo||"Carro")+
+      (info.veiculo_placa?" · placa "+esc(info.veiculo_placa):"")+
+      ' · <b>'+esc(fmtMoney(info.valor))+' '+esc(info.periodo_label||"")+
+      '</b> · '+esc(recPubDiaTexto(info).toLowerCase())+'</p>'+
+      (recPubState.demo
+        ?'<p style="margin-top:14px">Demonstração: nenhum débito de verdade é feito.</p>'
+        :"")+
+      '</div>';
+    return;
+  }
+  if(info.status==="cancelado"){
+    recPubMensagem("Autorização cancelada",
+      "Esta autorização foi cancelada. Se foi engano, peça um novo link para quem te alugou o carro.");
+    return;
+  }
+  root.innerHTML=
+    '<h1 style="font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;font-weight:900">💸 Autorizar débito automático</h1>'+
+    '<p style="color:var(--muted);line-height:1.65;font-size:16px;margin:0 0 22px">Olá, <b>'+
+    esc(info.locatario_nome||"")+'</b>! Quem te alugou o carro pediu pra você autorizar o pagamento automático da locação. Confira os dados:</p>'+
+    '<div class="card">'+
+    '<div class="cp-row"><span>🚗 Carro</span><b>'+esc(info.veiculo_modelo||"—")+'</b></div>'+
+    '<div class="cp-row"><span>Placa</span><b>'+esc(info.veiculo_placa||"—")+'</b></div>'+
+    '<div class="cp-row"><span>💰 Valor</span><b>'+esc(fmtMoney(info.valor))+
+    ' '+esc(info.periodo_label||"")+'</b></div>'+
+    '<div class="cp-row"><span>📅 Dia do pagamento</span><b>'+
+    esc(recPubDiaTexto(info))+'</b></div>'+
+    (info.inicio
+      ?'<div class="cp-row"><span>Começa em</span><b>'+esc(locDataBR(info.inicio))+'</b></div>'
+      :"")+
+    '</div>'+
+    '<div class="card ct-step"><h2>Como funciona</h2>'+
+    '<p>Você autoriza <b>uma vez só</b> e o Pix é debitado direto da sua conta na data combinada. A gente avisa você no WhatsApp e no e-mail antes de vencer. Se mudar de ideia, você pode cancelar a autorização no seu banco quando quiser.</p>'+
+    '<label class="rec-pub-aceite"><input type="checkbox" id="rec-aceite"'+
+    (recPubState.aceite?" checked":"")+
+    '><span><b>Autorizo o débito automático</b> via Pix desta locação, no valor e na data combinados acima.</span></label>'+
+    (recPubState.erro
+      ?'<div class="ct-error" role="alert">⚠️ '+esc(recPubState.erro)+'</div>'
+      :"")+
+    '<button class="btn btn-accent btn-block'+(recPubState.confirmando?" is-waiting":"")+
+    '" id="rec-confirmar" type="button" style="margin-top:16px;padding:18px;font-size:17.5px" '+
+    ((!recPubState.aceite||recPubState.confirmando)?'disabled aria-busy="'+recPubState.confirmando+'"':"")+'>'+
+    (recPubState.confirmando
+      ?'<span class="btn-spinner" aria-hidden="true"></span><span>Registrando…</span>'
+      :"✅ Autorizo o débito automático")+'</button>'+
+    '<p class="hint" style="text-align:center;margin-top:12px">Não precisa criar conta nem baixar nada.'+
+    (recPubState.demo?" Demonstração: nenhum débito de verdade é feito.":"")+'</p>'+
+    '</div>';
+}
+function openPublicRecebimento(token,opts){
+  publicRecToken=String(token||"");
+  recPubState={token:publicRecToken,info:null,aceite:false,
+    confirmando:false,erro:"",sucesso:false,demo:false,
+    seq:recPubState.seq+1};
+  var seq=recPubState.seq;
+  showView("recebimento",opts||{});
+  if(!publicRecToken){
+    recPubMensagem("Link inválido",
+      "Este link de autorização não é válido. Peça um novo link para quem te alugou o carro.");
+    return;
+  }
+  document.getElementById("rec-root").innerHTML=
+    '<div class="card ct-empty">Carregando a autorização…</div>';
+  if(!BACKEND_READY||demoExtraActive()){
+    recPubState.demo=true;
+    /* demonstração: token de locação fictícia criada aqui mostra os
+       dados dela; qualquer outro mostra um exemplo fictício */
+    var demo=locDemoInit();
+    var loc=demo.locacoes.filter(function(l){
+      return l._recToken&&l._recToken===publicRecToken})[0];
+    setTimeout(function(){
+      if(seq!==recPubState.seq||currentView!=="recebimento")return;
+      recPubState.info=loc?locRecInfoDemo(loc)
+        :{locatario_nome:"João Exemplo",veiculo_modelo:"Chevrolet Onix 1.0",
+          veiculo_placa:"ABC-1D23",periodo:"mes",periodo_label:"por mês",
+          valor:1500,dia_pagamento:10,inicio:locHojeISO(),
+          status:"aguardando_autorizacao"};
+      recPubRender();
+    },300);
+    return;
+  }
+  invokeFn("locacao",{action:"autorizacao_info",token:publicRecToken})
+  .then(function(data){
+    if(seq!==recPubState.seq||currentView!=="recebimento")return;
+    recPubState.info=(data&&data.autorizacao)||null;
+    if(!recPubState.info){
+      recPubMensagem("Link inválido",
+        "Este link de autorização não é válido. Peça um novo link para quem te alugou o carro.");
+      return;
+    }
+    recPubRender();
+  },function(err){
+    if(seq!==recPubState.seq||currentView!=="recebimento")return;
+    recPubMensagem("Não conseguimos abrir este link",
+      locErroMsg(err)+" Peça um novo link para quem te alugou o carro.");
+  });
+}
+function recPubConfirmar(){
+  if(recPubState.confirmando||!recPubState.aceite)return;
+  recPubState.confirmando=true;recPubState.erro="";recPubRender();
+  function ok(info){
+    recPubState.confirmando=false;recPubState.sucesso=true;
+    if(info)recPubState.info=info;
+    recPubRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function falhou(err){
+    recPubState.confirmando=false;
+    recPubState.erro=locErroMsg(err);
+    recPubRender();
+  }
+  if(recPubState.demo){
+    setTimeout(function(){
+      var demo=locDemoInit();
+      var loc=demo.locacoes.filter(function(l){
+        return l._recToken&&l._recToken===recPubState.token})[0];
+      if(loc&&loc.recebimento){
+        loc.recebimento.status="autorizacao_registrada";
+        loc.recebimento.autorizado_em=new Date().toISOString();
+      }
+      ok(loc?locRecInfoDemo(loc):null);
+    },400);
+    return;
+  }
+  invokeFn("locacao",{action:"autorizacao_confirmar",
+    token:recPubState.token,aceite:true})
+  .then(function(data){ok(data&&data.autorizacao)},falhou);
+}
+document.addEventListener("change",function(e){
+  if(e.target&&e.target.id==="rec-aceite"){
+    recPubState.aceite=!!e.target.checked;
+    var btn=document.getElementById("rec-confirmar");
+    if(btn)btn.disabled=!recPubState.aceite||recPubState.confirmando;
+  }
+});
+document.addEventListener("click",function(e){
+  if(e.target&&e.target.closest&&e.target.closest("#rec-confirmar"))
+    recPubConfirmar();
 });
 
 /* ---------- Manutenções (Andrew, 2026-12-23) ----------
@@ -21652,7 +22171,7 @@ var enteringApp=null;
 function navigateAfterLogin(){
   if(state.pendingPlan){clearPendingRoute();openContract({replace:true});return}
   if(currentView==="app"){clearPendingRoute();syncHash(true);return}
-  if(currentView==="consulta"||currentView==="legal"||currentView==="vigia"||currentView==="excluir-conta"||currentView==="assinar"){clearPendingRoute();syncHash(true);return}
+  if(currentView==="consulta"||currentView==="legal"||currentView==="vigia"||currentView==="excluir-conta"||currentView==="assinar"||currentView==="recebimento"){clearPendingRoute();syncHash(true);return}
   if(pendingRoute&&isAppRoute(pendingRoute)){
     var pr=pendingRoute;
     clearPendingRoute();
