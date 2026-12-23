@@ -3485,6 +3485,97 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .loc-perigo .hold-delete{width:100%;margin-bottom:10px}
 @media(max-width:380px){.loc-periodos{grid-template-columns:1fr}.loc-periodo{min-height:64px}.loc-comb{grid-template-columns:repeat(3,1fr)}.loc-datas{grid-template-columns:1fr}.loc-semana{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.loc-card,.loc-veiculo,.loc-periodo{transition:none}}
+/* Manutenções (Andrew, 2026-12-23): registrar custo de manutenção
+   dentro de cada carro + parte "Manutenções" no Painel (total e por
+   carro). Grátis nos planos pagos; conta grátis vê cadeado discreto.
+   Back: Edge Function `manutencao`. Mesmo padrão visual das outras
+   aplicações (reusa cp-loading/cp-error e loc-money). */
+.mnt-card{background:var(--card);border:1.5px solid var(--line);border-radius:21px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
+.mnt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mnt-head h2{margin:0;font-size:20px;font-weight:900;color:var(--brand-ink);letter-spacing:-.01em}
+.mnt-total{margin:6px 0 0;color:var(--ink2);font-size:15.5px;font-weight:700;line-height:1.5}
+.mnt-total b{color:var(--brand-ink);font-size:17px}
+.mnt-add-btn{padding:17px 18px;font-size:17px;border-radius:16px;margin-top:14px}
+.mnt-lista{margin-top:6px}
+.mnt-item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.mnt-item:last-child{border-bottom:0}
+.mnt-item-ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue-bg);display:grid;place-items:center;font-size:23px}
+.mnt-item-main{flex:1;min-width:0}
+.mnt-item-main b{display:block;font-size:16px;font-weight:900;color:var(--brand-ink);overflow-wrap:anywhere}
+.mnt-item-main small{display:block;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
+.mnt-item-valor{flex:none;font-size:16px;font-weight:900;color:var(--bad-ink);white-space:nowrap;padding-top:2px}
+.mnt-item-del{flex:none;border:1.5px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;font-weight:900;color:var(--bad-ink);cursor:pointer;min-height:46px}
+.mnt-vazio{margin:12px 0 2px;color:var(--muted);font-size:15px;font-weight:600;line-height:1.55}
+.mnt-loading{display:flex;align-items:center;gap:13px;padding:16px 2px 6px;color:var(--ink2);font-size:15.5px;font-weight:800}
+.mnt-spinner{flex:none;width:34px;height:34px;border-radius:50%;border:5px solid var(--line2);border-top-color:var(--brand);border-right-color:var(--accent);animation:spin .75s linear infinite}
+.mnt-form{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:16px}
+.mnt-form h3{margin:0 0 4px;font-size:17.5px;font-weight:900;color:var(--brand-ink)}
+.mnt-form-sub{margin:0 0 13px;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.5}
+.mnt-tipos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px}
+.mnt-tipos.uma{grid-template-columns:1fr}
+.mnt-tipo{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 6px;font:inherit;font-size:14.5px;font-weight:900;color:var(--brand-ink);cursor:pointer;box-shadow:var(--shadow);min-height:76px;line-height:1.3}
+.mnt-tipo span{display:block;font-size:25px;margin-bottom:4px}
+.mnt-tipo.on{border-color:var(--brand);background:var(--blue-bg)}
+.mnt-form .field{margin-bottom:13px}
+.mnt-form textarea{width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid var(--line);border-radius:15px;background:var(--card2);color:var(--ink);outline:none;font:inherit;font-size:16px;resize:vertical}
+.mnt-form textarea:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
+.mnt-lock{display:flex;gap:13px;align-items:flex-start}
+.mnt-lock-ic{flex:none;width:50px;height:50px;border-radius:15px;background:var(--grey-bg);display:grid;place-items:center;font-size:25px}
+.mnt-lock h2{margin:0 0 4px;font-size:18px;font-weight:900;color:var(--brand-ink)}
+.mnt-lock p{margin:0 0 12px;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.55}
+.mnt-painel-total{margin:0;color:var(--ink2);font-size:16px;font-weight:700;line-height:1.55}
+.mnt-painel-total b{display:block;font-size:30px;font-weight:900;color:var(--brand-ink);letter-spacing:-.02em;line-height:1.15}
+.mnt-carro{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;color:var(--ink);font:inherit;cursor:pointer;margin-top:11px}
+.mnt-carro-main{flex:1;min-width:0}
+.mnt-carro-main b{display:block;font-size:15.5px;font-weight:900;color:var(--brand-ink);overflow-wrap:anywhere}
+.mnt-carro-main small{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-top:2px;line-height:1.4}
+.mnt-carro-total{flex:none;text-align:right;font-size:16px;font-weight:900;color:var(--bad-ink);white-space:nowrap}
+.mnt-carro-total small{display:block;color:var(--muted);font-size:12px;font-weight:800}
+.mnt-carro-arrow{flex:none;color:var(--muted);font-size:20px;font-weight:900}
+@media(max-width:380px){.mnt-tipos{grid-template-columns:1fr 1fr}.mnt-item{flex-wrap:wrap}.mnt-item-valor{margin-left:58px}}
+@media(prefers-reduced-motion:reduce){.mnt-spinner{animation:none}}
+/* Dashboard do Controle de locação (Andrew, 2026-12-23): cartões
+   grandes + seletor de gráfico na home da locação, barras em CSS
+   próprio, sem biblioteca. Back: Edge `locacao` ação dashboard. */
+.loc-dash{margin-bottom:16px}
+.loc-dash-cards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.loc-dash-card{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:15px 16px;box-shadow:var(--shadow)}
+.loc-dash-card small{display:block;color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.03em}
+.loc-dash-card b{display:block;margin-top:3px;font-size:clamp(21px,6vw,26px);font-weight:900;color:var(--brand-ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.loc-dash-card span{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:700;line-height:1.4}
+.loc-dash-card.recebido b{color:var(--ok-ink)}
+.loc-dash-card.manutencao b{color:var(--bad-ink)}
+.loc-dash-card.sobra b{color:var(--ok-ink)}
+.loc-dash-card.sobra.negativo b{color:var(--bad-ink)}
+.loc-dash-card.aberto b{color:var(--warn-ink)}
+.loc-dash-titulo{margin:4px 2px 10px;font-size:17.5px;font-weight:900;color:var(--brand-ink)}
+.loc-dash-ops{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.loc-dash-ops.uma{grid-template-columns:1fr}
+.loc-dash-op{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 10px;font:inherit;font-size:15px;font-weight:900;color:var(--brand-ink);cursor:pointer;box-shadow:var(--shadow);min-height:66px;line-height:1.3}
+.loc-dash-op span{display:block;font-size:23px;margin-bottom:3px}
+.loc-dash-op.on{border-color:var(--brand);background:var(--blue-bg)}
+.loc-dash-chart{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow)}
+.loc-dash-chart h3{margin:0 0 4px;font-size:16.5px;font-weight:900;color:var(--brand-ink)}
+.loc-dash-chart .sub{margin:0 0 12px;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.45}
+.loc-bar-row{margin-top:11px}
+.loc-bar-row:first-of-type{margin-top:0}
+.loc-bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px}
+.loc-bar-top span{color:var(--ink2);font-weight:800;overflow-wrap:anywhere}
+.loc-bar-top b{flex:none;font-weight:900;color:var(--brand-ink);white-space:nowrap}
+.loc-bar-track{height:14px;border-radius:999px;background:var(--track,var(--line));overflow:hidden;margin-top:5px}
+.loc-bar-fill{height:100%;border-radius:999px;min-width:0}
+.loc-bar-fill.recebido{background:var(--ok)}
+.loc-bar-fill.manutencao{background:var(--bad)}
+.loc-bar-fill.neutro{background:var(--brand3)}
+.loc-bar-fill.vencendo{background:var(--accent)}
+.loc-bar-fill.atrasada{background:var(--bad)}
+.loc-bar-fill.encerrada,.loc-bar-fill.cancelada{background:var(--muted)}
+.loc-dash-legenda{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 4px;font-size:13.5px;font-weight:800;color:var(--ink2)}
+.loc-dash-legenda i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.loc-dash-legenda .lg-recebido{background:var(--ok)}
+.loc-dash-legenda .lg-manutencao{background:var(--bad)}
+.loc-dash-vazio{margin:0;color:var(--muted);font-size:15px;font-weight:600;line-height:1.55}
+@media(max-width:380px){.loc-dash-cards{grid-template-columns:1fr}.loc-dash-ops{grid-template-columns:1fr}}
 /* Consulta de processos Cível ou Criminal
    (#/aplicacoes/consulta-processos — Andrew, 2026-12-21): grátis
    nos planos pagos, mesmo padrão visual da Consulta de placa
@@ -4621,6 +4712,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 
         <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
         <div id="painel-vehicles"></div>
+
+        <div id="painel-manutencoes"></div>
 
         <button class="painel-neg-card" data-negotiate type="button" aria-label="Quero meu desconto — negociar a quitação com a Facilita">
           <span class="painel-neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>
@@ -7003,7 +7096,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1543";
+const APP_VERSION = "2026-12-23-1557";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8556,6 +8649,9 @@ function showTab(tab,opts){
   else if(tab==="controle-locacao"&&typeof onControleLocacaoTab==="function")onControleLocacaoTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
+  /* parte "Manutenções" do Painel recarrega ao entrar (o dashboard
+     tem cache de 20s e não pode segurar um custo recém-registrado) */
+  if(tab==="painel"&&typeof mntPainelSync==="function")mntPainelSync();
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
   if(tab==="alertas")markAlertsRead();
   if(tab==="configuracoes"){renderConfigView();renderConfig()}
@@ -13656,7 +13752,7 @@ function locEstadoVazio(){
 function locNovaDraft(){
   return {vehicle_id:"",nome:"",whatsapp:"",cpf:"",cnhDataUrl:"",
     cnhPdfDataUrl:"",cnhPdfNome:"",
-    periodo:"",valor:"",dia_pagamento:null,inicio:locHojeISO(),
+    periodo:"",valor:"",caucao:"",dia_pagamento:null,inicio:locHojeISO(),
     fim_previsto:"",observacoes:""};
 }
 /* CPF válido de verdade (dígitos verificadores), igual ao back. */
@@ -13719,7 +13815,10 @@ var locState={blocked:false,local:false,view:"inicio",carregando:false,
   veiculosDisponiveis:[],resumo:null,atual:null,carregandoDetalhe:false,
   busy:false,nova:locNovaDraft(),novaError:"",cnhBusy:false,cnhErro:"",
   cnhNovaErro:"",pagAberto:false,
-  encAberto:false,bannerChecklist:null,check:null};
+  encAberto:false,encData:"",encObs:"",encCaucaoDevolvido:null,
+  encCaucaoValor:"",encCaucaoData:"",caucaoAberto:false,
+  caucaoValor:"",caucaoData:"",bannerChecklist:null,check:null,
+  dashboard:null,dashGrafico:"",dashCarregando:false};
 function locLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function locErroMsg(err){
   var msg=String((err&&err.message)||"").trim();
@@ -13765,6 +13864,23 @@ function locDiaPagamentoTexto(loc){
     return "pagamento "+(LOC_SEMANA_TODA[loc.dia_pagamento]||"toda semana");
   if(loc.periodo==="dia")return "pagamento todo dia";
   return "";
+}
+/* Caução: valor recebido na entrega (pode ser zero), devolvido
+   no fim da locação. Campos do back: caucao_valor,
+   caucao_devolvido, caucao_devolucao_valor, caucao_devolucao_data. */
+function locCaucaoValor(loc){
+  var n=Number(loc&&loc.caucao_valor);
+  return isFinite(n)&&n>0?n:0;
+}
+function locCaucaoDevolucaoTexto(loc){
+  if(locCaucaoValor(loc)<=0)return "sem caução";
+  if(loc.caucao_devolvido)
+    return "devolvido em "+locDataBR(loc.caucao_devolucao_data)+
+      " ("+fmtMoney(loc.caucao_devolucao_valor||0)+")";
+  return "ainda não devolvido";
+}
+function locMoneyInputValor(n){
+  return Number(n||0).toLocaleString("pt-BR",{minimumFractionDigits:2});
 }
 function locVeiculoNome(v){
   if(!v)return "Veículo";
@@ -13852,7 +13968,9 @@ function locDemoInit(){
        veiculo:{vehicle_id:"demo-onix",placa:"ABC-1D23",placa_raw:"ABC1D23",modelo:"Chevrolet Onix 1.0"},
        locatario:{nome:"João Exemplo",whatsapp:"11987654321",cpf:"52998224725",cpf_mascarado:"***.***.247-25",cnh_guardada:true,cnh_tipo:"foto",cnh_nome:"cnh-locatario.jpg",cnh_url:locDemoFotoExemplo("cnh","CNH · demonstração"),cnh_download_url:locDemoFotoExemplo("cnh","CNH · demonstração")},
        periodo:"mes",valor:1500,dia_pagamento:diaHoje,inicio:inicioOnix,
-       fim_previsto:null,status_gravado:"ativa",observacoes:"Caução de R$ 1.500 recebido na entrega.",
+       fim_previsto:null,status_gravado:"ativa",observacoes:"Limite de 3.000 km por mês.",
+       caucao_valor:1500,caucao_devolvido:false,
+       caucao_devolucao_valor:null,caucao_devolucao_data:null,
        data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
        pagamentos:[{id:"demo-pag-1",data:inicioOnix,valor:1500,
          observacao:"Primeiro mês",vencimento_ref:null,created_at:inicioOnix+"T12:00:00"}],
@@ -13869,6 +13987,8 @@ function locDemoInit(){
        periodo:"semana",valor:450,
        dia_pagamento:(new Date().getDay()+4)%7,inicio:inicioGol,
        fim_previsto:null,status_gravado:"ativa",observacoes:null,
+       caucao_valor:0,caucao_devolvido:false,
+       caucao_devolucao_valor:null,caucao_devolucao_data:null,
        data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
        pagamentos:[{id:"demo-pag-2",data:inicioGol,valor:450,
          observacao:"Primeira semana",vencimento_ref:null,created_at:inicioGol+"T12:00:00"}],
@@ -13970,7 +14090,13 @@ function locDerivar(loc,detalhe){
     status:status,
     status_label:{ativa:"Ativa",vencendo:"Vencendo",atrasada:"Atrasada",
       encerrada:"Encerrada",cancelada:"Cancelada"}[status],
-    observacoes:loc.observacoes,data_devolucao:loc.data_devolucao,
+    observacoes:loc.observacoes,
+    caucao_valor:locCaucaoValor(loc),
+    caucao_devolvido:!!loc.caucao_devolvido,
+    caucao_devolucao_valor:loc.caucao_devolucao_valor===undefined
+      ?null:loc.caucao_devolucao_valor,
+    caucao_devolucao_data:loc.caucao_devolucao_data||null,
+    data_devolucao:loc.data_devolucao,
     observacao_encerramento:loc.observacao_encerramento,
     encerrada_em:loc.encerrada_em,proximo_vencimento:proximo,
     proximos_vencimentos:emAberto.slice(0,6).map(function(v){
@@ -14038,6 +14164,7 @@ function locDemoAcao(demo,body){
         em_aberto_total:Math.round(locacoes.reduce(function(s,l){
           return s+l.total_em_aberto},0)*100)/100}};
   }
+  if(acao==="dashboard")return {ok:true,dashboard:locDemoDashboard(demo)};
   if(acao==="criar"){
     var veiculo=demo.veiculos.filter(function(v){
       return v.vehicle_id===body.vehicle_id})[0];
@@ -14053,6 +14180,10 @@ function locDemoAcao(demo,body){
     var cpf=body.locatario_cpf?String(body.locatario_cpf).replace(/\D/g,""):"";
     if(!cpf)throw locDemoErro("Informe o CPF de quem vai alugar: ele é obrigatório.","DADOS_INVALIDOS");
     if(!locCpfValido(cpf))throw locDemoErro("Confira o CPF de quem vai alugar: ele parece inválido.","DADOS_INVALIDOS");
+    var caucaoValorDemo=body.caucao_valor===undefined||body.caucao_valor===null
+      ?0:Number(body.caucao_valor);
+    if(!isFinite(caucaoValorDemo)||caucaoValorDemo<0)
+      throw locDemoErro("Confira o caução recebido: escreva só o valor, como 1.000,00, ou deixe vazio se não recebeu caução.","DADOS_INVALIDOS");
     if(body.cnh_foto_base64&&body.cnh_pdf_base64)
       throw locDemoErro("Envie a foto ou o PDF da CNH, não os dois.","DADOS_INVALIDOS");
     var cnhTipoDemo=body.cnh_pdf_base64?"pdf":(body.cnh_foto_base64?"foto":null);
@@ -14076,6 +14207,9 @@ function locDemoAcao(demo,body){
       dia_pagamento:body.periodo==="dia"?null:(body.dia_pagamento||null),
       inicio:body.inicio||locHojeISO(),fim_previsto:body.fim_previsto||null,
       status_gravado:"ativa",observacoes:body.observacoes||null,
+      caucao_valor:Math.round(caucaoValorDemo*100)/100,
+      caucao_devolvido:false,caucao_devolucao_valor:null,
+      caucao_devolucao_data:null,
       data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
       pagamentos:[],checklists:{entrega:null,devolucao:null},
       created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
@@ -14144,8 +14278,46 @@ function locDemoAcao(demo,body){
     return {ok:true,checklist:locChecklistPublico(chk),
       locacao:locDerivar(lc,true)};
   }
+  if(acao==="registrar_caucao_devolucao"){
+    var lcc=achar(body.id);
+    if(locCaucaoValor(lcc)<=0)
+      throw locDemoErro("Essa locação não tem caução para devolver.","DADOS_INVALIDOS");
+    if(body.devolvido){
+      var valorDev=Number(body.valor);
+      if(body.valor===undefined||body.valor===null||body.valor===""||
+         !isFinite(valorDev)||valorDev<0)
+        throw locDemoErro("Escreva o valor do caução devolvido. Ex.: 1.000,00","DADOS_INVALIDOS");
+      if(!body.data)
+        throw locDemoErro("Escolha a data em que você devolveu o caução.","DADOS_INVALIDOS");
+      lcc.caucao_devolvido=true;
+      lcc.caucao_devolucao_valor=Math.round(valorDev*100)/100;
+      lcc.caucao_devolucao_data=body.data;
+    }else{
+      lcc.caucao_devolvido=false;
+      lcc.caucao_devolucao_valor=null;lcc.caucao_devolucao_data=null;
+    }
+    return {ok:true,locacao:locDerivar(lcc,true)};
+  }
   if(acao==="encerrar"){
     var le=achar(body.id);
+    if(body.caucao_devolvido!==undefined&&locCaucaoValor(le)>0){
+      if(body.caucao_devolvido){
+        var valorDevEnc=Number(body.caucao_devolucao_valor);
+        if(body.caucao_devolucao_valor===undefined||
+           body.caucao_devolucao_valor===null||
+           body.caucao_devolucao_valor===""||
+           !isFinite(valorDevEnc)||valorDevEnc<0)
+          throw locDemoErro("Escreva o valor do caução devolvido. Ex.: 1.000,00","DADOS_INVALIDOS");
+        if(!body.caucao_devolucao_data)
+          throw locDemoErro("Escolha a data em que você devolveu o caução.","DADOS_INVALIDOS");
+        le.caucao_devolvido=true;
+        le.caucao_devolucao_valor=Math.round(valorDevEnc*100)/100;
+        le.caucao_devolucao_data=body.caucao_devolucao_data;
+      }else{
+        le.caucao_devolvido=false;
+        le.caucao_devolucao_valor=null;le.caucao_devolucao_data=null;
+      }
+    }
     le.status_gravado="encerrada";
     le.data_devolucao=body.data_devolucao||locHojeISO();
     le.observacao_encerramento=body.observacao||null;
@@ -14217,7 +14389,9 @@ function locInicioHTML(){
   if(locState.error&&!locState.carregado)
     return html+'<div class="cp-error" role="alert">'+esc(locState.error)+'</div>'+
       '<button class="btn btn-accent btn-block" data-loc-action="recarregar" type="button">Tentar de novo</button>';
-  html+=locResumoHTML()+
+  /* dashboard no topo (cartões + gráfico); se a chamada falhar,
+     volta o resumo simples de antes — a home nunca quebra */
+  html+=(locState.dashboard?locDashHTML():locResumoHTML())+
     '<button class="btn btn-accent btn-block loc-nova-btn" data-loc-action="nova" type="button">➕ Nova locação</button>';
   if(locState.error)
     html+='<div class="cp-error" role="alert">'+esc(locState.error)+'</div>';
@@ -14349,7 +14523,12 @@ function locNovaHTML(){
      d.periodo==="mes"?" por mês":"")+'</label>'+
     '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
     '<input id="loc-n-valor" data-loc-nova="valor" type="text" inputmode="decimal" '+
-    'autocomplete="off" placeholder="Ex.: 1.500,00" value="'+esc(d.valor)+'"></div></div>';
+    'autocomplete="off" placeholder="Ex.: 1.500,00" value="'+esc(d.valor)+'"></div></div>'+
+    '<div class="field"><label class="f" for="loc-n-caucao">💵 Caução recebido</label>'+
+    '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
+    '<input id="loc-n-caucao" data-loc-nova="caucao" type="text" inputmode="decimal" '+
+    'autocomplete="off" placeholder="Ex.: 1.000,00 — pode ser zero" value="'+esc(d.caucao)+'"></div>'+
+    '<p style="margin:8px 2px 0;color:var(--muted);font-size:14px;font-weight:600;line-height:1.5">Valor que você recebeu de caução. Se não recebeu, deixe vazio ou coloque zero. No fim da locação a gente pergunta se você já devolveu.</p></div>';
   if(d.periodo==="mes"){
     html+='<h2 class="loc-form-sec">📆 Qual dia do mês ele paga?</h2>'+
       '<p class="loc-form-sub">'+(d.dia_pagamento!==null&&d.dia_pagamento!==undefined
@@ -14391,7 +14570,7 @@ function locNovaHTML(){
     '</div>'+
     '<div class="field"><label class="f" for="loc-n-obs">Observações (opcional)</label>'+
     '<textarea id="loc-n-obs" data-loc-nova="observacoes" maxlength="500" '+
-    'placeholder="Ex.: caução de R$ 1.500 recebido, limite de 3.000 km por mês">'+
+    'placeholder="Ex.: limite de 3.000 km por mês">'+
     esc(d.observacoes)+'</textarea></div>'+
     '<button class="btn btn-accent btn-block cp-btn'+(locState.busy?" is-waiting":"")+
     '" type="submit" '+(locState.busy?'disabled aria-busy="true"':"")+'>'+
@@ -14565,6 +14744,38 @@ function locDetalheHTML(){
     html+='<div class="vt-aviso">📝 '+esc(loc.observacoes)+'</div>';
   if(encerrada&&loc.observacao_encerramento)
     html+='<div class="vt-aviso">🏁 '+esc(loc.observacao_encerramento)+'</div>';
+  /* caução: recebido, devolvido ou ainda não; encerrada com
+     caução pendente ganha o botão de registrar a devolução */
+  var caucao=locCaucaoValor(loc);
+  html+='<div class="cp-card">'+
+    (caucao>0
+      ?'<div class="cp-row"><span>💵 Caução recebido</span><b>'+
+       esc(fmtMoney(caucao))+'</b></div>'+
+       '<div class="cp-row"><span>Devolução do caução</span><b>'+
+       (loc.caucao_devolvido
+         ?"✅ Devolvido em "+esc(locDataBR(loc.caucao_devolucao_data))+
+          " ("+esc(fmtMoney(loc.caucao_devolucao_valor||0))+")"
+         :"⏳ Ainda não devolvido")+'</b></div>'
+      :'<div class="cp-row"><span>💵 Caução</span><b>Sem caução</b></div>')+
+    (encerrada&&caucao>0&&!loc.caucao_devolvido
+      ?(locState.caucaoAberto
+        ?'<form id="loc-caucao-form" novalidate style="margin-top:14px">'+
+         '<div class="field"><label class="f" for="loc-c-valor">Valor devolvido</label>'+
+         '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
+         '<input id="loc-c-valor" type="text" inputmode="decimal" autocomplete="off" value="'+
+         esc(locState.caucaoValor)+'"></div></div>'+
+         '<div class="field"><label class="f" for="loc-c-data">Data da devolução do caução</label>'+
+         '<input id="loc-c-data" type="date" value="'+esc(locState.caucaoData)+'"></div>'+
+         '<button class="btn btn-accent btn-block cp-btn'+(locState.busy?" is-waiting":"")+
+         '" type="submit" '+(locState.busy?'disabled aria-busy="true"':"")+'>'+
+         (locState.busy
+           ?'<span class="btn-spinner" aria-hidden="true"></span><span>Guardando…</span>'
+           :"✅ Guardar devolução do caução")+'</button>'+
+         '<button class="btn btn-ghost btn-block" data-loc-action="caucao-fechar" type="button" style="margin-top:10px">Cancelar</button>'+
+         '</form>'
+        :'<button class="btn btn-accent btn-block" data-loc-action="caucao-abrir" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">💵 Registrar devolução do caução</button>')
+      :"")+
+    '</div>';
   /* locatário */
   var whatsDigitos=String(loc.locatario.whatsapp||"").replace(/\D/g,"");
   html+='<h2 class="vt-sec-titulo">👤 Locatário</h2><div class="cp-card">'+
@@ -14675,10 +14886,40 @@ function locDetalheHTML(){
           :'<div class="vt-olhar">📸 <b>Antes de encerrar, faça o checklist de devolução</b> com o carro na sua frente. '+
            '<button class="btn btn-brand btn-block" data-loc-checklist="devolucao" type="button" style="margin-top:10px">🏁 Fazer o checklist de devolução</button></div>')+
         '<div class="field"><label class="f" for="loc-e-data">Data da devolução</label>'+
-        '<input id="loc-e-data" type="date" value="'+locHojeISO()+'"></div>'+
+        '<input id="loc-e-data" type="date" value="'+esc(locState.encData||locHojeISO())+'"></div>'+
+        (locCaucaoValor(loc)>0
+          ?'<div class="field"><label class="f">💵 Você já devolveu o caução?</label>'+
+           '<p style="margin:0 0 10px;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.5">Caução recebido: <b>'+
+           esc(fmtMoney(locCaucaoValor(loc)))+'</b>.'+
+           (locState.encCaucaoDevolvido===null
+             ?" Toque em Sim ou Não."
+             :" Toque de novo para mudar.")+'</p>'+
+           '<div class="vt-yn" role="group" aria-label="Você já devolveu o caução?">'+
+           (locState.encCaucaoDevolvido!==false
+             ?'<button type="button" data-loc-enc-caucao="sim" class="'+
+              (locState.encCaucaoDevolvido===true?"on-sim":"")+
+              '" aria-pressed="'+(locState.encCaucaoDevolvido===true)+'">✅ Sim, já devolvi</button>':"")+
+           (locState.encCaucaoDevolvido!==true
+             ?'<button type="button" data-loc-enc-caucao="nao" class="'+
+              (locState.encCaucaoDevolvido===false?"on-nao":"")+
+              '" aria-pressed="'+(locState.encCaucaoDevolvido===false)+'">⏳ Não, ainda não</button>':"")+
+           '</div>'+
+           (locState.encCaucaoDevolvido===true
+             ?'<div style="margin-top:14px">'+
+              '<div class="field"><label class="f" for="loc-e-caucao-valor">Valor devolvido</label>'+
+              '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
+              '<input id="loc-e-caucao-valor" type="text" inputmode="decimal" autocomplete="off" value="'+
+              esc(locState.encCaucaoValor)+'"></div></div>'+
+              '<div class="field"><label class="f" for="loc-e-caucao-data">Data da devolução do caução</label>'+
+              '<input id="loc-e-caucao-data" type="date" value="'+esc(locState.encCaucaoData||locHojeISO())+'"></div></div>'
+             :locState.encCaucaoDevolvido===false
+               ?'<div class="vt-aviso" style="margin-top:14px;margin-bottom:0">⏳ Tudo bem: fica registrado que o caução ainda não foi devolvido. Depois você registra a devolução aqui na locação.</div>'
+               :"")+
+           '</div>'
+          :"")+
         '<div class="field"><label class="f" for="loc-e-obs">Observação do encerramento (opcional)</label>'+
         '<input id="loc-e-obs" type="text" maxlength="300" autocomplete="off" '+
-        'placeholder="Ex.: devolveu limpo, tanque cheio"></div>'+
+        'placeholder="Ex.: devolveu limpo, tanque cheio" value="'+esc(locState.encObs)+'"></div>'+
         '<button class="btn btn-brand btn-block cp-btn'+(locState.busy?" is-waiting":"")+
         '" type="submit" '+(locState.busy?'disabled aria-busy="true"':"")+'>'+
         (locState.busy
@@ -14873,6 +15114,20 @@ function locRender(){
 function locCarregar(){
   locState.carregando=true;locState.error="";
   if(locState.view==="inicio")locRender();
+  /* dashboard em paralelo: se falhar, a home usa o resumo simples */
+  if(!locState.dashCarregando){
+    locState.dashCarregando=true;
+    locCall({action:"dashboard"}).then(function(data){
+      locState.dashCarregando=false;
+      locState.dashboard=(data&&data.dashboard)||null;
+      if(locState.view==="inicio")locRender();
+    }).catch(function(err){
+      locState.dashCarregando=false;
+      if(locTratarErro(err))return;
+      locState.dashboard=null;
+      if(locState.view==="inicio"&&locState.carregado)locRender();
+    });
+  }
   locCall({action:"listar"}).then(function(data){
     locState.carregando=false;locState.carregado=true;
     locState.locacoes=data.locacoes||[];
@@ -14898,6 +15153,7 @@ function locAbrirDetalhe(id){
   locState.view="detalhe";
   locState.carregandoDetalhe=true;
   locState.pagAberto=false;locState.encAberto=false;
+  locState.encCaucaoDevolvido=null;locState.caucaoAberto=false;
   locRender();
   window.scrollTo({top:0,behavior:"smooth"});
   locCall({action:"detalhar",id:id}).then(function(data){
@@ -14941,6 +15197,9 @@ function locCriar(){
   var valor=calcParseValor(d.valor);
   if(isNaN(valor)||valor<=0)
     return erro("Escreva o valor cobrado. Ex.: 1.500,00","loc-n-valor");
+  var caucao=String(d.caucao||"").trim()===""?0:calcParseValor(d.caucao);
+  if(isNaN(caucao)||caucao<0)
+    return erro("Confira o caução recebido: escreva só o valor, como 1.000,00, ou deixe vazio se não recebeu caução.","loc-n-caucao");
   if(d.periodo!=="dia"&&(d.dia_pagamento===null||d.dia_pagamento===undefined))
     return erro(d.periodo==="mes"
       ?"Toque no dia do mês em que ele paga."
@@ -14955,7 +15214,7 @@ function locCriar(){
     locatario_cpf:cpf,
     cnh_foto_base64:d.cnhDataUrl?d.cnhDataUrl.split(",")[1]:null,
     cnh_pdf_base64:d.cnhPdfDataUrl?d.cnhPdfDataUrl.split(",")[1]:null,
-    periodo:d.periodo,valor:valor,
+    periodo:d.periodo,valor:valor,caucao_valor:caucao,
     dia_pagamento:d.periodo==="dia"?null:d.dia_pagamento,
     inicio:d.inicio,fim_previsto:d.fim_previsto||null,
     observacoes:String(d.observacoes||"").trim()||null})
@@ -14967,6 +15226,7 @@ function locCriar(){
     locState.view="detalhe";
     locState.bannerChecklist="entrega";
     locState.pagAberto=false;locState.encAberto=false;
+    locState.encCaucaoDevolvido=null;locState.caucaoAberto=false;
     locRender();
     window.scrollTo({top:0,behavior:"smooth"});
     toast("✅ Locação criada!");
@@ -15059,18 +15319,74 @@ function locExcluirPagamento(pagamentoId){
 function locEncerrar(){
   var dataEl=document.getElementById("loc-e-data");
   var obsEl=document.getElementById("loc-e-obs");
-  locState.busy=true;locRender();
-  locCall({action:"encerrar",id:locState.atual.id,
+  var body={action:"encerrar",id:locState.atual.id,
     data_devolucao:dataEl&&dataEl.value?dataEl.value:locHojeISO(),
-    observacao:obsEl&&obsEl.value.trim()?obsEl.value.trim():null})
+    observacao:obsEl&&obsEl.value.trim()?obsEl.value.trim():null};
+  if(locCaucaoValor(locState.atual)>0){
+    if(locState.encCaucaoDevolvido===null){
+      toast("Responda se você já devolveu o caução: toque em Sim ou Não.");
+      return;
+    }
+    body.caucao_devolvido=locState.encCaucaoDevolvido;
+    if(locState.encCaucaoDevolvido){
+      var valorEl=document.getElementById("loc-e-caucao-valor");
+      var caucaoDataEl=document.getElementById("loc-e-caucao-data");
+      var valorDev=calcParseValor(valorEl?valorEl.value:"");
+      if(isNaN(valorDev)||valorDev<0){
+        toast("Escreva o valor do caução devolvido. Ex.: 1.000,00");
+        if(valorEl){valorEl.focus();valorEl.select()}
+        return;
+      }
+      if(!caucaoDataEl||!caucaoDataEl.value){
+        toast("Escolha a data em que você devolveu o caução.");
+        if(caucaoDataEl)caucaoDataEl.focus();
+        return;
+      }
+      body.caucao_devolucao_valor=valorDev;
+      body.caucao_devolucao_data=caucaoDataEl.value;
+    }else{
+      body.caucao_devolucao_valor=null;
+      body.caucao_devolucao_data=null;
+    }
+  }
+  locState.busy=true;locRender();
+  locCall(body)
   .then(function(data){
     locState.busy=false;locState.encAberto=false;
+    locState.encCaucaoDevolvido=null;locState.caucaoAberto=false;
     locAtualizarAtual(data);
     var dev=locState.atual.checklists&&locState.atual.checklists.devolucao;
     locState.bannerChecklist=dev&&dev.completo?null:"devolucao";
     locRender();
     window.scrollTo({top:0,behavior:"smooth"});
     toast("🏁 Locação encerrada. O carro está livre de novo.");
+  }).catch(function(err){
+    locState.busy=false;
+    if(locTratarErro(err))return;
+    locRender();toast(locErroMsg(err));
+  });
+}
+function locRegistrarCaucaoDevolucao(){
+  var valorEl=document.getElementById("loc-c-valor");
+  var dataEl=document.getElementById("loc-c-data");
+  var valor=calcParseValor(valorEl?valorEl.value:"");
+  if(isNaN(valor)||valor<0){
+    toast("Escreva o valor do caução devolvido. Ex.: 1.000,00");
+    if(valorEl){valorEl.focus();valorEl.select()}
+    return;
+  }
+  if(!dataEl||!dataEl.value){
+    toast("Escolha a data em que você devolveu o caução.");
+    if(dataEl)dataEl.focus();
+    return;
+  }
+  locState.busy=true;locRender();
+  locCall({action:"registrar_caucao_devolucao",id:locState.atual.id,
+    devolvido:true,valor:valor,data:dataEl.value})
+  .then(function(data){
+    locState.busy=false;locState.caucaoAberto=false;
+    locAtualizarAtual(data);locRender();
+    toast("✅ Devolução do caução guardada!");
   }).catch(function(err){
     locState.busy=false;
     if(locTratarErro(err))return;
@@ -15278,6 +15594,8 @@ function locPrintHTML(){
          (loc.data_devolucao?" · devolvido em "+locDataBR(loc.data_devolucao):"")],
        ["Total recebido",fmtMoney(loc.total_recebido||0)],
        ["Total em aberto",fmtMoney(loc.total_em_aberto||0)],
+       ["Caução recebido",fmtMoney(locCaucaoValor(loc))],
+       ["Devolução do caução",locCaucaoDevolucaoTexto(loc)],
        ["Observações",loc.observacoes||"—"]
       ].map(function(l){
         return '<tr><td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;color:#5a6b85;font-weight:700">'+
@@ -15314,6 +15632,7 @@ document.addEventListener("submit",function(e){
   if(e.target.id==="loc-nova-form"){e.preventDefault();locCriar()}
   else if(e.target.id==="loc-pag-form"){e.preventDefault();locRegistrarPagamento()}
   else if(e.target.id==="loc-enc-form"){e.preventDefault();locEncerrar()}
+  else if(e.target.id==="loc-caucao-form"){e.preventDefault();locRegistrarCaucaoDevolucao()}
 });
 document.addEventListener("change",function(e){
   var input=e.target;
@@ -15360,6 +15679,12 @@ document.addEventListener("input",function(e){
   if(!el||!el.getAttribute)return;
   var campo=el.getAttribute("data-loc-nova");
   if(campo){locState.nova[campo]=el.value;return}
+  if(el.id==="loc-e-data"){locState.encData=el.value;return}
+  if(el.id==="loc-e-obs"){locState.encObs=el.value;return}
+  if(el.id==="loc-e-caucao-valor"){locState.encCaucaoValor=el.value;return}
+  if(el.id==="loc-e-caucao-data"){locState.encCaucaoData=el.value;return}
+  if(el.id==="loc-c-valor"){locState.caucaoValor=el.value;return}
+  if(el.id==="loc-c-data"){locState.caucaoData=el.value;return}
   if(!locState.check)return;
   if(el.id==="loc-ck-km")
     locState.check.estado.km=el.value.replace(/\D/g,"").slice(0,7);
@@ -15397,6 +15722,13 @@ document.addEventListener("click",function(e){
       locState.nova.dia_pagamento===diaNum?null:diaNum;
     locRender();return;
   }
+  var encCaucao=e.target.closest("[data-loc-enc-caucao]");
+  if(encCaucao){
+    var respCaucao=encCaucao.getAttribute("data-loc-enc-caucao")==="sim";
+    locState.encCaucaoDevolvido=
+      locState.encCaucaoDevolvido===respCaucao?null:respCaucao;
+    locRender();return;
+  }
   var checklist=e.target.closest("[data-loc-checklist]");
   if(checklist){locAbrirChecklist(checklist.getAttribute("data-loc-checklist"));return}
   var exemplo=e.target.closest("[data-loc-exemplo]");
@@ -15425,6 +15757,12 @@ document.addEventListener("click",function(e){
   }
   var pagExcluir=e.target.closest("[data-loc-pag-excluir]");
   if(pagExcluir){locExcluirPagamento(pagExcluir.getAttribute("data-loc-pag-excluir"));return}
+  var grafico=e.target.closest("[data-loc-grafico]");
+  if(grafico){
+    var gid=grafico.getAttribute("data-loc-grafico");
+    locState.dashGrafico=locState.dashGrafico===gid?"":gid;
+    locRender();return;
+  }
   var btn=e.target.closest("[data-loc-action]");
   if(!btn)return;
   var act=btn.getAttribute("data-loc-action");
@@ -15442,8 +15780,24 @@ document.addEventListener("click",function(e){
   else if(act==="recarregar"){locState.carregado=false;locCarregar()}
   else if(act==="pag-abrir"){locState.pagAberto=true;locRender()}
   else if(act==="pag-fechar"){locState.pagAberto=false;locRender()}
-  else if(act==="enc-abrir"){locState.encAberto=true;locRender()}
-  else if(act==="enc-fechar"){locState.encAberto=false;locRender()}
+  else if(act==="enc-abrir"){
+    locState.encAberto=true;
+    locState.encData=locHojeISO();locState.encObs="";
+    locState.encCaucaoDevolvido=null;
+    locState.encCaucaoValor=locMoneyInputValor(locCaucaoValor(locState.atual));
+    locState.encCaucaoData=locHojeISO();
+    locRender();
+  }
+  else if(act==="enc-fechar"){
+    locState.encAberto=false;locState.encCaucaoDevolvido=null;locRender();
+  }
+  else if(act==="caucao-abrir"){
+    locState.caucaoAberto=true;
+    locState.caucaoValor=locMoneyInputValor(locCaucaoValor(locState.atual));
+    locState.caucaoData=locHojeISO();
+    locRender();
+  }
+  else if(act==="caucao-fechar"){locState.caucaoAberto=false;locRender()}
   else if(act==="pdf")locDownloadPdf(btn);
   else if(act==="cnh-remover"){
     locState.nova.cnhDataUrl="";locState.nova.cnhPdfDataUrl="";
@@ -15467,6 +15821,709 @@ document.addEventListener("click",function(e){
   }
   else if(act==="check-salvar")locSalvarChecklist();
 });
+
+/* ---------- Manutenções (Andrew, 2026-12-23) ----------
+   Dentro de cada carro: "registrar custo de manutenção" — a pessoa
+   registra o que quiser (troca de óleo, manutenção mecânica etc.,
+   valor, data, km, observação). No Painel, a parte "Manutenções"
+   mostra quanto já custou no total e por carro. Grátis nos planos
+   pagos; conta grátis vê cadeado discreto, sem quebrar nada.
+   Back: Edge Function `manutencao` (resumo | listar_carro |
+   registrar | excluir), custo R$ 0. Na demonstração roda 100% no
+   aparelho com dados fictícios, espelhando o mesmo contrato. */
+var MNT_TIPOS=[
+  {id:"troca_oleo",label:"Troca de óleo",icone:"🛢️"},
+  {id:"mecanica",label:"Manutenção mecânica",icone:"🛠️"},
+  {id:"eletrica",label:"Elétrica",icone:"🔋"},
+  {id:"pneus",label:"Pneus",icone:"🛞"},
+  {id:"freios",label:"Freios",icone:"🛑"},
+  {id:"suspensao",label:"Suspensão",icone:"🔩"},
+  {id:"ar_condicionado",label:"Ar-condicionado",icone:"❄️"},
+  {id:"revisao",label:"Revisão",icone:"🔍"},
+  {id:"outro",label:"Outro",icone:"📌"}
+];
+function mntTipo(id){
+  return MNT_TIPOS.filter(function(t){return t.id===id})[0]||MNT_TIPOS[MNT_TIPOS.length-1];
+}
+var mntState={blocked:false,
+  painel:{loading:false,loaded:false,error:false,errorAt:0,resumo:null},
+  carro:null};
+function mntLocal(){return !BACKEND_READY||demoExtraActive()}
+function mntLocked(){
+  return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow();
+}
+function mntErroMsg(err){return locErroMsg(err)}
+function mntCall(body){
+  if(mntLocal())return mntLocalCall(body);
+  return invokeFn("manutencao",body);
+}
+function mntDraftVazio(){
+  return {tipo:"",descricao:"",valor:"",data:locHojeISO(),km:"",observacao:""};
+}
+function mntOrdenar(lista){
+  return (lista||[]).slice().sort(function(a,b){
+    return String(b.data||"")<String(a.data||"")?-1:
+      String(b.data||"")>String(a.data||"")?1:0;
+  });
+}
+function mntInvalidarPainel(){
+  mntState.painel.loaded=false;mntState.painel.error=false;
+  /* o dashboard da locação soma a manutenção: recarrega ao abrir */
+  locState.dashboard=null;
+}
+/* ---------- parte "Manutenções" no Painel ---------- */
+function mntPainelLockedHTML(){
+  return '<div class="sec-title"><h2>🔧 Manutenções</h2></div>'+
+    '<div class="mnt-card" style="margin-top:0"><div class="mnt-lock">'+
+    '<span class="mnt-lock-ic" aria-hidden="true">🔒</span><div>'+
+    '<h2>Controle quanto cada carro custa de manutenção</h2>'+
+    '<p>Registrar troca de óleo, pneus, mecânica e ver o total por carro é dos <b>planos pagos</b>, sem custo a mais.</p>'+
+    '<button class="btn btn-accent" data-open-plano type="button">Ver planos</button>'+
+    '</div></div></div>';
+}
+function mntPainelHTML(){
+  var p=mntState.painel;
+  var head='<div class="sec-title"><h2>🔧 Manutenções</h2></div>';
+  if(p.loading&&!p.resumo)
+    return head+'<div class="mnt-card" style="margin-top:0">'+
+      '<div class="mnt-loading" role="status" aria-live="polite">'+
+      '<span class="mnt-spinner" aria-hidden="true"></span>'+
+      '<span>Somando suas manutenções…</span></div></div>';
+  var r=p.resumo||{};
+  var total=Number(r.total)||0,qtd=Number(r.qtd)||0;
+  var porCarro=(r.por_carro||[]).filter(function(c){return (Number(c.qtd)||0)>0});
+  var html=head+'<div class="mnt-card" style="margin-top:0">';
+  if(!qtd||!porCarro.length){
+    html+='<p class="mnt-painel-total">Nenhum custo de manutenção registrado ainda.</p>'+
+      '<p class="mnt-vazio">Trocou o óleo, trocou pneu, fez uma revisão? Abra o carro na sua carteira e toque em <b>➕ Registrar custo de manutenção</b>. Aqui você vê quanto cada carro já custou.</p>';
+  }else{
+    html+='<p class="mnt-painel-total">Você já gastou com manutenção<b>'+
+      esc(fmtMoney(total))+'</b>'+
+      qtd+(qtd===1?" manutenção registrada":" manutenções registradas")+'</p>';
+    html+=porCarro.map(function(c){
+      var v=c.veiculo||{};
+      var nome=v.apelido||v.modelo||"Veículo";
+      var placa=v.placa||cpFmtPlate(v.placa_raw||"");
+      var sub=(placa?"Placa "+placa+" · ":"")+
+        (Number(c.qtd)||0)+((Number(c.qtd)||0)===1?" manutenção":" manutenções")+
+        (c.ultima_data?" · última em "+locDataBR(c.ultima_data):"");
+      return '<button class="mnt-carro" data-vehicle-open="'+
+        esc(plateKey(placa))+'" type="button" aria-label="Abrir '+
+        esc(nome)+' para ver as manutenções">'+
+        '<span class="mnt-carro-main"><b>🚗 '+esc(nome)+'</b><small>'+
+        esc(sub)+'</small></span>'+
+        '<span class="mnt-carro-total">'+esc(fmtMoney(c.total||0))+
+        '<small>já custou</small></span>'+
+        '<span class="mnt-carro-arrow" aria-hidden="true">›</span></button>';
+    }).join("");
+  }
+  return html+'</div>';
+}
+function mntCarregarResumo(){
+  var p=mntState.painel;
+  p.loading=true;
+  mntCall({action:"resumo"}).then(function(data){
+    p.loading=false;p.loaded=true;p.error=false;p.resumo=data||null;
+    mntPainelSync();
+  }).catch(function(err){
+    p.loading=false;p.loaded=true;
+    if(err&&err.code==="PLAN_REQUIRED"){
+      mntState.blocked=true;mntPainelSync();return;
+    }
+    /* falhou: a parte some do Painel, sem erro cru (tenta de novo
+       depois de 1 minuto, numa próxima passagem pelo Painel) */
+    p.error=true;p.errorAt=Date.now();p.resumo=null;
+    mntPainelSync();
+  });
+}
+function mntPainelSync(){
+  var box=document.getElementById("painel-manutencoes");
+  if(!box)return;
+  if(!state.logged||!state.vehicles.length){box.innerHTML="";return}
+  if(planActiveNow())mntState.blocked=false;
+  if(mntLocked()||mntState.blocked){box.innerHTML=mntPainelLockedHTML();return}
+  if(BACKEND_READY&&!mntLocal()&&!profileLoaded){box.innerHTML="";return}
+  var p=mntState.painel;
+  if(p.error&&Date.now()-p.errorAt>60000){p.loaded=false;p.error=false}
+  if(!p.loaded&&!p.loading)mntCarregarResumo();
+  box.innerHTML=p.error?"":mntPainelHTML();
+}
+/* ---------- seção dentro de cada carro ---------- */
+function mntCarroSync(detailCar){
+  var key=plateKey(detailCar&&detailCar.plate);
+  if(!mntState.carro||mntState.carro.key!==key){
+    mntState.carro={key:key,plate:(detailCar&&detailCar.plate)||"",
+      vehicleId:(detailCar&&detailCar.id)||null,
+      loading:false,loaded:false,error:"",
+      lista:[],total:0,qtd:0,formAberto:false,busy:false,
+      formError:"",draft:mntDraftVazio()};
+  }
+  if(planActiveNow())mntState.blocked=false;
+  var c=mntState.carro;
+  if(!mntLocked()&&!mntState.blocked&&
+     !(BACKEND_READY&&!mntLocal()&&!profileLoaded)&&
+     !c.loaded&&!c.loading)
+    mntCarregarCarro();
+  mntRenderCarro();
+}
+function mntCarregarCarro(){
+  var c=mntState.carro;
+  if(!c)return;
+  c.loading=true;c.error="";
+  var body={action:"listar_carro"};
+  if(c.vehicleId)body.vehicle_id=c.vehicleId;else body.placa=c.plate;
+  mntCall(body).then(function(data){
+    c.loading=false;c.loaded=true;
+    c.lista=mntOrdenar(data&&data.manutencoes);
+    c.total=Number(data&&data.total)||0;
+    c.qtd=Number(data&&data.qtd)||c.lista.length;
+    mntRenderCarro();
+  }).catch(function(err){
+    c.loading=false;c.loaded=true;
+    if(err&&err.code==="PLAN_REQUIRED"){
+      mntState.blocked=true;mntRenderCarro();mntPainelSync();return;
+    }
+    c.error=mntErroMsg(err);
+    mntRenderCarro();
+  });
+}
+function mntItemHTML(m){
+  var t=mntTipo(m.tipo);
+  var meta=[locDataBR(m.data)];
+  if(m.km!==null&&m.km!==undefined&&m.km!=="")
+    meta.push(Number(m.km).toLocaleString("pt-BR")+" km");
+  if(m.observacao)meta.push(m.observacao);
+  return '<div class="mnt-item">'+
+    '<span class="mnt-item-ic" aria-hidden="true">'+t.icone+'</span>'+
+    '<span class="mnt-item-main"><b>'+esc(m.tipo_label||t.label)+
+    (m.descricao?" — "+esc(m.descricao):"")+'</b><small>'+
+    esc(meta.join(" · "))+'</small></span>'+
+    '<span class="mnt-item-valor">'+esc(fmtMoney(m.valor||0))+'</span>'+
+    '<button class="mnt-item-del" data-mnt-action="excluir" data-mnt-id="'+
+    esc(m.id)+'" type="button" aria-label="Excluir esta manutenção">🗑️</button>'+
+    '</div>';
+}
+function mntFormHTML(c){
+  var d=c.draft;
+  var html='<div class="mnt-form"><h3>➕ Registrar custo de manutenção</h3>'+
+    '<p class="mnt-form-sub">'+(d.tipo
+      ?"Tipo escolhido ✅ Toque nele de novo para ver os outros."
+      :"O que foi feito no carro? Toque numa opção.")+'</p>';
+  if(c.formError)
+    html+='<div class="cp-error" role="alert">'+esc(c.formError)+'</div>';
+  html+='<div class="mnt-tipos'+(d.tipo?" uma":"")+'" role="group" aria-label="Tipo de manutenção">'+
+    MNT_TIPOS.filter(function(t){return !d.tipo||t.id===d.tipo})
+    .map(function(t){
+      var on=d.tipo===t.id;
+      return '<button class="mnt-tipo'+(on?" on":"")+'" data-mnt-tipo="'+t.id+
+        '" type="button" aria-pressed="'+on+'"><span aria-hidden="true">'+
+        t.icone+'</span>'+esc(t.label)+'</button>';
+    }).join("")+'</div>'+
+    '<div class="field"><label class="f" for="mnt-f-descricao">O que foi feito (opcional)</label>'+
+    '<input id="mnt-f-descricao" data-mnt-campo="descricao" type="text" autocomplete="off" '+
+    'placeholder="Ex.: óleo 5W30 + filtro" value="'+esc(d.descricao)+'"></div>'+
+    '<div class="field"><label class="f" for="mnt-f-valor">Quanto custou?</label>'+
+    '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
+    '<input id="mnt-f-valor" data-mnt-campo="valor" type="text" inputmode="decimal" '+
+    'autocomplete="off" placeholder="Ex.: 189,90" value="'+esc(d.valor)+'"></div></div>'+
+    '<div class="loc-datas">'+
+    '<div class="field"><label class="f" for="mnt-f-data">Data</label>'+
+    '<input id="mnt-f-data" data-mnt-campo="data" type="date" value="'+esc(d.data)+'"></div>'+
+    '<div class="field"><label class="f" for="mnt-f-km">Km do carro (opcional)</label>'+
+    '<input id="mnt-f-km" data-mnt-campo="km" type="text" inputmode="numeric" '+
+    'autocomplete="off" placeholder="Ex.: 85.432" value="'+esc(d.km)+'"></div></div>'+
+    '<div class="field"><label class="f" for="mnt-f-observacao">Observação (opcional)</label>'+
+    '<textarea id="mnt-f-observacao" data-mnt-campo="observacao" rows="2" '+
+    'placeholder="Ex.: feito na oficina do bairro, garantia de 3 meses">'+
+    esc(d.observacao)+'</textarea></div>'+
+    '<button class="btn btn-accent btn-block'+(c.busy?" is-waiting":"")+
+    '" data-mnt-action="salvar" type="button" style="padding:17px;font-size:17px"'+
+    (c.busy?' disabled aria-busy="true"':"")+'>'+
+    (c.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Guardando…</span>'
+           :"✅ Guardar manutenção")+'</button>'+
+    '<button class="btn btn-ghost btn-block" data-mnt-action="fechar-form" type="button" style="margin-top:10px">Cancelar</button>'+
+    '</div>';
+  return html;
+}
+function mntRenderCarro(){
+  var box=document.getElementById("vehicle-manutencao");
+  var c=mntState.carro;
+  if(!box||!c)return;
+  if(mntLocked()||mntState.blocked){
+    box.innerHTML='<div class="mnt-card"><div class="mnt-lock">'+
+      '<span class="mnt-lock-ic" aria-hidden="true">🔒</span><div>'+
+      '<h2>🔧 Manutenções deste carro</h2>'+
+      '<p>Registrar troca de óleo, pneus, mecânica e ver quanto este carro já custou é dos <b>planos pagos</b>, sem custo a mais.</p>'+
+      '<button class="btn btn-accent" data-open-plano type="button">Ver planos</button>'+
+      '</div></div></div>';
+    return;
+  }
+  var html='<div class="mnt-card"><div class="mnt-head"><div>'+
+    '<h2>🔧 Manutenções</h2>';
+  if(!c.loaded&&!c.error)
+    html+='<p class="mnt-total">Somando o que este carro já custou…</p></div></div>'+
+      '<div class="mnt-loading" role="status" aria-live="polite">'+
+      '<span class="mnt-spinner" aria-hidden="true"></span>'+
+      '<span>Carregando as manutenções…</span></div></div>';
+  else if(c.error)
+    html+='<p class="mnt-total">Não conseguimos carregar agora.</p></div></div>'+
+      '<div class="cp-error" role="alert" style="margin-top:13px">'+esc(c.error)+'</div>'+
+      '<button class="btn btn-accent btn-block" data-mnt-action="tentar-de-novo" type="button">Tentar de novo</button></div>';
+  else{
+    html+='<p class="mnt-total">'+(c.qtd
+      ?'Já custou <b>'+esc(fmtMoney(c.total))+'</b> de manutenção neste carro ('+
+        c.qtd+(c.qtd===1?" registro":" registros")+').'
+      :"Nenhum custo de manutenção registrado neste carro ainda.")+
+      '</p></div></div>';
+    if(c.formAberto)html+=mntFormHTML(c);
+    else
+      html+='<button class="btn btn-accent btn-block mnt-add-btn" data-mnt-action="abrir-form" type="button">➕ Registrar custo de manutenção</button>';
+    if(c.lista.length)
+      html+='<div class="mnt-lista">'+c.lista.map(mntItemHTML).join("")+'</div>';
+    else if(!c.formAberto)
+      html+='<p class="mnt-vazio">Trocou o óleo, trocou pneu, fez uma revisão? Registre aqui e acompanhe quanto este carro custa para manter.</p>';
+    html+='</div>';
+  }
+  box.innerHTML=html;
+}
+function mntSalvar(){
+  var c=mntState.carro;
+  if(!c||c.busy)return;
+  var d=c.draft;
+  function erro(msg,campo){
+    c.formError=msg;mntRenderCarro();
+    var el=campo?document.getElementById(campo):null;
+    if(el){el.focus();if(el.select)el.select()}
+  }
+  if(!d.tipo)
+    return erro("Toque no tipo de manutenção: troca de óleo, pneus, mecânica…");
+  var valor=calcParseValor(d.valor);
+  if(isNaN(valor)||valor<=0)
+    return erro("Escreva quanto custou. Ex.: 189,90","mnt-f-valor");
+  if(!d.data)
+    return erro("Escolha a data em que a manutenção foi feita.","mnt-f-data");
+  var km=null;
+  if(String(d.km||"").trim()!==""){
+    km=Number(String(d.km).replace(/\D/g,""));
+    if(!isFinite(km)||km<0)
+      return erro("Confira a km do carro: escreva só os números, como 85432.","mnt-f-km");
+  }
+  c.formError="";c.busy=true;mntRenderCarro();
+  var body={action:"registrar",tipo:d.tipo,
+    descricao:String(d.descricao||"").trim()||null,
+    valor:valor,data:d.data,km:km,
+    observacao:String(d.observacao||"").trim()||null};
+  if(c.vehicleId)body.vehicle_id=c.vehicleId;else body.placa=c.plate;
+  mntCall(body).then(function(data){
+    c.busy=false;
+    if(data&&data.manutencao){
+      c.lista=mntOrdenar(c.lista.concat([data.manutencao]));
+      c.total=Number(data.total_carro);
+      if(!isFinite(c.total))
+        c.total=c.lista.reduce(function(s,m){return s+(Number(m.valor)||0)},0);
+      c.qtd=Number(data.qtd_carro)||c.lista.length;
+    }else{c.loaded=false;mntCarregarCarro()}
+    c.formAberto=false;c.draft=mntDraftVazio();
+    mntInvalidarPainel();
+    mntRenderCarro();
+    toast("✅ Manutenção registrada!");
+  }).catch(function(err){
+    c.busy=false;
+    if(err&&err.code==="PLAN_REQUIRED"){
+      mntState.blocked=true;mntRenderCarro();mntPainelSync();return;
+    }
+    erro(mntErroMsg(err));
+  });
+}
+function mntExcluir(id){
+  var c=mntState.carro;
+  if(!c)return;
+  var m=c.lista.filter(function(x){return String(x.id)===String(id)})[0];
+  openModal('<h2 id="modal-title">🗑️ Excluir esta manutenção?</h2>'+
+    '<p class="sub">'+(m
+      ?esc(m.tipo_label||mntTipo(m.tipo).label)+" de "+esc(fmtMoney(m.valor||0))+
+        " em "+esc(locDataBR(m.data))+". "
+      :"")+'Ela sai da lista e do total. Não dá pra desfazer.</p>'+
+    '<button class="btn btn-brand btn-block" id="mnt-del-nao" type="button" style="padding:15px">Cancelar</button>'+
+    '<button class="btn btn-ghost btn-block" id="mnt-del-sim" type="button" style="padding:15px;color:var(--bad);margin-top:10px">Sim, excluir manutenção</button>');
+  document.getElementById("mnt-del-nao").addEventListener("click",function(){closeModal()});
+  document.getElementById("mnt-del-sim").addEventListener("click",function(){
+    closeModal();
+    mntCall({action:"excluir",id:id}).then(function(){
+      c.lista=c.lista.filter(function(x){return String(x.id)!==String(id)});
+      c.qtd=c.lista.length;
+      c.total=Math.round(c.lista.reduce(function(s,x){
+        return s+(Number(x.valor)||0)},0)*100)/100;
+      mntInvalidarPainel();
+      mntRenderCarro();
+      toast("Manutenção excluída");
+    }).catch(function(err){
+      if(err&&err.code==="PLAN_REQUIRED"){
+        mntState.blocked=true;mntRenderCarro();mntPainelSync();return;
+      }
+      toast(mntErroMsg(err));
+    });
+  });
+}
+document.addEventListener("input",function(e){
+  var el=e.target;
+  if(!el||!el.getAttribute)return;
+  var campo=el.getAttribute("data-mnt-campo");
+  if(campo&&mntState.carro)mntState.carro.draft[campo]=el.value;
+});
+document.addEventListener("change",function(e){
+  var el=e.target;
+  if(!el||!el.getAttribute)return;
+  var campo=el.getAttribute("data-mnt-campo");
+  if(campo&&mntState.carro)mntState.carro.draft[campo]=el.value;
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var tipo=e.target.closest("[data-mnt-tipo]");
+  if(tipo&&mntState.carro){
+    var tid=tipo.getAttribute("data-mnt-tipo");
+    mntState.carro.draft.tipo=mntState.carro.draft.tipo===tid?"":tid;
+    mntState.carro.formError="";
+    mntRenderCarro();return;
+  }
+  var btn=e.target.closest("[data-mnt-action]");
+  if(!btn||!mntState.carro)return;
+  var act=btn.getAttribute("data-mnt-action");
+  if(act==="abrir-form"){
+    mntState.carro.formAberto=true;mntState.carro.formError="";
+    mntState.carro.draft=mntDraftVazio();mntRenderCarro();
+  }
+  else if(act==="fechar-form"){
+    mntState.carro.formAberto=false;mntState.carro.formError="";
+    mntRenderCarro();
+  }
+  else if(act==="salvar")mntSalvar();
+  else if(act==="tentar-de-novo"){
+    mntState.carro.loaded=false;mntCarregarCarro();mntRenderCarro();
+  }
+  else if(act==="excluir")mntExcluir(btn.getAttribute("data-mnt-id"));
+});
+
+/* ---------- demonstração local das manutenções ----------
+   Espelha o contrato da Edge `manutencao` com dados fictícios dos
+   carros da carteira de demonstração. */
+var mntDemo=null;
+function mntDemoVeiculo(v){
+  return {vehicle_id:v.id||v.vehicle_id,placa:v.plate||v.placa,
+    placa_raw:plateKey(v.plate||v.placa_raw||v.placa),
+    modelo:v.model||v.modelo,apelido:v.nickname||v.apelido||""};
+}
+function mntDemoInit(){
+  if(mntDemo)return mntDemo;
+  var carros=(state.vehicles||[]).slice(0,2).map(mntDemoVeiculo);
+  if(!carros.length)
+    carros=[{vehicle_id:"demo-onix",placa:"ABC-1D23",placa_raw:"ABC1D23",
+      modelo:"Chevrolet Onix LT 1.0 2022/2022",apelido:""},
+      {vehicle_id:"demo-hb20",placa:"DEF-2G34",placa_raw:"DEF2G34",
+      modelo:"Hyundai HB20 1.0 2021/2021",apelido:""}];
+  var hoje=locHojeISO();
+  function item(id,carro,tipo,descricao,valor,diasAtras,km,observacao){
+    return {id:id,vehicle_id:carro.vehicle_id,tipo:tipo,
+      tipo_label:mntTipo(tipo).label,descricao:descricao||null,
+      valor:valor,data:locISOAddDias(hoje,-diasAtras),
+      km:km||null,observacao:observacao||null};
+  }
+  var itens=[
+    item("demo-mnt-1",carros[0],"troca_oleo","Óleo 5W30 + filtro",189.90,12,85432,""),
+    item("demo-mnt-2",carros[0],"pneus","2 pneus dianteiros",980,48,84110,""),
+    item("demo-mnt-3",carros[0],"revisao","Revisão completa",350,75,null,"Na oficina do bairro (demonstração)")
+  ];
+  if(carros[1]){
+    itens.push(item("demo-mnt-4",carros[1],"freios","Pastilhas dianteiras",420,9,62300,""));
+    itens.push(item("demo-mnt-5",carros[1],"eletrica","Bateria nova",389.90,33,null,""));
+  }
+  mntDemo={seq:100,veiculos:carros,itens:itens};
+  return mntDemo;
+}
+function mntLocalCall(body){
+  var demo=mntDemoInit();
+  return new Promise(function(resolve,reject){
+    setTimeout(function(){
+      try{resolve(mntDemoAcao(demo,body||{}))}
+      catch(e){reject(e)}
+    },250);
+  });
+}
+function mntDemoAcao(demo,body){
+  var acao=body.action;
+  function veiculoDe(m){
+    return demo.veiculos.filter(function(v){
+      return v.vehicle_id===m.vehicle_id})[0]||null;
+  }
+  function acharVeiculo(){
+    var v=null;
+    if(body.vehicle_id)
+      v=demo.veiculos.filter(function(x){
+        return String(x.vehicle_id)===String(body.vehicle_id)})[0];
+    if(!v&&body.placa)
+      v=demo.veiculos.filter(function(x){
+        return plateKey(x.placa)===plateKey(body.placa)})[0];
+    if(!v){
+      /* carro da carteira demo que ainda não tem manutenção */
+      var daCarteira=(state.vehicles||[]).filter(function(x){
+        return (body.vehicle_id&&String(x.id)===String(body.vehicle_id))||
+          (body.placa&&plateKey(x.plate)===plateKey(body.placa));
+      })[0];
+      if(daCarteira){v=mntDemoVeiculo(daCarteira);demo.veiculos.push(v)}
+    }
+    if(!v)throw locDemoErro("Esse carro não está na sua carteira.","VEICULO_NAO_ENCONTRADO");
+    return v;
+  }
+  function doCarro(v){
+    return mntOrdenar(demo.itens.filter(function(m){
+      return m.vehicle_id===v.vehicle_id}));
+  }
+  function soma(lista){
+    return Math.round(lista.reduce(function(s,m){
+      return s+(Number(m.valor)||0)},0)*100)/100;
+  }
+  if(acao==="resumo"){
+    var porCarro=demo.veiculos.map(function(v){
+      var lista=doCarro(v);
+      return {vehicle_id:v.vehicle_id,total:soma(lista),qtd:lista.length,
+        ultima_data:lista.length?lista[0].data:null,veiculo:v};
+    }).filter(function(c){return c.qtd>0})
+      .sort(function(a,b){return b.total-a.total});
+    return {ok:true,total:soma(demo.itens),qtd:demo.itens.length,
+      por_carro:porCarro,
+      recentes:mntOrdenar(demo.itens).slice(0,5).map(function(m){
+        return Object.assign({},m,{veiculo:veiculoDe(m)});
+      })};
+  }
+  if(acao==="listar_carro"){
+    var v=acharVeiculo(),lista=doCarro(v);
+    return {ok:true,veiculo:v,manutencoes:lista,
+      total:soma(lista),qtd:lista.length};
+  }
+  if(acao==="registrar"){
+    var veiculo=acharVeiculo();
+    var tipo=MNT_TIPOS.filter(function(t){return t.id===body.tipo})[0];
+    if(!tipo)throw locDemoErro("Escolha o tipo de manutenção: troca de óleo, pneus, mecânica…");
+    var valor=Number(body.valor);
+    if(!isFinite(valor)||valor<=0)
+      throw locDemoErro("Escreva quanto custou. Ex.: 189,90");
+    if(!body.data||!/^\d{4}-\d{2}-\d{2}$/.test(body.data))
+      throw locDemoErro("Escolha a data em que a manutenção foi feita.");
+    var m={id:"demo-mnt-"+(++demo.seq),vehicle_id:veiculo.vehicle_id,
+      tipo:tipo.id,tipo_label:tipo.label,
+      descricao:body.descricao||null,
+      valor:Math.round(valor*100)/100,data:body.data,
+      km:(body.km===null||body.km===undefined)?null:Number(body.km),
+      observacao:body.observacao||null};
+    demo.itens.push(m);
+    var listaCarro=doCarro(veiculo);
+    return {ok:true,manutencao:m,veiculo:veiculo,
+      total_carro:soma(listaCarro),qtd_carro:listaCarro.length};
+  }
+  if(acao==="excluir"){
+    var alvo=demo.itens.filter(function(m){
+      return String(m.id)===String(body.id)})[0];
+    if(!alvo)throw locDemoErro("Não achamos essa manutenção.","MANUTENCAO_NAO_ENCONTRADA");
+    demo.itens=demo.itens.filter(function(m){return m!==alvo});
+    return {ok:true,excluida:true,vehicle_id:alvo.vehicle_id};
+  }
+  throw locDemoErro("Algo deu errado. Tente de novo.","ACAO_INVALIDA");
+}
+
+/* ---------- dashboard do Controle de locação ----------
+   Cartões grandes (quanto entrou, quanto saiu com manutenção,
+   quanto sobrou, em aberto) + seletor de gráfico na home da
+   locação. Barras em CSS próprio, sem biblioteca. Back: Edge
+   `locacao` ação dashboard; demo calcula dos dados fictícios. */
+var LOC_GRAFICOS=[
+  {id:"recebido_mes",icone:"📈",label:"Recebido por mês"},
+  {id:"recebido_x_manutencao",icone:"⚖️",label:"Recebido × manutenção"},
+  {id:"por_carro",icone:"🚗",label:"Por carro"},
+  {id:"status",icone:"🔑",label:"Status das locações"}
+];
+var LOC_MESES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function locMesLabel(mes){
+  var p=String(mes||"").split("-");
+  if(p.length!==2)return String(mes||"");
+  return (LOC_MESES[Number(p[1])-1]||p[1])+"/"+p[0].slice(2);
+}
+function locBarHTML(label,valor,max,classe){
+  var pct=max>0?Math.max(0,Math.min(100,(Number(valor)||0)/max*100)):0;
+  return '<div class="loc-bar-row"><div class="loc-bar-top"><span>'+
+    esc(label)+'</span><b>'+esc(fmtMoney(valor||0))+'</b></div>'+
+    '<div class="loc-bar-track"><div class="loc-bar-fill '+classe+
+    '" style="width:'+pct.toFixed(1)+'%"></div></div></div>';
+}
+function locDashChartHTML(d,grafico){
+  var porMes=(d.por_mes||[]).filter(function(m){
+    return (Number(m.recebido)||0)>0||(Number(m.manutencao)||0)>0});
+  if(grafico==="recebido_mes"){
+    if(!porMes.length)
+      return '<h3>📈 Recebido por mês</h3><p class="loc-dash-vazio">Ainda não entrou nenhum pagamento. Quando você registrar o primeiro pagamento de uma locação, o gráfico aparece aqui.</p>';
+    var maxR=Math.max.apply(null,porMes.map(function(m){return Number(m.recebido)||0}));
+    return '<h3>📈 Recebido por mês</h3><p class="sub">Quanto entrou de locação em cada mês.</p>'+
+      porMes.map(function(m){
+        return locBarHTML(locMesLabel(m.mes),m.recebido,maxR,"recebido");
+      }).join("");
+  }
+  if(grafico==="recebido_x_manutencao"){
+    if(!porMes.length)
+      return '<h3>⚖️ Recebido × manutenção</h3><p class="loc-dash-vazio">Ainda não entrou pagamento nem saiu custo de manutenção. Registre um pagamento ou uma manutenção dentro do carro e o gráfico aparece aqui.</p>';
+    var maxX=Math.max.apply(null,porMes.map(function(m){
+      return Math.max(Number(m.recebido)||0,Number(m.manutencao)||0)}));
+    return '<h3>⚖️ Recebido × manutenção</h3><p class="sub">O que entrou de locação contra o que saiu com manutenção, mês a mês.</p>'+
+      '<p class="loc-dash-legenda"><span><i class="lg-recebido"></i>Entrou</span>'+
+      '<span><i class="lg-manutencao"></i>Saiu com manutenção</span></p>'+
+      porMes.map(function(m){
+        return locBarHTML(locMesLabel(m.mes)+" · entrou",m.recebido,maxX,"recebido")+
+          locBarHTML(locMesLabel(m.mes)+" · manutenção",m.manutencao,maxX,"manutencao");
+      }).join("");
+  }
+  if(grafico==="por_carro"){
+    var carros=(d.por_carro||[]).filter(function(c){
+      return (Number(c.recebido)||0)>0||(Number(c.manutencao)||0)>0});
+    if(!carros.length)
+      return '<h3>🚗 Por carro</h3><p class="loc-dash-vazio">Nenhum carro rendeu nem custou ainda. Registre um pagamento de locação ou uma manutenção dentro do carro e ele aparece aqui.</p>';
+    var maxC=Math.max.apply(null,carros.map(function(c){
+      return Math.max(Number(c.recebido)||0,Number(c.manutencao)||0)}));
+    return '<h3>🚗 Por carro</h3><p class="sub">Quanto cada carro rendeu, quanto custou de manutenção e quanto sobrou.</p>'+
+      '<p class="loc-dash-legenda"><span><i class="lg-recebido"></i>Rendeu</span>'+
+      '<span><i class="lg-manutencao"></i>Manutenção</span></p>'+
+      carros.map(function(c){
+        var nome=(c.modelo||"Veículo")+(c.placa?" · "+c.placa:"");
+        return locBarHTML("🚗 "+nome+" · rendeu",c.recebido,maxC,"recebido")+
+          locBarHTML("🔧 manutenção",c.manutencao,maxC,"manutencao")+
+          '<div class="loc-bar-row"><div class="loc-bar-top"><span>✅ Sobrou deste carro</span><b>'+
+          esc(fmtMoney(c.sobra||0))+'</b></div></div>';
+      }).join("");
+  }
+  var st=d.status||{};
+  var linhas=[
+    {label:"🟢 Ativas",valor:Number(st.ativa)||0,classe:"recebido"},
+    {label:"🟡 Vencendo",valor:Number(st.vencendo)||0,classe:"vencendo"},
+    {label:"🔴 Atrasadas",valor:Number(st.atrasada)||0,classe:"atrasada"},
+    {label:"🏁 Encerradas",valor:Number(st.encerrada)||0,classe:"encerrada"},
+    {label:"⚪ Canceladas",valor:Number(st.cancelada)||0,classe:"cancelada"}
+  ];
+  var maxS=Math.max.apply(null,linhas.map(function(l){return l.valor}).concat([1]));
+  return '<h3>🔑 Status das locações</h3><p class="sub">'+
+    (Number(d.locacoes_total)||0)+
+    ((Number(d.locacoes_total)||0)===1?" locação no total.":" locações no total.")+'</p>'+
+    linhas.map(function(l){
+      var pct=Math.max(0,Math.min(100,l.valor/maxS*100));
+      return '<div class="loc-bar-row"><div class="loc-bar-top"><span>'+
+        esc(l.label)+'</span><b>'+l.valor+'</b></div>'+
+        '<div class="loc-bar-track"><div class="loc-bar-fill '+l.classe+
+        '" style="width:'+pct.toFixed(1)+'%"></div></div></div>';
+    }).join("");
+}
+function locDashHTML(){
+  var d=locState.dashboard||{};
+  var sobra=Number(d.sobra)||0;
+  var semDados=!(Number(d.recebido_total)||0)&&
+    !(Number(d.manutencao_total)||0)&&!(Number(d.locacoes_total)||0);
+  var html='<div class="loc-dash">'+
+    '<h2 class="loc-dash-titulo">📊 Suas locações em números</h2>'+
+    '<div class="loc-dash-cards">'+
+    '<div class="loc-dash-card recebido"><small>💰 RECEBIDO</small><b>'+
+    esc(fmtMoney(d.recebido_total||0))+'</b><span>quanto já entrou de locação</span></div>'+
+    '<div class="loc-dash-card manutencao"><small>🔧 MANUTENÇÃO</small><b>'+
+    esc(fmtMoney(d.manutencao_total||0))+'</b><span>quanto saiu com manutenção</span></div>'+
+    '<div class="loc-dash-card sobra'+(sobra<0?" negativo":"")+'"><small>✅ SOBRA</small><b>'+
+    esc(fmtMoney(sobra))+'</b><span>quanto sobrou no bolso</span></div>'+
+    '<div class="loc-dash-card aberto"><small>🟡 EM ABERTO</small><b>'+
+    esc(fmtMoney(d.em_aberto_total||0))+'</b><span>ainda pra receber dos locatários</span></div>'+
+    '</div>';
+  if(semDados){
+    return html+'<div class="loc-dash-chart"><p class="loc-dash-vazio">'+
+      'Quando você criar a primeira locação e registrar o primeiro pagamento, os gráficos aparecem aqui. '+
+      'O custo de manutenção você registra dentro de cada carro, na sua carteira.</p></div></div>';
+  }
+  var escolhido=locState.dashGrafico||"";
+  html+='<p class="loc-dash-titulo" style="font-size:15.5px">'+(escolhido
+    ?"Gráfico escolhido ✅ Toque nele de novo para ver os outros."
+    :"Qual gráfico você quer ver?")+'</p>'+
+    '<div class="loc-dash-ops'+(escolhido?" uma":"")+'" role="group" aria-label="Escolher o gráfico">'+
+    LOC_GRAFICOS.filter(function(g){return !escolhido||g.id===escolhido})
+    .map(function(g){
+      var on=escolhido===g.id;
+      return '<button class="loc-dash-op'+(on?" on":"")+'" data-loc-grafico="'+g.id+
+        '" type="button" aria-pressed="'+on+'"><span aria-hidden="true">'+
+        g.icone+'</span>'+esc(g.label)+'</button>';
+    }).join("")+'</div>'+
+    '<div class="loc-dash-chart">'+
+    locDashChartHTML(d,escolhido||"recebido_mes")+'</div></div>';
+  return html;
+}
+/* dashboard da demonstração: calcula dos pagamentos fictícios e das
+   manutenções fictícias, no mesmo formato do back */
+function locDemoDashboard(demo){
+  var mnt=mntDemoInit();
+  var hoje=new Date();
+  var meses=[];
+  for(var i=11;i>=0;i--){
+    var dt=new Date(hoje.getFullYear(),hoje.getMonth()-i,1);
+    meses.push(dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0"));
+  }
+  var porMes=meses.map(function(mes){
+    return {mes:mes,recebido:0,manutencao:0};
+  });
+  function somaMes(mes,campo,valor){
+    porMes.forEach(function(m){
+      if(m.mes===mes)m[campo]=Math.round((m[campo]+valor)*100)/100;
+    });
+  }
+  var recebidoTotal=0;
+  var porCarro={};
+  function carroRow(id,placa,modelo){
+    /* junta pela placa: o mesmo carro da demonstração pode vir da
+       locação e da manutenção com ids diferentes */
+    var chave=plateKey(placa)||id;
+    if(!porCarro[chave])
+      porCarro[chave]={vehicle_id:id,placa:placa,modelo:modelo,
+        recebido:0,manutencao:0,sobra:0};
+    return porCarro[chave];
+  }
+  demo.locacoes.forEach(function(loc){
+    var row=carroRow(loc.vehicle_id,loc.veiculo.placa,loc.veiculo.modelo);
+    loc.pagamentos.forEach(function(p){
+      var valor=Number(p.valor)||0;
+      recebidoTotal+=valor;
+      row.recebido=Math.round((row.recebido+valor)*100)/100;
+      somaMes(String(p.data).slice(0,7),"recebido",valor);
+    });
+  });
+  var manutencaoTotal=0;
+  mnt.itens.forEach(function(m){
+    var valor=Number(m.valor)||0;
+    manutencaoTotal+=valor;
+    var v=mnt.veiculos.filter(function(x){
+      return x.vehicle_id===m.vehicle_id})[0]||{};
+    var row=carroRow(m.vehicle_id,v.placa||"",v.modelo||"Veículo");
+    row.manutencao=Math.round((row.manutencao+valor)*100)/100;
+    somaMes(String(m.data).slice(0,7),"manutencao",valor);
+  });
+  var carros=Object.keys(porCarro).map(function(id){
+    var row=porCarro[id];
+    row.sobra=Math.round((row.recebido-row.manutencao)*100)/100;
+    return row;
+  }).sort(function(a,b){return b.recebido-a.recebido});
+  var derivadas=demo.locacoes.map(function(l){return locDerivar(l,false)});
+  function conta(status){
+    return derivadas.filter(function(l){return l.status===status}).length;
+  }
+  recebidoTotal=Math.round(recebidoTotal*100)/100;
+  manutencaoTotal=Math.round(manutencaoTotal*100)/100;
+  return {recebido_total:recebidoTotal,manutencao_total:manutencaoTotal,
+    sobra:Math.round((recebidoTotal-manutencaoTotal)*100)/100,
+    por_mes:porMes,por_carro:carros,
+    status:{ativa:conta("ativa"),vencendo:conta("vencendo"),
+      atrasada:conta("atrasada"),encerrada:conta("encerrada"),
+      cancelada:conta("cancelada")},
+    locacoes_total:demo.locacoes.length,
+    em_aberto_total:Math.round(derivadas.reduce(function(s,l){
+      return s+l.total_em_aberto},0)*100)/100};
+}
 
 /* ---------- Financeiro da frota (#/aplicacoes/financeiro) ----------
    Ficha financeira dos veículos já cadastrados: quanto pagou, por
@@ -18615,7 +19672,9 @@ function renderVehicleDetail(){
       '<span class="vehicle-neg-text">Nós resolvemos isso pra você. A Facilita, empresa do mesmo grupo do Alerta Total, negocia direto com o banco — com desconto de até 80% na quitação, conforme análise e aprovação do banco.</span>'+
       '<span class="painel-neg-btn">Quero meu desconto</span></button>'
     :"";
-  box.innerHTML=vehicleCard(detailCar,idx,false)+negCard;
+  box.innerHTML=vehicleCard(detailCar,idx,false)+
+    '<div id="vehicle-manutencao"></div>'+negCard;
+  if(typeof mntCarroSync==="function")mntCarroSync(detailCar);
 }
 /* Filtro da tela de Alertas: "Movimentações" são os fatos do caso;
    todo o resto (resumo, vigia ligada/pausada, transferência, mensagem
@@ -19062,6 +20121,7 @@ function renderPainelCarousel(alertBox,ordered){
 function renderPainel(){
   renderTransferBanners();
   renderAdminMessage();
+  if(typeof mntPainelSync==="function")mntPainelSync();
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
   document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
