@@ -7001,12 +7001,12 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1446";
+const APP_VERSION = "2026-12-23-1517";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
 const SUPABASE_URL = "https://xoyngackvjzzljqumntp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YhFrudv0DmKZnuKWqbNOQA_Hed7rlVu";
+const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhveW5nYWNrdmp6emxqcXVtbnRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDA5NTQsImV4cCI6MjExMjc3Njk1NH0.V4jB98fPUC7byTEwO5F19YdbBfnWmPvFP_pwcTVpkCQ";
 var BACKEND_READY = SUPABASE_URL.indexOf("__")!==0 && SUPABASE_PUBLISHABLE_KEY.indexOf("__")!==0;
 var sb = null;
 /* Demonstração do carro extra (botão ao lado do Entrar): cliente Frota
@@ -13652,14 +13652,37 @@ function locEstadoVazio(){
   return {combustivel:null,km:null,avarias:"",itens:itens,obs:""};
 }
 function locNovaDraft(){
-  return {vehicle_id:"",nome:"",whatsapp:"",cpf:"",periodo:"",
-    valor:"",dia_pagamento:null,inicio:locHojeISO(),
+  return {vehicle_id:"",nome:"",whatsapp:"",cpf:"",cnhDataUrl:"",
+    periodo:"",valor:"",dia_pagamento:null,inicio:locHojeISO(),
     fim_previsto:"",observacoes:""};
+}
+/* CPF válido de verdade (dígitos verificadores), igual ao back. */
+function locCpfValido(raw){
+  var cpf=String(raw||"").replace(/\D/g,"");
+  if(cpf.length!==11||/^(\d)\1{10}$/.test(cpf))return false;
+  function confere(len){
+    var soma=0;
+    for(var i=0;i<len;i++)soma+=Number(cpf[i])*(len+1-i);
+    var resto=(soma*10)%11;
+    return (resto===10?0:resto)===Number(cpf[len]);
+  }
+  return confere(9)&&confere(10);
+}
+/* Foto da CNH: os dois caminhos sempre visíveis — tirar foto na
+   hora (câmera) ou enviar da galeria (Andrew, 2026-12-23). */
+function locCnhBotoesHTML(destino,temFoto){
+  return '<div class="vt-foto-btns">'+
+    '<label class="btn btn-accent" for="loc-cnh-cam-'+destino+'">📸 '+
+    (temFoto?"Tirar outra foto da CNH":"Tirar foto da CNH")+'</label>'+
+    '<label class="btn btn-ghost" for="loc-cnh-gal-'+destino+'">🖼️ Enviar da galeria</label>'+
+    '</div>'+
+    '<input id="loc-cnh-cam-'+destino+'" type="file" accept="image/*" capture="environment" data-loc-cnh="'+destino+'" hidden>'+
+    '<input id="loc-cnh-gal-'+destino+'" type="file" accept="image/*" data-loc-cnh="'+destino+'" hidden>';
 }
 var locState={blocked:false,local:false,view:"inicio",carregando:false,
   carregado:false,error:"",locacoes:[],veiculosCarteira:[],
   veiculosDisponiveis:[],resumo:null,atual:null,carregandoDetalhe:false,
-  busy:false,nova:locNovaDraft(),novaError:"",pagAberto:false,
+  busy:false,nova:locNovaDraft(),novaError:"",cnhBusy:false,cnhErro:"",pagAberto:false,
   encAberto:false,bannerChecklist:null,check:null};
 function locLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function locErroMsg(err){
@@ -13791,7 +13814,7 @@ function locDemoInit(){
     locacoes:[
       {id:"demo-loc-1",vehicle_id:"demo-onix",
        veiculo:{vehicle_id:"demo-onix",placa:"ABC-1D23",placa_raw:"ABC1D23",modelo:"Chevrolet Onix 1.0"},
-       locatario:{nome:"João Exemplo",whatsapp:"11987654321",cpf:"52998224725",cpf_mascarado:"***.***.247-25"},
+       locatario:{nome:"João Exemplo",whatsapp:"11987654321",cpf:"52998224725",cpf_mascarado:"***.***.247-25",cnh_guardada:true,cnh_url:locDemoFotoExemplo("cnh","CNH · demonstração")},
        periodo:"mes",valor:1500,dia_pagamento:diaHoje,inicio:inicioOnix,
        fim_previsto:null,status_gravado:"ativa",observacoes:"Caução de R$ 1.500 recebido na entrega.",
        data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
@@ -13806,7 +13829,7 @@ function locDemoInit(){
        created_at:inicioOnix+"T12:00:00",updated_at:inicioOnix+"T12:00:00"},
       {id:"demo-loc-2",vehicle_id:"demo-gol",
        veiculo:{vehicle_id:"demo-gol",placa:"DEF-2G34",placa_raw:"DEF2G34",modelo:"Volkswagen Gol 1.6"},
-       locatario:{nome:"Maria Exemplo",whatsapp:"11912345678",cpf:null,cpf_mascarado:null},
+       locatario:{nome:"Maria Exemplo",whatsapp:"11912345678",cpf:"11144477735",cpf_mascarado:"***.***.777-35",cnh_guardada:false,cnh_url:null},
        periodo:"semana",valor:450,
        dia_pagamento:(new Date().getDay()+4)%7,inicio:inicioGol,
        fim_previsto:null,status_gravado:"ativa",observacoes:null,
@@ -13991,12 +14014,19 @@ function locDemoAcao(demo,body){
     }
     var whats=String(body.locatario_whatsapp||"").replace(/\D/g,"");
     if(whats.length>11&&whats.indexOf("55")===0)whats=whats.slice(2);
-    var cpf=body.locatario_cpf?String(body.locatario_cpf).replace(/\D/g,""):null;
+    var cpf=body.locatario_cpf?String(body.locatario_cpf).replace(/\D/g,""):"";
+    if(!cpf)throw locDemoErro("Informe o CPF de quem vai alugar: ele é obrigatório.","DADOS_INVALIDOS");
+    if(!locCpfValido(cpf))throw locDemoErro("Confira o CPF de quem vai alugar: ele parece inválido.","DADOS_INVALIDOS");
     var loc={id:"demo-loc-"+(++demo.seq),vehicle_id:veiculo.vehicle_id,
       veiculo:{vehicle_id:veiculo.vehicle_id,placa:veiculo.placa,
         placa_raw:veiculo.placa_raw,modelo:veiculo.modelo},
       locatario:{nome:String(body.locatario_nome||"").trim(),whatsapp:whats,
-        cpf:cpf,cpf_mascarado:cpf?"***.***."+cpf.slice(6,9)+"-"+cpf.slice(9):null},
+        cpf:cpf,cpf_mascarado:"***.***."+cpf.slice(6,9)+"-"+cpf.slice(9),
+        cnh_guardada:!!body.cnh_foto_base64,
+        cnh_url:body.cnh_foto_base64
+          ?(String(body.cnh_foto_base64).indexOf("data:")===0
+            ?body.cnh_foto_base64:"data:image/jpeg;base64,"+body.cnh_foto_base64)
+          :null},
       periodo:body.periodo,valor:Number(body.valor),
       dia_pagamento:body.periodo==="dia"?null:(body.dia_pagamento||null),
       inicio:body.inicio||locHojeISO(),fim_previsto:body.fim_previsto||null,
@@ -14008,6 +14038,13 @@ function locDemoAcao(demo,body){
     return {ok:true,locacao:locDerivar(loc,true)};
   }
   if(acao==="detalhar")return {ok:true,locacao:locDerivar(achar(body.id),true)};
+  if(acao==="salvar_cnh"){
+    var lcn=achar(body.id);
+    var urlCnh=String(body.foto_base64||"");
+    if(urlCnh.indexOf("data:")!==0)urlCnh="data:image/jpeg;base64,"+urlCnh;
+    lcn.locatario.cnh_guardada=true;lcn.locatario.cnh_url=urlCnh;
+    return {ok:true,locacao:locDerivar(lcn,true)};
+  }
   if(acao==="registrar_pagamento"){
     var lp=achar(body.id);
     if(lp.status_gravado==="cancelada")
@@ -14204,7 +14241,7 @@ function locNovaHTML(){
     }).join("")+'</div>';
   }
   html+='<h2 class="loc-form-sec">👤 Quem alugou?</h2>'+
-    '<p class="loc-form-sub">Nome e WhatsApp de quem vai ficar com o carro.</p>'+
+    '<p class="loc-form-sub">Nome, WhatsApp e CPF de quem vai ficar com o carro.</p>'+
     locAntecedentesHTML()+
     '<div class="field"><label class="f" for="loc-n-nome">Nome completo do locatário</label>'+
     '<input id="loc-n-nome" data-loc-nova="nome" type="text" autocomplete="off" '+
@@ -14212,9 +14249,21 @@ function locNovaHTML(){
     '<div class="field"><label class="f" for="loc-n-whats">📱 WhatsApp do locatário</label>'+
     '<input id="loc-n-whats" data-loc-nova="whatsapp" type="tel" inputmode="tel" '+
     'autocomplete="off" placeholder="(11) 91234-5678" value="'+esc(d.whatsapp)+'"></div>'+
-    '<div class="field"><label class="f" for="loc-n-cpf">CPF do locatário (opcional)</label>'+
+    '<div class="field"><label class="f" for="loc-n-cpf">CPF do locatário</label>'+
     '<input id="loc-n-cpf" data-loc-nova="cpf" type="text" inputmode="numeric" '+
     'autocomplete="off" placeholder="000.000.000-00" value="'+esc(d.cpf)+'"></div>'+
+    '<div class="field"><label class="f">🪪 Foto da CNH do locatário</label>'+
+    '<div class="vt-slot" style="margin-bottom:0">'+
+    (d.cnhDataUrl
+      ?'<img class="vt-preview" src="'+esc(d.cnhDataUrl)+'" alt="Foto da CNH do locatário">'+
+       '<p class="vt-ok">✅ Foto da CNH pronta — ela fica guardada junto da locação, só você vê.</p>'
+      :'<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">🪪</span>'+
+       'Fotografe a CNH de quem vai dirigir, ou envie a foto que já está no seu celular.</div>')+
+    locCnhBotoesHTML("nova",!!d.cnhDataUrl)+
+    (d.cnhDataUrl
+      ?'<button class="btn btn-ghost btn-block" data-loc-action="cnh-remover" type="button" style="margin-top:10px">Remover a foto da CNH</button>'
+      :"")+
+    '</div></div>'+
     '<h2 class="loc-form-sec">💰 Quanto você cobrou?</h2>'+
     '<p class="loc-form-sub">'+(d.periodo
       ?"Escolhido ✅ Toque de novo para ver as outras opções."
@@ -14458,6 +14507,19 @@ function locDetalheHTML(){
     '<div class="cp-row"><span>WhatsApp</span><b>'+esc(locWhatsFmt(loc.locatario.whatsapp))+'</b></div>'+
     (loc.locatario.cpf_mascarado
       ?'<div class="cp-row"><span>CPF</span><b>'+esc(loc.locatario.cpf_mascarado)+'</b></div>':"")+
+    '<div style="margin-top:14px"><h3 style="margin:0 0 10px;font-size:17px;font-weight:900;color:var(--brand-ink)">🪪 CNH do locatário</h3>'+
+    (loc.locatario.cnh_url
+      ?'<a href="'+esc(loc.locatario.cnh_url)+'" target="_blank" rel="noopener"><img class="vt-preview" src="'+
+       esc(loc.locatario.cnh_url)+'" alt="Foto da CNH do locatário"></a>'
+      :'<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">🪪</span>'+
+       'Ainda não tem foto da CNH guardada nesta locação.</div>')+
+    (locState.cnhBusy
+      ?'<p class="vt-enviando">⏳ Guardando a foto da CNH…</p>'
+      :locState.cnhErro
+        ?'<p class="vt-enviando" style="color:var(--bad-ink)">⚠️ '+esc(locState.cnhErro)+'</p>'
+        :"")+
+    (cancelada?"":locCnhBotoesHTML("detalhe",!!loc.locatario.cnh_url))+
+    '</div>'+
     (whatsDigitos
       ?'<a class="loc-wa-btn" style="margin-top:14px" href="https://wa.me/55'+
         whatsDigitos+'?text='+encodeURIComponent("Olá, "+loc.locatario.nome+
@@ -14794,8 +14856,10 @@ function locCriar(){
   if(whats.length<10||whats.length>11)
     return erro("Confira o WhatsApp do locatário: precisa ter DDD e o número, como (11) 91234-5678.","loc-n-whats");
   var cpf=String(d.cpf||"").replace(/\D/g,"");
-  if(cpf&&cpf.length!==11)
-    return erro("Confira o CPF do locatário: são 11 números. Se não tiver, deixe em branco.","loc-n-cpf");
+  if(!cpf)
+    return erro("Informe o CPF do locatário: ele é obrigatório.","loc-n-cpf");
+  if(!locCpfValido(cpf))
+    return erro("Confira o CPF do locatário: ele parece inválido. São 11 números, como 000.000.000-00.","loc-n-cpf");
   if(!d.periodo)
     return erro("Escolha como combinou: por dia, por semana ou por mês.");
   var valor=calcParseValor(d.valor);
@@ -14812,7 +14876,9 @@ function locCriar(){
   locState.novaError="";locState.busy=true;locRender();
   locCall({action:"criar",vehicle_id:d.vehicle_id,
     locatario_nome:String(d.nome).trim(),locatario_whatsapp:whats,
-    locatario_cpf:cpf||null,periodo:d.periodo,valor:valor,
+    locatario_cpf:cpf,
+    cnh_foto_base64:d.cnhDataUrl?d.cnhDataUrl.split(",")[1]:null,
+    periodo:d.periodo,valor:valor,
     dia_pagamento:d.periodo==="dia"?null:d.dia_pagamento,
     inicio:d.inicio,fim_previsto:d.fim_previsto||null,
     observacoes:String(d.observacoes||"").trim()||null})
@@ -14837,6 +14903,20 @@ function locCriar(){
       return;
     }
     erro(locErroMsg(err));
+  });
+}
+function locSalvarCnh(dataUrl){
+  locState.cnhBusy=true;locState.cnhErro="";locRender();
+  locCall({action:"salvar_cnh",id:locState.atual.id,
+    foto_base64:dataUrl.split(",")[1]})
+  .then(function(data){
+    locState.cnhBusy=false;
+    locAtualizarAtual(data);locRender();
+    toast("✅ Foto da CNH guardada!");
+  }).catch(function(err){
+    locState.cnhBusy=false;
+    if(locTratarErro(err))return;
+    locState.cnhErro=locErroMsg(err);locRender();
   });
 }
 function locRegistrarPagamento(){
@@ -15113,6 +15193,9 @@ function locPrintHTML(){
           esc(l[0])+'</td><td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;font-weight:800;color:#0a2a5e;text-align:right">'+
           esc(l[1])+'</td></tr>';
       }).join("")+'</table>')+
+    (loc.locatario.cnh_url?sec("🪪 CNH do locatário",
+      '<img src="'+esc(loc.locatario.cnh_url)+'" alt="Foto da CNH do locatário" '+
+      'style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;display:block;background:#eef2f8">'):"")+
     (vencLinhas?sec("📅 Vencimentos",
       tabela(["Vencimento","Valor","Pago","Situação"],vencLinhas)):"")+
     sec("💰 Pagamentos recebidos",pagLinhas
@@ -15141,6 +15224,17 @@ document.addEventListener("submit",function(e){
 document.addEventListener("change",function(e){
   var input=e.target;
   if(!input||!input.getAttribute)return;
+  var destinoCnh=input.getAttribute("data-loc-cnh");
+  if(destinoCnh){
+    if(!input.files||!input.files[0])return;
+    vtComprimir(input.files[0]).then(function(dataUrl){
+      if(destinoCnh==="nova"){locState.nova.cnhDataUrl=dataUrl;locRender()}
+      else locSalvarCnh(dataUrl);
+    }).catch(function(){
+      toast("Não conseguimos ler essa foto da CNH. Tire outra foto ou envie da galeria.");
+    });
+    return;
+  }
   var key=input.getAttribute("data-loc-foto");
   if(!key||!input.files||!input.files[0]||!locState.check)return;
   vtComprimir(input.files[0]).then(function(dataUrl){locReceberFoto(key,dataUrl)})
@@ -15236,6 +15330,7 @@ document.addEventListener("click",function(e){
   else if(act==="enc-abrir"){locState.encAberto=true;locRender()}
   else if(act==="enc-fechar"){locState.encAberto=false;locRender()}
   else if(act==="pdf")locDownloadPdf(btn);
+  else if(act==="cnh-remover"){locState.nova.cnhDataUrl="";locRender()}
   else if(act==="voltar-detalhe"){
     locState.view="detalhe";locRender();
     window.scrollTo({top:0,behavior:"smooth"});
