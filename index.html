@@ -3379,6 +3379,107 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .vt-diagrama p{margin:9px 2px 0;color:var(--muted);font-size:14px;line-height:1.5;font-weight:700;text-align:center}
 @media(max-width:380px){.vt-luzes{grid-template-columns:1fr}.vt-grade-fotos{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.vt-bar i{transition:none}}
+/* Controle de locação (#/aplicacoes/controle-locacao — Andrew,
+   2026-12-23): grátis nos planos pagos. Alugou o carro da
+   carteira: pagamentos por dia/semana/mês, checklist de fotos na
+   entrega e na devolução, comparação e PDF. Mesmo padrão visual
+   das outras aplicações (reusa cp-head/cp-gratis/cp-card/cp-hero/
+   cp-empty e vt-step/vt-bar/vt-slot/vt-yn/vt-chip/vt-obs). */
+.loc-resumo{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+.loc-resumo-card{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:15px 16px;box-shadow:var(--shadow)}
+.loc-resumo-card small{display:block;color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.03em}
+.loc-resumo-card b{display:block;margin-top:3px;font-size:24px;font-weight:900;color:var(--brand-ink);letter-spacing:-.01em}
+.loc-resumo-card.atrasada b{color:var(--bad-ink)}
+.loc-resumo-card.aberto b{color:var(--warn-ink)}
+.loc-nova-btn{padding:19px 18px;font-size:18.5px;border-radius:18px;margin-bottom:18px}
+.loc-card{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:21px;padding:17px 18px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow);margin-bottom:12px}
+.loc-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.loc-card h3{margin:0;font-size:18.5px;font-weight:900;color:var(--brand-ink);line-height:1.3;overflow-wrap:anywhere}
+.loc-card-placa{display:inline-block;margin-top:6px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:900;letter-spacing:.04em}
+.loc-status{flex:none;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:900;white-space:nowrap}
+.loc-status.ativa{background:var(--ok-bg);color:var(--ok-ink)}
+.loc-status.vencendo{background:var(--warn-bg);color:var(--warn-ink)}
+.loc-status.atrasada{background:var(--bad-bg);color:var(--bad-ink)}
+.loc-status.encerrada,.loc-status.cancelada{background:var(--grey-bg);color:var(--muted)}
+.loc-card-meta{margin:11px 0 0;font-size:15px;font-weight:700;color:var(--ink2);line-height:1.55;overflow-wrap:anywhere}
+.loc-card-meta small{display:block;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:2px}
+.loc-card-meta .atraso{color:var(--bad-ink);font-weight:900}
+.loc-card-meta .vence{color:var(--warn-ink);font-weight:900}
+.loc-antecedentes{background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:20px;padding:17px 18px;margin-bottom:16px}
+.loc-antecedentes h3{margin:0 0 7px;font-size:17.5px;font-weight:900;color:var(--brand-ink);line-height:1.35}
+.loc-antecedentes p{margin:0 0 13px;font-size:14.5px;line-height:1.55;color:var(--ink2);font-weight:600}
+.loc-form-sec{margin:22px 2px 6px;font-size:20px;font-weight:900;color:var(--brand-ink);letter-spacing:-.01em}
+.loc-form-sub{margin:0 2px 13px;color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
+.loc-veiculos{display:grid;gap:11px;margin-bottom:6px}
+.loc-veiculo{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:19px;padding:15px 16px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.loc-veiculo.on{border-color:var(--brand);background:var(--blue-bg)}
+.loc-veiculo:disabled{opacity:.55;cursor:default}
+.loc-veiculo-ic{flex:none;width:50px;height:50px;border-radius:15px;background:var(--blue-bg);display:grid;place-items:center;font-size:25px}
+.loc-veiculo-main{flex:1;min-width:0}
+.loc-veiculo-main b{display:block;font-size:16.5px;color:var(--brand-ink);overflow-wrap:anywhere}
+.loc-veiculo-main small{display:block;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:2px;line-height:1.4}
+.loc-veiculo-check{flex:none;font-size:21px}
+.loc-periodos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px}
+.loc-periodo{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 8px;font:inherit;font-size:16px;font-weight:900;color:var(--brand-ink);cursor:pointer;box-shadow:var(--shadow);min-height:84px}
+.loc-periodo span{display:block;font-size:27px;margin-bottom:5px}
+.loc-periodo small{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.loc-periodo.on{border-color:var(--brand);background:var(--blue-bg)}
+.loc-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:6px}
+.loc-dia{padding:12px 2px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:15px;font-weight:900;cursor:pointer;min-height:50px}
+.loc-dia.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.loc-semana{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.loc-semana .loc-dia{font-size:14px;padding:12px 4px}
+.loc-money{position:relative}
+.loc-money-prefix{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:900;color:var(--muted);pointer-events:none}
+.loc-money input{padding-left:52px!important}
+.loc-datas{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.loc-hero-valor{font-size:clamp(27px,7vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.loc-hero-valor small{font-size:16px;font-weight:800;color:#c9dcfa}
+.loc-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px}
+.loc-hero-box{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:13px 14px}
+.loc-hero-box small{display:block;color:#c9dcfa;font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.loc-hero-box b{display:block;margin-top:3px;font-size:18px;font-weight:900;color:#fff;overflow-wrap:anywhere}
+.loc-hero-box .sub{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#c9dcfa}
+.loc-hero-box.atraso{background:rgba(217,45,32,.28);border-color:rgba(255,179,179,.55)}
+.loc-hero-box.vence{background:rgba(245,179,1,.22);border-color:rgba(255,217,77,.55)}
+.loc-wa-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:#0e7c3e;color:#fff;padding:17px 20px;font-size:17px;font-weight:900;border-radius:16px;box-shadow:0 12px 24px -12px rgba(14,124,62,.8);text-decoration:none;box-sizing:border-box}
+.loc-wa-btn:hover{background:#0b6a34}
+.loc-venc{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.loc-venc:last-child{border-bottom:0}
+.loc-venc span{color:var(--muted);font-size:15px;font-weight:700}
+.loc-venc b{font-size:15.5px;font-weight:900;color:var(--brand-ink);text-align:right}
+.loc-venc.atrasado span,.loc-venc.atrasado b{color:var(--bad-ink)}
+.loc-pag{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.loc-pag:last-child{border-bottom:0}
+.loc-pag-main{flex:1;min-width:0}
+.loc-pag-main b{display:block;font-size:16px;color:var(--ok-ink)}
+.loc-pag-main small{display:block;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:1px;line-height:1.4;overflow-wrap:anywhere}
+.loc-pag-del{flex:none;border:1.5px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;font-weight:900;color:var(--bad-ink);cursor:pointer;min-height:46px}
+.loc-check-card{background:var(--card);border:1.5px solid var(--line);border-radius:21px;padding:17px 18px;box-shadow:var(--shadow);margin-bottom:12px}
+.loc-check-card h3{margin:0 0 5px;font-size:18px;font-weight:900;color:var(--brand-ink)}
+.loc-check-card p{margin:0 0 13px;color:var(--muted);font-size:14.5px;line-height:1.5;font-weight:600}
+.loc-check-card .btn{margin-bottom:0}
+.loc-compara{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loc-compara figure{margin:0}
+.loc-compara img{width:100%;height:118px;object-fit:cover;border-radius:13px;display:block;background:var(--card2)}
+.loc-compara .sem-foto{height:118px;border-radius:13px;background:var(--card2);border:2px dashed var(--line2);display:grid;place-items:center;font-size:28px;box-sizing:border-box}
+.loc-compara figcaption{font-size:12px;font-weight:900;color:var(--muted);text-align:center;margin-top:5px;line-height:1.3}
+.loc-compara-par{margin-bottom:15px}
+.loc-compara-par:last-child{margin-bottom:0}
+.loc-compara-par>b{display:block;margin-bottom:7px;font-size:15px;font-weight:900;color:var(--brand-ink)}
+.loc-estado-linha{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.loc-estado-linha:last-child{border-bottom:0}
+.loc-estado-linha span{color:var(--muted);font-weight:700;flex:none}
+.loc-estado-linha b{font-weight:900;color:var(--brand-ink);text-align:right;overflow-wrap:anywhere}
+.loc-estado-linha b.dif{color:var(--bad-ink)}
+.loc-comb{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.loc-comb button{padding:13px 2px;border-radius:13px;border:2px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:14px;font-weight:900;cursor:pointer;min-height:54px}
+.loc-comb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.loc-perigo{margin-top:26px;border-top:1.5px dashed var(--line);padding-top:18px;text-align:center}
+.loc-perigo p{margin:0 0 13px;color:var(--muted);font-size:14px;line-height:1.55;font-weight:600}
+.loc-perigo .hold-delete{width:100%;margin-bottom:10px}
+@media(max-width:380px){.loc-periodos{grid-template-columns:1fr}.loc-periodo{min-height:64px}.loc-comb{grid-template-columns:repeat(3,1fr)}.loc-datas{grid-template-columns:1fr}.loc-semana{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.loc-card,.loc-veiculo,.loc-periodo{transition:none}}
 /* Consulta de processos Cível ou Criminal
    (#/aplicacoes/consulta-processos — Andrew, 2026-12-21): grátis
    nos planos pagos, mesmo padrão visual da Consulta de placa
@@ -3905,6 +4006,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
             </span>
             <span class="p-go">Vigiar meu carro</span>
           </button>
@@ -3924,6 +4026,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
             </span>
             <span class="p-go">Vigiar meus carros</span>
           </button>
@@ -3942,6 +4045,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
             </span>
             <span class="p-go">Proteger a frota</span>
           </button>
@@ -3959,6 +4063,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span>
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
             </span>
             <span class="p-go">Proteger a operação</span>
           </button>
@@ -6066,6 +6171,14 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="cp-wrap" id="vt-root"></div>
       </section>
 
+      <!-- CONTROLE DE LOCAÇÃO (planos pagos): grátis no plano —
+           alugou o carro da carteira? pagamentos por dia/semana/
+           mês, checklist de fotos na entrega e na devolução,
+           comparação e PDF; conta grátis vê bloqueada. -->
+      <section class="app-tab" id="tab-controle-locacao">
+        <div class="cp-wrap" id="loc-root"></div>
+      </section>
+
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
@@ -6823,7 +6936,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       return;
     }
     var view="landing",tab=null;
-    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora";if((route==="aplicacoes"||route==="ferramentas")&&sub==="editar-menu")tab="editar-menu";if((route==="aplicacoes"||route==="ferramentas")&&sub==="pecas-por-placa")tab="pecas-por-placa"}
+    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora";if((route==="aplicacoes"||route==="ferramentas")&&sub==="editar-menu")tab="editar-menu";if((route==="aplicacoes"||route==="ferramentas")&&sub==="pecas-por-placa")tab="pecas-por-placa";if((route==="aplicacoes"||route==="ferramentas")&&sub==="controle-locacao")tab="controle-locacao"}
     else if(route==="entrar"||route==="cadastro"){view=hint?"app":"login";tab=hint?"painel":null}
     else if(route==="consulta")view="consulta";
     else if(route==="vigia-em-acao")view="vigia";
@@ -6838,6 +6951,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       if(!route&&last&&last==="aplicacoes/editar-menu")tab="editar-menu";
       if(!route&&last&&last==="aplicacoes/pecas-por-placa")tab="pecas-por-placa";
       if(!route&&last&&last==="aplicacoes/vistoria")tab="vistoria";
+      if(!route&&last&&last==="aplicacoes/controle-locacao")tab="controle-locacao";
     }
     ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar"].forEach(function(v){
       var el=document.getElementById("view-"+v);
@@ -6884,7 +6998,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1350";
+const APP_VERSION = "2026-12-23-1408";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7149,7 +7263,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -7179,6 +7293,7 @@ var MENU_APPS=[
   {id:"consulta-processos",icone:"⚖️",curto:"Processos",nome:"Consulta de processos"},
   {id:"pecas-por-placa",icone:"🔩",curto:"Peças",nome:"Peças por placa"},
   {id:"vistoria",icone:"🔎",curto:"Vistoria",nome:"Vistoria do carro na compra"},
+  {id:"controle-locacao",icone:"🔑",curto:"Locação",nome:"Controle de locação"},
   {id:"calculadora",icone:"🧮",curto:"Calculadora",nome:"Calculadora de quitação"},
   {id:"radar",icone:"🎯",curto:"Radar",nome:"Radar de tag"},
   {id:"capivara",icone:"🦫",curto:"Capivara",nome:"Capivara"}
@@ -7273,6 +7388,7 @@ function routeFromHash(){
     if(appSub==="consulta-processos")return "aplicacoes/consulta-processos";
     if(appSub==="pecas-por-placa")return "aplicacoes/pecas-por-placa";
     if(appSub==="vistoria")return "aplicacoes/vistoria";
+    if(appSub==="controle-locacao")return "aplicacoes/controle-locacao";
     if(appSub==="editar-menu")return "aplicacoes/editar-menu";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
@@ -8432,6 +8548,7 @@ function showTab(tab,opts){
   else if(tab==="consulta-processos"&&typeof onConsultaProcessosTab==="function")onConsultaProcessosTab();
   else if(tab==="pecas-por-placa"&&typeof onPecasTab==="function")onPecasTab();
   else if(tab==="vistoria"&&typeof onVistoriaTab==="function")onVistoriaTab();
+  else if(tab==="controle-locacao"&&typeof onControleLocacaoTab==="function")onControleLocacaoTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
@@ -8471,7 +8588,7 @@ function applyRoute(route,opts){
       if(route.indexOf("aplicacoes/financeiro")===0)finRoutePlate=route.split("/")[2]||null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))));
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab))))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -9749,7 +9866,8 @@ function planCard(p,inApp){
     "<li>"+checkSvg()+"<span>⚖️ <b>"+procLimite+" consultas de processos Cível ou Criminal grátis</b>, com PDF para baixar</span></li>"+
     "<li>"+checkSvg()+"<span>🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span></li>"+
     "<li>"+checkSvg()+"<span>📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span></li>"+
-    "<li>"+checkSvg()+"<span>📊 <b>Aplicativo controle financeiro</b></span></li>";
+    "<li>"+checkSvg()+"<span>📊 <b>Aplicativo controle financeiro</b></span></li>"+
+    "<li>"+checkSvg()+"<span>🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span></li>";
   return '<article class="plan'+(p.featured?" featured":"")+'">'+
     (p.featured?'<span class="flag">MAIS ESCOLHIDO</span>':"")+
     "<h3>"+p.name+"</h3><p class=\"for\">"+p.forText+"</p>"+
@@ -10572,7 +10690,10 @@ var APLICACOES=[
    tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
   {id:"pecas-por-placa",icone:"🔩",nome:"Peças por placa",
    descricao:"Saiba as peças do seu carro pela placa",
-   tab:"pecas-por-placa",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"}
+   tab:"pecas-por-placa",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
+  {id:"controle-locacao",icone:"🔑",nome:"Controle de locação",
+   descricao:"Alugou seu carro? Controle pagamentos, fotos e devolução.",
+   tab:"controle-locacao",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"}
 ];
 /* GRADE de aplicações (teste — Andrew, 21/12/2026): true = grade
    de 2 colunas estilo gaveta de apps do celular; false = volta à
@@ -10589,7 +10710,7 @@ function renderAplicacoesLista(grid,locked){
       return '<div class="app-card locked'+(app.destaque?" destaque":"")+'">'+head+
         '<span class="app-lock-actions">'+
         '<span class="app-state is-locked">🔒 Disponível nos planos pagos</span>'+
-        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':(app.id==="pecas-por-placa"?'<button class="btn btn-accent btn-sm" data-tab="pecas-por-placa" type="button">Ver Peças por placa</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>'))))+
+        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':(app.id==="pecas-por-placa"?'<button class="btn btn-accent btn-sm" data-tab="pecas-por-placa" type="button">Ver Peças por placa</button>':(app.id==="controle-locacao"?'<button class="btn btn-accent btn-sm" data-tab="controle-locacao" type="button">Ver o Controle de locação</button>':(app.id==="vistoria"?'<button class="btn btn-accent btn-sm" data-tab="vistoria" type="button">Ver a Vistoria</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>'))))))+
         '</span></span></div>';
     }
     var estado=app.seloGrade||(app.precisaPlano?"Grátis no seu plano":app.estado);
@@ -10611,7 +10732,7 @@ function renderAplicacoesGrade(grid,locked){
       '<span class="grade-nome">'+esc(app.nome)+'</span>'+
       '<span class="grade-desc">'+esc(app.descricao)+'</span>';
     if(app.precisaPlano&&locked){
-      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':(app.id==="pecas-por-placa"?' data-tab="pecas-por-placa"':(app.id==="vistoria"?' data-tab="vistoria"':' data-open-plano')))))+' type="button">'+topo+
+      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':(app.id==="pecas-por-placa"?' data-tab="pecas-por-placa"':(app.id==="vistoria"?' data-tab="vistoria"':(app.id==="controle-locacao"?' data-tab="controle-locacao"':' data-open-plano'))))))+' type="button">'+topo+
         '<span class="grade-foot"><span class="app-state is-locked">🔒 Planos pagos</span></span>'+
         '<span class="grade-lock-cta">Ver planos →</span></button>';
     }
@@ -13465,6 +13586,1631 @@ document.addEventListener("keydown",function(e){
     if(pi>=0)ruins.splice(pi,1);else ruins.push(pneuId);
     renderVistoria();
   }
+});
+
+/* ---------- Controle de locação (#/aplicacoes/controle-locacao) ----------
+   Grátis nos planos pagos (Andrew, 2026-12-23): escolhe o carro da
+   carteira, aluga por dia/semana/mês, controla o dia do pagamento,
+   o valor, os pagamentos recebidos e o checklist de fotos na
+   entrega e na devolução (igual locadora), com comparação, PDF e
+   link oficial de antecedentes criminais da Polícia Federal.
+   Back: Edge Function `locacao` (status derivado, vencimentos e
+   totais vêm prontos). Conta grátis vê bloqueada. Na demonstração
+   roda 100% no aparelho com dados fictícios. */
+var LOC_HEAD_HTML='<div class="cp-head"><h1>🔑 Controle de locação</h1>'+
+  '<p>Alugou seu carro? Controle <b>pagamentos, fotos e devolução</b> num lugar só, direto do celular.</p></div>';
+var LOC_ANTECEDENTES_URL="https://servicos.pf.gov.br/epol-sinic-publico/";
+var LOC_FOTOS=[
+  {key:"frente",titulo:"Frente do carro com a placa",icone:"🚗",
+   olhar:"a placa da frente tem que aparecer <b>inteira e legível</b> na foto. Ela é a prova de qual carro foi entregue."},
+  {key:"traseira",titulo:"Traseira do carro",icone:"🚙",
+   olhar:"fotografe a traseira inteira, com a placa. Procure amassado e lanterna quebrada."},
+  {key:"lateral-esquerda",titulo:"Lateral esquerda (lado do motorista)",icone:"🚘",
+   olhar:"fotografe o lado inteiro. Procure <b>risco, amassado e diferença de cor</b> na pintura."},
+  {key:"lateral-direita",titulo:"Lateral direita (lado do passageiro)",icone:"🚘",
+   olhar:"fotografe o lado inteiro. Procure <b>risco, amassado e diferença de cor</b> na pintura."},
+  {key:"painel",titulo:"Painel ligado, mostrando a km",icone:"🎛️",
+   olhar:"com o carro ligado, a foto tem que mostrar a <b>quilometragem</b> e se tem alguma luz acesa no painel."},
+  {key:"interior",titulo:"Interior do carro",icone:"💺",
+   olhar:"bancos, volante e carpete: fotografe como estão, se estão limpos e sem rasgo."},
+  {key:"pneus",titulo:"Pneus",icone:"🛞",
+   olhar:"fotografe os pneus de perto. Pneu careca ou cortado aparece na foto e evita discussão depois."}
+];
+var LOC_FOTO_NOMES={"frente":"Frente com placa","traseira":"Traseira",
+  "lateral-esquerda":"Lateral esquerda","lateral-direita":"Lateral direita",
+  "painel":"Painel ligado","interior":"Interior","pneus":"Pneus",
+  "avaria-1":"Avaria 1","avaria-2":"Avaria 2","avaria-3":"Avaria 3","avaria-4":"Avaria 4"};
+var LOC_ITENS=[
+  {id:"documento",icone:"📄",titulo:"Documento do carro entregue?",
+   sub:"O CRLV foi junto com o carro?"},
+  {id:"chave-reserva",icone:"🔑",titulo:"Chave reserva entregue?",
+   sub:"A segunda chave foi junto ou ficou com você?"},
+  {id:"estepe-macaco",icone:"🧰",titulo:"Estepe e macaco no carro?",
+   sub:"Confira no porta-malas: estepe, macaco e chave de roda."},
+  {id:"ar-condicionado",icone:"❄️",titulo:"Ar-condicionado gelando?",
+   sub:"Ligue no máximo por 1 minuto. Tem que gelar de verdade."},
+  {id:"vidros-travas",icone:"🪟",titulo:"Vidros e travas funcionando?",
+   sub:"Todos os vidros sobem e descem? Todas as portas travam?"},
+  {id:"pneus",icone:"🛞",titulo:"Pneus bons?",
+   sub:"Sem careca, sem corte na lateral e sem um muito mais gasto que os outros."},
+  {id:"limpo",icone:"✨",titulo:"Carro limpo?",
+   sub:"Por dentro e por fora, do jeito que você espera receber de volta."}
+];
+var LOC_COMBUSTIVEL=[
+  {id:"vazio",label:"Vazio"},{id:"1_4",label:"1/4"},{id:"meio",label:"Meio"},
+  {id:"3_4",label:"3/4"},{id:"cheio",label:"Cheio"}
+];
+var LOC_SEMANA=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+var LOC_SEMANA_TODA=["todo domingo","toda segunda-feira","toda terça-feira",
+  "toda quarta-feira","toda quinta-feira","toda sexta-feira","todo sábado"];
+function locEstadoVazio(){
+  var itens={};
+  LOC_ITENS.forEach(function(i){itens[i.id]={resposta:null,obs:""}});
+  return {combustivel:null,km:null,avarias:"",itens:itens,obs:""};
+}
+function locNovaDraft(){
+  var hoje=new Date();
+  return {vehicle_id:"",nome:"",whatsapp:"",cpf:"",periodo:"mes",
+    valor:"",dia_pagamento:hoje.getDate(),inicio:locHojeISO(),
+    fim_previsto:"",observacoes:""};
+}
+var locState={blocked:false,local:false,view:"inicio",carregando:false,
+  carregado:false,error:"",locacoes:[],veiculosCarteira:[],
+  veiculosDisponiveis:[],resumo:null,atual:null,carregandoDetalhe:false,
+  busy:false,nova:locNovaDraft(),novaError:"",pagAberto:false,
+  encAberto:false,bannerChecklist:null,check:null};
+function locLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
+function locErroMsg(err){
+  var msg=String((err&&err.message)||"").trim();
+  var ingles=/failed|error|exception|function|fetch|network|timeout|invalid|unauthorized|forbidden|not found|bad request|internal|status code|http \d|jwt|undefined|null/i.test(msg);
+  if(msg&&!ingles)return msg;
+  return "Algo deu errado. Confira sua internet e tente de novo.";
+}
+function locHojeISO(){
+  var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+}
+/* data AAAA-MM-DD do back sem deslocar o dia pelo fuso */
+function locDataBR(iso){
+  if(!iso)return "—";
+  var p=String(iso).slice(0,10).split("-");
+  if(p.length!==3)return fmtDateBR(iso);
+  return p[2]+"/"+p[1]+"/"+p[0];
+}
+function locDiasTexto(dias){
+  if(dias===null||dias===undefined)return "";
+  dias=Number(dias);
+  if(dias<0)return "atrasado há "+Math.abs(dias)+(Math.abs(dias)===1?" dia":" dias");
+  if(dias===0)return "vence hoje";
+  if(dias===1)return "vence amanhã";
+  return "vence em "+dias+" dias";
+}
+function locWhatsFmt(w){
+  var d=String(w||"").replace(/\D/g,"");
+  if(d.length===11)return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length===10)return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return d;
+}
+function locStatusTag(loc){
+  var emoji={ativa:"🟢",vencendo:"🟡",atrasada:"🔴",encerrada:"⚪",cancelada:"⚪"}[loc.status]||"⚪";
+  return '<span class="loc-status '+esc(loc.status)+'">'+emoji+" "+
+    esc(loc.status_label||loc.status)+"</span>";
+}
+function locDiaPagamentoTexto(loc){
+  if(loc.periodo==="mes"&&loc.dia_pagamento)
+    return "pagamento todo dia "+loc.dia_pagamento;
+  if(loc.periodo==="semana"&&loc.dia_pagamento!==null&&loc.dia_pagamento!==undefined)
+    return "pagamento "+(LOC_SEMANA_TODA[loc.dia_pagamento]||"toda semana");
+  if(loc.periodo==="dia")return "pagamento todo dia";
+  return "";
+}
+function locVeiculoNome(v){
+  if(!v)return "Veículo";
+  return v.apelido||v.modelo||"Veículo";
+}
+function locCall(body){
+  if(locState.local)return locLocalCall(body);
+  return invokeFn("locacao",body);
+}
+/* erro de plano: mostra o cadeado e devolve true */
+function locTratarErro(err){
+  if(err&&err.code==="PLAN_REQUIRED"){
+    locState.blocked=true;locRender();return true;
+  }
+  return false;
+}
+function locGratisHTML(){
+  return '<div class="cp-gratis"><span class="cp-gratis-selo">🎁 GRÁTIS NO SEU PLANO</span>'+
+    '<h2>✅ Como funciona</h2><div class="cp-chips">'+
+    ["🔑 Carro da sua carteira","📅 Por dia, semana ou mês","📸 Fotos na entrega e na devolução","📄 PDF pra baixar"]
+      .map(function(c){return '<span class="cp-chip">'+c+'</span>'}).join("")+
+    '</div><div class="cp-gratis-inner">'+
+    '<p>Você escolhe o carro, diz quem alugou, quanto cobrou e o dia do pagamento. A gente mostra o que já recebeu, o que está em aberto e guarda as fotos de como o carro saiu e como voltou.</p>'+
+    '<p class="cp-capivara">🎁 Locações ilimitadas no seu plano.</p></div></div>';
+}
+function locAntecedentesHTML(){
+  return '<div class="loc-antecedentes"><h3>🛡️ Antes de entregar o carro, confira os antecedentes</h3>'+
+    '<p>Este botão abre o <b>site oficial da Polícia Federal</b>, onde a certidão de antecedentes criminais é emitida com os dados da pessoa. O Alerta Total não consulta antecedentes automaticamente — quem emite é a Polícia Federal.</p>'+
+    '<a class="btn btn-brand btn-block" href="'+LOC_ANTECEDENTES_URL+'" target="_blank" rel="noopener noreferrer">🛡️ Ver antecedentes criminais (site oficial da Polícia Federal)</a></div>';
+}
+function locLoadingHTML(msg){
+  return '<div class="cp-loading" role="status" aria-live="polite">'+
+    '<div class="cp-load-spinner" aria-hidden="true"></div>'+
+    '<p class="cp-load-msg">'+esc(msg||"Carregando suas locações…")+'</p>'+
+    '<div class="cp-load-bar" aria-hidden="true"><span></span></div></div>';
+}
+
+/* ---------- demonstração local (dados fictícios, sem back) ----------
+   Espelha as regras do back: vencimentos pelo dia de pagamento,
+   pagamento abate do vencimento mais antigo, status derivado. */
+var locDemo=null;
+function locDemoFotoExemplo(key,label){
+  var canvas=document.createElement("canvas");
+  canvas.width=960;canvas.height=720;
+  var ctx=canvas.getContext("2d");
+  var grad=ctx.createLinearGradient(0,0,960,720);
+  grad.addColorStop(0,"#bcd2ef");grad.addColorStop(1,"#7fa6d9");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,960,720);
+  var foto=LOC_FOTOS.filter(function(f){return f.key===key})[0];
+  ctx.font="180px sans-serif";ctx.textAlign="center";
+  ctx.fillText(foto?foto.icone:"📸",480,330);
+  ctx.fillStyle="#0a2a5e";ctx.font="900 44px sans-serif";
+  ctx.fillText(LOC_FOTO_NOMES[key]||key,480,470);
+  ctx.font="700 34px sans-serif";
+  ctx.fillText(label||"demonstração",480,530);
+  return canvas.toDataURL("image/jpeg",0.85);
+}
+function locISOAddDias(iso,dias){
+  var p=iso.split("-"),d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])+dias);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+}
+function locDemoInit(){
+  if(locDemo)return locDemo;
+  var hoje=locHojeISO();
+  var diaHoje=new Date().getDate();
+  var inicioOnix=locISOAddDias(hoje,-32);
+  var inicioGol=locISOAddDias(hoje,-17);
+  var estadoEntrega=locEstadoVazio();
+  estadoEntrega.combustivel="cheio";estadoEntrega.km=85432;
+  LOC_ITENS.forEach(function(i){estadoEntrega.itens[i.id]={resposta:"sim",obs:""}});
+  estadoEntrega.itens["chave-reserva"]={resposta:"nao",obs:"Ficou com o dono"};
+  locDemo={
+    seq:100,
+    veiculos:[
+      {vehicle_id:"demo-onix",placa:"ABC-1D23",placa_raw:"ABC1D23",
+       modelo:"Chevrolet Onix 1.0",apelido:"Onix prata",cor:"Prata",ano_modelo:"2021"},
+      {vehicle_id:"demo-gol",placa:"DEF-2G34",placa_raw:"DEF2G34",
+       modelo:"Volkswagen Gol 1.6",apelido:"",cor:"Branco",ano_modelo:"2019"},
+      {vehicle_id:"demo-hb20",placa:"XYZ-9A87",placa_raw:"XYZ9A87",
+       modelo:"Hyundai HB20 1.0",apelido:"HB20",cor:"Preto",ano_modelo:"2022"}
+    ],
+    locacoes:[
+      {id:"demo-loc-1",vehicle_id:"demo-onix",
+       veiculo:{vehicle_id:"demo-onix",placa:"ABC-1D23",placa_raw:"ABC1D23",modelo:"Chevrolet Onix 1.0"},
+       locatario:{nome:"João Exemplo",whatsapp:"11987654321",cpf:"52998224725",cpf_mascarado:"***.***.247-25"},
+       periodo:"mes",valor:1500,dia_pagamento:diaHoje,inicio:inicioOnix,
+       fim_previsto:null,status_gravado:"ativa",observacoes:"Caução de R$ 1.500 recebido na entrega.",
+       data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
+       pagamentos:[{id:"demo-pag-1",data:inicioOnix,valor:1500,
+         observacao:"Primeiro mês",vencimento_ref:null,created_at:inicioOnix+"T12:00:00"}],
+       checklists:{entrega:{id:"demo-chk-1",tipo:"entrega",
+         fotos:LOC_FOTOS.map(function(f){
+           return {key:f.key,url:locDemoFotoExemplo(f.key,"Onix · ABC1D23 · demonstração")};
+         }),
+         estado:estadoEntrega,created_at:inicioOnix+"T12:00:00",updated_at:inicioOnix+"T12:00:00"},
+         devolucao:null},
+       created_at:inicioOnix+"T12:00:00",updated_at:inicioOnix+"T12:00:00"},
+      {id:"demo-loc-2",vehicle_id:"demo-gol",
+       veiculo:{vehicle_id:"demo-gol",placa:"DEF-2G34",placa_raw:"DEF2G34",modelo:"Volkswagen Gol 1.6"},
+       locatario:{nome:"Maria Exemplo",whatsapp:"11912345678",cpf:null,cpf_mascarado:null},
+       periodo:"semana",valor:450,
+       dia_pagamento:(new Date().getDay()+4)%7,inicio:inicioGol,
+       fim_previsto:null,status_gravado:"ativa",observacoes:null,
+       data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
+       pagamentos:[{id:"demo-pag-2",data:inicioGol,valor:450,
+         observacao:"Primeira semana",vencimento_ref:null,created_at:inicioGol+"T12:00:00"}],
+       checklists:{entrega:null,devolucao:null},
+       created_at:inicioGol+"T12:00:00",updated_at:inicioGol+"T12:00:00"}
+    ]
+  };
+  return locDemo;
+}
+function locParseISO(iso){
+  var p=String(iso).slice(0,10).split("-");
+  return new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+}
+function locISODe(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+}
+function locVencimentosDatas(loc,hojeISO){
+  var inicio=locParseISO(loc.inicio);
+  var fim=loc.fim_previsto?locParseISO(loc.fim_previsto):null;
+  var hoje=locParseISO(hojeISO);
+  var primeiro;
+  if(loc.periodo==="mes"&&loc.dia_pagamento){
+    var ultimoDia=new Date(inicio.getFullYear(),inicio.getMonth()+1,0).getDate();
+    primeiro=new Date(inicio.getFullYear(),inicio.getMonth(),
+      Math.min(loc.dia_pagamento,ultimoDia));
+    if(primeiro<inicio){
+      var ud2=new Date(inicio.getFullYear(),inicio.getMonth()+2,0).getDate();
+      primeiro=new Date(inicio.getFullYear(),inicio.getMonth()+1,
+        Math.min(loc.dia_pagamento,ud2));
+    }
+  }else if(loc.periodo==="semana"&&loc.dia_pagamento!==null&&loc.dia_pagamento!==undefined){
+    primeiro=new Date(inicio);
+    while(primeiro.getDay()!==loc.dia_pagamento)
+      primeiro.setDate(primeiro.getDate()+1);
+  }else{
+    primeiro=new Date(inicio);
+  }
+  if(fim&&primeiro>fim)return [locISODe(inicio)];
+  var datas=[],atual=new Date(primeiro),futuros=0;
+  for(var i=0;i<400;i++){
+    if(fim&&atual>fim)break;
+    datas.push(locISODe(atual));
+    if(atual>hoje){futuros++;if(futuros>=12)break}
+    if(loc.periodo==="dia")atual.setDate(atual.getDate()+1);
+    else if(loc.periodo==="semana")atual.setDate(atual.getDate()+7);
+    else{
+      var ano=atual.getFullYear(),mes=atual.getMonth()+1;
+      var ud=new Date(ano,mes+1,0).getDate();
+      atual=new Date(ano,mes,Math.min(loc.dia_pagamento||inicio.getDate(),ud));
+    }
+  }
+  return datas;
+}
+function locChecklistPublico(chk){
+  if(!chk)return null;
+  var keys=chk.fotos.map(function(f){return f.key});
+  var faltando=LOC_FOTOS.map(function(f){return f.key})
+    .filter(function(k){return keys.indexOf(k)<0});
+  return {id:chk.id,tipo:chk.tipo,
+    fotos:chk.fotos.map(function(f){return {key:f.key,url:f.url}}),
+    fotos_faltando:faltando,completo:faltando.length===0,
+    estado:chk.estado||null,created_at:chk.created_at,updated_at:chk.updated_at};
+}
+function locDerivar(loc,detalhe){
+  var hoje=locHojeISO();
+  var totalPago=loc.pagamentos.reduce(function(s,p){return s+Number(p.valor)},0);
+  var restante=totalPago;
+  var vencimentos=locVencimentosDatas(loc,hoje).map(function(data){
+    var pago=Math.min(Number(loc.valor),Math.max(0,restante));
+    restante=Math.round((restante-pago)*100)/100;
+    return {data:data,valor:Number(loc.valor),
+      valor_pago:Math.round(pago*100)/100,
+      em_aberto:Math.round((Number(loc.valor)-pago)*100)/100,
+      pago:pago>=Number(loc.valor)};
+  });
+  var emAberto=vencimentos.filter(function(v){return v.em_aberto>0});
+  var atrasados=emAberto.filter(function(v){return v.data<hoje});
+  var status;
+  if(loc.status_gravado==="encerrada"||loc.status_gravado==="cancelada")
+    status=loc.status_gravado;
+  else if(atrasados.length)status="atrasada";
+  else if(emAberto.length&&
+    Math.round((locParseISO(emAberto[0].data)-locParseISO(hoje))/86400000)<=3)
+    status="vencendo";
+  else status="ativa";
+  var proximo=null;
+  if(status!=="encerrada"&&status!=="cancelada"&&emAberto.length){
+    var pv=emAberto[0];
+    proximo={data:pv.data,valor:pv.valor,em_aberto:pv.em_aberto,
+      dias_para_vencer:Math.round((locParseISO(pv.data)-locParseISO(hoje))/86400000)};
+  }
+  var out={id:loc.id,vehicle_id:loc.vehicle_id,veiculo:loc.veiculo,
+    locatario:loc.locatario,periodo:loc.periodo,
+    periodo_label:{dia:"por dia",semana:"por semana",mes:"por mês"}[loc.periodo],
+    valor:Number(loc.valor),dia_pagamento:loc.dia_pagamento,
+    inicio:loc.inicio,fim_previsto:loc.fim_previsto,
+    fim_previsto_passado:!!(loc.fim_previsto&&loc.fim_previsto<hoje&&status!=="encerrada"&&status!=="cancelada"),
+    status:status,
+    status_label:{ativa:"Ativa",vencendo:"Vencendo",atrasada:"Atrasada",
+      encerrada:"Encerrada",cancelada:"Cancelada"}[status],
+    observacoes:loc.observacoes,data_devolucao:loc.data_devolucao,
+    observacao_encerramento:loc.observacao_encerramento,
+    encerrada_em:loc.encerrada_em,proximo_vencimento:proximo,
+    proximos_vencimentos:emAberto.slice(0,6).map(function(v){
+      return {data:v.data,valor:v.valor,em_aberto:v.em_aberto,
+        dias_para_vencer:Math.round((locParseISO(v.data)-locParseISO(hoje))/86400000)};
+    }),
+    total_recebido:Math.round(totalPago*100)/100,
+    total_em_aberto:Math.round(atrasados.reduce(function(s,v){
+      return s+v.em_aberto},0)*100)/100,
+    vencimentos_atrasados_qtd:atrasados.length,
+    dias_atraso:atrasados.length
+      ?Math.round((locParseISO(hoje)-locParseISO(atrasados[0].data))/86400000):0,
+    pagamentos_qtd:loc.pagamentos.length,
+    created_at:loc.created_at,updated_at:loc.updated_at};
+  if(detalhe){
+    out.vencimentos=vencimentos;
+    out.pagamentos=loc.pagamentos.slice().sort(function(a,b){
+      return a.data<b.data?1:-1});
+    out.checklists={entrega:locChecklistPublico(loc.checklists.entrega),
+      devolucao:locChecklistPublico(loc.checklists.devolucao)};
+  }else{
+    var ce=locChecklistPublico(loc.checklists.entrega);
+    var cd=locChecklistPublico(loc.checklists.devolucao);
+    out.checklist_entrega_feito=!!(ce&&ce.completo);
+    out.checklist_devolucao_feito=!!(cd&&cd.completo);
+  }
+  return out;
+}
+function locDemoErro(msg,code){
+  var e=new Error(msg);e.code=code||"DADOS_INVALIDOS";return e;
+}
+function locLocalCall(body){
+  var demo=locDemoInit();
+  return new Promise(function(resolve,reject){
+    setTimeout(function(){
+      try{resolve(locDemoAcao(demo,body||{}))}
+      catch(e){reject(e)}
+    },250);
+  });
+}
+function locDemoAcao(demo,body){
+  var acao=body.action;
+  function achar(id){
+    var loc=demo.locacoes.filter(function(l){return l.id===id})[0];
+    if(!loc)throw locDemoErro("Não achamos essa locação.","LOCACAO_NAO_ENCONTRADA");
+    return loc;
+  }
+  if(acao==="status")return {ok:true,acesso:true};
+  if(acao==="listar"){
+    var locacoes=demo.locacoes.map(function(l){return locDerivar(l,false)});
+    var carteira=demo.veiculos.map(function(v){
+      var ativa=demo.locacoes.filter(function(l){
+        return l.vehicle_id===v.vehicle_id&&l.status_gravado==="ativa"})[0];
+      return Object.assign({},v,{em_locacao:!!ativa,
+        locacao_id:ativa?ativa.id:null});
+    });
+    return {ok:true,locacoes:locacoes,veiculos_carteira:carteira,
+      veiculos_disponiveis:carteira.filter(function(v){return !v.em_locacao}),
+      resumo:{total:locacoes.length,
+        ativas:locacoes.filter(function(l){return l.status==="ativa"}).length,
+        vencendo:locacoes.filter(function(l){return l.status==="vencendo"}).length,
+        atrasadas:locacoes.filter(function(l){return l.status==="atrasada"}).length,
+        encerradas:locacoes.filter(function(l){
+          return l.status==="encerrada"||l.status==="cancelada"}).length,
+        em_aberto_total:Math.round(locacoes.reduce(function(s,l){
+          return s+l.total_em_aberto},0)*100)/100}};
+  }
+  if(acao==="criar"){
+    var veiculo=demo.veiculos.filter(function(v){
+      return v.vehicle_id===body.vehicle_id})[0];
+    if(!veiculo)throw locDemoErro("Esse carro não está na sua carteira.","VEICULO_NAO_ENCONTRADO");
+    var ocupada=demo.locacoes.filter(function(l){
+      return l.vehicle_id===body.vehicle_id&&l.status_gravado==="ativa"})[0];
+    if(ocupada){
+      var err=locDemoErro("Esse carro já está alugado para "+ocupada.locatario.nome+".","VEICULO_EM_LOCACAO");
+      err.data={locacao_id:ocupada.id};throw err;
+    }
+    var whats=String(body.locatario_whatsapp||"").replace(/\D/g,"");
+    if(whats.length>11&&whats.indexOf("55")===0)whats=whats.slice(2);
+    var cpf=body.locatario_cpf?String(body.locatario_cpf).replace(/\D/g,""):null;
+    var loc={id:"demo-loc-"+(++demo.seq),vehicle_id:veiculo.vehicle_id,
+      veiculo:{vehicle_id:veiculo.vehicle_id,placa:veiculo.placa,
+        placa_raw:veiculo.placa_raw,modelo:veiculo.modelo},
+      locatario:{nome:String(body.locatario_nome||"").trim(),whatsapp:whats,
+        cpf:cpf,cpf_mascarado:cpf?"***.***."+cpf.slice(6,9)+"-"+cpf.slice(9):null},
+      periodo:body.periodo,valor:Number(body.valor),
+      dia_pagamento:body.periodo==="dia"?null:(body.dia_pagamento||null),
+      inicio:body.inicio||locHojeISO(),fim_previsto:body.fim_previsto||null,
+      status_gravado:"ativa",observacoes:body.observacoes||null,
+      data_devolucao:null,observacao_encerramento:null,encerrada_em:null,
+      pagamentos:[],checklists:{entrega:null,devolucao:null},
+      created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+    demo.locacoes.unshift(loc);
+    return {ok:true,locacao:locDerivar(loc,true)};
+  }
+  if(acao==="detalhar")return {ok:true,locacao:locDerivar(achar(body.id),true)};
+  if(acao==="registrar_pagamento"){
+    var lp=achar(body.id);
+    if(lp.status_gravado==="cancelada")
+      throw locDemoErro("Essa locação foi cancelada e não recebe pagamento.","LOCACAO_CANCELADA");
+    var pag={id:"demo-pag-"+(++demo.seq),data:body.data||locHojeISO(),
+      valor:body.valor!==undefined&&body.valor!==null?Number(body.valor):Number(lp.valor),
+      observacao:body.observacao||null,vencimento_ref:body.vencimento_ref||null,
+      created_at:new Date().toISOString()};
+    lp.pagamentos.push(pag);
+    return {ok:true,pagamento:pag,locacao:locDerivar(lp,true)};
+  }
+  if(acao==="excluir_pagamento"){
+    for(var i=0;i<demo.locacoes.length;i++){
+      var l2=demo.locacoes[i];
+      var antes=l2.pagamentos.length;
+      l2.pagamentos=l2.pagamentos.filter(function(p){return p.id!==body.pagamento_id});
+      if(l2.pagamentos.length!==antes)
+        return {ok:true,excluido:true,locacao:locDerivar(l2,true)};
+    }
+    throw locDemoErro("Não achamos esse pagamento.","PAGAMENTO_NAO_ENCONTRADO");
+  }
+  if(acao==="salvar_checklist"){
+    var lc=achar(body.id);
+    if(lc.status_gravado==="cancelada")
+      throw locDemoErro("Essa locação foi cancelada e não recebe checklist.","LOCACAO_CANCELADA");
+    var tipo=body.tipo==="devolucao"?"devolucao":"entrega";
+    var chk=lc.checklists[tipo];
+    if(!chk){
+      chk={id:"demo-chk-"+(++demo.seq),tipo:tipo,fotos:[],estado:null,
+        created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+      lc.checklists[tipo]=chk;
+    }
+    var fotosIn=body.fotos||(body.key?[{key:body.key,foto_base64:body.foto_base64}]:[]);
+    fotosIn.forEach(function(f){
+      var url=String(f.foto_base64||"");
+      if(url.indexOf("data:")!==0)url="data:image/jpeg;base64,"+url;
+      chk.fotos=chk.fotos.filter(function(x){return x.key!==f.key});
+      chk.fotos.push({key:f.key,url:url});
+    });
+    if(body.estado!==undefined)chk.estado=body.estado;
+    chk.updated_at=new Date().toISOString();
+    return {ok:true,checklist:locChecklistPublico(chk),
+      locacao:locDerivar(lc,true)};
+  }
+  if(acao==="encerrar"){
+    var le=achar(body.id);
+    le.status_gravado="encerrada";
+    le.data_devolucao=body.data_devolucao||locHojeISO();
+    le.observacao_encerramento=body.observacao||null;
+    le.encerrada_em=new Date().toISOString();
+    return {ok:true,locacao:locDerivar(le,true)};
+  }
+  if(acao==="cancelar"){
+    var lx=achar(body.id);
+    lx.status_gravado="cancelada";
+    lx.encerrada_em=new Date().toISOString();
+    return {ok:true,locacao:locDerivar(lx,true)};
+  }
+  if(acao==="excluir"){
+    achar(body.id);
+    demo.locacoes=demo.locacoes.filter(function(l){return l.id!==body.id});
+    return {ok:true,excluida:true};
+  }
+  throw locDemoErro("Algo deu errado. Tente de novo.","ACAO_INVALIDA");
+}
+
+/* ---------- telas ---------- */
+function locProximoTexto(loc){
+  if(loc.status==="encerrada")
+    return loc.data_devolucao
+      ?"🏁 Devolvido em "+locDataBR(loc.data_devolucao):"🏁 Locação encerrada";
+  if(loc.status==="cancelada")return "⚪ Locação cancelada";
+  var pv=loc.proximo_vencimento;
+  if(!pv)return "✅ Nenhum vencimento em aberto";
+  if(loc.status==="atrasada")
+    return '<span class="atraso">🔴 '+esc(locDiasTexto(pv.dias_para_vencer))+
+      " · "+esc(fmtMoney(pv.em_aberto))+" em aberto (venceu "+
+      esc(locDataBR(pv.data))+")</span>";
+  if(loc.status==="vencendo")
+    return '<span class="vence">🟡 '+esc(locDiasTexto(pv.dias_para_vencer))+
+      " · "+esc(fmtMoney(pv.em_aberto))+" ("+esc(locDataBR(pv.data))+")</span>";
+  return "📅 Próximo vencimento: "+esc(locDataBR(pv.data))+" · "+
+    esc(fmtMoney(pv.em_aberto));
+}
+function locCardHTML(loc){
+  var v=loc.veiculo||{};
+  return '<button class="loc-card" data-loc-abrir="'+esc(loc.id)+'" type="button">'+
+    '<span class="loc-card-top"><span><h3>🚗 '+esc(v.modelo||"Veículo")+'</h3>'+
+    '<span class="loc-card-placa">Placa '+esc(v.placa||cpFmtPlate(v.placa_raw||""))+'</span></span>'+
+    locStatusTag(loc)+'</span>'+
+    '<span class="loc-card-meta">👤 '+esc(loc.locatario.nome)+' · <b>'+
+    esc(fmtMoney(loc.valor))+" "+esc(loc.periodo_label||"")+"</b>"+
+    '<small>'+locProximoTexto(loc)+'</small>'+
+    (loc.checklist_entrega_feito!==undefined&&loc.status!=="encerrada"&&loc.status!=="cancelada"
+      ?'<small>'+(loc.checklist_entrega_feito
+          ?"📸 Checklist de entrega feito"
+          :"📸 Checklist de entrega ainda não feito")+'</small>':"")+
+    '</span></button>';
+}
+function locResumoHTML(){
+  var r=locState.resumo||{};
+  var ativas=(r.ativas||0)+(r.vencendo||0)+(r.atrasadas||0);
+  return '<div class="loc-resumo">'+
+    '<div class="loc-resumo-card"><small>🔑 LOCAÇÕES ATIVAS</small><b>'+ativas+'</b></div>'+
+    '<div class="loc-resumo-card"><small>🟡 VENCENDO</small><b>'+(r.vencendo||0)+'</b></div>'+
+    '<div class="loc-resumo-card atrasada"><small>🔴 ATRASADAS</small><b>'+(r.atrasadas||0)+'</b></div>'+
+    '<div class="loc-resumo-card aberto"><small>💰 EM ABERTO</small><b>'+
+    esc(fmtMoney(r.em_aberto_total||0))+'</b></div></div>';
+}
+function locInicioHTML(){
+  var html='<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    LOC_HEAD_HTML+locGratisHTML();
+  if(locState.carregando&&!locState.carregado)
+    return html+locLoadingHTML("Carregando suas locações…");
+  if(locState.error&&!locState.carregado)
+    return html+'<div class="cp-error" role="alert">'+esc(locState.error)+'</div>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="recarregar" type="button">Tentar de novo</button>';
+  html+=locResumoHTML()+
+    '<button class="btn btn-accent btn-block loc-nova-btn" data-loc-action="nova" type="button">➕ Nova locação</button>';
+  if(locState.error)
+    html+='<div class="cp-error" role="alert">'+esc(locState.error)+'</div>';
+  if(!locState.locacoes.length){
+    html+='<div class="cp-empty"><h2>🔑 Nenhuma locação ainda</h2>'+
+      '<p>Alugou ou vai alugar um carro da sua carteira? Toque em <b>Nova locação</b>, escolha o carro, diga quem alugou, quanto cobrou e o dia do pagamento. Depois faça o checklist de fotos da entrega — igual locadora, pra não ter discussão na devolução.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="nova" type="button">➕ Criar minha primeira locação</button></div>';
+  }else{
+    html+='<h2 class="vt-sec-titulo">🗂️ Suas locações</h2>'+
+      '<p class="vt-sec-sub">Toque numa locação para ver pagamentos, fotos e devolução.</p>'+
+      locState.locacoes.map(locCardHTML).join("");
+  }
+  return html;
+}
+function locBlockedHTML(){
+  var amostra={id:"amostra",status:"vencendo",status_label:"Vencendo",
+    veiculo:{modelo:"Chevrolet Onix 1.0",placa:"ABC-1D23"},
+    locatario:{nome:"João Exemplo"},valor:1500,periodo_label:"por mês",
+    proximo_vencimento:{data:locHojeISO(),em_aberto:1500,dias_para_vencer:0},
+    checklist_entrega_feito:true};
+  return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
+    LOC_HEAD_HTML+
+    '<div class="cp-blocked-banner">🔴 CONTROLE DE LOCAÇÃO BLOQUEADO — o Controle de locação é dos planos pagos</div>'+
+    locGratisHTML()+
+    '<button class="btn btn-accent btn-block" data-open-plano type="button" style="margin-bottom:16px">Assinar um plano</button>'+
+    '<div class="cp-fosca" aria-hidden="true">'+locResumoHTML()+locCardHTML(amostra)+'</div>';
+}
+function locNovaHTML(){
+  var d=locState.nova;
+  var disponiveis=locState.veiculosDisponiveis||[];
+  var ocupados=(locState.veiculosCarteira||[]).filter(function(v){return v.em_locacao});
+  var html='<button class="sub-back" data-loc-action="voltar-lista" type="button">← Voltar às locações</button>'+
+    '<div class="cp-head"><h1>🔑 Nova locação</h1>'+
+    '<p>Preencha rapidinho: o carro, quem alugou, quanto você cobrou e o dia do pagamento.</p></div>';
+  if(locState.novaError)
+    html+='<div class="cp-error" role="alert">'+esc(locState.novaError)+'</div>';
+  html+='<form id="loc-nova-form" novalidate>'+
+    '<h2 class="loc-form-sec">🚗 Qual carro foi alugado?</h2>'+
+    '<p class="loc-form-sub">Só aparecem os carros da sua carteira que estão livres.</p>';
+  if(!disponiveis.length){
+    if(!(locState.veiculosCarteira||[]).length){
+      html+='<div class="cp-empty"><h2>🚗 Você ainda não tem carro na carteira</h2>'+
+        '<p>Para alugar, o carro precisa estar na sua <b>Carteira</b> primeiro. Cadastre o carro lá e volte aqui.</p>'+
+        '<button class="btn btn-accent btn-block" data-tab="garagem" type="button">Ir para a Carteira</button></div>';
+    }else{
+      html+='<div class="cp-empty"><h2>🔑 Todos os seus carros já estão alugados</h2>'+
+        '<p>Quando uma locação terminar, o carro volta a ficar livre aqui. Se entrou um carro novo, cadastre ele na <b>Carteira</b>.</p>'+
+        '<button class="btn btn-accent btn-block" data-tab="garagem" type="button">Ir para a Carteira</button></div>';
+    }
+  }else{
+    html+='<div class="loc-veiculos">'+disponiveis.map(function(v){
+      var on=d.vehicle_id===v.vehicle_id;
+      var sub=[v.placa,v.cor,v.ano_modelo].filter(Boolean).join(" · ");
+      return '<button class="loc-veiculo'+(on?" on":"")+'" data-loc-veiculo="'+
+        esc(v.vehicle_id)+'" type="button" aria-pressed="'+on+'">'+
+        '<span class="loc-veiculo-ic" aria-hidden="true">🚗</span>'+
+        '<span class="loc-veiculo-main"><b>'+esc(locVeiculoNome(v))+'</b>'+
+        '<small>'+esc(sub)+'</small></span>'+
+        '<span class="loc-veiculo-check" aria-hidden="true">'+(on?"✅":"")+'</span></button>';
+    }).join("")+'</div>';
+  }
+  if(ocupados.length){
+    html+='<div class="loc-veiculos">'+ocupados.map(function(v){
+      return '<button class="loc-veiculo" type="button" disabled>'+
+        '<span class="loc-veiculo-ic" aria-hidden="true">🔑</span>'+
+        '<span class="loc-veiculo-main"><b>'+esc(locVeiculoNome(v))+'</b>'+
+        '<small>'+esc(v.placa||"")+' · já está alugado</small></span></button>';
+    }).join("")+'</div>';
+  }
+  html+='<h2 class="loc-form-sec">👤 Quem alugou?</h2>'+
+    '<p class="loc-form-sub">Nome e WhatsApp de quem vai ficar com o carro.</p>'+
+    locAntecedentesHTML()+
+    '<div class="field"><label class="f" for="loc-n-nome">Nome completo do locatário</label>'+
+    '<input id="loc-n-nome" data-loc-nova="nome" type="text" autocomplete="off" '+
+    'placeholder="Ex.: João da Silva" value="'+esc(d.nome)+'"></div>'+
+    '<div class="field"><label class="f" for="loc-n-whats">📱 WhatsApp do locatário</label>'+
+    '<input id="loc-n-whats" data-loc-nova="whatsapp" type="tel" inputmode="tel" '+
+    'autocomplete="off" placeholder="(11) 91234-5678" value="'+esc(d.whatsapp)+'"></div>'+
+    '<div class="field"><label class="f" for="loc-n-cpf">CPF do locatário (opcional)</label>'+
+    '<input id="loc-n-cpf" data-loc-nova="cpf" type="text" inputmode="numeric" '+
+    'autocomplete="off" placeholder="000.000.000-00" value="'+esc(d.cpf)+'"></div>'+
+    '<h2 class="loc-form-sec">💰 Quanto você cobrou?</h2>'+
+    '<p class="loc-form-sub">Escolha como combinou: por dia, por semana ou por mês.</p>'+
+    '<div class="loc-periodos" role="group" aria-label="Período da locação">'+
+    [{id:"dia",icone:"📅",label:"Por dia",sub:"cobra todo dia"},
+     {id:"semana",icone:"🗓️",label:"Por semana",sub:"cobra toda semana"},
+     {id:"mes",icone:"📆",label:"Por mês",sub:"cobra todo mês"}].map(function(p){
+      var on=d.periodo===p.id;
+      return '<button class="loc-periodo'+(on?" on":"")+'" data-loc-periodo="'+p.id+
+        '" type="button" aria-pressed="'+on+'"><span aria-hidden="true">'+p.icone+
+        '</span>'+p.label+'<small>'+p.sub+'</small></button>';
+    }).join("")+'</div>'+
+    '<div class="field"><label class="f" for="loc-n-valor">Valor cobrado '+
+    (d.periodo==="dia"?"por dia":d.periodo==="semana"?"por semana":"por mês")+'</label>'+
+    '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
+    '<input id="loc-n-valor" data-loc-nova="valor" type="text" inputmode="decimal" '+
+    'autocomplete="off" placeholder="Ex.: 1.500,00" value="'+esc(d.valor)+'"></div></div>';
+  if(d.periodo==="mes"){
+    html+='<h2 class="loc-form-sec">📆 Qual dia do mês ele paga?</h2>'+
+      '<p class="loc-form-sub">Toque no dia do pagamento. Em mês curto, o vencimento cai no último dia do mês.</p>'+
+      '<div class="loc-dias" role="group" aria-label="Dia do pagamento">'+
+      Array.from({length:31},function(_,i){return i+1}).map(function(dia){
+        var on=d.dia_pagamento===dia;
+        return '<button class="loc-dia'+(on?" on":"")+'" data-loc-dia="'+dia+
+          '" type="button" aria-pressed="'+on+'">'+dia+'</button>';
+      }).join("")+'</div>';
+  }else if(d.periodo==="semana"){
+    html+='<h2 class="loc-form-sec">🗓️ Qual dia da semana ele paga?</h2>'+
+      '<p class="loc-form-sub">Toque no dia do pagamento de toda semana.</p>'+
+      '<div class="loc-semana" role="group" aria-label="Dia da semana do pagamento">'+
+      LOC_SEMANA.map(function(nome,i){
+        var on=d.dia_pagamento===i;
+        return '<button class="loc-dia'+(on?" on":"")+'" data-loc-dia="'+i+
+          '" type="button" aria-pressed="'+on+'">'+nome+'</button>';
+      }).join("")+'</div>';
+  }else{
+    html+='<div class="vt-aviso">📅 Por dia não tem dia fixo: cada dia de locação é um vencimento, começando no dia do início.</div>';
+  }
+  html+='<h2 class="loc-form-sec">🗓️ Quando começa e quando termina?</h2>'+
+    '<div class="loc-datas">'+
+    '<div class="field"><label class="f" for="loc-n-inicio">Início da locação</label>'+
+    '<input id="loc-n-inicio" data-loc-nova="inicio" type="date" value="'+esc(d.inicio)+'"></div>'+
+    '<div class="field"><label class="f" for="loc-n-fim">Fim previsto (opcional)</label>'+
+    '<input id="loc-n-fim" data-loc-nova="fim_previsto" type="date" value="'+esc(d.fim_previsto)+'"></div>'+
+    '</div>'+
+    '<div class="field"><label class="f" for="loc-n-obs">Observações (opcional)</label>'+
+    '<textarea id="loc-n-obs" data-loc-nova="observacoes" maxlength="500" '+
+    'placeholder="Ex.: caução de R$ 1.500 recebido, limite de 3.000 km por mês">'+
+    esc(d.observacoes)+'</textarea></div>'+
+    '<button class="btn btn-accent btn-block cp-btn'+(locState.busy?" is-waiting":"")+
+    '" type="submit" '+(locState.busy?'disabled aria-busy="true"':"")+'>'+
+    (locState.busy
+      ?'<span class="btn-spinner" aria-hidden="true"></span><span>Criando a locação…</span>'
+      :"✅ Criar locação")+'</button>'+
+    '<p class="cp-count">Depois de criar, a gente te mostra o checklist de fotos da entrega.</p>'+
+    '</form>';
+  return html;
+}
+function locChecklistResumoHTML(loc,tipo){
+  var chk=loc.checklists?loc.checklists[tipo]:null;
+  var titulo=tipo==="entrega"?"📸 Checklist de entrega":"🏁 Checklist de devolução";
+  var fotos=chk?chk.fotos.length:0;
+  var faltando=chk?chk.fotos_faltando.length:7;
+  var estado=chk?chk.estado:null;
+  var linhas=[];
+  if(chk&&chk.completo)linhas.push("✅ 7 fotos obrigatórias feitas");
+  else if(fotos)linhas.push("📸 "+fotos+" foto"+(fotos===1?"":"s")+" guardada"+
+    (fotos===1?"":"s")+" · faltam "+faltando+" obrigatória"+(faltando===1?"":"s"));
+  else linhas.push(tipo==="entrega"
+    ?"Fotografe o carro na entrega: frente com placa, laterais, painel, interior e pneus."
+    :"Fotografe o carro na devolução do mesmo jeito da entrega, pra comparar.");
+  if(estado){
+    var comb=LOC_COMBUSTIVEL.filter(function(c){
+      return c.id===estado.combustivel})[0];
+    var partes=[];
+    if(comb)partes.push("⛽ Combustível: "+comb.label);
+    if(estado.km)partes.push("🎛️ "+Number(estado.km).toLocaleString("pt-BR")+" km");
+    if(partes.length)linhas.push(partes.join(" · "));
+  }
+  var cancelada=loc.status==="cancelada";
+  var rotulo=!chk||!fotos
+    ?(tipo==="entrega"?"📸 Fazer o checklist de entrega":"🏁 Fazer o checklist de devolução")
+    :chk.completo?"📸 Ver ou refazer as fotos":"📸 Continuar o checklist";
+  return '<div class="loc-check-card"><h3>'+titulo+'</h3>'+
+    linhas.map(function(l){return '<p>'+esc(l)+'</p>'}).join("")+
+    (cancelada?""
+      :'<button class="btn '+(chk&&chk.completo?"btn-ghost":"btn-accent")+
+       ' btn-block" data-loc-checklist="'+tipo+'" type="button">'+rotulo+'</button>')+
+    '</div>';
+}
+function locEstadoValor(estado,campo){
+  if(!estado)return "—";
+  if(campo==="combustivel"){
+    var comb=LOC_COMBUSTIVEL.filter(function(c){
+      return c.id===estado.combustivel})[0];
+    return comb?comb.label:"—";
+  }
+  if(campo==="km")
+    return estado.km?Number(estado.km).toLocaleString("pt-BR")+" km":"—";
+  return estado[campo]||"—";
+}
+function locComparacaoHTML(loc){
+  var ent=loc.checklists?loc.checklists.entrega:null;
+  var dev=loc.checklists?loc.checklists.devolucao:null;
+  if(!ent||!dev||(!ent.fotos.length&&!dev.fotos.length))return "";
+  function fotoDe(chk,key){
+    var f=chk.fotos.filter(function(x){return x.key===key})[0];
+    return f&&f.url?f.url:null;
+  }
+  var keys=LOC_FOTOS.map(function(f){return f.key});
+  ["avaria-1","avaria-2","avaria-3","avaria-4"].forEach(function(k){
+    if(fotoDe(ent,k)||fotoDe(dev,k))keys.push(k);
+  });
+  var html='<h2 class="vt-sec-titulo">🔍 Entrega × devolução</h2>'+
+    '<p class="vt-sec-sub">Lado a lado: como o carro saiu e como ele voltou.</p>'+
+    '<div class="cp-card">'+keys.map(function(k){
+      var fe=fotoDe(ent,k),fd=fotoDe(dev,k);
+      function fig(url,rotulo){
+        return '<figure>'+(url
+          ?'<a href="'+esc(url)+'" target="_blank" rel="noopener"><img src="'+
+            esc(url)+'" alt="'+esc(rotulo+": "+(LOC_FOTO_NOMES[k]||k))+
+            '" loading="lazy"></a>'
+          :'<div class="sem-foto" aria-hidden="true">📸</div>')+
+          '<figcaption>'+esc(rotulo)+'</figcaption></figure>';
+      }
+      return '<div class="loc-compara-par"><b>'+esc(LOC_FOTO_NOMES[k]||k)+'</b>'+
+        '<div class="loc-compara">'+fig(fe,"Entrega")+fig(fd,"Devolução")+
+        '</div></div>';
+    }).join("");
+  if(ent.estado&&dev.estado){
+    var linhas=[
+      ["⛽ Combustível",locEstadoValor(ent.estado,"combustivel"),
+        locEstadoValor(dev.estado,"combustivel")],
+      ["🎛️ Km",locEstadoValor(ent.estado,"km"),locEstadoValor(dev.estado,"km")]
+    ];
+    if(ent.estado.km&&dev.estado.km&&dev.estado.km>=ent.estado.km)
+      linhas.push(["🛣️ Km rodados","—",
+        (dev.estado.km-ent.estado.km).toLocaleString("pt-BR")+" km"]);
+    LOC_ITENS.forEach(function(item){
+      var re=ent.estado.itens&&ent.estado.itens[item.id];
+      var rd=dev.estado.itens&&dev.estado.itens[item.id];
+      function resp(r){
+        return !r||!r.resposta?"—":r.resposta==="sim"?"✅ Sim":"❌ Não";
+      }
+      linhas.push([item.icone+" "+item.titulo.replace(/\?$/,""),resp(re),resp(rd)]);
+    });
+    html+='<div style="margin-top:8px">'+linhas.map(function(l){
+      var dif=l[1]!==l[2]&&l[1]!=="—"&&l[2]!=="—";
+      return '<div class="loc-estado-linha"><span>'+esc(l[0])+'</span>'+
+        '<b'+(dif?' class="dif"':"")+'>'+esc(l[1])+" → "+esc(l[2])+'</b></div>';
+    }).join("")+'</div>';
+    if(ent.estado.avarias||dev.estado.avarias)
+      html+='<p class="cp-note"><b>Avarias na entrega:</b> '+
+        esc(ent.estado.avarias||"nenhuma anotada")+
+        '<br><b>Avarias na devolução:</b> '+
+        esc(dev.estado.avarias||"nenhuma anotada")+'</p>';
+  }
+  return html+'</div>';
+}
+function locDetalheHTML(){
+  var loc=locState.atual;
+  if(locState.carregandoDetalhe||!loc)
+    return '<button class="sub-back" data-loc-action="voltar-lista" type="button">← Voltar às locações</button>'+
+      LOC_HEAD_HTML+locLoadingHTML("Abrindo a locação…");
+  var v=loc.veiculo||{};
+  var pv=loc.proximo_vencimento;
+  var encerrada=loc.status==="encerrada",cancelada=loc.status==="cancelada";
+  var html='<button class="sub-back" data-loc-action="voltar-lista" type="button">← Voltar às locações</button>';
+  if(locState.bannerChecklist&&!cancelada){
+    var bt=locState.bannerChecklist;
+    html+='<div class="vt-bom">📸 <b>'+(bt==="entrega"
+      ?"Locação criada! Agora faça o checklist de entrega"
+      :"Locação encerrada! Faça o checklist de devolução")+
+      '</b><br>Fotografe o carro agora, com ele na sua frente. É a sua prova de como ele '+
+      (bt==="entrega"?"saiu":"voltou")+'.'+
+      '<button class="btn btn-accent btn-block" data-loc-checklist="'+bt+
+      '" type="button" style="margin-top:12px">📸 '+
+      (bt==="entrega"?"Fazer o checklist de entrega":"Fazer o checklist de devolução")+
+      '</button></div>';
+  }
+  html+='<div class="cp-head"><h1>🚗 '+esc(v.modelo||"Veículo")+'</h1>'+
+    '<p>Placa <b>'+esc(v.placa||cpFmtPlate(v.placa_raw||""))+'</b> · alugado para <b>'+
+    esc(loc.locatario.nome)+'</b></p></div>'+
+    '<div style="margin-bottom:14px">'+locStatusTag(loc)+
+    (loc.fim_previsto_passado
+      ?' <span class="loc-status vencendo">⚠️ Fim previsto já passou</span>':"")+
+    '</div>'+
+    '<div class="cp-hero"><div class="loc-hero-valor">'+esc(fmtMoney(loc.valor))+
+    ' <small>'+esc(loc.periodo_label||"")+'</small></div>'+
+    '<p>'+esc(locDiaPagamentoTexto(loc))+' · começou em '+esc(locDataBR(loc.inicio))+
+    (loc.fim_previsto?' · fim previsto '+esc(locDataBR(loc.fim_previsto)):"")+'</p>'+
+    '<div class="loc-hero-grid">'+
+    '<div class="loc-hero-box'+(loc.status==="atrasada"?" atraso":
+      loc.status==="vencendo"?" vence":"")+'"><small>'+
+    (encerrada||cancelada?"Situação":"Próximo vencimento")+'</small><b>'+
+    (encerrada?"🏁 Encerrada":cancelada?"⚪ Cancelada"
+      :pv?esc(locDataBR(pv.data)):"✅ Em dia")+'</b>'+
+    (pv&&!encerrada&&!cancelada
+      ?'<span class="sub">'+esc(locDiasTexto(pv.dias_para_vencer))+" · "+
+        esc(fmtMoney(pv.em_aberto))+" em aberto</span>":"")+
+    (encerrada&&loc.data_devolucao
+      ?'<span class="sub">Devolvido em '+esc(locDataBR(loc.data_devolucao))+'</span>':"")+
+    '</div>'+
+    '<div class="loc-hero-box"><small>Em aberto</small><b>'+
+    esc(fmtMoney(loc.total_em_aberto||0))+'</b>'+
+    (loc.vencimentos_atrasados_qtd
+      ?'<span class="sub">'+loc.vencimentos_atrasados_qtd+
+        (loc.vencimentos_atrasados_qtd===1?" vencimento atrasado":" vencimentos atrasados")+
+        '</span>':'<span class="sub">nada atrasado</span>')+'</div>'+
+    '<div class="loc-hero-box"><small>Total recebido</small><b>'+
+    esc(fmtMoney(loc.total_recebido||0))+'</b><span class="sub">'+
+    (loc.pagamentos_qtd||0)+((loc.pagamentos_qtd||0)===1?" pagamento":" pagamentos")+
+    '</span></div>'+
+    '<div class="loc-hero-box"><small>Locatário</small><b>'+
+    esc(loc.locatario.nome)+'</b><span class="sub">'+
+    esc(locWhatsFmt(loc.locatario.whatsapp))+'</span></div>'+
+    '</div></div>';
+  if(loc.observacoes)
+    html+='<div class="vt-aviso">📝 '+esc(loc.observacoes)+'</div>';
+  if(encerrada&&loc.observacao_encerramento)
+    html+='<div class="vt-aviso">🏁 '+esc(loc.observacao_encerramento)+'</div>';
+  /* locatário */
+  var whatsDigitos=String(loc.locatario.whatsapp||"").replace(/\D/g,"");
+  html+='<h2 class="vt-sec-titulo">👤 Locatário</h2><div class="cp-card">'+
+    '<div class="cp-row"><span>Nome</span><b>'+esc(loc.locatario.nome)+'</b></div>'+
+    '<div class="cp-row"><span>WhatsApp</span><b>'+esc(locWhatsFmt(loc.locatario.whatsapp))+'</b></div>'+
+    (loc.locatario.cpf_mascarado
+      ?'<div class="cp-row"><span>CPF</span><b>'+esc(loc.locatario.cpf_mascarado)+'</b></div>':"")+
+    (whatsDigitos
+      ?'<a class="loc-wa-btn" style="margin-top:14px" href="https://wa.me/55'+
+        whatsDigitos+'?text='+encodeURIComponent("Olá, "+loc.locatario.nome+
+          "! Sobre a locação do "+(v.modelo||"carro")+" ("+(v.placa||"")+").")+
+        '" target="_blank" rel="noopener noreferrer">💬 Chamar no WhatsApp</a>':"")+
+    '</div>'+locAntecedentesHTML();
+  /* vencimentos */
+  if(!encerrada&&!cancelada&&(loc.proximos_vencimentos||[]).length){
+    html+='<h2 class="vt-sec-titulo">📅 Vencimentos em aberto</h2>'+
+      '<p class="vt-sec-sub">Do mais antigo para o mais novo. Pagamento recebido abate do mais antigo.</p>'+
+      '<div class="cp-card">'+loc.proximos_vencimentos.map(function(venc){
+        var atrasado=venc.dias_para_vencer<0;
+        return '<div class="loc-venc'+(atrasado?" atrasado":"")+'"><span>'+
+          (atrasado?"🔴 ":venc.dias_para_vencer<=3?"🟡 ":"📅 ")+
+          esc(locDataBR(venc.data))+" · "+esc(locDiasTexto(venc.dias_para_vencer))+
+          '</span><b>'+esc(fmtMoney(venc.em_aberto))+
+          (venc.em_aberto<venc.valor
+            ?' <small style="font-weight:700">de '+esc(fmtMoney(venc.valor))+'</small>':"")+
+          '</b></div>';
+      }).join("")+'</div>';
+  }
+  /* pagamentos */
+  html+='<h2 class="vt-sec-titulo">💰 Pagamentos recebidos</h2>';
+  if(!cancelada){
+    if(locState.pagAberto){
+      html+='<div class="cp-card"><form id="loc-pag-form" novalidate>'+
+        '<div class="field"><label class="f" for="loc-p-valor">Valor recebido</label>'+
+        '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
+        '<input id="loc-p-valor" type="text" inputmode="decimal" autocomplete="off" value="'+
+        esc(Number(loc.valor).toLocaleString("pt-BR",{minimumFractionDigits:2}))+'"></div></div>'+
+        '<div class="field"><label class="f" for="loc-p-data">Data que recebeu</label>'+
+        '<input id="loc-p-data" type="date" value="'+locHojeISO()+'"></div>'+
+        '<div class="field"><label class="f" for="loc-p-obs">Observação (opcional)</label>'+
+        '<input id="loc-p-obs" type="text" maxlength="200" autocomplete="off" '+
+        'placeholder="Ex.: pagou no Pix"></div>'+
+        '<button class="btn btn-accent btn-block cp-btn'+(locState.busy?" is-waiting":"")+
+        '" type="submit" '+(locState.busy?'disabled aria-busy="true"':"")+'>'+
+        (locState.busy
+          ?'<span class="btn-spinner" aria-hidden="true"></span><span>Guardando…</span>'
+          :"✅ Guardar pagamento")+'</button>'+
+        '<button class="btn btn-ghost btn-block" data-loc-action="pag-fechar" type="button" style="margin-top:10px">Cancelar</button>'+
+        '</form></div>';
+    }else{
+      html+='<button class="btn btn-accent btn-block" data-loc-action="pag-abrir" type="button" style="margin-bottom:14px;padding:17px;font-size:17px">✅ Registrar pagamento recebido</button>';
+    }
+  }
+  if((loc.pagamentos||[]).length){
+    html+='<div class="cp-card">'+loc.pagamentos.map(function(p){
+      return '<div class="loc-pag"><div class="loc-pag-main"><b>✅ '+
+        esc(fmtMoney(p.valor))+'</b><small>'+esc(locDataBR(p.data))+
+        (p.observacao?" · "+esc(p.observacao):"")+'</small></div>'+
+        '<button class="loc-pag-del" data-loc-pag-excluir="'+esc(p.id)+
+        '" type="button" aria-label="Excluir pagamento de '+esc(fmtMoney(p.valor))+
+        '">🗑️ Excluir</button></div>';
+    }).join("")+'</div>';
+  }else{
+    html+='<div class="cp-empty"><h2>💰 Nenhum pagamento ainda</h2>'+
+      '<p>Quando o locatário pagar, toque em <b>Registrar pagamento recebido</b> e a gente abate do vencimento mais antigo.</p></div>';
+  }
+  /* checklists + comparação */
+  html+='<h2 class="vt-sec-titulo">📸 Checklist de fotos</h2>'+
+    '<p class="vt-sec-sub">Como o carro saiu e como ele voltou, foto a foto.</p>'+
+    locChecklistResumoHTML(loc,"entrega")+
+    locChecklistResumoHTML(loc,"devolucao")+
+    locComparacaoHTML(loc);
+  /* PDF */
+  html+='<button class="btn btn-accent btn-block cp-pdf-btn" data-loc-action="pdf" type="button">⬇️ Baixar PDF</button>';
+  /* encerrar */
+  if(!encerrada&&!cancelada){
+    if(locState.encAberto){
+      var devFeito=loc.checklists&&loc.checklists.devolucao&&
+        loc.checklists.devolucao.completo;
+      html+='<div class="cp-card"><form id="loc-enc-form" novalidate>'+
+        '<h3 style="margin:0 0 6px;font-size:19px;font-weight:900;color:var(--brand-ink)">🏁 Encerrar a locação</h3>'+
+        '<p style="margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.55;font-weight:600">O carro volta a ficar livre para outra locação. Pagamento que ainda faltar pode ser registrado depois.</p>'+
+        (devFeito?""
+          :'<div class="vt-olhar">📸 <b>Antes de encerrar, faça o checklist de devolução</b> com o carro na sua frente. '+
+           '<button class="btn btn-brand btn-block" data-loc-checklist="devolucao" type="button" style="margin-top:10px">🏁 Fazer o checklist de devolução</button></div>')+
+        '<div class="field"><label class="f" for="loc-e-data">Data da devolução</label>'+
+        '<input id="loc-e-data" type="date" value="'+locHojeISO()+'"></div>'+
+        '<div class="field"><label class="f" for="loc-e-obs">Observação do encerramento (opcional)</label>'+
+        '<input id="loc-e-obs" type="text" maxlength="300" autocomplete="off" '+
+        'placeholder="Ex.: devolveu limpo, tanque cheio"></div>'+
+        '<button class="btn btn-brand btn-block cp-btn'+(locState.busy?" is-waiting":"")+
+        '" type="submit" '+(locState.busy?'disabled aria-busy="true"':"")+'>'+
+        (locState.busy
+          ?'<span class="btn-spinner" aria-hidden="true"></span><span>Encerrando…</span>'
+          :"🏁 Confirmar encerramento")+'</button>'+
+        '<button class="btn btn-ghost btn-block" data-loc-action="enc-fechar" type="button" style="margin-top:10px">Voltar</button>'+
+        '</form></div>';
+    }else{
+      html+='<button class="btn btn-brand btn-block" data-loc-action="enc-abrir" type="button" style="margin-bottom:12px;padding:17px;font-size:17px">🏁 Encerrar locação (carro devolvido)</button>';
+    }
+  }
+  /* cancelar / excluir segurando o botão */
+  html+='<div class="loc-perigo"><p>Cancelar ou excluir pede segurar o botão por 2 segundos, pra não acontecer sem querer.</p>';
+  if(!encerrada&&!cancelada)
+    html+='<button class="hold-delete" data-loc-hold="cancelar" type="button">'+
+      '<span class="hold-fill" aria-hidden="true"></span>'+
+      '<span class="hold-label">Segure para cancelar esta locação</span>'+
+      '<span class="hold-label-fill" aria-hidden="true">Segure para cancelar esta locação</span></button>';
+  html+='<button class="hold-delete" data-loc-hold="excluir" type="button">'+
+    '<span class="hold-fill" aria-hidden="true"></span>'+
+    '<span class="hold-label">Segure para excluir esta locação</span>'+
+    '<span class="hold-label-fill" aria-hidden="true">Segure para excluir esta locação</span></button>'+
+    '</div>';
+  return html;
+}
+
+/* ---------- checklist guiado (entrega / devolução) ---------- */
+function locAbrirChecklist(tipo){
+  var loc=locState.atual;
+  if(!loc)return;
+  var chk=loc.checklists?loc.checklists[tipo]:null;
+  var fotos={};
+  if(chk)(chk.fotos||[]).forEach(function(f){
+    if(f.url)fotos[f.key]={url:f.url,dataUrl:null,enviando:false,erro:""};
+  });
+  var estado=locEstadoVazio();
+  if(chk&&chk.estado){
+    estado=Object.assign(estado,chk.estado);
+    estado.itens=Object.assign(locEstadoVazio().itens,chk.estado.itens||{});
+  }
+  var step=8;
+  for(var i=0;i<LOC_FOTOS.length;i++){
+    if(!fotos[LOC_FOTOS[i].key]){step=i;break}
+  }
+  locState.check={tipo:tipo,step:step,fotos:fotos,estado:estado,
+    erro:"",salvando:false};
+  locState.bannerChecklist=null;
+  locState.view="checklist";
+  locRender();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function locFotoSlotHTML(key){
+  var check=locState.check;
+  var foto=check.fotos[key];
+  var nome=LOC_FOTO_NOMES[key]||key;
+  var corpo;
+  if(foto&&foto.url){
+    corpo='<img class="vt-preview" src="'+esc(foto.url)+'" alt="Foto: '+esc(nome)+'">'+
+      (foto.enviando?'<p class="vt-enviando">⏳ Guardando a foto…</p>'
+        :foto.erro?'<p class="vt-enviando" style="color:var(--bad-ink)">⚠️ '+esc(foto.erro)+'</p>'
+        :'<p class="vt-ok">✅ Foto guardada</p>');
+  }else{
+    corpo='<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">📸</span>'+
+      'Toque em Tirar a foto com o carro na sua frente</div>';
+  }
+  return '<div class="vt-slot"><h3>'+esc(nome)+'</h3>'+corpo+
+    '<div class="vt-foto-btns">'+
+    '<label class="btn btn-accent" for="loc-cam-'+key+'">📸 '+
+    (foto&&foto.url?"Refazer a foto":"Tirar a foto")+'</label>'+
+    '<label class="btn btn-ghost" for="loc-gal-'+key+'">🖼️ Da galeria</label>'+
+    '</div>'+
+    '<input id="loc-cam-'+key+'" type="file" accept="image/*" capture="environment" data-loc-foto="'+key+'" hidden>'+
+    '<input id="loc-gal-'+key+'" type="file" accept="image/*" data-loc-foto="'+key+'" hidden>'+
+    (locState.local&&!(foto&&foto.url)
+      ?'<button class="btn btn-ghost btn-block" data-loc-exemplo="'+key+'" type="button" style="margin-top:10px">Usar foto de exemplo (demonstração)</button>'
+      :"")+
+    (foto&&foto.url&&foto.erro&&!foto.enviando&&foto.dataUrl
+      ?'<button class="btn btn-brand btn-block" data-loc-reenviar="'+key+'" type="button" style="margin-top:10px">Tentar guardar de novo</button>'
+      :"")+
+    '</div>';
+}
+function locChecklistEstadoHTML(){
+  var estado=locState.check.estado;
+  var tipo=locState.check.tipo;
+  var html='<h1 class="vt-foto-titulo">Como está o carro '+
+    (tipo==="entrega"?"na entrega?":"na devolução?")+'</h1>'+
+    '<p class="vt-sec-sub">Responda rapidinho. Isso fica guardado junto com as fotos.</p>'+
+    '<div class="vt-item"><h3>⛽ Combustível</h3><p>Quanto tem no tanque agora?</p>'+
+    '<div class="loc-comb" role="group" aria-label="Combustível">'+
+    LOC_COMBUSTIVEL.map(function(c){
+      var on=estado.combustivel===c.id;
+      return '<button type="button" data-loc-comb="'+c.id+'" class="'+
+        (on?"on":"")+'" aria-pressed="'+on+'">'+c.label+'</button>';
+    }).join("")+'</div></div>'+
+    '<div class="vt-item"><h3>🎛️ Km do painel</h3><p>A quilometragem que aparece no painel ligado.</p>'+
+    '<input class="vt-obs" id="loc-ck-km" type="text" inputmode="numeric" maxlength="9" '+
+    'placeholder="Ex.: 85432" value="'+esc(estado.km||"")+'" style="margin-top:0"></div>'+
+    '<div class="vt-item"><h3>🔨 Avarias que você viu</h3>'+
+    '<p>Risco, amassado, trinca… Se não tem nada, deixe em branco.</p>'+
+    '<input class="vt-obs" id="loc-ck-avarias" type="text" maxlength="500" '+
+    'placeholder="Ex.: risco na porta do motorista" value="'+esc(estado.avarias||"")+
+    '" style="margin-top:0"></div>'+
+    LOC_ITENS.map(function(item){
+      var r=estado.itens[item.id]||{resposta:null,obs:""};
+      return '<div class="vt-item"><h3>'+item.icone+' '+esc(item.titulo)+'</h3>'+
+        '<p>'+esc(item.sub)+'</p><div class="vt-yn">'+
+        '<button type="button" data-loc-item="'+item.id+'" data-loc-resp="sim" class="'+
+        (r.resposta==="sim"?"on-sim":"")+'">Sim</button>'+
+        '<button type="button" data-loc-item="'+item.id+'" data-loc-resp="nao" class="'+
+        (r.resposta==="nao"?"on-nao":"")+'">Não</button></div>'+
+        (r.resposta==="nao"
+          ?'<input class="vt-obs" data-loc-item-obs="'+item.id+'" type="text" maxlength="200" '+
+           'placeholder="O que você viu? (opcional)" value="'+esc(r.obs||"")+'">'
+          :"")+'</div>';
+    }).join("")+
+    '<div class="vt-item"><h3>📝 Observação</h3><p>Qualquer outra coisa que você percebeu.</p>'+
+    '<input class="vt-obs" id="loc-ck-obs" type="text" maxlength="500" '+
+    'placeholder="Ex.: entregue com o tanque cheio" value="'+esc(estado.obs||"")+
+    '" style="margin-top:0"></div>';
+  return html;
+}
+function locChecklistHTML(){
+  var check=locState.check;
+  var loc=locState.atual;
+  if(!check||!loc)return locDetalheHTML();
+  var tipoLabel=check.tipo==="entrega"?"Checklist de entrega":"Checklist de devolução";
+  var totalPassos=9; /* 7 fotos + avarias + estado */
+  var html='<button class="sub-back" data-loc-action="voltar-detalhe" type="button">← Voltar à locação</button>'+
+    '<div class="vt-step">'+tipoLabel+' · '+
+    (check.step<7?"Foto "+(check.step+1)+" de 7"
+      :check.step===7?"Fotos de avaria (opcional)":"Como está o carro")+
+    ' · Placa '+esc((loc.veiculo||{}).placa||"")+'</div>'+
+    '<div class="vt-bar" aria-hidden="true"><i style="width:'+
+    Math.round((check.step+1)/totalPassos*100)+'%"></i></div>';
+  if(check.step<7){
+    var foto=LOC_FOTOS[check.step];
+    var f=check.fotos[foto.key];
+    var pronta=!!(f&&f.url&&!f.enviando&&!f.erro);
+    html+='<h1 class="vt-foto-titulo">'+foto.icone+' '+esc(foto.titulo)+'</h1>'+
+      locFotoSlotHTML(foto.key)+
+      '<div class="vt-olhar">👀 <b>O que olhar:</b> '+foto.olhar+'</div>'+
+      '<div class="vt-nav">'+
+      '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button" '+
+      (check.step===0?"disabled":"")+'>← Anterior</button>'+
+      '<button class="btn btn-accent" data-loc-action="check-proxima" type="button" '+
+      (pronta?"":"disabled")+'>'+
+      (check.step===6?"Fotos de avaria →":"Já tirei, próxima foto →")+'</button></div>'+
+      (pronta?"":'<p class="cp-count">Sem a foto não dá pra avançar — ela é a sua prova depois. Você pode sair e continuar depois: o que já foi guardado fica salvo.</p>');
+  }else if(check.step===7){
+    html+='<h1 class="vt-foto-titulo">🔨 Tem alguma avaria?</h1>'+
+      '<p class="vt-sec-sub">Se o carro tem risco, amassado ou qualquer marca, fotografe de perto (até 4 fotos). Se está tudo certo, é só avançar.</p>'+
+      ["avaria-1","avaria-2","avaria-3","avaria-4"].map(locFotoSlotHTML).join("")+
+      '<div class="vt-nav">'+
+      '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button">← Anterior</button>'+
+      '<button class="btn btn-accent" data-loc-action="check-proxima" type="button">Continuar →</button></div>';
+  }else{
+    html+=locChecklistEstadoHTML()+
+      (check.erro?'<div class="cp-error" role="alert">'+esc(check.erro)+'</div>':"")+
+      '<div class="vt-nav">'+
+      '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button">← Anterior</button>'+
+      '<button class="btn btn-accent'+(check.salvando?" is-waiting":"")+
+      '" data-loc-action="check-salvar" type="button" '+
+      (check.salvando?'disabled aria-busy="true"':"")+'>'+
+      (check.salvando
+        ?'<span class="btn-spinner" aria-hidden="true"></span><span>Guardando…</span>'
+        :"✅ Guardar o checklist")+'</button></div>';
+  }
+  return html;
+}
+function locRender(){
+  var root=document.getElementById("loc-root");
+  if(!root)return;
+  if(locState.blocked){root.innerHTML=locBlockedHTML();return}
+  if(locState.view==="nova")root.innerHTML=locNovaHTML();
+  else if(locState.view==="detalhe")root.innerHTML=locDetalheHTML();
+  else if(locState.view==="checklist")root.innerHTML=locChecklistHTML();
+  else root.innerHTML=locInicioHTML();
+  /* botões de segurar do detalhe (cancelar/excluir) */
+  root.querySelectorAll("[data-loc-hold]").forEach(function(btn){
+    var acao=btn.getAttribute("data-loc-hold");
+    attachHoldDelete(btn,function(){locConfirmarPerigo(acao)});
+  });
+}
+function locCarregar(){
+  locState.carregando=true;locState.error="";
+  if(locState.view==="inicio")locRender();
+  locCall({action:"listar"}).then(function(data){
+    locState.carregando=false;locState.carregado=true;
+    locState.locacoes=data.locacoes||[];
+    locState.veiculosCarteira=data.veiculos_carteira||[];
+    locState.veiculosDisponiveis=data.veiculos_disponiveis||[];
+    locState.resumo=data.resumo||null;
+    if(locState.view==="inicio"||locState.view==="nova")locRender();
+  }).catch(function(err){
+    locState.carregando=false;
+    if(locTratarErro(err))return;
+    locState.error=locErroMsg(err);
+    if(locState.view==="inicio")locRender();
+  });
+}
+function onControleLocacaoTab(){
+  if(locLocked()){locState.blocked=true;locRender();return}
+  locState.blocked=false;
+  locState.local=!BACKEND_READY||demoExtraActive();
+  locRender();
+  if(locState.view==="inicio"||!locState.carregado)locCarregar();
+}
+function locAbrirDetalhe(id){
+  locState.view="detalhe";
+  locState.carregandoDetalhe=true;
+  locState.pagAberto=false;locState.encAberto=false;
+  locRender();
+  window.scrollTo({top:0,behavior:"smooth"});
+  locCall({action:"detalhar",id:id}).then(function(data){
+    locState.carregandoDetalhe=false;
+    locState.atual=data.locacao;
+    if(locState.view==="detalhe")locRender();
+  }).catch(function(err){
+    locState.carregandoDetalhe=false;
+    if(locTratarErro(err))return;
+    toast(locErroMsg(err));
+    locState.view="inicio";locRender();locCarregar();
+  });
+}
+function locAtualizarAtual(data){
+  if(data&&data.locacao)locState.atual=data.locacao;
+  locState.carregado=false; /* lista recarrega ao voltar */
+}
+function locCriar(){
+  var d=locState.nova;
+  function erro(msg,campo){
+    locState.novaError=msg;locRender();
+    var el=campo?document.getElementById(campo):null;
+    if(el){el.focus();if(el.select)el.select()}
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  if(!d.vehicle_id)
+    return erro("Escolha qual carro foi alugado, tocando no carro da lista.");
+  if(String(d.nome||"").trim().length<3)
+    return erro("Escreva o nome completo de quem alugou o carro.","loc-n-nome");
+  var whats=String(d.whatsapp||"").replace(/\D/g,"");
+  if(whats.length>11&&whats.indexOf("55")===0)whats=whats.slice(2);
+  if(whats.length<10||whats.length>11)
+    return erro("Confira o WhatsApp do locatário: precisa ter DDD e o número, como (11) 91234-5678.","loc-n-whats");
+  var cpf=String(d.cpf||"").replace(/\D/g,"");
+  if(cpf&&cpf.length!==11)
+    return erro("Confira o CPF do locatário: são 11 números. Se não tiver, deixe em branco.","loc-n-cpf");
+  var valor=calcParseValor(d.valor);
+  if(isNaN(valor)||valor<=0)
+    return erro("Escreva o valor cobrado. Ex.: 1.500,00","loc-n-valor");
+  if(d.periodo!=="dia"&&(d.dia_pagamento===null||d.dia_pagamento===undefined))
+    return erro(d.periodo==="mes"
+      ?"Toque no dia do mês em que ele paga."
+      :"Toque no dia da semana em que ele paga.");
+  if(!d.inicio)
+    return erro("Escolha o dia em que a locação começa.","loc-n-inicio");
+  if(d.fim_previsto&&d.fim_previsto<d.inicio)
+    return erro("O fim previsto não pode ser antes do início.","loc-n-fim");
+  locState.novaError="";locState.busy=true;locRender();
+  locCall({action:"criar",vehicle_id:d.vehicle_id,
+    locatario_nome:String(d.nome).trim(),locatario_whatsapp:whats,
+    locatario_cpf:cpf||null,periodo:d.periodo,valor:valor,
+    dia_pagamento:d.periodo==="dia"?null:d.dia_pagamento,
+    inicio:d.inicio,fim_previsto:d.fim_previsto||null,
+    observacoes:String(d.observacoes||"").trim()||null})
+  .then(function(data){
+    locState.busy=false;
+    locState.atual=data.locacao;
+    locState.carregado=false;
+    locState.nova=locNovaDraft();
+    locState.view="detalhe";
+    locState.bannerChecklist="entrega";
+    locState.pagAberto=false;locState.encAberto=false;
+    locRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+    toast("✅ Locação criada!");
+  }).catch(function(err){
+    locState.busy=false;
+    if(locTratarErro(err))return;
+    if(err&&err.code==="VEICULO_EM_LOCACAO"&&err.data&&err.data.locacao_id){
+      locState.novaError=locErroMsg(err);
+      locRender();locCarregar();
+      window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
+    erro(locErroMsg(err));
+  });
+}
+function locRegistrarPagamento(){
+  var valorEl=document.getElementById("loc-p-valor");
+  var dataEl=document.getElementById("loc-p-data");
+  var obsEl=document.getElementById("loc-p-obs");
+  var valor=calcParseValor(valorEl?valorEl.value:"");
+  if(isNaN(valor)||valor<=0){
+    toast("Escreva o valor recebido. Ex.: 1.500,00");
+    if(valorEl){valorEl.focus();valorEl.select()}
+    return;
+  }
+  locState.busy=true;locRender();
+  locCall({action:"registrar_pagamento",id:locState.atual.id,valor:valor,
+    data:dataEl&&dataEl.value?dataEl.value:locHojeISO(),
+    observacao:obsEl&&obsEl.value.trim()?obsEl.value.trim():null})
+  .then(function(data){
+    locState.busy=false;locState.pagAberto=false;
+    locAtualizarAtual(data);locRender();
+    toast("✅ Pagamento guardado!");
+  }).catch(function(err){
+    locState.busy=false;
+    if(locTratarErro(err))return;
+    locRender();toast(locErroMsg(err));
+  });
+}
+function locExcluirPagamento(pagamentoId){
+  var pag=(locState.atual.pagamentos||[]).filter(function(p){
+    return p.id===pagamentoId})[0];
+  openModal('<h2 id="modal-title">🗑️ Excluir este pagamento?</h2>'+
+    '<p class="sub">'+(pag
+      ?esc(fmtMoney(pag.valor))+" recebido em "+esc(locDataBR(pag.data))+". "
+      :"")+'O valor volta a ficar em aberto. Não dá pra desfazer.</p>'+
+    '<button class="btn btn-brand btn-block" id="loc-pag-del-nao" type="button" style="padding:15px">Cancelar</button>'+
+    '<button class="btn btn-ghost btn-block" id="loc-pag-del-sim" type="button" style="padding:15px;color:var(--bad);margin-top:10px">Sim, excluir pagamento</button>');
+  document.getElementById("loc-pag-del-nao").addEventListener("click",function(){closeModal()});
+  document.getElementById("loc-pag-del-sim").addEventListener("click",function(){
+    closeModal();
+    locCall({action:"excluir_pagamento",pagamento_id:pagamentoId})
+    .then(function(data){
+      locAtualizarAtual(data);locRender();
+      toast("Pagamento excluído");
+    }).catch(function(err){
+      if(locTratarErro(err))return;
+      toast(locErroMsg(err));
+    });
+  });
+}
+function locEncerrar(){
+  var dataEl=document.getElementById("loc-e-data");
+  var obsEl=document.getElementById("loc-e-obs");
+  locState.busy=true;locRender();
+  locCall({action:"encerrar",id:locState.atual.id,
+    data_devolucao:dataEl&&dataEl.value?dataEl.value:locHojeISO(),
+    observacao:obsEl&&obsEl.value.trim()?obsEl.value.trim():null})
+  .then(function(data){
+    locState.busy=false;locState.encAberto=false;
+    locAtualizarAtual(data);
+    var dev=locState.atual.checklists&&locState.atual.checklists.devolucao;
+    locState.bannerChecklist=dev&&dev.completo?null:"devolucao";
+    locRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+    toast("🏁 Locação encerrada. O carro está livre de novo.");
+  }).catch(function(err){
+    locState.busy=false;
+    if(locTratarErro(err))return;
+    locRender();toast(locErroMsg(err));
+  });
+}
+function locConfirmarPerigo(acao){
+  var loc=locState.atual;
+  if(!loc)return;
+  var cancelar=acao==="cancelar";
+  openModal('<h2 id="modal-title">'+(cancelar
+      ?"Você tem certeza que deseja cancelar esta locação?"
+      :"Você tem certeza que deseja excluir esta locação?")+'</h2>'+
+    '<p class="sub">'+(cancelar
+      ?"A locação é cancelada e o carro fica livre. O histórico continua guardado aqui."
+      :"Apaga a locação, os pagamentos e as fotos dos checklists. Não dá pra desfazer.")+'</p>'+
+    '<div style="display:grid;gap:11px;margin-top:16px">'+
+    '<button class="btn btn-brand btn-block" id="loc-perigo-nao" type="button" style="padding:15px">Cancelar</button>'+
+    '<button class="btn btn-ghost btn-block" id="loc-perigo-sim" type="button" style="padding:15px;color:var(--bad)">Sim</button></div>');
+  document.getElementById("loc-perigo-nao").addEventListener("click",function(){closeModal()});
+  document.getElementById("loc-perigo-sim").addEventListener("click",function(){
+    closeModal();
+    locState.busy=true;locRender();
+    locCall({action:acao,id:loc.id}).then(function(data){
+      locState.busy=false;
+      if(cancelar){
+        locAtualizarAtual(data);locRender();
+        toast("Locação cancelada");
+      }else{
+        locState.atual=null;locState.view="inicio";locState.carregado=false;
+        locRender();locCarregar();
+        window.scrollTo({top:0,behavior:"smooth"});
+        toast("Locação excluída");
+      }
+    }).catch(function(err){
+      locState.busy=false;
+      if(locTratarErro(err))return;
+      locRender();toast(locErroMsg(err));
+    });
+  });
+}
+function locEnviarFoto(key){
+  var check=locState.check;
+  var foto=check.fotos[key];
+  if(!foto||!foto.dataUrl)return;
+  foto.enviando=true;foto.erro="";locRender();
+  locCall({action:"salvar_checklist",id:locState.atual.id,tipo:check.tipo,
+    key:key,foto_base64:foto.dataUrl.split(",")[1]})
+  .then(function(data){
+    foto.enviando=false;foto.erro="";
+    if(data&&data.locacao)locState.atual=data.locacao;
+    locState.carregado=false;
+    if(locState.view==="checklist")locRender();
+  }).catch(function(err){
+    foto.enviando=false;
+    if(locTratarErro(err))return;
+    foto.erro=locErroMsg(err);
+    if(locState.view==="checklist")locRender();
+  });
+}
+function locReceberFoto(key,dataUrl){
+  locState.check.fotos[key]={url:dataUrl,dataUrl:dataUrl,enviando:false,erro:""};
+  locRender();
+  locEnviarFoto(key);
+}
+function locSalvarChecklist(){
+  var check=locState.check;
+  var estado=check.estado;
+  estado.km=estado.km?Number(estado.km):null;
+  check.erro="";check.salvando=true;locRender();
+  locCall({action:"salvar_checklist",id:locState.atual.id,tipo:check.tipo,
+    estado:estado})
+  .then(function(data){
+    check.salvando=false;
+    locAtualizarAtual(data);
+    locState.view="detalhe";locRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+    toast("✅ Checklist guardado!");
+  }).catch(function(err){
+    check.salvando=false;
+    if(locTratarErro(err))return;
+    check.erro=locErroMsg(err);locRender();
+  });
+}
+/* PDF da locação (download direto, mesmo gerador/identidade da
+   Capivara): resumo, vencimentos, pagamentos, checklists com
+   fotos e estado, entrega × devolução. Custo R$ 0. */
+function locPrintFotosHTML(chk,titulo){
+  if(!chk||!chk.fotos.length)return "";
+  var ordem=LOC_FOTOS.map(function(f){return f.key})
+    .concat(["avaria-1","avaria-2","avaria-3","avaria-4"]);
+  var fotos=ordem.map(function(k){
+    var f=chk.fotos.filter(function(x){return x.key===k})[0];
+    return f&&f.url?{key:k,url:f.url}:null;
+  }).filter(Boolean);
+  if(!fotos.length)return "";
+  return '<div style="margin-top:22px"><h2 style="margin:0 0 10px;font-size:19px;color:#0a2a5e">'+
+    titulo+" ("+fotos.length+")</h2>"+
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">'+
+    fotos.map(function(f){
+      return '<figure style="margin:0"><img src="'+esc(f.url)+'" alt="Foto: '+
+        esc(LOC_FOTO_NOMES[f.key]||f.key)+
+        '" style="width:100%;height:170px;object-fit:cover;border-radius:12px;display:block">'+
+        '<figcaption style="font-size:12.5px;font-weight:800;color:#5a6b85;text-align:center;margin-top:5px">'+
+        esc(LOC_FOTO_NOMES[f.key]||f.key)+'</figcaption></figure>';
+    }).join("")+'</div></div>';
+}
+function locPrintEstadoHTML(chk,titulo){
+  if(!chk||!chk.estado)return "";
+  var e=chk.estado;
+  var linhas=[["⛽ Combustível",locEstadoValor(e,"combustivel")],
+    ["🎛️ Km",locEstadoValor(e,"km")]];
+  LOC_ITENS.forEach(function(item){
+    var r=e.itens&&e.itens[item.id];
+    linhas.push([item.icone+" "+item.titulo.replace(/\?$/,""),
+      !r||!r.resposta?"Não conferido"
+        :r.resposta==="sim"?"✅ Sim":"❌ Não"+(r.obs?": "+r.obs:"")]);
+  });
+  if(e.avarias)linhas.push(["🔨 Avarias",e.avarias]);
+  if(e.obs)linhas.push(["📝 Observação",e.obs]);
+  return '<div style="margin-top:22px"><h2 style="margin:0 0 10px;font-size:19px;color:#0a2a5e">'+
+    titulo+'</h2><table style="width:100%;border-collapse:collapse;font-size:15.5px">'+
+    linhas.map(function(l){
+      return '<tr><td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;color:#5a6b85;font-weight:700">'+
+        esc(l[0])+'</td><td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;font-weight:800;color:#0a2a5e;text-align:right">'+
+        esc(l[1])+'</td></tr>';
+    }).join("")+'</table></div>';
+}
+function locPrintHTML(){
+  var loc=locState.atual;
+  var v=loc.veiculo||{};
+  var plate=plateKey(v.placa_raw||v.placa||"");
+  var sec=function(titulo,corpo){
+    return '<div style="margin-top:22px"><h2 style="margin:0 0 10px;font-size:19px;color:#0a2a5e">'+
+      titulo+'</h2>'+corpo+'</div>';
+  };
+  var tabela=function(cabecalho,linhas){
+    return '<table style="width:100%;border-collapse:collapse;font-size:15.5px"><tr>'+
+      cabecalho.map(function(c){
+        return '<th style="padding:9px 8px;border-bottom:2px solid #d7e0ee;color:#5a6b85;text-align:left;font-size:13px;letter-spacing:.04em">'+
+          esc(c)+'</th>';
+      }).join("")+'</tr>'+linhas+'</table>';
+  };
+  var td=function(txt,extra){
+    return '<td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;color:#12233f;'+
+      (extra||"")+'">'+txt+'</td>';
+  };
+  var vencLinhas=(loc.vencimentos||[]).map(function(venc){
+    return '<tr>'+td(esc(locDataBR(venc.data)))+
+      td(esc(fmtMoney(venc.valor)))+td(esc(fmtMoney(venc.valor_pago)))+
+      td(venc.pago?'<b style="color:#12803c">✅ Pago</b>'
+        :'<b style="color:#c62828">'+esc(fmtMoney(venc.em_aberto))+" em aberto</b>")+
+      '</tr>';
+  }).join("");
+  var pagLinhas=(loc.pagamentos||[]).map(function(p){
+    return '<tr>'+td(esc(locDataBR(p.data)))+
+      td('<b style="color:#12803c">'+esc(fmtMoney(p.valor))+'</b>')+
+      td(esc(p.observacao||"—"))+'</tr>';
+  }).join("");
+  var ent=loc.checklists?loc.checklists.entrega:null;
+  var dev=loc.checklists?loc.checklists.devolucao:null;
+  var compara="";
+  if(ent&&dev&&ent.fotos.length&&dev.fotos.length){
+    var keys=LOC_FOTOS.map(function(f){return f.key});
+    compara=sec("🔍 Entrega × devolução",
+      '<table style="width:100%;border-collapse:collapse"><tr>'+
+      '<th style="padding:8px;color:#5a6b85;text-align:left;font-size:13px">Foto</th>'+
+      '<th style="padding:8px;color:#5a6b85;text-align:left;font-size:13px">Entrega</th>'+
+      '<th style="padding:8px;color:#5a6b85;text-align:left;font-size:13px">Devolução</th></tr>'+
+      keys.map(function(k){
+        function cel(chk){
+          var f=chk.fotos.filter(function(x){return x.key===k})[0];
+          return '<td style="padding:8px;border-bottom:1px dashed #d7e0ee">'+
+            (f&&f.url
+              ?'<img src="'+esc(f.url)+'" alt="'+esc(LOC_FOTO_NOMES[k]||k)+
+               '" style="width:100%;height:150px;object-fit:cover;border-radius:10px;display:block">'
+              :'<div style="height:150px;border-radius:10px;background:#eef2f8"></div>')+
+            '</td>';
+        }
+        return '<tr><td style="padding:8px;border-bottom:1px dashed #d7e0ee;font-weight:800;color:#0a2a5e">'+
+          esc(LOC_FOTO_NOMES[k]||k)+'</td>'+cel(ent)+cel(dev)+'</tr>';
+      }).join("")+'</table>');
+  }
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">🔑 Controle de locação</span><br>'+
+    '<span class="cap-p-level">'+esc(loc.status_label||loc.status)+" · "+
+    esc(fmtMoney(loc.valor))+" "+esc(loc.periodo_label||"")+'</span>'+
+    '<span class="cap-p-date">Locação desde '+esc(locDataBR(loc.inicio))+'</span></span></div>'+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+
+    esc(plate||"—")+'</span></span>'+
+    '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Carro alugado</span><h1>'+
+    esc(v.modelo||"Veículo "+cpFmtPlate(plate))+'</h1><p>'+
+    esc("Locatário: "+loc.locatario.nome+" · WhatsApp "+
+      locWhatsFmt(loc.locatario.whatsapp)+
+      (loc.locatario.cpf_mascarado?" · CPF "+loc.locatario.cpf_mascarado:""))+
+    '</p></span></div>'+
+    sec("🔑 Resumo da locação",
+      '<table style="width:100%;border-collapse:collapse;font-size:15.5px">'+
+      [["Valor",fmtMoney(loc.valor)+" "+(loc.periodo_label||"")],
+       ["Dia do pagamento",locDiaPagamentoTexto(loc)],
+       ["Início",locDataBR(loc.inicio)],
+       ["Fim previsto",loc.fim_previsto?locDataBR(loc.fim_previsto):"Sem fim previsto"],
+       ["Situação",(loc.status_label||loc.status)+
+         (loc.data_devolucao?" · devolvido em "+locDataBR(loc.data_devolucao):"")],
+       ["Total recebido",fmtMoney(loc.total_recebido||0)],
+       ["Total em aberto",fmtMoney(loc.total_em_aberto||0)],
+       ["Observações",loc.observacoes||"—"]
+      ].map(function(l){
+        return '<tr><td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;color:#5a6b85;font-weight:700">'+
+          esc(l[0])+'</td><td style="padding:9px 8px;border-bottom:1px dashed #d7e0ee;font-weight:800;color:#0a2a5e;text-align:right">'+
+          esc(l[1])+'</td></tr>';
+      }).join("")+'</table>')+
+    (vencLinhas?sec("📅 Vencimentos",
+      tabela(["Vencimento","Valor","Pago","Situação"],vencLinhas)):"")+
+    sec("💰 Pagamentos recebidos",pagLinhas
+      ?tabela(["Data","Valor","Observação"],pagLinhas)
+      :'<p style="margin:0;font-size:15.5px;color:#5a6b85">Nenhum pagamento registrado ainda.</p>')+
+    locPrintEstadoHTML(ent,"📸 Como o carro saiu (entrega)")+
+    locPrintFotosHTML(ent,"📸 Fotos da entrega")+
+    locPrintEstadoHTML(dev,"🏁 Como o carro voltou (devolução)")+
+    locPrintFotosHTML(dev,"🏁 Fotos da devolução")+
+    compara+
+    '<div class="cap-p-foot"><p>Alerta Total · <a href="https://alertatotal.app">alertatotal.app</a> · Grupo Valoriza · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+
+    ' · Versão '+esc(APP_VERSION)+'</p></div>';
+}
+function locDownloadPdf(btn){
+  var loc=locState.atual;
+  var plate=plateKey((loc.veiculo||{}).placa_raw||(loc.veiculo||{}).placa||"");
+  generatePdfDownload("locacao"+(plate?"-"+plate:"")+".pdf",locPrintHTML(),btn);
+}
+document.addEventListener("submit",function(e){
+  if(!e.target)return;
+  if(e.target.id==="loc-nova-form"){e.preventDefault();locCriar()}
+  else if(e.target.id==="loc-pag-form"){e.preventDefault();locRegistrarPagamento()}
+  else if(e.target.id==="loc-enc-form"){e.preventDefault();locEncerrar()}
+});
+document.addEventListener("change",function(e){
+  var input=e.target;
+  if(!input||!input.getAttribute)return;
+  var key=input.getAttribute("data-loc-foto");
+  if(!key||!input.files||!input.files[0]||!locState.check)return;
+  vtComprimir(input.files[0]).then(function(dataUrl){locReceberFoto(key,dataUrl)})
+    .catch(function(){toast("Não conseguimos ler essa foto. Tire outra foto.")});
+});
+document.addEventListener("input",function(e){
+  var el=e.target;
+  if(!el||!el.getAttribute)return;
+  var campo=el.getAttribute("data-loc-nova");
+  if(campo){locState.nova[campo]=el.value;return}
+  if(!locState.check)return;
+  if(el.id==="loc-ck-km")
+    locState.check.estado.km=el.value.replace(/\D/g,"").slice(0,7);
+  else if(el.id==="loc-ck-avarias")
+    locState.check.estado.avarias=el.value.slice(0,500);
+  else if(el.id==="loc-ck-obs")
+    locState.check.estado.obs=el.value.slice(0,500);
+  else if(el.getAttribute("data-loc-item-obs")){
+    var item=el.getAttribute("data-loc-item-obs");
+    if(locState.check.estado.itens[item])
+      locState.check.estado.itens[item].obs=el.value.slice(0,200);
+  }
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var abrir=e.target.closest("[data-loc-abrir]");
+  if(abrir){locAbrirDetalhe(abrir.getAttribute("data-loc-abrir"));return}
+  var veiculo=e.target.closest("[data-loc-veiculo]");
+  if(veiculo){
+    locState.nova.vehicle_id=veiculo.getAttribute("data-loc-veiculo");
+    locRender();return;
+  }
+  var periodo=e.target.closest("[data-loc-periodo]");
+  if(periodo){
+    locState.nova.periodo=periodo.getAttribute("data-loc-periodo");
+    var hoje=new Date();
+    locState.nova.dia_pagamento=locState.nova.periodo==="mes"
+      ?hoje.getDate():locState.nova.periodo==="semana"?hoje.getDay():null;
+    locRender();return;
+  }
+  var dia=e.target.closest("[data-loc-dia]");
+  if(dia){
+    locState.nova.dia_pagamento=Number(dia.getAttribute("data-loc-dia"));
+    locRender();return;
+  }
+  var checklist=e.target.closest("[data-loc-checklist]");
+  if(checklist){locAbrirChecklist(checklist.getAttribute("data-loc-checklist"));return}
+  var exemplo=e.target.closest("[data-loc-exemplo]");
+  if(exemplo&&locState.check){
+    var exKey=exemplo.getAttribute("data-loc-exemplo");
+    locReceberFoto(exKey,locDemoFotoExemplo(exKey,"demonstração"));
+    return;
+  }
+  var reenviar=e.target.closest("[data-loc-reenviar]");
+  if(reenviar){locEnviarFoto(reenviar.getAttribute("data-loc-reenviar"));return}
+  var comb=e.target.closest("[data-loc-comb]");
+  if(comb&&locState.check){
+    locState.check.estado.combustivel=comb.getAttribute("data-loc-comb");
+    locRender();return;
+  }
+  var item=e.target.closest("[data-loc-item]");
+  if(item&&locState.check){
+    var itemId=item.getAttribute("data-loc-item");
+    if(locState.check.estado.itens[itemId])
+      locState.check.estado.itens[itemId].resposta=item.getAttribute("data-loc-resp");
+    locRender();return;
+  }
+  var pagExcluir=e.target.closest("[data-loc-pag-excluir]");
+  if(pagExcluir){locExcluirPagamento(pagExcluir.getAttribute("data-loc-pag-excluir"));return}
+  var btn=e.target.closest("[data-loc-action]");
+  if(!btn)return;
+  var act=btn.getAttribute("data-loc-action");
+  if(act==="nova"){
+    locState.nova=locNovaDraft();locState.novaError="";
+    locState.view="nova";locRender();
+    if(!locState.carregado)locCarregar();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="voltar-lista"){
+    locState.view="inicio";locState.bannerChecklist=null;
+    locRender();locCarregar();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="recarregar"){locState.carregado=false;locCarregar()}
+  else if(act==="pag-abrir"){locState.pagAberto=true;locRender()}
+  else if(act==="pag-fechar"){locState.pagAberto=false;locRender()}
+  else if(act==="enc-abrir"){locState.encAberto=true;locRender()}
+  else if(act==="enc-fechar"){locState.encAberto=false;locRender()}
+  else if(act==="pdf")locDownloadPdf(btn);
+  else if(act==="voltar-detalhe"){
+    locState.view="detalhe";locRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="check-anterior"){
+    if(locState.check&&locState.check.step>0){
+      locState.check.step--;locRender();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  }
+  else if(act==="check-proxima"){
+    if(locState.check&&locState.check.step<8){
+      locState.check.step++;locRender();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  }
+  else if(act==="check-salvar")locSalvarChecklist();
 });
 
 /* ---------- Financeiro da frota (#/aplicacoes/financeiro) ----------
