@@ -3436,6 +3436,7 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    subtítulo fora, card branco com selo verde, itens com ícone em
    quadradinho claro e caixa final verde clarinha. */
 .loc-apresenta{margin-bottom:16px}
+.loc-apresenta-eyebrow{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
 .loc-apresenta-titulo{margin:0 0 8px;font-size:clamp(28px,7.5vw,34px);font-weight:900;color:var(--brand-ink);line-height:1.15;letter-spacing:-.02em}
 .loc-apresenta-sub{margin:0 0 18px;font-size:17px;color:var(--ink2);line-height:1.5}
 .loc-apresenta-sub b{color:var(--ink)}
@@ -7248,7 +7249,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-2152";
+const APP_VERSION = "2026-12-23-2210";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14357,6 +14358,7 @@ function locTratarErro(err){
 }
 function locGratisHTML(){
   return '<div class="loc-apresenta">'+
+    '<p class="loc-apresenta-eyebrow">🔑 CONTROLE DE LOCAÇÃO</p>'+
     '<h2 class="loc-apresenta-titulo">Alugou seu carro? Não confie só na memória.</h2>'+
     '<p class="loc-apresenta-sub">Pagamentos, fotos e devolução <b>num lugar só</b>, direto do celular.</p>'+
     '<div class="loc-apresenta-card"><span class="cp-gratis-selo">🎁 GRÁTIS NO SEU PLANO</span>'+
@@ -14894,7 +14896,7 @@ function locResumoHTML(){
 }
 function locInicioHTML(){
   var html='<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
-    LOC_HEAD_HTML+locGratisHTML();
+    locGratisHTML();
   if(locState.carregando&&!locState.carregado)
     return html+locLoadingHTML("Carregando suas locações…");
   if(locState.error&&!locState.carregado)
@@ -14924,7 +14926,6 @@ function locBlockedHTML(){
     proximo_vencimento:{data:locHojeISO(),em_aberto:1500,dias_para_vencer:0},
     checklist_entrega_feito:true};
   return '<button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>'+
-    LOC_HEAD_HTML+
     '<div class="cp-blocked-banner">🔴 CONTROLE DE LOCAÇÃO BLOQUEADO — o Controle de locação é dos planos pagos</div>'+
     locGratisHTML()+
     '<button class="btn btn-accent btn-block" data-open-plano type="button" style="margin-bottom:16px">Assinar um plano</button>'+
