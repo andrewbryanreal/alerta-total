@@ -3435,21 +3435,21 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    apresentação no estilo do print do Andrew (2026-12-23): título e
    subtítulo fora, card branco com selo verde, itens com ícone em
    quadradinho claro e caixa final verde clarinha. */
-.loc-apresenta{margin-bottom:16px}
+.loc-apresenta{margin-bottom:12px}
 .loc-apresenta-eyebrow{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
 .loc-apresenta-titulo{margin:0 0 8px;font-size:clamp(28px,7.5vw,34px);font-weight:900;color:var(--brand-ink);line-height:1.15;letter-spacing:-.02em}
-.loc-apresenta-sub{margin:0 0 18px;font-size:17px;color:var(--ink2);line-height:1.5}
+.loc-apresenta-sub{margin:0 0 12px;font-size:14.5px;color:var(--ink2);line-height:1.45}
 .loc-apresenta-sub b{color:var(--ink)}
-.loc-apresenta-card{background:var(--card);border:1.5px solid #cdeeda;border-radius:26px;padding:22px 20px;box-shadow:var(--shadow)}
-.loc-apresenta-card .cp-gratis-selo{margin-bottom:20px}
-.loc-apresenta-itens{display:grid;gap:20px}
-.loc-apresenta-item{display:flex;gap:14px;align-items:flex-start}
-.loc-apresenta-ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--ok-bg);display:grid;place-items:center;font-size:27px}
-.loc-apresenta-item h3{margin:2px 0 4px;font-size:19px;font-weight:900;color:#05603a;line-height:1.3;letter-spacing:-.01em}
-.loc-apresenta-item p{margin:0;font-size:15.5px;color:var(--ink2);line-height:1.5;font-weight:600}
-.loc-apresenta-final{margin-top:22px;background:var(--ok-bg);border-radius:18px;padding:17px 18px;font-size:16px;line-height:1.55;color:var(--ink2)}
+.loc-apresenta-card{background:var(--card);border:1.5px solid #cdeeda;border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.loc-apresenta-card .cp-gratis-selo{margin-bottom:12px;padding:6px 12px;font-size:12px}
+.loc-apresenta-itens{display:grid;gap:12px}
+.loc-apresenta-item{display:flex;gap:10px;align-items:flex-start}
+.loc-apresenta-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--ok-bg);display:grid;place-items:center;font-size:20px}
+.loc-apresenta-item h3{margin:1px 0 2px;font-size:15.5px;font-weight:900;color:#05603a;line-height:1.3;letter-spacing:-.01em}
+.loc-apresenta-item p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.4;font-weight:600}
+.loc-apresenta-final{margin-top:12px;background:var(--ok-bg);border-radius:14px;padding:11px 12px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
 .loc-apresenta-final b{color:#05603a}
-@media(max-width:380px){.loc-apresenta-card{padding:19px 16px}.loc-apresenta-item{gap:12px}.loc-apresenta-ic{width:48px;height:48px;font-size:25px}.loc-apresenta-item h3{font-size:18px}}
+@media(max-width:380px){.loc-apresenta-card{padding:12px}.loc-apresenta-item{gap:9px}.loc-apresenta-ic{width:36px;height:36px;font-size:19px}.loc-apresenta-item h3{font-size:15px}}
 .loc-resumo{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
 .loc-resumo-card{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:15px 16px;box-shadow:var(--shadow)}
 .loc-resumo-card small{display:block;color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.03em}
@@ -7249,7 +7249,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-2210";
+const APP_VERSION = "2026-12-23-2322";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
