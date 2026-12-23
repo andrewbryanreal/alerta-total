@@ -3295,6 +3295,18 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .vt-foto-btns .btn{padding:15px 8px;font-size:15.5px;border-radius:15px}
 .vt-foto-btns.loc-cnh-btns{grid-template-columns:repeat(3,1fr);gap:8px}
 .vt-foto-btns.loc-cnh-btns .btn{padding:13px 4px;font-size:14px;line-height:1.25;text-align:center}
+/* Prévia da primeira página do PDF da CNH (Andrew, 2026-12-23):
+   a pessoa confere ali mesmo se enviou o arquivo certo. */
+.loc-cnh-pdf{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--card2)}
+.loc-cnh-pdf-confira{margin:0 0 4px;font-size:16.5px;font-weight:900;color:var(--brand-ink);line-height:1.35}
+.loc-cnh-pdf-sub{margin:0 0 12px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.5}
+.loc-cnh-pdf-pagina{position:relative;max-width:440px;margin:0 auto;min-height:200px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.loc-cnh-pdf-pagina canvas{width:100%;height:auto;display:block}
+.loc-cnh-pdf-pagina canvas[hidden]{display:none}
+.loc-cnh-pdf-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;margin:0;color:#52627a;background:#fff;font-weight:800;font-size:14.5px;line-height:1.55}
+.loc-cnh-pdf-status[hidden]{display:none}
+.loc-cnh-pdf-status.erro{color:#9c2b1e;background:#fdecea}
+.loc-cnh-pdf-nome{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
 .vt-ok{color:var(--ok-ink);font-weight:900;font-size:14.5px;margin:10px 0 0}
 .vt-enviando{color:var(--muted);font-weight:800;font-size:14.5px;margin:10px 0 0}
 .vt-nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:6px}
@@ -7096,7 +7108,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1557";
+const APP_VERSION = "2026-12-23-1625";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13810,6 +13822,112 @@ function locLerCnhPdf(file){
     leitor.readAsArrayBuffer(file);
   });
 }
+/* Prévia da primeira página do PDF da CNH, desenhada em canvas com
+   o mesmo pdf.js dos contratos (iframe não mostra PDF inline no
+   Chrome Android). Serve pra pessoa conferir se enviou o arquivo
+   certo (Andrew, 2026-12-23). Se falhar (senha, erro de leitura),
+   mostra aviso simples e os botões de abrir/remover continuam. */
+function locCnhPdfPreviaHTML(destino,titulo,sub,nome){
+  return '<div class="loc-cnh-pdf" data-loc-cnh-pdf-previa="'+destino+'">'+
+    '<p class="loc-cnh-pdf-confira">'+titulo+'</p>'+
+    (sub?'<p class="loc-cnh-pdf-sub">'+sub+'</p>':"")+
+    '<div class="loc-cnh-pdf-pagina">'+
+    '<canvas role="img" aria-label="Prévia da primeira página do PDF da CNH"></canvas>'+
+    '<p class="loc-cnh-pdf-status">⏳ Abrindo a prévia do PDF…</p></div>'+
+    (nome?'<p class="loc-cnh-pdf-nome">📄 '+esc(nome)+'</p>':"")+
+    '</div>';
+}
+function locCnhPdfBytes(origem){
+  if(origem.indexOf("data:")===0){
+    var bin=atob(origem.slice(origem.indexOf(",")+1));
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return Promise.resolve(bytes);
+  }
+  return fetch(origem).then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.arrayBuffer();
+  }).then(function(buf){return new Uint8Array(buf)});
+}
+var locCnhPdfSeq={nova:0,detalhe:0};
+var locCnhPdfCache={nova:null,detalhe:null};
+function locRenderCnhPdfPrevia(destino,origem){
+  var box=document.querySelector('[data-loc-cnh-pdf-previa="'+destino+'"]');
+  if(!box||!origem)return;
+  var seq=++locCnhPdfSeq[destino];
+  var canvas=box.querySelector("canvas");
+  var status=box.querySelector(".loc-cnh-pdf-status");
+  function atual(){return seq===locCnhPdfSeq[destino]&&box.isConnected}
+  function falhou(senha){
+    if(!atual())return;
+    canvas.hidden=true;
+    status.hidden=false;
+    status.classList.add("erro");
+    status.textContent=senha
+      ?(destino==="nova"
+        ?"🔒 Esse PDF tem senha, então não dá pra mostrar a prévia aqui. Se não for a CNH do locatário, remova e envie outro arquivo."
+        :"🔒 Esse PDF tem senha, então não dá pra mostrar a prévia aqui. Toque em Abrir o PDF da CNH para ver o arquivo.")
+      :(destino==="nova"
+        ?"⚠️ Não conseguimos mostrar a prévia desse PDF aqui. Confira o nome do arquivo — se não for a CNH do locatário, remova e envie outro."
+        :"⚠️ Não conseguimos mostrar a prévia desse PDF aqui. Toque em Abrir o PDF da CNH para ver o arquivo.");
+  }
+  /* mesma prévia já desenhada: reaproveita a imagem, sem reler o PDF
+     a cada redesenho da tela */
+  var cache=locCnhPdfCache[destino];
+  if(cache&&cache.origem===origem){
+    var img=new Image();
+    img.onload=function(){
+      if(!atual())return;
+      canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+      canvas.getContext("2d").drawImage(img,0,0);
+      status.hidden=true;
+    };
+    img.onerror=function(){
+      locCnhPdfCache[destino]=null;
+      locRenderCnhPdfPrevia(destino,origem);
+    };
+    img.src=cache.img;
+    return;
+  }
+  Promise.all([locCnhPdfBytes(origem),ctPdfLoadLib()]).then(function(resultados){
+    if(!atual())return null;
+    var task=window.pdfjsLib.getDocument({data:resultados[0]});
+    task.onPassword=function(){
+      falhou(true);
+      try{task.destroy()}catch(e){}
+    };
+    return task.promise;
+  }).then(function(doc){
+    if(!doc||!atual())return null;
+    return doc.getPage(1).then(function(page){
+      if(!atual())return null;
+      var pagina=box.querySelector(".loc-cnh-pdf-pagina");
+      var cssWidth=(pagina&&pagina.clientWidth)||320;
+      var base=page.getViewport({scale:1});
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var escala=Math.min((cssWidth/base.width)*dpr,1600/base.width);
+      var viewport=page.getViewport({scale:escala});
+      canvas.width=Math.round(viewport.width);
+      canvas.height=Math.round(viewport.height);
+      var ctx=canvas.getContext("2d");
+      ctx.fillStyle="#fff";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      return page.render({canvasContext:ctx,viewport:viewport}).promise;
+    }).then(function(){
+      if(!atual())return;
+      status.hidden=true;
+      try{
+        locCnhPdfCache[destino]={origem:origem,
+          img:canvas.toDataURL("image/jpeg",0.85)};
+      }catch(e){}
+      try{doc.destroy()}catch(e){}
+    });
+  }).catch(function(err){
+    var senha=err&&(err.name==="PasswordException"||
+      /password/i.test(String(err.message||"")));
+    falhou(!!senha);
+  });
+}
 var locState={blocked:false,local:false,view:"inicio",carregando:false,
   carregado:false,error:"",locacoes:[],veiculosCarteira:[],
   veiculosDisponiveis:[],resumo:null,atual:null,carregandoDetalhe:false,
@@ -14484,10 +14602,10 @@ function locNovaHTML(){
     '<div class="field"><label class="f">🪪 CNH do locatário</label>'+
     '<div class="vt-slot" style="margin-bottom:0">'+
     (d.cnhPdfDataUrl
-      ?'<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">📄</span>'+
-       'PDF da CNH pronto — ele fica guardado junto da locação, só você vê.'+
-       (d.cnhPdfNome?'<div style="margin-top:6px;font-size:13px;overflow-wrap:anywhere">'+
-         esc(d.cnhPdfNome)+'</div>':"")+'</div>'
+      ?locCnhPdfPreviaHTML("nova","👀 Confira se é a CNH certa",
+         "É a primeira página do PDF que você enviou. Se não for a CNH do locatário, remova e envie o arquivo certo.",
+         d.cnhPdfNome)+
+       '<p class="vt-ok" style="margin:0 0 12px">✅ PDF da CNH pronto — ele fica guardado junto da locação, só você vê.</p>'
       :d.cnhDataUrl
         ?'<img class="vt-preview" src="'+esc(d.cnhDataUrl)+'" alt="Foto da CNH do locatário">'+
          '<p class="vt-ok">✅ Foto da CNH pronta — ela fica guardada junto da locação, só você vê.</p>'
@@ -14785,10 +14903,8 @@ function locDetalheHTML(){
       ?'<div class="cp-row"><span>CPF</span><b>'+esc(loc.locatario.cpf_mascarado)+'</b></div>':"")+
     '<div style="margin-top:14px"><h3 style="margin:0 0 10px;font-size:17px;font-weight:900;color:var(--brand-ink)">🪪 CNH do locatário</h3>'+
     (loc.locatario.cnh_tipo==="pdf"&&loc.locatario.cnh_url
-      ?'<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">📄</span>'+
-       'PDF da CNH guardado'+
-       (loc.locatario.cnh_nome?'<div style="margin-top:6px;font-size:13px;overflow-wrap:anywhere">'+
-         esc(loc.locatario.cnh_nome)+'</div>':"")+'</div>'+
+      ?locCnhPdfPreviaHTML("detalhe","👀 Primeira página do PDF da CNH","",
+         loc.locatario.cnh_nome)+
        '<div class="vt-foto-btns" style="margin-bottom:12px">'+
        '<a class="btn btn-accent" href="'+esc(loc.locatario.cnh_url)+
        '" target="_blank" rel="noopener">Abrir o PDF da CNH</a>'+
@@ -15110,6 +15226,12 @@ function locRender(){
     var acao=btn.getAttribute("data-loc-hold");
     attachHoldDelete(btn,function(){locConfirmarPerigo(acao)});
   });
+  /* prévia da primeira página do PDF da CNH (nova locação e detalhe) */
+  if(locState.view==="nova"&&locState.nova.cnhPdfDataUrl)
+    locRenderCnhPdfPrevia("nova",locState.nova.cnhPdfDataUrl);
+  else if(locState.view==="detalhe"&&locState.atual&&locState.atual.locatario&&
+      locState.atual.locatario.cnh_tipo==="pdf"&&locState.atual.locatario.cnh_url)
+    locRenderCnhPdfPrevia("detalhe",locState.atual.locatario.cnh_url);
 }
 function locCarregar(){
   locState.carregando=true;locState.error="";
