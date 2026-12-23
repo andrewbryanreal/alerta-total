@@ -3345,6 +3345,10 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    inferior — sem isso o balão cobria o canto do "Próxima" e o
    toque não avançava (Andrew, 2026-12-23). */
 .loc-check-nav{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* Botão "Tem avaria?" do checklist: a foto de avaria da etapa só
+   aparece depois do toque, pra tela não ficar poluída quando não
+   tem avaria nenhuma (Andrew, 2026-12-23). */
+.loc-avaria-btn{padding:16px;font-size:16.5px;margin-bottom:14px;border-style:dashed;border-color:var(--line2)}
 .vt-num{background:var(--brand);border-radius:20px;padding:18px;color:#fff;margin-bottom:12px}
 .vt-num small{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .vt-num b{display:block;font-size:clamp(19px,5.6vw,25px);font-weight:900;letter-spacing:.06em;margin-top:5px;overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace}
@@ -7249,7 +7253,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-2325";
+const APP_VERSION = "2026-12-23-2342";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15494,8 +15498,19 @@ function locAbrirChecklist(tipo){
   var pneusAvariaSel=LOC_AVARIA_PNEUS.filter(function(p){
     return !!fotos["avaria-pneu-"+p.id];
   }).map(function(p){return p.id});
+  /* A foto de avaria de cada etapa fica escondida atrás do botão
+     "Tem avaria?" e só aparece depois do toque (Andrew,
+     2026-12-23) — mas etapa que já tem foto de avaria guardada já
+     volta aberta, mostrando a foto. */
+  var avariaAberta={};
+  LOC_FOTOS.forEach(function(f){
+    if(f.key==="pneus"){
+      if(pneusAvariaSel.length||fotos["avaria-pneus"])avariaAberta[f.key]=true;
+    }else if(fotos["avaria-"+f.key])avariaAberta[f.key]=true;
+  });
   locState.check={tipo:tipo,step:step,fotos:fotos,estado:estado,
-    pneusAvariaSel:pneusAvariaSel,erro:"",salvando:false};
+    pneusAvariaSel:pneusAvariaSel,avariaAberta:avariaAberta,
+    erro:"",salvando:false};
   locState.bannerChecklist=null;
   locState.view="checklist";
   locRender();
@@ -15641,6 +15656,29 @@ function locChecklistEstadoHTML(){
     '" style="margin-top:0"></div>';
   return html;
 }
+/* Avaria da etapa: escondida atrás do botão "Tem avaria?" — a
+   pessoa só vê a área de foto (nos pneus, o desenho seletor)
+   depois de tocar, porque na maioria das vezes não tem avaria
+   nenhuma (Andrew, 2026-12-23). Se já houver foto de avaria
+   guardada na etapa, a seção já aparece aberta mostrando a foto.
+   Opcional: nunca bloqueia o avanço. */
+function locAvariaEtapaHTML(foto){
+  var check=locState.check;
+  var aberta=!!(check.avariaAberta&&check.avariaAberta[foto.key]);
+  if(!aberta){
+    if(foto.key==="pneus")
+      aberta=!!((check.pneusAvariaSel||[]).length||check.fotos["avaria-pneus"]);
+    else aberta=!!check.fotos["avaria-"+foto.key];
+  }
+  if(!aberta)
+    return '<button class="btn btn-ghost btn-block loc-avaria-btn" '+
+      'data-loc-avaria-abrir="'+foto.key+'" type="button" '+
+      'aria-expanded="false">🔨 Tem avaria?</button>';
+  return foto.key==="pneus"
+    ?locPneusAvariaHTML()
+    :locFotoSlotHTML("avaria-"+foto.key,
+        "🔨 Foto de avaria desta parte (opcional)");
+}
 function locChecklistHTML(){
   var check=locState.check;
   var loc=locState.atual;
@@ -15661,10 +15699,7 @@ function locChecklistHTML(){
     html+='<h1 class="vt-foto-titulo">'+foto.icone+' '+esc(foto.titulo)+'</h1>'+
       locFotoSlotHTML(foto.key)+
       '<div class="vt-olhar">👀 <b>O que olhar:</b> '+foto.olhar+'</div>'+
-      (foto.key==="pneus"
-        ?locPneusAvariaHTML()
-        :locFotoSlotHTML("avaria-"+foto.key,
-            "🔨 Foto de avaria desta parte (opcional)"))+
+      locAvariaEtapaHTML(foto)+
       '<div class="vt-nav loc-check-nav">'+
       '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button" '+
       (check.step===0?"disabled":"")+'>← Anterior</button>'+
@@ -16390,6 +16425,12 @@ document.addEventListener("click",function(e){
   }
   var checklist=e.target.closest("[data-loc-checklist]");
   if(checklist){locAbrirChecklist(checklist.getAttribute("data-loc-checklist"));return}
+  var avariaAbrir=e.target.closest("[data-loc-avaria-abrir]");
+  if(avariaAbrir&&locState.check){
+    var avKey=avariaAbrir.getAttribute("data-loc-avaria-abrir");
+    (locState.check.avariaAberta||(locState.check.avariaAberta={}))[avKey]=true;
+    locRender();return;
+  }
   var pneuAvaria=e.target.closest("[data-loc-pneu-avaria]");
   if(pneuAvaria&&locState.check){
     locTogglePneuAvaria(pneuAvaria.getAttribute("data-loc-pneu-avaria"));
