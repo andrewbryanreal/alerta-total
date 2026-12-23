@@ -3430,8 +3430,25 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    2026-12-23): grátis nos planos pagos. Alugou o carro da
    carteira: pagamentos por dia/semana/mês, checklist de fotos na
    entrega e na devolução, comparação e PDF. Mesmo padrão visual
-   das outras aplicações (reusa cp-head/cp-gratis/cp-card/cp-hero/
-   cp-empty e vt-step/vt-bar/vt-slot/vt-yn/vt-chip/vt-obs). */
+   das outras aplicações (reusa cp-head/cp-card/cp-hero/cp-empty e
+   vt-step/vt-bar/vt-slot/vt-yn/vt-chip/vt-obs). Card de
+   apresentação no estilo do print do Andrew (2026-12-23): título e
+   subtítulo fora, card branco com selo verde, itens com ícone em
+   quadradinho claro e caixa final verde clarinha. */
+.loc-apresenta{margin-bottom:16px}
+.loc-apresenta-titulo{margin:0 0 8px;font-size:clamp(28px,7.5vw,34px);font-weight:900;color:var(--brand-ink);line-height:1.15;letter-spacing:-.02em}
+.loc-apresenta-sub{margin:0 0 18px;font-size:17px;color:var(--ink2);line-height:1.5}
+.loc-apresenta-sub b{color:var(--ink)}
+.loc-apresenta-card{background:var(--card);border:1.5px solid #cdeeda;border-radius:26px;padding:22px 20px;box-shadow:var(--shadow)}
+.loc-apresenta-card .cp-gratis-selo{margin-bottom:20px}
+.loc-apresenta-itens{display:grid;gap:20px}
+.loc-apresenta-item{display:flex;gap:14px;align-items:flex-start}
+.loc-apresenta-ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--ok-bg);display:grid;place-items:center;font-size:27px}
+.loc-apresenta-item h3{margin:2px 0 4px;font-size:19px;font-weight:900;color:#05603a;line-height:1.3;letter-spacing:-.01em}
+.loc-apresenta-item p{margin:0;font-size:15.5px;color:var(--ink2);line-height:1.5;font-weight:600}
+.loc-apresenta-final{margin-top:22px;background:var(--ok-bg);border-radius:18px;padding:17px 18px;font-size:16px;line-height:1.55;color:var(--ink2)}
+.loc-apresenta-final b{color:#05603a}
+@media(max-width:380px){.loc-apresenta-card{padding:19px 16px}.loc-apresenta-item{gap:12px}.loc-apresenta-ic{width:48px;height:48px;font-size:25px}.loc-apresenta-item h3{font-size:18px}}
 .loc-resumo{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
 .loc-resumo-card{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:15px 16px;box-shadow:var(--shadow)}
 .loc-resumo-card small{display:block;color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.03em}
@@ -7231,7 +7248,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-2130";
+const APP_VERSION = "2026-12-23-2152";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14339,13 +14356,20 @@ function locTratarErro(err){
   return false;
 }
 function locGratisHTML(){
-  return '<div class="cp-gratis"><span class="cp-gratis-selo">🎁 GRÁTIS NO SEU PLANO</span>'+
-    '<h2>✅ Como funciona</h2><div class="cp-chips">'+
-    ["🔑 Carro da sua carteira","📅 Por dia, semana ou mês","📸 Fotos na entrega e na devolução","📄 PDF pra baixar"]
-      .map(function(c){return '<span class="cp-chip">'+c+'</span>'}).join("")+
-    '</div><div class="cp-gratis-inner">'+
-    '<p>Você escolhe o carro, diz quem alugou, quanto cobrou e o dia do pagamento. A gente mostra o que já recebeu, o que está em aberto e guarda as fotos de como o carro saiu e como voltou.</p>'+
-    '<p class="cp-capivara">🎁 Locações ilimitadas no seu plano.</p></div></div>';
+  return '<div class="loc-apresenta">'+
+    '<h2 class="loc-apresenta-titulo">Alugou seu carro? Não confie só na memória.</h2>'+
+    '<p class="loc-apresenta-sub">Pagamentos, fotos e devolução <b>num lugar só</b>, direto do celular.</p>'+
+    '<div class="loc-apresenta-card"><span class="cp-gratis-selo">🎁 GRÁTIS NO SEU PLANO</span>'+
+    '<div class="loc-apresenta-itens">'+
+    [["🚗","Escolha o carro","Ele já está na sua carteira. Só diga quem alugou."],
+     ["📅","Defina o valor e o dia do pagamento","Por dia, semana ou mês."],
+     ["💰","Veja quem pagou e quem está devendo","O que já entrou e o que está em aberto."],
+     ["📸","Fotografe na entrega e na devolução","As fotos de antes e depois ficam guardadas."]]
+      .map(function(i){return '<div class="loc-apresenta-item">'+
+        '<span class="loc-apresenta-ic" aria-hidden="true">'+i[0]+'</span>'+
+        '<div><h3>'+i[1]+'</h3><p>'+i[2]+'</p></div></div>'}).join("")+
+    '</div><div class="loc-apresenta-final"><b>Voltou batido?</b> Compare as fotos de como o carro saiu e de como voltou.<br>📄 E baixe tudo em PDF.</div>'+
+    '</div></div>';
 }
 function locAntecedentesHTML(){
   return '<div class="loc-antecedentes"><h3>🛡️ Antes de entregar o carro, confira os antecedentes</h3>'+
