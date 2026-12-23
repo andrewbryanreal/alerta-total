@@ -1833,11 +1833,11 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .adm-balance .btn{margin-top:auto;width:100%}
 .adm-balance-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .adm-balance-actions .btn{margin-top:0}
-.adm-esc-details{margin:0 0 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--muted)}
-.adm-esc-details p{margin:0}
-.adm-esc-details b{color:var(--brand-ink)}
-.adm-esc-list{margin:0;padding-left:18px}
-.adm-esc-list li{overflow-wrap:anywhere}
+.adm-esc-details,.adm-wa-details{margin:0 0 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.adm-esc-details p,.adm-wa-details p{margin:0}
+.adm-esc-details b,.adm-wa-details b{color:var(--brand-ink)}
+.adm-esc-list,.adm-wa-list{margin:0;padding-left:18px}
+.adm-esc-list li,.adm-wa-list li{overflow-wrap:anywhere}
 .adm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .adm-list{list-style:none;margin:0;padding:0}
 .adm-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
@@ -6884,7 +6884,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-0238";
+const APP_VERSION = "2026-12-23-0319";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -18404,7 +18404,8 @@ function showAdminSkeleton(){
     admBalanceSkel("Vigilant","Varreduras nos tribunais cobertos")+
     admBalanceSkel("getByte","Descoberta nacional e situação do veículo")+
     admBalanceSkel("Recupera Big Tech","Renajud — restrição judicial do veículo")+
-    admBalanceSkel("Escavador","Vigilância diária de processos por CNJ");
+    admBalanceSkel("Escavador","Vigilância diária de processos por CNJ")+
+    admBalanceSkel("WhatsApp · Meta","Custo das mensagens enviadas");
   document.getElementById("adm-totals").innerHTML=
     ["Clientes","Assinaturas ativas","Veículos vigiados","Consultas · 30 dias"].map(function(lbl){
       return '<div class="stat" aria-hidden="true"><span class="lbl">'+esc(lbl)+'</span><div class="skel skel-stat"></div>'+skelLines([70])+'</div>';
@@ -21850,7 +21851,13 @@ var DEMO_ADMIN={
         {tipo:"processo",cnj:"2002345-67.2026.8.09.0051"},
         {tipo:"novos_processos"},{tipo:"novos_processos"},
         {tipo:"novos_processos"},{tipo:"novos_processos"}
-      ]}}
+      ]}},
+    whatsapp:{monthCostBrl:6.30,monthMessages:180,costPerMessageBrl:0.035,
+      totalCostBrl:12.60,totalMessages:360,status:"ok",source:"demonstração fictícia",
+      byCategory:[
+        {category:"UTILITY",messages:150,costBrl:5.25},
+        {category:"AUTHENTICATION",messages:30,costBrl:1.05}
+      ]}
   },
   totals:{users:128,subscriptionsActive:96,byPlan:{essencial:54,plus:31,frota:11},vehiclesMonitored:187,alertsPendingWhatsapp:3,alertsPendingEmail:1,consultations30d:214},
   alertsQueue:[
@@ -22505,7 +22512,8 @@ var ADM_PROVIDER_PANEL={
   vigilant:"https://vigilant.trackjud.com.br",
   getbyte:"https://getbyte.co/login",
   recupera:"https://www.recuperabigtechmundial.com",
-  escavador:"https://api.escavador.com/painel"
+  escavador:"https://api.escavador.com/painel",
+  whatsapp:"https://business.facebook.com/wa/manage/home/"
 };
 /* De onde vem o saldo, em português simples (nada de código cru).
    Vigilant e Escavador: saldo exato da API (source "api") ou o
@@ -22587,6 +22595,59 @@ function admEscavadorDetails(b){
     ' · Rede '+esc(fmtMoney(precoRede===null?2.20:precoRede))+
     ' · Leitura CNJ ≈ '+esc(fmtMoney(precoLeitura===null?0.15:precoLeitura))+'</p>');
   return '<div class="adm-esc-details">'+lines.join("")+'</div>';
+}
+/* Cartão do WhatsApp · Meta: é gasto cobrado no cartão, não saldo —
+   por isso não tem Registrar recarga nem texto de cobertura. */
+function admWhatsappCard(b){
+  b=b||{};
+  var known=b.status==="ok";
+  var st=known?"ok":"desconhecido";
+  var src=String(b.source||"").toLowerCase().trim();
+  var sourceLabel;
+  if(src.indexOf("demonstra")>=0)sourceLabel="Demonstração · dados fictícios";
+  else if(!known)sourceLabel="Sem leitura do gasto agora";
+  else if(src==="api_cache"){
+    var fetched=b.fetchedAt;
+    var when="";
+    if(fetched&&(/^\d{2}\/\d{2}\/\d{4}$/.test(String(fetched))||!isNaN(new Date(fetched).getTime())))
+      when=" · "+fmtDateBR(fetched);
+    sourceLabel="Último gasto exato da Meta"+when;
+  }
+  else sourceLabel="Gasto exato, direto da Meta";
+  var details="";
+  if(known){
+    var monthMessages=admPickNum(b,["monthMessages"]);
+    var costPerMessage=admPickNum(b,["costPerMessageBrl"]);
+    var totalMessages=admPickNum(b,["totalMessages"]);
+    var lines=[];
+    lines.push('<p><b>'+esc(fmtNum(monthMessages))+'</b> '+(monthMessages===1?"mensagem entregue":"mensagens entregues")+' neste mês</p>');
+    if(costPerMessage!==null)
+      lines.push('<p>≈ <b>'+esc(costPerMessage.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:3,maximumFractionDigits:3}))+'</b> por mensagem</p>');
+    lines.push('<p>Total desde o início: <b>'+esc(fmtMoney(b.totalCostBrl))+'</b> · '+esc(fmtNum(totalMessages))+' '+(totalMessages===1?"mensagem":"mensagens")+'</p>');
+    var categories=Array.isArray(b.byCategory)?b.byCategory:[];
+    if(categories.length){
+      var categoryLabels={UTILITY:"Utilidade/alertas",AUTHENTICATION:"Códigos de verificação",MARKETING:"Marketing",SERVICE:"Atendimento"};
+      lines.push('<ul class="adm-wa-list">'+categories.map(function(item){
+        item=item||{};
+        var category=String(item.category||"").toUpperCase().trim();
+        var label=categoryLabels[category]||item.category||"Outras mensagens";
+        var messages=admPickNum(item,["messages"]);
+        return '<li>'+esc(label)+': <b>'+esc(fmtNum(messages))+'</b> '+(messages===1?"mensagem":"mensagens")+' · <b>'+esc(fmtMoney(item.costBrl))+'</b></li>';
+      }).join("")+'</ul>');
+    }
+    details='<div class="adm-wa-details">'+lines.join("")+'</div>';
+  }
+  return '<article class="adm-balance st-'+st+'">'+
+    '<div class="adm-balance-top"><div><h3>WhatsApp · Meta</h3><p class="adm-sub">Custo das mensagens enviadas</p></div>'+
+    '<span class="adm-seal st-'+st+'">'+esc(admStatusLabel(st))+'</span></div>'+
+    '<p class="adm-amount">'+(known?esc(fmtMoney(b.monthCostBrl)):"—")+'</p>'+
+    '<p class="adm-days">gasto neste mês</p>'+
+    details+
+    '<p class="adm-source">'+esc(sourceLabel)+'</p>'+
+    '<div class="adm-balance-actions">'+
+    '<a class="btn btn-ghost" href="'+esc(ADM_PROVIDER_PANEL.whatsapp)+'" target="_blank" rel="noopener">Acessar sistema ↗</a>'+
+    '</div>'+
+    '</article>';
 }
 function admBalanceCard(provider,title,sub,amountHtml,b,extraHtml){
   b=b||{};
@@ -22745,7 +22806,8 @@ function renderAdmin(data){
       (rec.balanceBrl===null||rec.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(rec.balanceBrl))),rec)+
     admBalanceCard("escavador","Escavador","Vigilância diária de processos por CNJ",
       (escBal.balanceBrl===null||escBal.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(escBal.balanceBrl))),escBal,
-      admEscavadorDetails(escBal));
+      admEscavadorDetails(escBal))+
+    admWhatsappCard(bal.whatsapp);
   var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0||["baixo","critico"].indexOf(escBal.status)>=0;
   document.querySelectorAll("[data-adm-badge]").forEach(function(el){el.hidden=!needsRecharge});
   var t=(data&&data.totals)||{},bp=t.byPlan||{};
