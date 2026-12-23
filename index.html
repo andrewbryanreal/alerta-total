@@ -3475,6 +3475,9 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .loc-comb{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .loc-comb button{padding:13px 2px;border-radius:13px;border:2px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:14px;font-weight:900;cursor:pointer;min-height:54px}
 .loc-comb button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+/* seleção única (Andrew, 2026-12-23): escolheu, as outras somem e a
+   escolhida fica sozinha na linha; tocar nela desmarca e todas voltam */
+.loc-periodos.uma,.loc-dias.uma,.loc-semana.uma,.loc-comb.uma{grid-template-columns:1fr}
 .loc-perigo{margin-top:26px;border-top:1.5px dashed var(--line);padding-top:18px;text-align:center}
 .loc-perigo p{margin:0 0 13px;color:var(--muted);font-size:14px;line-height:1.55;font-weight:600}
 .loc-perigo .hold-delete{width:100%;margin-bottom:10px}
@@ -6998,7 +7001,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1425";
+const APP_VERSION = "2026-12-23-1446";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -13649,9 +13652,8 @@ function locEstadoVazio(){
   return {combustivel:null,km:null,avarias:"",itens:itens,obs:""};
 }
 function locNovaDraft(){
-  var hoje=new Date();
-  return {vehicle_id:"",nome:"",whatsapp:"",cpf:"",periodo:"mes",
-    valor:"",dia_pagamento:hoje.getDate(),inicio:locHojeISO(),
+  return {vehicle_id:"",nome:"",whatsapp:"",cpf:"",periodo:"",
+    valor:"",dia_pagamento:null,inicio:locHojeISO(),
     fim_previsto:"",observacoes:""};
 }
 var locState={blocked:false,local:false,view:"inicio",carregando:false,
@@ -14162,7 +14164,9 @@ function locNovaHTML(){
     html+='<div class="cp-error" role="alert">'+esc(locState.novaError)+'</div>';
   html+='<form id="loc-nova-form" novalidate>'+
     '<h2 class="loc-form-sec">🚗 Qual carro foi alugado?</h2>'+
-    '<p class="loc-form-sub">Só aparecem os carros da sua carteira que estão livres.</p>';
+    '<p class="loc-form-sub">'+(d.vehicle_id
+      ?"Carro escolhido ✅ Toque nele de novo para ver os outros carros."
+      :"Só aparecem os carros da sua carteira que estão livres.")+'</p>';
   if(!disponiveis.length){
     if(!(locState.veiculosCarteira||[]).length){
       html+='<div class="cp-empty"><h2>🚗 Você ainda não tem carro na carteira</h2>'+
@@ -14174,7 +14178,13 @@ function locNovaHTML(){
         '<button class="btn btn-accent btn-block" data-tab="garagem" type="button">Ir para a Carteira</button></div>';
     }
   }else{
-    html+='<div class="loc-veiculos">'+disponiveis.map(function(v){
+    /* carro escolhido: os outros somem; tocar de novo desmarca
+       e todos voltam (Andrew, 2026-12-23) */
+    var visiveis=d.vehicle_id
+      ?disponiveis.filter(function(v){return v.vehicle_id===d.vehicle_id})
+      :disponiveis;
+    if(!visiveis.length)visiveis=disponiveis;
+    html+='<div class="loc-veiculos">'+visiveis.map(function(v){
       var on=d.vehicle_id===v.vehicle_id;
       var sub=[v.placa,v.cor,v.ano_modelo].filter(Boolean).join(" · ");
       return '<button class="loc-veiculo'+(on?" on":"")+'" data-loc-veiculo="'+
@@ -14185,7 +14195,7 @@ function locNovaHTML(){
         '<span class="loc-veiculo-check" aria-hidden="true">'+(on?"✅":"")+'</span></button>';
     }).join("")+'</div>';
   }
-  if(ocupados.length){
+  if(ocupados.length&&!d.vehicle_id){
     html+='<div class="loc-veiculos">'+ocupados.map(function(v){
       return '<button class="loc-veiculo" type="button" disabled>'+
         '<span class="loc-veiculo-ic" aria-hidden="true">🔑</span>'+
@@ -14206,41 +14216,57 @@ function locNovaHTML(){
     '<input id="loc-n-cpf" data-loc-nova="cpf" type="text" inputmode="numeric" '+
     'autocomplete="off" placeholder="000.000.000-00" value="'+esc(d.cpf)+'"></div>'+
     '<h2 class="loc-form-sec">💰 Quanto você cobrou?</h2>'+
-    '<p class="loc-form-sub">Escolha como combinou: por dia, por semana ou por mês.</p>'+
-    '<div class="loc-periodos" role="group" aria-label="Período da locação">'+
+    '<p class="loc-form-sub">'+(d.periodo
+      ?"Escolhido ✅ Toque de novo para ver as outras opções."
+      :"Escolha como combinou: por dia, por semana ou por mês.")+'</p>'+
+    '<div class="loc-periodos'+(d.periodo?" uma":"")+'" role="group" aria-label="Período da locação">'+
     [{id:"dia",icone:"📅",label:"Por dia",sub:"cobra todo dia"},
      {id:"semana",icone:"🗓️",label:"Por semana",sub:"cobra toda semana"},
-     {id:"mes",icone:"📆",label:"Por mês",sub:"cobra todo mês"}].map(function(p){
+     {id:"mes",icone:"📆",label:"Por mês",sub:"cobra todo mês"}]
+     .filter(function(p){return !d.periodo||p.id===d.periodo})
+     .map(function(p){
       var on=d.periodo===p.id;
       return '<button class="loc-periodo'+(on?" on":"")+'" data-loc-periodo="'+p.id+
         '" type="button" aria-pressed="'+on+'"><span aria-hidden="true">'+p.icone+
         '</span>'+p.label+'<small>'+p.sub+'</small></button>';
     }).join("")+'</div>'+
-    '<div class="field"><label class="f" for="loc-n-valor">Valor cobrado '+
-    (d.periodo==="dia"?"por dia":d.periodo==="semana"?"por semana":"por mês")+'</label>'+
+    '<div class="field"><label class="f" for="loc-n-valor">Valor cobrado'+
+    (d.periodo==="dia"?" por dia":d.periodo==="semana"?" por semana":
+     d.periodo==="mes"?" por mês":"")+'</label>'+
     '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
     '<input id="loc-n-valor" data-loc-nova="valor" type="text" inputmode="decimal" '+
     'autocomplete="off" placeholder="Ex.: 1.500,00" value="'+esc(d.valor)+'"></div></div>';
   if(d.periodo==="mes"){
     html+='<h2 class="loc-form-sec">📆 Qual dia do mês ele paga?</h2>'+
-      '<p class="loc-form-sub">Toque no dia do pagamento. Em mês curto, o vencimento cai no último dia do mês.</p>'+
-      '<div class="loc-dias" role="group" aria-label="Dia do pagamento">'+
-      Array.from({length:31},function(_,i){return i+1}).map(function(dia){
+      '<p class="loc-form-sub">'+(d.dia_pagamento!==null&&d.dia_pagamento!==undefined
+        ?"Dia escolhido ✅ Toque nele de novo para ver os outros dias."
+        :"Toque no dia do pagamento. Em mês curto, o vencimento cai no último dia do mês.")+'</p>'+
+      '<div class="loc-dias'+(d.dia_pagamento!==null&&d.dia_pagamento!==undefined?" uma":"")+'" role="group" aria-label="Dia do pagamento">'+
+      Array.from({length:31},function(_,i){return i+1})
+      .filter(function(dia){return d.dia_pagamento===null||
+        d.dia_pagamento===undefined||dia===d.dia_pagamento})
+      .map(function(dia){
         var on=d.dia_pagamento===dia;
         return '<button class="loc-dia'+(on?" on":"")+'" data-loc-dia="'+dia+
           '" type="button" aria-pressed="'+on+'">'+dia+'</button>';
       }).join("")+'</div>';
   }else if(d.periodo==="semana"){
     html+='<h2 class="loc-form-sec">🗓️ Qual dia da semana ele paga?</h2>'+
-      '<p class="loc-form-sub">Toque no dia do pagamento de toda semana.</p>'+
-      '<div class="loc-semana" role="group" aria-label="Dia da semana do pagamento">'+
-      LOC_SEMANA.map(function(nome,i){
+      '<p class="loc-form-sub">'+(d.dia_pagamento!==null&&d.dia_pagamento!==undefined
+        ?"Dia escolhido ✅ Toque nele de novo para ver os outros dias."
+        :"Toque no dia do pagamento de toda semana.")+'</p>'+
+      '<div class="loc-semana'+(d.dia_pagamento!==null&&d.dia_pagamento!==undefined?" uma":"")+'" role="group" aria-label="Dia da semana do pagamento">'+
+      LOC_SEMANA.filter(function(_,i){return d.dia_pagamento===null||
+        d.dia_pagamento===undefined||i===d.dia_pagamento})
+      .map(function(nome){var i=LOC_SEMANA.indexOf(nome);
         var on=d.dia_pagamento===i;
         return '<button class="loc-dia'+(on?" on":"")+'" data-loc-dia="'+i+
           '" type="button" aria-pressed="'+on+'">'+nome+'</button>';
       }).join("")+'</div>';
-  }else{
+  }else if(d.periodo==="dia"){
     html+='<div class="vt-aviso">📅 Por dia não tem dia fixo: cada dia de locação é um vencimento, começando no dia do início.</div>';
+  }else{
+    html+='<div class="vt-aviso">👆 Escolha por dia, por semana ou por mês aqui em cima para continuar.</div>';
   }
   html+='<h2 class="loc-form-sec">🗓️ Quando começa e quando termina?</h2>'+
     '<div class="loc-datas">'+
@@ -14602,9 +14628,14 @@ function locChecklistEstadoHTML(){
   var html='<h1 class="vt-foto-titulo">Como está o carro '+
     (tipo==="entrega"?"na entrega?":"na devolução?")+'</h1>'+
     '<p class="vt-sec-sub">Responda rapidinho. Isso fica guardado junto com as fotos.</p>'+
-    '<div class="vt-item"><h3>⛽ Combustível</h3><p>Quanto tem no tanque agora?</p>'+
-    '<div class="loc-comb" role="group" aria-label="Combustível">'+
-    LOC_COMBUSTIVEL.map(function(c){
+    '<div class="vt-item"><h3>⛽ Combustível</h3><p>'+
+    (estado.combustivel
+      ?"Escolhido ✅ Toque de novo para ver as outras opções."
+      :"Quanto tem no tanque agora?")+'</p>'+
+    '<div class="loc-comb'+(estado.combustivel?" uma":"")+'" role="group" aria-label="Combustível">'+
+    LOC_COMBUSTIVEL.filter(function(c){
+      return !estado.combustivel||c.id===estado.combustivel})
+    .map(function(c){
       var on=estado.combustivel===c.id;
       return '<button type="button" data-loc-comb="'+c.id+'" class="'+
         (on?"on":"")+'" aria-pressed="'+on+'">'+c.label+'</button>';
@@ -14620,11 +14651,14 @@ function locChecklistEstadoHTML(){
     LOC_ITENS.map(function(item){
       var r=estado.itens[item.id]||{resposta:null,obs:""};
       return '<div class="vt-item"><h3>'+item.icone+' '+esc(item.titulo)+'</h3>'+
-        '<p>'+esc(item.sub)+'</p><div class="vt-yn">'+
-        '<button type="button" data-loc-item="'+item.id+'" data-loc-resp="sim" class="'+
-        (r.resposta==="sim"?"on-sim":"")+'">Sim</button>'+
-        '<button type="button" data-loc-item="'+item.id+'" data-loc-resp="nao" class="'+
-        (r.resposta==="nao"?"on-nao":"")+'">Não</button></div>'+
+        '<p>'+esc(item.sub)+(r.resposta?" Toque de novo para mudar.":"")+
+        '</p><div class="vt-yn">'+
+        (r.resposta!=="nao"
+          ?'<button type="button" data-loc-item="'+item.id+'" data-loc-resp="sim" class="'+
+           (r.resposta==="sim"?"on-sim":"")+'">Sim</button>':"")+
+        (r.resposta!=="sim"
+          ?'<button type="button" data-loc-item="'+item.id+'" data-loc-resp="nao" class="'+
+           (r.resposta==="nao"?"on-nao":"")+'">Não</button>':"")+'</div>'+
         (r.resposta==="nao"
           ?'<input class="vt-obs" data-loc-item-obs="'+item.id+'" type="text" maxlength="200" '+
            'placeholder="O que você viu? (opcional)" value="'+esc(r.obs||"")+'">'
@@ -14762,6 +14796,8 @@ function locCriar(){
   var cpf=String(d.cpf||"").replace(/\D/g,"");
   if(cpf&&cpf.length!==11)
     return erro("Confira o CPF do locatário: são 11 números. Se não tiver, deixe em branco.","loc-n-cpf");
+  if(!d.periodo)
+    return erro("Escolha como combinou: por dia, por semana ou por mês.");
   var valor=calcParseValor(d.valor);
   if(isNaN(valor)||valor<=0)
     return erro("Escreva o valor cobrado. Ex.: 1.500,00","loc-n-valor");
@@ -15134,20 +15170,22 @@ document.addEventListener("click",function(e){
   if(abrir){locAbrirDetalhe(abrir.getAttribute("data-loc-abrir"));return}
   var veiculo=e.target.closest("[data-loc-veiculo]");
   if(veiculo){
-    locState.nova.vehicle_id=veiculo.getAttribute("data-loc-veiculo");
+    var vid=veiculo.getAttribute("data-loc-veiculo");
+    locState.nova.vehicle_id=locState.nova.vehicle_id===vid?"":vid;
     locRender();return;
   }
   var periodo=e.target.closest("[data-loc-periodo]");
   if(periodo){
-    locState.nova.periodo=periodo.getAttribute("data-loc-periodo");
-    var hoje=new Date();
-    locState.nova.dia_pagamento=locState.nova.periodo==="mes"
-      ?hoje.getDate():locState.nova.periodo==="semana"?hoje.getDay():null;
+    var pid=periodo.getAttribute("data-loc-periodo");
+    locState.nova.periodo=locState.nova.periodo===pid?"":pid;
+    locState.nova.dia_pagamento=null;
     locRender();return;
   }
   var dia=e.target.closest("[data-loc-dia]");
   if(dia){
-    locState.nova.dia_pagamento=Number(dia.getAttribute("data-loc-dia"));
+    var diaNum=Number(dia.getAttribute("data-loc-dia"));
+    locState.nova.dia_pagamento=
+      locState.nova.dia_pagamento===diaNum?null:diaNum;
     locRender();return;
   }
   var checklist=e.target.closest("[data-loc-checklist]");
@@ -15162,14 +15200,18 @@ document.addEventListener("click",function(e){
   if(reenviar){locEnviarFoto(reenviar.getAttribute("data-loc-reenviar"));return}
   var comb=e.target.closest("[data-loc-comb]");
   if(comb&&locState.check){
-    locState.check.estado.combustivel=comb.getAttribute("data-loc-comb");
+    var combId=comb.getAttribute("data-loc-comb");
+    locState.check.estado.combustivel=
+      locState.check.estado.combustivel===combId?null:combId;
     locRender();return;
   }
   var item=e.target.closest("[data-loc-item]");
   if(item&&locState.check){
     var itemId=item.getAttribute("data-loc-item");
+    var resp=item.getAttribute("data-loc-resp");
     if(locState.check.estado.itens[itemId])
-      locState.check.estado.itens[itemId].resposta=item.getAttribute("data-loc-resp");
+      locState.check.estado.itens[itemId].resposta=
+        locState.check.estado.itens[itemId].resposta===resp?null:resp;
     locRender();return;
   }
   var pagExcluir=e.target.closest("[data-loc-pag-excluir]");
