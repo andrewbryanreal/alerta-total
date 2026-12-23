@@ -7154,7 +7154,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-1655";
+const APP_VERSION = "2026-12-23-1705";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14113,7 +14113,7 @@ function locRecCardHTML(d){
     'aria-label="Ligar o Recebimento Automático" data-loc-rec-toggle type="button"></button></div>'+
     '<p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só.</p>'+
     '<p><b>Nossa taxa: R$ 20 por pagamento recebido.</b> Se o locatário não pagar, você não paga nada.</p>'+
-    '<p>📲 A gente avisa seu locatário no WhatsApp e no e-mail antes de vencer — já incluído.</p>'+
+    '<p>📲 A gente avisa seu locatário no WhatsApp e no e-mail antes de vencer e também cobramos o pagamento dele — já incluído.</p>'+
     '<p class="loc-rec-exemplo" id="loc-rec-exemplo">'+esc(locRecExemploTexto(d.valor))+'</p>'+
     '<p class="loc-rec-estado">'+(on
       ?"✅ <b>Ligado.</b> O WhatsApp e o e-mail do locatário viram obrigatórios aqui em cima. Depois de criar, você envia o link de autorização pra ele."
