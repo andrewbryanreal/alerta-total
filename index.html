@@ -8,8 +8,10 @@
 <!-- Auditoria 2026-12-24 (3ª análise): CSP como rede de contenção — script só
      daqui e dos CDNs nomeados, sem object/embed, sem base sequestrada e sem
      formulário postando para fora. Inline continua liberado porque a página
-     inteira é um arquivo só; quem barra XSS é o esc()/safeUrl() no código. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+     inteira é um arquivo só; quem barra XSS é o esc()/safeUrl() no código.
+     5ª análise: script/worker só nos caminhos exatos das bibliotecas usadas
+     (nada de qualquer pacote hospedado nesses CDNs). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/ https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/ https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob: https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; frame-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0a1f44">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -5568,8 +5570,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <div class="card help-contact">
             <h2>Não achou sua dúvida?</h2>
             <p class="hc-sub">Fale com a gente no <b>mesmo número que envia seus alertas</b>. A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar.</p>
-            <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511928000644?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
-            <p class="help-wa-preview"><span class="lbl">A mensagem vai assim</span><span id="help-wa-preview">“Olá! Sou Andrew, do plano Plus. Preciso de ajuda com meu carro de placa final 1D23.”</span></p>
+            <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511928000644?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20minha%20conta." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
+            <p class="help-wa-preview"><span class="lbl">A mensagem vai assim</span><span id="help-wa-preview">“Olá! Preciso de ajuda com minha conta.”</span></p>
             <p class="help-hours"><b>Atendimento de segunda a sábado, das 8h às 20h.</b><br>Fora desse horário, deixe sua mensagem que respondemos no próximo dia útil.</p>
           </div>
         </div>
@@ -7259,7 +7261,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-24-1456";
+const APP_VERSION = "2026-12-24-1519";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7355,18 +7357,29 @@ function invokeFn(name,body){
     return Promise.resolve(backendError(err)).then(function(m){throw new Error(m)});
   });
 }
+/* Auditoria 2026-12-24 (5ª análise): formatador nunca devolve o texto
+   cru que veio do servidor. Antes, fmtMoney devolvia qualquer string
+   com "R$" do jeito que veio e fmtDateBR/fmtNum devolviam o valor sem
+   escapar quando não era data/número — e vários lugares inserem o
+   resultado direto no HTML. Valor fora do formato vira "—". */
 function fmtMoney(v){
   if(v===null||v===undefined||v==="")return "—";
-  if(typeof v==="string"&&/R\$/.test(v))return v;
+  if(typeof v==="string"){
+    var t=v.trim();
+    if(/^R\$\s?-?[\d.]+(,\d{2})?$/.test(t))return t;
+    if(/^-?[\d.]+,\d{1,2}$/.test(t))v=t.replace(/\./g,"").replace(",",".");
+    else if(!/^-?\d+(\.\d+)?$/.test(t))return "—";
+    else v=t;
+  }
   var n=Number(v);
-  if(isNaN(n))return String(v);
+  if(!isFinite(n))return "—";
   return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 function fmtDateBR(v){
   if(!v)return "—";
   if(/^\d{2}\/\d{2}\/\d{4}$/.test(v))return v;
   var d=new Date(v);
-  if(isNaN(d.getTime()))return String(v);
+  if(isNaN(d.getTime()))return "—";
   return d.toLocaleDateString("pt-BR");
 }
 function fmtPixCountdown(leftSeconds){
@@ -7429,6 +7442,11 @@ var state={
    do prazo reaproveita sem nova chamada; ação que muda dados força busca
    nova; sair da conta limpa tudo. */
 var CACHE_TTL_MS=20000;
+/* Auditoria 2026-12-24 (5ª análise): época da sessão. Sair da conta
+   incrementa; resposta que estava a caminho (dashboard, ADM,
+   Estrutura) e chega depois — inclusive já com outra conta dentro —
+   é descartada em vez de repovoar a tela com dado de quem saiu. */
+var sessionEpoch=0;
 var dashCache={data:null,at:0,inflight:null,skeleton:false,failed:false};
 var adminCache={data:null,at:0,inflight:null,skeleton:false,prefetchTimer:null};
 /* Administrador: aceita is_admin (back) e, defensivamente, isAdmin.
@@ -7499,6 +7517,16 @@ function safeUrl(u){
   if(/^blob:[^\s"'<>]+$/i.test(v))return v;
   if(/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(v))return v;
   return "";
+}
+/* Auditoria 2026-12-24 (5ª análise): PDF que a página baixa e entrega
+   ao pdf.js (contrato, CNH) só vem de https, blob local ou data: PDF
+   embutido. Antes o fetch ia para a URL crua que o servidor mandou —
+   endereço relativo da própria origem ou de terceiro qualquer. */
+function safePdfUrl(u){
+  var v=String(u==null?"":u).trim();
+  if(/^data:application\/pdf;base64,[A-Za-z0-9+/=\s]+$/i.test(v))return v;
+  var s=safeUrl(v);
+  return /^(https:|blob:)/i.test(s)?s:"";
 }
 /* Código gerado na tela (senha da demonstração, cupom, sessão do quiz):
    aleatoriedade do navegador, nunca Math.random (previsível). */
@@ -9098,6 +9126,11 @@ function openModal(html){
 function closeModal(force){
   if(modalLocked&&force!==true)return;
   modalBack.classList.remove("open");
+  /* Auditoria 2026-12-24 (5ª análise): fechar apaga o conteúdo —
+     código de WhatsApp, CPF da negociação, senha gerada no ADM e
+     chave Pix de afiliado não ficam escondidos na página */
+  var mc=document.getElementById("modal-content");
+  if(mc)mc.innerHTML="";
   if(force!==true){
     waGateOpen=false;
     clearInterval(waResendTimer);waResendTimer=null;
@@ -10087,7 +10120,7 @@ function openInvoices(){
 function openCancel(){
   if(!state.plan){toast("Você ainda não tem um plano ativo para cancelar.");return}
   var until=state.subscription&&state.subscription.current_period_end;
-  openModal('<h2 id="modal-title">Cancelar o plano '+state.plan.name+'?</h2>'+
+  openModal('<h2 id="modal-title">Cancelar o plano '+esc(state.plan.name)+'?</h2>'+
     '<p class="sub">Sem multa e sem fidelidade. O monitoramento dos carros da sua carteira continua até <b>'+esc(fmtDateBR(until))+'</b>, fim do período já pago — depois disso, os alertas param e a tag de cor deixa de atualizar. O ideal é manter a vigilância até a quitação e a transferência saírem.</p>'+
     '<div style="display:grid;gap:11px"><button class="btn btn-brand btn-block" id="modal-keep" type="button" style="padding:15px">Manter meu plano</button>'+
     '<button class="btn btn-ghost btn-block" id="modal-cancel-confirm" type="button" style="padding:15px;color:var(--bad)">Confirmar cancelamento</button></div>');
@@ -14125,13 +14158,15 @@ function locCnhPdfPreviaHTML(destino,titulo,sub,nome){
     '</div>';
 }
 function locCnhPdfBytes(origem){
-  if(origem.indexOf("data:")===0){
-    var bin=atob(origem.slice(origem.indexOf(",")+1));
+  var url=safePdfUrl(origem);
+  if(!url)return Promise.reject(new Error("pdf"));
+  if(url.indexOf("data:")===0){
+    var bin=atob(url.slice(url.indexOf(",")+1));
     var bytes=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
     return Promise.resolve(bytes);
   }
-  return fetch(origem).then(function(res){
+  return fetch(url).then(function(res){
     if(!res.ok)throw new Error("HTTP "+res.status);
     return res.arrayBuffer();
   }).then(function(buf){return new Uint8Array(buf)});
@@ -22498,13 +22533,14 @@ function loadDashboard(opts){
   }
   dashCache.failed=false;
   if(BACKEND_READY&&!profileLoaded)showDashboardSkeleton();
+  var epoch=sessionEpoch;
   var p=invokeFn("dashboard",{}).then(function(data){
-    dashCache.inflight=null;
-    if(state.logged)applyDashboard(data);
-    else{dashCache.data=null;dashCache.at=0;endDashboardSkeleton()}
+    if(dashCache.inflight===p)dashCache.inflight=null;
+    if(state.logged&&epoch===sessionEpoch)applyDashboard(data);
+    else if(epoch===sessionEpoch){dashCache.data=null;dashCache.at=0;endDashboardSkeleton()}
     return data;
   },function(err){
-    dashCache.inflight=null;
+    if(dashCache.inflight===p)dashCache.inflight=null;
     if(!profileLoaded)dashCache.failed=true;
     throw err;
   });
@@ -22581,6 +22617,7 @@ function enterApp(user){
   return enteringApp;
 }
 function clearSessionUI(){
+  sessionEpoch++;
   waGateDismissed=false;waAutoSendNext=false;
   resetDeleteFlow();
   if(modalLocked){modalLocked=false;waGateOpen=false;closeModal(true)}
@@ -22634,13 +22671,83 @@ function clearSessionUI(){
    "painel-transfers","painel-manutencoes","vehicle-detail","loc-root",
    "fin-root","vt-root","cp-root","cpr-root","pp-root","aff-root",
    "calc-result","result-found","result-multi","result-partial",
-   "consult-vehicle-details"].forEach(function(id){
+   "consult-vehicle-details",
+   /* 5ª análise: o que sobrava escondido — Estrutura (custos/margem),
+      saldos/fila/pagamentos do ADM, cupons, saques de afiliado e as
+      páginas já renderizadas do PDF de contrato (dono e público) */
+   "adm-estrutura-body","adm-balances","adm-totals","adm-queue",
+   "adm-queue-chips","adm-payments","adm-sweeps","adm-coupons",
+   "adm-coupon-uses","adm-aff-payouts","rec-root",
+   "ct-pdf-pages","ps-pdf-pages"].forEach(function(id){
     var el=document.getElementById(id);if(el)el.innerHTML="";
   });
   document.querySelectorAll(
-    'input[type="password"],input[id*="cpf" i],input[id*="otp" i],'+
-    'input[id*="pix-code" i],#support-input,#login-pass,#cad-pass'
+    'input[type="password"],input[type="email"],input[type="tel"],'+
+    'input[id*="cpf" i],input[id*="otp" i],input[id*="whats" i],'+
+    'input[id*="nome" i],input[id*="name" i],input[id*="plate" i],'+
+    'input[id*="placa" i],input[id*="pix-code" i],'+
+    '#support-input,#login-pass,#cad-pass,#ticket-desc'
   ).forEach(function(el){el.value=""});
+  /* Auditoria 2026-12-24 (4ª rodada, frente C): limpar a tela não
+     basta — os estados dos módulos guardavam na memória da aba a
+     locação aberta (locatário, CNH), contratos, consultas, financeiro
+     e afiliação de quem saiu; outra conta entrando na mesma aba via
+     esse conteúdo no primeiro desenho, antes da busca nova voltar.
+     Zera tudo aqui, junto do cache da CNH e do print do chamado. */
+  state.adminLeads=null;state.demoLeads=null;
+  capivara.vehicle=null;capivara.searchedPlate="";capivara.reportId=null;
+  capivara.paymentId=null;capivara.qrCode="";capivara.qrBase64="";
+  capivara.amount=null;capivara.expiresAt=null;capivara.approved=false;
+  capivara.loading=false;extraCars.paymentId=null;
+  if(typeof supportStarted!=="undefined"){supportStarted=false;supportBusy=false;supUnknownStreak=0;supLastTypedQuestion=""}
+  if(typeof cpState!=="undefined"){cpState.result=null;cpState.plate="";cpState.notFoundPlate="";cpState.error=""}
+  if(typeof cprState!=="undefined"){cprState.result=null;cprState.cpf="";cprState.error=""}
+  if(typeof ppState!=="undefined"){ppState.view="inicio";ppState.plate="";ppState.veiculo=null;ppState.categorias=[];ppState.categoria=null;ppState.pecas=[];ppState.cache={};ppState.error=""}
+  if(typeof vtState!=="undefined"){vtState.view="inicio";vtState.plate="";vtState.veiculo=null;vtState.id=null;vtState.step=0;vtState.fotos={};vtState.checklist=vtChecklistVazio();vtState.historico=[];vtState.histCarregado=false;vtState.error=""}
+  if(typeof locState!=="undefined"){locState.view="inicio";locState.carregado=false;locState.locacoes=[];locState.veiculosCarteira=[];locState.veiculosDisponiveis=[];locState.resumo=null;locState.atual=null;locState.dashboard=null;locState.nova=locNovaDraft();locState.recToken=null;locState.recTokenLocId=null;locState.error=""}
+  if(typeof locCnhPdfCache!=="undefined"){locCnhPdfCache.nova=null;locCnhPdfCache.detalhe=null}
+  if(typeof mntState!=="undefined"){mntState.carro=null;mntState.painel={loading:false,loaded:false,error:false,errorAt:0,resumo:null}}
+  if(typeof finState!=="undefined"){finState.loaded=false;finState.vehicles=[];finState.totals=null;finState.custosResumo=null;finState.view="home";finState.vehicleId=null;finState.draft={};finState.calcResult=null;finState.ajustes=null;finState.error=""}
+  if(typeof finLocalStore!=="undefined")finLocalStore={};
+  if(typeof finLocalCosts!=="undefined")finLocalCosts={};
+  if(typeof affState!=="undefined"){affState.loaded=false;affState.data=null}
+  if(typeof admAffState!=="undefined"){admAffState.data=null;admAffState.q=""}
+  if(typeof ctState!=="undefined"){ctState.contracts=[];ctState.admContracts=[];ctState.signId=null;ctState.file=null;ctState.createdSendId=null;ctState.demoContracts=null;ctState.demoFileUrl=null}
+  if(typeof estruturaState!=="undefined")estruturaState.loaded=false;
+  if(typeof plateFilter!=="undefined"){plateFilter.painel="all";plateFilter.history="all"}
+  if(typeof clearTicketImage==="function")clearTicketImage();
+  try{clearPendingOtp()}catch(e){}
+  /* 5ª análise: invalida buscas a caminho e apaga o resto visível —
+     QR de Pix, selfie, tokens públicos, buscas do ADM e o nome/e-mail
+     no topo e na saudação */
+  if(typeof admUsersSeq==="number")admUsersSeq++;
+  if(typeof admCounts!=="undefined"){admCounts.ticketsNew=null;admCounts.leadsNew=null;admCounts.couponsActive=null}
+  if(typeof cprState!=="undefined"){cprState.jobSeq++;cprState.loading=false}
+  if(typeof ppState!=="undefined")ppState.seq=(ppState.seq||0)+1;
+  if(typeof locCnhPdfSeq!=="undefined"){locCnhPdfSeq.nova++;locCnhPdfSeq.detalhe++}
+  if(typeof estruturaState!=="undefined")estruturaState.loading=false;
+  if(typeof ctPdfDestroy==="function"){try{ctPdfDestroy()}catch(e){}}
+  if(typeof stopPsCamera==="function"){try{stopPsCamera()}catch(e){}}
+  if(typeof psState!=="undefined"){psState.token=null;psState.selfieB64=null;psState.seq++}
+  if(typeof publicSignToken!=="undefined")publicSignToken="";
+  if(typeof publicRecToken!=="undefined")publicRecToken="";
+  if(typeof recPubState!=="undefined"){recPubState.token="";recPubState.info=null;recPubState.seq++}
+  ["qr-img-plan","qr-img-extra","cap-qr-img","qr-img","ps-selfie-img"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.hidden=true;el.removeAttribute("src")}
+  });
+  ["adm-users-q","adm-aff-q","adm-ct-filter-q","adm-coupon-code","adm-coupon-note"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.value="";
+  });
+  ["adm-ov-users-num","adm-ov-tickets-num","adm-ov-leads-num","adm-ov-coupons-num",
+   "adm-ov-a-saldo","adm-ov-b-saldo"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.textContent="—";
+  });
+  var un=document.getElementById("user-name");if(un)un.textContent="Cliente";
+  var ue=document.getElementById("user-email");if(ue)ue.textContent="";
+  var gr=document.getElementById("greeting");if(gr)gr.textContent="Olá, Cliente";
+  if(typeof renderUserAvatar==="function"){try{renderUserAvatar()}catch(e){}}
+  try{renderHelp()}catch(e){}
   renderPlans();renderVehicles();updateAdminVisibility();
 }
 function pageUrl(){return "https://alertatotal.app/"}
@@ -22710,7 +22817,8 @@ function savePendingOtp(email){
   try{
     localStorage.setItem(OTP_PENDING_KEY,JSON.stringify({
       email:email,
-      plan:(state.pendingPlan&&state.pendingPlan.id)||null
+      plan:(state.pendingPlan&&state.pendingPlan.id)||null,
+      ts:Date.now()
     }));
   }catch(e){}
 }
@@ -22720,7 +22828,11 @@ function clearPendingOtp(){
 function readPendingOtp(){
   try{
     var data=JSON.parse(localStorage.getItem(OTP_PENDING_KEY)||"null");
-    if(data&&typeof data.email==="string"&&data.email.indexOf("@")>0)return data;
+    /* prazo de 1 hora: cadastro abandonado não deixa o e-mail
+       guardado no aparelho para sempre (aparelho compartilhado) */
+    if(data&&typeof data.email==="string"&&data.email.indexOf("@")>0&&
+       typeof data.ts==="number"&&Date.now()-data.ts<60*60*1000)return data;
+    if(data)clearPendingOtp();
   }catch(e){}
   return null;
 }
@@ -22824,6 +22936,7 @@ document.getElementById("form-login").addEventListener("submit",function(e){
       return Promise.resolve(backendError(res.error)).then(fail);
     }
     hint.textContent="";
+    document.getElementById("login-pass").value="";
     return enterApp(res.data.user).then(function(){
       toast("Bem-vindo de volta! Sua carteira está sob vigilância.");
     });
@@ -22898,6 +23011,7 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
   sb.auth.signUp({email:email,password:pass,options:{data:{full_name:name,whatsapp:whats,ref_code:refCode||undefined}}}).then(function(res){
     btn.disabled=false;
     if(res.error)return Promise.resolve(backendError(res.error)).then(fail);
+    document.getElementById("cad-pass").value="";
       if(res.data&&res.data.session){
       hint.textContent="Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.";
       waAutoSendNext=true;
@@ -22969,6 +23083,7 @@ document.getElementById("btn-otp-verify").addEventListener("click",function(){
   }
   sb.auth.verifyOtp({email:pendingOtpEmail,token:token,type:"signup"}).then(function(res){
     if(res.error)return otpFail(res.error);
+    document.getElementById("cad-otp").value="";
     btn.disabled=false;btn.textContent="Confirmar código";
     hideOtpBlock();
     waAutoSendNext=true;
@@ -23437,18 +23552,25 @@ function saveAvatarChoice(value,msg){
     toast("Não conseguimos salvar sua foto agora. Tenta de novo em instantes.");
   });
 }
+/* Auditoria 2026-12-24 (4ª rodada, frente C): a foto mora num bucket
+   público em caminho previsível (uid/avatar.jpg). Trocar para desenho
+   ou iniciais sem apagar o arquivo deixava a foto acessível para
+   qualquer um com o endereço, mesmo depois de a pessoa "tirar" a
+   foto da conta. Apaga sempre (arquivo que não existe não dá erro). */
+function removeAvatarFiles(){
+  if(!BACKEND_READY||!sb||!state.user)return;
+  var paths=["png","jpg","jpeg","webp"].map(function(ext){return state.user.id+"/avatar."+ext});
+  try{sb.storage.from("avatares").remove(paths).catch(function(){})}catch(e){}
+}
 document.getElementById("avatar-grid").addEventListener("click",function(e){
   var b=e.target.closest("[data-avatar-preset]");
   if(!b)return;
   saveAvatarChoice("preset:"+b.dataset.avatarPreset,"Desenho escolhido! É ele que aparece na bolinha do topo.");
+  removeAvatarFiles();
 });
 document.getElementById("btn-avatar-initials").addEventListener("click",function(){
-  var hadPhoto=avatarChoice()&&avatarChoice().indexOf("preset:")!==0;
   saveAvatarChoice(null,"Pronto: agora aparecem as suas iniciais.");
-  if(hadPhoto&&BACKEND_READY&&sb&&state.user){
-    var paths=["png","jpg","jpeg","webp"].map(function(ext){return state.user.id+"/avatar."+ext});
-    try{sb.storage.from("avatares").remove(paths).catch(function(){})}catch(e){}
-  }
+  removeAvatarFiles();
 });
 document.getElementById("btn-avatar-upload").addEventListener("click",function(){
   document.getElementById("avatar-file").click();
@@ -24702,9 +24824,8 @@ function capSealChip(seal,sealText){
 }
 function capFipeText(v){
   if(v===null||v===undefined||v==="")return "";
-  if(typeof v==="string"&&/R\$/.test(v))return v;
-  var n=Number(v);
-  return isNaN(n)?String(v):fmtMoney(n);
+  var m=fmtMoney(v);
+  return m==="—"?"":m;
 }
 function capShow(which){
   document.getElementById("cap-form-view").hidden=which!=="form";
@@ -25681,6 +25802,7 @@ function downloadPrintDocFallback(title,filename,bodyHTML){
    também sem navegar nem abrir aba. */
 function downloadUrlAsFile(url,filename,btn){
   url=safeUrl(url);
+  if(!/^(https:|blob:)/i.test(url))url="";
   if(!url){toast("O PDF ainda não está pronto. Tente de novo em instantes.");return Promise.resolve()}
   if(btn&&btn.dataset&&btn.dataset.pdfBusy)return Promise.resolve();
   var label=btn?btn.textContent:"";
@@ -26092,10 +26214,12 @@ function applyAdmRoleTabs(){
     setAdmTab(isModeratorUser()?"usuarios":"geral");
   /* saiu do supremo (troca de conta/sessão): apaga o conteúdo já
      carregado da Estrutura da tela e da memória */
-  if(!isSuperAdminUser()&&estruturaState.loaded){
+  /* 5ª análise: sem depender da flag loaded — ao sair da conta ela já
+     tinha sido zerada antes daqui e o conteúdo ficava na página */
+  if(!isSuperAdminUser()){
     estruturaState.loaded=false;
     var eb=document.getElementById("adm-estrutura-body");
-    if(eb)eb.innerHTML="";
+    if(eb&&eb.innerHTML)eb.innerHTML="";
   }
 }
 /* ---------- Estrutura (só usuário supremo) ----------
@@ -26577,8 +26701,10 @@ function loadEstrutura(force){
   }
   estruturaState.loading=true;
   body.innerHTML='<div class="card"><p class="adm-empty">Carregando a estrutura…</p></div>';
+  var epoch=sessionEpoch;
   invokeFn("admin-estrutura",{}).then(function(data){
     estruturaState.loading=false;
+    if(epoch!==sessionEpoch||!isSuperAdminUser()){body.innerHTML="";return}
     var est=data&&data.ok!==false?data.estrutura:null;
     var html=est?renderEstrutura(est):"";
     if(!html){
@@ -26590,6 +26716,7 @@ function loadEstrutura(force){
     bindEstMenus(body);
   }).catch(function(err){
     estruturaState.loading=false;
+    if(epoch!==sessionEpoch)return;
     if(err&&err.status===401){
       showError("Sua sessão expirou ou você ainda não entrou. Entre de novo para ver a Estrutura.",false);
     }else if(err&&err.status===403){
@@ -26662,12 +26789,12 @@ if(admFlagSwitch)admFlagSwitch.addEventListener("click",function(){
 function fmtNum(v){
   if(v===null||v===undefined||v==="")return "—";
   var n=Number(v);
-  return isNaN(n)?String(v):n.toLocaleString("pt-BR");
+  return isFinite(n)?n.toLocaleString("pt-BR"):"—";
 }
 function fmtDateTimeBR(v){
   if(!v)return "—";
   var d=new Date(v);
-  if(isNaN(d.getTime()))return String(v);
+  if(isNaN(d.getTime()))return "—";
   return d.toLocaleDateString("pt-BR")+" · "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
 }
 function admStatusLabel(st){
@@ -27080,14 +27207,18 @@ function loadAdmin(opts){
   showAdminSkeleton();
   state.adminLoading=true;
   admSetStatus(state.admin?"Carregando saldos e operação…":"","");
+  var epoch=sessionEpoch;
   var p=adminFetch("GET").then(function(data){
-    adminCache.inflight=null;state.adminLoading=false;
-    if(!state.logged)return data;
+    if(adminCache.inflight===p)adminCache.inflight=null;
+    state.adminLoading=false;
+    if(!state.logged||epoch!==sessionEpoch)return data;
     admSetStatus("","");
     renderAdmin(data);
     return data;
   },function(err){
-    adminCache.inflight=null;state.adminLoading=false;
+    if(adminCache.inflight===p)adminCache.inflight=null;
+    state.adminLoading=false;
+    if(epoch!==sessionEpoch)return null;
     var silent=(opts.speculative&&!profileIsAdmin(state.profile))||(opts.prefetch&&currentTab!=="adm");
     if(silent){
       /* especulativa/prefetch que falhou não vira erro na tela:
@@ -28377,6 +28508,8 @@ function shrinkTicketImage(dataUrl){
   return new Promise(function(resolve,reject){
     var img=new Image();
     img.onload=function(){
+      if(!img.width||!img.height||img.width*img.height>60000000){
+        reject(new Error("Essa imagem é grande demais. Envie um print da tela, de até 3 MB."));return}
       var steps=[[1600,.85],[1600,.7],[1200,.7],[1000,.6],[800,.55]];
       var out=dataUrl;
       for(var i=0;i<steps.length;i++){
@@ -28384,7 +28517,9 @@ function shrinkTicketImage(dataUrl){
         var canvas=document.createElement("canvas");
         canvas.width=Math.max(1,Math.round(img.width*scale));
         canvas.height=Math.max(1,Math.round(img.height*scale));
-        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        var ctx=canvas.getContext("2d");
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
         out=canvas.toDataURL("image/jpeg",steps[i][1]);
         if(out.length<=2900000)break;
       }
@@ -28400,7 +28535,9 @@ function prepareTicketImage(file){
   if(file.size>12*1024*1024)
     return Promise.reject(new Error("Essa imagem é grande demais. Envie um print da tela, de até 3 MB."));
   return readTicketFile(file).then(function(dataUrl){
-    if(dataUrl.length<=2900000)return dataUrl;
+    /* Auditoria 2026-12-24 (4ª rodada, frente C): redesenha sempre,
+       mesmo imagem pequena — o arquivo original pode carregar EXIF
+       com GPS de onde a foto foi tirada, e ele sobe para o chamado. */
     return shrinkTicketImage(dataUrl);
   }).then(function(dataUrl){
     if(dataUrl.length>2900000)
@@ -30630,6 +30767,8 @@ function ctPdfStart(url,target,isRead){
   ctPdfDestroy();
   if(target){ctPdf.target=target;ctPdf.isRead=isRead||null}
   var seq=ctPdf.seq;
+  url=safePdfUrl(url);
+  if(!url){ctPdfFail(seq,CT_PDF_ERR);return}
   ctPdf.url=url;ctPdf.failed=false;ctPdf.renderedAll=false;
   ctPdfEl("wrap").scrollTop=0;
   if(!ctPdfReadDone())ctPdfEl("readBtn").disabled=true;
@@ -30785,6 +30924,11 @@ ctEl("ct-code").addEventListener("input",function(){
   ctUpdateSignBtn();
 });
 function ctShowSuccess(contract,downloadUrl){
+  /* assinou: código, CPF e desenho da assinatura saem da tela */
+  ["ct-code","ct-signer-cpf"].forEach(function(id){
+    var el=ctEl(id);if(el)el.value="";
+  });
+  if(typeof ctInitSignCanvas==="function"){try{ctInitSignCanvas()}catch(e){}}
   var code=(contract&&contract.verify_code)||"";
   ctEl("ct-success-code").textContent=code||"—";
   ctWireSignedDownload(ctEl("ct-success-download"),downloadUrl,code);
@@ -30917,6 +31061,7 @@ function psReset(){
   ctEl("ps-sign-error").hidden=true;
   ctEl("ps-selfie-error").hidden=true;
   ctEl("ps-selfie-img").hidden=true;
+  ctEl("ps-selfie-img").removeAttribute("src");
   ctEl("ps-selfie-video").hidden=true;
   ctEl("ps-btn-capture").hidden=true;
   ctEl("ps-btn-retake").hidden=true;
@@ -31265,7 +31410,9 @@ function psShowSuccess(contract,downloadUrl,verifyCode){
   ctPdfDestroy();
   /* assinou: token, selfie, CPF e código saem da tela e do endereço */
   publicSignToken="";psState.token=null;psState.selfieB64=null;
-  ["ps-code","ps-signer-cpf"].forEach(function(id){
+  ctEl("ps-selfie-img").hidden=true;
+  ctEl("ps-selfie-img").removeAttribute("src");
+  ["ps-code","ps-signer-cpf","ps-signer-name"].forEach(function(id){
     var el=ctEl(id);if(el)el.value="";
   });
   scrubPublicToken("assinar");
