@@ -11,7 +11,7 @@
      inteira é um arquivo só; quem barra XSS é o esc()/safeUrl() no código.
      5ª análise: script/worker só nos caminhos exatos das bibliotecas usadas
      (nada de qualquer pacote hospedado nesses CDNs). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/ https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/ https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob: https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; frame-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/ https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/ https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob: https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; frame-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0a1f44">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -4702,7 +4702,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </div>
             <div class="field">
               <label class="f" for="cad-pass">Crie uma senha</label>
-              <input id="cad-pass" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres">
+              <input id="cad-pass" type="password" autocomplete="new-password" maxlength="72" placeholder="Mínimo de 8 caracteres">
               <p class="hint" id="cad-hint">Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.</p>
             </div>
             <div class="field">
@@ -5263,11 +5263,11 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </div>
             <div class="field">
               <label class="f" for="pass-new">Nova senha</label>
-              <input id="pass-new" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres">
+              <input id="pass-new" type="password" autocomplete="new-password" maxlength="72" placeholder="Mínimo de 8 caracteres">
             </div>
             <div class="field">
               <label class="f" for="pass-new2">Repita a nova senha</label>
-              <input id="pass-new2" type="password" autocomplete="new-password" placeholder="A mesma nova senha, de novo">
+              <input id="pass-new2" type="password" autocomplete="new-password" maxlength="72" placeholder="A mesma nova senha, de novo">
             </div>
             <p class="hint error" id="pass-hint" role="alert" hidden></p>
             <button class="btn btn-brand" id="btn-change-pass" type="submit" style="padding:15px 26px">Trocar senha</button>
@@ -7261,7 +7261,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-24-1519";
+const APP_VERSION = "2026-12-24-1545";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7535,8 +7535,12 @@ function secureRandomString(len,alphabet){
   var out="",limit=Math.floor(256/abc.length)*abc.length;
   while(out.length<len){
     var bytes=new Uint8Array(len-out.length);
-    if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
-    else for(var i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+    /* Sem crypto do navegador não gera código fraco (auditoria
+       skills frente A, 2026-12-24): o fallback Math.random gerava
+       senha/cupom previsível. Falha visível é melhor que segredo
+       chutável; em https o crypto sempre existe. */
+    if(!(window.crypto&&crypto.getRandomValues))throw new Error("crypto indisponível");
+    crypto.getRandomValues(bytes);
     for(var j=0;j<bytes.length&&out.length<len;j++)
       if(bytes[j]<limit)out+=abc[bytes[j]%abc.length];
   }
@@ -8317,7 +8321,7 @@ function supAIAction(acao){
   var rota=String(acao.rota||"").trim().toLowerCase()
     .replace(/^#\/?/,"").replace(/^\/+/,"").replace(/\/+$/,"");
   var go=SUP_AI_ROUTES[rota];
-  if(!go)return;
+  if(typeof go!=="string"||!go)return; /* rota "constructor" nao e rota */
   var rotulo=String(acao.rotulo||"").replace(/\s+/g," ").trim().slice(0,70)
     ||SUP_AI_FALLBACK_LABEL[go]||"Ir para lá";
   supClearAIAction();
@@ -8517,7 +8521,7 @@ function supTypewrite(text,done){
    responder. Nunca responde direto pelo caminho local. */
 function supAnswer(flowKey){
   var flow=SUPPORT_FLOWS[flowKey];
-  if(!flow||supportBusy)return;
+  if(!flow||typeof flow!=="object"||supportBusy)return;
   supSendQuestion(flow.label);
 }
 function supGreeting(){
@@ -14213,7 +14217,10 @@ function locRenderCnhPdfPrevia(destino,origem){
   }
   Promise.all([locCnhPdfBytes(origem),ctPdfLoadLib()]).then(function(resultados){
     if(!atual())return null;
-    var task=window.pdfjsLib.getDocument({data:resultados[0]});
+    /* Auditoria skills 2026-12-24: PDF vem de terceiro (CNH do locatário);
+       sem eval/script do documento — pdf.js antigo executava JS de PDF
+       malicioso na origem da página (CVE-2024-4367). */
+    var task=window.pdfjsLib.getDocument({data:resultados[0],isEvalSupported:false,enableScripting:false});
     task.onPassword=function(){
       falhou(true);
       try{task.destroy()}catch(e){}
@@ -14274,10 +14281,12 @@ function locHojeISO(){
 }
 /* data AAAA-MM-DD do back sem deslocar o dia pelo fuso */
 function locDataBR(iso){
-  if(!iso)return "—";
-  var p=String(iso).slice(0,10).split("-");
-  if(p.length!==3)return fmtDateBR(iso);
-  return p[2]+"/"+p[1]+"/"+p[0];
+  /* Auditoria skills 2026-12-24 (variante da 5ª análise): só remonta
+     data no formato AAAA-MM-DD; fora disso, fmtDateBR devolve "—".
+     Antes os pedaços crus do servidor iam direto para o HTML. */
+  var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||""));
+  if(m)return m[3]+"/"+m[2]+"/"+m[1];
+  return fmtDateBR(iso);
 }
 function locDiasTexto(dias){
   if(dias===null||dias===undefined)return "";
@@ -24398,7 +24407,7 @@ function paidBanner(text){
 }
 function cnjFmt(cnj){
   var d=String(cnj||"").replace(/\D/g,"");
-  if(d.length!==20)return cnj||"—";
+  if(d.length!==20)return "—"; /* fora do formato CNJ, nada de texto cru do servidor */
   return d.slice(0,7)+"-"+d.slice(7,9)+"."+d.slice(9,13)+"."+d[13]+"."+d.slice(14,16)+"."+d.slice(16);
 }
 function levelChipText(p){
@@ -26803,7 +26812,7 @@ function admStatusLabel(st){
 function admDaysText(days){
   if(days===null||days===undefined||days==="")return "Sem estimativa de cobertura ainda";
   var n=Number(days);
-  if(isNaN(n))return "≈ "+days+" dias no ritmo atual";
+  if(isNaN(n))return "Sem estimativa de cobertura ainda"; /* days cru não entra na tela */
   if(n<=0)return "Sem cobertura — recarregar já";
   return "≈ "+fmtNum(Math.round(n))+(Math.round(n)===1?" dia":" dias")+" no ritmo atual";
 }
@@ -26850,7 +26859,7 @@ function admFmtCnj(v){
   var digits=s.replace(/\D/g,"");
   if(digits.length===20)
     return digits.slice(0,7)+"-"+digits.slice(7,9)+"."+digits.slice(9,13)+"."+digits.slice(13,14)+"."+digits.slice(14,16)+"."+digits.slice(16,20);
-  return s;
+  return "—"; /* idem cnjFmt: sem devolver o texto cru */
 }
 /* Detalhes do cartão da fonte de vigilância diária: validade dos
    créditos, monitoramentos ativos (com a lista resumida), custo
@@ -26984,7 +26993,8 @@ function admBalanceCard(provider,title,sub,amountHtml,b,extraHtml){
 }
 function admPriorityChip(p){
   var map={urgente:["chip-bad","URGENTE"],alta:["chip-warn","ALTA"],media:["chip-blue","MÉDIA"],baixa:["chip-grey","BAIXA"]};
-  var m=map[String(p||"").toLowerCase()]||["chip-grey",String(p||"—").toUpperCase()];
+  var m=map[String(p||"").toLowerCase()];
+  if(!Array.isArray(m))m=["chip-grey",String(p||"—").toUpperCase()];
   return '<span class="chip '+m[0]+'">'+esc(m[1])+'</span>';
 }
 /* ---------- Painel ADM em abas ----------
@@ -27932,7 +27942,11 @@ function renderAdminAfiliados(data){
   list.querySelectorAll("[data-aff-pct-save]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var userId=btn.dataset.affPctSave;
-      var input=list.querySelector('[data-aff-pct-input="'+userId+'"]');
+      /* id do servidor não vira seletor (aspas quebrariam a busca) */
+      var input=null;
+      list.querySelectorAll("[data-aff-pct-input]").forEach(function(el){
+        if(el.dataset.affPctInput===userId)input=el;
+      });
       var raw=input?input.value.trim():"";
       btn.disabled=true;
       invokeFn("affiliate",{action:"admin_set_pct",user_id:userId,pct:raw===""?null:raw.replace(",",".")}).then(function(){
@@ -30779,7 +30793,8 @@ function ctPdfStart(url,target,isRead){
   });
   Promise.all([dataPromise,ctPdfLoadLib()]).then(function(results){
     if(seq!==ctPdf.seq)return;
-    var task=window.pdfjsLib.getDocument({data:results[0]});
+    /* idem CNH: contrato vem de terceiro, nada de eval/script do PDF */
+    var task=window.pdfjsLib.getDocument({data:results[0],isEvalSupported:false,enableScripting:false});
     ctPdf.loadingTask=task;
     return task.promise.then(function(doc){
       if(seq!==ctPdf.seq)return;
