@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<!-- Auditoria 2026-12-24 (3ª análise): CSP como rede de contenção — script só
+     daqui e dos CDNs nomeados, sem object/embed, sem base sequestrada e sem
+     formulário postando para fora. Inline continua liberado porque a página
+     inteira é um arquivo só; quem barra XSS é o esc()/safeUrl() no código. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0a1f44">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1860,11 +1866,11 @@ html[data-theme="dark"] .aff-chip.bad{background:#3d1712;color:#ffb4a8}
 .adm-balance .btn{margin-top:auto;width:100%}
 .adm-balance-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .adm-balance-actions .btn{margin-top:0}
-.adm-esc-details,.adm-wa-details{margin:0 0 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--muted)}
-.adm-esc-details p,.adm-wa-details p{margin:0}
-.adm-esc-details b,.adm-wa-details b{color:var(--brand-ink)}
-.adm-esc-list,.adm-wa-list{margin:0;padding-left:18px}
-.adm-esc-list li,.adm-wa-list li{overflow-wrap:anywhere}
+.adm-fonte-details,.adm-wa-details{margin:0 0 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.adm-fonte-details p,.adm-wa-details p{margin:0}
+.adm-fonte-details b,.adm-wa-details b{color:var(--brand-ink)}
+.adm-fonte-list,.adm-wa-list{margin:0;padding-left:18px}
+.adm-fonte-list li,.adm-wa-list li{overflow-wrap:anywhere}
 .adm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .adm-list{list-style:none;margin:0;padding:0}
 .adm-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
@@ -4694,7 +4700,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </div>
             <div class="field">
               <label class="f" for="cad-pass">Crie uma senha</label>
-              <input id="cad-pass" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+              <input id="cad-pass" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres">
               <p class="hint" id="cad-hint">Seus dados ficam salvos e sigilosos. O banco e o antigo dono não são avisados.</p>
             </div>
             <div class="field">
@@ -4786,7 +4792,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 
         <button class="adm-entry-card" data-tab="adm" data-admin-only data-adm-card type="button" hidden>
           <span class="adm-entry-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="#f5b301" stroke-width="2.3" stroke-linecap="round"/></svg></span>
-          <span class="adm-entry-txt"><b id="adm-entry-title">Área ADM — saldos Vigilant e getByte</b><span id="adm-entry-sub">Veja os créditos disponíveis e registre recarga para nunca deixar faltar.</span></span>
+          <span class="adm-entry-txt"><b id="adm-entry-title">Área ADM — saldos das fontes</b><span id="adm-entry-sub">Veja os créditos disponíveis e registre recarga para nunca deixar faltar.</span></span>
           <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
           <span class="adm-entry-arrow" aria-hidden="true">→</span>
         </button>
@@ -5094,7 +5100,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </button>
             <button class="acct-item" data-tab="adm" data-admin-only type="button" hidden>
               <span class="ai-ic" aria-hidden="true">🛡️</span>
-              <span class="ai-txt"><b>Painel ADM</b><span id="adm-acct-sub">Saldos Vigilant e getByte, clientes, pagamentos e varreduras</span></span>
+              <span class="ai-txt"><b>Painel ADM</b><span id="adm-acct-sub">Saldos das fontes, clientes, pagamentos e varreduras</span></span>
               <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
@@ -5249,13 +5255,13 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <div class="card config-card acct-narrow">
           <p class="config-sec-sub" id="pass-google-note" hidden>Sua conta entra pelo Google, então não tem senha para trocar aqui. Para mudar a senha, é nas configurações da sua conta Google.</p>
           <form class="pass-form" id="form-change-pass" novalidate>
-            <div class="field">
+            <div class="field" id="pass-current-field">
               <label class="f" for="pass-current">Senha atual</label>
               <input id="pass-current" type="password" autocomplete="current-password" placeholder="A senha que você usa hoje">
             </div>
             <div class="field">
               <label class="f" for="pass-new">Nova senha</label>
-              <input id="pass-new" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+              <input id="pass-new" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres">
             </div>
             <div class="field">
               <label class="f" for="pass-new2">Repita a nova senha</label>
@@ -5533,7 +5539,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <div class="field">
                 <span class="f" id="ticket-file-label">Print do erro (obrigatório)</span>
                 <label class="ticket-upload" for="ticket-file">
-                  <input id="ticket-file" type="file" accept="image/*" aria-labelledby="ticket-file-label">
+                  <input id="ticket-file" type="file" accept="image/png,image/jpeg,image/webp" aria-labelledby="ticket-file-label">
                   <span class="tu-ic" aria-hidden="true">📸</span>
                   <b>Enviar o print do erro</b>
                   <span>Toque para escolher a imagem da galeria · até 3 MB</span>
@@ -5562,7 +5568,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <div class="card help-contact">
             <h2>Não achou sua dúvida?</h2>
             <p class="hc-sub">Fale com a gente no <b>mesmo número que envia seus alertas</b>. A mensagem já vai pronta com seu nome, seu plano e o final da placa — é só enviar.</p>
-            <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
+            <a class="btn help-wa-btn" id="help-whatsapp" href="https://wa.me/5511928000644?text=Ol%C3%A1!%20Sou%20Andrew%2C%20do%20plano%20Plus.%20Preciso%20de%20ajuda%20com%20meu%20carro%20de%20placa%20final%201D23." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
             <p class="help-wa-preview"><span class="lbl">A mensagem vai assim</span><span id="help-wa-preview">“Olá! Sou Andrew, do plano Plus. Preciso de ajuda com meu carro de placa final 1D23.”</span></p>
             <p class="help-hours"><b>Atendimento de segunda a sábado, das 8h às 20h.</b><br>Fora desse horário, deixe sua mensagem que respondemos no próximo dia útil.</p>
           </div>
@@ -6468,15 +6474,15 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 
           <div class="sec-title"><h2>APIs cadastradas</h2></div>
           <div class="adm-ov-apis">
-            <button class="adm-ov-api" id="adm-ov-api-vigilant" data-adm-go="apis" type="button">
-              <span class="adm-ov-api-txt"><b>Vigilant</b><span id="adm-ov-vig-sub">Varreduras nos tribunais cobertos</span></span>
-              <span class="adm-ov-api-saldo" id="adm-ov-vig-saldo">—</span>
-              <span class="adm-seal st-desconhecido" id="adm-ov-vig-seal">● Carregando…</span>
+            <button class="adm-ov-api" id="adm-ov-api-fonte_a" data-adm-go="apis" type="button">
+              <span class="adm-ov-api-txt"><b id="adm-ov-a-title">Fonte de varreduras</b><span id="adm-ov-a-sub">Varreduras nos tribunais cobertos</span></span>
+              <span class="adm-ov-api-saldo" id="adm-ov-a-saldo">—</span>
+              <span class="adm-seal st-desconhecido" id="adm-ov-a-seal">● Carregando…</span>
             </button>
-            <button class="adm-ov-api" id="adm-ov-api-getbyte" data-adm-go="apis" type="button">
-              <span class="adm-ov-api-txt"><b>getByte</b><span id="adm-ov-gb-sub">Descoberta nacional e situação do veículo</span></span>
-              <span class="adm-ov-api-saldo" id="adm-ov-gb-saldo">—</span>
-              <span class="adm-seal st-desconhecido" id="adm-ov-gb-seal">● Carregando…</span>
+            <button class="adm-ov-api" id="adm-ov-api-fonte_b" data-adm-go="apis" type="button">
+              <span class="adm-ov-api-txt"><b id="adm-ov-b-title">Fonte de descoberta</b><span id="adm-ov-b-sub">Descoberta nacional e situação do veículo</span></span>
+              <span class="adm-ov-api-saldo" id="adm-ov-b-saldo">—</span>
+              <span class="adm-seal st-desconhecido" id="adm-ov-b-seal">● Carregando…</span>
             </button>
           </div>
           <p class="adm-ov-note">Toque num cartão para ir direto à aba dele. Saldo baixo ou crítico aparece aqui e na aba APIs, para nunca deixar faltar crédito.</p>
@@ -6573,7 +6579,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="adm-panel" role="tabpanel" id="adm-panel-afiliados" aria-labelledby="adm-tabbtn-afiliados" data-adm-panel="afiliados" hidden>
           <div class="sec-title"><h2>🎁 Afiliados</h2></div>
           <div class="card" style="margin-bottom:14px">
-            <p style="margin:0 0 6px;line-height:1.6"><b>Como a comissão é calculada:</b> porcentagem sobre o <b>lucro do mês do indicado</b> = mensalidade paga − custos variáveis dele no ciclo (varreduras/vigia registradas, vigia mensal Escavador por carro, Peças por placa, Consulta de processos, WhatsApp enviado e taxa do pagamento quando registrada). Pacote fixo de consulta de placa, IA de suporte, Capivara/consulta avulsa e custos fixos ficam fora. Lucro zero ou negativo = comissão zero no mês. A tela do afiliado não mostra custo interno.</p>
+            <p style="margin:0 0 6px;line-height:1.6"><b>Como a comissão é calculada:</b> porcentagem sobre o <b>lucro do mês do indicado</b> = mensalidade paga − custos variáveis dele no ciclo (varreduras/vigia registradas, vigia mensal por carro, Peças por placa, Consulta de processos, WhatsApp enviado e taxa do pagamento quando registrada). Pacote fixo de consulta de placa, IA de suporte, Capivara/consulta avulsa e custos fixos ficam fora. Lucro zero ou negativo = comissão zero no mês. A tela do afiliado não mostra custo interno.</p>
             <div class="adm-aff-pct">
               <label for="adm-aff-default"><b>Porcentagem padrão de todos (%)</b></label>
               <input id="adm-aff-default" inputmode="decimal" placeholder="10">
@@ -6832,7 +6838,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <div class="pix-summary" id="pix-summary"></div>
         </div>
         <div class="qr"><img id="qr-img" alt="QR code Pix da consulta" hidden><div class="qr-wait" id="qr-wait">Gerando seu código Pix…</div></div>
-        <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera. O pagamento é feito aqui mesmo, pelo Mercado Pago — você não sai desta tela.</p>
+        <p class="hint" style="text-align:center;margin-top:15px">Abra o aplicativo do seu banco, escolha <b>Pix → Pagar com QR code</b> e aponte a câmera. O pagamento é feito aqui mesmo — você não sai desta tela.</p>
         <div class="copyrow">
           <input id="pix-code" readonly value="" placeholder="Gerando código Pix…" aria-label="Código Pix copia e cola">
           <button id="btn-copy" type="button">Copiar</button>
@@ -7247,13 +7253,13 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
   }catch(e){}
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="logos.js"></script>
 <script>
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-23-2342";
+const APP_VERSION = "2026-12-24-1456";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7261,6 +7267,23 @@ const SUPABASE_URL = "https://xoyngackvjzzljqumntp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YhFrudv0DmKZnuKWqbNOQA_Hed7rlVu";
 var BACKEND_READY = SUPABASE_URL.indexOf("__")!==0 && SUPABASE_PUBLISHABLE_KEY.indexOf("__")!==0;
 var sb = null;
+/* Auditoria 2026-12-24 (3ª análise): link de recuperação de senha abre
+   sessão completa. Sem trava, quem clica entra sem trocar a senha (a
+   antiga, talvez vazada, continua valendo) — e a tela de troca pedia a
+   senha atual, justamente a que a pessoa esqueceu. A marca é lida do
+   endereço antes de o Supabase limpar o fragmento; com ela, o app cai
+   direto em Trocar senha, sem pedir a atual, e só sai do modo depois
+   de salvar a nova (derrubando as sessões dos outros aparelhos). */
+var passwordRecovery=/[#&?]type=recovery(?:&|$)/.test(window.location.hash||"");
+function maybePasswordRecovery(){
+  if(!passwordRecovery||!state.logged||demoExtraActive())return false;
+  openConfigSection("senha",{replace:true});
+  toast("Você entrou pelo link de recuperação. Crie uma senha nova para continuar.");
+  setTimeout(function(){
+    var el=document.getElementById("pass-new");if(el)el.focus();
+  },80);
+  return true;
+}
 /* Demonstração do carro extra (botão ao lado do Entrar): cliente Frota
    fictício, 100% simulado no front, também em produção. Enquanto ela
    está aberta, nenhuma chamada ao back sai daqui (invokeFn barra) e
@@ -7298,7 +7321,7 @@ function backendError(err,fallback){
   if(/invalid login credentials/i.test(msg))return "E-mail ou senha incorretos. Confira e tente de novo.";
   if(/email not confirmed/i.test(msg))return "Seu e-mail ainda não foi confirmado. Use o código enviado para ele.";
   if(/user already registered/i.test(msg))return "Este e-mail já tem conta. Toque em Entrar para acessar.";
-  if(/password should be/i.test(msg))return "A senha precisa de pelo menos 6 caracteres.";
+  if(/password should be/i.test(msg))return "A senha precisa de pelo menos 8 caracteres.";
   if(/token has expired|invalid.*otp|otp.*invalid/i.test(msg))return "Código incorreto ou expirado. Confira e tente de novo.";
   if(/failed to fetch|network/i.test(msg))return "Sem conexão agora. Confira sua internet e tente de novo.";
   return friendlyMessage(msg,fallback);
@@ -7356,10 +7379,10 @@ function fmtPixCountdown(leftSeconds){
 function safeLine(html){
   return esc(String(html==null?"":html)).replace(/&lt;(\/?b)&gt;/g,"<$1>");
 }
-/* Número único do WhatsApp: o mesmo que envia os alertas é o da ajuda.
-   Na demonstração vai um número fictício — trocar aqui pelo número real
-   quando o chip estiver ativo (só este lugar muda). */
-var SUPPORT_WHATSAPP="5511999999999";
+/* Número único do WhatsApp: o mesmo que envia os alertas é o da ajuda
+   (chip ativo). Nunca número fictício aqui: a mensagem pronta leva nome,
+   plano e final da placa — número errado entrega isso a um estranho. */
+var SUPPORT_WHATSAPP="5511928000644";
 var PLANS={
   essencial:{id:"essencial",name:"Essencial",price:"69,86",perVehicle:"69,86",slots:1,forText:"Para quem comprou 1 carro financiado e aguarda a quitação.",featured:false},
   plus:{id:"plus",name:"Plus",price:"159,99",perVehicle:"32,00",slots:5,forText:"Para quem compra com frequência: carteira de até 5 carros aguardando quitação.",featured:true},
@@ -7467,6 +7490,35 @@ function unlimitedWallet(){
 var toastEl=document.getElementById("toast"),toastT=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},3800)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* URL vinda do servidor/fornecedor só entra em href/src se for https,
+   blob (arquivo local da demonstração) ou imagem embutida raster.
+   esc() sozinho não barra "javascript:" — isto barra. */
+function safeUrl(u){
+  var v=String(u==null?"":u).trim();
+  if(/^https:\/\/[^\s"'<>]+$/i.test(v))return v;
+  if(/^blob:[^\s"'<>]+$/i.test(v))return v;
+  if(/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(v))return v;
+  return "";
+}
+/* Código gerado na tela (senha da demonstração, cupom, sessão do quiz):
+   aleatoriedade do navegador, nunca Math.random (previsível). */
+function secureRandomString(len,alphabet){
+  var abc=alphabet||"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  var out="",limit=Math.floor(256/abc.length)*abc.length;
+  while(out.length<len){
+    var bytes=new Uint8Array(len-out.length);
+    if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
+    else for(var i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+    for(var j=0;j<bytes.length&&out.length<len;j++)
+      if(bytes[j]<limit)out+=abc[bytes[j]%abc.length];
+  }
+  return out;
+}
+/* Link público (assinar/recebimento) já usado: o token sai do endereço
+   para não ficar no histórico nem em print da tela de sucesso. */
+function scrubPublicToken(route){
+  try{history.replaceState(null,"","#/"+route)}catch(e){}
+}
 /* Corpo do alerta vem estruturado por seções separadas por quebra de
    linha (veículo, 🔎 fato, 📍 lugar, etapa com emoji): cada seção vira
    um bloco próprio com respiro entre elas (.desc-line), uma informação
@@ -7944,7 +7996,7 @@ function supportFirstName(){
 function logSupportQuestion(text){
   try{
     var q=String(text||"").trim().slice(0,500);
-    if(!q||!BACKEND_READY||!sb||!state.logged||!state.user||!state.user.id)return;
+    if(!q||!BACKEND_READY||!sb||demoExtraActive()||!state.logged||!state.user||!state.user.id)return;
     sb.from("support_questions").insert({
       user_id:state.user.id,
       question:q,
@@ -9052,6 +9104,36 @@ function closeModal(force){
     document.getElementById("modal-close").hidden=false;
   }
 }
+/* Confirmação dentro da própria página (nada de confirm/prompt do
+   navegador: trava em webview e não combina com o resto do app).
+   withReason=true pede o motivo num campo e só confirma preenchido. */
+function admConfirmModal(opts){
+  openModal('<h2 id="modal-title">'+esc(opts.title)+'</h2>'+
+    '<p class="sub">'+esc(opts.body)+'</p>'+
+    (opts.withReason
+      ?'<div class="field"><label class="f" for="adm-confirm-reason">Motivo da recusa (o afiliado vai ler)</label>'+
+       '<input id="adm-confirm-reason" maxlength="300" autocomplete="off" placeholder="Escreva o motivo"></div>'+
+       '<p class="hint error" id="adm-confirm-hint" role="alert" hidden></p>'
+      :"")+
+    '<div style="display:grid;gap:10px;margin-top:18px">'+
+    '<button class="btn btn-accent btn-block" id="adm-confirm-yes" type="button">'+esc(opts.confirmLabel)+'</button>'+
+    '<button class="btn btn-ghost btn-block" id="adm-confirm-no" type="button">Voltar</button></div>');
+  document.getElementById("adm-confirm-no").addEventListener("click",function(){closeModal()});
+  document.getElementById("adm-confirm-yes").addEventListener("click",function(){
+    var reason="";
+    if(opts.withReason){
+      reason=document.getElementById("adm-confirm-reason").value.trim();
+      if(!reason){
+        var hint=document.getElementById("adm-confirm-hint");
+        hint.hidden=false;hint.textContent="Informe o motivo da recusa.";
+        document.getElementById("adm-confirm-reason").focus();
+        return;
+      }
+    }
+    closeModal();
+    opts.onConfirm(reason);
+  });
+}
 document.getElementById("modal-close").addEventListener("click",function(){closeModal()});
 modalBack.addEventListener("click",function(e){if(e.target===modalBack)closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
@@ -9507,7 +9589,7 @@ function openNegotiation(presetVehicleId){
       carWalletOpen=true;
     }
   }
-  var session=String(Date.now())+"-"+Math.random().toString(36).slice(2,8);
+  var session=String(Date.now())+"-"+secureRandomString(12);
 
   function maskWhats(d){
     d=onlyDigits(d).slice(0,11);
@@ -10454,7 +10536,7 @@ document.getElementById("btn-sign").addEventListener("click",function(){
     hint.classList.add("error");hint.textContent=err.message;
   });
 });
-/* ---------- checkout de assinatura (Asaas: Pix Automático / cartão recorrente) ---------- */
+/* ---------- checkout de assinatura (Pix Automático / cartão recorrente) ---------- */
 var planPix={paymentId:null,subscriptionId:null,method:"pix_automatico",mode:"new",manual:false,expiresAt:null,pollInt:null,timerInt:null,loading:false,startedAt:0,cardPending:false};
 function pixStartLabel(){return planPix.mode==="change"?"Autorizar Pix Automático":"Autorizar e assinar"}
 function cardBtnLabel(){return planPix.mode==="change"?"Salvar cartão recorrente":"Assinar com cartão"}
@@ -10591,7 +10673,10 @@ document.getElementById("btn-switch-card").addEventListener("click",function(){s
 function setQrImage(imgId,waitId,base64){
   var img=document.getElementById(imgId),wait=document.getElementById(waitId);
   if(base64){
-    img.src=base64.indexOf("data:")===0?base64:"data:image/png;base64,"+base64;
+    var qrUrl=/^data:image\/(png|jpe?g|webp);base64,/i.test(base64)?base64
+      :(/^[A-Za-z0-9+/=\s]+$/.test(base64)?"data:image/png;base64,"+base64:"");
+    if(!qrUrl){img.hidden=true;img.removeAttribute("src");if(wait)wait.hidden=false;return}
+    img.src=qrUrl;
     img.hidden=false;if(wait)wait.hidden=true;
   }else{
     img.hidden=true;img.removeAttribute("src");if(wait)wait.hidden=false;
@@ -12364,7 +12449,7 @@ function ppPaintCategorias(){
 }
 function ppPecaHTML(p){
   var foto=p.imagem
-    ?'<span class="pp-peca-foto"><img class="pp-img" src="'+esc(p.imagem)+'" alt="Foto da peça" loading="lazy"></span>'
+    ?'<span class="pp-peca-foto"><img class="pp-img" src="'+esc(safeUrl(p.imagem))+'" alt="Foto da peça" loading="lazy" referrerpolicy="no-referrer"></span>'
     :'<span class="pp-peca-foto sem-foto" aria-hidden="true">🔩</span>';
   var codigo=String(p.codigo||"").trim();
   return '<div class="pp-peca">'+foto+'<div class="pp-peca-main">'+
@@ -13210,7 +13295,7 @@ function vtFotoSlotHTML(key){
   var nome=VT_FOTO_NOMES[key]||key;
   var corpo;
   if(foto&&foto.url){
-    corpo='<img class="vt-preview" src="'+esc(foto.url)+'" alt="Foto: '+esc(nome)+'">'+
+    corpo='<img class="vt-preview" src="'+esc(safeUrl(foto.url))+'" alt="Foto: '+esc(nome)+'">'+
       (foto.enviando?'<p class="vt-enviando">⏳ Guardando a foto…</p>'
         :foto.erro?'<p class="vt-enviando" style="color:var(--bad-ink)">⚠️ '+esc(foto.erro)+'</p>'
         :'<p class="vt-ok">✅ Foto guardada</p>');
@@ -13363,7 +13448,7 @@ function vtResultadoHTML(){
     fotosOrdem.map(function(k){
       var f=vtState.fotos[k];
       return '<figure>'+(f&&f.url
-        ?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener"><img src="'+esc(f.url)+'" alt="Foto: '+esc(VT_FOTO_NOMES[k])+'" loading="lazy"></a>'
+        ?'<a href="'+esc(safeUrl(f.url))+'" target="_blank" rel="noopener"><img src="'+esc(safeUrl(f.url))+'" alt="Foto: '+esc(VT_FOTO_NOMES[k])+'" loading="lazy"></a>'
         :'<div class="vt-slot-vazia" style="margin:0;padding:20px 4px">📸</div>')+
         '<figcaption>'+esc(VT_FOTO_NOMES[k])+'</figcaption></figure>';
     }).join("")+'</div></div>'+
@@ -13466,12 +13551,15 @@ function vtComecarFotos(){
 /* Comprime a foto no aparelho (~1280px, JPEG) antes de guardar. */
 function vtComprimir(file){
   return new Promise(function(resolve,reject){
+    if(!file||((file.type||"")&&!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type))||
+       file.size>30*1024*1024){reject(new Error("foto"));return}
     var url=URL.createObjectURL(file);
     var img=new Image();
     img.onload=function(){
       try{
         var max=1280;
         var w=img.naturalWidth,h=img.naturalHeight;
+        if(!w||!h||w*h>60000000)throw new Error("foto");
         var escala=Math.min(1,max/Math.max(w,h));
         var canvas=document.createElement("canvas");
         canvas.width=Math.max(1,Math.round(w*escala));
@@ -13665,7 +13753,7 @@ function vtPrintHTML(){
       fotosOrdem.map(function(k){
         var f=vtState.fotos[k];
         return '<figure style="margin:0">'+(f&&f.url
-          ?'<img src="'+esc(f.url)+'" alt="Foto: '+esc(VT_FOTO_NOMES[k])+'" style="width:100%;height:170px;object-fit:cover;border-radius:12px;display:block">'
+          ?'<img src="'+esc(safeUrl(f.url))+'" alt="Foto: '+esc(VT_FOTO_NOMES[k])+'" style="width:100%;height:170px;object-fit:cover;border-radius:12px;display:block">'
           :'<div style="height:170px;border-radius:12px;background:#eef2f8"></div>')+
           '<figcaption style="font-size:12.5px;font-weight:800;color:#5a6b85;text-align:center;margin-top:5px">'+
           esc(VT_FOTO_NOMES[k])+'</figcaption></figure>';
@@ -14282,7 +14370,7 @@ function locRecEnvioHTML(loc,token){
     html+='<a class="loc-wa-btn" href="https://wa.me/55'+whats+'?text='+
       encodeURIComponent(texto)+'" target="_blank" rel="noopener noreferrer">'+
       '💬 Enviar pelo meu WhatsApp</a>';
-  if(email)
+  if(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
     html+='<a class="btn btn-brand btn-block loc-rec-envio-btn" href="mailto:'+
       esc(email)+'?subject='+
       encodeURIComponent("Autorização de débito automático — locação do "+modelo)+
@@ -15013,7 +15101,7 @@ function locNovaHTML(){
          d.cnhPdfNome)+
        '<p class="vt-ok" style="margin:0 0 12px">✅ PDF da CNH pronto — ele fica guardado junto da locação, só você vê.</p>'
       :d.cnhDataUrl
-        ?'<img class="vt-preview" src="'+esc(d.cnhDataUrl)+'" alt="Foto da CNH do locatário">'+
+        ?'<img class="vt-preview" src="'+esc(safeUrl(d.cnhDataUrl))+'" alt="Foto da CNH do locatário">'+
          '<p class="vt-ok">✅ Foto da CNH pronta — ela fica guardada junto da locação, só você vê.</p>'
         :'<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">🪪</span>'+
          'Fotografe a CNH de quem vai dirigir, envie a foto que já está no seu celular, ou envie o PDF da CNH digital.</div>')+
@@ -15169,8 +15257,8 @@ function locComparacaoHTML(loc){
       var fe=fotoDe(ent,k),fd=fotoDe(dev,k);
       function fig(url,rotulo){
         return '<figure>'+(url
-          ?'<a href="'+esc(url)+'" target="_blank" rel="noopener"><img src="'+
-            esc(url)+'" alt="'+esc(rotulo+": "+(LOC_FOTO_NOMES[k]||k))+
+          ?'<a href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener"><img src="'+
+            esc(safeUrl(url))+'" alt="'+esc(rotulo+": "+(LOC_FOTO_NOMES[k]||k))+
             '" loading="lazy"></a>'
           :'<div class="sem-foto" aria-hidden="true">📸</div>')+
           '<figcaption>'+esc(rotulo)+'</figcaption></figure>';
@@ -15320,14 +15408,14 @@ function locDetalheHTML(){
       ?locCnhPdfPreviaHTML("detalhe","👀 Primeira página do PDF da CNH","",
          loc.locatario.cnh_nome)+
        '<div class="vt-foto-btns" style="margin-bottom:12px">'+
-       '<a class="btn btn-accent" href="'+esc(loc.locatario.cnh_url)+
+       '<a class="btn btn-accent" href="'+esc(safeUrl(loc.locatario.cnh_url))+
        '" target="_blank" rel="noopener">Abrir o PDF da CNH</a>'+
        '<a class="btn btn-ghost" href="'+
-       esc(loc.locatario.cnh_download_url||loc.locatario.cnh_url)+
+       esc(safeUrl(loc.locatario.cnh_download_url||loc.locatario.cnh_url))+
        '" target="_blank" rel="noopener">⬇️ Baixar o PDF da CNH</a></div>'
       :loc.locatario.cnh_url
-        ?'<a href="'+esc(loc.locatario.cnh_url)+'" target="_blank" rel="noopener"><img class="vt-preview" src="'+
-         esc(loc.locatario.cnh_url)+'" alt="Foto da CNH do locatário"></a>'
+        ?'<a href="'+esc(safeUrl(loc.locatario.cnh_url))+'" target="_blank" rel="noopener"><img class="vt-preview" src="'+
+         esc(safeUrl(loc.locatario.cnh_url))+'" alt="Foto da CNH do locatário"></a>'
         :'<div class="vt-slot-vazia"><span class="vt-slot-ic" aria-hidden="true">🪪</span>'+
          'Ainda não tem CNH guardada nesta locação.</div>')+
     (locState.cnhBusy
@@ -15522,7 +15610,7 @@ function locFotoSlotHTML(key,titulo){
   var nome=(typeof titulo==="string"&&titulo)?titulo:(LOC_FOTO_NOMES[key]||key);
   var corpo;
   if(foto&&foto.url){
-    corpo='<img class="vt-preview" src="'+esc(foto.url)+'" alt="Foto: '+esc(nome)+'">'+
+    corpo='<img class="vt-preview" src="'+esc(safeUrl(foto.url))+'" alt="Foto: '+esc(nome)+'">'+
       (foto.enviando?'<p class="vt-enviando">⏳ Guardando a foto…</p>'
         :foto.erro?'<p class="vt-enviando" style="color:var(--bad-ink)">⚠️ '+esc(foto.erro)+'</p>'
         :'<p class="vt-ok">✅ Foto guardada</p>');
@@ -16165,7 +16253,7 @@ function locPrintFotosHTML(chk,titulo){
     titulo+" ("+fotos.length+")</h2>"+
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">'+
     fotos.map(function(f){
-      return '<figure style="margin:0"><img src="'+esc(f.url)+'" alt="Foto: '+
+      return '<figure style="margin:0"><img src="'+esc(safeUrl(f.url))+'" alt="Foto: '+
         esc(LOC_FOTO_NOMES[f.key]||f.key)+
         '" style="width:100%;height:170px;object-fit:cover;border-radius:12px;display:block">'+
         '<figcaption style="font-size:12.5px;font-weight:800;color:#5a6b85;text-align:center;margin-top:5px">'+
@@ -16246,7 +16334,7 @@ function locPrintHTML(){
           var f=chk.fotos.filter(function(x){return x.key===k})[0];
           return '<td style="padding:8px;border-bottom:1px dashed #d7e0ee">'+
             (f&&f.url
-              ?'<img src="'+esc(f.url)+'" alt="'+esc(LOC_FOTO_NOMES[k]||k)+
+              ?'<img src="'+esc(safeUrl(f.url))+'" alt="'+esc(LOC_FOTO_NOMES[k]||k)+
                '" style="width:100%;height:150px;object-fit:cover;border-radius:10px;display:block">'
               :'<div style="height:150px;border-radius:10px;background:#eef2f8"></div>')+
             '</td>';
@@ -16292,7 +16380,7 @@ function locPrintHTML(){
       ?sec("🪪 CNH do locatário",
         '<p style="margin:0;font-size:15.5px;color:#33475f;line-height:1.55">📄 PDF da CNH guardado junto desta locação — abra ou baixe no detalhe da locação no Alerta Total.</p>')
       :loc.locatario.cnh_url?sec("🪪 CNH do locatário",
-        '<img src="'+esc(loc.locatario.cnh_url)+'" alt="Foto da CNH do locatário" '+
+        '<img src="'+esc(safeUrl(loc.locatario.cnh_url))+'" alt="Foto da CNH do locatário" '+
         'style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;display:block;background:#eef2f8">'):"")+
     (vencLinhas?sec("📅 Vencimentos",
       tabela(["Vencimento","Valor","Pago","Situação"],vencLinhas)):"")+
@@ -16693,6 +16781,8 @@ function recPubConfirmar(){
   function ok(info){
     recPubState.confirmando=false;recPubState.sucesso=true;
     if(info)recPubState.info=info;
+    publicRecToken="";recPubState.token="";
+    scrubPublicToken("recebimento");
     recPubRender();
     window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -19701,7 +19791,7 @@ function bankLogoSrc(bankName){
 function bankLogoHTML(bankName){
   var src=bankLogoSrc(bankName);
   if(!src)return "";
-  return '<span class="bank-logo-chip"><img src="'+src+'" alt="" loading="lazy" decoding="async" '+
+  return '<span class="bank-logo-chip"><img src="'+esc(safeUrl(src))+'" alt="" loading="lazy" decoding="async" '+
     'onerror="this.parentNode.style.display=\'none\'"></span>';
 }
 function bankWithLogoHTML(bankName){
@@ -22370,11 +22460,11 @@ function showAdminSkeleton(){
   adminCache.skeleton=true;
   document.getElementById("tab-adm").setAttribute("aria-busy","true");
   document.getElementById("adm-balances").innerHTML=skelNote("Carregando saldos e operação…")+
-    admBalanceSkel("Vigilant","Varreduras nos tribunais cobertos")+
-    admBalanceSkel("getByte","Descoberta nacional e situação do veículo")+
-    admBalanceSkel("Recupera Big Tech","Renajud — restrição judicial do veículo")+
-    admBalanceSkel("Escavador","Vigilância diária de processos por CNJ")+
-    admBalanceSkel("WhatsApp · Meta","Custo das mensagens enviadas");
+    admBalanceSkel("Fonte de varreduras","Varreduras nos tribunais cobertos")+
+    admBalanceSkel("Fonte de descoberta","Descoberta nacional e situação do veículo")+
+    admBalanceSkel("Fonte de restrição judicial","Restrição judicial do veículo")+
+    admBalanceSkel("Fonte de vigilância diária","Vigilância diária de processos por CNJ")+
+    admBalanceSkel("Mensagens","Custo das mensagens enviadas");
   document.getElementById("adm-totals").innerHTML=
     ["Clientes","Assinaturas ativas","Veículos vigiados","Consultas · 30 dias"].map(function(lbl){
       return '<div class="stat" aria-hidden="true"><span class="lbl">'+esc(lbl)+'</span><div class="skel skel-stat"></div>'+skelLines([70])+'</div>';
@@ -22475,6 +22565,7 @@ function enterApp(user){
     enteringApp=null;
     claimAffiliateRef();
     navigateAfterLogin();
+    if(maybePasswordRecovery())return;
     /* sem WhatsApp confirmado (Google, usuário antigo, cadastro
        novo): etapa forçada antes de usar o app */
     maybeWhatsGate();
@@ -22484,6 +22575,7 @@ function enterApp(user){
     endDashboardSkeleton();
     renderPlans();renderVehicles();
     navigateAfterLogin();
+    maybePasswordRecovery();
     toast("Não conseguimos carregar sua carteira agora: "+err.message);
   });
   return enteringApp;
@@ -22520,6 +22612,35 @@ function clearSessionUI(){
   stopPlanPix();planPix.paymentId=null;planPix.subscriptionId=null;clearCardFields();
   stopCapivaraPolling();selectedCapivaraId=null;capivara.currentReport=null;capivara.listLoaded=false;
   try{sessionStorage.removeItem("alerta_capivara")}catch(e){}
+  /* Auditoria 2026-12-24 (3ª análise): sair da conta apaga também o que
+     ficava escondido na página e na memória da aba — token da consulta
+     avulsa, relatório aberto, conversa da Maria, listas do ADM (usuários,
+     chamados, negociações), contratos, locação/CNH e campos com senha,
+     CPF, código e Pix. Aparelho compartilhado: quem pega depois não
+     encontra dado de quem saiu, nem reabrindo a aba. */
+  try{clearConsultPay()}catch(e){}
+  try{sessionStorage.removeItem("alerta_avatar")}catch(e){}
+  try{sessionStorage.removeItem("alerta_pending_plan")}catch(e){}
+  try{sessionStorage.removeItem("alerta_pending_route")}catch(e){}
+  state.report=null;state.reportMeta=null;state.consultVehicle=null;
+  state.signerName="";state.userName="Cliente";state.userEmail="";
+  state.pendingPlan=null;
+  if(typeof supHistory!=="undefined")supHistory.length=0;
+  if(typeof supPendingTransfers!=="undefined")
+    Object.keys(supPendingTransfers).forEach(function(k){delete supPendingTransfers[k]});
+  ["support-messages","modal-content","adm-users-list","adm-tickets-list",
+   "adm-leads-list","adm-aff-list","adm-contracts-list","ct-list",
+   "capivara-report","capivara-list","history-list","painel-admin-msg",
+   "painel-transfers","painel-manutencoes","vehicle-detail","loc-root",
+   "fin-root","vt-root","cp-root","cpr-root","pp-root","aff-root",
+   "calc-result","result-found","result-multi","result-partial",
+   "consult-vehicle-details"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.innerHTML="";
+  });
+  document.querySelectorAll(
+    'input[type="password"],input[id*="cpf" i],input[id*="otp" i],'+
+    'input[id*="pix-code" i],#support-input,#login-pass,#cad-pass'
+  ).forEach(function(el){el.value=""});
   renderPlans();renderVehicles();updateAdminVisibility();
 }
 function pageUrl(){return "https://alertatotal.app/"}
@@ -22760,7 +22881,7 @@ document.getElementById("form-cadastro").addEventListener("submit",function(e){
     document.getElementById("cad-whats").focus();
     return fail("Informe seu WhatsApp com DDD: celular com 9 na frente — ex.: (11) 91234-5678. É para ele que vão os alertas, e mandamos um código de confirmação para esse número.");
   }
-  if(pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres.");
+  if(pass.length<8)return fail("A senha precisa de pelo menos 8 caracteres.");
   if(!BACKEND_READY){
     /* demonstração sem back: mesmo fluxo, qualquer código de 6 dígitos vale */
     hint.classList.remove("error");
@@ -23280,7 +23401,7 @@ function fillAvatar(el,name){
   }else if(choice){
     el.innerHTML="";
     var img=document.createElement("img");
-    img.src=choice;img.alt="";
+    img.src=safeUrl(choice);img.alt="";
     img.onerror=function(){el.textContent=userInitials(name)};
     el.appendChild(img);
   }else{
@@ -23344,26 +23465,48 @@ document.getElementById("avatar-file").addEventListener("change",function(){
     return fail("Essa foto não serve: precisa ser PNG, JPG ou WebP.");
   if(file.size>2*1024*1024)
     return fail("A foto precisa ter até 2 MB. Escolhe uma menor ou corta a foto antes.");
-  if(!BACKEND_READY||!sb||!state.user){
-    /* demonstração: mostra a foto na hora, só nesta sessão */
-    var reader=new FileReader();
-    reader.onload=function(){saveAvatarChoice(String(reader.result),"Foto escolhida! (demonstração: vale só nesta sessão)")};
-    reader.readAsDataURL(file);
-    return;
-  }
-  var ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-  var path=state.user.id+"/avatar."+ext;
-  hint.textContent="Enviando sua foto…";
-  sb.storage.from("avatares").upload(path,file,{upsert:true,contentType:file.type}).then(function(res){
-    if(res&&res.error)throw res.error;
-    var pub=sb.storage.from("avatares").getPublicUrl(path);
-    var url=(pub&&pub.data&&pub.data.publicUrl)||"";
-    if(!url)throw new Error("sem url");
-    hint.textContent="Foto em PNG, JPG ou WebP, até 2 MB.";
-    return saveAvatarChoice(url+"?v="+Date.now(),"Foto salva! É ela que aparece na bolinha do topo.");
-  }).catch(function(){
-    fail("Não conseguimos enviar sua foto agora. Tenta de novo em instantes.");
-  });
+  /* a foto é redesenhada em canvas antes de qualquer envio: o arquivo
+     original carrega EXIF (inclusive GPS de onde a foto foi tirada) e
+     o bucket de avatares é público — metadado nenhum sobe junto */
+  var objUrl=URL.createObjectURL(file);
+  var img=new Image();
+  img.onerror=function(){URL.revokeObjectURL(objUrl);
+    fail("Essa foto não abriu aqui. Escolhe outra foto em PNG, JPG ou WebP.")};
+  img.onload=function(){
+    var w=img.naturalWidth,h=img.naturalHeight;
+    if(!w||!h||w*h>60000000){URL.revokeObjectURL(objUrl);
+      fail("Essa foto é grande demais. Escolhe uma menor.");return}
+    var escala=Math.min(1,512/Math.max(w,h));
+    var canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(w*escala));
+    canvas.height=Math.max(1,Math.round(h*escala));
+    var ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    URL.revokeObjectURL(objUrl);
+    if(!BACKEND_READY||!sb||!state.user){
+      /* demonstração: mostra a foto na hora, só nesta sessão */
+      saveAvatarChoice(canvas.toDataURL("image/jpeg",0.88),
+        "Foto escolhida! (demonstração: vale só nesta sessão)");
+      return;
+    }
+    var path=state.user.id+"/avatar.jpg";
+    hint.textContent="Enviando sua foto…";
+    canvas.toBlob(function(blob){
+      if(!blob){fail("Não conseguimos preparar sua foto. Tenta de novo.");return}
+      sb.storage.from("avatares").upload(path,blob,{upsert:true,contentType:"image/jpeg"}).then(function(res){
+        if(res&&res.error)throw res.error;
+        var pub=sb.storage.from("avatares").getPublicUrl(path);
+        var url=(pub&&pub.data&&pub.data.publicUrl)||"";
+        if(!url)throw new Error("sem url");
+        hint.textContent="Foto em PNG, JPG ou WebP, até 2 MB.";
+        return saveAvatarChoice(url+"?v="+Date.now(),"Foto salva! É ela que aparece na bolinha do topo.");
+      }).catch(function(){
+        fail("Não conseguimos enviar sua foto agora. Tenta de novo em instantes.");
+      });
+    },"image/jpeg",0.88);
+  };
+  img.src=objUrl;
 });
 function renderUserAvatar(){
   var name=state.userName||"Cliente";
@@ -23434,9 +23577,11 @@ function renderConfig(){
   renderAvatarChoices();
   renderThemeChoice();
   renderConfigWhats();
-  var googleOnly=isGoogleOnlyAccount();
+  var googleOnly=isGoogleOnlyAccount()&&!passwordRecovery;
   document.getElementById("pass-google-note").hidden=!googleOnly;
   document.getElementById("form-change-pass").hidden=googleOnly;
+  var curField=document.getElementById("pass-current-field");
+  if(curField)curField.hidden=passwordRecovery;
 }
 document.getElementById("form-change-pass").addEventListener("submit",function(e){
   e.preventDefault();
@@ -23447,10 +23592,10 @@ document.getElementById("form-change-pass").addEventListener("submit",function(e
   var btn=document.getElementById("btn-change-pass");
   function fail(msg){hint.hidden=false;hint.textContent=msg}
   hint.hidden=true;hint.textContent="";
-  if(!cur)return fail("Digite a sua senha atual.");
-  if(nova.length<6)return fail("A nova senha precisa de pelo menos 6 caracteres.");
+  if(!passwordRecovery&&!cur)return fail("Digite a sua senha atual.");
+  if(nova.length<8)return fail("A nova senha precisa de pelo menos 8 caracteres.");
   if(nova!==nova2)return fail("As senhas novas não batem. Confere e tenta de novo.");
-  if(nova===cur)return fail("A nova senha é igual à atual. Escolhe uma diferente.");
+  if(!passwordRecovery&&nova===cur)return fail("A nova senha é igual à atual. Escolhe uma diferente.");
   function done(){
     document.getElementById("pass-current").value="";
     document.getElementById("pass-new").value="";
@@ -23458,9 +23603,12 @@ document.getElementById("form-change-pass").addEventListener("submit",function(e
     btn.disabled=false;btn.textContent="Trocar senha";
     toast("Senha trocada! Da próxima vez, entra com a nova senha.");
   }
-  if(!BACKEND_READY||!sb||demoExtraActive()){done();return} /* demonstração: simula a troca */
+  if(!BACKEND_READY||!sb||demoExtraActive()){passwordRecovery=false;done();return} /* demonstração: simula a troca */
   btn.disabled=true;btn.textContent="Trocando…";
-  sb.auth.signInWithPassword({email:state.userEmail,password:cur}).then(function(res){
+  var reauth=passwordRecovery
+    ?Promise.resolve({error:null})
+    :sb.auth.signInWithPassword({email:state.userEmail,password:cur});
+  reauth.then(function(res){
     if(res.error){
       btn.disabled=false;btn.textContent="Trocar senha";
       fail("A senha atual não confere.");
@@ -23474,6 +23622,12 @@ document.getElementById("form-change-pass").addEventListener("submit",function(e
       fail("Não conseguimos trocar agora. Tenta de novo em instantes.");
       return;
     }
+    passwordRecovery=false;
+    /* senha nova derruba a sessão dos outros aparelhos: quem tinha a
+       antiga (ou o link de recuperação) não continua dentro */
+    try{sb.auth.signOut({scope:"others"}).catch(function(){})}catch(e){}
+    var curField=document.getElementById("pass-current-field");
+    if(curField)curField.hidden=false;
     done();
   }).catch(function(){
     btn.disabled=false;btn.textContent="Trocar senha";
@@ -24980,7 +25134,7 @@ function pickModelPhoto(){
   return null;
 }
 function modelPhotoCreditHTML(photo){
-  var via=photo.sourceUrl?'<a href="'+esc(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">via Wikimedia Commons</a>':"via Wikimedia Commons";
+  var via=photo.sourceUrl?'<a href="'+esc(safeUrl(photo.sourceUrl))+'" target="_blank" rel="noopener noreferrer">via Wikimedia Commons</a>':"via Wikimedia Commons";
   if(photo.author&&photo.license)return "Foto fictícia do modelo · Foto: "+esc(photo.author)+", "+esc(photo.license)+", "+via;
   if(photo.author)return "Foto fictícia do modelo · Foto: "+esc(photo.author)+", "+via;
   if(photo.license)return "Foto fictícia do modelo · "+esc(photo.license)+", "+via;
@@ -25001,7 +25155,7 @@ function modelPhotoHTML(source,opts){
   }
   return '<figure class="'+cls+'">'+
     '<div class="'+cls+'-frame">'+
-    '<img src="'+esc(photo.url)+'" alt="'+esc("Foto fictícia do modelo"+(title?" "+title:""))+'" loading="'+(opts.print?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" onerror="var f=this.closest?this.closest(\'figure\'):null;if(f)f.style.display=\'none\'">'+
+    '<img src="'+esc(safeUrl(photo.url))+'" alt="'+esc("Foto fictícia do modelo"+(title?" "+title:""))+'" loading="'+(opts.print?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" onerror="var f=this.closest?this.closest(\'figure\'):null;if(f)f.style.display=\'none\'">'+
     bar+"</div>"+
     '<figcaption class="'+cls+'-credit">'+modelPhotoCreditHTML(photo)+"</figcaption></figure>";
 }
@@ -25373,6 +25527,8 @@ function loadHtml2Pdf(){
   html2pdfPromise=new Promise(function(resolve,reject){
     var s=document.createElement("script");
     s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+    s.integrity="sha384-Yv5O+t3uE3hunW8uyrbpPW3iw6/5/Y7HitWJBLgqfMoA36NogMmy+8wWZMpn3HWc";
+    s.crossOrigin="anonymous";
     s.onload=function(){
       if(window.html2pdf)resolve(window.html2pdf);
       else{html2pdfPromise=null;s.remove();reject(new Error("html2pdf não carregou"))}
@@ -25524,6 +25680,7 @@ function downloadPrintDocFallback(title,filename,bodyHTML){
    parâmetro download do Storage (Content-Disposition attachment),
    também sem navegar nem abrir aba. */
 function downloadUrlAsFile(url,filename,btn){
+  url=safeUrl(url);
   if(!url){toast("O PDF ainda não está pronto. Tente de novo em instantes.");return Promise.resolve()}
   if(btn&&btn.dataset&&btn.dataset.pdfBusy)return Promise.resolve();
   var label=btn?btn.textContent:"";
@@ -25816,6 +25973,15 @@ function initAuth(){
   });
   sb.auth.onAuthStateChange(function(event,session){
     if(demoExtraActive())return;
+    if(event==="PASSWORD_RECOVERY"){
+      passwordRecovery=true;
+      if(session&&session.user){
+        state.logged=true;state.user=session.user;state.userEmail=session.user.email||"";
+        updateTopLogin();
+        if(authBootDone)enterApp(session.user);
+      }
+      return;
+    }
     if(event==="SIGNED_IN"&&session&&session.user){
       if(state.logged&&state.user&&state.user.id===session.user.id)return;
       state.logged=true;state.user=session.user;state.userEmail=session.user.email||"";
@@ -25836,30 +26002,34 @@ function updateTopLogin(){
 }
 if(window.matchMedia){var topLoginMq=window.matchMedia("(max-width:760px)");if(topLoginMq.addEventListener)topLoginMq.addEventListener("change",updateTopLogin);}
 
-/* ---------- área ADM (saldos Vigilant/getByte + operação) ----------
-   No design (sem back) usa dados fictícios de demonstração.
+/* ---------- área ADM (saldos das fontes + operação) ----------
+   No design (sem back) usa dados fictícios de demonstração, com
+   nomes genéricos e valores redondos inventados: nome de fornecedor,
+   painel, preço unitário e custo interno NÃO ficam neste arquivo
+   (auditoria 2026-12-24, frente A) — vêm do servidor, só para o
+   admin autenticado, nos campos label/sub/panelUrl de cada saldo.
    Com back, consome a Edge Function admin-overview:
-   GET  -> {balances, totals, recentPayments, recentSweeps, alertsQueue}
-   POST {action:"register-purchase", provider, credits, amountBrl} */
+   GET  -> {balances:{fonte_a,fonte_b,fonte_c,fonte_d,mensagens}, totals,
+            recentPayments, recentSweeps, alertsQueue}
+   POST {action:"register-purchase", provider:"fonte_a".., credits, amountBrl} */
 var DEMO_ADMIN={
   balances:{
-    vigilant:{credits:84,estDays:11,status:"baixo",source:"demonstração fictícia"},
-    getbyte:{balanceBrl:186.40,estDays:31,status:"ok",source:"demonstração fictícia"},
-    recupera:{balanceBrl:38.50,estDays:26,status:"ok",source:"demonstração fictícia"},
-    escavador:{balanceBrl:42.70,estDays:104,status:"ok",source:"demonstração fictícia",
-      creditosValidade:"2026-12-31",recorrenteMesBrl:12.32,
-      precos:{processoDiario:1.76,rede:2.20,leituraCnj:0.15},
+    fonte_a:{label:"Fonte de varreduras",sub:"Varreduras nos tribunais cobertos",balanceKind:"exact",credits:120,estDays:15,status:"ok",source:"demonstração fictícia"},
+    fonte_b:{label:"Fonte de descoberta",sub:"Descoberta nacional e situação do veículo",balanceKind:"calculated",balanceBrl:100,estDays:30,status:"ok",source:"demonstração fictícia"},
+    fonte_c:{label:"Fonte de restrição judicial",sub:"Restrição judicial do veículo",balanceKind:"calculated",balanceBrl:50,estDays:25,status:"ok",source:"demonstração fictícia"},
+    fonte_d:{label:"Fonte de vigilância diária",sub:"Vigilância diária de processos por CNJ",balanceKind:"exact",balanceBrl:80,estDays:90,status:"ok",source:"demonstração fictícia",
+      creditosValidade:"2027-12-31",recorrenteMesBrl:10,
       monitoramentos:{processos:2,novosProcessos:4,lista:[
         {tipo:"processo",cnj:"1001234-56.2026.8.26.0100"},
         {tipo:"processo",cnj:"2002345-67.2026.8.09.0051"},
         {tipo:"novos_processos"},{tipo:"novos_processos"},
         {tipo:"novos_processos"},{tipo:"novos_processos"}
       ]}},
-    whatsapp:{monthCostBrl:6.30,monthMessages:180,costPerMessageBrl:0.035,
-      totalCostBrl:12.60,totalMessages:360,status:"ok",source:"demonstração fictícia",
+    mensagens:{label:"Mensagens",sub:"Custo das mensagens enviadas",monthCostBrl:9,monthMessages:200,
+      totalCostBrl:18,totalMessages:400,status:"ok",source:"demonstração fictícia",
       byCategory:[
-        {category:"UTILITY",messages:150,costBrl:5.25},
-        {category:"AUTHENTICATION",messages:30,costBrl:1.05}
+        {category:"UTILITY",messages:150,costBrl:7},
+        {category:"AUTHENTICATION",messages:50,costBrl:2}
       ]}
   },
   totals:{users:128,subscriptionsActive:96,byPlan:{essencial:54,plus:31,frota:11},vehiclesMonitored:187,alertsPendingWhatsapp:3,alertsPendingEmail:1,consultations30d:214},
@@ -25876,10 +26046,10 @@ var DEMO_ADMIN={
     {createdAt:"2026-12-14T18:03:00-03:00",amountBrl:69.86,status:"pending",kind:"assinatura",customerEmail:"cliente4@exemplo.com"}
   ],
   recentSweeps:[
-    {startedAt:"2026-12-15T09:30:00-03:00",source:"Vigilant",vehiclesChecked:42,alertsCreated:3,costBrl:4.20},
-    {startedAt:"2026-12-15T06:00:00-03:00",source:"getByte",vehiclesChecked:18,alertsCreated:1,costBrl:14.22},
-    {startedAt:"2026-12-14T21:30:00-03:00",source:"Vigilant",vehiclesChecked:37,alertsCreated:0,costBrl:3.70},
-    {startedAt:"2026-12-14T18:00:00-03:00",source:"getByte",vehiclesChecked:12,alertsCreated:2,costBrl:9.48}
+    {startedAt:"2026-12-15T09:30:00-03:00",sourceLabel:"Fonte de varreduras",vehiclesChecked:40,alertsCreated:3,costBrl:6.40},
+    {startedAt:"2026-12-15T06:00:00-03:00",sourceLabel:"Fonte de descoberta",vehiclesChecked:20,alertsCreated:1,costBrl:11.30},
+    {startedAt:"2026-12-14T21:30:00-03:00",sourceLabel:"Fonte de varreduras",vehiclesChecked:35,alertsCreated:0,costBrl:5.90},
+    {startedAt:"2026-12-14T18:00:00-03:00",sourceLabel:"Fonte de descoberta",vehiclesChecked:10,alertsCreated:2,costBrl:8.20}
   ]
 };
 function isAdminUser(){
@@ -26457,11 +26627,11 @@ function updateAdminVisibility(){
     if(moderator)el.hidden=true;
   });
   var entryTitle=document.getElementById("adm-entry-title");
-  if(entryTitle)entryTitle.textContent=moderator?"Área ADM — usuários e chamados":"Área ADM — saldos Vigilant e getByte";
+  if(entryTitle)entryTitle.textContent=moderator?"Área ADM — usuários e chamados":"Área ADM — saldos das fontes";
   var entrySub=document.getElementById("adm-entry-sub");
   if(entrySub)entrySub.textContent=moderator?"Edite usuários, bloqueie contas e responda os chamados.":"Veja os créditos disponíveis e registre recarga para nunca deixar faltar.";
   var acctSub=document.getElementById("adm-acct-sub");
-  if(acctSub)acctSub.textContent=moderator?"Usuários e chamados":"Saldos Vigilant e getByte, clientes, pagamentos e varreduras";
+  if(acctSub)acctSub.textContent=moderator?"Usuários e chamados":"Saldos das fontes, clientes, pagamentos e varreduras";
   applyAdmRoleTabs();
   var flagItem=document.getElementById("adm-flag-item");
   if(flagItem)flagItem.hidden=!isAdmin;
@@ -26510,24 +26680,22 @@ function admDaysText(days){
   if(n<=0)return "Sem cobertura — recarregar já";
   return "≈ "+fmtNum(Math.round(n))+(Math.round(n)===1?" dia":" dias")+" no ritmo atual";
 }
-/* Painel de cada fornecedor (botão Acessar sistema do cartão). */
-var ADM_PROVIDER_PANEL={
-  vigilant:"https://vigilant.trackjud.com.br",
-  getbyte:"https://getbyte.co/login",
-  recupera:"https://www.recuperabigtechmundial.com",
-  escavador:"https://api.escavador.com/painel",
-  whatsapp:"https://business.facebook.com/wa/manage/home/"
-};
+/* Painel de cada fonte (botão Acessar sistema do cartão): a URL vem
+   do servidor em b.panelUrl, só para o admin — nunca neste arquivo. */
+function admPanelUrl(b){
+  var u=safeUrl(b&&b.panelUrl);
+  return /^https:\/\//i.test(u)?u:"";
+}
 /* De onde vem o saldo, em português simples (nada de código cru).
-   Vigilant e Escavador: saldo exato da API (source "api") ou o
-   último exato conhecido (source "api_cache", com fetchedAt) —
-   nunca "calculado". getByte e Recupera: calculado pelas
+   balanceKind "exact" (do servidor): saldo exato da API (source
+   "api") ou o último exato conhecido (source "api_cache", com
+   fetchedAt) — nunca "calculado". "calculated": calculado pelas
    recargas e usos registrados. */
 function admSourceLabel(provider,b){
   if(b&&b.loading)return "";
   var src=String((b&&b.source)||"").toLowerCase().trim();
   if(src.indexOf("demonstra")>=0)return "Demonstração · dados fictícios";
-  if(provider==="vigilant"||provider==="escavador"){
+  if(b&&b.balanceKind==="exact"){
     if(src==="api_cache"){
       var fetched=b&&b.fetchedAt;
       var when="";
@@ -26557,10 +26725,11 @@ function admFmtCnj(v){
     return digits.slice(0,7)+"-"+digits.slice(7,9)+"."+digits.slice(9,13)+"."+digits.slice(13,14)+"."+digits.slice(14,16)+"."+digits.slice(16,20);
   return s;
 }
-/* Detalhes do cartão do Escavador: validade dos créditos,
-   monitoramentos ativos (com a lista resumida), custo recorrente
-   e preços por unidade — tudo do balances.escavador do back. */
-function admEscavadorDetails(b){
+/* Detalhes do cartão da fonte de vigilância diária: validade dos
+   créditos, monitoramentos ativos (com a lista resumida), custo
+   recorrente e preços por unidade — tudo do servidor (balances.fonte_d);
+   preço que o servidor não mandar simplesmente não aparece. */
+function admFonteDDetails(b){
   if(!b||b.loading)return "";
   var lines=[];
   if(b.creditosValidade){
@@ -26578,7 +26747,7 @@ function admEscavadorDetails(b){
     lines.push('<p><b>Monitoramentos ativos:</b> '+fmtNum(processos)+(processos===1?" processo diário":" processos diários")+
       ' · '+fmtNum(redes)+(redes===1?" rede de novos processos":" redes de novos processos")+'</p>');
     if(lista.length){
-      lines.push('<ul class="adm-esc-list">'+lista.map(function(it){
+      lines.push('<ul class="adm-fonte-list">'+lista.map(function(it){
         it=it||{};
         if(it.tipo==="novos_processos")return '<li>Rede de novos processos</li>';
         var cnj=it.cnj||it.numeroCnj||it.numero_cnj||it.numero||it.processo;
@@ -26594,14 +26763,16 @@ function admEscavadorDetails(b){
   var precoProcesso=admPickNum(precos,["processoDiario","processo_diario","processo","monitoramentoProcesso","monitoramento","diario"]);
   var precoRede=admPickNum(precos,["rede","novosProcessos","novos_processos","redeNovosProcessos","monitoramentoNovosProcessos"]);
   var precoLeitura=admPickNum(precos,["leituraCnj","leitura_cnj","leitura","cnj","consultaCnj"]);
-  lines.push('<p>Processo diário '+esc(fmtMoney(precoProcesso===null?1.76:precoProcesso))+
-    ' · Rede '+esc(fmtMoney(precoRede===null?2.20:precoRede))+
-    ' · Leitura CNJ ≈ '+esc(fmtMoney(precoLeitura===null?0.15:precoLeitura))+'</p>');
-  return '<div class="adm-esc-details">'+lines.join("")+'</div>';
+  if(precoProcesso!==null&&precoRede!==null&&precoLeitura!==null)
+    lines.push('<p>Processo diário '+esc(fmtMoney(precoProcesso))+
+      ' · Rede '+esc(fmtMoney(precoRede))+
+      ' · Leitura CNJ ≈ '+esc(fmtMoney(precoLeitura))+'</p>');
+  return '<div class="adm-fonte-details">'+lines.join("")+'</div>';
 }
-/* Cartão do WhatsApp · Meta: é gasto cobrado no cartão, não saldo —
-   por isso não tem Registrar recarga nem texto de cobertura. */
-function admWhatsappCard(b){
+/* Cartão de mensagens: é gasto cobrado no cartão, não saldo —
+   por isso não tem Registrar recarga nem texto de cobertura.
+   Título e painel vêm do servidor (label/panelUrl). */
+function admMensagensCard(b){
   b=b||{};
   var known=b.status==="ok";
   var st=known?"ok":"desconhecido";
@@ -26614,9 +26785,9 @@ function admWhatsappCard(b){
     var when="";
     if(fetched&&(/^\d{2}\/\d{2}\/\d{4}$/.test(String(fetched))||!isNaN(new Date(fetched).getTime())))
       when=" · "+fmtDateBR(fetched);
-    sourceLabel="Último gasto exato da Meta"+when;
+    sourceLabel="Último gasto exato"+when;
   }
-  else sourceLabel="Gasto exato, direto da Meta";
+  else sourceLabel="Gasto exato, direto da fonte";
   var details="";
   if(known){
     var monthMessages=admPickNum(b,["monthMessages"]);
@@ -26641,14 +26812,14 @@ function admWhatsappCard(b){
     details='<div class="adm-wa-details">'+lines.join("")+'</div>';
   }
   return '<article class="adm-balance st-'+st+'">'+
-    '<div class="adm-balance-top"><div><h3>WhatsApp · Meta</h3><p class="adm-sub">Custo das mensagens enviadas</p></div>'+
+    '<div class="adm-balance-top"><div><h3>'+esc(b.label||"Mensagens")+'</h3><p class="adm-sub">'+esc(b.sub||"Custo das mensagens enviadas")+'</p></div>'+
     '<span class="adm-seal st-'+st+'">'+esc(admStatusLabel(st))+'</span></div>'+
     '<p class="adm-amount">'+(known?esc(fmtMoney(b.monthCostBrl)):"—")+'</p>'+
     '<p class="adm-days">gasto neste mês</p>'+
     details+
     '<p class="adm-source">'+esc(sourceLabel)+'</p>'+
     '<div class="adm-balance-actions">'+
-    '<a class="btn btn-ghost" href="'+esc(ADM_PROVIDER_PANEL.whatsapp)+'" target="_blank" rel="noopener">Acessar sistema ↗</a>'+
+    (admPanelUrl(b)?'<a class="btn btn-ghost" href="'+esc(admPanelUrl(b))+'" target="_blank" rel="noopener">Acessar sistema ↗</a>':'')+
     '</div>'+
     '</article>';
 }
@@ -26659,15 +26830,16 @@ function admBalanceCard(provider,title,sub,amountHtml,b,extraHtml){
   if(b.loading)warn="";
   else if(st==="critico")warn='<p class="adm-recharge st-critico">🚨 Recarregar agora: o crédito pode acabar e a vigilância parar.</p>';
   else if(st==="baixo")warn='<p class="adm-recharge st-baixo">⚠ Recarregar em breve: o saldo está baixo para o ritmo atual.</p>';
-  else if(st==="desconhecido"&&(provider==="getbyte"||provider==="recupera"))warn='<p class="adm-recharge st-baixo">Primeira vez aqui: abra o painel da '+(provider==="getbyte"?"getByte":"Recupera")+', veja o saldo atual e registre esse valor em Registrar recarga. Daí em diante o saldo fica certo sozinho.</p>';
+  else if(st==="desconhecido"&&b.balanceKind==="calculated")warn='<p class="adm-recharge st-baixo">Primeira vez aqui: abra o painel da fonte, veja o saldo atual e registre esse valor em Registrar recarga. Daí em diante o saldo fica certo sozinho.</p>';
   else if(st==="desconhecido")warn='<p class="adm-recharge st-baixo">⚠ Sem leitura do saldo: confira no provedor e registre a recarga aqui.</p>';
   var sourceLabel=admSourceLabel(provider,b);
-  /* regra ligada no back: saldo da Recupera e do Escavador abaixo
-     de R$ 15 avisa por e-mail e WhatsApp — a linha lembra disso
-     no cartão (no Escavador, depois dos detalhes dele) */
-  var ruleNote=((provider==="recupera"||provider==="escavador")&&!b.loading)?"🔔 Saldo abaixo de R$ 15: aviso automático por e-mail e WhatsApp.":"";
-  var infoLines=[sourceLabel,provider==="escavador"?"":ruleNote].filter(Boolean).map(esc).join("<br>");
-  var panelUrl=ADM_PROVIDER_PANEL[provider];
+  /* limiar de aviso de saldo baixo vem do servidor
+     (b.lowBalanceAlertBrl) — a linha lembra disso no cartão
+     (na fonte_d, depois dos detalhes dela) */
+  var limiar=admPickNum(b,["lowBalanceAlertBrl"]);
+  var ruleNote=(limiar!==null&&!b.loading)?"🔔 Saldo abaixo de "+fmtMoney(limiar)+": aviso automático por e-mail e WhatsApp.":"";
+  var infoLines=[sourceLabel,provider==="fonte_d"?"":ruleNote].filter(Boolean).map(esc).join("<br>");
+  var panelUrl=admPanelUrl(b);
   return '<article class="adm-balance st-'+st+'">'+
     '<div class="adm-balance-top"><div><h3>'+esc(title)+'</h3><p class="adm-sub">'+esc(sub)+'</p></div>'+
     '<span class="adm-seal st-'+st+'">'+esc(b.loading?"● Carregando…":admStatusLabel(st))+'</span></div>'+
@@ -26675,7 +26847,7 @@ function admBalanceCard(provider,title,sub,amountHtml,b,extraHtml){
     '<p class="adm-days">'+esc(b.loading?"Buscando o saldo…":admDaysText(b.estDays))+'</p>'+
     (infoLines?'<p class="adm-source">'+infoLines+'</p>':'')+
     (extraHtml||"")+
-    (provider==="escavador"&&ruleNote?'<p class="adm-source">'+esc(ruleNote)+'</p>':'')+
+    (provider==="fonte_d"&&ruleNote?'<p class="adm-source">'+esc(ruleNote)+'</p>':'')+
     warn+
     '<div class="adm-balance-actions">'+
     '<button class="btn '+(st==="ok"?"btn-ghost":"btn-accent")+'" data-adm-recharge="'+provider+'" type="button"'+(b.loading?" disabled":"")+'>Registrar recarga</button>'+
@@ -26757,8 +26929,8 @@ function updateAdmOverview(){
   var lb=document.getElementById("adm-tab-badge-negociacoes");
   if(lb){lb.hidden=!admCounts.leadsNew;lb.textContent=admCounts.leadsNew||""}
   var bal=(state.admin&&state.admin.balances)||{};
-  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{},escBal=bal.escavador||{};
-  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0||["baixo","critico"].indexOf(escBal.status)>=0;
+  var fa=bal.fonte_a||{},fb=bal.fonte_b||{},fc=bal.fonte_c||{},fd=bal.fonte_d||{};
+  var needsRecharge=["baixo","critico"].indexOf(fa.status)>=0||["baixo","critico"].indexOf(fb.status)>=0||["baixo","critico"].indexOf(fc.status)>=0||["baixo","critico"].indexOf(fd.status)>=0;
   var ab=document.getElementById("adm-tab-badge-apis");
   if(ab)ab.hidden=!needsRecharge;
   /* cartões de número da Visão geral */
@@ -26778,15 +26950,16 @@ function updateAdmOverview(){
   admOvSet("adm-ov-coupons-num",admCounts.couponsActive===null?"—":fmtNum(admCounts.couponsActive));
   admOvSet("adm-ov-coupons-sub",admCounts.couponsActive===null?"carregando…":(admCounts.couponsActive===1?"cupom valendo agora":"cupons valendo agora"));
   /* estado resumido das APIs */
-  admOvApi("vigilant",vig,(vig.credits===null||vig.credits===undefined)?"—":fmtNum(vig.credits)+" créditos");
-  admOvApi("getbyte",gb,(gb.balanceBrl===null||gb.balanceBrl===undefined)?"—":fmtMoney(gb.balanceBrl));
+  admOvApi("fonte_a",fa,(fa.credits===null||fa.credits===undefined)?"—":fmtNum(fa.credits)+" créditos");
+  admOvApi("fonte_b",fb,(fb.balanceBrl===null||fb.balanceBrl===undefined)?"—":fmtMoney(fb.balanceBrl));
 }
 function admOvApi(provider,b,saldo){
-  var prefix=provider==="vigilant"?"vig":"gb";
+  var prefix=provider==="fonte_a"?"a":"b";
   var st=["ok","baixo","critico"].indexOf(b.status)>=0?b.status:"desconhecido";
   var loaded=!!(state.admin&&state.admin.balances);
   admOvSet("adm-ov-"+prefix+"-saldo",loaded?saldo:"—");
-  admOvSet("adm-ov-"+prefix+"-sub",loaded?admDaysText(b.estDays):(provider==="vigilant"?"Varreduras nos tribunais cobertos":"Descoberta nacional e situação do veículo"));
+  if(loaded&&b.label)admOvSet("adm-ov-"+prefix+"-title",b.label);
+  admOvSet("adm-ov-"+prefix+"-sub",loaded?admDaysText(b.estDays):(provider==="fonte_a"?"Varreduras nos tribunais cobertos":"Descoberta nacional e situação do veículo"));
   var seal=document.getElementById("adm-ov-"+prefix+"-seal");
   if(seal){
     seal.className="adm-seal st-"+st;
@@ -26800,19 +26973,19 @@ function renderAdmin(data){
   adminCache.data=data;adminCache.at=Date.now();adminCache.skeleton=false;
   document.getElementById("tab-adm").removeAttribute("aria-busy");
   var bal=(data&&data.balances)||{};
-  var vig=bal.vigilant||{},gb=bal.getbyte||{},rec=bal.recupera||{},escBal=bal.escavador||{};
+  var fa=bal.fonte_a||{},fb=bal.fonte_b||{},fc=bal.fonte_c||{},fd=bal.fonte_d||{};
   document.getElementById("adm-balances").innerHTML=
-    admBalanceCard("vigilant","Vigilant","Varreduras nos tribunais cobertos",
-      (vig.credits===null||vig.credits===undefined?"—":fmtNum(vig.credits))+' <small>créditos</small>',vig)+
-    admBalanceCard("getbyte","getByte","Descoberta nacional e situação do veículo",
-      (gb.balanceBrl===null||gb.balanceBrl===undefined?"—":esc(fmtMoney(gb.balanceBrl))),gb)+
-    admBalanceCard("recupera","Recupera Big Tech","Renajud — restrição judicial do veículo",
-      (rec.balanceBrl===null||rec.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(rec.balanceBrl))),rec)+
-    admBalanceCard("escavador","Escavador","Vigilância diária de processos por CNJ",
-      (escBal.balanceBrl===null||escBal.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(escBal.balanceBrl))),escBal,
-      admEscavadorDetails(escBal))+
-    admWhatsappCard(bal.whatsapp);
-  var needsRecharge=["baixo","critico"].indexOf(vig.status)>=0||["baixo","critico"].indexOf(gb.status)>=0||["baixo","critico"].indexOf(rec.status)>=0||["baixo","critico"].indexOf(escBal.status)>=0;
+    admBalanceCard("fonte_a",fa.label||"Fonte de varreduras",fa.sub||"Varreduras nos tribunais cobertos",
+      (fa.credits===null||fa.credits===undefined?"—":fmtNum(fa.credits))+' <small>créditos</small>',fa)+
+    admBalanceCard("fonte_b",fb.label||"Fonte de descoberta",fb.sub||"Descoberta nacional e situação do veículo",
+      (fb.balanceBrl===null||fb.balanceBrl===undefined?"—":esc(fmtMoney(fb.balanceBrl))),fb)+
+    admBalanceCard("fonte_c",fc.label||"Fonte de restrição judicial",fc.sub||"Restrição judicial do veículo",
+      (fc.balanceBrl===null||fc.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(fc.balanceBrl))),fc)+
+    admBalanceCard("fonte_d",fd.label||"Fonte de vigilância diária",fd.sub||"Vigilância diária de processos por CNJ",
+      (fd.balanceBrl===null||fd.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(fd.balanceBrl))),fd,
+      admFonteDDetails(fd))+
+    admMensagensCard(bal.mensagens);
+  var needsRecharge=["baixo","critico"].indexOf(fa.status)>=0||["baixo","critico"].indexOf(fb.status)>=0||["baixo","critico"].indexOf(fc.status)>=0||["baixo","critico"].indexOf(fd.status)>=0;
   document.querySelectorAll("[data-adm-badge]").forEach(function(el){el.hidden=!needsRecharge});
   var t=(data&&data.totals)||{},bp=t.byPlan||{};
   document.getElementById("adm-totals").innerHTML=
@@ -26836,7 +27009,7 @@ function renderAdmin(data){
   }).join(""):'<li class="adm-empty">Nenhum pagamento recente.</li>';
   var sweeps=(data&&data.recentSweeps)||[];
   document.getElementById("adm-sweeps").innerHTML=sweeps.length?sweeps.map(function(sw){
-    return '<li class="adm-row"><div><b>'+esc(sw.source||"Varredura")+'</b><span>'+esc(fmtDateTimeBR(sw.startedAt))+' · '+fmtNum(sw.vehiclesChecked)+' veículos checados · '+fmtNum(sw.alertsCreated)+(Number(sw.alertsCreated)===1?' alerta':' alertas')+'</span></div>'+
+    return '<li class="adm-row"><div><b>'+esc(sw.sourceLabel||"Varredura")+'</b><span>'+esc(fmtDateTimeBR(sw.startedAt))+' · '+fmtNum(sw.vehiclesChecked)+' veículos checados · '+fmtNum(sw.alertsCreated)+(Number(sw.alertsCreated)===1?' alerta':' alertas')+'</span></div>'+
       '<div class="adm-right"><b>'+esc(fmtMoney(sw.costBrl))+'</b><span>custo</span></div></li>';
   }).join(""):'<li class="adm-empty">Nenhuma varredura registrada ainda.</li>';
   updateAdmOverview();
@@ -26942,18 +27115,18 @@ function scheduleAdminPrefetch(){
   else adminCache.prefetchTimer=setTimeout(run,1500);
 }
 function openRecharge(provider){
-  var isVig=provider==="vigilant";
-  var providerName=isVig?"Vigilant":(provider==="recupera"?"Recupera Big Tech":(provider==="escavador"?"Escavador":"getByte"));
-  var panelName=isVig?"Vigilant":(provider==="recupera"?"Recupera":(provider==="escavador"?"Escavador":"getByte"));
-  var panelArticle=provider==="escavador"?"do":"da";
+  var isCredits=provider==="fonte_a";
   var provBalance=state.admin&&state.admin.balances&&state.admin.balances[provider];
-  var firstTime=!isVig&&(!provBalance||["ok","baixo","critico"].indexOf(provBalance.status)<0);
-  openModal('<h2 id="modal-title">Registrar recarga — '+providerName+'</h2>'+
-    '<p class="sub">'+(firstTime?"Primeira vez aqui: informe o saldo atual que aparece no painel "+panelArticle+" "+panelName+". Daí em diante o saldo fica certo sozinho.":"Comprou crédito? Registre aqui para o saldo e os dias de cobertura ficarem certos e nunca faltar.")+'</p>'+
+  var providerName=(provBalance&&provBalance.label)||"Fonte";
+  var panelName=(provBalance&&provBalance.panelName)||providerName;
+  var panelArticle=(provBalance&&provBalance.panelArticle)||"da";
+  var firstTime=!isCredits&&(!provBalance||["ok","baixo","critico"].indexOf(provBalance.status)<0);
+  openModal('<h2 id="modal-title">Registrar recarga — '+esc(providerName)+'</h2>'+
+    '<p class="sub">'+(firstTime?"Primeira vez aqui: informe o saldo atual que aparece no painel "+panelArticle+" "+esc(panelName)+". Daí em diante o saldo fica certo sozinho.":"Comprou crédito? Registre aqui para o saldo e os dias de cobertura ficarem certos e nunca faltar.")+'</p>'+
     '<form id="form-recharge" novalidate>'+
-    '<div class="field"><label class="f" for="rec-credits">Créditos comprados'+(isVig?"":" (se houver)")+'</label><input id="rec-credits" inputmode="numeric" placeholder="Ex.: 200" autocomplete="off"></div>'+
-    '<div class="field"><label class="f" for="rec-amount">'+(firstTime?"Saldo atual no painel "+panelArticle+" "+panelName+" (R$)":"Valor pago (R$)"+(isVig?" (se quiser anotar)":""))+'</label><input id="rec-amount" inputmode="decimal" placeholder="Ex.: 20,00" autocomplete="off"></div>'+
-    '<p class="hint" id="rec-hint">'+(firstTime?"Informe o saldo atual do painel "+panelArticle+" "+panelName+" no campo de valor (R$) acima.":"Preencha créditos, valor, ou os dois.")+'</p>'+
+    '<div class="field"><label class="f" for="rec-credits">Créditos comprados'+(isCredits?"":" (se houver)")+'</label><input id="rec-credits" inputmode="numeric" placeholder="Ex.: 200" autocomplete="off"></div>'+
+    '<div class="field"><label class="f" for="rec-amount">'+(firstTime?"Saldo atual no painel "+panelArticle+" "+esc(panelName)+" (R$)":"Valor pago (R$)"+(isCredits?" (se quiser anotar)":""))+'</label><input id="rec-amount" inputmode="decimal" placeholder="Ex.: 20,00" autocomplete="off"></div>'+
+    '<p class="hint" id="rec-hint">'+(firstTime?"Informe o saldo atual do painel "+panelArticle+" "+esc(panelName)+" no campo de valor (R$) acima.":"Preencha créditos, valor, ou os dois.")+'</p>'+
     '<button class="btn btn-accent btn-block" type="submit" style="padding:16px;margin-top:14px">Salvar recarga</button></form>');
   document.getElementById("form-recharge").addEventListener("submit",function(e){
     e.preventDefault();
@@ -26973,25 +27146,12 @@ function openRecharge(provider){
     }
     if(!BACKEND_READY){
       var data=state.admin||JSON.parse(JSON.stringify(DEMO_ADMIN));
-      if(isVig){
-        var v=data.balances.vigilant;
-        v.credits=(Number(v.credits)||0)+(credits||0);
-        v.estDays=Math.max(1,Math.round(v.credits/8));
-        v.status=v.credits>=100?"ok":(v.credits>=30?"baixo":"critico");
-      }else{
-        var g=data.balances[provider]||(data.balances[provider]={});
-        g.balanceBrl=Math.round(((Number(g.balanceBrl)||0)+(amountBrl||0))*100)/100;
-        if(provider==="escavador"){
-          g.estDays=Math.max(1,Math.round(g.balanceBrl/(Number(g.recorrenteMesBrl)||12.32)*30));
-          g.status=g.balanceBrl>=15?"ok":(g.balanceBrl>=5?"baixo":"critico");
-        }else if(provider==="recupera"){
-          g.estDays=Math.max(1,Math.round(g.balanceBrl/1.5));
-          g.status=g.balanceBrl>=15?"ok":(g.balanceBrl>=5?"baixo":"critico");
-        }else{
-          g.estDays=Math.max(1,Math.round(g.balanceBrl/6));
-          g.status=g.balanceBrl>=150?"ok":(g.balanceBrl>=50?"baixo":"critico");
-        }
-      }
+      /* demonstração: só soma e marca ok, sem limiar nem ritmo reais */
+      var g=data.balances[provider]||(data.balances[provider]={});
+      if(isCredits)g.credits=(Number(g.credits)||0)+(credits||0);
+      else g.balanceBrl=Math.round(((Number(g.balanceBrl)||0)+(amountBrl||0))*100)/100;
+      g.estDays=(Number(g.estDays)||0)+30;
+      g.status="ok";
       renderAdmin(data);
       done("Recarga registrada (demonstração). Saldo atualizado.");
       return;
@@ -27242,7 +27402,7 @@ function admUserAction(body,fallback){
       var email=String(body.email||"").trim().toLowerCase();
       var exists=state.demoUsers.some(function(x){return String(x.email||"").toLowerCase()===email});
       if(exists)return Promise.reject(new Error("Já existe um usuário com esse e-mail (demonstração)."));
-      var generated=body.password?null:("Alerta-"+Math.random().toString(36).slice(2,8));
+      var generated=body.password?null:("Alerta-"+secureRandomString(10));
       var plan=body.plan&&body.plan!=="free"?body.plan:null;
       var novo={
         id:"demo-user-"+Date.now(),email:email,full_name:body.full_name||"Sem nome",
@@ -27534,7 +27694,7 @@ function renderAfiliados(d,demo){
   var share=document.getElementById("aff-share");
   if(share)share.addEventListener("click",function(){
     var text="Conhece o Alerta Total? Ele vigia se o banco está procurando seu carro financiado e avisa no WhatsApp antes do guincho. Cria sua conta pelo meu link: "+d.link;
-    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
   });
   var savePix=document.getElementById("aff-save-pix");
   if(savePix)savePix.addEventListener("click",function(){
@@ -27652,22 +27812,33 @@ function renderAdminAfiliados(data){
   });
   payoutsBox.querySelectorAll("[data-aff-payout-paid]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      if(!window.confirm("Você já pagou este saque no Pix do afiliado? Marcar como pago fecha a solicitação."))return;
-      btn.disabled=true;
-      invokeFn("affiliate",{action:"admin_payout_decide",payout_id:btn.dataset.affPayoutPaid,decision:"pago"}).then(function(){
-        toast("Saque marcado como pago. ✅");loadAdminAfiliados();
-      }).catch(function(err){btn.disabled=false;toast(err.message)});
+      admConfirmModal({
+        title:"Marcar saque como pago?",
+        body:"Você já pagou este saque no Pix do afiliado? Marcar como pago fecha a solicitação.",
+        confirmLabel:"✅ Já paguei, marcar como pago",
+        onConfirm:function(){
+          btn.disabled=true;
+          invokeFn("affiliate",{action:"admin_payout_decide",payout_id:btn.dataset.affPayoutPaid,decision:"pago"}).then(function(){
+            toast("Saque marcado como pago. ✅");loadAdminAfiliados();
+          }).catch(function(err){btn.disabled=false;toast(err.message)});
+        }
+      });
     });
   });
   payoutsBox.querySelectorAll("[data-aff-payout-reject]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      var reason=window.prompt("Motivo da recusa (o afiliado vai ler):");
-      if(reason===null)return;
-      if(!reason.trim()){toast("Informe o motivo da recusa.");return}
-      btn.disabled=true;
-      invokeFn("affiliate",{action:"admin_payout_decide",payout_id:btn.dataset.affPayoutReject,decision:"recusado",reason:reason.trim()}).then(function(){
-        toast("Saque recusado e saldo liberado de volta para o afiliado.");loadAdminAfiliados();
-      }).catch(function(err){btn.disabled=false;toast(err.message)});
+      admConfirmModal({
+        title:"Recusar este saque?",
+        body:"O saldo volta para o afiliado e ele lê o motivo que você escrever.",
+        confirmLabel:"Recusar saque",
+        withReason:true,
+        onConfirm:function(reason){
+          btn.disabled=true;
+          invokeFn("affiliate",{action:"admin_payout_decide",payout_id:btn.dataset.affPayoutReject,decision:"recusado",reason:reason}).then(function(){
+            toast("Saque recusado e saldo liberado de volta para o afiliado.");loadAdminAfiliados();
+          }).catch(function(err){btn.disabled=false;toast(err.message)});
+        }
+      });
     });
   });
 }
@@ -27734,7 +27905,7 @@ if(formAdmCoupon)formAdmCoupon.addEventListener("submit",function(e){
   }
   if(!BACKEND_READY){
     var data=demoCouponsData();
-    var newCode=code||("CUPOM"+Math.random().toString(36).slice(2,7).toUpperCase());
+    var newCode=code||("CUPOM"+secureRandomString(6,"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"));
     if(data.coupons.some(function(c){return String(c.code).toUpperCase()===newCode})){
       done();
       admCouponHint("Já existe um cupom com o código "+newCode+". Escolha outro.","error");
@@ -27870,7 +28041,7 @@ function renderAdminTickets(tickets){
     var url=String(t.image_url||"");
     var hasImg=/^(https?:\/\/|data:image\/)/i.test(url);
     var thumb=hasImg
-      ?'<button class="adm-ticket-thumb" type="button" data-ticket-img="'+esc(t.id)+'" aria-label="Ampliar o print do erro de '+esc(t.user_name||"cliente")+'"><img src="'+esc(url)+'" alt="Print do erro enviado pelo cliente" loading="lazy"><span>🔍 Ampliar print</span></button>'
+      ?'<button class="adm-ticket-thumb" type="button" data-ticket-img="'+esc(t.id)+'" aria-label="Ampliar o print do erro de '+esc(t.user_name||"cliente")+'"><img src="'+esc(safeUrl(url))+'" alt="Print do erro enviado pelo cliente" loading="lazy"><span>🔍 Ampliar print</span></button>'
       :'<div class="adm-ticket-noimg">Sem imagem neste chamado</div>';
     var refund=refundStatusText(t.refund_status);
     return '<article class="adm-ticket">'+thumb+
@@ -27992,9 +28163,9 @@ function openTicketImage(ticket){
   if(!ticket||!ticket.image_url)return;
   openModal('<h2 id="modal-title">Print do erro</h2>'+
     '<p class="sub">'+esc(ticket.user_name||"Cliente")+' · '+esc(fmtDateTimeBR(ticket.created_at))+'</p>'+
-    '<img class="ticket-modal-img" src="'+esc(ticket.image_url)+'" alt="Print do erro enviado pelo cliente, em tamanho ampliado">'+
+    '<img class="ticket-modal-img" src="'+esc(safeUrl(ticket.image_url))+'" alt="Print do erro enviado pelo cliente, em tamanho ampliado">'+
     '<div class="adm-user-actions">'+
-    '<a class="btn btn-ghost" href="'+esc(ticket.image_url)+'" target="_blank" rel="noopener noreferrer">Abrir imagem em tamanho real</a>'+
+    '<a class="btn btn-ghost" href="'+esc(safeUrl(ticket.image_url))+'" target="_blank" rel="noopener noreferrer">Abrir imagem em tamanho real</a>'+
     '<button class="btn btn-brand" id="btn-ticket-img-close" type="button">Fechar</button>'+
     '</div>');
   document.getElementById("btn-ticket-img-close").addEventListener("click",closeModal);
@@ -28092,8 +28263,8 @@ function renderAdminLeads(data){
           return "<li>• "+(bm?"Banco: "+bankWithLogoHTML(bm[1]):esc(x))+"</li>";
         }).join("")+"</ul>"
       :"";
-    var link=String(l.whatsapp_link||"");
-    var waBtn=/^https:\/\//i.test(link)
+    var link=safeUrl(l.whatsapp_link);
+    var waBtn=/^https:\/\/wa\.me\//i.test(link)
       ?'<a class="btn btn-pix" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer" aria-label="Chamar '+esc(l.name||"cliente")+' no WhatsApp">Chamar no WhatsApp</a>'
       :"";
     var actions="";
@@ -28224,8 +28395,8 @@ function shrinkTicketImage(dataUrl){
   });
 }
 function prepareTicketImage(file){
-  if(!file||!/^image\//.test(file.type||""))
-    return Promise.reject(new Error("Escolha uma imagem: o print do erro, da galeria do celular."));
+  if(!file||["image/png","image/jpeg","image/webp"].indexOf(file.type||"")<0)
+    return Promise.reject(new Error("Escolha uma imagem PNG, JPG ou WebP: o print do erro, da galeria do celular."));
   if(file.size>12*1024*1024)
     return Promise.reject(new Error("Essa imagem é grande demais. Envie um print da tela, de até 3 MB."));
   return readTicketFile(file).then(function(dataUrl){
@@ -28366,7 +28537,7 @@ function openAdmCreateUser(){
     '<div class="field wide"><label class="f" for="adm-new-email">E-mail *</label><input id="adm-new-email" type="email" maxlength="160" placeholder="email@exemplo.com" autocomplete="off" autocapitalize="none" spellcheck="false"></div>'+
     '<div class="field wide"><label class="f" for="adm-new-whats">WhatsApp *</label><input id="adm-new-whats" type="tel" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678" autocomplete="off">'+
     '<p class="hint">Obrigatório: é para esse número que vão os alertas. A pessoa confirma com um código no primeiro acesso.</p></div>'+
-    '<div class="field wide"><label class="f" for="adm-new-pass">Senha (opcional)</label><input id="adm-new-pass" maxlength="72" placeholder="Vazio = gera uma senha e mostra aqui" autocomplete="off" autocapitalize="none" spellcheck="false">'+
+    '<div class="field wide"><label class="f" for="adm-new-pass">Senha (opcional)</label><input id="adm-new-pass" type="password" maxlength="72" placeholder="Vazio = gera uma senha e mostra aqui" autocomplete="new-password" autocapitalize="none" spellcheck="false">'+
     '<p class="hint">Se deixar vazio, o sistema gera a senha e você copia para passar para a pessoa.</p></div>'+
     (admin?'<div class="field wide"><label class="f" for="adm-new-role">Cargo</label><select id="adm-new-role">'+admRoleOptions("user")+'</select>'+
     '<p class="hint">Moderador só mexe em usuários e chamados — <b>sem acesso às APIs</b>. Admin vê tudo. Ninguém, nem admin, pode excluir a sua conta de dono. 👑</p></div>':"")+
@@ -28402,7 +28573,7 @@ function openAdmCreateUser(){
     if(!name)return fail("Informe o nome da pessoa.","adm-new-name");
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail("Informe um e-mail válido — é com ele que a pessoa entra.","adm-new-email");
     if(!validWhats(whats))return fail("Informe o WhatsApp da pessoa com DDD: celular com 9 na frente — ex.: (11) 91234-5678. Sem WhatsApp não cria: é para ele que vão os alertas.","adm-new-whats");
-    if(pass&&pass.length<6)return fail("A senha precisa de pelo menos 6 caracteres — ou deixe vazia para gerar.","adm-new-pass");
+    if(pass&&pass.length<8)return fail("A senha precisa de pelo menos 8 caracteres — ou deixe vazia para gerar.","adm-new-pass");
     if(days!=null&&days<=0)return fail("Os dias de acesso precisam ser maiores que zero — ou deixe vazio para permanente.","adm-new-days");
     if(cars!=null&&cars<0)return fail("Os carros permitidos não podem ser negativos.","adm-new-cars");
     var body={
@@ -29336,6 +29507,23 @@ ctEl("ct-file").addEventListener("change",function(){
     ctAttachError("Este PDF tem mais de 10 MB. Envie um arquivo menor (até 10 MB) para continuar.");
     this.value="";return;
   }
+  /* assinatura %PDF- conferida nos primeiros bytes (nome/tipo sozinhos
+     aceitam qualquer arquivo renomeado) — igual à CNH da locação */
+  var inputEl=this;
+  f.slice(0,5).arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf),assinatura="";
+    for(var i=0;i<bytes.length;i++)assinatura+=String.fromCharCode(bytes[i]);
+    if(assinatura!=="%PDF-"){
+      ctAttachError("Este arquivo não é um PDF de verdade. Escolha o contrato em PDF para continuar.");
+      inputEl.value="";ctState.file=null;return;
+    }
+    ctAceitarArquivo(f);
+  },function(){
+    ctAttachError("Não conseguimos ler este arquivo. Tente anexar de novo.");
+    inputEl.value="";
+  });
+});
+function ctAceitarArquivo(f){
   ctState.file=f;
   ctState.createdSendId=null;
   ctEl("ct-file-label").textContent=f.name;
@@ -29346,7 +29534,7 @@ ctEl("ct-file").addEventListener("change",function(){
   ctEl("ct-new-send-result").innerHTML="";
   if(ctNewRegen)ctNewRegen.reset();
   ctEl("ct-mode-self").scrollIntoView({behavior:"smooth",block:"center"});
-});
+}
 /* escolha do modo logo ao anexar: assinar eu mesmo x enviar ao cliente */
 function ctSetMode(mode){
   ctState.mode=mode;
@@ -29367,7 +29555,7 @@ ctEl("ct-btn-create").addEventListener("click",function(){
   function done(){btn.disabled=false;btn.textContent="Continuar e assinar eu mesmo"}
   if(!BACKEND_READY){
     var demo={id:"demo-contrato-"+Date.now(),title:title,status:"aguardando_assinatura",
-      verify_code:"AT-DEMO"+String(Math.floor(10+Math.random()*89)),
+      verify_code:"AT-DEMO"+secureRandomString(2,"0123456789"),
       created_at:new Date().toISOString(),expires_at:null,
       owner_name:"Cliente Demonstração",owner_email:"cliente@demonstracao.com.br"};
     ctDemoContracts().unshift(demo);
@@ -29408,7 +29596,7 @@ function ctFindContract(id){
   return null;
 }
 function ctSignedFilename(code){
-  code=String(code||"").trim();
+  code=String(code||"").trim().replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
   return code?"contrato-assinado-"+code+".pdf":"contrato-assinado.pdf";
 }
 /* baixa o PDF assinado direto para o aparelho (blob + download),
@@ -29441,6 +29629,7 @@ function ctDownload(id,btn){
    arquivo direto pelo mesmo mecanismo blob, com o código no nome */
 function ctWireSignedDownload(el,url,code){
   if(!el)return;
+  url=safeUrl(url);
   if(url){
     el.href=url;
     el.dataset.downloadUrl=url;
@@ -30011,7 +30200,7 @@ function ctShowDispatch(container,contractId,signUrl,data,onDone){
       if(channel==="meu_whatsapp"){
         var texto="Olá "+data.signer_name+"! Te enviei um contrato para assinar no Alerta Total. Toque no link para ler e assinar (o link "+validityPhrase+"): "+signUrl;
         ctDispatchLink(contractId,signUrl,"meu_whatsapp").catch(function(){});
-        window.open("https://wa.me/"+data.signer_whatsapp+"?text="+encodeURIComponent(texto),"_blank");
+        window.open("https://wa.me/"+String(data.signer_whatsapp||"").replace(/\D/g,"")+"?text="+encodeURIComponent(texto),"_blank","noopener");
         showStatus('<span class="ok">Abrindo o seu WhatsApp ✓ É só apertar enviar por lá.</span>');
         conclude("Contrato na sua lista ✓ Pendente de assinatura do seu cliente.",0);
         return;
@@ -30135,7 +30324,7 @@ ctEl("ct-btn-send-create").addEventListener("click",function(){
     if(ctState.createdSendId){prepared(ctState.createdSendId);return}
     if(!BACKEND_READY){
       var demo={id:"demo-contrato-"+Date.now(),title:title,status:"aguardando_assinatura",
-        verify_code:"AT-DEMO"+String(Math.floor(10+Math.random()*89)),
+        verify_code:"AT-DEMO"+secureRandomString(2,"0123456789"),
         created_at:new Date().toISOString(),expires_at:null,
         signer_contact_name:data.signer_name,sender_name:data.sender_name,
         owner_name:"Cliente Demonstração",owner_email:"cliente@demonstracao.com.br"};
@@ -30267,7 +30456,7 @@ function openSignContract(id){
     ctEl("ct-sign-loading").hidden=true;
     ctEl("ct-sign-body").hidden=false;
     if(originalUrl){
-      ctEl("ct-pdf-full").href=originalUrl;
+      ctEl("ct-pdf-full").href=safeUrl(originalUrl);
       ctEl("ct-pdf-full").hidden=false;
       ctEl("ct-pdf-wrap").hidden=false;
       ctPdfStart(originalUrl);
@@ -30347,6 +30536,8 @@ function ctPdfLoadLib(){
   ctPdf.libPromise=new Promise(function(resolve,reject){
     var s=document.createElement("script");
     s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e";
+    s.crossOrigin="anonymous";
     s.onload=function(){
       if(window.pdfjsLib){
         window.pdfjsLib.GlobalWorkerOptions.workerSrc=
@@ -30805,7 +30996,7 @@ function psHandleData(data){
   }else senderEl.hidden=true;
   psShow("body");
   if(data.original_url){
-    ctEl("ps-pdf-full").href=data.original_url;
+    ctEl("ps-pdf-full").href=safeUrl(data.original_url);
     ctEl("ps-pdf-full").hidden=false;
     ctEl("ps-pdf-wrap").hidden=false;
     ctPdfStart(data.original_url,PS_PDF_TARGET,function(){return psState.read});
@@ -31072,6 +31263,12 @@ ctEl("ps-code").addEventListener("input",function(){
 function psShowSuccess(contract,downloadUrl,verifyCode){
   stopPsCamera();
   ctPdfDestroy();
+  /* assinou: token, selfie, CPF e código saem da tela e do endereço */
+  publicSignToken="";psState.token=null;psState.selfieB64=null;
+  ["ps-code","ps-signer-cpf"].forEach(function(id){
+    var el=ctEl(id);if(el)el.value="";
+  });
+  scrubPublicToken("assinar");
   var code=verifyCode||(contract&&contract.verify_code)||"";
   ctEl("ps-success-code").textContent=code||"—";
   ctWireSignedDownload(ctEl("ps-success-download"),downloadUrl,code);
