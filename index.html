@@ -7278,7 +7278,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-25-0731";
+const APP_VERSION = "2026-12-25-0737";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -17968,7 +17968,7 @@ function finLocalVehicles(){
     var id=v.id||plateKey(v.plate);
     var f=finLocalStore[id]||null;
     var costs=finLocalCosts[id]||[];
-    var base={vehicle_id:id,plate:v.plate,plate_raw:plateKey(v.plate),model:v.model||"Veículo financiado",nickname:v.nickname||null,bank_gravame:v.bank&&v.bank.indexOf("Sem financiamento")!==0?v.bank:null,watch_paused:!!v.watchPaused,fipe_valor:finParseFipeCadastro(v.fipe),finance:f,costs:costs};
+    var base={vehicle_id:id,plate:v.plate,plate_raw:plateKey(v.plate),model:v.model||"Veículo financiado",nickname:v.nickname||null,bank_gravame:bankNameClean(v.bank)||null,watch_paused:!!v.watchPaused,fipe_valor:finParseFipeCadastro(v.fipe),finance:f,costs:costs};
     base.custos={total:finCustosDe(base).total,qtd:costs.length,por_tipo:null};
     base.quitacao_info=finQuitacaoInfo(f||{},base);
     base.computed=finCompute(f,base);
@@ -19844,11 +19844,52 @@ function effectiveLevelOf(v){
   if(v&&(v.closed||paidOffOf(v)))return 0;
   return (v&&typeof v.level==="number")?v.level:-1;
 }
+/* Texto de ausência NÃO é nome de banco (Andrew, 2026-12-25, caso
+   Tiggo): quando a consulta do gravame falha no cadastro, o back
+   manda bank="Sem financiamento encontrado no gravame" — e a tela
+   tratava isso como nome salvo, então a lupinha nunca aparecia no
+   card da Carteira nem no detalhe. Esse texto (e equivalentes) vale
+   como "banco ainda não confirmado": vira lupinha girando +
+   "Carregando dados…" até a fonte responder. Ausência de verdade só
+   com confirmação da fonte: paidOff (gravame baixado) ou um
+   gravameStatus de sem-gravame confirmado — campo que o back ainda
+   não manda; sem ele, pendente/falho e confirmado-sem-gravame
+   chegam idênticos (bank com o texto de ausência, gravameActive
+   falso, paidOff falso) e a tela não afirma o que não sabe. */
+function bankNameClean(s){
+  var name=String(s==null?"":s).trim();
+  if(!name||name==="—"||name==="-")return "";
+  var n=name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(/^(sem|nenhum|nenhuma|nao)\b/.test(n)&&/(financiamento|gravame|banco|registro|alienacao)/.test(n))return "";
+  if(/^(sem financiamento|sem gravame|nenhum|nao consta)/.test(n))return "";
+  if(/(nao encontrado|nao identificad|desconhecid|pendente|carregando|verificando|confirmando|aguardando|indisponivel|sem resposta)/.test(n)
+    &&/(financiamento|gravame|banco)/.test(n))return "";
+  return name;
+}
+function gravameStatusOf(v){
+  if(!v)return "";
+  var raw=v.gravameStatus||v.gravame_status||v.gravameState||v.gravame_state||"";
+  if(!raw&&(v.gravamePending===true||v.gravame_pending===true))return "pending";
+  if(!raw&&(v.gravameConfirmedNone===true||v.gravame_confirmed_none===true))return "none_confirmed";
+  return String(raw).trim().toLowerCase();
+}
+function gravameConfirmedNoneOf(v){
+  return /^(none|none_confirmed|confirmed_none|sem_gravame|sem-financiamento|sem_financiamento|baixado|quitado)$/
+    .test(gravameStatusOf(v));
+}
+/* texto de ausência original do back (só exibido com confirmação) */
+function bankAbsenceTextOf(v){
+  var raw=v?String(v.bank||"").trim():"";
+  return (raw&&!bankNameClean(raw))?raw:"Sem financiamento encontrado no gravame";
+}
 function gravameBankOf(v){
   if(!v)return "";
-  var bank=v.gravameBank||v.gravame_bank||v.banco_gravame||v.banco_autor||v.bank||"";
-  bank=String(bank).trim();
-  return (bank&&bank!=="—"&&bank!=="-")?bank:"";
+  var cands=[v.gravameBank,v.gravame_bank,v.banco_gravame,v.banco_autor,v.bank];
+  for(var i=0;i<cands.length;i++){
+    var bank=bankNameClean(cands[i]);
+    if(bank)return bank;
+  }
+  return "";
 }
 /* Logo do banco do gravame: os PNGs vivem no próprio site, embutidos
    em logos.js como window.BANK_LOGOS = { slug: "data:image/png;base64,..." }
@@ -19917,22 +19958,27 @@ function bankWithLogoHTML(bankName){
    detalhe primeiro, depois o gravame e o banco autor do processo. */
 function savedBankNameOf(v){
   if(!v)return "";
-  var bank=(v.bank&&String(v.bank).trim()!=="—"&&String(v.bank).trim()!=="-")
-    ?String(v.bank).trim():"";
+  var bank=bankNameClean(v.bank);
   if(bank)return bank;
   bank=gravameBankOf(v);
   if(bank)return bank;
   var procs=Array.isArray(v.processes)?v.processes:[];
   for(var i=0;i<procs.length;i++){
-    if(procs[i]&&procs[i].banco_autor)return String(procs[i].banco_autor).trim();
+    bank=procs[i]?bankNameClean(procs[i].banco_autor):"";
+    if(bank)return bank;
   }
   return "";
 }
-/* Banco ainda não confirmado: carro NÃO quitado e sem nome de banco
-   salvo (a consulta do gravame falhou no cadastro e o back volta
-   para confirmar). Nunca sugerir "sem gravame" nem mostrar só "—":
-   a tela diz que está confirmando. Quitado fica como está. */
-function bankPendingOf(v){return !paidOffOf(v)&&!savedBankNameOf(v)}
+/* Banco ainda não confirmado: carro NÃO quitado, sem nome de banco
+   de verdade salvo e sem confirmação de ausência da fonte (a
+   consulta do gravame falhou/está pendente e o back volta para
+   confirmar — inclusive quando ele manda o texto "Sem financiamento
+   encontrado no gravame" no campo do banco). Nunca sugerir "sem
+   gravame" nem mostrar só "—": lupinha girando + "Carregando
+   dados…" no card, no detalhe e no relatório. */
+function bankPendingOf(v){
+  return !paidOffOf(v)&&!savedBankNameOf(v)&&!gravameConfirmedNoneOf(v);
+}
 function financingBadgesHTML(v){
   if(paidOffOf(v))return '<div class="state-badges"><span class="state-badge">🛡️ '+
     (renajudActiveOf(v)?"Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud"
@@ -20359,8 +20405,10 @@ function procRowsTable(rows){
   var shown=rows.filter(function(r){return r[1]!==null&&r[1]!==undefined&&String(r[1]).trim()!==""&&String(r[1]).trim()!=="—"});
   if(!shown.length)return "";
   return '<table class="cap-p-table">'+shown.map(function(r){
-    /* banco do financiamento/autor: logo ao lado do nome, igual à tela */
-    var value=(r[0]==="Banco do financiamento"||r[0]==="Banco autor")?bankWithLogoHTML(r[1]):esc(r[1]);
+    /* banco do financiamento/autor: logo ao lado do nome, igual à tela;
+       dado ainda não entregue: lupinha + "Carregando dados…", igual à tela */
+    var value=String(r[1]).trim()==="Carregando dados…"?loadingDataHTML()
+      :(r[0]==="Banco do financiamento"||r[0]==="Banco autor")?bankWithLogoHTML(r[1]):esc(r[1]);
     return '<tr><td class="cap-p-k">'+esc(r[0])+'</td><td class="cap-p-v">'+value+"</td></tr>";
   }).join("")+"</table>";
 }
@@ -20406,7 +20454,9 @@ function procStageLabel(p,label){
 function procPrintHTML(v){
   var u=urgencyOf(v),seal=procSealOf(u.key),ren=procRenajudInfo(v);
   var procs=(v&&Array.isArray(v.processes))?v.processes:[];
-  var bank=(v.bank&&String(v.bank).trim()!=="—")?v.bank:(gravameBankOf(v)||(procs.filter(function(p){return p.banco_autor})[0]||{}).banco_autor||"");
+  /* banco de verdade ou pendente: o texto de ausência do back nunca
+     entra no PDF como nome de banco (caso Tiggo) */
+  var bank=savedBankNameOf(v),bankPending=bankPendingOf(v);
   var model=v.nickname?v.nickname+" · "+v.model:v.model;
   var groups=procs.map(function(p,i){
     return {p:p,i:i,marcos:milestoneItemsOf(p),moves:procMovementItemsOf(p)};
@@ -20452,7 +20502,7 @@ function procPrintHTML(v){
       ["Classe",p.classe||""],
       ["Tribunal",p.tribunal||""],
       ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")],
-      ["Banco autor",p.banco_autor||""],
+      ["Banco autor",bankNameClean(p.banco_autor)],
       ["Valor da causa",(p.valor_causa===null||p.valor_causa===undefined)?"":fmtMoney(p.valor_causa)],
       ["Situação deste processo",procStageLabel(p,p.closed||paidOffOf(p)?levelChipText(p):(p.stage_label||""))]
     ]);
@@ -20482,7 +20532,7 @@ function procPrintHTML(v){
     '<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+urgencyExplanationHTML(v)+"</p>"+
     ((v.closed||paidOffOf(v))&&closureSentence(v)?'<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+esc(closureSentence(v))+"</p>":"")+
     procRowsTable([
-      ["Financiamento",paidOffOf(v)?"Quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional":gravameActiveOf(v)?"Ativo — gravame existente":""],
+      ["Financiamento",paidOffOf(v)?"Quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional":gravameActiveOf(v)?"Ativo — gravame existente":bankPending?"Carregando dados…":gravameConfirmedNoneOf(v)?bankAbsenceTextOf(v):""],
       ["Vigilância",paidOffOf(v)?(renajudActiveOf(v)?"Continua só no bloqueio Renajud":"Encerrada — carro quitado, sem risco de busca e apreensão"):"Ativa — pesquisas frequentes nos tribunais"]
     ]);
   return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
@@ -20494,7 +20544,8 @@ function procPrintHTML(v){
     '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+'</span></span>'+
     '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Veículo</span><h1>'+esc(model)+"</h1><p>"+
     esc([v.details,v.fipe?"FIPE "+v.fipe:""].filter(Boolean).join(" · ")||"Dados do veículo nas seções abaixo")+"</p></span>"+
-    (bank?'<span class="cap-p-fipe"><span class="cap-p-fipe-label">Banco do financiamento</span><span class="proc-p-bank-value">'+bankWithLogoHTML(bank)+"</span></span>":"")+"</div>"+
+    (bank?'<span class="cap-p-fipe"><span class="cap-p-fipe-label">Banco do financiamento</span><span class="proc-p-bank-value">'+bankWithLogoHTML(bank)+"</span></span>"
+      :bankPending?'<span class="cap-p-fipe"><span class="cap-p-fipe-label">Banco do financiamento</span><span class="proc-p-bank-value">'+loadingDataHTML()+"</span></span>":"")+"</div>"+
     '<div class="cap-p-overall '+seal+'"><span class="cap-p-overall-icon" aria-hidden="true">'+
     ({ok:"✓",warn:"⚠️",bad:"🚨",none:"🔎"})[seal]+'</span><span>'+
     '<span class="cap-p-overall-label">Situação atual · tag de cor</span>'+
@@ -20502,7 +20553,7 @@ function procPrintHTML(v){
     '<p class="proc-p-overall-explain">'+urgencyExplanationHTML(v)+"</p>"+
     (countChips?'<span class="cap-p-counts" style="margin-top:12px;display:flex">'+countChips+"</span>":"")+"</span></div>"+
     procSection("🚗","Identificação do veículo",seal,"Placa "+v.plate,procRowsTable([
-      ["Modelo",model],["Placa",v.plate],["Banco do financiamento",bank],
+      ["Modelo",model],["Placa",v.plate],["Banco do financiamento",bank||(bankPending?"Carregando dados…":gravameConfirmedNoneOf(v)?bankAbsenceTextOf(v):"")],
       [v.detailsLabel||"Cor · Combustível · Cidade",v.details||""],
       [v.fipeLabel||"Preço FIPE",v.fipe||""],["CPF do titular",v.cpf||""]
     ]))+
@@ -20669,7 +20720,7 @@ function vehicleCard(v,idx,compact){
     (chip?'<div class="vehicle-chips">'+chip+"</div>":"")+"</div>"+
     pausedBox+urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+
-      (savedBankNameOf(v)?bankWithLogoHTML(savedBankNameOf(v)):bankPendingOf(v)?loadingDataHTML():esc(v.bank||""))+"</div></div>"+
+      (savedBankNameOf(v)?bankWithLogoHTML(savedBankNameOf(v)):bankPendingOf(v)?loadingDataHTML():esc(bankAbsenceTextOf(v)))+"</div></div>"+
     (v.details?'<div class="kv"><div class="k">'+esc(v.detailsLabel||"Cor · Combustível · Cidade")+'</div><div class="v">'+esc(v.details)+"</div></div>":"")+
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
@@ -20724,7 +20775,8 @@ function vehicleCompactCard(v){
   var bankPending=bankPendingOf(v);
   var bankRow=bankName?'<span class="vc-bank"><span class="vc-bank-k">Banco</span>'+
     bankLogoHTML(bankName)+"<span>"+esc(bankName)+"</span></span>"
-    :bankPending?'<span class="vc-bank"><span class="vc-bank-k">Banco:</span> '+loadingDataHTML()+'</span>':"";
+    :bankPending?'<span class="vc-bank"><span class="vc-bank-k">Banco:</span> '+loadingDataHTML()+'</span>'
+    :gravameConfirmedNoneOf(v)?'<span class="vc-bank"><span class="vc-bank-k">Banco</span><span>'+esc(bankAbsenceTextOf(v))+"</span></span>":"";
   return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+(bankName?", banco "+esc(bankName):bankPending?", banco: carregando dados":"")+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
     '<span class="vc-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+'</b><span class="vc-next">'+next+"</span>"+bankRow+"</span>"+
@@ -24385,17 +24437,19 @@ var VS_ICONS={
 function vsGravameBank(item,lines){
   var structured=item.bank||item.banco||item.financeira||item.credor||
     item.gravameBank||item.banco_gravame||"";
-  if(structured&&String(structured).trim()!=="—")
-    return {name:String(structured).trim(),line:-1};
+  /* texto de ausência ("Sem financiamento encontrado no gravame")
+     nunca é nome de banco, nem aqui no relatório */
+  if(bankNameClean(structured))
+    return {name:bankNameClean(structured),line:-1};
   for(var i=0;i<lines.length;i++){
     var plain=String(lines[i]||"").replace(/<[^>]+>/g,"").trim();
     var m=/^[^:]{0,40}(?:banco|financeira|credor)[^:]{0,20}:\s*(.+)$/i.exec(plain);
-    if(m&&m[1].trim())return {name:m[1].trim(),line:i};
+    if(m&&bankNameClean(m[1]))return {name:bankNameClean(m[1]),line:i};
   }
   var main=String(item.main||"");
   var a=/alienado a\s+(.+?)(?:\.|$)/i.exec(main)||
     /financiado (?:pelo|pela|por)\s+(.+?)(?:\.|$)/i.exec(main);
-  if(a&&a[1].trim())return {name:a[1].trim(),line:-1};
+  if(a&&bankNameClean(a[1]))return {name:bankNameClean(a[1]),line:-1};
   return {name:"",line:-1};
 }
 function vsCard(key,title,item,wide){
@@ -24533,7 +24587,7 @@ function timelineHTML(p,plate,limit){
 function processGridHTML(p){
   var rows=[
     ["Processo",p.classe||"Busca e Apreensão em Alienação Fiduciária",true],
-    ["Banco autor",p.banco_autor||"—"],
+    ["Banco autor",bankNameClean(p.banco_autor)||"—"],
     ["Valor da causa",p.valor_causa===null||p.valor_causa===undefined?"—":fmtMoney(p.valor_causa)],
     ["Tribunal",p.tribunal||"—"],
     ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")||"—"],
@@ -24734,7 +24788,7 @@ function reportPrintHTML(){
           ["Classe",p.classe||"Busca e Apreensão em Alienação Fiduciária"],
           ["Tribunal",p.tribunal||""],
           ["Comarca",[p.comarca,p.uf].filter(Boolean).join("/")],
-          ["Banco autor",p.banco_autor||""],
+          ["Banco autor",bankNameClean(p.banco_autor)],
           ["Valor da causa",(p.valor_causa===null||p.valor_causa===undefined)?"":fmtMoney(p.valor_causa)],
           ["Situação hoje",p.closed?levelChipText(p):(p.stage_label||levelChipText(p))],
           ["Bloqueio Renajud",renajudLabel(p)]
@@ -24753,6 +24807,10 @@ function reportPrintHTML(){
     var sit=vs.situation;
     function sitRow(label,item){
       if(!item)return ["",""];
+      /* fonte falhou/não respondeu: Carregando dados…, nunca o texto
+         de ausência que porventura veio no main */
+      if(capSealNorm(item.seal)==="none"||infoFailedText((item.sealText||"")+" "+(item.main||"")))
+        return [label,"Carregando dados…"];
       var lines=(item.lines||[]).map(function(l){
         return String(l||"").replace(/<[^>]+>/g,"").trim();
       }).filter(Boolean).join(" ");
@@ -25697,11 +25755,15 @@ function capPrintHTML(w){
     if(bankChip&&bank.line<0)
       rows='<tr><td class="cap-p-k">Banco do financiamento</td><td class="cap-p-v">'+
         bankWithLogoHTML(bank.name)+"</td></tr>"+rows;
+    /* fonte falhou/não respondeu: lupinha + "Carregando dados…",
+       nunca o texto de ausência que porventura veio no main/linhas */
+    var failed=seal==="none"||infoFailedText((sec.seal_text||"")+" "+(sec.main||""));
     return '<div class="cap-p-section '+seal+'"><div class="cap-p-section-top">'+
       '<span class="cap-p-section-title"><span class="cap-p-section-icon" aria-hidden="true">'+sectionIcon(sec)+'</span><h2>'+esc(sec.title||"Consulta")+"</h2></span>"+
       '<span class="cap-p-seal '+seal+'">'+sealIcon(seal)+" "+esc(capSealText(sec.seal,sec.seal_text))+"</span></div>"+
-      (sec.main?'<p class="cap-p-main">'+moneyfy(esc(sec.main))+"</p>":"")+
-      (rows?'<table class="cap-p-table">'+rows+"</table>":"")+"</div>";
+      (failed?'<p class="cap-p-main">'+loadingDataHTML()+"</p>"
+        :(sec.main?'<p class="cap-p-main">'+moneyfy(esc(sec.main))+"</p>":"")+
+        (rows?'<table class="cap-p-table">'+rows+"</table>":""))+"</div>";
   }
   var overallLabel={ok:"✓ OK",warn:"⚠️ Atenção",bad:"🚨 Problema",none:"Carregando dados…"}[overallSeal];
   var countChips=
