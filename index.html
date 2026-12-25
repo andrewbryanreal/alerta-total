@@ -1337,6 +1337,23 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 .waiting{display:flex;align-items:center;justify-content:center;gap:11px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:18px;font-weight:800;color:var(--brand-ink)}
 .spinner{width:20px;height:20px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--brand);animation:spin .8s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* "Carregando dados" (Andrew, 2026-12-25): informação que a fonte
+   ainda não entregou — falhou, não respondeu ou veio incompleta —
+   nunca vira "não tem/não achou". No lugar vai a lupinha girando em
+   looping na frente do texto, até o dado chegar. Só afirma que não
+   existe quando a fonte confirmou que não existe. */
+.loading-data{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--brand-ink);line-height:1.35;vertical-align:middle}
+.loading-data-lupa{flex:none;width:19px;height:19px;color:var(--brand3);animation:loading-lupa-spin 1.15s linear infinite;transform-origin:50% 50%}
+@keyframes loading-lupa-spin{to{transform:rotate(360deg)}}
+.loading-data-box{background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:16px;padding:16px;margin-bottom:16px;text-align:center}
+.loading-data-box .loading-data{font-size:16.5px}
+.loading-data-box p{margin:8px auto 0;color:var(--ink2);font-size:14.5px;font-weight:600;line-height:1.55;max-width:30rem}
+.loading-data-box .btn{margin-top:14px}
+.loading-data-note{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+.big-alert .loading-data,.big-alert .loading-data-lupa{color:#fff}
+.urgency-tag .loading-data,.cap-seal .loading-data,.chip .loading-data{color:inherit;font-size:inherit}
+.urgency-tag .loading-data-lupa,.cap-seal .loading-data-lupa,.chip .loading-data-lupa{width:16px;height:16px;color:inherit}
+@media(prefers-reduced-motion:reduce){.loading-data-lupa{animation:none}}
 /* espera da verificação: rodelinha grande girando + etapas marcadas,
    para ficar impossível confundir "verificando" com "já verificou" */
 .verify-wait{margin-top:18px;background:var(--blue-bg);border:2px solid var(--line2);border-radius:20px;padding:26px 22px 22px;text-align:center}
@@ -6120,7 +6137,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
                 </div>
               </div>
             </div>
-            <div id="ct-list" aria-live="polite"><div class="card ct-empty">Carregando seus contratos…</div></div>
+            <div id="ct-list" aria-live="polite"><div class="card ct-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></div></div>
           </div>
         </div>
 
@@ -6185,7 +6202,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <p>Você é quem assina este contrato. Leia o contrato inteiro, confira seus dados, assine com o dedo e confirme com o código.</p>
             </div>
           </div>
-          <div id="ct-sign-loading" class="card ct-empty">Carregando o contrato…</div>
+          <div id="ct-sign-loading" class="card ct-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></div>
           <div id="ct-sign-body" hidden>
             <div class="card">
               <h2 style="margin:0 0 6px;font-size:20px">1. Leia o contrato</h2>
@@ -6287,7 +6304,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <p>Indique o Alerta Total e ganhe todo mês que a pessoa indicada pagar o plano.</p>
           </div>
         </div>
-        <div id="aff-root"><div class="card"><p class="adm-empty">Carregando seu link de indicação…</p></div></div>
+        <div id="aff-root"><div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div></div>
       </section>
 
       <!-- SEU MENU (#/aplicacoes/editar-menu): a pessoa escolhe os
@@ -6457,19 +6474,19 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <button class="adm-ov-card" id="adm-ov-card-chamados" data-adm-go="chamados" type="button">
               <span class="lbl">🎫 Chamados novos</span>
               <b id="adm-ov-tickets-num">—</b>
-              <span class="adm-ov-sub" id="adm-ov-tickets-sub">carregando…</span>
+              <span class="adm-ov-sub" id="adm-ov-tickets-sub"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></span>
               <span class="adm-ov-go">Abrir chamados →</span>
             </button>
             <button class="adm-ov-card" id="adm-ov-card-negociacoes" data-adm-go="negociacoes" type="button">
               <span class="lbl">🤝 Negociações novas</span>
               <b id="adm-ov-leads-num">—</b>
-              <span class="adm-ov-sub" id="adm-ov-leads-sub">carregando…</span>
+              <span class="adm-ov-sub" id="adm-ov-leads-sub"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></span>
               <span class="adm-ov-go">Abrir negociações →</span>
             </button>
             <button class="adm-ov-card" data-adm-go="cupons" type="button">
               <span class="lbl">🎟️ Cupons ativos</span>
               <b id="adm-ov-coupons-num">—</b>
-              <span class="adm-ov-sub" id="adm-ov-coupons-sub">carregando…</span>
+              <span class="adm-ov-sub" id="adm-ov-coupons-sub"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></span>
               <span class="adm-ov-go">Abrir cupons →</span>
             </button>
           </div>
@@ -6479,12 +6496,12 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <button class="adm-ov-api" id="adm-ov-api-fonte_a" data-adm-go="apis" type="button">
               <span class="adm-ov-api-txt"><b id="adm-ov-a-title">Fonte de varreduras</b><span id="adm-ov-a-sub">Varreduras nos tribunais cobertos</span></span>
               <span class="adm-ov-api-saldo" id="adm-ov-a-saldo">—</span>
-              <span class="adm-seal st-desconhecido" id="adm-ov-a-seal">● Carregando…</span>
+              <span class="adm-seal st-desconhecido" id="adm-ov-a-seal"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></span>
             </button>
             <button class="adm-ov-api" id="adm-ov-api-fonte_b" data-adm-go="apis" type="button">
               <span class="adm-ov-api-txt"><b id="adm-ov-b-title">Fonte de descoberta</b><span id="adm-ov-b-sub">Descoberta nacional e situação do veículo</span></span>
               <span class="adm-ov-api-saldo" id="adm-ov-b-saldo">—</span>
-              <span class="adm-seal st-desconhecido" id="adm-ov-b-seal">● Carregando…</span>
+              <span class="adm-seal st-desconhecido" id="adm-ov-b-seal"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></span>
             </button>
           </div>
           <p class="adm-ov-note">Toque num cartão para ir direto à aba dele. Saldo baixo ou crítico aparece aqui e na aba APIs, para nunca deixar faltar crédito.</p>
@@ -6590,9 +6607,9 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </div>
           </div>
           <input class="adm-aff-search" id="adm-aff-q" type="search" placeholder="Buscar afiliado por nome, e-mail ou código…" autocomplete="off" aria-label="Buscar afiliado">
-          <div id="adm-aff-list"><div class="card"><p class="adm-empty">Carregando afiliados…</p></div></div>
+          <div id="adm-aff-list"><div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div></div>
           <div class="sec-title" style="margin-top:20px"><h2>💸 Saques</h2></div>
-          <div id="adm-aff-payouts"><div class="card"><p class="adm-empty">Carregando saques…</p></div></div>
+          <div id="adm-aff-payouts"><div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div></div>
         </div>
 
         <div class="adm-panel" role="tabpanel" id="adm-panel-operacao" aria-labelledby="adm-tabbtn-operacao" data-adm-panel="operacao" hidden>
@@ -6642,7 +6659,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </div>
           </div>
           <p class="hint adm-tickets-hint" id="adm-contracts-hint" role="status" aria-live="polite" hidden></p>
-          <div id="adm-contracts-list"><div class="card ct-empty">Carregando contratos…</div></div>
+          <div id="adm-contracts-list"><div class="card ct-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></div></div>
         </div>
 
         <!-- ===== Estrutura (SÓ usuário supremo) =====
@@ -6974,7 +6991,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     </div>
   </header>
   <main class="legal-shell" style="max-width:680px;padding-top:22px">
-    <div id="ps-loading" class="card ct-empty">Carregando o contrato…</div>
+    <div id="ps-loading" class="card ct-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></div>
 
     <div id="ps-message" class="card" style="padding:30px 26px;text-align:center" hidden>
       <h1 id="ps-message-title" style="font-size:26px;margin:0 0 12px;font-weight:900">Assinatura de contrato</h1>
@@ -7100,7 +7117,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     </div>
   </header>
   <main class="legal-shell" style="max-width:680px;padding-top:22px">
-    <div id="rec-root"><div class="card ct-empty">Carregando a autorização…</div></div>
+    <div id="rec-root"><div class="card ct-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></div></div>
   </main>
 </div>
 
@@ -7261,7 +7278,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-24-1545";
+const APP_VERSION = "2026-12-25-0731";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7508,6 +7525,27 @@ function unlimitedWallet(){
 var toastEl=document.getElementById("toast"),toastT=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},3800)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* Estado único de informação ainda não entregue (Andrew,
+   2026-12-25): fonte falhou/não respondeu/veio incompleta vira
+   lupinha girando em looping + "Carregando dados…" — nunca
+   "não tem/não achou" sem certeza. O "não existe" só aparece
+   quando a fonte confirmou a ausência. */
+function loadingDataHTML(){
+  return '<span class="loading-data" role="status" aria-live="polite">'+
+    '<svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true">'+
+    '<circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/>'+
+    '<path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'+
+    '<span>Carregando dados…</span></span>';
+}
+function loadingDataBoxHTML(noteHTML,buttonHTML){
+  return '<div class="loading-data-box" role="status">'+loadingDataHTML()+
+    (noteHTML?'<p>'+noteHTML+'</p>':"")+(buttonHTML||"")+'</div>';
+}
+/* texto do back que denuncia informação não entregue (falha da
+   fonte), para trocar a caixa inteira pelo estado carregando */
+function infoFailedText(s){
+  return /não consultad|nao consultad|não foi possível consultar|nao foi possivel consultar|falhou|indisponível|indisponivel|sem resposta|erro ao consultar|não respondeu|nao respondeu/i.test(String(s||""));
+}
 /* URL vinda do servidor/fornecedor só entra em href/src se for https,
    blob (arquivo local da demonstração) ou imagem embutida raster.
    esc() sozinho não barra "javascript:" — isto barra. */
@@ -11442,6 +11480,19 @@ renderAplicacoes();
    cru nem em inglês: falha de rede/Edge Function vira a mensagem
    simples abaixo, nas duas consultas. */
 var CONSULTA_ERRO_MSG="Não conseguimos consultar agora. Tente de novo em alguns minutos — sua consulta de hoje não foi gasta.";
+/* erro de fonte nas consultas (Andrew, 2026-12-25): em vez de
+   "não conseguimos", o estado é a lupinha girando + "Carregando
+   dados…" com o caminho de tentar de novo. Validação (placa/CPF
+   errado), limite do dia e plano continuam em texto, porque aí a
+   informação é certa e a ação é da pessoa. */
+function consultaErroEhCarregando(err){
+  var code=err&&err.code?String(err.code):"";
+  return !/LIMITE|PLAN_REQUIRED|CPF_INVALIDO|PLACA_INVALIDA|CONSULTA_PAUSADA/.test(code);
+}
+function consultaErroHTML(error,carregando,nota){
+  if(carregando)return loadingDataBoxHTML(nota||"Toque em consultar de novo em instantes — sua consulta de hoje não foi gasta.");
+  return '<div class="cp-error" role="alert">'+esc(error)+'</div>';
+}
 function consultaErroMsg(err){
   var code=err&&err.code?String(err.code):"";
   if(code==="CPF_INVALIDO")return "Confira o CPF: ele tem 11 números, como 000.000.000-00.";
@@ -11454,7 +11505,7 @@ function consultaErroMsg(err){
 var consultaLoadTimers={};
 function consultaLoadingHTML(id,primeiraMsg){
   return '<div class="cp-loading" role="status">'+
-    '<div class="cp-load-spinner" aria-hidden="true"></div>'+
+    '<p style="margin:0 0 10px">'+loadingDataHTML()+'</p>'+
     '<p class="cp-load-msg" id="'+id+'-msg" aria-live="polite">'+esc(primeiraMsg)+'</p>'+
     '<div class="cp-load-bar" aria-hidden="true"><span></span></div>'+
     '<p class="cp-load-secs" id="'+id+'-secs" aria-hidden="true"></p></div>';
@@ -11503,7 +11554,7 @@ function consultaCountHTML(st){
    Limite por plano (15/30/45/60 por dia; dono/admin ilimitado,
    cache não conta) sempre vindo do back; o back filtra o
    proprietário no servidor. */
-var cpState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",result:null,notFoundPlate:"",plate:"",consultadoEm:"",blocked:false,local:false,localUsed:0};
+var cpState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",errorCarregando:false,result:null,notFoundPlate:"",plate:"",consultadoEm:"",blocked:false,local:false,localUsed:0};
 var CP_LOADING_MSGS=["Consultando a placa…","Buscando a identidade do carro…","Conferindo modelo, ano e cor…","Organizando o resultado…"];
 function cpLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function cpFmtPlate(p){p=plateKey(p);return p.length===7?p.slice(0,3)+"-"+p.slice(3):p}
@@ -11696,7 +11747,7 @@ function renderConsultaPlaca(){
     count+
     (cpState.loading?consultaLoadingHTML("cp-load",CP_LOADING_MSGS[0]):"")+
     '</form></div>';
-  if(cpState.error)html+='<div class="cp-error" role="alert">'+esc(cpState.error)+'</div>';
+  if(cpState.error)html+=consultaErroHTML(cpState.error,cpState.errorCarregando);
   if(cpState.result)html+='<h2 class="cp-sec-title" style="font-size:22px;font-weight:900;color:var(--brand-ink);margin:4px 0 14px">Resultado da consulta</h2>'+cpResultHTML(cpState.result);
   else if(cpState.notFoundPlate)html+=cpNotFoundHTML(cpState.notFoundPlate);
   root.innerHTML=html;
@@ -11724,7 +11775,7 @@ function cpLocalConsultar(plate){
 function cpConsultar(){
   var input=document.getElementById("cp-plate");
   var plate=plateKey(input?input.value:"");
-  cpState.error="";
+  cpState.error="";cpState.errorCarregando=false;
   if(!cpValidPlate(plate)){
     cpState.error="Confira a placa: ela tem 7 caracteres, como ABC1D23 ou ABC1234.";
     renderConsultaPlaca();return;
@@ -11737,7 +11788,11 @@ function cpConsultar(){
     consultaApplyQuota(cpState,data);
     cpState.consultadoEm=(data&&(data.consultado_em||data.consultadoEm))||new Date().toISOString();
     if(data&&data.found&&data.veiculo){cpState.result=data.veiculo;cpState.notFoundPlate=""}
-    else{cpState.result=null;cpState.notFoundPlate=plate}
+    else if(data&&data.found===false){cpState.result=null;cpState.notFoundPlate=plate}
+    else{/* resposta incompleta da fonte: sem certeza, carregando */
+      cpState.result=null;cpState.notFoundPlate="";
+      cpState.error=CONSULTA_ERRO_MSG;cpState.errorCarregando=true;
+    }
     renderConsultaPlaca();
     window.scrollTo({top:0,behavior:"smooth"});
   }).catch(function(err){
@@ -11745,6 +11800,7 @@ function cpConsultar(){
     if(err&&err.code==="PLAN_REQUIRED"){cpState.blocked=true;renderConsultaPlaca();return}
     consultaApplyQuota(cpState,err&&err.data);
     cpState.error=consultaErroMsg(err);
+    cpState.errorCarregando=consultaErroEhCarregando(err);
     renderConsultaPlaca();
   });
 }
@@ -11803,7 +11859,7 @@ document.addEventListener("click",function(e){
    vem do back (status/consultar); a tela só mostra o contador
    real. Nunca escrever que a pessoa está "limpa": resultado
    vazio é só "não achamos nesta consulta". */
-var cprState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",result:null,blocked:false,local:false,localUsed:0,cpf:"",jobSeq:0,pollTimer:null};
+var cprState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",errorCarregando:false,result:null,blocked:false,local:false,localUsed:0,cpf:"",jobSeq:0,pollTimer:null};
 /* cobertura honesta da consulta (back v3): só estes tribunais —
    TJBA travava e TJPR falhava, foram removidos */
 var CPR_TRIBUNAIS=["TJSP","TJMG","TJRJ","TJGO"];
@@ -12001,16 +12057,17 @@ function cprResultHTML(data){
   var n=processos.length;
   var meta=["CPF "+String(data.cpf_mascarado||"").trim(),
     data.consultado_em?("Consultado em "+cprDataBR(data.consultado_em)):""].filter(function(s){return s&&s!=="CPF "}).join(" · ");
-  var html='<h1 class="cpr-result-title">'+(n?"Processos encontrados":"Nenhum processo comum encontrado")+'</h1>'+
+  var parcialVazio=!!data.parcial&&!n;
+  var html='<h1 class="cpr-result-title">'+(n?"Processos encontrados":parcialVazio?"":"Nenhum processo comum encontrado")+'</h1>'+
     (meta?'<p class="cpr-result-meta">'+esc(meta)+'</p>':"")+
     '<p class="cpr-result-tribunais">⚖️ Tribunais consultados: '+esc(cprListaTribunais(data.tribunais_consultados))+'.</p>'+
     (n?'<span class="cpr-selo-ok">'+n+(n===1?" processo comum encontrado":" processos comuns encontrados")+'</span>':"")+
-    (data.parcial?'<div class="cpr-parcial" role="alert">⚠️ Alguns tribunais não responderam agora — o resultado pode estar incompleto.</div>':"")+
-    '<button class="btn btn-accent btn-block cpr-pdf-btn" data-cpr-action="pdf" type="button">⬇️ Baixar PDF do relatório</button>';
+    (data.parcial?loadingDataBoxHTML("Alguns tribunais ainda não responderam — o resultado pode estar incompleto. Consulte de novo em instantes para fechar a foto."):"")+
+    (parcialVazio?"":'<button class="btn btn-accent btn-block cpr-pdf-btn" data-cpr-action="pdf" type="button">⬇️ Baixar PDF do relatório</button>');
   if(n){
     html+=processos.map(cprProcHTML).join("");
   }else{
-    html+='<div class="cpr-empty-text">Não achamos processos comuns para esse CPF nesta consulta. Isso não quer dizer que a pessoa não tenha processos — e esta consulta não inclui busca e apreensão de veículo.</div>';
+    if(!parcialVazio)html+='<div class="cpr-empty-text">Não achamos processos comuns para esse CPF nesta consulta. Isso não quer dizer que a pessoa não tenha processos — e esta consulta não inclui busca e apreensão de veículo.</div>';
   }
   html+=cprBridgeHTML()+
     '<button class="btn btn-ghost btn-block cpr-nova" data-cpr-action="nova" type="button">↩️ Nova consulta</button>';
@@ -12045,7 +12102,7 @@ function renderConsultaProcessos(){
     count+
     (cprState.loading?consultaLoadingHTML("cpr-load",CPR_LOADING_MSGS[0]):"")+
     '</form></div>';
-  if(cprState.error)html+='<div class="cp-error" role="alert">'+esc(cprState.error)+'</div>';
+  if(cprState.error)html+=consultaErroHTML(cprState.error,cprState.errorCarregando);
   html+='<p class="cpr-foot">Use para fins legítimos — por exemplo, conhecer quem vai comprar, vender ou trabalhar com você.</p>';
   root.innerHTML=html;
   if(cprState.loading)startConsultaLoading("cpr-load",CPR_LOADING_MSGS,cprState.loadingSince||Date.now());
@@ -12095,6 +12152,7 @@ function cprFinishErr(err){
   if(err&&err.code==="PLAN_REQUIRED"){cprState.blocked=true;renderConsultaProcessos();return}
   consultaApplyQuota(cprState,err&&err.data);
   cprState.error=consultaErroMsg(err);
+  cprState.errorCarregando=consultaErroEhCarregando(err);
   renderConsultaProcessos();
 }
 function cprPollJob(jobId,seq){
@@ -12129,7 +12187,7 @@ function cprConsultar(){
   if(cprState.loading)return;
   var input=document.getElementById("cpr-cpf");
   var cpf=cprDigits(input?input.value:cprState.cpf);
-  cprState.error="";
+  cprState.error="";cprState.errorCarregando=false;
   if(cpf.length!==11){
     cprState.error="Confira o CPF: ele tem 11 números, como 000.000.000-00.";
     renderConsultaProcessos();return;
@@ -12283,7 +12341,7 @@ document.addEventListener("click",function(e){
 var ppState={restantes:null,limite:null,ilimitado:false,blocked:false,local:false,
   view:"inicio",plate:"",veiculo:null,categorias:[],catBusca:"",
   categoria:null,pecas:[],total:0,pecaBusca:"",consultadoEm:"",
-  loading:"",loadingSince:0,error:"",localUsed:0,cache:{},seq:0};
+  loading:"",loadingSince:0,error:"",errorCarregando:false,localUsed:0,cache:{},seq:0};
 var PP_LOADING_CATS=["Procurando seu carro…","Identificando o veículo pela placa…","Montando a lista de peças…","Organizando as categorias…"];
 var PP_LOADING_PECAS=["Buscando as peças…","Conferindo o que serve no seu carro…","Juntando marcas e códigos…","Organizando a lista…"];
 function ppLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
@@ -12453,6 +12511,8 @@ function ppCategoriasFiltradas(){
 function ppCatListHTML(){
   if(ppState.loading==="pecas")return consultaLoadingHTML("pp-load",PP_LOADING_PECAS[0]);
   var lista=ppCategoriasFiltradas();
+  if(!lista.length&&!ppNorm(ppState.catBusca).trim())
+    return loadingDataBoxHTML("As categorias deste carro ainda estão chegando. Volte em instantes ou pesquise outra placa.");
   if(!lista.length)
     return '<div class="cp-empty"><h2>Nenhuma peça com esse nome</h2>'+
       '<p>Tente outra palavra, como <b>filtro</b>, <b>freio</b> ou <b>amortecedor</b>.</p>'+
@@ -12556,7 +12616,7 @@ function ppInicioHTML(){
     ppCountHTML()+
     (loading?consultaLoadingHTML("pp-load",PP_LOADING_CATS[0]):"")+
     '</form></div>'+
-    (ppState.error?'<div class="cp-error" role="alert">'+esc(ppState.error)+'</div>':"");
+    (ppState.error?consultaErroHTML(ppState.error,ppState.errorCarregando,"Toque em procurar de novo em instantes — sua pesquisa não foi gasta."):"");
 }
 function ppCategoriasHTML(){
   var atalhos=PP_ATALHOS.map(function(a){
@@ -12569,7 +12629,7 @@ function ppCategoriasHTML(){
       ?"🎁 No seu plano as pesquisas são ilimitadas — abra quantas categorias quiser."
       :"🎁 Cada categoria que você abrir usa <b>1 das suas 2 pesquisas do mês</b>. Repetir a mesma não gasta de novo.")+'</div>'+
     '<div class="pp-count-slot">'+ppCountHTML()+'</div>'+
-    (ppState.error?'<div class="cp-error" role="alert">'+esc(ppState.error)+'</div>':"")+
+    (ppState.error?consultaErroHTML(ppState.error,ppState.errorCarregando,"Abra a categoria de novo em instantes — sua pesquisa não foi gasta."):"")+
     '<div class="pp-search-wrap"><label class="f" for="pp-cat-search">🔎 Qual peça você procura?</label>'+
     '<input class="pp-search" id="pp-cat-search" type="search" placeholder="Ex.: filtro de óleo, pastilha, bateria…" autocomplete="off" value="'+esc(ppState.catBusca)+'"></div>'+
     (atalhos.length
@@ -12649,7 +12709,7 @@ function renderPecas(){
 function ppBuscarCategorias(){
   var input=document.getElementById("pp-plate");
   var plate=plateKey(input?input.value:ppState.plate);
-  ppState.error="";
+  ppState.error="";ppState.errorCarregando=false;
   if(!cpValidPlate(plate)){
     ppState.error="Confira a placa: ela tem 7 caracteres, como ABC1D23 ou ABC1234.";
     ppState.view="inicio";
@@ -12677,10 +12737,13 @@ function ppBuscarCategorias(){
       ppState.pecas=[];
       ppState.cache={};
       ppState.view="categorias";
-    }else{
+    }else if(data&&data.found===false){
       ppState.veiculo=(data&&data.veiculo)||null;
       ppState.categorias=[];
       ppState.view="fora";
+    }else{/* resposta incompleta: sem certeza, carregando */
+      ppState.error=ppErroMsg(null);ppState.errorCarregando=true;
+      ppState.view="inicio";
     }
     renderPecas();
     window.scrollTo({top:0,behavior:"smooth"});
@@ -12689,7 +12752,7 @@ function ppBuscarCategorias(){
     ppState.loading="";
     if(err&&err.code==="PLAN_REQUIRED"){ppState.blocked=true;renderPecas();return}
     consultaApplyQuota(ppState,err&&err.data);
-    ppState.error=ppErroMsg(err);
+    ppState.error=ppErroMsg(err);ppState.errorCarregando=consultaErroEhCarregando(err);
     ppState.view="inicio";
     renderPecas();
   });
@@ -12725,9 +12788,13 @@ function ppAbrirCategoria(id){
     if(seq!==ppState.seq)return;
     ppState.loading="";
     consultaApplyQuota(ppState,data);
+    if(!data||!Array.isArray(data.pecas)){
+      ppState.error=ppErroMsg(null);ppState.errorCarregando=true;
+      ppState.view="categorias";renderPecas();return;
+    }
     if(data&&data.veiculo)ppState.veiculo=data.veiculo;
     ppState.categoria=(data&&data.categoria)||{id:cat.id,nome:cat.nome};
-    ppState.pecas=(data&&Array.isArray(data.pecas))?data.pecas:[];
+    ppState.pecas=data.pecas;
     ppState.total=(data&&typeof data.total==="number")?data.total:ppState.pecas.length;
     ppState.consultadoEm=new Date().toISOString();
     ppState.cache[cacheKey]={categoria:ppState.categoria,pecas:ppState.pecas,
@@ -12741,7 +12808,7 @@ function ppAbrirCategoria(id){
     ppState.loading="";
     if(err&&err.code==="PLAN_REQUIRED"){ppState.blocked=true;renderPecas();return}
     consultaApplyQuota(ppState,err&&err.data);
-    ppState.error=ppErroMsg(err);
+    ppState.error=ppErroMsg(err);ppState.errorCarregando=consultaErroEhCarregando(err);
     ppState.view="categorias";
     renderPecas();
     window.scrollTo({top:0,behavior:"smooth"});
@@ -13013,7 +13080,7 @@ function vtPneusHTML(){
       return esc(VT_PNEUS[id]||id)}).join(" · ")+' ruim'+(ruins.length>1?"s":"")+'</p>':"");
 }
 var vtState={blocked:false,local:false,view:"inicio",plate:"",veiculo:null,identAviso:"",
-  identificando:false,error:"",id:null,step:0,fotos:{},checklist:vtChecklistVazio(),
+  identificando:false,error:"",identCarregando:false,id:null,step:0,fotos:{},checklist:vtChecklistVazio(),
   parteSel:null,luzSel:null,historico:[],histCarregado:false,salvando:false,
   createdAt:null,completedAt:null,apontamentos:0,localSeq:0};
 function vtLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
@@ -13072,7 +13139,7 @@ function vtNumeracoes(){
     {id:"chassi",icone:"🔢",titulo:"Número do chassi",valor:v.chassi||"",
      onde:v.chassi
        ?"O número do chassi deste carro é esse. Confira se está igualzinho no para-brisa e no documento — se estiver diferente, não compre."
-       :"Não deu pra puxar o chassi deste carro. Confira o número do para-brisa com o chassi do documento (CRLV): tem que ser igualzinho — se estiver diferente, não compre."},
+       :"Confira o número do para-brisa com o chassi do documento (CRLV): tem que ser igualzinho — se estiver diferente, não compre."},
     {id:"etiqueta",icone:"🏷️",titulo:"Etiqueta da porta",valor:v.chassi||"",
      onde:"Na coluna da porta do motorista, a etiqueta traz o mesmo chassi e o ano do carro. Etiqueta arrancada, recolada ou com número diferente = desconfie."},
     {id:"renavam",icone:"🪪",titulo:"Renavam",valor:v.renavam||"",
@@ -13315,8 +13382,9 @@ function vtIdentificadoHTML(){
       (vtVeiculoSub(v)?'<p>'+esc(vtVeiculoSub(v))+'</p>':"")+
       '<div class="cp-hero-tags"><span class="cp-tag-plate">Placa '+esc(cpFmtPlate(vtState.plate))+'</span>'+
       '<span class="cp-tag-ok">✅ Carro identificado</span></div></div>'
-    :'<div class="vt-aviso">⚠️ '+esc(vtState.identAviso||
-        "Não deu pra puxar os dados deste carro agora. Sem problema: confira as numerações direto no documento (CRLV).")+'</div>'+
+    :(vtState.identCarregando
+        ?loadingDataBoxHTML("Enquanto os dados do carro chegam, confira as numerações direto no documento (CRLV) — a vistoria não trava.")
+        :'<div class="vt-aviso">⚠️ '+esc(vtState.identAviso||"Confira as numerações direto no documento (CRLV).")+'</div>')+
       '<div class="cp-hero"><h2>Placa '+esc(cpFmtPlate(vtState.plate))+'</h2>'+
       '<p>Confira as numerações abaixo no carro e no documento.</p></div>';
   return '<button class="sub-back" data-vt-action="voltar-inicio" type="button">← Trocar a placa</button>'+
@@ -13358,7 +13426,7 @@ function vtFotoSlotHTML(key){
 function vtChassiFotoHTML(){
   var chassi=vtState.veiculo&&vtState.veiculo.chassi?String(vtState.veiculo.chassi).trim():"";
   if(!chassi){
-    return '<div class="vt-olhar">⚠️ <b>Não deu pra puxar o chassi deste carro.</b> Confira o número do para-brisa com o chassi do documento (CRLV): tem que ser igualzinho.</div>';
+    return '<div class="vt-olhar">'+loadingDataHTML()+'<span class="loading-data-note">Confira o número do para-brisa com o chassi do documento (CRLV): tem que ser igualzinho.</span></div>';
   }
   return '<div class="vt-chassi-conf"><small>🔢 Chassi deste carro</small>'+
     '<div class="vt-chassi-num">'+esc(chassi)+'</div>'+
@@ -13530,7 +13598,7 @@ function onVistoriaTab(){
   if(vtState.view==="inicio")vtCarregarHistorico();
 }
 function vtIdentificar(plate){
-  vtState.plate=plate;vtState.error="";vtState.identificando=true;
+  vtState.plate=plate;vtState.error="";vtState.identCarregando=false;vtState.identificando=true;
   vtResetFluxo();vtState.plate=plate;
   renderVistoria();
   if(vtState.local){
@@ -13552,6 +13620,7 @@ function vtIdentificar(plate){
   invokeFn("vistoria",{action:"identificar",placa:plate}).then(function(data){
     vtState.identificando=false;
     vtState.veiculo=data.veiculo||null;
+    vtState.identCarregando=!data.veiculo&&!data.aviso;
     vtState.identAviso=data.aviso||"";
     vtState.view="identificado";renderVistoria();
     window.scrollTo({top:0,behavior:"smooth"});
@@ -13560,7 +13629,8 @@ function vtIdentificar(plate){
     if(err&&err.code==="PLAN_REQUIRED"){vtState.blocked=true;renderVistoria();return}
     /* identificar nunca bloqueia: segue sem os dados */
     vtState.veiculo=null;
-    vtState.identAviso="Não deu pra puxar os dados deste carro agora. Sem problema: confira as numerações direto no documento (CRLV).";
+    vtState.identCarregando=true;
+    vtState.identAviso="";
     vtState.view="identificado";renderVistoria();
     window.scrollTo({top:0,behavior:"smooth"});
   });
@@ -14516,8 +14586,7 @@ function locAntecedentesHTML(){
 }
 function locLoadingHTML(msg){
   return '<div class="cp-loading" role="status" aria-live="polite">'+
-    '<div class="cp-load-spinner" aria-hidden="true"></div>'+
-    '<p class="cp-load-msg">'+esc(msg||"Carregando suas locações…")+'</p>'+
+    loadingDataHTML()+
     '<div class="cp-load-bar" aria-hidden="true"><span></span></div></div>';
 }
 
@@ -15036,14 +15105,14 @@ function locInicioHTML(){
   if(locState.carregando&&!locState.carregado)
     return html+locLoadingHTML("Carregando suas locações…");
   if(locState.error&&!locState.carregado)
-    return html+'<div class="cp-error" role="alert">'+esc(locState.error)+'</div>'+
-      '<button class="btn btn-accent btn-block" data-loc-action="recarregar" type="button">Tentar de novo</button>';
+    return html+loadingDataBoxHTML("Toque em tentar de novo em instantes.",
+      '<button class="btn btn-accent btn-block" data-loc-action="recarregar" type="button">Tentar de novo</button>');
   /* dashboard no topo (cartões + gráfico); se a chamada falhar,
      volta o resumo simples de antes — a home nunca quebra */
   html+=(locState.dashboard?locDashHTML():locResumoHTML())+
     '<button class="btn btn-accent btn-block loc-nova-btn" data-loc-action="nova" type="button">➕ Nova locação</button>';
   if(locState.error)
-    html+='<div class="cp-error" role="alert">'+esc(locState.error)+'</div>';
+    html+=loadingDataBoxHTML("A lista abaixo é a última que chegou.");
   if(!locState.locacoes.length){
     html+='<div class="cp-empty"><h2>🔑 Nenhuma locação ainda</h2>'+
       '<p>Alugou ou vai alugar um carro da sua carteira? Toque em <b>Nova locação</b>, escolha o carro, diga quem alugou, quanto cobrou e o dia do pagamento. Depois faça o checklist de fotos da entrega — igual locadora, pra não ter discussão na devolução.</p>'+
@@ -16784,7 +16853,7 @@ function openPublicRecebimento(token,opts){
     return;
   }
   document.getElementById("rec-root").innerHTML=
-    '<div class="card ct-empty">Carregando a autorização…</div>';
+    '<div class="card ct-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></div>';
   if(!BACKEND_READY||demoExtraActive()){
     recPubState.demo=true;
     /* demonstração: token de locação fictícia criada aqui mostra os
@@ -16815,8 +16884,9 @@ function openPublicRecebimento(token,opts){
     recPubRender();
   },function(err){
     if(seq!==recPubState.seq||currentView!=="recebimento")return;
-    recPubMensagem("Não conseguimos abrir este link",
-      locErroMsg(err)+" Peça um novo link para quem te alugou o carro.");
+    document.getElementById("rec-root").innerHTML=
+      '<div class="card ct-empty">'+loadingDataHTML()+
+      '<p style="margin:12px 0 0">Tente abrir o link de novo em instantes. Se continuar assim, peça um novo link para quem te alugou o carro.</p></div>';
   });
 }
 function recPubConfirmar(){
@@ -16988,7 +17058,7 @@ function mntPainelSync(){
   var p=mntState.painel;
   if(p.error&&Date.now()-p.errorAt>60000){p.loaded=false;p.error=false}
   if(!p.loaded&&!p.loading)mntCarregarResumo();
-  box.innerHTML=p.error?"":mntPainelHTML();
+  box.innerHTML=p.error?'<div class="mnt-card">'+loadingDataHTML()+'</div>':mntPainelHTML();
 }
 /* ---------- seção dentro de cada carro ---------- */
 function mntCarroSync(detailCar){
@@ -17105,12 +17175,10 @@ function mntRenderCarro(){
   if(!c.loaded&&!c.error)
     html+='<p class="mnt-total">Somando o que este carro já custou…</p></div></div>'+
       '<div class="mnt-loading" role="status" aria-live="polite">'+
-      '<span class="mnt-spinner" aria-hidden="true"></span>'+
-      '<span>Carregando as manutenções…</span></div></div>';
+      loadingDataHTML()+'</div></div>';
   else if(c.error)
-    html+='<p class="mnt-total">Não conseguimos carregar agora.</p></div></div>'+
-      '<div class="cp-error" role="alert" style="margin-top:13px">'+esc(c.error)+'</div>'+
-      '<button class="btn btn-accent btn-block" data-mnt-action="tentar-de-novo" type="button">Tentar de novo</button></div>';
+    html+='</div></div>'+loadingDataBoxHTML("Toque em tentar de novo em instantes.",
+      '<button class="btn btn-accent btn-block" data-mnt-action="tentar-de-novo" type="button">Tentar de novo</button>')+'</div>';
   else{
     html+='<p class="mnt-total">'+(c.qtd
       ?'Já custou <b>'+esc(fmtMoney(c.total))+'</b> de manutenção neste carro ('+
@@ -18535,8 +18603,8 @@ function renderFinanceiro(){
   var root=document.getElementById("fin-root");
   if(!root)return;
   if(finState.blocked||finLocked()){root.innerHTML=finBlockedHTML();return}
-  if(finState.loading&&!finState.loaded){root.innerHTML='<div class="fin-head"><h1>💰 Financeiro da frota</h1><p>Carregando seus veículos…</p></div>';return}
-  if(finState.error){root.innerHTML='<div class="fin-head"><h1>💰 Financeiro da frota</h1></div><div class="fin-empty"><p>'+esc(finState.error)+'</p><button class="btn btn-accent btn-block" data-fin-action="retry" type="button">Tentar de novo</button></div>';return}
+  if(finState.loading&&!finState.loaded){root.innerHTML='<div class="fin-head"><h1>💰 Financeiro da frota</h1></div>'+loadingDataBoxHTML("");return}
+  if(finState.error){root.innerHTML='<div class="fin-head"><h1>💰 Financeiro da frota</h1></div>'+loadingDataBoxHTML("Toque em tentar de novo em instantes.",'<button class="btn btn-accent btn-block" data-fin-action="retry" type="button">Tentar de novo</button>');return}
   var v=finVehicle();
   if(finState.view!=="home"&&finState.view!=="escolher"&&!v){finState.view="home"}
   if(finState.view==="ficha"&&v)root.innerHTML=finFichaHTML(v);
@@ -19894,6 +19962,7 @@ function urgencyOf(v){
 }
 function urgencyTagHTML(v){
   var u=urgencyOf(v);
+  if(u.key==="checking")return '<span class="urgency-tag checking">'+loadingDataHTML()+"</span>";
   return '<span class="urgency-tag '+u.key+'">'+u.label+"</span>";
 }
 function recentMilestonesOf(v,limit){
@@ -20520,12 +20589,12 @@ function renajudBlockHTML(v){
       :"Nenhum bloqueio judicial no Detran para este carro.")+
       " Se o juiz mandar bloquear, a tag acende aqui e você é avisado no WhatsApp.";
   }else{
-    key="checking";label="⚪ Renajud em verificação";
+    key="checking";label="";
     explain="Estamos verificando no Detran se há bloqueio judicial para este carro.";
   }
   var detail=renajudDetailLabel(v);
   return '<div class="urgency-box '+key+'"><span class="thermo-title" style="display:block;margin-bottom:10px">Renajud</span>'+
-    '<span class="urgency-tag '+key+'">'+label+"</span>"+
+    '<span class="urgency-tag '+key+'">'+(key==="checking"?loadingDataHTML():label)+"</span>"+
     '<p class="urgency-explain" style="margin-top:12px">'+explain+"</p>"+
     (detail?'<p class="urgency-explain" style="margin-top:8px">'+esc(detail)+"</p>":"")+"</div>";
 }
@@ -20600,11 +20669,11 @@ function vehicleCard(v,idx,compact){
     (chip?'<div class="vehicle-chips">'+chip+"</div>":"")+"</div>"+
     pausedBox+urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+
-      (savedBankNameOf(v)?bankWithLogoHTML(savedBankNameOf(v)):bankPendingOf(v)?"Carregando dados…":esc(v.bank||""))+"</div></div>"+
+      (savedBankNameOf(v)?bankWithLogoHTML(savedBankNameOf(v)):bankPendingOf(v)?loadingDataHTML():esc(v.bank||""))+"</div></div>"+
     (v.details?'<div class="kv"><div class="k">'+esc(v.detailsLabel||"Cor · Combustível · Cidade")+'</div><div class="v">'+esc(v.details)+"</div></div>":"")+
     (v.fipe?'<div class="kv"><div class="k">'+esc(v.fipeLabel||"Preço FIPE")+'</div><div class="v">'+esc(v.fipe)+"</div></div>":"")+
     '<div class="kv"><div class="k">CPF do titular</div><div class="v mono">'+esc(v.cpf)+"</div></div>"+
-    '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(urgencyOf(v).key==="ok"?"var(--ok)":urgencyOf(v).key==="warn"?"var(--warn)":urgencyOf(v).key==="checking"?"var(--muted)":"var(--bad)")+'">'+esc(urgencyOf(v).label)+"</div></div>"+
+    '<div class="kv"><div class="k">Situação da localização</div><div class="v" style="color:'+(urgencyOf(v).key==="ok"?"var(--ok)":urgencyOf(v).key==="warn"?"var(--warn)":urgencyOf(v).key==="checking"?"var(--muted)":"var(--bad)")+'">'+(urgencyOf(v).key==="checking"?loadingDataHTML():esc(urgencyOf(v).label))+"</div></div>"+
     '<div class="kv"><div class="k">Vigilância</div><div class="v">'+(paidOffOf(v)
       ?(renajudActiveOf(v)?'🛡️ Só no bloqueio<br><span style="color:var(--muted);font-size:13px">Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud.</span>'
         :'✅ Encerrada<br><span style="color:var(--muted);font-size:13px">Vigilância encerrada — carro quitado, sem risco de busca e apreensão.</span>')
@@ -20625,7 +20694,7 @@ function stageChip(v){
   if(v.closed)extra=gravameActiveOf(v)?"Vigia ativa · financiamento ativo":"Vigia ativa";
   else if(v.level===0)extra=gravameActiveOf(v)?"Financiamento ativo":"Vigilância continua";
   else if(v.level===3)extra="Oficial procurando o veículo";
-  return '<span class="urgency-tag '+u.key+'" style="font-size:13px;padding:7px 13px">'+u.label+'</span>'+
+  return '<span class="urgency-tag '+u.key+'" style="font-size:13px;padding:7px 13px">'+(u.key==="checking"?loadingDataHTML():u.label)+'</span>'+
     (extra?'<span class="stage-chip '+(u.key==="ok"?"closed":"lv3")+'">● '+esc(extra)+"</span>":"");
 }
 function hasPendingVinculo(v){
@@ -20639,7 +20708,7 @@ function vehicleCompactCard(v){
     :paidOffOf(v)?("Gravame baixado — sem risco de busca e apreensão. Você pode liberar esta vaga para outro carro quando quiser."+(renajudActiveOf(v)?"<br>🔒 Renajud ainda ativo no Detran — vigilância continua só no bloqueio.":"<br>✅ Vigilância encerrada."))
     :finishedWithFinancingOf(v)?"Financiamento ativo<br>🛡️ Vigilância continua — pesquisando novos processos todos os dias. Se houver um novo processo, te avisaremos no WhatsApp."
     :v.closed?"Sem processo ativo · vamos continuar monitorando — qualquer novidade, te avisamos"
-    :level<0?"Primeira verificação em andamento"
+    :level<0?loadingDataHTML()
     :level===0?"Sem processo de busca e apreensão ativo · vamos continuar monitorando — qualquer novidade, te avisamos"+(gravameActiveOf(v)?"<br>Financiamento ativo":"")
     :esc(urgencyStateTitle(v))+(lastMile?" · último marco: "+esc((lastMile.date?lastMile.date+" — ":"")+lastMile.label):"");
   var seals=stageChip(v);
@@ -20655,8 +20724,8 @@ function vehicleCompactCard(v){
   var bankPending=bankPendingOf(v);
   var bankRow=bankName?'<span class="vc-bank"><span class="vc-bank-k">Banco</span>'+
     bankLogoHTML(bankName)+"<span>"+esc(bankName)+"</span></span>"
-    :bankPending?'<span class="vc-bank"><span class="vc-bank-k">Banco:</span> <span>carregando dados…</span></span>':"";
-  return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+(bankName?", banco "+esc(bankName):bankPending?", banco carregando dados":"")+'">'+
+    :bankPending?'<span class="vc-bank"><span class="vc-bank-k">Banco:</span> '+loadingDataHTML()+'</span>':"";
+  return '<button class="vehicle-compact'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+(bankName?", banco "+esc(bankName):bankPending?", banco: carregando dados":"")+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
     '<span class="vc-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+'</b><span class="vc-next">'+next+"</span>"+bankRow+"</span>"+
     '<span class="vc-chevron" aria-hidden="true">›</span>'+
@@ -20698,10 +20767,10 @@ function renderVehicleDetail(){
   var idx=-1;
   state.vehicles.forEach(function(v,i){if(plateKey(v.plate)===plateKey(selectedVehiclePlate))idx=i});
   if(idx<0){
-    if(BACKEND_READY&&!profileLoaded&&!dashCache.failed){box.innerHTML=vehicleDetailSkel();return}
+    if(BACKEND_READY&&!profileLoaded){box.innerHTML=vehicleDetailSkel();return}
     box.innerHTML=profileLoaded
       ?'<div class="slot-free"><h3>Este carro não está mais na carteira</h3><p>Volte para a carteira para ver os carros que estão sob vigilância.</p></div>'
-      :'<div class="slot-free"><h3>Carregando o detalhe do carro…</h3><p>Um instante: estamos buscando os dados deste veículo.</p></div>';
+      :'<div class="slot-free">'+loadingDataHTML()+'<p style="margin-top:10px">Um instante: estamos buscando os dados deste veículo.</p></div>';
     return;
   }
   var detailCar=state.vehicles[idx];
@@ -20972,7 +21041,7 @@ function painelSlideHTML(v){
       painelVerCarroBtn(v,"Ver o carro")+
       '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="alertas" type="button">📋 Ver histórico completo</button></div></div>';
   }
-  return '<div class="big-alert info"><div class="ba-tags"><span class="tag">'+urgencyOf(v).label+'</span></div><h2>Verificando a busca e apreensão deste carro.</h2>'+painelVehicleLine(v)+
+  return '<div class="big-alert info"><div class="ba-tags"><span class="tag">'+loadingDataHTML()+'</span></div><h2>Verificando a busca e apreensão deste carro.</h2>'+painelVehicleLine(v)+
     '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(v)+"</span></div>"+
     painelVerCarroBtn(v,"Ver o carro")+"</div>";
 }
@@ -21213,7 +21282,7 @@ function renderPainel(){
     sitEl.textContent="🟢 Sem processo de busca e apreensão ativo";sitEl.style.color="var(--ok)";
     sitSub.textContent="Vigia ativa";
   }else{
-    sitEl.textContent="Verificando";sitEl.style.color="var(--warn)";sitSub.textContent="Primeira varredura em andamento";
+    sitEl.innerHTML=loadingDataHTML();sitEl.style.color="var(--warn)";sitSub.textContent="Primeira varredura em andamento";
   }
   /* o card grande vira carrossel: um slide por veículo, sempre na
      sequência de urgência; a saudação acompanha o primeiro slide */
@@ -21223,7 +21292,9 @@ function renderPainel(){
 }
 function renderVehicles(){
   /* dados reais ainda a caminho: estrutura montando, sem estado vazio falso */
-  if(BACKEND_READY&&!demoExtraActive()&&!profileLoaded&&!dashCache.failed&&(state.logged||hasSessionHint())){
+  if(BACKEND_READY&&!demoExtraActive()&&!profileLoaded&&(state.logged||hasSessionHint())){
+    /* mesmo se a chamada falhou: sem certeza, continua o estado
+       carregando — nunca "nenhum carro" falso (Andrew, 2026-12-25) */
     showDashboardSkeleton();
     return;
   }
@@ -21860,7 +21931,7 @@ function wirePlateLookup(opts){
     searching=true;btn.setAttribute("aria-disabled","true");
     var oldLabel=btn.textContent;btn.textContent="Buscando…";
     summary.className="autofill-summary";summary.innerHTML="";
-    setStatus("searching",'<span class="spinner"></span><span>Buscando os dados da placa '+esc(plate)+"…</span>");
+    setStatus("searching",loadingDataHTML());
     lookupPlate(plate).then(function(res){
       searching=false;btn.textContent=oldLabel;syncBtn();
       if(res.kind==="found"){
@@ -21880,7 +21951,7 @@ function wirePlateLookup(opts){
           '<button class="link-btn" data-open-plano type="button">Ver planos →</button></span>');
       }else if(res.kind==="source_failed"){
         searchedPlate="";
-        setStatus("stale",opts.failedHTML?opts.failedHTML(plate):"<span><b>A busca falhou agora.</b> Tenta de novo em instantes — ou preenche na mão, o cadastro não trava.</span>");
+        setStatus("searching",opts.failedHTML?opts.failedHTML(plate):loadingDataHTML()+'<span class="loading-data-note">Você pode tocar em buscar de novo em instantes — ou preencher na mão, o cadastro não trava.</span>');
         if(opts.onNotFound)opts.onNotFound(plate);
       }else{
         searchedPlate="";
@@ -21890,7 +21961,7 @@ function wirePlateLookup(opts){
     }).catch(function(err){
       searching=false;btn.textContent=oldLabel;syncBtn();
       searchedPlate="";
-      setStatus("stale",opts.failedHTML?opts.failedHTML(plate):"<span><b>A busca falhou agora.</b> Tenta de novo em instantes — ou preenche na mão, o cadastro não trava.</span>");
+      setStatus("searching",opts.failedHTML?opts.failedHTML(plate):loadingDataHTML()+'<span class="loading-data-note">Você pode tocar em buscar de novo em instantes — ou preencher na mão, o cadastro não trava.</span>');
       if(opts.onNotFound)opts.onNotFound(plate);
     });
   }
@@ -22048,10 +22119,10 @@ function revealOwnerWarning(){
 }
 function showCpfNameSearching(){
   if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();return}
-  vehOwnerStatus.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Buscando o nome...</span>';
+  vehOwnerStatus.innerHTML=loadingDataHTML();
   vehOwnerStatus.className="cpf-name-status show";
 }
-function applyCpfNameResult(cpf,name){
+function applyCpfNameResult(cpf,name,confirmado){
   if(ownerManual&&vehOwnerInput.value.trim()!==""){hideCpfNameStatus();updateOwnerStep();return}
   if(name){
     vehOwnerInput.value=name;
@@ -22067,7 +22138,13 @@ function applyCpfNameResult(cpf,name){
       vehOwnerInput.classList.remove("filled");
       vehOwnerField.classList.remove("has-src");
     }
-    vehOwnerStatus.textContent="Não achamos o nome — pode digitar.";
+    if(confirmado){
+      vehOwnerStatus.textContent="Não achamos o nome — pode digitar.";
+    }else{
+      /* sem certeza de que não existe: carregando, e digitar libera */
+      vehOwnerStatus.innerHTML=loadingDataHTML()+
+        '<span class="loading-data-note">Pode digitar o nome enquanto isso.</span>';
+    }
     vehOwnerStatus.className="cpf-name-status show";
   }
   updateOwnerStep();
@@ -22076,7 +22153,7 @@ function lookupCpfName(cpf){
   if(cpfNameNoPlan){hideCpfNameStatus();updateOwnerStep();return}
   if(cpfNamePending[cpf]){showCpfNameSearching();updateOwnerStep();return}
   if(Object.prototype.hasOwnProperty.call(cpfNameCache,cpf)){
-    applyCpfNameResult(cpf,cpfNameCache[cpf]);
+    applyCpfNameResult(cpf,cpfNameCache[cpf],true);
     return;
   }
   cpfNamePending[cpf]=true;
@@ -22088,8 +22165,9 @@ function lookupCpfName(cpf){
       cpfNameNoPlan=true;hideCpfNameStatus();updateOwnerStep();return;
     }
     var name=(data&&data.found)?String(data.nome||data.name||data.full_name||data.nome_completo||"").trim():"";
-    cpfNameCache[cpf]=name;
-    if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,name);
+    var confirmado=!!name||(data&&data.outcome==="not_found");
+    if(confirmado)cpfNameCache[cpf]=name;
+    if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,name,confirmado);
     else updateOwnerStep();
   }).catch(function(err){
     delete cpfNamePending[cpf];
@@ -22100,8 +22178,9 @@ function lookupCpfName(cpf){
     if(/assine um plano/i.test(String((err&&err.message)||""))){
       cpfNameNoPlan=true;hideCpfNameStatus();updateOwnerStep();return;
     }
-    cpfNameCache[cpf]="";
-    if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,"");
+    /* erro da fonte não entra no cache como "não achou":
+       fica carregando e uma nova digitação tenta de novo */
+    if(digits(vehCpfInput.value)===cpf)applyCpfNameResult(cpf,"",false);
     else updateOwnerStep();
   });
 }
@@ -22171,7 +22250,7 @@ function startVerifyWait(boxId,opts){
   stopVerifyWait(boxId);
   box.dataset.active=opts.key;
   var current=opts.startAt||0;
-  box.innerHTML='<div class="vw-spinner" aria-hidden="true"></div>'+
+  box.innerHTML='<p style="margin:0 0 14px">'+loadingDataHTML()+'</p>'+
     '<p class="vw-title">'+esc(opts.title)+'</p>'+
     '<p class="vw-sub">'+esc(opts.sub)+'</p>'+
     '<ol class="vw-steps">'+opts.steps.map(function(label,i){
@@ -22274,9 +22353,9 @@ document.getElementById("form-vehicle").addEventListener("submit",function(e){
     hint.textContent="Ao salvar, a primeira verificação automática é feita e o carro entra na vigilância da sua carteira. Se as movimentações indicarem bloqueio Renajud, a tag do Renajud acende no carro automaticamente.";
     return loadDashboard({force:true}).then(function(){
       if(data&&data.identity_pending){
-        toast("Carro adicionado e vigia ligada! A busca dos dados do carro falhou agora — os dados entram automaticamente.");
+        toast("Carro adicionado e vigia ligada! Carregando dados do carro… eles entram automaticamente.");
       }else if(data&&data.identity_outcome==="source_failed"){
-        toast("Carro adicionado e vigia ligada! A busca automática dos dados falhou agora — ficou valendo o que você preencheu na mão.");
+        toast("Carro adicionado e vigia ligada! Carregando dados do carro… por enquanto vale o que você preencheu na mão.");
       }else if(data&&data.identity_outcome==="not_found"&&!(data.vehicle&&(data.vehicle.brand||data.vehicle.model))){
         toast("Carro adicionado e vigia ligada! Não encontramos os dados dessa placa nas bases, mas a vigia pelo CPF já está valendo.");
       }else{
@@ -22437,7 +22516,8 @@ function applyDashboard(data){
 function cacheFresh(c){return !!(c.data&&Date.now()-c.at<CACHE_TTL_MS)}
 function dashSkeletonOn(){return !!dashCache.skeleton}
 function skelNote(text){
-  return '<p class="skel-note" role="status"><span class="skel-dot" aria-hidden="true"></span>'+esc(text)+'</p>';
+  return '<p class="skel-note" role="status">'+loadingDataHTML()+
+    '<span>'+esc(text)+'</span></p>';
 }
 function skelLines(widths){
   return widths.map(function(w){return '<div class="skel skel-line" style="width:'+w+'%" aria-hidden="true"></div>'}).join("");
@@ -24319,7 +24399,16 @@ function vsGravameBank(item,lines){
   return {name:"",line:-1};
 }
 function vsCard(key,title,item,wide){
-  if(!item)return "";
+  if(!item){
+    return '<article class="vs-card warn'+(wide?" wide":"")+'">'+
+      '<div class="vs-card-top"><span class="vs-title"><span class="vs-ic">'+VS_ICONS[key]+'</span>'+esc(title)+'</span></div>'+
+      '<p class="vs-main">'+loadingDataHTML()+'</p></article>';
+  }
+  if(infoFailedText((item.sealText||"")+" "+(item.main||""))||capSealNorm(item.seal)==="none"){
+    return '<article class="vs-card warn'+(wide?" wide":"")+'">'+
+      '<div class="vs-card-top"><span class="vs-title"><span class="vs-ic">'+VS_ICONS[key]+'</span>'+esc(title)+'</span></div>'+
+      '<p class="vs-main">'+loadingDataHTML()+'</p></article>';
+  }
   var seal=item.seal==="bad"?"bad":item.seal==="warn"?"warn":"ok";
   var chip=seal==="bad"?"chip-bad":seal==="warn"?"chip-warn":"chip-ok";
   var lines=Array.isArray(item.lines)?item.lines:[];
@@ -24385,8 +24474,8 @@ function vehicleSituationHTML(){
       [idn.color?"<b>Cor:</b> "+esc(idn.color):"",idn.fuel?"<b>Combustível:</b> "+esc(idn.fuel):""].filter(Boolean).join(" · "),
       idn.city?"<b>Município/UF:</b> "+esc(idn.city):"",
       idn.fipe?"<b>Valor FIPE:</b> "+esc(idn.fipe):""
-    ].filter(Boolean)}:(vs.identity_status==="source_failed"
-      ?{seal:"warn",sealText:"Não consultado",main:"A busca dos dados do carro falhou agora",lines:["Não foi a placa — a busca falhou neste momento. Os demais itens abaixo foram consultados; tente de novo mais tarde para completar os dados do veículo."]}
+    ].filter(Boolean)}:(vs.identity_status!=="not_found"
+      ?{seal:"none",sealText:"",main:"",lines:[]}
       :{seal:"warn",sealText:"Não identificado",main:"Dados do carro não encontrados nas bases",lines:["Confira se a placa está certa. Os demais itens abaixo foram consultados pela placa informada."]});
   return '<div class="veh-situation"><div class="vs-head"><h3>Situação do veículo</h3>'+
     '<span class="chip chip-plate">Placa <span class="plate-num">'+esc(vs.plate||"")+'</span></span></div>'+
@@ -24566,8 +24655,8 @@ function renderReport(report,meta){
     html=paidBanner("Pagamento confirmado · varredura parcial")+
       '<div class="card state-hero warn">'+
       '<div class="big-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" stroke="#b54708" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#b54708" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#b54708"/></svg></div>'+
-      "<h2>Resultado parcial — não é sinal verde ainda</h2>"+
-      "<p>Conseguimos varrer <b>parte dos tribunais</b> e nada foi encontrado neles. Mas <b>alguns tribunais não responderam</b> agora, então não dá para dizer que está tudo limpo. A gente <b>refaz a varredura completa sem cobrar de novo</b> e o resultado final aparece aqui — não tome esta foto parcial como se fosse a etapa real do caso.</p>"+
+      "<h2>"+loadingDataHTML()+"</h2>"+
+      "<p>Conseguimos varrer <b>parte dos tribunais</b> e nada foi encontrado neles. Mas <b>alguns tribunais ainda não responderam</b>, então não dá para dizer que está tudo limpo. A gente <b>refaz a varredura completa sem cobrar de novo</b> e o resultado final aparece aqui — não tome esta foto parcial como se fosse a etapa real do caso.</p>"+
       '<div class="stats3" style="margin:0 0 22px"><div><b>Parte</b><span>dos tribunais varrida</span></div>'+
       '<div><b style="color:var(--warn)">Alguns</b><span>não responderam</span></div>'+
       "<div><b>"+processes.length+"</b><span>processos até agora</span></div></div>"+
@@ -24577,8 +24666,8 @@ function renderReport(report,meta){
   }else{
     html='<div class="card state-hero grey">'+
       '<div class="big-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#5b6b82" stroke-width="2.1"/><path d="M12 7.5V13" stroke="#5b6b82" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="#5b6b82"/></svg></div>'+
-      "<h2>A varredura falhou — seu Pix não foi perdido</h2>"+
-      "<p>Os tribunais não responderam desta vez e não conseguimos concluir a consulta. <b>Você não paga outra vez:</b> toque abaixo para tentar a varredura de novo com o mesmo pagamento. Se continuar falhando, o valor volta para a sua conta.</p>"+
+      "<h2>"+loadingDataHTML()+"</h2>"+
+      "<p>Os tribunais ainda não responderam e a consulta não fechou. <b>Seu Pix não foi perdido e você não paga outra vez:</b> toque abaixo para tentar a varredura de novo com o mesmo pagamento. Se continuar assim, o valor volta para a sua conta.</p>"+
       '<button class="btn btn-brand btn-block" data-retry-consult type="button" style="padding:16px">Tentar a varredura de novo</button>'+
       '<button class="btn btn-ghost btn-block" data-nav="landing" type="button" style="margin-top:11px">Voltar para a página inicial</button></div>';
   }
@@ -24824,7 +24913,7 @@ function capSealNorm(seal){
 }
 function capSealText(seal,sealText){
   if(sealText)return String(sealText);
-  return {ok:"Consta: tudo certo",warn:"Atenção",bad:"Problema encontrado",none:"Não consultado agora"}[capSealNorm(seal)];
+  return {ok:"Consta: tudo certo",warn:"Atenção",bad:"Problema encontrado",none:"Carregando dados…"}[capSealNorm(seal)];
 }
 function capSealChip(seal,sealText){
   var s=capSealNorm(seal);
@@ -25121,8 +25210,8 @@ function capFetchReport(){
       stopCapivaraPolling();capClearPending();capivara.genStartedAt=0;
       capShow("report");
       document.getElementById("capivara-report").innerHTML=
-        '<div class="card state-hero grey"><h2>A Capivara falhou — seu Pix não foi perdido</h2>'+
-        "<p>Alguma base não respondeu desta vez e não conseguimos montar o relatório. <b>Você não paga outra vez:</b> toque abaixo para tentar de novo com o mesmo pagamento.</p>"+
+        '<div class="card state-hero grey"><h2>'+loadingDataHTML()+'</h2>'+
+        "<p>Alguma base ainda não respondeu e o relatório não fechou. <b>Seu Pix não foi perdido e você não paga outra vez:</b> toque abaixo para tentar de novo com o mesmo pagamento.</p>"+
         '<button class="btn btn-brand btn-block" data-cap-retry type="button" style="padding:16px">Tentar gerar de novo</button></div>';
       return;
     }
@@ -25181,8 +25270,8 @@ function capLoadReport(id){
     if(capReportReady(w)){capRenderReport(w);return}
     if(w&&/erro|error|falh/i.test(String(w.status||""))){
       document.getElementById("capivara-report").innerHTML=
-        '<div class="card state-hero grey"><h2>Esta Capivara falhou</h2>'+
-        "<p>Alguma base não respondeu e o relatório não foi montado. Toque abaixo para tentar de novo com o mesmo pagamento.</p>"+
+        '<div class="card state-hero grey"><h2>'+loadingDataHTML()+'</h2>'+
+        "<p>Alguma base ainda não respondeu e o relatório não fechou. Toque abaixo para tentar de novo com o mesmo pagamento.</p>"+
         '<button class="btn btn-brand btn-block" data-cap-retry type="button" style="padding:16px">Tentar gerar de novo</button></div>';
       return;
     }
@@ -25212,7 +25301,7 @@ function capLoadReport(id){
     capFetchReport();
   }).catch(function(err){
     document.getElementById("capivara-report").innerHTML=
-      '<div class="card state-hero grey"><h2>Não conseguimos abrir esta Capivara</h2><p>'+esc(err.message||"Tente de novo em instantes.")+"</p>"+
+      '<div class="card state-hero grey"><h2>'+loadingDataHTML()+'</h2><p>Tente de novo em instantes.</p>'+
       '<button class="btn btn-brand btn-block" data-cap-reopen type="button" style="padding:16px">Tentar de novo</button></div>';
   });
 }
@@ -25220,6 +25309,11 @@ function capSectionHTML(section){
   /* seção antiga de busca e apreensão não entra mais na Capivara */
   if(/busca|apreens/i.test(String(section.id||"")+" "+String(section.title||"")))return "";
   var seal=capSealNorm(section.seal);
+  if(seal==="none"||infoFailedText((section.seal_text||"")+" "+(section.main||""))){
+    return '<article class="cap-section none"><div class="cap-section-top"><h3>'+
+      esc(section.title||"Consulta")+"</h3></div>"+
+      '<p class="cap-main">'+loadingDataHTML()+"</p></article>";
+  }
   var lines=Array.isArray(section.lines)?section.lines:[];
   return '<article class="cap-section '+seal+'">'+
     '<div class="cap-section-top"><h3>'+esc(section.title||"Consulta")+"</h3>"+capSealChip(section.seal,section.seal_text)+"</div>"+
@@ -25354,8 +25448,8 @@ function capRenderReport(w){
     "<p>Capivara "+esc(capLevelLabel(level))+" · consultada em "+esc(consulted?fmtDateTimeBR(consulted):"—")+"</p></div>"+
     (!BACKEND_READY?'<span class="chip chip-warn">DEMONSTRAÇÃO · dados fictícios</span>':"")+"</div>"+
     capPhotoHTML(w,false)+
-    '<div class="cap-overall"><div>'+capSealChip(overallSeal,"Selo geral")+
-    "<b style=\"margin-top:9px\">"+esc(overall.text||capSealText(overallSeal,""))+"</b>"+
+    '<div class="cap-overall"><div>'+(overallSeal==="none"&&!notFound?loadingDataHTML():capSealChip(overallSeal,"Selo geral"))+
+    "<b style=\"margin-top:9px\">"+(overallSeal==="none"&&!notFound?"":esc(overall.text||capSealText(overallSeal,"")))+"</b>"+
     "<span>Resumo da Capivara desta placa — os detalhes de cada base estão nas seções abaixo.</span></div></div></div>"+
     '<button class="btn btn-accent btn-block" data-cap-pdf type="button" style="margin:0 0 16px;padding:17px;font-size:17px">⬇️ Baixar PDF do relatório</button>'+
     correctionHTML+
@@ -25609,7 +25703,7 @@ function capPrintHTML(w){
       (sec.main?'<p class="cap-p-main">'+moneyfy(esc(sec.main))+"</p>":"")+
       (rows?'<table class="cap-p-table">'+rows+"</table>":"")+"</div>";
   }
-  var overallLabel={ok:"✓ OK",warn:"⚠️ Atenção",bad:"🚨 Problema",none:"🔎 Não consultado agora"}[overallSeal];
+  var overallLabel={ok:"✓ OK",warn:"⚠️ Atenção",bad:"🚨 Problema",none:"Carregando dados…"}[overallSeal];
   var countChips=
     (counts.ok?'<span class="cap-p-count">✓ '+counts.ok+(counts.ok===1?" verificação OK":" verificações OK")+"</span>":"")+
     (counts.warn?'<span class="cap-p-count">⚠️ '+counts.warn+(counts.warn===1?" atenção":" atenções")+"</span>":"")+
@@ -25874,13 +25968,13 @@ function capLoadList(force){
   if(!BACKEND_READY){capRenderList(capDemoList());return}
   if(capivara.listLoaded&&!force)return;
   var box=document.getElementById("capivara-list");
-  box.innerHTML='<p class="skel-note"><span class="skel-dot"></span>Buscando suas capivaras…</p>';
+  box.innerHTML='<p class="skel-note">'+loadingDataHTML()+'</p>';
   document.getElementById("capivara-empty").hidden=true;
   invokeFn("capivara-list",{}).then(function(data){
     capivara.listLoaded=true;
     capRenderList((data&&data.reports)||[]);
   }).catch(function(err){
-    box.innerHTML='<div class="slot-free"><h3>Não conseguimos buscar suas capivaras</h3><p>'+esc(err.message||"Tente de novo em instantes.")+'</p><button class="btn btn-brand" id="btn-cap-list-retry" type="button">Tentar de novo</button></div>';
+    box.innerHTML='<div class="slot-free">'+loadingDataHTML()+'<p style="margin-top:10px">Tente de novo em instantes.</p><button class="btn btn-brand" id="btn-cap-list-retry" type="button">Tentar de novo</button></div>';
     var retry=document.getElementById("btn-cap-list-retry");
     if(retry)retry.addEventListener("click",function(){capLoadList(true)});
   });
@@ -26709,7 +26803,7 @@ function loadEstrutura(force){
     if(btn)btn.addEventListener("click",function(){loadEstrutura(true)});
   }
   estruturaState.loading=true;
-  body.innerHTML='<div class="card"><p class="adm-empty">Carregando a estrutura…</p></div>';
+  body.innerHTML='<div class="card"><p class="adm-empty">'+loadingDataHTML()+'</p></div>';
   var epoch=sessionEpoch;
   invokeFn("admin-estrutura",{}).then(function(data){
     estruturaState.loading=false;
@@ -26731,7 +26825,7 @@ function loadEstrutura(force){
     }else if(err&&err.status===403){
       showError("Área exclusiva do dono. A Estrutura é só do usuário supremo — nem admin nem moderador enxergam.",false);
     }else{
-      showError((err&&err.message)||"Não conseguimos carregar a Estrutura agora.",true);
+      showError("Carregando dados…",true);
     }
   });
 }
@@ -26807,7 +26901,7 @@ function fmtDateTimeBR(v){
   return d.toLocaleDateString("pt-BR")+" · "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
 }
 function admStatusLabel(st){
-  return {ok:"● OK · tranquilo",baixo:"● BAIXO · recarregar",critico:"● CRÍTICO · recarregar agora",desconhecido:"● Sem leitura"}[st]||"● Sem leitura";
+  return {ok:"● OK · tranquilo",baixo:"● BAIXO · recarregar",critico:"● CRÍTICO · recarregar agora",desconhecido:"Carregando dados…"}[st]||"Carregando dados…";
 }
 function admDaysText(days){
   if(days===null||days===undefined||days==="")return "Sem estimativa de cobertura ainda";
@@ -26915,7 +27009,7 @@ function admMensagensCard(b){
   var src=String(b.source||"").toLowerCase().trim();
   var sourceLabel;
   if(src.indexOf("demonstra")>=0)sourceLabel="Demonstração · dados fictícios";
-  else if(!known)sourceLabel="Sem leitura do gasto agora";
+  else if(!known)sourceLabel="Carregando dados…";
   else if(src==="api_cache"){
     var fetched=b.fetchedAt;
     var when="";
@@ -26967,7 +27061,7 @@ function admBalanceCard(provider,title,sub,amountHtml,b,extraHtml){
   else if(st==="critico")warn='<p class="adm-recharge st-critico">🚨 Recarregar agora: o crédito pode acabar e a vigilância parar.</p>';
   else if(st==="baixo")warn='<p class="adm-recharge st-baixo">⚠ Recarregar em breve: o saldo está baixo para o ritmo atual.</p>';
   else if(st==="desconhecido"&&b.balanceKind==="calculated")warn='<p class="adm-recharge st-baixo">Primeira vez aqui: abra o painel da fonte, veja o saldo atual e registre esse valor em Registrar recarga. Daí em diante o saldo fica certo sozinho.</p>';
-  else if(st==="desconhecido")warn='<p class="adm-recharge st-baixo">⚠ Sem leitura do saldo: confira no provedor e registre a recarga aqui.</p>';
+  else if(st==="desconhecido")warn='<p class="adm-recharge st-baixo">'+loadingDataHTML()+'<span class="loading-data-note">Confira no provedor e registre a recarga aqui.</span></p>';
   var sourceLabel=admSourceLabel(provider,b);
   /* limiar de aviso de saldo baixo vem do servidor
      (b.lowBalanceAlertBrl) — a linha lembra disso no cartão
@@ -26978,9 +27072,9 @@ function admBalanceCard(provider,title,sub,amountHtml,b,extraHtml){
   var panelUrl=admPanelUrl(b);
   return '<article class="adm-balance st-'+st+'">'+
     '<div class="adm-balance-top"><div><h3>'+esc(title)+'</h3><p class="adm-sub">'+esc(sub)+'</p></div>'+
-    '<span class="adm-seal st-'+st+'">'+esc(b.loading?"● Carregando…":admStatusLabel(st))+'</span></div>'+
+    '<span class="adm-seal st-'+st+'">'+(b.loading?loadingDataHTML():esc(admStatusLabel(st)))+'</span></div>'+
     '<p class="adm-amount">'+amountHtml+'</p>'+
-    '<p class="adm-days">'+esc(b.loading?"Buscando o saldo…":admDaysText(b.estDays))+'</p>'+
+    '<p class="adm-days">'+(b.loading?loadingDataHTML():esc(admDaysText(b.estDays)))+'</p>'+
     (infoLines?'<p class="adm-source">'+infoLines+'</p>':'')+
     (extraHtml||"")+
     (provider==="fonte_d"&&ruleNote?'<p class="adm-source">'+esc(ruleNote)+'</p>':'')+
@@ -27057,7 +27151,9 @@ document.querySelectorAll("[data-adm-go]").forEach(function(b){
 });
 function admOvSet(id,text){
   var el=document.getElementById(id);
-  if(el)el.textContent=text;
+  if(!el)return;
+  if(text==="carregando…")el.innerHTML=loadingDataHTML();
+  else el.textContent=text;
 }
 function updateAdmOverview(){
   /* selos de pendência nas abas */
@@ -27100,7 +27196,8 @@ function admOvApi(provider,b,saldo){
   var seal=document.getElementById("adm-ov-"+prefix+"-seal");
   if(seal){
     seal.className="adm-seal st-"+st;
-    seal.textContent=loaded?admStatusLabel(st):"● Carregando…";
+    if(loaded)seal.textContent=admStatusLabel(st);
+    else seal.innerHTML=loadingDataHTML();
   }
   var row=document.getElementById("adm-ov-api-"+provider);
   if(row)row.className="adm-ov-api"+(loaded&&st!=="ok"&&st!=="desconhecido"?" st-"+st:"");
@@ -27117,9 +27214,9 @@ function renderAdmin(data){
     admBalanceCard("fonte_b",fb.label||"Fonte de descoberta",fb.sub||"Descoberta nacional e situação do veículo",
       (fb.balanceBrl===null||fb.balanceBrl===undefined?"—":esc(fmtMoney(fb.balanceBrl))),fb)+
     admBalanceCard("fonte_c",fc.label||"Fonte de restrição judicial",fc.sub||"Restrição judicial do veículo",
-      (fc.balanceBrl===null||fc.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(fc.balanceBrl))),fc)+
+      (fc.balanceBrl===null||fc.balanceBrl===undefined?loadingDataHTML():esc(fmtMoney(fc.balanceBrl))),fc)+
     admBalanceCard("fonte_d",fd.label||"Fonte de vigilância diária",fd.sub||"Vigilância diária de processos por CNJ",
-      (fd.balanceBrl===null||fd.balanceBrl===undefined?'<small>desconhecido</small>':esc(fmtMoney(fd.balanceBrl))),fd,
+      (fd.balanceBrl===null||fd.balanceBrl===undefined?loadingDataHTML():esc(fmtMoney(fd.balanceBrl))),fd,
       admFonteDDetails(fd))+
     admMensagensCard(bal.mensagens);
   var needsRecharge=["baixo","critico"].indexOf(fa.status)>=0||["baixo","critico"].indexOf(fb.status)>=0||["baixo","critico"].indexOf(fc.status)>=0||["baixo","critico"].indexOf(fd.status)>=0;
@@ -27154,7 +27251,9 @@ function renderAdmin(data){
 function admSetStatus(title,text){
   var box=document.getElementById("adm-status");
   if(!title){box.hidden=true;return}
-  document.getElementById("adm-status-title").textContent=title;
+  var titleEl=document.getElementById("adm-status-title");
+  if(/carregando dados/i.test(title))titleEl.innerHTML=loadingDataHTML();
+  else titleEl.textContent=title;
   document.getElementById("adm-status-text").textContent=text||"";
   box.hidden=false;
 }
@@ -27216,7 +27315,7 @@ function loadAdmin(opts){
   }
   showAdminSkeleton();
   state.adminLoading=true;
-  admSetStatus(state.admin?"Carregando saldos e operação…":"","");
+    admSetStatus(state.admin?"Carregando dados…":"","");
   var epoch=sessionEpoch;
   var p=adminFetch("GET").then(function(data){
     if(adminCache.inflight===p)adminCache.inflight=null;
@@ -27237,7 +27336,7 @@ function loadAdmin(opts){
       return null;
     }
     clearAdminSkeleton();
-    admSetStatus("Não carregou agora. ",err.message+" Toque em Atualizar para tentar de novo.");
+    admSetStatus("Carregando dados…","Toque em Atualizar para tentar de novo.");
     return null;
   });
   adminCache.inflight=p;
@@ -27501,7 +27600,7 @@ function loadAdminUsers(){
   if(profileLoaded&&!profileIsStaff(state.profile))return Promise.resolve(null);
   var seq=++admUsersSeq;
   var count=document.getElementById("adm-users-count");
-  if(count&&!state.adminUsers)count.textContent="Carregando usuários…";
+  if(count&&!state.adminUsers)count.innerHTML=loadingDataHTML();
   return adminUsersFetch({action:"list",q:admUsersQ},"Não conseguimos carregar os usuários agora.").then(function(data){
     if(seq!==admUsersSeq)return null;
     if(data&&data.me)state.adminMe=data.me;
@@ -27510,7 +27609,7 @@ function loadAdminUsers(){
   }).catch(function(err){
     if(seq!==admUsersSeq)return null;
     if(count)count.textContent="";
-    list.innerHTML='<p class="adm-empty">'+esc(err.message)+'</p>'+
+    list.innerHTML='<p class="adm-empty">'+loadingDataHTML()+'</p>'+
       '<button class="btn btn-ghost btn-sm" id="btn-adm-users-retry" type="button" style="margin-top:10px">Tentar de novo</button>';
     var retry=document.getElementById("btn-adm-users-retry");
     if(retry)retry.addEventListener("click",function(){loadAdminUsers()});
@@ -27675,7 +27774,7 @@ function loadAdminCoupons(){
     renderAdminCoupons(data||{});
     return data;
   }).catch(function(err){
-    list.innerHTML='<li class="adm-empty">'+esc(err.message)+'</li>'+
+    list.innerHTML='<li class="adm-empty">'+loadingDataHTML()+'</li>'+
       '<li><button class="btn btn-ghost btn-sm" id="btn-adm-coupons-retry" type="button" style="margin-top:10px">Tentar de novo</button></li>';
     var retry=document.getElementById("btn-adm-coupons-retry");
     if(retry)retry.addEventListener("click",function(){loadAdminCoupons()});
@@ -27731,13 +27830,13 @@ function loadAfiliados(force){
     return;
   }
   affState.loading=true;
-  root.innerHTML='<div class="card"><p class="adm-empty">Carregando seu link de indicação…</p></div>';
+  root.innerHTML='<div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div>';
   invokeFn("affiliate",{action:"me"}).then(function(data){
     affState.loading=false;affState.loaded=true;affState.data=data;
     renderAfiliados(data);
   }).catch(function(err){
     affState.loading=false;
-    root.innerHTML='<div class="card"><p class="adm-empty">'+esc(err.message)+'</p>'+
+    root.innerHTML='<div class="card"><p class="adm-empty">'+loadingDataHTML()+'</p>'+
       '<button class="btn btn-brand btn-sm" id="aff-retry" type="button" style="margin-top:12px">Tentar de novo</button></div>';
     var b=document.getElementById("aff-retry");
     if(b)b.addEventListener("click",function(){loadAfiliados(true)});
@@ -27882,7 +27981,7 @@ function loadAdminAfiliados(){
     renderAdminAfiliados(data);
   }).catch(function(err){
     admAffState.loading=false;
-    list.innerHTML='<div class="card"><p class="adm-empty">'+esc(err.message)+'</p>'+
+    list.innerHTML='<div class="card"><p class="adm-empty">'+loadingDataHTML()+'</p>'+
       '<button class="btn btn-ghost btn-sm" id="adm-aff-retry" type="button" style="margin-top:10px">Tentar de novo</button></div>';
     var b=document.getElementById("adm-aff-retry");
     if(b)b.addEventListener("click",function(){loadAdminAfiliados()});
@@ -28223,7 +28322,7 @@ function loadAdminTickets(){
     renderAdminTickets((data&&data.tickets)||[]);
     return state.adminTickets;
   }).catch(function(err){
-    list.innerHTML='<p class="adm-empty">'+esc(err.message)+'</p>'+
+    list.innerHTML='<p class="adm-empty">'+loadingDataHTML()+'</p>'+
       '<button class="btn btn-ghost btn-sm" id="btn-adm-tickets-retry" type="button" style="margin-top:10px">Tentar de novo</button>';
     var retry=document.getElementById("btn-adm-tickets-retry");
     if(retry)retry.addEventListener("click",function(){loadAdminTickets()});
@@ -28447,7 +28546,7 @@ function loadAdminLeads(){
     renderAdminLeads(data||{});
     return state.adminLeads;
   }).catch(function(err){
-    list.innerHTML='<p class="adm-empty">'+esc(err.message)+'</p>'+
+    list.innerHTML='<p class="adm-empty">'+loadingDataHTML()+'</p>'+
       '<button class="btn btn-ghost btn-sm" id="btn-adm-leads-retry" type="button" style="margin-top:10px">Tentar de novo</button>';
     var retry=document.getElementById("btn-adm-leads-retry");
     if(retry)retry.addEventListener("click",function(){loadAdminLeads()});
@@ -29391,7 +29490,7 @@ function loadContracts(){
     renderContracts();
     return;
   }
-  ctEl("ct-list").innerHTML='<div class="card ct-empty">Carregando seus contratos…</div>';
+  ctEl("ct-list").innerHTML='<div class="card ct-empty">'+loadingDataHTML()+'</div>';
   invokeFn("contracts",{action:"list_mine"}).then(function(data){
     ctState.hasPlan=!!(data&&data.has_plan);
     ctState.contracts=(data&&data.contracts)||[];
@@ -29400,7 +29499,7 @@ function loadContracts(){
     ctEl("ct-locked").hidden=true;
     ctEl("ct-main").hidden=false;
     ctEl("ct-novo-main").hidden=false;
-    ctEl("ct-list").innerHTML='<div class="card ct-empty">'+esc(err.message)+
+    ctEl("ct-list").innerHTML='<div class="card ct-empty">'+loadingDataHTML()+
       '<br><button class="btn btn-ghost btn-sm" id="ct-btn-retry" type="button" style="margin-top:14px">Tentar de novo</button></div>';
     var r=ctEl("ct-btn-retry");
     if(r)r.addEventListener("click",loadContracts);
@@ -30600,7 +30699,7 @@ function openSignContract(id){
      (a tela de assinatura não é a de anexar) */
   syncHash(true);
   ctEl("ct-sign-loading").hidden=false;
-  ctEl("ct-sign-loading").textContent="Carregando o contrato…";
+  ctEl("ct-sign-loading").innerHTML=loadingDataHTML();
   ctEl("ct-sign-body").hidden=true;
   function show(contract,originalUrl,prefillName,hasWhatsapp,readDone){
     ctEl("ct-sign-title").textContent="✍️ Assinar eu mesmo — "+((contract&&contract.title)||"contrato");
@@ -31007,7 +31106,7 @@ function loadAdmContracts(){
   var hint=ctEl("adm-contracts-hint");
   hint.hidden=true;
   if(!BACKEND_READY){ctState.admContracts=ctDemoContracts();renderAdmContracts();return}
-  ctEl("adm-contracts-list").innerHTML='<div class="card ct-empty">Carregando contratos…</div>';
+  ctEl("adm-contracts-list").innerHTML='<div class="card ct-empty">'+loadingDataHTML()+'</div>';
   invokeFn("contracts",{action:"list_all"}).then(function(data){
     ctState.admContracts=(data&&data.contracts)||[];
     renderAdmContracts();
