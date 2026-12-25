@@ -7278,7 +7278,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-25-0737";
+const APP_VERSION = "2026-12-25-1455";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8081,9 +8081,10 @@ function supportCarAnswer(){
       var nome=v.nickname?v.nickname+" · "+v.model:v.model;
       var fim=plateKey(v.plate).slice(-4);
       var etapa=paidOffOf(v)?("<b>financiamento quitado</b> ✅ — o gravame está baixado no sistema nacional e não há busca e apreensão possível sobre esse carro; você pode liberar a vaga para outro carro quando quiser"+(renajudActiveOf(v)?". ⚠️ Mas o <b>bloqueio Renajud ainda consta no Detran</b> — o banco quitou e não retirou: vale cobrar a retirada, senão o carro não transfere e pode ser apreendido em blitz":""))
+        :sweepPendingOf(v)?"🔎 <b>carregando dados…</b> fazendo varredura nos tribunais à procura de processo — <b>pode demorar até 2 horas</b>. Ainda não dá para afirmar que está limpo: assim que a varredura fechar, a situação aparece na Carteira e, se houver processo, te avisamos no WhatsApp"+(renajudActiveOf(v)?". ⚠️ E atenção: o <b>bloqueio Renajud consta no Detran</b> para esse carro":"")
         :v.closed?((gravameActiveOf(v)?"<b>busca e apreensão finalizada</b> ✅ — não há processo ativo no tribunal; financiamento ativo, então a vigilância continua":"<b>sem processo ativo</b> ✅ — a vigia continua")+(renajudRemovedLabel(v)?" · 🔓 Renajud retirado pelo banco em "+esc(renajudRemovedLabel(v))+" (sem bloqueio no Detran hoje)":""))
         :isUrgentMax(v)?"🚨 atenção máxima — abra o Painel agora"
-        :(typeof v.level==="number"&&v.level===0)?"<b>sem processo de busca e apreensão ativo</b> ✅ — limpo nos tribunais; vamos continuar monitorando, qualquer novidade te avisamos"+(gravameActiveOf(v)?" · financiamento ativo":"")
+        :(typeof v.level==="number"&&v.level===0)?"<b>sem processo de busca e apreensão ativo</b> ✅ — limpo nos tribunais; vamos continuar monitorando, qualquer novidade te avisamos"+(gravameActiveOf(v)?" · financiamento ativo":gravameConfirmedNoneOf(v)?" · <b>gravame não existente</b>":"")
         :(v.secret===true||v.segredo===true)?"🚨 <b>processo em segredo de justiça</b> — verifique rastreador/tag no carro"
         :(typeof v.level==="number"&&v.level>=4)?"🚨 <b>veículo encontrado — busca e apreensão iminente</b> — verifique rastreador/tag no carro"
         :(typeof v.level==="number"&&v.level>0)?"<b>"+urgencyOf(v).label+"</b>"
@@ -8233,7 +8234,7 @@ var SUPPORT_INTENTS=[
     html:"Tá tudo guardado na sua conta 📄<br><br>Os relatórios da <b>Capivara</b> ficam salvos na aba Capivara, com botão para baixar o <b>PDF</b>. E a <b>consulta única</b> fica no histórico da sua conta.",
     actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
   {id:"carro",label:"🚗 Como está meu carro?",
-   keys:["como esta meu carro","como ta meu carro","meu carro","ta limpo","esta limpo","limpo","tem processo","processo","tao procurando","procurando meu carro","banco achou","situacao","como esta","como ta","status","vigilancia ativa","ta vigiando","estao vigiando","alguma novidade","novidade","etapa"],
+   keys:["como esta meu carro","como ta meu carro","meu carro","ta limpo","esta limpo","limpo","tem processo","processo","tao procurando","procurando meu carro","banco achou","situacao","como esta","como ta","status","vigilancia ativa","ta vigiando","estao vigiando","alguma novidade","novidade","etapa","carregando dados","ta carregando","esta carregando","carregando meu carro","carregando e nada","nao sai do carregando","demora para carregar","quanto tempo demora","varredura demora","gravame carregando"],
    answer:supportCarAnswer},
   {id:"como_funciona",
    keys:["como funciona","o que e isso","que e isso","voces vigiam como","vigiam como","como voces vigiam","e seguro","funciona mesmo","funciona","o que voces fazem","pra que serve","para que serve","termometro","como voces sabem","voces rastreiam","sabem onde esta","onde meu carro esta"],
@@ -19877,10 +19878,12 @@ function gravameConfirmedNoneOf(v){
   return /^(none|none_confirmed|confirmed_none|sem_gravame|sem-financiamento|sem_financiamento|baixado|quitado)$/
     .test(gravameStatusOf(v));
 }
-/* texto de ausência original do back (só exibido com confirmação) */
+/* Ausência CONFIRMADA pela fonte (Andrew, 2026-12-25): o texto na
+   informação é "Gravame não existente" — nunca o texto cru do back.
+   Sem confirmação (erro/fonte não retornou) não entra aqui: é
+   lupinha + "Carregando dados…" (bankPendingOf/sweepPendingOf). */
 function bankAbsenceTextOf(v){
-  var raw=v?String(v.bank||"").trim():"";
-  return (raw&&!bankNameClean(raw))?raw:"Sem financiamento encontrado no gravame";
+  return "Gravame não existente";
 }
 function gravameBankOf(v){
   if(!v)return "";
@@ -19979,6 +19982,23 @@ function savedBankNameOf(v){
 function bankPendingOf(v){
   return !paidOffOf(v)&&!savedBankNameOf(v)&&!gravameConfirmedNoneOf(v);
 }
+/* Gravame carregando => o resto carrega junto (Andrew, 2026-12-25):
+   sem o banco do gravame confirmado não há certeza para afirmar
+   "sem processo/limpo nos tribunais" — a conclusão limpa vira
+   lupinha girando + "Carregando dados…" com a mensagem da varredura,
+   no card, no detalhe, no Painel, no PDF e na Maria. Processo já
+   achado (etapa 1+, segredo de justiça) é fato positivo e continua
+   aparecendo na hora; só a ausência sem certeza é que carrega. */
+var SWEEP_LOADING_TEXT="Fazendo varredura nos tribunais à procura de processo — pode demorar até 2 horas.";
+function sweepPendingOf(v){
+  if(!v||paidOffOf(v)||!bankPendingOf(v))return false;
+  if(v.secret===true||v.segredo===true)return false;
+  var level=(typeof v.level==="number")?v.level:-1;
+  return level<=0;
+}
+function sweepLoadingHTML(){
+  return loadingDataHTML()+'<span class="loading-data-note">'+SWEEP_LOADING_TEXT+"</span>";
+}
 function financingBadgesHTML(v){
   if(paidOffOf(v))return '<div class="state-badges"><span class="state-badge">🛡️ '+
     (renajudActiveOf(v)?"Vigilância continua só no bloqueio: avisamos quando o banco retirar o Renajud"
@@ -19995,6 +20015,7 @@ function financingBadgesHTML(v){
    renajud) — nunca texto genérico igual para todos. */
 function urgencyOf(v){
   if(paidOffOf(v))return {key:"ok",label:"🟢 Financiamento quitado"};
+  if(sweepPendingOf(v))return {key:"checking",label:"⚪ Carregando dados…"};
   if(v&&v.closed)return {key:"ok",label:"🟢 Busca e apreensão finalizada"};
   if(v&&(v.secret===true||v.segredo===true))
     return {key:"critical",label:"🚨 Processo em segredo de justiça — veículo pode ter sido encontrado"};
@@ -20038,6 +20059,7 @@ function urgencyExplanationHTML(v){
   var level=(v&&typeof v.level==="number")?v.level:-1;
   var monitoring=v&&v.monitoring===true;
   if(paidOffOf(v))return "<b>Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional.</b> <b>Não há busca e apreensão possível</b> sobre esse carro. <b>Você pode liberar esta vaga para outro carro quando quiser.</b>";
+  if(sweepPendingOf(v))return "<b>"+SWEEP_LOADING_TEXT+"</b> Assim que a varredura fechar, a situação deste carro aparece aqui — e, se houver processo, a gente te avisa no WhatsApp.";
   if(v&&v.closed)return historicalNote(v);
   if(level<0)return "A primeira verificação deste carro está em andamento. Assim que sair, aqui aparece a situação dele e a gente te avisa no WhatsApp se houver processo.";
   if(level===0){
@@ -20060,6 +20082,7 @@ function urgencyExplanationHTML(v){
 }
 function urgencyStateTitle(v){
   if(paidOffOf(v))return "✅ Financiamento quitado";
+  if(sweepPendingOf(v))return "Carregando dados…";
   if(v&&v.closed)return gravameActiveOf(v)?"✅ Busca e apreensão finalizada":"✅ Sem processo ativo";
   var level=(v&&typeof v.level==="number")?v.level:-1;
   if(level<0)return "Verificando a situação deste carro";
@@ -20081,7 +20104,7 @@ function urgencyBlockHTML(v){
   return '<div class="urgency-box '+u.key+'">'+urgencyTagHTML(v)+
     '<p class="urgency-explain" style="margin-top:12px">'+urgencyExplanationHTML(v)+"</p>"+
     milesHTML+badges+
-    '<p class="urgency-source">'+(paidOffOf(v)?"Quitação conferida no sistema nacional de gravames; Renajud conferido no Detran.":"Situação montada a partir das movimentações publicadas pelo tribunal.")+"</p></div>";
+    '<p class="urgency-source">'+(paidOffOf(v)?"Quitação conferida no sistema nacional de gravames; Renajud conferido no Detran.":sweepPendingOf(v)?"Varredura em andamento nos tribunais de todo o Brasil.":"Situação montada a partir das movimentações publicadas pelo tribunal.")+"</p></div>";
 }
 function peakStageOf(x){
   if(!x)return null;
@@ -20191,6 +20214,9 @@ function closureSentence(v){
 }
 function closureBlockHTML(v,monitoring){
   if(!v||(!v.closed&&!paidOffOf(v)))return "";
+  /* gravame carregando: a caixa afirmaria "hoje não há processo
+     ativo" sem certeza — carrega junto com o resto */
+  if(sweepPendingOf(v))return "";
   if(paidOffOf(v)&&!v.closed&&!closureOf(v)&&!(v.processes&&v.processes.length)&&!(v.milestones&&v.milestones.length))return "";
   var ativo=gravameActiveOf(v);
   var warn;
@@ -20303,7 +20329,9 @@ function processHistoryHTML(v,withPdf){
   if(!groups.length){
     if(!withPdf)return "";
     return '<div class="history-box"><h4>Histórico do processo</h4>'+
-      '<p style="margin:0;color:var(--muted);font-size:15px;line-height:1.6">Nenhuma movimentação de processo registrada para este carro até hoje.</p>'+
+      (sweepPendingOf(v)
+        ?'<p style="margin:0;font-size:15px;line-height:1.6">'+sweepLoadingHTML()+"</p>"
+        :'<p style="margin:0;color:var(--muted);font-size:15px;line-height:1.6">Nenhuma movimentação de processo registrada para este carro até hoje.</p>')+
       processPdfButtonHTML(v)+"</div>";
   }
   var html='<div class="history-box"><h4>Histórico do processo</h4>';
@@ -20526,8 +20554,11 @@ function procPrintHTML(v){
       '<p class="proc-p-intro">Atualizações deste carro registradas na sua carteira, em ordem cronológica.</p>'+
       procMovesHTML(generalMoves),true);
   if(!processSections)
-    processSections=procSection("🕘","Histórico do processo",seal,"Sem movimentações",
-      '<p class="proc-p-empty">Nenhum processo de busca e apreensão nem movimentação registrada para este carro até hoje. Se algo aparecer, a vigilância avisa no WhatsApp e o histórico passa a ser registrado aqui.</p>');
+    processSections=sweepPendingOf(v)
+      ?procSection("🕘","Histórico do processo",seal,"Carregando dados…",
+        '<p class="proc-p-empty">'+SWEEP_LOADING_TEXT+" Assim que a varredura fechar, a situação deste carro aparece na Carteira — e, se houver processo, o aviso chega no WhatsApp.</p>")
+      :procSection("🕘","Histórico do processo",seal,"Sem movimentações",
+        '<p class="proc-p-empty">Nenhum processo de busca e apreensão nem movimentação registrada para este carro até hoje. Se algo aparecer, a vigilância avisa no WhatsApp e o histórico passa a ser registrado aqui.</p>');
   var situationBody='<p class="cap-p-main">'+esc(u.label)+"</p>"+
     '<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+urgencyExplanationHTML(v)+"</p>"+
     ((v.closed||paidOffOf(v))&&closureSentence(v)?'<p class="proc-p-intro" style="font-size:14.5px;color:#344054">'+esc(closureSentence(v))+"</p>":"")+
@@ -20716,7 +20747,7 @@ function vehicleCard(v,idx,compact){
   }).join("");
   return '<article class="vehicle"><div class="vehicle-top">'+
     '<div class="plate"><div class="band">BRASIL</div><div class="num">'+esc(v.plate)+"</div></div>"+
-    '<div class="vehicle-info"><h3>'+vehicleTypeEmojiHTML(v)+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+esc(cleanStateText(v.situation,v))+"</p></div>"+
+    '<div class="vehicle-info"><h3>'+vehicleTypeEmojiHTML(v)+esc(v.nickname?v.nickname+" · "+v.model:v.model)+"</h3><p>"+(sweepPendingOf(v)?esc(SWEEP_LOADING_TEXT):esc(cleanStateText(v.situation,v)))+"</p></div>"+
     (chip?'<div class="vehicle-chips">'+chip+"</div>":"")+"</div>"+
     pausedBox+urgencyBlockHTML(v)+renajudBlockHTML(v)+closureBlockHTML(v)+processHistoryHTML(v,true)+'<div class="vehicle-meta">'+
     '<div class="kv"><div class="k">'+esc(v.bankLabel||"Banco do financiamento")+'</div><div class="v">'+
@@ -20742,7 +20773,8 @@ function stageChip(v){
   if(paidOffOf(v))return '<span class="stage-chip closed">● Financiamento quitado</span>';
   var u=urgencyOf(v);
   var extra="";
-  if(v.closed)extra=gravameActiveOf(v)?"Vigia ativa · financiamento ativo":"Vigia ativa";
+  if(sweepPendingOf(v))extra="";
+  else if(v.closed)extra=gravameActiveOf(v)?"Vigia ativa · financiamento ativo":"Vigia ativa";
   else if(v.level===0)extra=gravameActiveOf(v)?"Financiamento ativo":"Vigilância continua";
   else if(v.level===3)extra="Oficial procurando o veículo";
   return '<span class="urgency-tag '+u.key+'" style="font-size:13px;padding:7px 13px">'+(u.key==="checking"?loadingDataHTML():u.label)+'</span>'+
@@ -20757,6 +20789,7 @@ function vehicleCompactCard(v){
   var lastMile=(!v.closed&&level>=1)?recentMilestonesOf(v,1)[0]:null;
   var next=watchPausedOf(v)?"Acima do limite do plano — escolha na Carteira quais continuam. Sem varredura nem alerta novo enquanto estiver pausado."
     :paidOffOf(v)?("Gravame baixado — sem risco de busca e apreensão. Você pode liberar esta vaga para outro carro quando quiser."+(renajudActiveOf(v)?"<br>🔒 Renajud ainda ativo no Detran — vigilância continua só no bloqueio.":"<br>✅ Vigilância encerrada."))
+    :sweepPendingOf(v)?sweepLoadingHTML()
     :finishedWithFinancingOf(v)?"Financiamento ativo<br>🛡️ Vigilância continua — pesquisando novos processos todos os dias. Se houver um novo processo, te avisaremos no WhatsApp."
     :v.closed?"Sem processo ativo · vamos continuar monitorando — qualquer novidade, te avisamos"
     :level<0?loadingDataHTML()
@@ -20767,7 +20800,7 @@ function vehicleCompactCard(v){
   if(!watchPausedOf(v)&&hasPendingVinculo(v))seals+='<span class="chip chip-warn">⚠ Confirmar processo deste carro</span>';
   if(sentTransferFor(v))seals+=transferSealHTML();
   if(!watchPausedOf(v)&&v.paused)seals+='<span class="chip chip-grey">Monitoramento pausado</span>';
-  var tone=watchPausedOf(v)?" paused":(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
+  var tone=watchPausedOf(v)?" paused":sweepPendingOf(v)?" checking":(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
   /* banco do gravame no card da Carteira: logo (quando há) ao lado do
      nome salvo — inclusive em carro quitado; sem nome salvo e não
      quitado, "Banco: carregando dados…" (sem logo); quitado sem nome, sem linha */
@@ -20863,7 +20896,7 @@ function updateItemHTML(u){
 function vehicleMiniCard(v){
   var level=(typeof v.level==="number")?v.level:-1;
   var name=v.nickname?v.nickname+" · "+v.model:v.model;
-  var tone=watchPausedOf(v)?" paused":(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
+  var tone=watchPausedOf(v)?" paused":sweepPendingOf(v)?" checking":(v.closed||paidOffOf(v))?" closed":isUrgentMax(v)?" lv5":level>=0?" lv"+level:" checking";
   return '<button class="vehicle-mini'+tone+'" data-vehicle-open="'+esc(plateKey(v.plate))+'" type="button" aria-label="Ver detalhe completo de '+esc(name)+", placa "+esc(v.plate)+'">'+
     '<span class="plate vc-plate"><span class="band">BRASIL</span><span class="num">'+esc(v.plate)+"</span></span>"+
     '<span class="vc-main"><b>'+vehicleTypeEmojiHTML(v)+esc(name)+"</b></span>"+
@@ -21001,6 +21034,7 @@ function painelCarouselVehicles(){
 /* Cor do pontinho: a mesma leitura de urgência do slide. */
 function painelSlideToneKey(v){
   if(watchPausedOf(v))return "paused";
+  if(sweepPendingOf(v)&&!renajudActiveOf(v)&&!hasPendingVinculo(v))return "info";
   if(paidOffOf(v)||v.closed)return "ok";
   var level=(typeof v.level==="number")?v.level:-1;
   if(isUrgentMax(v)||level>=2||renajudActiveOf(v))return "bad";
@@ -21037,6 +21071,11 @@ function painelSlideHTML(v){
         :'<div class="ba-line"><span class="ic">🛡️</span><span><b>Vigilância encerrada — carro quitado, sem risco de busca e apreensão.</b> Você pode liberar esta vaga para outro carro quando quiser.</span></div>')+
       painelVerCarroBtn(v,"Ver o carro"+(paidRenajud?" e o Renajud pendente":""))+
       '<div class="row" style="margin-top:11px"><button class="btn btn-outline-w" data-tab="garagem" type="button">Liberar a vaga na Carteira</button></div></div>';
+  }
+  if(sweepPendingOf(v)&&!renajudActiveOf(v)&&!hasPendingVinculo(v)){
+    return '<div class="big-alert info"><div class="ba-tags"><span class="tag">'+loadingDataHTML()+'</span></div><h2>Carregando dados deste carro.</h2>'+painelVehicleLine(v)+
+      '<div class="ba-line"><span class="ic">🔍</span><span>'+urgencyExplanationHTML(v)+"</span></div>"+
+      painelVerCarroBtn(v,"Ver o carro")+"</div>";
   }
   if(v.closed){
     var gravameAtivo=gravameActiveOf(v);
@@ -21117,6 +21156,7 @@ function painelSubText(v){
   if(paidOffOf(v))return painelSaudacao()+(renajudActiveOf(v)
     ?" Boa notícia: o financiamento está quitado. Só falta o banco retirar o Renajud do Detran. 📲"
     :" Boa notícia: o financiamento está quitado e a vigilância se encerrou para esse carro. 📲");
+  if(sweepPendingOf(v))return painelSaudacao()+" Carregando dados: fazendo varredura nos tribunais à procura de processo — pode demorar até 2 horas. 📲";
   if(v.closed)return painelSaudacao()+(gravameActiveOf(v)
     ?" Respira: a busca e apreensão foi finalizada e não há processo ativo no tribunal. O financiamento continua ativo, então a vigilância continua. 📲"
     :" Sem processo ativo e a vigilância continua. 📲");
@@ -21324,6 +21364,9 @@ function renderPainel(){
   }else if(hottest===1){
     sitEl.textContent="🟡 Processo de busca e apreensão aberto";sitEl.style.color="var(--warn)";
     sitSub.textContent="Processo aberto";
+  }else if(vs.some(function(v){return sweepPendingOf(v)&&!watchPausedOf(v)})){
+    sitEl.innerHTML=loadingDataHTML();sitEl.style.color="var(--warn)";
+    sitSub.textContent="Varredura nos tribunais à procura de processo — pode demorar até 2 horas";
   }else if(paidOffCar){
     sitEl.textContent="🟢 Financiamento quitado";sitEl.style.color="var(--ok)";
     sitSub.textContent=renajudActiveOf(paidOffCar)?"Renajud pendente no Detran":"Vigilância encerrada";
@@ -24663,7 +24706,7 @@ function renderReport(report,meta){
       ((paidOffOf(p)||paidOffOf(report))?"<b>Financiamento quitado, sem gravame: nenhum registro de gravame vinculado a esse veículo na base nacional.</b> Não há busca e apreensão possível sobre esse carro. Veja o processo anterior e o histórico completo abaixo."
         :allClosed?(gravameActiveOf(p)?"<b>Não há processo ativo no tribunal.</b> O financiamento segue ativo e o gravame continua existindo — isso não é quitação, e o banco pode abrir um processo novo. Veja o processo anterior e o histórico completo abaixo.":"<b>Hoje não há processo ativo</b> — veja o processo anterior e o histórico completo abaixo."):"A tag abaixo mostra o grau de urgência, a partir das movimentações publicadas pelo tribunal.")+"</p></div>"+
       '<div style="margin-bottom:16px">'+urgencyBlockHTML({level:hottest,closed:allClosed,paidOff:paidOffOf(p)||paidOffOf(report),renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajudVerifiedAt:p.renajudVerifiedAt||report.renajudVerifiedAt,peakStage:p.peakStage,peak_stage:p.peak_stage,closure:p.closure,gravameActive:p.gravameActive,bank:p.banco_autor,situation:p.situation||"",secret:p.secret,segredo:p.segredo,processes:processes})+"</div>"+
-      '<div style="margin:0 0 16px">'+renajudBlockHTML({paidOff:paidOffOf(p)||paidOffOf(report),renajud:ren,renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajudVerifiedAt:p.renajudVerifiedAt||report.renajudVerifiedAt,renajudIncludedAt:p.renajudIncludedAt||p.renajud_included_at,renajudDate:p.renajudDate,closure:p.closure,renajudRemovedAt:p.renajudRemovedAt||p.renajud_removed_at,processes:processes})+"</div>"+(allClosed?'<div style="margin:0 0 16px">'+closureBlockHTML({closed:true,paidOff:paidOffOf(p)||paidOffOf(report),renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajud:p.renajud,gravameActive:p.gravameActive,closure:p.closure,closureText:p.closureText,processes:processes},false)+"</div>":"")+((p.milestones||[]).length?'<div class="card" style="margin-bottom:16px">'+processHistoryHTML({closed:allClosed,processes:[p]})+"</div>":"")+
+      '<div style="margin:0 0 16px">'+renajudBlockHTML({paidOff:paidOffOf(p)||paidOffOf(report),renajud:ren,renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajudVerifiedAt:p.renajudVerifiedAt||report.renajudVerifiedAt,renajudIncludedAt:p.renajudIncludedAt||p.renajud_included_at,renajudDate:p.renajudDate,closure:p.closure,renajudRemovedAt:p.renajudRemovedAt||p.renajud_removed_at,processes:processes})+"</div>"+(allClosed?'<div style="margin:0 0 16px">'+closureBlockHTML({closed:true,paidOff:paidOffOf(p)||paidOffOf(report),renajudDetran:p.renajudDetran!==undefined?p.renajudDetran:report.renajudDetran,renajud:p.renajud,gravameActive:p.gravameActive,bank:p.banco_autor,closure:p.closure,closureText:p.closureText,processes:processes},false)+"</div>":"")+((p.milestones||[]).length?'<div class="card" style="margin-bottom:16px">'+processHistoryHTML({closed:allClosed,processes:[p]})+"</div>":"")+
       '<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 16px;font-size:18px">Dados do processo</h3>'+processGridHTML(p)+"</div>"+
       ((p.timeline||[]).length?'<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 18px;font-size:18px">Linha do tempo do caso, em linguagem simples</h3>'+timelineHTML(p,plate,15)+"</div>":"")+
       slot+
