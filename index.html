@@ -7322,7 +7322,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0625";
+const APP_VERSION = "2026-12-26-0629";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11906,18 +11906,15 @@ document.addEventListener("click",function(e){
    vazio é só "não achamos nesta consulta". */
 var cprState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",errorCarregando:false,result:null,blocked:false,local:false,localUsed:0,cpf:"",jobSeq:0,pollTimer:null};
 /* cobertura da consulta (Andrew, 2026-12-26): só as principais
-   regiões — 6 tribunais, nunca os 23 da fonte */
+   regiões — o back consulta 6 tribunais, nunca os 23 da fonte.
+   Na tela, no resultado, no PDF e na demonstração o texto é só
+   "6 tribunais principais", sem listar as siglas. */
 var CPR_TRIBUNAIS=["TJSP","TJMG","TJRJ","TJGO","TJPR","TJSC"];
 var CPR_LOADING_MSGS=["Consultando os tribunais…","Buscando processos cíveis…","Buscando processos criminais…","Organizando o resultado…"];
 function cprListaTribunais(lista){
-  /* só os 6 permitidos, na ordem oficial: cache antigo de 23
-     tribunais nunca aparece na tela nem no PDF */
-  var pedidos=(Array.isArray(lista)&&lista.length?lista:CPR_TRIBUNAIS)
-    .map(function(t){return String(t||"").trim()}).filter(Boolean);
-  var arr=CPR_TRIBUNAIS.filter(function(t){return pedidos.indexOf(t)>=0});
-  if(!arr.length)arr=CPR_TRIBUNAIS.slice();
-  if(arr.length<=1)return arr.join("");
-  return arr.slice(0,-1).join(", ")+" e "+arr[arr.length-1];
+  /* texto fixo: as siglas nunca aparecem, venha o que vier do
+     back ou de cache antigo */
+  return "6 tribunais principais";
 }
 function cprLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function cprDigits(v){return String(v||"").replace(/\D/g,"").slice(0,11)}
@@ -11944,7 +11941,7 @@ var CPR_GRATIS_HTML='<div class="cp-gratis"><span class="cp-gratis-selo">🎁 GR
   '<div class="cp-gratis-inner">'+
   '<p class="cpr-nao-big">🚫 Não mostra busca e apreensão de veículo.</p>'+
   '<p class="cpr-nao-sub">Para isso, use a vigilância ou a consulta única.</p>'+
-  '<p class="cpr-tribunais">⚖️ Tribunais consultados: <b>TJSP (São Paulo), TJMG (Minas Gerais), TJRJ (Rio de Janeiro), TJGO (Goiás), TJPR (Paraná) e TJSC (Santa Catarina)</b>. São só esses 6 tribunais.</p>'+
+  '<p class="cpr-tribunais">⚖️ Tribunais consultados: <b>6 tribunais principais</b>.</p>'+
   '</div></div>';
 var CPR_HEAD_HTML='<div class="cp-head"><h1>⚖️ Consulta de processos Cível ou Criminal</h1><p>Digite o CPF e veja os processos comuns da pessoa.</p></div>';
 function cprSampleResult(){
