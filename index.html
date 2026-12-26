@@ -1910,8 +1910,7 @@ html[data-theme="dark"] .aff-chip.bad{background:#3d1712;color:#ffb4a8}
 .adm-entry-card .adm-entry-txt span{display:block;font-size:14.5px;line-height:1.45;color:#c9dcfa;margin-top:2px}
 .adm-entry-card .adm-entry-arrow{flex:none;font-size:22px;font-weight:900;color:#f5b301}
 .adm-entry-card .badge{flex:none;background:var(--bad);color:#fff;font-size:12px;font-weight:900;border-radius:999px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 6px}
-/* Painel ADM em abas: barra fixa no topo do painel (rolável no
-   celular), um painel por assunto — nada empilhado */
+/* Painel ADM em abas */
 .adm-tabs-wrap{position:sticky;top:10px;z-index:25;background:var(--bg);padding:8px 0 12px;margin-bottom:6px}
 .adm-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:7px;box-shadow:0 14px 30px -22px rgba(11,42,91,.45)}
 .adm-tabs::-webkit-scrollbar{display:none}
@@ -1933,7 +1932,7 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
   .adm-tabs-wrap{margin:0 -14px;padding:8px 14px 12px}
   .adm-tab-btn{font-size:15px;padding:13px 16px}
 }
-/* Visão geral do ADM: cartões de número tocáveis + estado das APIs */
+/* Visão geral do ADM */
 .adm-ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .adm-ov-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:18px;color:var(--ink);min-height:132px}
 .adm-ov-card:hover{border-color:var(--brand2);background:var(--blue-bg)}
@@ -1964,9 +1963,7 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
   .adm-ov-api{padding:15px 16px;gap:10px}
   .adm-ov-api-saldo{font-size:19px}
 }
-/* Estrutura (só usuário supremo): receita, custos, organograma do
-   fluxo de custo, custo por carro/mês e regras de ouro. O conteúdo
-   vem do servidor (admin-estrutura, só supremo) — nada dele aqui. */
+/* Estrutura */
 .est-note{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 2px 4px}
 .est-note b{color:var(--ink)}
 .est-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -1981,8 +1978,6 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-group:first-of-type{margin-top:4px}
 .est-price{font-size:19px;font-weight:900;color:var(--brand-ink);white-space:nowrap}
 .est-price.free{color:var(--ok)}
-/* receita separada por frente (mensal, consulta avulsa, Capivara):
-   cada grupo é uma seção própria, com preço, custo e margem por item */
 .est-rev-group{margin-top:24px}
 .est-rev-group:first-of-type{margin-top:2px}
 .est-rev-title{margin:0 0 13px;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:15px;padding:13px 17px;font-size:19px;line-height:1.3;color:var(--brand-ink)}
@@ -1992,8 +1987,6 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-rev-meta small{font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .est-rev-meta b{font-weight:900;color:var(--ink);text-align:right;overflow-wrap:anywhere}
 .est-rev-meta .est-rev-margin b{color:var(--ok)}
-/* menus internos da Estrutura: Plano, Avulso e Capivara — cada
-   menu mostra só a frente dele (itens, organograma e lucro) */
 .est-menus{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:7px;box-shadow:0 14px 30px -22px rgba(11,42,91,.45);margin:14px 0 4px}
 .est-menu-btn{border:0;background:none;color:var(--muted);font-weight:900;font-size:16px;padding:14px 8px;border-radius:13px;min-height:54px;white-space:nowrap}
 .est-menu-btn:hover{background:var(--blue-bg);color:var(--brand-ink)}
@@ -2008,8 +2001,7 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-billing ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .est-billing li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;font-weight:700;line-height:1.55;color:var(--ink2)}
 .est-billing .ck{flex:none;width:25px;height:25px;border-radius:50%;background:var(--brand);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:1px}
-/* simulador da frente: slider grande para arrastar no celular,
-   campo numérico sincronizado e totais ao vivo */
+/* simulador */
 .est-sim{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:20px}
 .est-sim-qty{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .est-sim-qty span{font-size:15.5px;font-weight:900;line-height:1.4}
@@ -2035,8 +2027,6 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-sim-per{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
 .est-sim-per b{color:var(--ink)}
 .est-sim-note{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
-/* modos do simulador: Geral (uma quantidade) ou Por plano/item
-   (uma quantidade para cada plano/item, total da mistura embaixo) */
 .est-sim-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:7px;margin-bottom:18px}
 .est-sim-mode-btn{border:0;background:none;color:var(--muted);font-weight:900;font-size:15.5px;padding:13px 8px;border-radius:11px;min-height:50px;white-space:nowrap}
 .est-sim-mode-btn:hover{background:var(--blue-bg);color:var(--brand-ink)}
@@ -2069,7 +2059,7 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
   .est-sim-item-totals .est-sim-profit b{font-size:clamp(15.5px,4.4vw,19px)}
   .est-sim-item-totals>div{padding:11px 10px}
 }
-/* organograma: caixas ligadas por setas, etapa a etapa */
+/* organograma */
 .est-flow{max-width:780px;margin:0 auto}
 .est-node{background:var(--card);border:2px solid var(--line2);border-radius:19px;padding:18px 20px;text-align:center}
 .est-node .lbl{display:block;font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.4}
@@ -2097,9 +2087,7 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-margin b{display:block;font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:var(--ok);margin:5px 0 4px}
 .est-margin p{margin:0;color:var(--ok-ink);font-size:14.5px;line-height:1.55}
 .est-margin .est-margin-txt{font-size:18px;font-weight:800;line-height:1.5;margin-top:5px}
-/* cenários do carro (só menu Plano): um card por cenário, com o
-   intervalo de pesquisa em selo grande e a cor pela urgência —
-   1d vermelho, 4d âmbar, 15d verde, 30d azul */
+/* cenários */
 .est-cenarios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
 .est-cenario{background:var(--card);border:1.5px solid var(--line);border-top:7px solid var(--line2);border-radius:19px;padding:18px;min-width:0;display:flex;flex-direction:column}
 .est-cenario.urgente{border-top-color:#d92d20}
@@ -2113,7 +2101,6 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
 .est-cenario-custo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .est-cenario-custo small{font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .est-cenario-custo b{font-size:18px;font-weight:900;color:var(--brand-ink);text-align:right;overflow-wrap:anywhere}
-/* total do custo: última seção de cada menu, em destaque */
 .est-total{margin-top:14px;background:linear-gradient(155deg,#3a2a00,#7a4d00);border:2px solid var(--accent);border-radius:22px;padding:24px;color:#fff;box-shadow:0 18px 36px -20px rgba(122,77,0,.75)}
 .est-total ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
 .est-total li{display:flex;gap:12px;align-items:flex-start;font-size:18px;font-weight:900;line-height:1.5;color:#fff}
@@ -2149,7 +2136,7 @@ html[data-theme="dark"] .adm-tab-badge{background:#c92a1e}
   .adm-row{gap:10px}
   .adm-row .adm-right b{white-space:normal}
 }
-/* Usuários no Painel ADM: busca + lista tocável + ações por usuário */
+/* Usuários no Painel ADM */
 .btn-danger{background:#d92d20;color:#fff}
 .btn-danger:hover{background:#b42318}
 html[data-theme="dark"] .btn-danger{background:#c92a1e}
@@ -2173,7 +2160,6 @@ html[data-theme="dark"] .btn-danger{background:#c92a1e}
 .adm-banned-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.04em;background:#d92d20;color:#fff}
 html[data-theme="dark"] .adm-banned-seal{background:#c92a1e}
 .adm-admin-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.04em;background:var(--brand);color:var(--accent)}
-/* selos de cargo/acesso na lista de usuários + criar/editar usuário */
 .adm-seals{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .adm-role-seal{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.02em;background:var(--grey-bg);color:var(--muted)}
 .adm-role-seal.owner{background:var(--accent);color:var(--accent-ink)}
@@ -2673,7 +2659,6 @@ img,svg{max-width:100%}
 .adm-coupon-note{margin:0 0 16px;color:var(--muted);line-height:1.55;font-size:14.5px}
 @media(max-width:560px){.adm-coupon-form{grid-template-columns:1fr}}
 
-/* flag dentro do Painel ADM: mostrar/esconder a área ADM */
 .adm-flag-item{cursor:default;margin-bottom:18px}
 .adm-flag-item:hover{border-color:var(--line);background:var(--card)}
 .adm-flag-item .switch:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -2731,8 +2716,7 @@ img,svg{max-width:100%}
 .ticket-preview .tp-name{color:var(--muted);font-size:13.5px;font-weight:700;overflow-wrap:anywhere;flex:1;min-width:0}
 .ticket-hint{font-size:15px}
 .ticket-hint.ok{color:var(--ok);font-weight:800}
-/* Chamados no Painel ADM: foto do erro + reclamação para analisar
-   antes de qualquer conversa no WhatsApp */
+/* Chamados no Painel ADM */
 .adm-tickets-note{margin:0 0 6px;color:var(--muted);line-height:1.55;font-size:14.5px}
 .adm-tickets-hint{font-size:15px;margin:10px 2px 0}
 .adm-tickets-hint.ok{color:var(--ok);font-weight:800}
@@ -2763,9 +2747,7 @@ img,svg{max-width:100%}
   .adm-ticket-thumb img{height:220px}
   .adm-ticket-actions .btn{flex:1 1 100%}
 }
-/* Negociações Facilita no Painel ADM: pedidos de negociação da
-   dívida (pela Maria ou pela tela de negociação) para chamar o
-   cliente no WhatsApp — mesmo desenho dos Chamados, sem foto */
+/* Negociações no Painel ADM */
 .adm-lead{padding:18px 0;border-top:1px solid var(--line)}
 .adm-lead:first-child{border-top:0;padding-top:6px}
 .adm-lead:last-child{padding-bottom:4px}
@@ -4330,7 +4312,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <span class="free-tag">🦫 SEM PLANO · PAGUE SÓ A CONSULTA</span>
           <div class="cap-kicker">CAPIVARA DO CARRO</div>
           <h3 class="cap-home-title">Vai comprar um carro? <span>Descubra o que o vendedor não conta.</span></h3>
-          <p class="cap-home-desc">Digite <b>só a placa</b> e veja a ficha completa, direto das <b>bases oficiais</b>. Relatório na tela e <b>PDF para baixar</b>.</p>
+          <p class="cap-home-desc">Digite <b>só a placa</b> e veja a ficha completa, de <b>fontes públicas e bases de dados de veículos e processos</b>. Relatório na tela e <b>PDF para baixar</b>.</p>
           <div class="cap-home-chips" id="cap-home-chips" aria-live="polite">
             <span class="cap-home-chip">🏦 Gravame e banco</span>
             <span class="cap-home-chip">⚖️ Renajud</span>
@@ -5523,7 +5505,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           </div>
           <div class="card help-answer">
             <p>É <b>só pela placa</b>, sem precisar do CPF: você digita a placa, escolhe o tamanho — <b>Básica</b> (R$ 11,90), <b>Completa</b> (R$ 24,90) ou <b>Total</b> (R$ 54,90) —, paga no <b>Pix</b> e o relatório sai <b>na tela</b>, com <b>PDF para baixar</b>. Ele fica guardado em “Minhas capivaras”. <b>Não precisa de plano:</b> a Capivara é liberada só com a conta, e você paga só a consulta, no Pix, quando gerar.</p>
-            <p class="cap-trust"><span>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa das <b>bases oficiais do Detran e dos órgãos de trânsito</b>, de forma legalizada — <b>100% oficiais</b>, só pela placa, em minutos.</span></p>
+            <p class="cap-trust"><span>🦫 Nada de dado roubado ou inventado: a Capivara usa <b>fontes públicas e bases de dados de veículos e processos</b> — só pela placa, em minutos.</span></p>
             <button class="btn btn-accent btn-block" data-tab="capivara" type="button">🦫 Abrir a Capivara</button>
           </div>
         </div>
@@ -5857,7 +5839,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               </div>
               <div class="radar-success" id="radar-success">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.6l2.8 2.8L16.4 9.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <div id="radar-success-text"><b>Carrapato arrancado.</b>Não deixe a tag perto de casa nem do carro: leve longe, tire a bateria ou destrua. Se ela estava colada, o banco já sabe onde o carro estava — mude o carro de lugar hoje mesmo.</div>
+                <div id="radar-success-text"><b>Carrapato arrancado.</b>Não deixe a tag perto de casa nem do carro: leve longe, tire a bateria ou destrua. Se ela estava colada, o banco pode já saber onde o carro estava — resolva hoje com o banco, antes que o oficial chegue.</div>
               </div>
             </div>
 
@@ -5865,8 +5847,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <h2 class="hunt-card-title">🎯 Como caçar, <span class="hl">passo a passo</span></h2>
               <ol class="hunt-steps">
                 <li><span class="n" aria-hidden="true">1</span><div class="st">
-                  <h3>🅿️ Leve o carro para um lugar vazio</h3>
-                  <p><b>Longe de outros carros e de gente com celular.</b> Menos aparelhos por perto, menos sinal falso na tela.</p>
+                  <h3>🅿️ Escaneie num lugar vazio</h3>
+                  <p><b>Quanto menos outros carros e gente com celular por perto, melhor.</b> Menos aparelhos por perto, menos sinal falso na tela.</p>
                 </div></li>
                 <li><span class="n" aria-hidden="true">2</span><div class="st">
                   <h3>📡 Escaneie colado no carro</h3>
@@ -5882,7 +5864,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
                 </div></li>
                 <li class="last"><span class="n" aria-hidden="true">5</span><div class="st">
                   <h3>🚀 Arrancou? Suma com ela</h3>
-                  <p>🏃 Arrancou, <b>suma com ela</b> e <b>mude o carro de lugar no mesmo dia</b>. 🚗💨</p>
+                  <p>🏃 Arrancou, <b>suma com ela</b>. Se ela estava colada, o banco pode já saber onde o carro estava — <b>resolva hoje com o banco</b>, antes que o oficial chegue. 🤝</p>
                 </div></li>
               </ol>
               <div class="hide-box">
@@ -5964,7 +5946,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <div class="card" style="padding:28px">
             <div class="plate-lookup" id="cap-lookup">
               <h4 class="cap-step-title" style="margin-top:0">1 · Digite a placa do carro</h4>
-              <p class="pl-sub">É só a placa: a gente puxa a capivara do carro nas bases oficiais e monta o relatório para você.</p>
+              <p class="pl-sub">É só a placa: a gente monta o relatório a partir de fontes públicas e bases de dados de veículos e processos.</p>
               <div class="pl-input"><label class="f" for="cap-plate">Placa do veículo</label><input id="cap-plate" placeholder="ABC1D23" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
             </div>
 
@@ -6002,7 +5984,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
                 <span class="cap-pick">Escolher a Total</span>
               </button>
             </div>
-            <p class="cap-trust"><span>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa das bases oficiais do Detran e dos órgãos de trânsito — só pela placa, em minutos.</span></p>
+            <p class="cap-trust"><span>🦫 Nada de dado roubado ou inventado: a Capivara usa <b>fontes públicas e bases de dados de veículos e processos</b> — só pela placa, em minutos.</span></p>
             <p class="hint error" id="cap-form-error" role="alert" hidden></p>
             <button class="btn btn-accent btn-block" id="btn-cap-go" type="button" style="padding:18px;font-size:18px">Gerar minha Capivara — R$ 24,90</button>
             <p class="hint" style="text-align:center;margin-top:13px">Pagamento no Pix, sem sair do app. O relatório abre nesta tela e fica guardado em “Minhas capivaras”, com PDF para baixar.</p>
@@ -6056,10 +6038,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         </div>
       </section>
 
-      <!-- ADM (só administrador) — organizado em abas, uma para cada
-           assunto: Visão geral, APIs, Usuários, Chamados, Negociações,
-           Cupons, Operação e Estrutura (só o usuário supremo). Trocar de aba só mostra/esconde o painel;
-           os dados já carregados continuam os mesmos. -->
+      <!-- ADM -->
       <!-- CONTRATOS: assinatura eletrônica do contrato do cliente
            (planos pagos, ilimitado). #/contratos mostra só a lista e o
            botão "Anexar meu contrato"; a criação tem página própria
@@ -6427,15 +6406,12 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         </div>
         <div class="sub-alert info" id="adm-status" hidden><div style="flex:1"><b id="adm-status-title"></b><span id="adm-status-text"></span></div></div>
 
-        <!-- só administrador: esconder o ADM para mostrar o sistema -->
         <div class="acct-item adm-flag-item" id="adm-flag-item" hidden>
           <span class="ai-ic" aria-hidden="true">🛡️</span>
           <span class="ai-txt"><b>Mostrar área ADM</b><span>Desligue para esconder o cartão da área ADM do Painel ao mostrar o sistema para alguém. O item <b>Painel ADM</b> em Sua conta continua visível para você voltar aqui e religar.</span></span>
           <button class="switch" id="adm-visibility-switch" role="switch" aria-checked="true" aria-label="Mostrar área ADM" type="button"></button>
         </div>
 
-        <!-- barra de abas do ADM: fixa no topo do painel, rolável
-             no celular, com selo de pendências -->
         <div class="adm-tabs-wrap">
           <div class="adm-tabs" role="tablist" aria-label="Seções do Painel ADM">
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-geral" aria-selected="true" aria-controls="adm-panel-geral" data-adm-tab="geral" type="button">🏠 Visão geral</button>
@@ -6447,9 +6423,6 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-afiliados" aria-selected="false" aria-controls="adm-panel-afiliados" data-adm-tab="afiliados" type="button">🎁 Afiliados<span class="adm-tab-badge" id="adm-tab-badge-afiliados" hidden></span></button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-operacao" aria-selected="false" aria-controls="adm-panel-operacao" data-adm-tab="operacao" type="button">⚙️ Operação</button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-contratos" aria-selected="false" aria-controls="adm-panel-contratos" data-adm-tab="contratos" type="button">📝 Contratos</button>
-            <!-- Estrutura: SÓ usuário supremo (is_super_admin) — nem admin
-                 comum nem moderador veem esta aba; nasce escondida e o
-                 applyAdmRoleTabs só mostra para o supremo -->
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-estrutura" aria-selected="false" aria-controls="adm-panel-estrutura" data-adm-tab="estrutura" type="button" hidden>🏗️ Estrutura</button>
           </div>
         </div>
@@ -6591,7 +6564,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="adm-panel" role="tabpanel" id="adm-panel-afiliados" aria-labelledby="adm-tabbtn-afiliados" data-adm-panel="afiliados" hidden>
           <div class="sec-title"><h2>🎁 Afiliados</h2></div>
           <div class="card" style="margin-bottom:14px">
-            <p style="margin:0 0 6px;line-height:1.6"><b>Como a comissão é calculada:</b> porcentagem sobre o <b>lucro do mês do indicado</b> = mensalidade paga − custos variáveis dele no ciclo (varreduras/vigia registradas, vigia mensal por carro, Peças por placa, Consulta de processos, WhatsApp enviado e taxa do pagamento quando registrada). Pacote fixo de consulta de placa, IA de suporte, Capivara/consulta avulsa e custos fixos ficam fora. Lucro zero ou negativo = comissão zero no mês. A tela do afiliado não mostra custo interno.</p>
+            <p style="margin:0 0 6px;line-height:1.6"><b>Comissão:</b> porcentagem sobre o <b>lucro do mês do indicado</b>. Lucro zero ou negativo = comissão zero no mês.</p>
             <div class="adm-aff-pct">
               <label for="adm-aff-default"><b>Porcentagem padrão de todos (%)</b></label>
               <input id="adm-aff-default" inputmode="decimal" placeholder="10">
@@ -6655,16 +6628,10 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <div id="adm-contracts-list"><div class="card ct-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></div></div>
         </div>
 
-        <!-- ===== Estrutura (SÓ usuário supremo) =====
-             Referência interna: cobrança, custos, organograma do fluxo,
-             custo por carro/mês e regras de ouro. O CONTEÚDO não fica
-             neste arquivo: ele vem da Edge Function admin-estrutura,
-             que confere is_super_admin no servidor antes de responder.
-             Assim, admin comum, moderador e visitante não leem nada
-             nem pelo código-fonte da página. -->
+        <!-- Estrutura -->
         <div class="adm-panel" role="tabpanel" id="adm-panel-estrutura" aria-labelledby="adm-tabbtn-estrutura" data-adm-panel="estrutura" hidden>
           <div class="sec-title"><h2>Estrutura <span class="chip chip-blue">👑 Só você</span></h2></div>
-          <p class="est-note">Estrutura de cobrança e de custos do Alerta Total, em organograma: <b>o que entra</b>, <b>o que cada operação custa</b> e <b>por onde o dinheiro sai</b> em cada carro vigiado. Página só sua — nem admin nem moderador enxergam.</p>
+          <p class="est-note">Página só sua.</p>
           <div id="adm-estrutura-body" aria-live="polite"></div>
         </div>
       </section>
@@ -7271,7 +7238,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0641";
+const APP_VERSION = "2026-12-26-1505";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -7464,12 +7431,6 @@ var adminCache={data:null,at:0,inflight:null,skeleton:false,prefetchTimer:null};
 function profileIsAdmin(profile){
   return !!(profile&&(profile.is_admin===true||profile.isAdmin===true));
 }
-/* Cargos da equipe (back: profiles.role + is_super_admin):
-   "user" | "moderator" | "admin". O dono (is_super_admin) é admin
-   protegido: ninguém edita, bloqueia ou exclui a conta dele.
-   Moderador só vê Usuários e Chamados no ADM — nada de APIs.
-   access_granted = conta fora do plano, com acesso liberado pelo ADM
-   (parceiro, funcionário, futuro sócio): vale como plano ativo. */
 function profileRole(profile){
   if(!profile)return "user";
   if(profile.is_super_admin===true)return "admin";
@@ -7509,9 +7470,6 @@ function effectiveSlots(){
   if(state.plan)return state.plan.slots;
   return null;
 }
-/* Carteira do administrador é ilimitada (só a dele): o limite de vagas
-   do plano não se aplica e o back cria vaga nova a cada carro
-   (register-vehicle). Usuário comum segue Essencial 1, Plus 5, Frota 10. */
 function unlimitedWallet(){
   return profileIsAdmin(state.profile);
 }
@@ -8120,12 +8078,12 @@ var SUPPORT_INTENTS=[
   {id:"capivara_problema",
    keys:["paguei a capivara","paguei capivara","capivara nao saiu","nao saiu meu relatorio","nao saiu o relatorio","relatorio nao saiu","meu relatorio nao saiu","paguei e nao saiu","paguei e nao liberou","pix da capivara"],
    answer:function(){return{
-    html:"Vamos conferir 🦫<br><br>Com o <b>Pix da Capivara confirmado</b>, o relatório abre sozinho na tela e fica guardado em <b>“Minhas capivaras”</b>, com <b>PDF para baixar</b> — confere lá primeiro.<br><br>Se você pagou e ele ainda não apareceu, aguarda um minutinho e atualiza a aba Capivara: a consulta nas bases oficiais pode levar alguns segundos.",
+    html:"Vamos conferir 🦫<br><br>Com o <b>Pix da Capivara confirmado</b>, o relatório abre sozinho na tela e fica guardado em <b>“Minhas capivaras”</b>, com <b>PDF para baixar</b> — confere lá primeiro.<br><br>Se você pagou e ele ainda não apareceu, aguarda um minutinho e atualiza a aba Capivara: a consulta pode levar alguns segundos.",
     actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
   {id:"capivara",
-   keys:["capivara","consultar placa","consultar pela placa","consulta pela placa","consultar uma placa","como compro","quero a ficha do carro","ficha do carro","ficha completa","de onde vem os dados","de onde veem os dados","origem dos dados","dados oficiais","bases oficiais","e confiavel","confiavel","e legal","legalizado","legalizada","dados do detran"],
+   keys:["capivara","consultar placa","consultar pela placa","consulta pela placa","consultar uma placa","como compro","quero a ficha do carro","ficha do carro","ficha completa","de onde vem os dados","de onde veem os dados","origem dos dados","e confiavel","confiavel","e legal","legalizado","legalizada"],
    answer:function(){return{
-    html:"A <b>Capivara</b> é a ficha do carro, <b>só pela placa</b> 🦫<br><br>Funciona assim:<br>1️⃣ Digita a <b>placa</b><br>2️⃣ Escolhe o tamanho — <b>Básica</b> R$ 11,90, <b>Completa</b> R$ 24,90 ou <b>Total</b> R$ 54,90<br>3️⃣ Paga no <b>Pix</b>, sem sair do app<br>4️⃣ O <b>relatório sai na tela</b>, com <b>PDF para baixar</b>, e fica guardado em “Minhas capivaras”<br><br><b>Não precisa de plano:</b> a Capivara é liberada só com a conta, e você paga só a consulta quando gerar.<br><br>🦫 <b>Dados oficiais, direto da fonte:</b> nada de dado roubado ou inventado. A Capivara puxa de forma <b>legalizada das bases oficiais do Detran e dos órgãos de trânsito — 100% oficiais</b>.",
+    html:"A <b>Capivara</b> é a ficha do carro, <b>só pela placa</b> 🦫<br><br>Funciona assim:<br>1️⃣ Digita a <b>placa</b><br>2️⃣ Escolhe o tamanho — <b>Básica</b> R$ 11,90, <b>Completa</b> R$ 24,90 ou <b>Total</b> R$ 54,90<br>3️⃣ Paga no <b>Pix</b>, sem sair do app<br>4️⃣ O <b>relatório sai na tela</b>, com <b>PDF para baixar</b>, e fica guardado em “Minhas capivaras”<br><br><b>Não precisa de plano:</b> a Capivara é liberada só com a conta, e você paga só a consulta quando gerar.<br><br>🦫 Nada de dado roubado ou inventado: a Capivara usa <b>fontes públicas e bases de dados de veículos e processos</b>.",
     actions:[{label:"🦫 Abrir a Capivara",go:"capivara"}]}}},
   {id:"negociar",
    keys:["negociar","negociacao","renegociar","renegociacao","quero quitar","quitar com o banco","quitar o financiamento","quitar a divida","quitar minha divida","acordo com o banco","fazer acordo","quero um acordo","divida com o banco","parcelar a divida","facilita"],
@@ -22937,9 +22895,6 @@ function clearSessionUI(){
    "fin-root","vt-root","cp-root","cpr-root","pp-root","aff-root",
    "calc-result","result-found","result-multi","result-partial",
    "consult-vehicle-details",
-   /* 5ª análise: o que sobrava escondido — Estrutura (custos/margem),
-      saldos/fila/pagamentos do ADM, cupons, saques de afiliado e as
-      páginas já renderizadas do PDF de contrato (dono e público) */
    "adm-estrutura-body","adm-balances","adm-totals","adm-queue",
    "adm-queue-chips","adm-payments","adm-sweeps","adm-coupons",
    "adm-coupon-uses","adm-aff-payouts","rec-root",
@@ -25333,8 +25288,8 @@ function capStartGenerating(){
   startVerifyWait("cap-verify-wait",{
     key:"capivara-gerando",
     title:"Gerando sua Capivara…",
-    sub:"Verificando agora: pagamento confirmado! Estamos consultando as bases oficiais e montando seu relatório. Pode levar alguns segundos — não feche esta página, o relatório abre sozinho aqui.",
-    steps:["Pagamento confirmado","Consultando as bases oficiais","Conferindo gravame, Renajud e débitos","Montando seu relatório"],
+    sub:"Verificando agora: pagamento confirmado! Estamos consultando e montando seu relatório. Pode levar alguns segundos — não feche esta página, o relatório abre sozinho aqui.",
+    steps:["Pagamento confirmado","Consultando as bases de dados","Conferindo gravame, Renajud e débitos","Montando seu relatório"],
     startAt:1,advance:[7000,16000]
   });
 }
@@ -25908,7 +25863,7 @@ function capPrintHTML(w){
     (countChips?'<span class="cap-p-counts">'+countChips+"</span>":"")+"</span></div>"+
     sections.map(sectionPrint).join("")+
     '<div class="cap-p-foot">'+
-    '<div class="cap-p-trust">🦫 <span class="cap-p-trust-strong">Dados oficiais, direto da fonte:</span> <b>nada de dado roubado ou inventado.</b> A Capivara puxa das bases oficiais do Detran e dos órgãos de trânsito — só pela placa, em minutos.</div>'+
+    '<div class="cap-p-trust">🦫 <b>Nada de dado roubado ou inventado.</b> A Capivara usa fontes públicas e bases de dados de veículos e processos — só pela placa, em minutos.</div>'+
     '<div class="cap-p-invite"><h3>Quer saber se esse carro tem busca e apreensão?</h3>'+
     '<p>Faça a consulta única veicular por <span class="cap-p-invite-price">R$ 18,90</span> em <b>alertatotal.app</b> — a procura do banco é pelo CPF de quem assinou o financiamento.</p></div>'+
     '<p class="cap-p-company">Relatório gerado pelo Alerta Total · alertatotal.app · Grupo Valoriza · CNPJ 62.952.059/0001-37</p>'+
@@ -26412,16 +26367,7 @@ function updateTopLogin(){
 }
 if(window.matchMedia){var topLoginMq=window.matchMedia("(max-width:760px)");if(topLoginMq.addEventListener)topLoginMq.addEventListener("change",updateTopLogin);}
 
-/* ---------- área ADM (saldos das fontes + operação) ----------
-   No design (sem back) usa dados fictícios de demonstração, com
-   nomes genéricos e valores redondos inventados: nome de fornecedor,
-   painel, preço unitário e custo interno NÃO ficam neste arquivo
-   (auditoria 2026-12-24, frente A) — vêm do servidor, só para o
-   admin autenticado, nos campos label/sub/panelUrl de cada saldo.
-   Com back, consome a Edge Function admin-overview:
-   GET  -> {balances:{fonte_a,fonte_b,fonte_c,fonte_d,mensagens}, totals,
-            recentPayments, recentSweeps, alertsQueue}
-   POST {action:"register-purchase", provider:"fonte_a".., credits, amountBrl} */
+/* área ADM */
 var DEMO_ADMIN={
   balances:{
     fonte_a:{label:"Fonte de varreduras",sub:"Varreduras nos tribunais cobertos",balanceKind:"exact",credits:120,estDays:15,status:"ok",source:"demonstração fictícia"},
@@ -26467,23 +26413,15 @@ function isAdminUser(){
   return !BACKEND_READY||profileIsAdmin(state.profile);
 }
 function isStaffUser(){
-  /* equipe = admin ou moderador; na demonstração, tudo liberado */
   return !BACKEND_READY||profileIsStaff(state.profile);
 }
 function isModeratorUser(){
   return BACKEND_READY&&profileIsModerator(state.profile);
 }
-/* Usuário supremo (o dono): SÓ ele vê a aba Estrutura — nem admin
-   comum nem moderador. Vale o is_super_admin=true do payload do
-   dashboard (state.profile); na demonstração, sem back, fica
-   visível para testar o layout, como o resto do ADM. */
 function isSuperAdminUser(){
   if(!BACKEND_READY)return true;
   return !!(state.profile&&state.profile.is_super_admin===true);
 }
-/* Abas do ADM por cargo: admin vê todas menos a Estrutura;
-   moderador SÓ Usuários e Chamados — sem APIs, sem saldos, sem
-   cupons, sem negociações. Estrutura é só do usuário supremo. */
 var ADM_MODERATOR_TABS={usuarios:1,chamados:1};
 var ADM_SUPER_ONLY_TABS={estrutura:1};
 function admTabAllowed(name){
@@ -26500,52 +26438,13 @@ function applyAdmRoleTabs(){
   });
   if(typeof admCurrentTab!=="undefined"&&!admTabAllowed(admCurrentTab))
     setAdmTab(isModeratorUser()?"usuarios":"geral");
-  /* saiu do supremo (troca de conta/sessão): apaga o conteúdo já
-     carregado da Estrutura da tela e da memória */
-  /* 5ª análise: sem depender da flag loaded — ao sair da conta ela já
-     tinha sido zerada antes daqui e o conteúdo ficava na página */
   if(!isSuperAdminUser()){
     estruturaState.loaded=false;
     var eb=document.getElementById("adm-estrutura-body");
     if(eb&&eb.innerHTML)eb.innerHTML="";
   }
 }
-/* ---------- Estrutura (só usuário supremo) ----------
-   O conteúdo (cobrança, custos, margem, regras) NÃO fica neste
-   arquivo: vem da Edge Function admin-estrutura, que confere
-   is_super_admin no servidor antes de responder — esconder a aba
-   aqui é só a camada visual. Contrato real da resposta (JSON):
-   { ok:true, estrutura:{
-       receita:[{grupo,itens:[{item,valor,custo,margem}],
-                 cenarios:[{titulo,intervalo,detalhe,custo}],
-                 fluxo:[{etapa,detalhe}],lucro:["..."],
-                 cobranca:["..."],total_custo:["..."],
-                 simulador:{unidade,receita_por_usuario,
-                   custo_por_usuario,lucro_por_usuario,nota,
-                   itens:[{nome,receita,custo,lucro}]}}],
-       pagamentos:[{item,valor}],
-       custos:[{fonte,item,valor}], fluxo:[{etapa,detalhe}],
-       caches:"...", mes:[{item,valor}], margem:"...",
-       regras:["..."] } }
-   A receita vem separada por frente (plano mensal, consulta
-   avulsa e Capivara) e a tela tem 3 menus internos — Plano,
-   Avulso e Capivara, começando no Plano. Fora dos menus só
-   ficam os botões: cada menu é completo, com os itens da
-   frente (preço em destaque, custo estimado e margem), o
-   organograma do fluxo dela, a estrutura de cobrança, o lucro
-   estimado, o simulador (modo Geral com slider + quantidade e
-   modo Por plano/item, um slider + campo para cada item de
-   simulador.itens com o total da mistura; totais ao vivo
-   calculados na tela) e as seções comuns repetidas dentro dele (custos
-   por fonte, pagamentos, caches e regras de ouro; custo por
-   carro/mês, margem geral e os cenários do carro — um card por
-   situação, com o intervalo de pesquisa em selo — no menu Plano).
-   No FINAL de cada menu, depois de todas as seções, vai o
-   "🧮 Total do custo" (total_custo do grupo: custo total da
-   frente por cliente/consulta/venda, já com a taxa do Pix onde
-   cabe), em destaque — vale pros 3 menus.
-   Erros: 401 = precisa entrar de novo; 403 = área exclusiva do
-   dono. Tudo é escapado antes de entrar na tela. */
+/* Estrutura */
 var estruturaState={loaded:false,loading:false};
 function estValor(v){
   if(v===null||v===undefined||v==="")return "";
@@ -26579,10 +26478,6 @@ function estReceitaItemHTML(r){
   return '<div class="est-card"><span class="lbl">'+esc(r.item||"")+'</span>'+
     '<span class="est-val">'+esc(estValor(r.valor))+'</span>'+meta+'</div>';
 }
-/* Menus internos da Estrutura: Plano, Avulso e Capivara. Fora dos
-   menus só ficam os 3 botões — cada menu é completo e autossuficiente,
-   com as seções comuns (custos por fonte, pagamentos, caches e regras
-   de ouro) repetidas dentro dele. */
 var EST_MENUS=[
   {key:"plano",label:"📅 Plano",fluxoTitulo:"🏗️ Organograma do fluxo de vigilância"},
   {key:"avulso",label:"🔎 Avulso",fluxoTitulo:"🏗️ Organograma do fluxo da consulta avulsa"},
@@ -26857,8 +26752,6 @@ function estSimItemUpdate(item,valor,origem){
   var sim=item.closest?item.closest(".est-sim"):null;
   if(sim)estSimMixUpdate(sim);
 }
-/* Total do custo da frente: linhas prontas do servidor
-   (total_custo), sempre a última seção do menu, em destaque. */
 function estTotalCustoHTML(g){
   var ls=(Array.isArray(g&&g.total_custo)?g.total_custo:[])
     .filter(function(l){return String(l||"").trim()});
@@ -26877,7 +26770,6 @@ function renderEstrutura(d){
     (receita.length?[{grupo:"💰 O que o cliente paga",itens:receita}]:[]);
   var porMenu={plano:[],avulso:[],capivara:[]};
   grupos.forEach(function(g,idx){porMenu[estMenuKey(g,idx)].push(g||{})});
-  /* seções comuns repetidas dentro de cada menu */
   var comum=estCustosHTML(d)+estPagamentosHTML(d)+estRegrasHTML(d);
   var botoes=EST_MENUS.map(function(m){
     var ativo=m.key==="plano";
@@ -26890,14 +26782,10 @@ function renderEstrutura(d){
     gs.forEach(function(g){h+=estGrupoHTML(g)});
     if(!gs.length)
       h+='<div class="card" style="margin-top:12px"><p class="adm-empty">Nada cadastrado para esta frente ainda no servidor.</p></div>';
-    /* custo por carro/mês, margem geral e os cenários do carro
-       (um card por situação, com o intervalo de pesquisa) fazem
-       sentido só no plano mensal — avulso e Capivara são compra única */
     if(m.key==="plano"){
       h+=estMesHTML(d);
       gs.forEach(function(g){h+=estCenariosHTML(g)});
     }
-    /* organograma da frente; no Plano, sem fluxo do grupo, vale o geral */
     var temFluxo=false;
     gs.forEach(function(g){
       if(Array.isArray(g.fluxo)&&g.fluxo.length){
@@ -26911,7 +26799,6 @@ function renderEstrutura(d){
     gs.forEach(function(g){h+=estLinhasHTML("💰 Lucro estimado",g.lucro,"est-profit")});
     gs.forEach(function(g){h+=estSimuladorHTML(g)});
     h+=comum;
-    /* sempre no final do menu, depois de todas as seções */
     gs.forEach(function(g){h+=estTotalCustoHTML(g)});
     return '<section class="est-menu-panel" role="tabpanel" id="est-panel-'+m.key+'"'+
       ' aria-labelledby="est-menubtn-'+m.key+'" data-est-panel="'+m.key+'"'+
@@ -26942,9 +26829,6 @@ function bindEstMenus(body){
     var btn=e.target.closest("[data-est-menu]");
     if(btn)setEstMenu(body,btn.dataset.estMenu);
   });
-  /* simulador de cada menu: slider e campo numérico sincronizados,
-     totais recalculados na hora, sem chamar o servidor — no modo
-     Por plano/item, cada item recalcula o seu e o total da mistura */
   body.addEventListener("input",function(e){
     var el=e.target;
     if(!el.classList||!el.closest)return;
@@ -26976,7 +26860,7 @@ function loadEstrutura(force){
   if(!body||!isSuperAdminUser())return;
   if(estruturaState.loading||(estruturaState.loaded&&!force))return;
   if(!BACKEND_READY){
-    body.innerHTML='<div class="card"><p class="adm-empty">Na demonstração o conteúdo não vem: a Estrutura carrega do servidor, só para o usuário supremo, para nenhum custo ou margem ficar exposto no código da página.</p></div>';
+    body.innerHTML='<div class="card"><p class="adm-empty">Na demonstração, esta página fica vazia.</p></div>';
     return;
   }
   function showError(msg,retry){
@@ -27006,21 +26890,14 @@ function loadEstrutura(force){
     estruturaState.loading=false;
     if(epoch!==sessionEpoch)return;
     if(err&&err.status===401){
-      showError("Sua sessão expirou ou você ainda não entrou. Entre de novo para ver a Estrutura.",false);
+      showError("Sua sessão expirou. Entre de novo.",false);
     }else if(err&&err.status===403){
-      showError("Área exclusiva do dono. A Estrutura é só do usuário supremo — nem admin nem moderador enxergam.",false);
+      showError("Área exclusiva do dono.",false);
     }else{
       showError("Carregando dados…",true);
     }
   });
 }
-/* Flag "Mostrar área ADM" (dentro do Painel ADM, só para o
-   administrador): desligada, some só o cartão da área ADM do
-   Painel — para mostrar o sistema a alguém sem os saldos à
-   vista. O item Painel ADM em Sua conta continua sempre visível
-   para o administrador: é a porta de volta para religar aqui.
-   A rota #/adm também continua acessível direto. A escolha fica
-   guardada neste aparelho e o padrão é ligado. */
 var ADM_VISIBLE_KEY="alerta_adm_visivel";
 function admFlagOn(){
   try{return localStorage.getItem(ADM_VISIBLE_KEY)!=="0"}catch(e){return true}
@@ -27032,12 +26909,8 @@ function updateAdminVisibility(){
   var moderator=isModeratorUser();
   var showCard=isStaff&&admFlagOn();
   document.querySelectorAll("[data-admin-only]").forEach(function(b){
-    /* o cartão do Painel obedece ao interruptor; o item Painel ADM
-       de Sua conta fica sempre visível para a equipe (admin e
-       moderador): é a porta de volta para religar aqui */
     b.hidden=b.hasAttribute("data-adm-card")?!showCard:!isStaff;
   });
-  /* moderador não vê saldo de API em lugar nenhum */
   document.querySelectorAll("[data-adm-badge]").forEach(function(el){
     if(moderator)el.hidden=true;
   });
@@ -27276,13 +27149,7 @@ function admPriorityChip(p){
   if(!Array.isArray(m))m=["chip-grey",String(p||"—").toUpperCase()];
   return '<span class="chip '+m[0]+'">'+esc(m[1])+'</span>';
 }
-/* ---------- Painel ADM em abas ----------
-   Uma aba para cada assunto (Visão geral, APIs, Usuários, Chamados,
-   Negociações, Cupons, Operação, Estrutura — esta só do usuário supremo). Trocar de aba só mostra/esconde o
-   painel: nada é recarregado e os dados já carregados continuam.
-   A Visão geral resume os números e o estado das APIs; tocar num
-   cartão leva para a aba correspondente. Os selos das abas mostram
-   as pendências (chamados/negociações novos, API pedindo recarga). */
+/* Painel ADM em abas */
 var admCounts={ticketsNew:null,leadsNew:null,couponsActive:null};
 var admCurrentTab="geral";
 function setAdmTab(name,opts){
@@ -27292,8 +27159,6 @@ function setAdmTab(name,opts){
   var found=false;
   btns.forEach(function(b){if(b.dataset.admTab===name)found=true});
   if(!found)name="geral";
-  /* ninguém cai numa aba que não é dele: moderador só Usuários e
-     Chamados; Estrutura só o usuário supremo */
   if(!admTabAllowed(name))name=isModeratorUser()?"usuarios":"geral";
   admCurrentTab=name;
   btns.forEach(function(b){
@@ -27307,7 +27172,6 @@ function setAdmTab(name,opts){
     p.classList.toggle("active",on);
     p.hidden=!on;
   });
-  /* Estrutura: conteúdo só do servidor, só para o supremo */
   if(name==="estrutura")loadEstrutura();
   if(name==="contratos"&&typeof loadAdmContracts==="function")loadAdmContracts();
   if(name==="afiliados"&&typeof loadAdminAfiliados==="function")loadAdminAfiliados();
@@ -27460,16 +27324,8 @@ function adminFetch(method,body){
     throw new Error(friendlyMessage(err&&err.message,"Não conseguimos carregar a área ADM agora."));
   });
 }
-/* ADM com a mesma memória curta de 20s e deduplicação. opts.force
-   (botão Atualizar, recarga) busca de novo; opts.speculative anda em
-   paralelo com o dashboard ao abrir direto na ADM e some em silêncio
-   se a conta não for administradora; opts.prefetch aquece o selo de
-   recarga em tempo ocioso, sem bloquear o Painel. */
 function loadAdmin(opts){
   opts=opts||{};
-  /* seções carregam junto ao abrir/atualizar o Painel ADM;
-     moderador só busca Usuários e Chamados (APIs/cupons/negociações
-     são só do admin — nem chama, para não tomar erro do back) */
   if(currentTab==="adm"){
     loadAdminUsers();loadAdminTickets();
     if(isAdminUser()){loadAdminLeads();loadAdminCoupons();if(typeof loadAdminAfiliados==="function")loadAdminAfiliados()}
@@ -27608,28 +27464,7 @@ document.getElementById("btn-adm-refresh").addEventListener("click",function(){
   toast(BACKEND_READY?(isModeratorUser()?"Atualizando usuários e chamados…":"Atualizando saldos e operação…"):"Demonstração restaurada com os dados fictícios.");
 });
 
-/* ---------- usuários no Painel ADM (admin e moderador) ----------
-   Back: Edge Function admin-users (POST, admin E moderador):
-   {action:"list",q} -> {me:{role,is_super_admin},users:[{id,email,
-        full_name,whatsapp,whatsapp_verified,plan,access_until,is_admin,role,
-        is_super_admin,access_granted,created_at,banned,
-        banned_reason,vehicles,slots}]}
-   {action:"create",email,password?(vazio gera e devolve),full_name,
-        whatsapp(obrigatório),plan:"free"|"essencial"|"plus"|"frota",
-        days,role,vehicles?,grant_access?} -> {ok,password?,user?}
-   {action:"set_whatsapp",user_id,whatsapp} (volta a não confirmado:
-        a pessoa confirma com o código no próximo acesso)
-   {action:"set_plan",user_id,plan,days,vehicles?}
-   {action:"set_vehicles",user_id,vehicles}  (vagas de carros)
-   {action:"set_access",user_id,granted,days?} (acesso fora do plano)
-   {action:"set_role",user_id,role}           (só admin)
-   {action:"ban",user_id,reason} / {action:"unban",user_id}
-   {action:"message",user_id,title,body} -> {ok,emailed}
-   {action:"delete",user_id}
-   Regras da tela (o back também barra): o dono (is_super_admin) não
-   tem ação nenhuma para ninguém; ninguém age na própria conta;
-   moderador só age em usuário comum e cria só usuário comum.
-   Na demonstração, usuários fictícios e as ações valem só nesta tela. */
+/* usuários no Painel ADM */
 var DEMO_USERS=[
   {id:"demo-user-4",email:"admin@exemplo.com",full_name:"Andrew (demonstração)",whatsapp:null,plan:"frota",access_until:null,is_admin:true,role:"admin",is_super_admin:true,access_granted:true,created_at:"2026-10-01T08:00:00-03:00",banned:false,banned_reason:null,vehicles:5,slots:null},
   {id:"demo-user-1",email:"cliente1@exemplo.com",full_name:"Maria Exemplo",whatsapp:"11900000001",whatsapp_verified:true,plan:"plus",access_until:"2027-01-15",is_admin:false,role:"user",is_super_admin:false,access_granted:false,created_at:"2026-11-02T10:00:00-03:00",banned:false,banned_reason:null,vehicles:3,slots:5},
@@ -28148,7 +27983,7 @@ function renderAfiliados(d,demo){
   });
 }
 
-/* ============ ADM · Afiliados (só dono/admin) ============ */
+/* ADM · Afiliados */
 var admAffState={data:null,loading:false,q:""};
 function loadAdminAfiliados(){
   if(!isAdminUser()||admAffState.loading)return;
@@ -28922,9 +28757,7 @@ if(formTicket)formTicket.addEventListener("submit",function(e){
   invokeFn("ticket-create",{tipo:"capivara_erro",descricao:descricao,imagem_base64:ticketImageDataUrl})
     .then(done).catch(fail);
 });
-/* ---------- criar usuário direto do ADM + editar plano/carros/
-   acesso/cargo. Conta fora do plano: parceiro, funcionário,
-   moderador, admin ou futuro sócio — quem cria decide tudo. */
+/* criar/editar usuário no ADM */
 function admPlanOptions(current){
   var opts=[["free","Sem plano"],["essencial","Essencial — 1 carro"],["plus","Plus — até 5 carros"],["frota","Frota — até 10 carros"],["operacao","Operação — até 50 carros · R$ 794,23/mês"]];
   return opts.map(function(o){
@@ -33425,7 +33258,7 @@ restoreConsult();
       (real.scanning
         ?"Continuo varrendo: se os anúncios dela pararem por 20 segundos, confirmo que ela sumiu do radar."
         :"Inicie a varredura para eu confirmar que ela sumiu do radar.")+"</p>");
-    setStatus("Tag arrancada — conferindo","Se ela sumir do radar, confirmo aqui. Se ela foi colada, mude o carro de lugar hoje mesmo.");
+    setStatus("Tag arrancada — conferindo","Se ela sumir do radar, confirmo aqui. Se ela estava colada, o banco pode já saber onde o carro estava — resolva hoje com o banco, antes que o oficial chegue.");
     if(!real.scanning)startRealScan(true);
   }
   function confirmRemoved(t){
@@ -33433,7 +33266,7 @@ restoreConsult();
     hideRealState();
     var s=$("radar-success-text");
     s.innerHTML="<b>Carrapato arrancado — sumiu do radar.</b>Não deixe a tag perto de casa nem do carro: leve longe, "+
-      escR(batteryTip(t))+". Se ela estava colada, o banco já sabe onde o carro estava — mude o carro de lugar hoje mesmo.";
+      escR(batteryTip(t))+". Se ela estava colada, o banco pode já saber onde o carro estava — resolva hoje com o banco, antes que o oficial chegue.";
     $("radar-success").classList.add("show");
     if(navigator.vibrate)navigator.vibrate([80,60,80]);
     setStatus("Sumiu do radar","A tag parou de anunciar. Varra ao redor do carro para conferir se não tem outra colada.");
