@@ -3649,55 +3649,6 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .rec-pub-aceite{display:flex;gap:12px;align-items:flex-start;background:var(--blue-bg);border:1.5px solid var(--line2);border-radius:16px;padding:16px;cursor:pointer;font-size:16px;line-height:1.5;color:var(--ink2)}
 .rec-pub-aceite input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:var(--brand)}
 @media(prefers-reduced-motion:reduce){.loc-rec-card .switch{transition:none}}
-/* Manutenções (Andrew, 2026-12-23): registrar custo de manutenção
-   dentro de cada carro + parte "Manutenções" no Painel (total e por
-   carro). Grátis nos planos pagos; conta grátis vê cadeado discreto.
-   Back: Edge Function `manutencao`. Mesmo padrão visual das outras
-   aplicações (reusa cp-loading/cp-error e loc-money). */
-.mnt-card{background:var(--card);border:1.5px solid var(--line);border-radius:21px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
-.mnt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.mnt-head h2{margin:0;font-size:20px;font-weight:900;color:var(--brand-ink);letter-spacing:-.01em}
-.mnt-total{margin:6px 0 0;color:var(--ink2);font-size:15.5px;font-weight:700;line-height:1.5}
-.mnt-total b{color:var(--brand-ink);font-size:17px}
-.mnt-add-btn{padding:17px 18px;font-size:17px;border-radius:16px;margin-top:14px}
-.mnt-lista{margin-top:6px}
-.mnt-item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
-.mnt-item:last-child{border-bottom:0}
-.mnt-item-ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue-bg);display:grid;place-items:center;font-size:23px}
-.mnt-item-main{flex:1;min-width:0}
-.mnt-item-main b{display:block;font-size:16px;font-weight:900;color:var(--brand-ink);overflow-wrap:anywhere}
-.mnt-item-main small{display:block;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
-.mnt-item-valor{flex:none;font-size:16px;font-weight:900;color:var(--bad-ink);white-space:nowrap;padding-top:2px}
-.mnt-item-del{flex:none;border:1.5px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;font-weight:900;color:var(--bad-ink);cursor:pointer;min-height:46px}
-.mnt-vazio{margin:12px 0 2px;color:var(--muted);font-size:15px;font-weight:600;line-height:1.55}
-.mnt-loading{display:flex;align-items:center;gap:13px;padding:16px 2px 6px;color:var(--ink2);font-size:15.5px;font-weight:800}
-.mnt-spinner{flex:none;width:34px;height:34px;border-radius:50%;border:5px solid var(--line2);border-top-color:var(--brand);border-right-color:var(--accent);animation:spin .75s linear infinite}
-.mnt-form{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:16px}
-.mnt-form h3{margin:0 0 4px;font-size:17.5px;font-weight:900;color:var(--brand-ink)}
-.mnt-form-sub{margin:0 0 13px;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.5}
-.mnt-tipos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px}
-.mnt-tipos.uma{grid-template-columns:1fr}
-.mnt-tipo{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 6px;font:inherit;font-size:14.5px;font-weight:900;color:var(--brand-ink);cursor:pointer;box-shadow:var(--shadow);min-height:76px;line-height:1.3}
-.mnt-tipo span{display:block;font-size:25px;margin-bottom:4px}
-.mnt-tipo.on{border-color:var(--brand);background:var(--blue-bg)}
-.mnt-form .field{margin-bottom:13px}
-.mnt-form textarea{width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid var(--line);border-radius:15px;background:var(--card2);color:var(--ink);outline:none;font:inherit;font-size:16px;resize:vertical}
-.mnt-form textarea:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(18,63,130,.13)}
-.mnt-lock{display:flex;gap:13px;align-items:flex-start}
-.mnt-lock-ic{flex:none;width:50px;height:50px;border-radius:15px;background:var(--grey-bg);display:grid;place-items:center;font-size:25px}
-.mnt-lock h2{margin:0 0 4px;font-size:18px;font-weight:900;color:var(--brand-ink)}
-.mnt-lock p{margin:0 0 12px;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.55}
-.mnt-painel-total{margin:0;color:var(--ink2);font-size:16px;font-weight:700;line-height:1.55}
-.mnt-painel-total b{display:block;font-size:30px;font-weight:900;color:var(--brand-ink);letter-spacing:-.02em;line-height:1.15}
-.mnt-carro{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;color:var(--ink);font:inherit;cursor:pointer;margin-top:11px}
-.mnt-carro-main{flex:1;min-width:0}
-.mnt-carro-main b{display:block;font-size:15.5px;font-weight:900;color:var(--brand-ink);overflow-wrap:anywhere}
-.mnt-carro-main small{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-top:2px;line-height:1.4}
-.mnt-carro-total{flex:none;text-align:right;font-size:16px;font-weight:900;color:var(--bad-ink);white-space:nowrap}
-.mnt-carro-total small{display:block;color:var(--muted);font-size:12px;font-weight:800}
-.mnt-carro-arrow{flex:none;color:var(--muted);font-size:20px;font-weight:900}
-@media(max-width:380px){.mnt-tipos{grid-template-columns:1fr 1fr}.mnt-item{flex-wrap:wrap}.mnt-item-valor{margin-left:58px}}
-@media(prefers-reduced-motion:reduce){.mnt-spinner{animation:none}}
 /* Dashboard do Controle de locação (Andrew, 2026-12-23): cartões
    grandes + seletor de gráfico na home da locação, barras em CSS
    próprio, sem biblioteca. Back: Edge `locacao` ação dashboard. */
@@ -4881,8 +4832,6 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 
         <div class="sec-title"><h2>Carros da sua carteira</h2><button class="link-btn" data-tab="garagem" type="button">Abrir minha carteira →</button></div>
         <div id="painel-vehicles"></div>
-
-        <div id="painel-manutencoes"></div>
 
         <button class="painel-neg-card" data-negotiate type="button" aria-label="Quero meu desconto — negociar a quitação com a Facilita">
           <span class="painel-neg-seal">💰 ATÉ 80% DE DESCONTO NA DÍVIDA</span>
@@ -7322,7 +7271,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0629";
+const APP_VERSION = "2026-12-26-0641";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8983,9 +8932,6 @@ function showTab(tab,opts){
   else if(tab==="afiliados"&&typeof onAfiliadosTab==="function")onAfiliadosTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
-  /* parte "Manutenções" do Painel recarrega ao entrar (o dashboard
-     tem cache de 20s e não pode segurar um custo recém-registrado) */
-  if(tab==="painel"&&typeof mntPainelSync==="function")mntPainelSync();
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
   if(tab==="alertas")markAlertsRead();
   if(tab==="configuracoes"){renderConfigView();renderConfig()}
@@ -17524,15 +17470,12 @@ document.addEventListener("click",function(e){
     recPubConfirmar();
 });
 
-/* ---------- Manutenções (Andrew, 2026-12-23) ----------
-   Dentro de cada carro: "registrar custo de manutenção" — a pessoa
-   registra o que quiser (troca de óleo, manutenção mecânica etc.,
-   valor, data, km, observação). No Painel, a parte "Manutenções"
-   mostra quanto já custou no total e por carro. Grátis nos planos
-   pagos; conta grátis vê cadeado discreto, sem quebrar nada.
-   Back: Edge Function `manutencao` (resumo | listar_carro |
-   registrar | excluir), custo R$ 0. Na demonstração roda 100% no
-   aparelho com dados fictícios, espelhando o mesmo contrato. */
+/* ---------- Manutenção: só na locação (frota) ----------
+   Andrew, 2026-12-26: custo de manutenção não fica mais na
+   Carteira nem no Painel — a Carteira é só processo/vigia.
+   Manutenção vive na locação: o dashboard soma quanto saiu
+   (cartão, sobra e gráficos). Aqui ficam só os tipos e os
+   dados fictícios da demonstração que alimentam esse dashboard. */
 var MNT_TIPOS=[
   {id:"troca_oleo",label:"Troca de óleo",icone:"🛢️"},
   {id:"mecanica",label:"Manutenção mecânica",icone:"🛠️"},
@@ -17547,366 +17490,6 @@ var MNT_TIPOS=[
 function mntTipo(id){
   return MNT_TIPOS.filter(function(t){return t.id===id})[0]||MNT_TIPOS[MNT_TIPOS.length-1];
 }
-var mntState={blocked:false,
-  painel:{loading:false,loaded:false,error:false,errorAt:0,resumo:null},
-  carro:null};
-function mntLocal(){return !BACKEND_READY||demoExtraActive()}
-function mntLocked(){
-  return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow();
-}
-function mntErroMsg(err){return locErroMsg(err)}
-function mntCall(body){
-  if(mntLocal())return mntLocalCall(body);
-  return invokeFn("manutencao",body);
-}
-function mntDraftVazio(){
-  return {tipo:"",descricao:"",valor:"",data:locHojeISO(),km:"",observacao:""};
-}
-function mntOrdenar(lista){
-  return (lista||[]).slice().sort(function(a,b){
-    return String(b.data||"")<String(a.data||"")?-1:
-      String(b.data||"")>String(a.data||"")?1:0;
-  });
-}
-function mntInvalidarPainel(){
-  mntState.painel.loaded=false;mntState.painel.error=false;
-  /* o dashboard da locação soma a manutenção: recarrega ao abrir */
-  locState.dashboard=null;
-}
-/* ---------- parte "Manutenções" no Painel ---------- */
-function mntPainelLockedHTML(){
-  return '<div class="sec-title"><h2>🔧 Manutenções</h2></div>'+
-    '<div class="mnt-card" style="margin-top:0"><div class="mnt-lock">'+
-    '<span class="mnt-lock-ic" aria-hidden="true">🔒</span><div>'+
-    '<h2>Controle quanto cada carro custa de manutenção</h2>'+
-    '<p>Registrar troca de óleo, pneus, mecânica e ver o total por carro é dos <b>planos pagos</b>, sem custo a mais.</p>'+
-    '<button class="btn btn-accent" data-open-plano type="button">Ver planos</button>'+
-    '</div></div></div>';
-}
-function mntPainelHTML(){
-  var p=mntState.painel;
-  var head='<div class="sec-title"><h2>🔧 Manutenções</h2></div>';
-  if(p.loading&&!p.resumo)
-    return head+'<div class="mnt-card" style="margin-top:0">'+
-      '<div class="mnt-loading" role="status" aria-live="polite">'+
-      '<span class="mnt-spinner" aria-hidden="true"></span>'+
-      '<span>Somando suas manutenções…</span></div></div>';
-  var r=p.resumo||{};
-  var total=Number(r.total)||0,qtd=Number(r.qtd)||0;
-  var porCarro=(r.por_carro||[]).filter(function(c){return (Number(c.qtd)||0)>0});
-  var html=head+'<div class="mnt-card" style="margin-top:0">';
-  if(!qtd||!porCarro.length){
-    html+='<p class="mnt-painel-total">Nenhum custo de manutenção registrado ainda.</p>'+
-      '<p class="mnt-vazio">Trocou o óleo, trocou pneu, fez uma revisão? Abra o carro na sua carteira e toque em <b>➕ Registrar custo de manutenção</b>. Aqui você vê quanto cada carro já custou.</p>';
-  }else{
-    html+='<p class="mnt-painel-total">Você já gastou com manutenção<b>'+
-      esc(fmtMoney(total))+'</b>'+
-      qtd+(qtd===1?" manutenção registrada":" manutenções registradas")+'</p>';
-    html+=porCarro.map(function(c){
-      var v=c.veiculo||{};
-      var nome=v.apelido||v.modelo||"Veículo";
-      var placa=v.placa||cpFmtPlate(v.placa_raw||"");
-      var sub=(placa?"Placa "+placa+" · ":"")+
-        (Number(c.qtd)||0)+((Number(c.qtd)||0)===1?" manutenção":" manutenções")+
-        (c.ultima_data?" · última em "+locDataBR(c.ultima_data):"");
-      return '<button class="mnt-carro" data-vehicle-open="'+
-        esc(plateKey(placa))+'" type="button" aria-label="Abrir '+
-        esc(nome)+' para ver as manutenções">'+
-        '<span class="mnt-carro-main"><b>🚗 '+esc(nome)+'</b><small>'+
-        esc(sub)+'</small></span>'+
-        '<span class="mnt-carro-total">'+esc(fmtMoney(c.total||0))+
-        '<small>já custou</small></span>'+
-        '<span class="mnt-carro-arrow" aria-hidden="true">›</span></button>';
-    }).join("");
-  }
-  return html+'</div>';
-}
-function mntCarregarResumo(){
-  var p=mntState.painel;
-  p.loading=true;
-  mntCall({action:"resumo"}).then(function(data){
-    p.loading=false;p.loaded=true;p.error=false;p.resumo=data||null;
-    mntPainelSync();
-  }).catch(function(err){
-    p.loading=false;p.loaded=true;
-    if(err&&err.code==="PLAN_REQUIRED"){
-      mntState.blocked=true;mntPainelSync();return;
-    }
-    /* falhou: a parte some do Painel, sem erro cru (tenta de novo
-       depois de 1 minuto, numa próxima passagem pelo Painel) */
-    p.error=true;p.errorAt=Date.now();p.resumo=null;
-    mntPainelSync();
-  });
-}
-function mntPainelSync(){
-  var box=document.getElementById("painel-manutencoes");
-  if(!box)return;
-  if(!state.logged||!state.vehicles.length){box.innerHTML="";return}
-  if(planActiveNow())mntState.blocked=false;
-  if(mntLocked()||mntState.blocked){box.innerHTML=mntPainelLockedHTML();return}
-  if(BACKEND_READY&&!mntLocal()&&!profileLoaded){box.innerHTML="";return}
-  var p=mntState.painel;
-  if(p.error&&Date.now()-p.errorAt>60000){p.loaded=false;p.error=false}
-  if(!p.loaded&&!p.loading)mntCarregarResumo();
-  box.innerHTML=p.error?'<div class="mnt-card">'+loadingDataHTML()+'</div>':mntPainelHTML();
-}
-/* ---------- seção dentro de cada carro ---------- */
-function mntCarroSync(detailCar){
-  var key=plateKey(detailCar&&detailCar.plate);
-  if(!mntState.carro||mntState.carro.key!==key){
-    mntState.carro={key:key,plate:(detailCar&&detailCar.plate)||"",
-      vehicleId:(detailCar&&detailCar.id)||null,
-      loading:false,loaded:false,error:"",
-      lista:[],total:0,qtd:0,formAberto:false,busy:false,
-      formError:"",draft:mntDraftVazio()};
-  }
-  if(planActiveNow())mntState.blocked=false;
-  var c=mntState.carro;
-  if(!mntLocked()&&!mntState.blocked&&
-     !(BACKEND_READY&&!mntLocal()&&!profileLoaded)&&
-     !c.loaded&&!c.loading)
-    mntCarregarCarro();
-  mntRenderCarro();
-}
-function mntCarregarCarro(){
-  var c=mntState.carro;
-  if(!c)return;
-  c.loading=true;c.error="";
-  var body={action:"listar_carro"};
-  if(c.vehicleId)body.vehicle_id=c.vehicleId;else body.placa=c.plate;
-  mntCall(body).then(function(data){
-    c.loading=false;c.loaded=true;
-    c.lista=mntOrdenar(data&&data.manutencoes);
-    c.total=Number(data&&data.total)||0;
-    c.qtd=Number(data&&data.qtd)||c.lista.length;
-    mntRenderCarro();
-  }).catch(function(err){
-    c.loading=false;c.loaded=true;
-    if(err&&err.code==="PLAN_REQUIRED"){
-      mntState.blocked=true;mntRenderCarro();mntPainelSync();return;
-    }
-    c.error=mntErroMsg(err);
-    mntRenderCarro();
-  });
-}
-function mntItemHTML(m){
-  var t=mntTipo(m.tipo);
-  var meta=[locDataBR(m.data)];
-  if(m.km!==null&&m.km!==undefined&&m.km!=="")
-    meta.push(Number(m.km).toLocaleString("pt-BR")+" km");
-  if(m.observacao)meta.push(m.observacao);
-  return '<div class="mnt-item">'+
-    '<span class="mnt-item-ic" aria-hidden="true">'+t.icone+'</span>'+
-    '<span class="mnt-item-main"><b>'+esc(m.tipo_label||t.label)+
-    (m.descricao?" — "+esc(m.descricao):"")+'</b><small>'+
-    esc(meta.join(" · "))+'</small></span>'+
-    '<span class="mnt-item-valor">'+esc(fmtMoney(m.valor||0))+'</span>'+
-    '<button class="mnt-item-del" data-mnt-action="excluir" data-mnt-id="'+
-    esc(m.id)+'" type="button" aria-label="Excluir esta manutenção">🗑️</button>'+
-    '</div>';
-}
-function mntFormHTML(c){
-  var d=c.draft;
-  var html='<div class="mnt-form"><h3>➕ Registrar custo de manutenção</h3>'+
-    '<p class="mnt-form-sub">'+(d.tipo
-      ?"Tipo escolhido ✅ Toque nele de novo para ver os outros."
-      :"O que foi feito no carro? Toque numa opção.")+'</p>';
-  if(c.formError)
-    html+='<div class="cp-error" role="alert">'+esc(c.formError)+'</div>';
-  html+='<div class="mnt-tipos'+(d.tipo?" uma":"")+'" role="group" aria-label="Tipo de manutenção">'+
-    MNT_TIPOS.filter(function(t){return !d.tipo||t.id===d.tipo})
-    .map(function(t){
-      var on=d.tipo===t.id;
-      return '<button class="mnt-tipo'+(on?" on":"")+'" data-mnt-tipo="'+t.id+
-        '" type="button" aria-pressed="'+on+'"><span aria-hidden="true">'+
-        t.icone+'</span>'+esc(t.label)+'</button>';
-    }).join("")+'</div>'+
-    '<div class="field"><label class="f" for="mnt-f-descricao">O que foi feito (opcional)</label>'+
-    '<input id="mnt-f-descricao" data-mnt-campo="descricao" type="text" autocomplete="off" '+
-    'placeholder="Ex.: óleo 5W30 + filtro" value="'+esc(d.descricao)+'"></div>'+
-    '<div class="field"><label class="f" for="mnt-f-valor">Quanto custou?</label>'+
-    '<div class="loc-money"><span class="loc-money-prefix" aria-hidden="true">R$</span>'+
-    '<input id="mnt-f-valor" data-mnt-campo="valor" type="text" inputmode="decimal" '+
-    'autocomplete="off" placeholder="Ex.: 189,90" value="'+esc(d.valor)+'"></div></div>'+
-    '<div class="loc-datas">'+
-    '<div class="field"><label class="f" for="mnt-f-data">Data</label>'+
-    '<input id="mnt-f-data" data-mnt-campo="data" type="date" value="'+esc(d.data)+'"></div>'+
-    '<div class="field"><label class="f" for="mnt-f-km">Km do carro (opcional)</label>'+
-    '<input id="mnt-f-km" data-mnt-campo="km" type="text" inputmode="numeric" '+
-    'autocomplete="off" placeholder="Ex.: 85.432" value="'+esc(d.km)+'"></div></div>'+
-    '<div class="field"><label class="f" for="mnt-f-observacao">Observação (opcional)</label>'+
-    '<textarea id="mnt-f-observacao" data-mnt-campo="observacao" rows="2" '+
-    'placeholder="Ex.: feito na oficina do bairro, garantia de 3 meses">'+
-    esc(d.observacao)+'</textarea></div>'+
-    '<button class="btn btn-accent btn-block'+(c.busy?" is-waiting":"")+
-    '" data-mnt-action="salvar" type="button" style="padding:17px;font-size:17px"'+
-    (c.busy?' disabled aria-busy="true"':"")+'>'+
-    (c.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Guardando…</span>'
-           :"✅ Guardar manutenção")+'</button>'+
-    '<button class="btn btn-ghost btn-block" data-mnt-action="fechar-form" type="button" style="margin-top:10px">Cancelar</button>'+
-    '</div>';
-  return html;
-}
-function mntRenderCarro(){
-  var box=document.getElementById("vehicle-manutencao");
-  var c=mntState.carro;
-  if(!box||!c)return;
-  if(mntLocked()||mntState.blocked){
-    box.innerHTML='<div class="mnt-card"><div class="mnt-lock">'+
-      '<span class="mnt-lock-ic" aria-hidden="true">🔒</span><div>'+
-      '<h2>🔧 Manutenções deste carro</h2>'+
-      '<p>Registrar troca de óleo, pneus, mecânica e ver quanto este carro já custou é dos <b>planos pagos</b>, sem custo a mais.</p>'+
-      '<button class="btn btn-accent" data-open-plano type="button">Ver planos</button>'+
-      '</div></div></div>';
-    return;
-  }
-  var html='<div class="mnt-card"><div class="mnt-head"><div>'+
-    '<h2>🔧 Manutenções</h2>';
-  if(!c.loaded&&!c.error)
-    html+='<p class="mnt-total">Somando o que este carro já custou…</p></div></div>'+
-      '<div class="mnt-loading" role="status" aria-live="polite">'+
-      loadingDataHTML()+'</div></div>';
-  else if(c.error)
-    html+='</div></div>'+loadingDataBoxHTML("Toque em tentar de novo em instantes.",
-      '<button class="btn btn-accent btn-block" data-mnt-action="tentar-de-novo" type="button">Tentar de novo</button>')+'</div>';
-  else{
-    html+='<p class="mnt-total">'+(c.qtd
-      ?'Já custou <b>'+esc(fmtMoney(c.total))+'</b> de manutenção neste carro ('+
-        c.qtd+(c.qtd===1?" registro":" registros")+').'
-      :"Nenhum custo de manutenção registrado neste carro ainda.")+
-      '</p></div></div>';
-    if(c.formAberto)html+=mntFormHTML(c);
-    else
-      html+='<button class="btn btn-accent btn-block mnt-add-btn" data-mnt-action="abrir-form" type="button">➕ Registrar custo de manutenção</button>';
-    if(c.lista.length)
-      html+='<div class="mnt-lista">'+c.lista.map(mntItemHTML).join("")+'</div>';
-    else if(!c.formAberto)
-      html+='<p class="mnt-vazio">Trocou o óleo, trocou pneu, fez uma revisão? Registre aqui e acompanhe quanto este carro custa para manter.</p>';
-    html+='</div>';
-  }
-  box.innerHTML=html;
-}
-function mntSalvar(){
-  var c=mntState.carro;
-  if(!c||c.busy)return;
-  var d=c.draft;
-  function erro(msg,campo){
-    c.formError=msg;mntRenderCarro();
-    var el=campo?document.getElementById(campo):null;
-    if(el){el.focus();if(el.select)el.select()}
-  }
-  if(!d.tipo)
-    return erro("Toque no tipo de manutenção: troca de óleo, pneus, mecânica…");
-  var valor=calcParseValor(d.valor);
-  if(isNaN(valor)||valor<=0)
-    return erro("Escreva quanto custou. Ex.: 189,90","mnt-f-valor");
-  if(!d.data)
-    return erro("Escolha a data em que a manutenção foi feita.","mnt-f-data");
-  var km=null;
-  if(String(d.km||"").trim()!==""){
-    km=Number(String(d.km).replace(/\D/g,""));
-    if(!isFinite(km)||km<0)
-      return erro("Confira a km do carro: escreva só os números, como 85432.","mnt-f-km");
-  }
-  c.formError="";c.busy=true;mntRenderCarro();
-  var body={action:"registrar",tipo:d.tipo,
-    descricao:String(d.descricao||"").trim()||null,
-    valor:valor,data:d.data,km:km,
-    observacao:String(d.observacao||"").trim()||null};
-  if(c.vehicleId)body.vehicle_id=c.vehicleId;else body.placa=c.plate;
-  mntCall(body).then(function(data){
-    c.busy=false;
-    if(data&&data.manutencao){
-      c.lista=mntOrdenar(c.lista.concat([data.manutencao]));
-      c.total=Number(data.total_carro);
-      if(!isFinite(c.total))
-        c.total=c.lista.reduce(function(s,m){return s+(Number(m.valor)||0)},0);
-      c.qtd=Number(data.qtd_carro)||c.lista.length;
-    }else{c.loaded=false;mntCarregarCarro()}
-    c.formAberto=false;c.draft=mntDraftVazio();
-    mntInvalidarPainel();
-    mntRenderCarro();
-    toast("✅ Manutenção registrada!");
-  }).catch(function(err){
-    c.busy=false;
-    if(err&&err.code==="PLAN_REQUIRED"){
-      mntState.blocked=true;mntRenderCarro();mntPainelSync();return;
-    }
-    erro(mntErroMsg(err));
-  });
-}
-function mntExcluir(id){
-  var c=mntState.carro;
-  if(!c)return;
-  var m=c.lista.filter(function(x){return String(x.id)===String(id)})[0];
-  openModal('<h2 id="modal-title">🗑️ Excluir esta manutenção?</h2>'+
-    '<p class="sub">'+(m
-      ?esc(m.tipo_label||mntTipo(m.tipo).label)+" de "+esc(fmtMoney(m.valor||0))+
-        " em "+esc(locDataBR(m.data))+". "
-      :"")+'Ela sai da lista e do total. Não dá pra desfazer.</p>'+
-    '<button class="btn btn-brand btn-block" id="mnt-del-nao" type="button" style="padding:15px">Cancelar</button>'+
-    '<button class="btn btn-ghost btn-block" id="mnt-del-sim" type="button" style="padding:15px;color:var(--bad);margin-top:10px">Sim, excluir manutenção</button>');
-  document.getElementById("mnt-del-nao").addEventListener("click",function(){closeModal()});
-  document.getElementById("mnt-del-sim").addEventListener("click",function(){
-    closeModal();
-    mntCall({action:"excluir",id:id}).then(function(){
-      c.lista=c.lista.filter(function(x){return String(x.id)!==String(id)});
-      c.qtd=c.lista.length;
-      c.total=Math.round(c.lista.reduce(function(s,x){
-        return s+(Number(x.valor)||0)},0)*100)/100;
-      mntInvalidarPainel();
-      mntRenderCarro();
-      toast("Manutenção excluída");
-    }).catch(function(err){
-      if(err&&err.code==="PLAN_REQUIRED"){
-        mntState.blocked=true;mntRenderCarro();mntPainelSync();return;
-      }
-      toast(mntErroMsg(err));
-    });
-  });
-}
-document.addEventListener("input",function(e){
-  var el=e.target;
-  if(!el||!el.getAttribute)return;
-  var campo=el.getAttribute("data-mnt-campo");
-  if(campo&&mntState.carro)mntState.carro.draft[campo]=el.value;
-});
-document.addEventListener("change",function(e){
-  var el=e.target;
-  if(!el||!el.getAttribute)return;
-  var campo=el.getAttribute("data-mnt-campo");
-  if(campo&&mntState.carro)mntState.carro.draft[campo]=el.value;
-});
-document.addEventListener("click",function(e){
-  if(!e.target.closest)return;
-  var tipo=e.target.closest("[data-mnt-tipo]");
-  if(tipo&&mntState.carro){
-    var tid=tipo.getAttribute("data-mnt-tipo");
-    mntState.carro.draft.tipo=mntState.carro.draft.tipo===tid?"":tid;
-    mntState.carro.formError="";
-    mntRenderCarro();return;
-  }
-  var btn=e.target.closest("[data-mnt-action]");
-  if(!btn||!mntState.carro)return;
-  var act=btn.getAttribute("data-mnt-action");
-  if(act==="abrir-form"){
-    mntState.carro.formAberto=true;mntState.carro.formError="";
-    mntState.carro.draft=mntDraftVazio();mntRenderCarro();
-  }
-  else if(act==="fechar-form"){
-    mntState.carro.formAberto=false;mntState.carro.formError="";
-    mntRenderCarro();
-  }
-  else if(act==="salvar")mntSalvar();
-  else if(act==="tentar-de-novo"){
-    mntState.carro.loaded=false;mntCarregarCarro();mntRenderCarro();
-  }
-  else if(act==="excluir")mntExcluir(btn.getAttribute("data-mnt-id"));
-});
-
-/* ---------- demonstração local das manutenções ----------
-   Espelha o contrato da Edge `manutencao` com dados fictícios dos
-   carros da carteira de demonstração. */
 var mntDemo=null;
 function mntDemoVeiculo(v){
   return {vehicle_id:v.id||v.vehicle_id,placa:v.plate||v.placa,
@@ -17939,95 +17522,6 @@ function mntDemoInit(){
   }
   mntDemo={seq:100,veiculos:carros,itens:itens};
   return mntDemo;
-}
-function mntLocalCall(body){
-  var demo=mntDemoInit();
-  return new Promise(function(resolve,reject){
-    setTimeout(function(){
-      try{resolve(mntDemoAcao(demo,body||{}))}
-      catch(e){reject(e)}
-    },250);
-  });
-}
-function mntDemoAcao(demo,body){
-  var acao=body.action;
-  function veiculoDe(m){
-    return demo.veiculos.filter(function(v){
-      return v.vehicle_id===m.vehicle_id})[0]||null;
-  }
-  function acharVeiculo(){
-    var v=null;
-    if(body.vehicle_id)
-      v=demo.veiculos.filter(function(x){
-        return String(x.vehicle_id)===String(body.vehicle_id)})[0];
-    if(!v&&body.placa)
-      v=demo.veiculos.filter(function(x){
-        return plateKey(x.placa)===plateKey(body.placa)})[0];
-    if(!v){
-      /* carro da carteira demo que ainda não tem manutenção */
-      var daCarteira=(state.vehicles||[]).filter(function(x){
-        return (body.vehicle_id&&String(x.id)===String(body.vehicle_id))||
-          (body.placa&&plateKey(x.plate)===plateKey(body.placa));
-      })[0];
-      if(daCarteira){v=mntDemoVeiculo(daCarteira);demo.veiculos.push(v)}
-    }
-    if(!v)throw locDemoErro("Esse carro não está na sua carteira.","VEICULO_NAO_ENCONTRADO");
-    return v;
-  }
-  function doCarro(v){
-    return mntOrdenar(demo.itens.filter(function(m){
-      return m.vehicle_id===v.vehicle_id}));
-  }
-  function soma(lista){
-    return Math.round(lista.reduce(function(s,m){
-      return s+(Number(m.valor)||0)},0)*100)/100;
-  }
-  if(acao==="resumo"){
-    var porCarro=demo.veiculos.map(function(v){
-      var lista=doCarro(v);
-      return {vehicle_id:v.vehicle_id,total:soma(lista),qtd:lista.length,
-        ultima_data:lista.length?lista[0].data:null,veiculo:v};
-    }).filter(function(c){return c.qtd>0})
-      .sort(function(a,b){return b.total-a.total});
-    return {ok:true,total:soma(demo.itens),qtd:demo.itens.length,
-      por_carro:porCarro,
-      recentes:mntOrdenar(demo.itens).slice(0,5).map(function(m){
-        return Object.assign({},m,{veiculo:veiculoDe(m)});
-      })};
-  }
-  if(acao==="listar_carro"){
-    var v=acharVeiculo(),lista=doCarro(v);
-    return {ok:true,veiculo:v,manutencoes:lista,
-      total:soma(lista),qtd:lista.length};
-  }
-  if(acao==="registrar"){
-    var veiculo=acharVeiculo();
-    var tipo=MNT_TIPOS.filter(function(t){return t.id===body.tipo})[0];
-    if(!tipo)throw locDemoErro("Escolha o tipo de manutenção: troca de óleo, pneus, mecânica…");
-    var valor=Number(body.valor);
-    if(!isFinite(valor)||valor<=0)
-      throw locDemoErro("Escreva quanto custou. Ex.: 189,90");
-    if(!body.data||!/^\d{4}-\d{2}-\d{2}$/.test(body.data))
-      throw locDemoErro("Escolha a data em que a manutenção foi feita.");
-    var m={id:"demo-mnt-"+(++demo.seq),vehicle_id:veiculo.vehicle_id,
-      tipo:tipo.id,tipo_label:tipo.label,
-      descricao:body.descricao||null,
-      valor:Math.round(valor*100)/100,data:body.data,
-      km:(body.km===null||body.km===undefined)?null:Number(body.km),
-      observacao:body.observacao||null};
-    demo.itens.push(m);
-    var listaCarro=doCarro(veiculo);
-    return {ok:true,manutencao:m,veiculo:veiculo,
-      total_carro:soma(listaCarro),qtd_carro:listaCarro.length};
-  }
-  if(acao==="excluir"){
-    var alvo=demo.itens.filter(function(m){
-      return String(m.id)===String(body.id)})[0];
-    if(!alvo)throw locDemoErro("Não achamos essa manutenção.","MANUTENCAO_NAO_ENCONTRADA");
-    demo.itens=demo.itens.filter(function(m){return m!==alvo});
-    return {ok:true,excluida:true,vehicle_id:alvo.vehicle_id};
-  }
-  throw locDemoErro("Algo deu errado. Tente de novo.","ACAO_INVALIDA");
 }
 
 /* ---------- dashboard do Controle de locação ----------
@@ -18068,7 +17562,7 @@ function locDashChartHTML(d,grafico){
   }
   if(grafico==="recebido_x_manutencao"){
     if(!porMes.length)
-      return '<h3>⚖️ Recebido × manutenção</h3><p class="loc-dash-vazio">Ainda não entrou pagamento nem saiu custo de manutenção. Registre um pagamento ou uma manutenção dentro do carro e o gráfico aparece aqui.</p>';
+      return '<h3>⚖️ Recebido × manutenção</h3><p class="loc-dash-vazio">Ainda não entrou pagamento nem saiu custo de manutenção. Registre um pagamento de locação ou um custo de manutenção e o gráfico aparece aqui.</p>';
     var maxX=Math.max.apply(null,porMes.map(function(m){
       return Math.max(Number(m.recebido)||0,Number(m.manutencao)||0)}));
     return '<h3>⚖️ Recebido × manutenção</h3><p class="sub">O que entrou de locação contra o que saiu com manutenção, mês a mês.</p>'+
@@ -18083,7 +17577,7 @@ function locDashChartHTML(d,grafico){
     var carros=(d.por_carro||[]).filter(function(c){
       return (Number(c.recebido)||0)>0||(Number(c.manutencao)||0)>0});
     if(!carros.length)
-      return '<h3>🚗 Por carro</h3><p class="loc-dash-vazio">Nenhum carro rendeu nem custou ainda. Registre um pagamento de locação ou uma manutenção dentro do carro e ele aparece aqui.</p>';
+      return '<h3>🚗 Por carro</h3><p class="loc-dash-vazio">Nenhum carro rendeu nem custou ainda. Registre um pagamento de locação ou um custo de manutenção e ele aparece aqui.</p>';
     var maxC=Math.max.apply(null,carros.map(function(c){
       return Math.max(Number(c.recebido)||0,Number(c.manutencao)||0)}));
     return '<h3>🚗 Por carro</h3><p class="sub">Quanto cada carro rendeu, quanto custou de manutenção e quanto sobrou.</p>'+
@@ -18136,8 +17630,7 @@ function locDashHTML(){
     '</div>';
   if(semDados){
     return html+'<div class="loc-dash-chart"><p class="loc-dash-vazio">'+
-      'Quando você criar a primeira locação e registrar o primeiro pagamento, os gráficos aparecem aqui. '+
-      'O custo de manutenção você registra dentro de cada carro, na sua carteira.</p></div></div>';
+      'Quando você criar a primeira locação e registrar o primeiro pagamento, os gráficos aparecem aqui.</p></div></div>';
   }
   /* os 4 cartões ficam sempre: tocar num marca e mostra só o
      gráfico dele; tocar em outro troca; tocar no marcado desmarca
@@ -21459,9 +20952,7 @@ function renderVehicleDetail(){
       '<span class="vehicle-neg-text">Nós resolvemos isso pra você. A Facilita, empresa do mesmo grupo do Alerta Total, negocia direto com o banco — com desconto de até 80% na quitação, conforme análise e aprovação do banco.</span>'+
       '<span class="painel-neg-btn">Quero meu desconto</span></button>'
     :"";
-  box.innerHTML=vehicleCard(detailCar,idx,false)+
-    '<div id="vehicle-manutencao"></div>'+negCard;
-  if(typeof mntCarroSync==="function")mntCarroSync(detailCar);
+  box.innerHTML=vehicleCard(detailCar,idx,false)+negCard;
 }
 /* Filtro da tela de Alertas: "Movimentações" são os fatos do caso;
    todo o resto (resumo, vigia ligada/pausada, transferência, mensagem
@@ -21915,7 +21406,6 @@ function renderPainelCarousel(alertBox,ordered){
 function renderPainel(){
   renderTransferBanners();
   renderAdminMessage();
-  if(typeof mntPainelSync==="function")mntPainelSync();
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
   document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
@@ -23443,7 +22933,7 @@ function clearSessionUI(){
   ["support-messages","modal-content","adm-users-list","adm-tickets-list",
    "adm-leads-list","adm-aff-list","adm-contracts-list","ct-list",
    "capivara-report","capivara-list","history-list","painel-admin-msg",
-   "painel-transfers","painel-manutencoes","vehicle-detail","loc-root",
+   "painel-transfers","vehicle-detail","loc-root",
    "fin-root","vt-root","cp-root","cpr-root","pp-root","aff-root",
    "calc-result","result-found","result-multi","result-partial",
    "consult-vehicle-details",
@@ -23481,7 +22971,6 @@ function clearSessionUI(){
   if(typeof vtState!=="undefined"){vtState.view="inicio";vtState.plate="";vtState.veiculo=null;vtState.id=null;vtState.step=0;vtState.fotos={};vtState.checklist=vtChecklistVazio();vtState.historico=[];vtState.histCarregado=false;vtState.error=""}
   if(typeof locState!=="undefined"){locState.view="inicio";locState.carregado=false;locState.locacoes=[];locState.veiculosCarteira=[];locState.veiculosDisponiveis=[];locState.resumo=null;locState.atual=null;locState.dashboard=null;locState.nova=locNovaDraft();locState.recToken=null;locState.recTokenLocId=null;locState.error=""}
   if(typeof locCnhPdfCache!=="undefined"){locCnhPdfCache.nova=null;locCnhPdfCache.detalhe=null}
-  if(typeof mntState!=="undefined"){mntState.carro=null;mntState.painel={loading:false,loaded:false,error:false,errorAt:0,resumo:null}}
   if(typeof finState!=="undefined"){finState.loaded=false;finState.vehicles=[];finState.totals=null;finState.custosResumo=null;finState.view="home";finState.vehicleId=null;finState.draft={};finState.calcResult=null;finState.ajustes=null;finState.error=""}
   if(typeof finLocalStore!=="undefined")finLocalStore={};
   if(typeof finLocalCosts!=="undefined")finLocalCosts={};
