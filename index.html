@@ -7322,7 +7322,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0550";
+const APP_VERSION = "2026-12-26-0601";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14376,7 +14376,7 @@ var locState={blocked:false,local:false,view:"inicio",carregando:false,
   carregado:false,error:"",locacoes:[],veiculosCarteira:[],
   veiculosDisponiveis:[],resumo:null,atual:null,carregandoDetalhe:false,
   busy:false,nova:locNovaDraft(),novaError:"",cnhBusy:false,cnhErro:"",
-  cnhNovaErro:"",pagAberto:false,
+  cnhNovaErro:"",pagAberto:false,locatarioAberto:false,
   encAberto:false,encData:"",encObs:"",encCaucaoDevolvido:null,
   encCaucaoValor:"",encCaucaoData:"",caucaoAberto:false,
   caucaoValor:"",caucaoData:"",bannerChecklist:null,check:null,
@@ -15649,7 +15649,11 @@ function locDetalheHTML(){
   html+=locRecDetalheHTML(loc);
   /* locatário */
   var whatsDigitos=locWhatsDigitos(loc.locatario.whatsapp);
-  html+='<h2 class="vt-sec-titulo">👤 Locatário</h2><div class="cp-card">'+
+  html+='<h2 class="vt-sec-titulo">👤 Locatário</h2>'+
+    '<button class="btn btn-ghost btn-block" data-loc-action="locatario-toggle" type="button" aria-expanded="'+
+    (locState.locatarioAberto?"true":"false")+'" style="margin-bottom:14px;padding:16px;font-size:16.5px">'+
+    (locState.locatarioAberto?"🙈 Esconder dados do locatário":"👁️ Ver dados do locatário")+'</button>'+
+    (locState.locatarioAberto?'<div class="cp-card">'+
     '<div class="cp-row"><span>Nome</span><b>'+esc(loc.locatario.nome)+'</b></div>'+
     (loc.locatario.whatsapp
       ?'<div class="cp-row"><span>WhatsApp</span><b>'+esc(locWhatsFmt(loc.locatario.whatsapp))+'</b></div>':"")+
@@ -15684,7 +15688,7 @@ function locDetalheHTML(){
         whatsDigitos+'?text='+encodeURIComponent("Olá, "+loc.locatario.nome+
           "! Sobre a locação do "+(v.modelo||"carro")+" ("+(v.placa||"")+").")+
         '" target="_blank" rel="noopener noreferrer">💬 Chamar no WhatsApp</a>':"")+
-    '</div>'+locAntecedentesHTML();
+    '</div>':"")+locAntecedentesHTML();
   /* vencimentos */
   if(!encerrada&&!cancelada&&(loc.proximos_vencimentos||[]).length){
     html+='<h2 class="vt-sec-titulo">📅 Vencimentos em aberto</h2>'+
@@ -15800,7 +15804,7 @@ function locDetalheHTML(){
         '<button class="btn btn-ghost btn-block" data-loc-action="enc-fechar" type="button" style="margin-top:10px">Voltar</button>'+
         '</form></div>';
     }else{
-      html+='<button class="btn btn-brand btn-block" data-loc-action="enc-abrir" type="button" style="margin-bottom:12px;padding:17px;font-size:17px">🏁 Encerrar locação (carro devolvido)</button>';
+      html+='<button class="btn btn-brand btn-block" data-loc-action="enc-abrir" type="button" style="margin-bottom:12px;padding:17px;font-size:17px">🏁 Encerrar locação</button>';
     }
   }
   /* cancelar / excluir segurando o botão */
@@ -16201,6 +16205,7 @@ function locAbrirDetalhe(id){
   locState.recErro="";locState.recCopiado=false;
   locState.pagAberto=false;locState.encAberto=false;
   locState.encCaucaoDevolvido=null;locState.caucaoAberto=false;
+  locState.locatarioAberto=false;
   locState.assinatura=null;
   locRender();
   window.scrollTo({top:0,behavior:"smooth"});
@@ -17263,6 +17268,7 @@ document.addEventListener("click",function(e){
     window.scrollTo({top:0,behavior:"smooth"});
   }
   else if(act==="recarregar"){locState.carregado=false;locCarregar()}
+  else if(act==="locatario-toggle"){locState.locatarioAberto=!locState.locatarioAberto;locRender()}
   else if(act==="pag-abrir"){locState.pagAberto=true;locRender()}
   else if(act==="pag-fechar"){locState.pagAberto=false;locRender()}
   else if(act==="enc-abrir"){
