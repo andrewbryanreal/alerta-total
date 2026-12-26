@@ -7318,7 +7318,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0531";
+const APP_VERSION = "2026-12-26-0533";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14573,13 +14573,15 @@ function locRecDetalheHTML(loc){
     '<div class="cp-row"><span>Situação</span><b>'+esc(locRecStatusTexto(rec))+'</b></div>'+
     '<div class="cp-row"><span>Nossa taxa</span><b>'+
     esc(fmtMoney(rec.taxa||LOC_REC_TAXA))+' por pagamento recebido</b></div>';
-  if(rec.status==="autorizacao_registrada")
-    html+='<p class="loc-rec-nota">⏳ Estamos concluindo a ativação do débito automático. A gente te avisa quando o primeiro débito for programado — até lá, combine o pagamento do jeito de sempre.</p>';
-  else if(!encerrada)
+  /* já autorizado (Andrew, 2026-12-26): sem aviso de ativação,
+     sem botão de gerar novo link e sem texto explicativo —
+     só Situação e Nossa taxa */
+  var autorizado=rec.status==="autorizacao_registrada";
+  if(!autorizado&&!encerrada)
     html+='<p class="loc-rec-nota">Envie o link de autorização pro locatário: ele autoriza uma vez só e o débito cai automático na data combinada. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer.</p>';
   if(locState.recErro)
     html+='<div class="cp-error" role="alert" style="margin:12px 0 0">'+esc(locState.recErro)+'</div>';
-  if(!encerrada){
+  if(!encerrada&&!autorizado){
     if(temLink)html+='<div style="margin-top:14px">'+locRecEnvioHTML(loc,locState.recToken)+'</div>';
     html+='<button class="btn '+(temLink?"btn-ghost":"btn-accent")+' btn-block'+
       (locState.recBusy?" is-waiting":"")+
