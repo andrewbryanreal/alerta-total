@@ -7278,7 +7278,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-25-1455";
+const APP_VERSION = "2026-12-26-0511";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14453,7 +14453,7 @@ function locRecStatusTexto(rec){
 function locRecCardHTML(d){
   var on=!!d.recebimento;
   return '<div class="loc-rec-card'+(on?" on":"")+'">'+
-    '<div class="loc-rec-head"><h2>💸 Recebimento Automático Alerta Total</h2>'+
+    '<div class="loc-rec-head"><h2>💸 Alerta Bank</h2>'+
     '<button class="switch" role="switch" aria-checked="'+on+'" '+
     'aria-label="Ligar o Recebimento Automático" data-loc-rec-toggle type="button"></button></div>'+
     '<p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só.</p>'+
