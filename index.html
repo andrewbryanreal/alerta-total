@@ -7306,7 +7306,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0520";
+const APP_VERSION = "2026-12-26-0523";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15158,9 +15158,16 @@ function locInicioHTML(){
     return html+loadingDataBoxHTML("Toque em tentar de novo em instantes.",
       '<button class="btn btn-accent btn-block" data-loc-action="recarregar" type="button">Tentar de novo</button>');
   /* dashboard no topo (cartões + gráfico); se a chamada falhar,
-     volta o resumo simples de antes — a home nunca quebra */
-  html+=(locState.dashboard?locDashHTML():locResumoHTML())+
-    '<button class="btn btn-accent btn-block loc-nova-btn" data-loc-action="nova" type="button">➕ Nova locação</button>';
+     volta o resumo simples de antes — a home nunca quebra.
+     Gráfico marcado: tudo embaixo some (Nova locação + lista) e só
+     volta ao desmarcar o gráfico (Andrew, 2026-12-26) */
+  html+=(locState.dashboard?locDashHTML():locResumoHTML());
+  var dash=locState.dashboard||{};
+  var graficoAberto=!!(locState.dashboard&&locState.dashGrafico&&
+    ((Number(dash.recebido_total)||0)||(Number(dash.manutencao_total)||0)||
+     (Number(dash.locacoes_total)||0)));
+  if(graficoAberto)return html;
+  html+='<button class="btn btn-accent btn-block loc-nova-btn" data-loc-action="nova" type="button">➕ Nova locação</button>';
   if(locState.error)
     html+=loadingDataBoxHTML("A lista abaixo é a última que chegou.");
   if(!locState.locacoes.length){
@@ -18040,20 +18047,22 @@ function locDashHTML(){
       'Quando você criar a primeira locação e registrar o primeiro pagamento, os gráficos aparecem aqui. '+
       'O custo de manutenção você registra dentro de cada carro, na sua carteira.</p></div></div>';
   }
+  /* os 4 cartões ficam sempre: tocar num marca e mostra só o
+     gráfico dele; tocar em outro troca; tocar no marcado desmarca
+     (Andrew, 2026-12-26). Sem nenhum marcado, nenhum gráfico. */
   var escolhido=locState.dashGrafico||"";
   html+='<p class="loc-dash-titulo" style="font-size:15.5px">'+(escolhido
-    ?"Gráfico escolhido ✅ Toque nele de novo para ver os outros."
+    ?"Gráfico escolhido ✅ Toque nele de novo para fechar."
     :"Qual gráfico você quer ver?")+'</p>'+
-    '<div class="loc-dash-ops'+(escolhido?" uma":"")+'" role="group" aria-label="Escolher o gráfico">'+
-    LOC_GRAFICOS.filter(function(g){return !escolhido||g.id===escolhido})
-    .map(function(g){
+    '<div class="loc-dash-ops" role="group" aria-label="Escolher o gráfico">'+
+    LOC_GRAFICOS.map(function(g){
       var on=escolhido===g.id;
       return '<button class="loc-dash-op'+(on?" on":"")+'" data-loc-grafico="'+g.id+
         '" type="button" aria-pressed="'+on+'"><span aria-hidden="true">'+
-        g.icone+'</span>'+esc(g.label)+'</button>';
+        g.icone+'</span>'+esc(g.label)+(on?" ✅":"")+'</button>';
     }).join("")+'</div>'+
-    '<div class="loc-dash-chart">'+
-    locDashChartHTML(d,escolhido||"recebido_mes")+'</div></div>';
+    (escolhido?'<div class="loc-dash-chart">'+
+      locDashChartHTML(d,escolhido)+'</div>':"")+'</div>';
   return html;
 }
 /* dashboard da demonstração: calcula dos pagamentos fictícios e das
