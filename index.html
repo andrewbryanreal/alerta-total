@@ -7322,7 +7322,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0612";
+const APP_VERSION = "2026-12-26-0618";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11905,9 +11905,8 @@ document.addEventListener("click",function(e){
    real. Nunca escrever que a pessoa está "limpa": resultado
    vazio é só "não achamos nesta consulta". */
 var cprState={restantes:null,limite:null,ilimitado:false,loading:false,loadingSince:0,error:"",errorCarregando:false,result:null,blocked:false,local:false,localUsed:0,cpf:"",jobSeq:0,pollTimer:null};
-/* cobertura honesta da consulta (back v3): só estes tribunais —
-   TJBA travava e TJPR falhava, foram removidos */
-var CPR_TRIBUNAIS=["TJSP","TJMG","TJRJ","TJGO"];
+/* cobertura da consulta: a fonte consulta 23 tribunais estaduais */
+var CPR_TRIBUNAIS=["TJAC","TJAL","TJAM","TJAP","TJBA","TJCE","TJDF","TJGO","TJMA","TJMG","TJMS","TJMT","TJPA","TJPB","TJPE","TJPI","TJPR","TJRJ","TJRN","TJRO","TJSC","TJSE","TJSP"];
 var CPR_LOADING_MSGS=["Consultando os tribunais…","Buscando processos cíveis…","Buscando processos criminais…","Organizando o resultado…"];
 function cprListaTribunais(lista){
   var arr=(Array.isArray(lista)&&lista.length?lista:CPR_TRIBUNAIS)
@@ -11940,12 +11939,12 @@ var CPR_GRATIS_HTML='<div class="cp-gratis"><span class="cp-gratis-selo">🎁 GR
   '<div class="cp-gratis-inner">'+
   '<p class="cpr-nao-big">🚫 Não mostra busca e apreensão de veículo.</p>'+
   '<p class="cpr-nao-sub">Para isso, use a vigilância ou a consulta única.</p>'+
-  '<p class="cpr-tribunais">⚖️ Tribunais consultados: <b>TJSP, TJMG, TJRJ e TJGO</b>.</p>'+
+  '<p class="cpr-tribunais">⚖️ Tribunais consultados: <b>23 tribunais estaduais</b> — TJAC, TJAL, TJAM, TJAP, TJBA, TJCE, TJDF, TJGO, TJMA, TJMG, TJMS, TJMT, TJPA, TJPB, TJPE, TJPI, TJPR, TJRJ, TJRN, TJRO, TJSC, TJSE e TJSP.</p>'+
   '</div></div>';
 var CPR_HEAD_HTML='<div class="cp-head"><h1>⚖️ Consulta de processos Cível ou Criminal</h1><p>Digite o CPF e veja os processos comuns da pessoa.</p></div>';
 function cprSampleResult(){
   return {ok:true,status:"concluido",cpf_mascarado:"final 789-00",parcial:false,
-    tribunais_consultados:["TJSP","TJMG","TJRJ","TJGO"],
+    tribunais_consultados:["TJAC","TJAL","TJAM","TJAP","TJBA","TJCE","TJDF","TJGO","TJMA","TJMG","TJMS","TJMT","TJPA","TJPB","TJPE","TJPI","TJPR","TJRJ","TJRN","TJRO","TJSC","TJSE","TJSP"],
     consultado_em:new Date().toISOString(),
     processos:[
       {numero:"1001234-56.2025.8.26.0068",tribunal:"TJSP",vara:"2ª Vara Cível de Barueri",
