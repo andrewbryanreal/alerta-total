@@ -3567,6 +3567,20 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .loc-check-card h3{margin:0 0 5px;font-size:18px;font-weight:900;color:var(--brand-ink)}
 .loc-check-card p{margin:0 0 13px;color:var(--muted);font-size:14.5px;line-height:1.5;font-weight:600}
 .loc-check-card .btn{margin-bottom:0}
+/* Assinatura do checklist pelo locatário (Andrew, 2026-12-26):
+   depois de Guardar, tela de escolha (solicitar assinatura ou
+   registrar sem assinatura), tela de contato que gera o link e
+   status da assinatura junto de cada checklist no detalhe. O
+   envio do link é sempre manual, com toque do dono. */
+.loc-assin-status{margin-top:13px;border-radius:14px;padding:13px 15px;font-size:15px;font-weight:800;line-height:1.5;color:var(--brand-ink);background:var(--blue-bg)}
+.loc-assin-status.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.loc-assin-status.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.loc-assin-status .btn{margin-top:11px}
+.loc-assin-btn{margin-top:11px}
+.loc-assin-escolha{display:grid;gap:13px;margin-top:18px}
+.loc-assin-opcao{padding:20px 18px;font-size:18px;border-radius:18px}
+.loc-assin-opcao small{display:block;margin-top:5px;font-size:14px;font-weight:700;line-height:1.45;opacity:.85}
+.loc-assin-selo{display:inline-flex;align-items:center;gap:7px;margin:2px 0 11px;background:var(--ok-bg);color:var(--ok-ink);border:2px solid var(--ok);border-radius:999px;padding:8px 16px;font-size:15.5px;font-weight:900;line-height:1.2}
 .loc-compara{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .loc-compara figure{margin:0}
 .loc-compara img{width:100%;height:118px;object-fit:cover;border-radius:13px;display:block;background:var(--card2)}
@@ -7292,7 +7306,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0517";
+const APP_VERSION = "2026-12-26-0520";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14351,7 +14365,8 @@ var locState={blocked:false,local:false,view:"inicio",carregando:false,
   encCaucaoValor:"",encCaucaoData:"",caucaoAberto:false,
   caucaoValor:"",caucaoData:"",bannerChecklist:null,check:null,
   dashboard:null,dashGrafico:"",dashCarregando:false,
-  recToken:null,recTokenLocId:null,recBusy:false,recErro:"",recCopiado:false};
+  recToken:null,recTokenLocId:null,recBusy:false,recErro:"",recCopiado:false,
+  assinatura:null};
 function locLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function locErroMsg(err){
   var msg=String((err&&err.message)||"").trim();
@@ -14743,7 +14758,10 @@ function locChecklistPublico(chk){
   return {id:chk.id,tipo:chk.tipo,
     fotos:chk.fotos.map(function(f){return {key:f.key,url:f.url}}),
     fotos_faltando:faltando,completo:faltando.length===0,
-    estado:chk.estado||null,created_at:chk.created_at,updated_at:chk.updated_at};
+    estado:chk.estado||null,created_at:chk.created_at,updated_at:chk.updated_at,
+    assinatura_status:chk.assinatura_status||"sem_assinatura",
+    assinatura_contract_id:chk.assinatura_contract_id||null,
+    assinatura_assinado_em:chk.assinatura_assinado_em||null};
 }
 function locDerivar(loc,detalhe){
   var hoje=locHojeISO();
@@ -15056,6 +15074,23 @@ function locDemoAcao(demo,body){
     return {ok:true,recebimento_token:lr._recToken,
       locacao:locDerivar(lr,true)};
   }
+  if(acao==="registrar_sem_assinatura"||acao==="solicitar_assinatura"){
+    var las=achar(body.id);
+    var tipoAs=body.tipo==="devolucao"?"devolucao":"entrega";
+    var chkAs=las.checklists[tipoAs];
+    if(!chkAs)
+      throw locDemoErro("Faça o checklist primeiro, depois peça a assinatura.","DADOS_INVALIDOS");
+    if(acao==="registrar_sem_assinatura"){
+      chkAs.assinatura_status="sem_assinatura";
+      return {ok:true,locacao:locDerivar(las,true)};
+    }
+    chkAs.assinatura_status="aguardando";
+    chkAs.assinatura_contract_id="demo-contrato-"+(++demo.seq);
+    chkAs.assinatura_assinado_em=null;
+    return {ok:true,contract_id:chkAs.assinatura_contract_id,
+      sign_url:"https://alertatotal.app/#/assinar/demo-checklist-"+demo.seq,
+      locacao:locDerivar(las,true)};
+  }
   if(acao==="autorizacao_info"||acao==="autorizacao_confirmar"){
     var la=demo.locacoes.filter(function(l){
       return l._recToken&&l._recToken===body.token})[0];
@@ -15346,14 +15381,21 @@ function locChecklistResumoHTML(loc,tipo){
     if(partes.length)linhas.push(partes.join(" · "));
   }
   var cancelada=loc.status==="cancelada";
+  var feito=!!(chk&&chk.completo);
   var rotulo=!chk||!fotos
     ?(tipo==="entrega"?"📸 Fazer o checklist de entrega":"🏁 Fazer o checklist de devolução")
-    :chk.completo?"📸 Ver ou refazer as fotos":"📸 Continuar o checklist";
+    :"📸 Continuar o checklist";
   return '<div class="loc-check-card"><h3>'+titulo+'</h3>'+
+    (chk&&chk.assinatura_status==="assinado"
+      ?'<span class="loc-assin-selo">✅ Documento assinado</span>':"")+
     linhas.map(function(l){return '<p>'+esc(l)+'</p>'}).join("")+
-    (cancelada?""
-      :'<button class="btn '+(chk&&chk.completo?"btn-ghost":"btn-accent")+
-       ' btn-block" data-loc-checklist="'+tipo+'" type="button">'+rotulo+'</button>')+
+    (feito
+      ?'<button class="btn btn-ghost btn-block" data-loc-checklist-pdf="'+tipo+
+       '" type="button">⬇️ Baixar checklist em PDF</button>'
+      :cancelada?""
+      :'<button class="btn btn-accent btn-block" data-loc-checklist="'+tipo+
+       '" type="button">'+rotulo+'</button>')+
+    (cancelada?"":locAssinaturaStatusHTML(chk,tipo))+
     '</div>';
 }
 function locEstadoValor(estado,campo){
@@ -16011,6 +16053,7 @@ function locRender(){
   else if(locState.view==="detalhe")root.innerHTML=locDetalheHTML();
   else if(locState.view==="recebimento-passos")root.innerHTML=locRecPassosHTML();
   else if(locState.view==="checklist")root.innerHTML=locChecklistHTML();
+  else if(locState.view==="assinatura")root.innerHTML=locAssinaturaHTML();
   else root.innerHTML=locInicioHTML();
   /* botões de segurar do detalhe (cancelar/excluir) */
   root.querySelectorAll("[data-loc-hold]").forEach(function(btn){
@@ -16069,6 +16112,7 @@ function locAbrirDetalhe(id){
   locState.recErro="";locState.recCopiado=false;
   locState.pagAberto=false;locState.encAberto=false;
   locState.encCaucaoDevolvido=null;locState.caucaoAberto=false;
+  locState.assinatura=null;
   locRender();
   window.scrollTo({top:0,behavior:"smooth"});
   locCall({action:"detalhar",id:id}).then(function(data){
@@ -16416,14 +16460,313 @@ function locSalvarChecklist(){
   .then(function(data){
     check.salvando=false;
     locAtualizarAtual(data);
-    locState.view="detalhe";locRender();
-    window.scrollTo({top:0,behavior:"smooth"});
-    toast("✅ Checklist guardado!");
+    /* guardado: em vez de voltar direto ao detalhe, pergunta se
+       quer a assinatura do locatário neste checklist */
+    locAssinaturaAbrir(check.tipo,"escolha","guardar");
   }).catch(function(err){
     check.salvando=false;
     if(locTratarErro(err))return;
     check.erro=locErroMsg(err);locRender();
   });
+}
+/* ---------- assinatura do checklist pelo locatário ----------
+   Depois de Guardar: "✍️ Solicitar assinatura" ou "Registrar sem
+   assinatura". Solicitar gera um link (back locacao
+   solicitar_assinatura, com o PDF deste checklist em base64): o
+   locatário abre, lê o checklist em PDF e assina por lá, sem
+   criar conta; o link vale 7 dias. Nada é enviado sozinho — o
+   dono copia ou manda pelo próprio WhatsApp/e-mail. */
+function locAssinaturaAbrir(tipo,etapa,origem){
+  var loc=locState.atual;
+  if(!loc)return;
+  var anterior=locState.assinatura;
+  locState.assinatura={
+    tipo:tipo==="devolucao"?"devolucao":"entrega",
+    etapa:etapa||"contato",origem:origem||"detalhe",
+    whatsapp:anterior&&anterior.tipo===tipo?anterior.whatsapp
+      :locWhatsFmt(loc.locatario.whatsapp)||"",
+    email:anterior&&anterior.tipo===tipo?anterior.email
+      :(loc.locatario.email||""),
+    busy:false,erro:"",signUrl:"",contractId:null,copiado:false};
+  locState.view="assinatura";
+  locRender();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function locAssinaturaTipoTexto(tipo){
+  return tipo==="devolucao"?"devolução":"entrega";
+}
+function locAssinaturaStatusHTML(chk,tipo){
+  if(!chk||(!chk.completo&&!chk.assinatura_status))return "";
+  var status=chk.assinatura_status||"sem_assinatura";
+  if(status==="assinado"){
+    var quando=chk.assinatura_assinado_em||chk.assinado_em||
+      chk.assinatura_data||"";
+    return '<div class="loc-assin-status ok">✅ Assinado pelo locatário'+
+      (quando?" em "+esc(locDataBR(quando)):"")+
+      (chk.assinatura_contract_id
+        ?'<button class="btn btn-accent btn-block" data-loc-assinado-baixar="'+
+         esc(chk.assinatura_contract_id)+'" type="button">⬇️ Baixar PDF assinado</button>'
+        :"")+'</div>';
+  }
+  if(status==="aguardando")
+    return '<div class="loc-assin-status">✍️ Assinatura solicitada — aguardando o locatário assinar'+
+      '<button class="btn btn-ghost btn-block" data-loc-assinatura="'+tipo+
+      '" type="button">Solicitar de novo</button></div>';
+  if(status==="expirado")
+    return '<div class="loc-assin-status warn">⚠️ Link de assinatura vencido'+
+      '<button class="btn btn-accent btn-block" data-loc-assinatura="'+tipo+
+      '" type="button">Solicitar de novo</button></div>';
+  return '<button class="btn btn-ghost btn-block loc-assin-btn" '+
+    'data-loc-assinatura="'+tipo+'" type="button">✍️ Solicitar assinatura</button>';
+}
+function locAssinaturaHTML(){
+  var a=locState.assinatura;
+  var loc=locState.atual;
+  if(!a||!loc)return locDetalheHTML();
+  var nome=loc.locatario.nome||"o locatário";
+  var tipoTexto=locAssinaturaTipoTexto(a.tipo);
+  var erro=a.erro?'<div class="cp-error" role="alert">'+esc(a.erro)+'</div>':"";
+  if(a.etapa==="escolha"){
+    return '<button class="sub-back" data-loc-action="voltar-detalhe" type="button">← Voltar à locação</button>'+
+      '<div class="cp-head"><h1>✅ Checklist guardado!</h1>'+
+      '<p>Quer pedir a assinatura de <b>'+esc(nome)+'</b> neste checklist de '+
+      tipoTexto+'? Ele recebe um link, lê o checklist em PDF e assina por lá, sem criar conta.</p></div>'+
+      erro+
+      '<div class="loc-assin-escolha">'+
+      '<button class="btn btn-accent btn-block loc-assin-opcao'+(a.busy?" is-waiting":"")+
+      '" data-loc-action="assin-solicitar" type="button" '+
+      (a.busy?'disabled aria-busy="true"':"")+'>✍️ Solicitar assinatura'+
+      '<small>Você manda o link pro locatário e ele assina pelo celular.</small></button>'+
+      '<button class="btn btn-ghost btn-block loc-assin-opcao'+(a.busy?" is-waiting":"")+
+      '" data-loc-action="assin-sem" type="button" '+
+      (a.busy?'disabled aria-busy="true"':"")+'>'+
+      (a.busy
+        ?'<span class="btn-spinner" aria-hidden="true"></span><span>Guardando…</span>'
+        :'Registrar sem assinatura<small>Só guarda o checklist, sem pedir assinatura agora. Dá pra pedir depois, na locação.</small>')+
+      '</button></div>';
+  }
+  if(a.etapa==="link"){
+    var whats=locWhatsDigitos(a.whatsapp);
+    var modelo=(loc.veiculo||{}).modelo||"carro";
+    var placa=(loc.veiculo||{}).placa||"";
+    var texto="Olá, "+nome+"! Segue o link para você ler e assinar o checklist de "+
+      tipoTexto+" do "+modelo+(placa?" ("+placa+")":"")+": "+a.signUrl+
+      " — é só abrir, ler o PDF e assinar por lá, sem criar conta. O link vale 7 dias.";
+    var waHref="https://wa.me/"+(whats.length>=10?"55"+whats:"")+
+      "?text="+encodeURIComponent(texto);
+    return '<button class="sub-back" data-loc-action="voltar-detalhe" type="button">← Voltar à locação</button>'+
+      '<div class="cp-head"><h1>✅ Link de assinatura pronto!</h1>'+
+      '<p>Mande o link pra <b>'+esc(nome)+'</b>: ele abre, lê o checklist de '+
+      tipoTexto+' em PDF e assina por lá, sem criar conta. <b>O link vale 7 dias</b> e nada é enviado sozinho — quem manda é você.</p></div>'+
+      '<input class="ct-send-link" readonly value="'+esc(a.signUrl)+
+      '" aria-label="Link de assinatura do checklist" style="margin:0 0 4px">'+
+      '<div class="loc-rec-envios">'+
+      '<button class="btn btn-accent btn-block loc-rec-envio-btn" '+
+      'data-loc-assin-copiar type="button">'+
+      (a.copiado?"✅ Link copiado!":"📋 Copiar link")+'</button>'+
+      '<a class="loc-wa-btn" href="'+esc(waHref)+
+      '" target="_blank" rel="noopener noreferrer">💬 Enviar pelo meu WhatsApp</a>'+
+      (locEmailValido(a.email)
+        ?'<a class="btn btn-brand btn-block loc-rec-envio-btn" href="mailto:'+
+         esc(String(a.email).trim())+'?subject='+
+         encodeURIComponent("Assinatura do checklist de "+tipoTexto+" — "+modelo)+
+         '&body='+encodeURIComponent(texto.replace(a.signUrl,"\n\n"+a.signUrl+"\n"))+
+         '">✉️ Enviar por e-mail</a>':"")+
+      '</div>'+
+      '<button class="btn btn-ghost btn-block" data-loc-action="voltar-detalhe" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Voltar</button>'+
+      '<p class="cp-count">Quando ele assinar, aparece aqui na locação, junto do checklist, com o PDF assinado pra baixar.</p>';
+  }
+  return '<button class="sub-back" data-loc-action="assin-voltar" type="button">← Voltar</button>'+
+    '<div class="cp-head"><h1>✍️ Solicitar assinatura</h1>'+
+    '<p>Confira o WhatsApp e o e-mail de <b>'+esc(nome)+
+    '</b>. A gente gera o link e você manda pra ele: ele lê o checklist de '+
+    tipoTexto+' em PDF e assina por lá, sem criar conta.</p></div>'+
+    erro+
+    '<div class="field"><label class="f" for="loc-a-whatsapp">WhatsApp do locatário (opcional)</label>'+
+    '<input id="loc-a-whatsapp" type="tel" inputmode="tel" autocomplete="off" '+
+    'placeholder="Ex.: (11) 91234-5678" value="'+esc(a.whatsapp)+'"></div>'+
+    '<div class="field"><label class="f" for="loc-a-email">E-mail do locatário (opcional)</label>'+
+    '<input id="loc-a-email" type="email" inputmode="email" autocomplete="off" '+
+    'placeholder="Ex.: joao@email.com" value="'+esc(a.email)+'"></div>'+
+    '<button class="btn btn-accent btn-block cp-btn'+(a.busy?" is-waiting":"")+
+    '" data-loc-action="assin-gerar" type="button" '+
+    (a.busy?'disabled aria-busy="true"':"")+'>'+
+    (a.busy
+      ?'<span class="btn-spinner" aria-hidden="true"></span><span>Gerando o link…</span>'
+      :"🔗 Gerar link de assinatura")+'</button>'+
+    '<p class="cp-count">Sem WhatsApp e sem e-mail também dá: você copia o link e manda do seu jeito. O link vale 7 dias.</p>';
+}
+function locRegistrarSemAssinatura(){
+  var a=locState.assinatura;
+  if(!a||a.busy)return;
+  a.busy=true;a.erro="";locRender();
+  locCall({action:"registrar_sem_assinatura",id:locState.atual.id,tipo:a.tipo})
+  .then(function(data){
+    locAtualizarAtual(data);
+    locState.assinatura=null;
+    locState.view="detalhe";locRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+    toast("✅ Checklist guardado!");
+  }).catch(function(err){
+    a.busy=false;
+    if(locTratarErro(err))return;
+    a.erro=locErroMsg(err);locRender();
+  });
+}
+/* PDF só deste checklist (mesma identidade visual do PDF da
+   locação): veículo/placa, locatário, tipo, data, estado/itens/
+   avarias/obs e as fotos — é o documento que o locatário lê e
+   assina pelo link. */
+function locChecklistPrintHTML(tipo){
+  var loc=locState.atual;
+  var v=loc.veiculo||{};
+  var chk=loc.checklists?loc.checklists[tipo]:null;
+  var plate=plateKey(v.placa_raw||v.placa||"");
+  var tipoTexto=locAssinaturaTipoTexto(tipo);
+  var data=chk&&(chk.updated_at||chk.created_at);
+  return (!BACKEND_READY?'<div class="cap-p-sim">Simulação · dados fictícios</div>':"")+
+    '<div class="cap-p-head"><span class="cap-p-logo"><span class="mark"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Alerta <em>Total</em><small>Monitoramento de localização</small></span></span>'+
+    '<span class="cap-p-doc"><span class="cap-p-cap">🔑 Controle de locação</span><br>'+
+    '<span class="cap-p-level">Checklist de '+esc(tipoTexto)+'</span>'+
+    '<span class="cap-p-date">'+esc(data?locDataBR(data):locDataBR(locHojeISO()))+
+    '</span></span></div>'+
+    '<div class="cap-p-vehicle"><span class="cap-p-plate"><span class="band">BRASIL</span><span class="num">'+
+    esc(plate||"—")+'</span></span>'+
+    '<span class="cap-p-vehicle-info"><span class="cap-p-kicker">Carro alugado</span><h1>'+
+    esc(v.modelo||"Veículo "+cpFmtPlate(plate))+'</h1><p>'+
+    esc("Locatário: "+loc.locatario.nome+
+      (loc.locatario.whatsapp?" · WhatsApp "+locWhatsFmt(loc.locatario.whatsapp):"")+
+      (loc.locatario.email?" · E-mail "+loc.locatario.email:"")+
+      (loc.locatario.cpf_mascarado?" · CPF "+loc.locatario.cpf_mascarado:""))+
+    '</p></span></div>'+
+    locPrintEstadoHTML(chk,tipo==="entrega"
+      ?"📸 Como o carro saiu (entrega)":"🏁 Como o carro voltou (devolução)")+
+    locPrintFotosHTML(chk,tipo==="entrega"
+      ?"📸 Fotos da entrega":"🏁 Fotos da devolução")+
+    '<div class="cap-p-foot"><p>Alerta Total · <a href="https://alertatotal.app">alertatotal.app</a> · Grupo Valoriza · CNPJ 62.952.059/0001-37</p>'+
+    '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+
+    ' · Versão '+esc(APP_VERSION)+'</p></div>';
+}
+/* mesmo gerador do PDF da locação, mas devolve o arquivo em
+   base64 (sem baixar) para mandar ao back */
+function locPdfBase64(bodyHTML){
+  return loadHtml2Pdf().then(function(html2pdf){
+    atPdfCss();
+    var el=document.createElement("div");
+    el.className="at-pdf-doc";
+    el.setAttribute("aria-hidden","true");
+    el.style.cssText="position:fixed;left:0;top:0;z-index:-1;width:860px;"+
+      "background:#ffffff;pointer-events:none";
+    el.innerHTML=bodyHTML;
+    document.body.appendChild(el);
+    return atPdfWaitImages(el).then(function(){
+      var worker=html2pdf().set({
+        margin:[10,10,12,10],
+        image:{type:"jpeg",quality:0.92},
+        html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",
+          x:0,y:0,width:860,
+          scrollX:0,scrollY:0,windowWidth:860,
+          height:el.scrollHeight,windowHeight:el.scrollHeight+200,
+          onclone:function(clonedDoc){
+            var c=clonedDoc.querySelector(".at-pdf-doc");
+            if(c){
+              c.style.position="fixed";
+              c.style.left="0";
+              c.style.top="0";
+              c.style.width="860px";
+              c.style.background="#ffffff";
+            }
+          }},
+        jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+        pagebreak:{mode:["css","legacy"]}
+      }).from(el);
+      var saida=worker.outputPdf
+        ?worker.outputPdf("datauristring")
+        :worker.output("datauristring");
+      return saida.then(function(uri){
+        el.remove();
+        return String(uri||"").split(",")[1]||"";
+      },function(err){el.remove();throw err});
+    });
+  });
+}
+function locGerarLinkAssinatura(){
+  var a=locState.assinatura;
+  if(!a||a.busy)return;
+  var whatsEl=document.getElementById("loc-a-whatsapp");
+  var emailEl=document.getElementById("loc-a-email");
+  if(whatsEl)a.whatsapp=whatsEl.value;
+  if(emailEl)a.email=emailEl.value;
+  var whats=locWhatsDigitos(a.whatsapp);
+  var email=String(a.email||"").trim();
+  if(whats&&(whats.length<10||whats.length>11)){
+    a.erro="Confira o WhatsApp do locatário: precisa ter DDD e o número, como (11) 91234-5678. Ou deixe vazio e copie o link.";
+    locRender();return;
+  }
+  if(email&&!locEmailValido(email)){
+    a.erro="Confira o e-mail do locatário: ele parece inválido. Ex.: joao@email.com — ou deixe vazio.";
+    locRender();return;
+  }
+  a.busy=true;a.erro="";locRender();
+  locPdfBase64(locChecklistPrintHTML(a.tipo)).then(function(pdfBase64){
+    if(!pdfBase64)throw new Error("pdf");
+    return locCall({action:"solicitar_assinatura",id:locState.atual.id,
+      tipo:a.tipo,whatsapp:whats||null,email:email||null,
+      pdf_base64:pdfBase64});
+  }).then(function(data){
+    a.busy=false;
+    locAtualizarAtual(data);
+    a.signUrl=(data&&(data.sign_url||data.url||data.link))||"";
+    a.contractId=(data&&data.contract_id)||null;
+    if(!a.signUrl){
+      a.erro="O link não veio. Toque em Gerar link de assinatura de novo.";
+      locRender();return;
+    }
+    /* detalhe já mostra "aguardando" mesmo se o back não devolver
+       a locação inteira na resposta */
+    var chk=locState.atual.checklists&&locState.atual.checklists[a.tipo];
+    if(chk){
+      chk.assinatura_status="aguardando";
+      if(a.contractId)chk.assinatura_contract_id=a.contractId;
+    }
+    a.etapa="link";a.copiado=false;
+    locRender();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }).catch(function(err){
+    a.busy=false;
+    if(locTratarErro(err))return;
+    a.erro=err&&err.message==="pdf"
+      ?"Não conseguimos montar o PDF do checklist. Tente de novo."
+      :locErroMsg(err);
+    locRender();
+  });
+}
+/* baixa o PDF assinado do checklist (mesmo padrão dos contratos:
+   contracts download_signed + download direto no aparelho) */
+function locBaixarChecklistAssinado(contractId,btn){
+  if(locState.local){
+    toast("Demonstração: o PDF assinado fictício não tem arquivo para baixar.");
+    return;
+  }
+  if(btn&&btn.dataset&&btn.dataset.pdfBusy)return;
+  var label=btn?btn.textContent:"";
+  if(btn&&btn.dataset)btn.dataset.pdfBusy="1";
+  if(btn)setBtnWaiting(btn,"Baixando PDF…");
+  function done(){
+    if(btn&&btn.dataset)delete btn.dataset.pdfBusy;
+    if(btn)clearBtnWaiting(btn,label);
+  }
+  invokeFn("contracts",{action:"download_signed",contract_id:contractId})
+  .then(function(data){
+    var url=data&&data.download_url;
+    if(!url){
+      done();
+      toast("O PDF assinado ainda não está pronto. Tente de novo em instantes.");
+      return;
+    }
+    done();
+    downloadUrlAsFile(url,"checklist-assinado.pdf",btn);
+  },function(err){done();toast(locErroMsg(err))});
 }
 /* PDF da locação (download direto, mesmo gerador/identidade da
    Capivara): resumo, vencimentos, pagamentos, checklists com
@@ -16654,6 +16997,12 @@ document.addEventListener("input",function(e){
   if(el.id==="loc-e-caucao-data"){locState.encCaucaoData=el.value;return}
   if(el.id==="loc-c-valor"){locState.caucaoValor=el.value;return}
   if(el.id==="loc-c-data"){locState.caucaoData=el.value;return}
+  if(el.id==="loc-a-whatsapp"&&locState.assinatura){
+    locState.assinatura.whatsapp=el.value;return;
+  }
+  if(el.id==="loc-a-email"&&locState.assinatura){
+    locState.assinatura.email=el.value;return;
+  }
   if(!locState.check)return;
   if(el.id==="loc-ck-km")
     locState.check.estado.km=el.value.replace(/\D/g,"").slice(0,7);
@@ -16700,6 +17049,37 @@ document.addEventListener("click",function(e){
   }
   var checklist=e.target.closest("[data-loc-checklist]");
   if(checklist){locAbrirChecklist(checklist.getAttribute("data-loc-checklist"));return}
+  var checklistPdf=e.target.closest("[data-loc-checklist-pdf]");
+  if(checklistPdf){
+    var tipoPdf=checklistPdf.getAttribute("data-loc-checklist-pdf");
+    var platePdf=plateKey(((locState.atual||{}).veiculo||{}).placa_raw||
+      ((locState.atual||{}).veiculo||{}).placa||"");
+    generatePdfDownload("checklist-"+tipoPdf+(platePdf?"-"+platePdf:"")+".pdf",
+      locChecklistPrintHTML(tipoPdf),checklistPdf);
+    return;
+  }
+  var assinSolicitar=e.target.closest("[data-loc-assinatura]");
+  if(assinSolicitar){
+    locAssinaturaAbrir(assinSolicitar.getAttribute("data-loc-assinatura"),
+      "contato","detalhe");
+    return;
+  }
+  var assinBaixar=e.target.closest("[data-loc-assinado-baixar]");
+  if(assinBaixar){
+    locBaixarChecklistAssinado(
+      assinBaixar.getAttribute("data-loc-assinado-baixar"),assinBaixar);
+    return;
+  }
+  var assinCopiar=e.target.closest("[data-loc-assin-copiar]");
+  if(assinCopiar&&locState.assinatura){
+    ctCopyText(locState.assinatura.signUrl).then(function(ok){
+      if(ok){
+        locState.assinatura.copiado=true;locRender();
+        toast("✅ Link copiado!");
+      }else toast("Não consegui copiar sozinho. Toque no link, segure e copie.");
+    });
+    return;
+  }
   var avariaAbrir=e.target.closest("[data-loc-avaria-abrir]");
   if(avariaAbrir&&locState.check){
     var avKey=avariaAbrir.getAttribute("data-loc-avaria-abrir");
@@ -16817,8 +17197,28 @@ document.addEventListener("click",function(e){
     locState.nova.cnhPdfNome="";locState.cnhNovaErro="";locRender();
   }
   else if(act==="voltar-detalhe"){
+    locState.assinatura=null;
     locState.view="detalhe";locRender();
     window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="assin-solicitar"){
+    if(locState.assinatura){
+      locState.assinatura.etapa="contato";locState.assinatura.erro="";
+      locRender();window.scrollTo({top:0,behavior:"smooth"});
+    }
+  }
+  else if(act==="assin-sem")locRegistrarSemAssinatura();
+  else if(act==="assin-gerar")locGerarLinkAssinatura();
+  else if(act==="assin-voltar"){
+    var assin=locState.assinatura;
+    if(assin&&assin.origem==="guardar"){
+      assin.etapa="escolha";assin.erro="";locRender();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }else{
+      locState.assinatura=null;
+      locState.view="detalhe";locRender();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
   }
   else if(act==="check-anterior"){
     if(locState.check&&locState.check.step>0){
