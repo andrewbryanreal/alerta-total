@@ -3493,6 +3493,9 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .loc-apresenta-final{margin-top:12px;background:var(--ok-bg);border-radius:14px;padding:11px 12px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
 .loc-apresenta-final b{color:#05603a}
 @media(max-width:380px){.loc-apresenta-card{padding:12px}.loc-apresenta-item{gap:9px}.loc-apresenta-ic{width:36px;height:36px;font-size:19px}.loc-apresenta-item h3{font-size:15px}}
+/* detalhe da locação: nome do carro no mesmo tamanho da linha da
+   placa (17px), em todos os carros (Andrew, 2026-12-26) */
+.cp-head h1.loc-det-nome{font-size:17px;line-height:1.5}
 .loc-resumo{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
 .loc-resumo-card{background:var(--card);border:1.5px solid var(--line);border-radius:19px;padding:15px 16px;box-shadow:var(--shadow)}
 .loc-resumo-card small{display:block;color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.03em}
@@ -3541,15 +3544,24 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .loc-money-prefix{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:900;color:var(--muted);pointer-events:none}
 .loc-money input{padding-left:52px!important}
 .loc-datas{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.loc-hero-valor{font-size:clamp(27px,7vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
-.loc-hero-valor small{font-size:16px;font-weight:800;color:#c9dcfa}
-.loc-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px}
-.loc-hero-box{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:13px 14px}
-.loc-hero-box small{display:block;color:#c9dcfa;font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
-.loc-hero-box b{display:block;margin-top:3px;font-size:18px;font-weight:900;color:#fff;overflow-wrap:anywhere}
-.loc-hero-box .sub{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#c9dcfa}
-.loc-hero-box.atraso{background:rgba(217,45,32,.28);border-color:rgba(255,179,179,.55)}
-.loc-hero-box.vence{background:rgba(245,179,1,.22);border-color:rgba(255,217,77,.55)}
+/* card azul do detalhe um pouco menor (Andrew, 2026-12-26) */
+.cp-hero.loc-hero{padding:16px;border-radius:20px}
+.cp-hero.loc-hero p{margin-bottom:8px;font-size:14px}
+.loc-hero-valor{font-size:clamp(24px,6.2vw,29px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.loc-hero-valor small{font-size:14.5px;font-weight:800;color:#c9dcfa}
+.loc-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.loc-hero-box{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:11px 12px}
+.loc-hero-box small{display:block;color:#c9dcfa;font-size:11.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.loc-hero-box b{display:block;margin-top:3px;font-size:16.5px;font-weight:900;color:#fff;overflow-wrap:anywhere}
+.loc-hero-box .sub{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#c9dcfa}
+/* cor do próximo vencimento (Andrew, 2026-12-26): atrasado
+   vermelho, próximo (vencendo) amarelo, em dia verde */
+.loc-hero-box.atraso{background:rgba(217,45,32,.40);border-color:rgba(255,150,150,.75)}
+.loc-hero-box.atraso small,.loc-hero-box.atraso .sub{color:#ffd2cc}
+.loc-hero-box.vence{background:rgba(245,179,1,.32);border-color:rgba(255,217,77,.80)}
+.loc-hero-box.vence small,.loc-hero-box.vence .sub{color:#ffecb3}
+.loc-hero-box.em-dia{background:rgba(18,183,106,.32);border-color:rgba(110,231,183,.70)}
+.loc-hero-box.em-dia small,.loc-hero-box.em-dia .sub{color:#c2f5d8}
 .loc-wa-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:#0e7c3e;color:#fff;padding:17px 20px;font-size:17px;font-weight:900;border-radius:16px;box-shadow:0 12px 24px -12px rgba(14,124,62,.8);text-decoration:none;box-sizing:border-box}
 .loc-wa-btn:hover{background:#0b6a34}
 .loc-venc{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -7306,7 +7318,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0523";
+const APP_VERSION = "2026-12-26-0531";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14592,7 +14604,42 @@ function locTratarErro(err){
   }
   return false;
 }
+/* Card de apresentação da locação (Andrew, 2026-12-26): aparece ao
+   entrar na tela; rolou e ele saiu da tela, some de vez — não volta
+   ao rolar pra cima. Só reaparece entrando de novo na tela
+   (onControleLocacaoTab zera as duas marcas). */
+var locApresentaSumiu=false;
+var locApresentaVista=false;
+var locApresentaObserver=null;
+function locApresentaObservar(root){
+  if(locApresentaObserver){locApresentaObserver.disconnect();locApresentaObserver=null}
+  if(locApresentaSumiu||!("IntersectionObserver" in window))return;
+  var el=root.querySelector(".loc-apresenta");
+  if(!el)return;
+  locApresentaObserver=new IntersectionObserver(function(entries){
+    var e=entries[0];
+    if(!e||!document.contains(el))return;
+    if(e.isIntersecting){locApresentaVista=true;return}
+    /* só some depois de ter aparecido nesta entrada e saído por
+       cima (rolando pra baixo); aba escondida não conta */
+    if(!locApresentaVista||e.boundingClientRect.bottom>0)return;
+    if(!el.getClientRects().length)return;
+    locApresentaSumiu=true;
+    if(locApresentaObserver){locApresentaObserver.disconnect();locApresentaObserver=null}
+    var prox=el.nextElementSibling;
+    var topoAntes=prox?prox.getBoundingClientRect().top:null;
+    el.remove();
+    /* compensa a altura retirada pra tela não pular (se o navegador
+       já compensou sozinho, a diferença é zero) */
+    if(prox&&topoAntes!==null){
+      var delta=topoAntes-prox.getBoundingClientRect().top;
+      if(delta>0)window.scrollTo({top:Math.max(0,window.scrollY-delta),behavior:"instant"});
+    }
+  },{threshold:0});
+  locApresentaObserver.observe(el);
+}
 function locGratisHTML(){
+  if(locApresentaSumiu)return "";
   return '<div class="loc-apresenta">'+
     '<p class="loc-apresenta-eyebrow">🔑 CONTROLE DE LOCAÇÃO</p>'+
     '<h2 class="loc-apresenta-titulo">Alugou seu carro? Não confie só na memória.</h2>'+
@@ -15495,20 +15542,21 @@ function locDetalheHTML(){
       (bt==="entrega"?"Fazer o checklist de entrega":"Fazer o checklist de devolução")+
       '</button></div>';
   }
-  html+='<div class="cp-head"><h1>🚗 '+esc(v.modelo||"Veículo")+'</h1>'+
+  html+='<div class="cp-head"><h1 class="loc-det-nome">🚗 '+esc(v.modelo||"Veículo")+'</h1>'+
     '<p>Placa <b>'+esc(v.placa||cpFmtPlate(v.placa_raw||""))+'</b> · alugado para <b>'+
     esc(loc.locatario.nome)+'</b></p></div>'+
     '<div style="margin-bottom:14px">'+locStatusTag(loc)+
     (loc.fim_previsto_passado
       ?' <span class="loc-status vencendo">⚠️ Fim previsto já passou</span>':"")+
     '</div>'+
-    '<div class="cp-hero"><div class="loc-hero-valor">'+esc(fmtMoney(loc.valor))+
+    '<div class="cp-hero loc-hero"><div class="loc-hero-valor">'+esc(fmtMoney(loc.valor))+
     ' <small>'+esc(loc.periodo_label||"")+'</small></div>'+
     '<p>'+esc(locDiaPagamentoTexto(loc))+' · começou em '+esc(locDataBR(loc.inicio))+
     (loc.fim_previsto?' · fim previsto '+esc(locDataBR(loc.fim_previsto)):"")+'</p>'+
     '<div class="loc-hero-grid">'+
     '<div class="loc-hero-box'+(loc.status==="atrasada"?" atraso":
-      loc.status==="vencendo"?" vence":"")+'"><small>'+
+      loc.status==="vencendo"?" vence":
+      loc.status==="ativa"?" em-dia":"")+'"><small>'+
     (encerrada||cancelada?"Situação":"Próximo vencimento")+'</small><b>'+
     (encerrada?"🏁 Encerrada":cancelada?"⚪ Cancelada"
       :pv?esc(locDataBR(pv.data)):"✅ Em dia")+'</b>'+
@@ -16055,13 +16103,14 @@ function locChecklistHTML(){
 function locRender(){
   var root=document.getElementById("loc-root");
   if(!root)return;
-  if(locState.blocked){root.innerHTML=locBlockedHTML();return}
+  if(locState.blocked){root.innerHTML=locBlockedHTML();locApresentaObservar(root);return}
   if(locState.view==="nova")root.innerHTML=locNovaHTML();
   else if(locState.view==="detalhe")root.innerHTML=locDetalheHTML();
   else if(locState.view==="recebimento-passos")root.innerHTML=locRecPassosHTML();
   else if(locState.view==="checklist")root.innerHTML=locChecklistHTML();
   else if(locState.view==="assinatura")root.innerHTML=locAssinaturaHTML();
   else root.innerHTML=locInicioHTML();
+  locApresentaObservar(root);
   /* botões de segurar do detalhe (cancelar/excluir) */
   root.querySelectorAll("[data-loc-hold]").forEach(function(btn){
     var acao=btn.getAttribute("data-loc-hold");
@@ -16106,6 +16155,8 @@ function locCarregar(){
   });
 }
 function onControleLocacaoTab(){
+  /* entrou de novo na tela: o card de apresentação volta a aparecer */
+  locApresentaSumiu=false;locApresentaVista=false;
   if(locLocked()){locState.blocked=true;locRender();return}
   locState.blocked=false;
   locState.local=!BACKEND_READY||demoExtraActive();
