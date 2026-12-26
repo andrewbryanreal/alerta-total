@@ -3374,6 +3374,20 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    aparece depois do toque, pra tela não ficar poluída quando não
    tem avaria nenhuma (Andrew, 2026-12-23). */
 .loc-avaria-btn{padding:16px;font-size:16.5px;margin-bottom:14px;border-style:dashed;border-color:var(--line2)}
+/* Etapa final de avarias do checklist (Andrew, 2026-12-26): botão
+   deslizante Sim/Não. Não pula direto pra próxima página; Sim
+   mostra a Avaria 1 e o botão de adicionar mais (até 4). */
+.loc-avaria-toggle{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border:2px solid var(--line);border-radius:999px;padding:5px;margin:2px 0 16px;box-shadow:var(--shadow)}
+.loc-avaria-toggle .loc-avaria-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:#067647;opacity:0;transition:transform .23s ease,opacity .18s ease,background .23s ease}
+.loc-avaria-toggle.nao .loc-avaria-thumb{opacity:1;transform:translateX(0)}
+.loc-avaria-toggle.sim .loc-avaria-thumb{opacity:1;transform:translateX(100%);background:var(--accent)}
+.loc-avaria-toggle button{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-size:18px;font-weight:900;color:var(--muted);padding:16px 8px;min-height:58px;border-radius:999px;cursor:pointer;transition:color .18s ease}
+.loc-avaria-toggle.nao button[data-loc-avaria-resp="nao"]{color:#fff}
+.loc-avaria-toggle.sim button[data-loc-avaria-resp="sim"]{color:var(--accent-ink)}
+.loc-avaria-toggle button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.loc-avaria-mais{padding:17px;font-size:16.5px;margin-bottom:14px;border-style:dashed;border-color:var(--line2)}
+.loc-avaria-limite{margin:0 2px 14px;text-align:center;color:var(--muted);font-size:14.5px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.loc-avaria-toggle .loc-avaria-thumb,.loc-avaria-toggle button{transition:none}}
 .vt-num{background:var(--brand);border-radius:20px;padding:18px;color:#fff;margin-bottom:12px}
 .vt-num small{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .vt-num b{display:block;font-size:clamp(19px,5.6vw,25px);font-weight:900;letter-spacing:.06em;margin-top:5px;overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace}
@@ -7278,7 +7292,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0511";
+const APP_VERSION = "2026-12-26-0517";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15710,8 +15724,17 @@ function locAbrirChecklist(tipo){
       if(pneusAvariaSel.length||fotos["avaria-pneus"])avariaAberta[f.key]=true;
     }else if(fotos["avaria-"+f.key])avariaAberta[f.key]=true;
   });
+  /* Etapa final de avarias: se já tem foto de avaria guardada,
+     volta no "Sim" mostrando até a última avaria fotografada;
+     senão começa sem resposta, esperando o toque no deslizante
+     Sim/Não (Andrew, 2026-12-26). */
+  var avariasQtd=1,avariasTem=null;
+  ["avaria-1","avaria-2","avaria-3","avaria-4"].forEach(function(k,i){
+    if(fotos[k]){avariasTem=true;avariasQtd=i+1}
+  });
   locState.check={tipo:tipo,step:step,fotos:fotos,estado:estado,
     pneusAvariaSel:pneusAvariaSel,avariaAberta:avariaAberta,
+    avariasTem:avariasTem,avariasQtd:avariasQtd,avariasMudando:false,
     erro:"",salvando:false};
   locState.bannerChecklist=null;
   locState.view="checklist";
@@ -15881,6 +15904,35 @@ function locAvariaEtapaHTML(foto){
     :locFotoSlotHTML("avaria-"+foto.key,
         "🔨 Foto de avaria desta parte (opcional)");
 }
+/* Deslizante Sim/Não da etapa final de avarias (Andrew,
+   2026-12-26): o botão desliza pra resposta tocada e só depois a
+   tela muda — "Sim" mostra a Avaria 1 pra fotografar, "Não" pula
+   direto pra próxima página do checklist. */
+function locResponderAvarias(tem){
+  var check=locState.check;
+  if(!check||check.avariasMudando)return;
+  if(tem&&check.avariasTem===true)return;
+  check.avariasMudando=true;
+  var toggle=document.querySelector(".loc-avaria-toggle");
+  if(toggle){
+    toggle.classList.remove("sim","nao");
+    toggle.classList.add(tem?"sim":"nao");
+    toggle.querySelectorAll("[data-loc-avaria-resp]").forEach(function(b){
+      b.setAttribute("aria-pressed",
+        String((b.getAttribute("data-loc-avaria-resp")==="sim")===tem));
+    });
+  }
+  var espera=window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:240;
+  setTimeout(function(){
+    if(locState.check!==check)return;
+    check.avariasMudando=false;
+    check.avariasTem=tem;
+    if(!tem)check.step=8;
+    locRender();
+    if(!tem)window.scrollTo({top:0,behavior:"smooth"});
+  },espera);
+}
 function locChecklistHTML(){
   var check=locState.check;
   var loc=locState.atual;
@@ -15910,12 +15962,33 @@ function locChecklistHTML(){
       (check.step===6?"Fotos de avaria →":"Já tirei, próxima foto →")+'</button></div>'+
       (pronta?"":'<p class="cp-count">Sem a foto não dá pra avançar — ela é a sua prova depois. Você pode sair e continuar depois: o que já foi guardado fica salvo.</p>');
   }else if(check.step===7){
+    /* Deslizante Sim/Não (Andrew, 2026-12-26): Não pula direto pra
+       próxima página; Sim mostra a Avaria 1 e, embaixo, o botão
+       "Adicionar mais avaria" (Avaria 2, 3 e 4 — limite de 4). */
+    var avTem=check.avariasTem===true;
+    var avQtd=Math.min(4,Math.max(1,check.avariasQtd||1));
     html+='<h1 class="vt-foto-titulo">🔨 Tem alguma avaria?</h1>'+
-      '<p class="vt-sec-sub">Se o carro tem risco, amassado ou qualquer marca, fotografe de perto (até 4 fotos). Se está tudo certo, é só avançar.</p>'+
-      ["avaria-1","avaria-2","avaria-3","avaria-4"].map(locFotoSlotHTML).join("")+
-      '<div class="vt-nav loc-check-nav">'+
+      '<p class="vt-sec-sub">Se o carro tem risco, amassado ou qualquer marca, toque em <b>Sim</b> e fotografe de perto (até 4 fotos). Se está tudo certo, toque em <b>Não</b> que a gente pula pra próxima página.</p>'+
+      '<div class="loc-avaria-toggle'+(avTem?" sim":check.avariasTem===false?" nao":"")+
+      '" role="group" aria-label="Tem alguma avaria?">'+
+      '<span class="loc-avaria-thumb" aria-hidden="true"></span>'+
+      '<button type="button" data-loc-avaria-resp="nao" aria-pressed="'+
+      (check.avariasTem===false)+'">Não</button>'+
+      '<button type="button" data-loc-avaria-resp="sim" aria-pressed="'+
+      avTem+'">Sim</button></div>'+
+      (avTem
+        ?["avaria-1","avaria-2","avaria-3","avaria-4"].slice(0,avQtd)
+          .map(locFotoSlotHTML).join("")+
+         (avQtd<4
+           ?'<button class="btn btn-ghost btn-block loc-avaria-mais" '+
+            'data-loc-avaria-mais type="button">+ Adicionar mais avaria</button>'
+           :'<p class="loc-avaria-limite">Você chegou no limite de 4 fotos de avaria.</p>')
+        :"")+
+      '<div class="vt-nav loc-check-nav"'+(avTem?"":' style="grid-template-columns:1fr"')+'>'+
       '<button class="btn btn-ghost" data-loc-action="check-anterior" type="button">← Anterior</button>'+
-      '<button class="btn btn-accent" data-loc-action="check-proxima" type="button">Continuar →</button></div>';
+      (avTem
+        ?'<button class="btn btn-accent" data-loc-action="check-proxima" type="button">Continuar →</button>'
+        :"")+'</div>';
   }else{
     html+=locChecklistEstadoHTML()+
       (check.erro?'<div class="cp-error" role="alert">'+esc(check.erro)+'</div>':"")+
@@ -16632,6 +16705,23 @@ document.addEventListener("click",function(e){
     var avKey=avariaAbrir.getAttribute("data-loc-avaria-abrir");
     (locState.check.avariaAberta||(locState.check.avariaAberta={}))[avKey]=true;
     locRender();return;
+  }
+  var avariaResp=e.target.closest("[data-loc-avaria-resp]");
+  if(avariaResp&&locState.check){
+    locResponderAvarias(
+      avariaResp.getAttribute("data-loc-avaria-resp")==="sim");
+    return;
+  }
+  var avariaMais=e.target.closest("[data-loc-avaria-mais]");
+  if(avariaMais&&locState.check){
+    locState.check.avariasQtd=
+      Math.min(4,(locState.check.avariasQtd||1)+1);
+    locRender();
+    var novaAvaria=document.getElementById(
+      "loc-cam-avaria-"+locState.check.avariasQtd);
+    var novoSlot=novaAvaria&&novaAvaria.closest(".vt-slot");
+    if(novoSlot)novoSlot.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
   }
   var pneuAvaria=e.target.closest("[data-loc-pneu-avaria]");
   if(pneuAvaria&&locState.check){
