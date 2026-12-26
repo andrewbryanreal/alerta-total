@@ -5839,7 +5839,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               </div>
               <div class="radar-success" id="radar-success">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" fill="#067647"/><path d="M8 12.6l2.8 2.8L16.4 9.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <div id="radar-success-text"><b>Carrapato arrancado.</b>Não deixe a tag perto de casa nem do carro: leve longe, tire a bateria ou destrua. Se ela estava colada, o banco pode já saber onde o carro estava — resolva hoje com o banco, antes que o oficial chegue.</div>
+                <div id="radar-success-text"><b>Carrapato arrancado.</b>Não deixe a tag perto de casa nem do carro: leve longe, tire a bateria ou destrua. Se ela estava colada, o banco já sabe onde o carro estava — mude o carro de lugar hoje mesmo.</div>
               </div>
             </div>
 
@@ -5847,8 +5847,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <h2 class="hunt-card-title">🎯 Como caçar, <span class="hl">passo a passo</span></h2>
               <ol class="hunt-steps">
                 <li><span class="n" aria-hidden="true">1</span><div class="st">
-                  <h3>🅿️ Escaneie num lugar vazio</h3>
-                  <p><b>Quanto menos outros carros e gente com celular por perto, melhor.</b> Menos aparelhos por perto, menos sinal falso na tela.</p>
+                  <h3>🅿️ Leve o carro para um lugar vazio</h3>
+                  <p><b>Longe de outros carros e de gente com celular.</b> Menos aparelhos por perto, menos sinal falso na tela.</p>
                 </div></li>
                 <li><span class="n" aria-hidden="true">2</span><div class="st">
                   <h3>📡 Escaneie colado no carro</h3>
@@ -5864,7 +5864,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
                 </div></li>
                 <li class="last"><span class="n" aria-hidden="true">5</span><div class="st">
                   <h3>🚀 Arrancou? Suma com ela</h3>
-                  <p>🏃 Arrancou, <b>suma com ela</b>. Se ela estava colada, o banco pode já saber onde o carro estava — <b>resolva hoje com o banco</b>, antes que o oficial chegue. 🤝</p>
+                  <p>🏃 Arrancou, <b>suma com ela</b> e <b>mude o carro de lugar no mesmo dia</b>. 🚗💨</p>
                 </div></li>
               </ol>
               <div class="hide-box">
@@ -7238,7 +7238,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-1505";
+const APP_VERSION = "2026-12-26-1528";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -33258,7 +33258,7 @@ restoreConsult();
       (real.scanning
         ?"Continuo varrendo: se os anúncios dela pararem por 20 segundos, confirmo que ela sumiu do radar."
         :"Inicie a varredura para eu confirmar que ela sumiu do radar.")+"</p>");
-    setStatus("Tag arrancada — conferindo","Se ela sumir do radar, confirmo aqui. Se ela estava colada, o banco pode já saber onde o carro estava — resolva hoje com o banco, antes que o oficial chegue.");
+    setStatus("Tag arrancada — conferindo","Se ela sumir do radar, confirmo aqui. Se ela foi colada, mude o carro de lugar hoje mesmo.");
     if(!real.scanning)startRealScan(true);
   }
   function confirmRemoved(t){
@@ -33266,7 +33266,7 @@ restoreConsult();
     hideRealState();
     var s=$("radar-success-text");
     s.innerHTML="<b>Carrapato arrancado — sumiu do radar.</b>Não deixe a tag perto de casa nem do carro: leve longe, "+
-      escR(batteryTip(t))+". Se ela estava colada, o banco pode já saber onde o carro estava — resolva hoje com o banco, antes que o oficial chegue.";
+      escR(batteryTip(t))+". Se ela estava colada, o banco já sabe onde o carro estava — mude o carro de lugar hoje mesmo.";
     $("radar-success").classList.add("show");
     if(navigator.vibrate)navigator.vibrate([80,60,80]);
     setStatus("Sumiu do radar","A tag parou de anunciar. Varra ao redor do carro para conferir se não tem outra colada.");
