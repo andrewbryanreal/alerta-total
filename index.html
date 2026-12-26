@@ -7322,7 +7322,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-0601";
+const APP_VERSION = "2026-12-26-0612";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14563,7 +14563,7 @@ function locRecPassosHTML(){
     '<p>Todo período o Pix é debitado direto da conta do locatário e cai na sua conta, menos nossa taxa de <b>R$ 20</b> por pagamento recebido. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer — já incluído.</p>'+
     '</div></div>'+
     '<div class="vt-aviso">⏳ <b>Estamos concluindo a ativação do débito automático.</b> A autorização do locatário já fica registrada e a gente te avisa quando o primeiro débito for programado. Até lá, combine o pagamento do jeito de sempre.</div>'+
-    '<button class="btn btn-accent btn-block cp-btn" data-loc-checklist="entrega" type="button">📸 Seguir para o checklist de entrega</button>'+
+    '<button class="btn btn-accent btn-block cp-btn" data-loc-checklist="entrega" type="button">📸 Seguir para o checklist de início da locação</button>'+
     '<button class="btn btn-ghost btn-block" data-loc-action="rec-ver-locacao" type="button" style="margin-top:10px;padding:16px;font-size:16.5px">Ver a locação</button>'+
     '<p class="cp-count">Se precisar enviar o link de novo, ele fica na locação, em Recebimento Automático.</p>';
 }
@@ -15206,8 +15206,8 @@ function locCardHTML(loc){
     '<small>'+locProximoTexto(loc)+'</small>'+
     (loc.checklist_entrega_feito!==undefined&&loc.status!=="encerrada"&&loc.status!=="cancelada"
       ?'<small>'+(loc.checklist_entrega_feito
-          ?"📸 Checklist de entrega feito"
-          :"📸 Checklist de entrega ainda não feito")+'</small>':"")+
+          ?"📸 Checklist de início da locação feito"
+          :"📸 Checklist de início da locação ainda não feito")+'</small>':"")+
     '</span></button>';
 }
 function locResumoHTML(){
@@ -15243,7 +15243,7 @@ function locInicioHTML(){
     html+=loadingDataBoxHTML("A lista abaixo é a última que chegou.");
   if(!locState.locacoes.length){
     html+='<div class="cp-empty"><h2>🔑 Nenhuma locação ainda</h2>'+
-      '<p>Alugou ou vai alugar um carro da sua carteira? Toque em <b>Nova locação</b>, escolha o carro, diga quem alugou, quanto cobrou e o dia do pagamento. Depois faça o checklist de fotos da entrega — igual locadora, pra não ter discussão na devolução.</p>'+
+      '<p>Alugou ou vai alugar um carro da sua carteira? Toque em <b>Nova locação</b>, escolha o carro, diga quem alugou, quanto cobrou e o dia do pagamento. Depois faça o checklist de início da locação — igual locadora, pra não ter discussão na devolução.</p>'+
       '<button class="btn btn-accent btn-block" data-loc-action="nova" type="button">➕ Criar minha primeira locação</button></div>';
   }else{
     html+='<h2 class="vt-sec-titulo">🗂️ Suas locações</h2>'+
@@ -15437,14 +15437,14 @@ function locNovaHTML(){
       ?'<span class="btn-spinner" aria-hidden="true"></span><span>Criando a locação…</span>'
       :"✅ Criar locação")+'</button>'+
     '<p class="cp-count">'+(d.recebimento
-      ?"Depois de criar, você envia o link de autorização pro locatário e depois faz o checklist de fotos da entrega."
-      :"Depois de criar, a gente te mostra o checklist de fotos da entrega.")+'</p>'+
+      ?"Depois de criar, você envia o link de autorização pro locatário e depois faz o checklist de início da locação."
+      :"Depois de criar, a gente te mostra o checklist de início da locação.")+'</p>'+
     '</form>';
   return html;
 }
 function locChecklistResumoHTML(loc,tipo){
   var chk=loc.checklists?loc.checklists[tipo]:null;
-  var titulo=tipo==="entrega"?"📸 Checklist de entrega":"🏁 Checklist de devolução";
+  var titulo=tipo==="entrega"?"📸 Checklist de início da locação":"🏁 Checklist de devolução";
   var fotos=chk?chk.fotos.length:0;
   var faltando=chk?chk.fotos_faltando.length:7;
   var estado=chk?chk.estado:null;
@@ -15453,8 +15453,8 @@ function locChecklistResumoHTML(loc,tipo){
   else if(fotos)linhas.push("📸 "+fotos+" foto"+(fotos===1?"":"s")+" guardada"+
     (fotos===1?"":"s")+" · faltam "+faltando+" obrigatória"+(faltando===1?"":"s"));
   else linhas.push(tipo==="entrega"
-    ?"Fotografe o carro na entrega: frente com placa, laterais, painel, interior e pneus."
-    :"Fotografe o carro na devolução do mesmo jeito da entrega, pra comparar.");
+    ?"Fotografe o carro no início da locação: frente com placa, laterais, painel, interior e pneus."
+    :"Fotografe o carro na devolução do mesmo jeito que no início da locação, pra comparar.");
   if(estado){
     var comb=LOC_COMBUSTIVEL.filter(function(c){
       return c.id===estado.combustivel})[0];
@@ -15466,7 +15466,7 @@ function locChecklistResumoHTML(loc,tipo){
   var cancelada=loc.status==="cancelada";
   var feito=!!(chk&&chk.completo);
   var rotulo=!chk||!fotos
-    ?(tipo==="entrega"?"📸 Fazer o checklist de entrega":"🏁 Fazer o checklist de devolução")
+    ?(tipo==="entrega"?"📸 Fazer o checklist de início da locação":"🏁 Fazer o checklist de devolução")
     :"📸 Continuar o checklist";
   return '<div class="loc-check-card"><h3>'+titulo+'</h3>'+
     (chk&&chk.assinatura_status==="assinado"
@@ -15562,13 +15562,13 @@ function locDetalheHTML(){
   if(locState.bannerChecklist&&!cancelada){
     var bt=locState.bannerChecklist;
     html+='<div class="vt-bom">📸 <b>'+(bt==="entrega"
-      ?"Locação criada! Agora faça o checklist de entrega"
+      ?"Locação criada! Agora faça o checklist de início da locação"
       :"Locação encerrada! Faça o checklist de devolução")+
       '</b><br>Fotografe o carro agora, com ele na sua frente. É a sua prova de como ele '+
       (bt==="entrega"?"saiu":"voltou")+'.'+
       '<button class="btn btn-accent btn-block" data-loc-checklist="'+bt+
       '" type="button" style="margin-top:12px">📸 '+
-      (bt==="entrega"?"Fazer o checklist de entrega":"Fazer o checklist de devolução")+
+      (bt==="entrega"?"Fazer o checklist de início da locação":"Fazer o checklist de devolução")+
       '</button></div>';
   }
   html+='<div class="cp-head"><h1 class="loc-det-nome">🚗 '+esc(v.modelo||"Veículo")+'</h1>'+
@@ -15967,7 +15967,7 @@ function locChecklistEstadoHTML(){
   var estado=locState.check.estado;
   var tipo=locState.check.tipo;
   var html='<h1 class="vt-foto-titulo">Como está o carro '+
-    (tipo==="entrega"?"na entrega?":"na devolução?")+'</h1>'+
+    (tipo==="entrega"?"no início da locação?":"na devolução?")+'</h1>'+
     '<p class="vt-sec-sub">Responda rapidinho. Isso fica guardado junto com as fotos.</p>'+
     '<div class="vt-item"><h3>⛽ Combustível</h3><p>'+
     (estado.combustivel
@@ -16067,7 +16067,7 @@ function locChecklistHTML(){
   var check=locState.check;
   var loc=locState.atual;
   if(!check||!loc)return locDetalheHTML();
-  var tipoLabel=check.tipo==="entrega"?"Checklist de entrega":"Checklist de devolução";
+  var tipoLabel=check.tipo==="entrega"?"Checklist de início da locação":"Checklist de devolução";
   var totalPassos=9; /* 7 fotos + avarias + estado */
   var html='<button class="sub-back" data-loc-action="voltar-detalhe" type="button">← Voltar à locação</button>'+
     '<div class="vt-step">'+tipoLabel+' · '+
@@ -16587,7 +16587,7 @@ function locAssinaturaAbrir(tipo,etapa,origem){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function locAssinaturaTipoTexto(tipo){
-  return tipo==="devolucao"?"devolução":"entrega";
+  return tipo==="devolucao"?"devolução":"início da locação";
 }
 function locAssinaturaStatusHTML(chk,tipo){
   if(!chk||(!chk.completo&&!chk.assinatura_status))return "";
@@ -16734,9 +16734,9 @@ function locChecklistPrintHTML(tipo){
       (loc.locatario.cpf_mascarado?" · CPF "+loc.locatario.cpf_mascarado:""))+
     '</p></span></div>'+
     locPrintEstadoHTML(chk,tipo==="entrega"
-      ?"📸 Como o carro saiu (entrega)":"🏁 Como o carro voltou (devolução)")+
+      ?"📸 Como o carro saiu (início da locação)":"🏁 Como o carro voltou (devolução)")+
     locPrintFotosHTML(chk,tipo==="entrega"
-      ?"📸 Fotos da entrega":"🏁 Fotos da devolução")+
+      ?"📸 Fotos do início da locação":"🏁 Fotos da devolução")+
     '<div class="cap-p-foot"><p>Alerta Total · <a href="https://alertatotal.app">alertatotal.app</a> · Grupo Valoriza · CNPJ 62.952.059/0001-37</p>'+
     '<p class="cap-p-generated">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+
     ' · Versão '+esc(APP_VERSION)+'</p></div>';
@@ -17011,8 +17011,8 @@ function locPrintHTML(){
     sec("💰 Pagamentos recebidos",pagLinhas
       ?tabela(["Data","Valor","Observação"],pagLinhas)
       :'<p style="margin:0;font-size:15.5px;color:#5a6b85">Nenhum pagamento registrado ainda.</p>')+
-    locPrintEstadoHTML(ent,"📸 Como o carro saiu (entrega)")+
-    locPrintFotosHTML(ent,"📸 Fotos da entrega")+
+    locPrintEstadoHTML(ent,"📸 Como o carro saiu (início da locação)")+
+    locPrintFotosHTML(ent,"📸 Fotos do início da locação")+
     locPrintEstadoHTML(dev,"🏁 Como o carro voltou (devolução)")+
     locPrintFotosHTML(dev,"🏁 Fotos da devolução")+
     compara+
