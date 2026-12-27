@@ -1538,7 +1538,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
 }
 
 
-/* ============ RADAR DE TAG (protótipo) ============ */
+/* ============ RADAR DE TAG ============ */
 .radar-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
 .radar-panel{background:linear-gradient(160deg,var(--brand),#081f42);color:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
 .radar-screen{position:relative;aspect-ratio:1;max-height:430px;margin:0 auto;border-radius:50%;overflow:hidden;
@@ -2453,7 +2453,7 @@ img,svg{max-width:100%}
 .cap-level[aria-pressed="true"] .cap-pick{color:var(--brand-ink)}
 .cap-trust{display:flex;gap:11px;align-items:flex-start;background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:15px;padding:15px 17px;font-size:15px;line-height:1.6;color:var(--ok-ink);margin:0 0 18px}
 .cap-trust b{color:var(--ok-ink);font-weight:900}
-/* destaque de preço na tela da Capivara: a mais barata do mercado */
+/* destaque de preço na tela da Capivara */
 .cap-best{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(155deg,var(--brand),var(--brand2));border:2px solid var(--accent);border-radius:20px;padding:18px 20px;margin:0 0 18px;color:#fff;box-shadow:var(--shadow)}
 .cap-best-ic{flex:none;font-size:34px;line-height:1.1}
 .cap-best-main{margin:0;font-size:17.5px;font-weight:800;line-height:1.45}
@@ -4311,7 +4311,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <article class="free-card capivara">
           <span class="free-tag">🦫 SEM PLANO · PAGUE SÓ A CONSULTA</span>
           <div class="cap-kicker">CAPIVARA DO CARRO</div>
-          <h3 class="cap-home-title">Vai comprar um carro? <span>Descubra o que o vendedor não conta.</span></h3>
+          <h3 class="cap-home-title">Consulta pela placa <span>Descubra a história do carro.</span></h3>
           <p class="cap-home-desc">Digite <b>só a placa</b> e veja a ficha completa, de <b>fontes públicas e bases de dados de veículos e processos</b>. Relatório na tela e <b>PDF para baixar</b>.</p>
           <div class="cap-home-chips" id="cap-home-chips" aria-live="polite">
             <span class="cap-home-chip">🏦 Gravame e banco</span>
@@ -4660,7 +4660,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               Entrar com Google
             </button>
             <button class="btn btn-ghost btn-block" id="btn-demo-adm" type="button" hidden style="margin-top:14px;padding:15px">Ver área ADM (demonstração)</button>
-            <button class="btn btn-brand btn-block" id="btn-demo-radar" type="button" hidden style="margin-top:11px;padding:15px">Testar o radar de tag (protótipo)</button>
+            <button class="btn btn-brand btn-block" id="btn-demo-radar" type="button" hidden style="margin-top:11px;padding:15px">Testar o radar de tag</button>
             <button class="btn btn-brand btn-block" id="btn-demo-capivara" type="button" hidden style="margin-top:11px;padding:15px">Ver a Capivara do carro (demonstração)</button>
           </form>
 
@@ -4788,7 +4788,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 
         <button class="adm-entry-card" data-tab="adm" data-admin-only data-adm-card type="button" hidden>
           <span class="adm-entry-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="#f5b301" stroke-width="2.3" stroke-linecap="round"/></svg></span>
-          <span class="adm-entry-txt"><b id="adm-entry-title">Área ADM — saldos das fontes</b><span id="adm-entry-sub">Veja os créditos disponíveis e registre recarga para nunca deixar faltar.</span></span>
+          <span class="adm-entry-txt"><b id="adm-entry-title">Área restrita</b><span id="adm-entry-sub">Acesso da equipe.</span></span>
           <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
           <span class="adm-entry-arrow" aria-hidden="true">→</span>
         </button>
@@ -5732,7 +5732,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       </section>
 
 
-      <!-- RADAR DE TAG (protótipo) -->
+      <!-- RADAR DE TAG -->
       <section class="app-tab" id="tab-radar">
         <div class="page-head">
           <div>
@@ -5815,8 +5815,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </div>
 
             <div class="walk-box" id="walk-box">
-              <span class="lbl">Simulação do protótipo</span>
-              <p>Na versão real, o sinal muda conforme você anda ao redor do carro com o celular na mão. Aqui, arraste a barra para simular essa caminhada — ou toque no botão e veja sozinho.</p>
+              <span class="lbl">Simulação</span>
+              <p>O sinal muda conforme você anda ao redor do carro com o celular na mão. Aqui, arraste a barra para simular essa caminhada — ou toque no botão e veja sozinho.</p>
               <input type="range" id="radar-walk" min="0" max="100" value="18" disabled aria-label="Simular andar ao redor do carro: longe até encostado na tag">
               <div class="walk-ends"><span>Longe da tag</span><span>Encostado nela</span></div>
               <button class="walk-auto" id="btn-radar-walk" type="button" disabled>Simular andando ao redor do carro</button>
@@ -5924,7 +5924,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="page-head">
           <div>
             <h1>🦫 Capivara do carro</h1>
-            <p>A história completa do carro antes de você fechar negócio.</p>
+            <p>A história completa do carro, consultada pela placa.</p>
             <span class="chip chip-ok" style="margin-top:11px">✅ Liberada sem plano · pague só a consulta no Pix</span>
             <span class="chip chip-warn" id="capivara-demo-chip" style="margin-top:11px" hidden>DEMONSTRAÇÃO · dados fictícios</span>
           </div>
@@ -5933,7 +5933,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="cap-best" id="cap-best" role="note">
           <span class="cap-best-ic" aria-hidden="true">🏆</span>
           <div>
-            <p class="cap-best-main"><b>Mais por menos:</b> a consulta com gravame + Renajud + roubo <b class="hl">mais barata do mercado</b> — a partir de <b class="hl">R$ 11,90</b></p>
+            <p class="cap-best-main"><b>Mais por menos:</b> a consulta pela placa com gravame + Renajud + roubo — a partir de <b class="hl">R$ 11,90</b></p>
             <p class="cap-best-sub">Te entregamos mais por menos: gravame com o banco, bloqueio Renajud, roubo e FIPE num relatório só — sem mensalidade.</p>
           </div>
         </div>
@@ -6398,7 +6398,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
-            <h1>Área ADM</h1>
+            <h1>Área restrita</h1>
             <p>Tudo separadinho em abas: créditos das APIs, usuários, chamados, negociações e cupons — cada assunto no seu lugar.</p>
             <span class="chip chip-warn adm-demo-chip" id="adm-demo-chip" hidden>DEMONSTRAÇÃO · dados fictícios</span>
           </div>
@@ -6457,7 +6457,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </button>
           </div>
 
-          <div class="sec-title"><h2>APIs cadastradas</h2></div>
+          <div class="sec-title"><h2>Serviços</h2></div>
           <div class="adm-ov-apis">
             <button class="adm-ov-api" id="adm-ov-api-fonte_a" data-adm-go="apis" type="button">
               <span class="adm-ov-api-txt"><b id="adm-ov-a-title">Fonte de varreduras</b><span id="adm-ov-a-sub">Varreduras nos tribunais cobertos</span></span>
@@ -6470,7 +6470,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <span class="adm-seal st-desconhecido" id="adm-ov-b-seal"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></span>
             </button>
           </div>
-          <p class="adm-ov-note">Toque num cartão para ir direto à aba dele. Saldo baixo ou crítico aparece aqui e na aba APIs, para nunca deixar faltar crédito.</p>
+          <p class="adm-ov-note">Toque num cartão para ir direto à aba dele.</p>
         </div>
 
         <!-- ===== APIs ===== -->
@@ -7238,7 +7238,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-26-1528";
+const APP_VERSION = "2026-12-27-1502";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8842,7 +8842,7 @@ function showTab(tab,opts){
   if(tab==="ajuda")helpSection=HELP_SECTIONS[opts.helpSection]?opts.helpSection:null;
   if(tab==="contratos")contratosSection=opts.contratosSection==="novo"?"novo":null;
   if(tab==="adm"&&BACKEND_READY&&profileLoaded&&!profileIsStaff(state.profile)){
-    toast("Área ADM só para a equipe (admin e moderador).");
+    toast("Área restrita.");
     tab="painel";
     opts={replace:true,instant:opts.instant};
   }
@@ -22626,7 +22626,7 @@ function applyDashboard(data){
   if(currentView==="app"&&currentTab==="pagamento"&&!planPix.paymentId&&!planPix.cardPending)fillPaySummary();
   /* atualizou em #/adm sem ser da equipe: volta ao Painel */
   if(currentView==="app"&&currentTab==="adm"&&BACKEND_READY&&!profileIsStaff(state.profile)){
-    toast("Área ADM só para a equipe (admin e moderador).");
+    toast("Área restrita.");
     showTab("painel",{replace:true});
   }
   /* atualizou direto no cadastro sem poder adicionar: mesma regra do botão */
@@ -25622,7 +25622,7 @@ function capExampleReport(){
         {id:"gravame",title:"Financiamento (gravame)",seal:"warn",seal_text:"Financiado",main:"Carro financiado — alienado a Banco Exemplo S.A. (fictício)",lines:["<b>Financeira:</b> Banco Exemplo S.A. (fictício)","<b>Situação:</b> Alienação fiduciária ativa","<b>Contrato registrado em:</b> 14/03/2023 · <b>UF:</b> SP","Carro com financiamento ativo: quem vende precisa quitar a dívida ou transferir o financiamento com o banco. Sem isso, o carro não transfere para o seu nome."]},
         {id:"renajud",title:"Bloqueio judicial (Renajud)",seal:"ok",seal_text:"Nada consta",main:"Sem bloqueio judicial",lines:["Nenhum bloqueio Renajud ativo nas bases consultadas.","Sem bloqueio judicial, nada impede a transferência nem o licenciamento por esse motivo."]},
         {id:"roubo",title:"Roubo e furto",seal:"ok",seal_text:"Nada consta",main:"Sem registro de roubo ou furto",lines:["Nenhuma ocorrência ativa de roubo/furto nas bases consultadas."]},
-        {id:"debitos",title:"Débitos do veículo",seal:"warn",seal_text:"Débitos em aberto",main:"R$ 3.299,55 em débitos em aberto",lines:["<b>IPVA 2026:</b> R$ 2.386,40 em aberto","<b>Licenciamento 2026:</b> R$ 167,74 em aberto","<b>Multas:</b> 3 multas somando R$ 745,41","<b>Total em aberto:</b> R$ 3.299,55","O documento só licencia com tudo quitado — combine com o vendedor quem paga antes de fechar negócio."]},
+        {id:"debitos",title:"Débitos do veículo",seal:"warn",seal_text:"Débitos em aberto",main:"R$ 3.299,55 em débitos em aberto",lines:["<b>IPVA 2026:</b> R$ 2.386,40 em aberto","<b>Licenciamento 2026:</b> R$ 167,74 em aberto","<b>Multas:</b> 3 multas somando R$ 745,41","<b>Total em aberto:</b> R$ 3.299,55","O documento só licencia com tudo quitado — regularize os débitos para licenciar."]},
         {id:"sinistro",title:"Sinistro (acidente)",seal:"ok",seal_text:"Nada consta",main:"Sem registro de sinistro",lines:["Nenhum sinistro nas bases consultadas. Acidente sem seguro pode não aparecer — inspeção continua valendo."]},
         {id:"leilao",title:"Leilão",seal:"warn",seal_text:"Passagem por leilão",main:"1 passagem por leilão encontrada",lines:["<b>Data do leilão:</b> 18/08/2024","<b>Leiloeiro:</b> Exemplo Leilões (fictício) · <b>Lote:</b> 042","<b>Cidade do leilão:</b> Campinas/SP","<b>Origem:</b> Retomado de financiamento (fictício)","Carro com passagem por leilão costuma valer menos na revenda e pode ter dificuldade de seguro e financiamento — confira a estrutura e negocie o preço sabendo disso."]}
       ]
@@ -26915,9 +26915,9 @@ function updateAdminVisibility(){
     if(moderator)el.hidden=true;
   });
   var entryTitle=document.getElementById("adm-entry-title");
-  if(entryTitle)entryTitle.textContent=moderator?"Área ADM — usuários e chamados":"Área ADM — saldos das fontes";
+  if(entryTitle)entryTitle.textContent=moderator?"Área restrita":"Área restrita";
   var entrySub=document.getElementById("adm-entry-sub");
-  if(entrySub)entrySub.textContent=moderator?"Edite usuários, bloqueie contas e responda os chamados.":"Veja os créditos disponíveis e registre recarga para nunca deixar faltar.";
+  if(entrySub)entrySub.textContent=moderator?"Edite usuários, bloqueie contas e responda os chamados.":"Acesso da equipe.";
   var acctSub=document.getElementById("adm-acct-sub");
   if(acctSub)acctSub.textContent=moderator?"Usuários e chamados":"Saldos das fontes, clientes, pagamentos e varreduras";
   applyAdmRoleTabs();
@@ -31612,7 +31612,7 @@ initAuth();
 restoreConsult();
 })();
 
-/* ---------- radar de tag (protótipo simulado) ---------- */
+/* ---------- radar de tag ---------- */
 (function(){
   var panel=document.getElementById("radar-panel");
   if(!panel)return;
