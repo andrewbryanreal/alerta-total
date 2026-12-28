@@ -7843,7 +7843,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1041";
+const APP_VERSION = "2026-12-28-1042";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14964,7 +14964,7 @@ var locState={blocked:false,local:false,view:"inicio",carregando:false,
   encCaucaoValor:"",encCaucaoData:"",caucaoAberto:false,
   caucaoValor:"",caucaoData:"",bannerChecklist:null,check:null,
   dashboard:null,dashGrafico:"",dashCarregando:false,buscaPlaca:"",
-  recToken:null,recTokenLocId:null,recBusy:false,recErro:"",recCopiado:false,
+  recToken:null,recTokenLocId:null,recBusy:false,recErro:"",recCopiado:false,recBankKey:"",
   assinatura:null};
 function locLocked(){return !!state.logged&&(!BACKEND_READY||profileLoaded)&&!planActiveNow()}
 function locErroMsg(err){
@@ -15082,21 +15082,95 @@ function locRecStatusTexto(rec){
     return "⚪ Autorização cancelada pelo locatário";
   return "⏳ Aguardando o locatário autorizar";
 }
-/* card de oferta no fim da Nova locação (antes do botão Criar) */
-function locRecCardHTML(d){
-  var on=!!d.recebimento;
-  return '<div class="loc-rec-card'+(on?" on":"")+'">'+
-    '<div class="loc-rec-head"><h2>'+payLogo(30)+'Alerta Pay</h2>'+
-    '<button class="switch" role="switch" aria-checked="'+on+'" '+
-    'aria-label="Ligar o Recebimento Automático" data-loc-rec-toggle type="button"></button></div>'+
-    '<p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
-    '<p><b>Nossa taxa: R$ 20 por pagamento recebido.</b> Se o locatário não pagar, você não paga nada.</p>'+
-    '<p>📲 A gente avisa seu locatário no WhatsApp e no e-mail antes de vencer e também cobramos o pagamento dele — já incluído.</p>'+
-    '<p class="loc-rec-exemplo" id="loc-rec-exemplo">'+esc(locRecExemploTexto(d.valor))+'</p>'+
-    '<p class="loc-rec-estado">'+(on
-      ?"✅ <b>Ligado.</b> O WhatsApp e o e-mail do locatário viram obrigatórios aqui em cima. Depois de criar, você envia o link de autorização pra ele."
-      :"Desligado. Toque no botão para ligar e receber automático.")+'</p>'+
+/* Flag/opcoes do Recebimento Automatico so com Alerta Pay aprovado
+   (Andrew, 2026-12-28): sem conta, criar a conta dentro do card;
+   em analise/falta documento, mostrar o status; embaixo, sempre o
+   recebimento da maneira tradicional. */
+function locRecBank(){
+  return (typeof locBankState!=="undefined"&&locBankState.bank)||null;
+}
+function locRecAprovado(){
+  var bank=locRecBank();
+  return !!bank&&bank.status==="aprovada";
+}
+function locRecBankSync(){
+  var tab=document.querySelector("#tab-controle-locacao.active");
+  if(!tab)return;
+  if(["nova","detalhe","recebimento-passos"].indexOf(locState.view)<0)return;
+  var bank=locRecBank();
+  var chave=[locState.view,locState.atual&&locState.atual.id||"",
+    bank?bank.status:"",bank&&bank.documento_pendente?"doc":"",
+    locBankState.carregando?"carregando":"",locBankState.erro||""].join("|");
+  if(locState.recBankKey===chave)return;
+  locState.recBankKey=chave;
+  locRender();
+}
+function locRecTradicionalHTML(){
+  return '<div class="loc-rec-card" style="margin-top:0">'+
+    '<div class="loc-rec-head"><h2>🤝 Receber da maneira tradicional</h2></div>'+
+    '<p>Combine o pagamento direto com o locatário — Pix, transferência ou dinheiro — e registre cada pagamento aqui na locação. Assim você continua vendo o que está em aberto.</p>'+
     '</div>';
+}
+function locRecStatusContaHTML(){
+  var bank=locRecBank();
+  if(!bank){
+    if(locBankState.erro)
+      return '<p>'+loadingDataHTML()+'</p>'+
+        '<p>Não conseguimos buscar os dados da sua conta Alerta Pay agora.</p>'+
+        '<button class="btn btn-accent btn-block" data-loc-action="bank-recarregar" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Tentar de novo</button>';
+    return '<p>'+loadingDataHTML()+'</p>'+
+      '<p>Conferindo a situação da sua conta Alerta Pay…</p>';
+  }
+  if(bank.status==="nao_ativado")
+    return '<p><b>Você ainda não tem conta Alerta Pay.</b> Crie a sua conta aqui mesmo para liberar o Recebimento Automático: o locatário autoriza o Pix uma vez só e o aluguel cai na sua conta, menos nossa taxa de <b>R$ 20 por pagamento recebido</b> — sem mensalidade.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">'+payLogo(24)+'Criar minha conta Alerta Pay</button>'+
+      '<p class="loc-rec-estado">Depois que a conta for aprovada, a flag do Recebimento Automático aparece aqui.</p>';
+  if(bank.status==="recusada")
+    return '<p><b>Seu cadastro do Alerta Pay foi recusado.</b> Confira seus dados e tente de novo em Aplicações &gt; Alerta Pay. Se continuar recusado, abra um chamado em Ajuda.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-app" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Ver meu Alerta Pay</button>';
+  if(bank.documento_pendente)
+    return '<p><b>Sua conta Alerta Pay está em análise.</b> Falta enviar seu documento para liberar o Recebimento Automático.</p>'+
+      '<div style="margin-top:14px">'+locPayDocAvisoHTML(bank)+'</div>'+
+      '<p class="loc-rec-estado">Quando a conta for aprovada, a flag e o link de autorização aparecem aqui.</p>';
+  return '<p><b>Sua conta Alerta Pay está em análise.</b> Estamos conferindo seus dados — leva de alguns minutos até 1 dia útil.</p>'+
+    '<p>Você não precisa fazer nada agora. Quando a conta for aprovada, a flag e o link de autorização do Recebimento Automático aparecem aqui.</p>'+
+    '<button class="btn btn-ghost btn-block" data-loc-action="bank-recarregar" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Conferir de novo</button>';
+}
+function locRecPillHTML(){
+  var bank=locRecBank();
+  if(locRecAprovado())return '<span class="pay-pill ok">Conta aprovada</span>';
+  if(!bank)return '<span class="pay-pill">Carregando dados…</span>';
+  if(bank.status==="nao_ativado")return '<span class="pay-pill">Sem conta</span>';
+  if(bank.status==="recusada")return '<span class="pay-pill erro">Cadastro recusado</span>';
+  if(bank.documento_pendente)return '<span class="pay-pill">Falta documento</span>';
+  return '<span class="pay-pill">Em análise</span>';
+}
+/* card no fim da Nova locacao (antes do botao Criar): flag so com
+   Alerta Pay aprovado; senao status/criar conta dentro do card e
+   recebimento tradicional embaixo */
+function locRecCardHTML(d){
+  setTimeout(function(){locBankCarregar("nova")},0);
+  var aprovado=locRecAprovado();
+  if(!aprovado)d.recebimento=false;
+  var on=aprovado&&!!d.recebimento;
+  var html='<div class="loc-rec-card'+(on?" on":"")+'">'+
+    '<div class="loc-rec-head"><h2>'+payLogo(30)+'Alerta Pay</h2>'+
+    (aprovado
+      ?'<button class="switch" role="switch" aria-checked="'+on+'" '+
+       'aria-label="Ligar o Recebimento Automático" data-loc-rec-toggle type="button"></button>'
+      :locRecPillHTML())+'</div>';
+  if(aprovado){
+    html+='<p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
+      '<p><b>Nossa taxa: R$ 20 por pagamento recebido.</b> Se o locatário não pagar, você não paga nada.</p>'+
+      '<p>📲 A gente avisa seu locatário no WhatsApp e no e-mail antes de vencer e também cobramos o pagamento dele — já incluído.</p>'+
+      '<p class="loc-rec-exemplo" id="loc-rec-exemplo">'+esc(locRecExemploTexto(d.valor))+'</p>'+
+      '<p class="loc-rec-estado">'+(on
+        ?"✅ <b>Ligado.</b> O WhatsApp e o e-mail do locatário viram obrigatórios aqui em cima. Depois de criar, você envia o link de autorização pra ele."
+        :"Desligado. Toque no botão para ligar e receber automático.")+'</p>';
+  }else{
+    html+=locRecStatusContaHTML();
+  }
+  return html+'</div>'+locRecTradicionalHTML();
 }
 /* botões de envio manual do link de autorização (nada sai sozinho):
    pelo WhatsApp do dono, pelo e-mail do dono (mailto) ou copiar */
@@ -15129,12 +15203,26 @@ function locRecEnvioHTML(loc,token){
     (locState.recCopiado?"✅ Link copiado!":"📋 Copiar link")+'</button></div>';
   return html;
 }
-/* tela de passos logo depois de criar com o recebimento ligado */
+/* tela logo depois de criar: passos/link so com Alerta Pay
+   aprovado; senao status da conta + tradicional embaixo */
 function locRecPassosHTML(){
   var loc=locState.atual;
   if(!loc)return locInicioHTML();
+  setTimeout(function(){locBankCarregar(loc.id)},0);
   var nome=(loc.locatario&&loc.locatario.nome)||"o locatário";
-  return '<button class="sub-back" data-loc-action="voltar-lista" type="button">← Voltar às locações</button>'+
+  var topo='<button class="sub-back" data-loc-action="voltar-lista" type="button">← Voltar às locações</button>';
+  var botoes='<button class="btn btn-accent btn-block cp-btn" data-loc-checklist="entrega" type="button">📸 Seguir para o checklist de início da locação</button>'+
+    '<button class="btn btn-ghost btn-block" data-loc-action="rec-ver-locacao" type="button" style="margin-top:10px;padding:16px;font-size:16.5px">Ver a locação</button>';
+  if(!locRecAprovado()){
+    return topo+
+      '<div class="cp-head"><h1>'+payLogo(34)+'Alerta Pay</h1>'+
+      '<p>Locação criada! ✅ O Recebimento Automático libera quando sua conta Alerta Pay estiver aprovada.</p></div>'+
+      '<div class="loc-rec-card" style="margin-top:0">'+
+      '<div class="loc-rec-head"><h2>'+payLogo(30)+'Alerta Pay</h2>'+locRecPillHTML()+'</div>'+
+      locRecStatusContaHTML()+'</div>'+
+      locRecTradicionalHTML()+botoes;
+  }
+  return topo+
     '<div class="cp-head"><h1>💸 Recebimento Automático</h1>'+
     '<p>Locação criada! ✅ Falta só <b>'+esc(nome)+'</b> autorizar o débito. São 3 passos rapidinhos:</p></div>'+
     '<div class="loc-rec-passo"><span class="loc-rec-num" aria-hidden="true">1</span><div>'+
@@ -15150,30 +15238,44 @@ function locRecPassosHTML(){
     '<h2>O débito cai automático na data combinada</h2>'+
     '<p>Todo período o Pix é debitado direto da conta do locatário e cai na sua conta, menos nossa taxa de <b>R$ 20</b> por pagamento recebido. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer — já incluído.</p>'+
     '</div></div>'+
-    '<div class="vt-aviso">'+payLogo(24)+'<b>Ative seu Alerta Pay na locação</b> para o dinheiro cair na sua carteira aqui no app. O locatário paga o primeiro Pix pelo link e autoriza os próximos no banco dele, uma vez só.</div>'+
-    '<button class="btn btn-accent btn-block cp-btn" data-loc-checklist="entrega" type="button">📸 Seguir para o checklist de início da locação</button>'+
-    '<button class="btn btn-ghost btn-block" data-loc-action="rec-ver-locacao" type="button" style="margin-top:10px;padding:16px;font-size:16.5px">Ver a locação</button>'+
+    locRecTradicionalHTML()+botoes+
     '<p class="cp-count">Se precisar enviar o link de novo, ele fica na locação, em Recebimento Automático.</p>';
 }
-/* seção do Recebimento Automático no detalhe (só quando ligado) */
+/* secao do Alerta Pay no detalhe: opcoes do automatico so com
+   conta aprovada; senao status/criar conta + tradicional embaixo */
 function locRecDetalheHTML(loc){
-  var rec=loc.recebimento;
-  if(!rec||!rec.ligado)return "";
+  var rec=loc.recebimento||{ligado:false,status:"desligado",taxa:LOC_REC_TAXA};
   var encerrada=loc.status==="encerrada"||loc.status==="cancelada";
+  if(encerrada)return "";
+  setTimeout(function(){locBankCarregar(loc.id)},0);
+  var aprovado=locRecAprovado();
+  var autorizado=rec.status==="autorizacao_registrada"||rec.status==="ativo";
   var temLink=!!(locState.recToken&&locState.recTokenLocId===loc.id);
   var html='<h2 class="vt-sec-titulo">💸 Recebimento Automático</h2><div class="cp-card">'+
-    '<div class="cp-row"><span>Situação</span><b>'+esc(locRecStatusTexto(rec))+'</b></div>'+
+    '<div class="loc-rec-head"><h2 style="font-size:19px">'+payLogo(28)+'Alerta Pay</h2>'+locRecPillHTML()+'</div>';
+  if(!aprovado){
+    html+=locRecStatusContaHTML();
+    if(locState.recErro)
+      html+='<div class="cp-error" role="alert" style="margin:12px 0 0">'+esc(locState.recErro)+'</div>';
+    return html+'</div>'+locRecTradicionalHTML();
+  }
+  html+='<div class="cp-row" style="margin-top:14px"><span>Situação</span><b>'+esc(locRecStatusTexto(rec))+'</b></div>'+
     '<div class="cp-row"><span>Nossa taxa</span><b>'+
     esc(fmtMoney(rec.taxa||LOC_REC_TAXA))+' por pagamento recebido</b></div>';
-  /* já autorizado (Andrew, 2026-12-26): sem aviso de ativação,
-     sem botão de gerar novo link e sem texto explicativo —
-     só Situação e Nossa taxa */
-  var autorizado=rec.status==="autorizacao_registrada"||rec.status==="ativo";
-  if(!autorizado&&!encerrada)
+  if(!rec.ligado){
+    html+='<p class="loc-rec-nota">Sua conta Alerta Pay está aprovada. Ligue o Recebimento Automático para o locatário autorizar o Pix uma vez só e o aluguel cair direto na sua conta. O WhatsApp e o e-mail do locatário precisam estar cadastrados na locação.</p>';
+    if(locState.recErro)
+      html+='<div class="cp-error" role="alert" style="margin:12px 0 0">'+esc(locState.recErro)+'</div>';
+    html+='<button class="btn btn-accent btn-block'+(locState.recBusy?" is-waiting":"")+
+      '" data-loc-action="rec-ligar" type="button" style="margin-top:12px;padding:16px;font-size:16.5px" '+
+      (locState.recBusy?'disabled aria-busy="true"':"")+'>'+
+      (locState.recBusy
+        ?'<span class="btn-spinner" aria-hidden="true"></span><span>Ligando…</span>'
+        :"⚡ Ligar o Recebimento Automático")+'</button>';
+  }else if(!autorizado){
     html+='<p class="loc-rec-nota">Envie o link de autorização pro locatário: ele autoriza uma vez só e o débito cai automático na data combinada. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer.</p>';
-  if(locState.recErro)
-    html+='<div class="cp-error" role="alert" style="margin:12px 0 0">'+esc(locState.recErro)+'</div>';
-  if(!encerrada&&!autorizado){
+    if(locState.recErro)
+      html+='<div class="cp-error" role="alert" style="margin:12px 0 0">'+esc(locState.recErro)+'</div>';
     if(temLink)html+='<div style="margin-top:14px">'+locRecEnvioHTML(loc,locState.recToken)+'</div>';
     html+='<button class="btn '+(temLink?"btn-ghost":"btn-accent")+' btn-block'+
       (locState.recBusy?" is-waiting":"")+
@@ -15186,8 +15288,7 @@ function locRecDetalheHTML(loc){
       '<p class="loc-rec-nota" style="margin-bottom:0">Gerar um link novo faz o link anterior parar de valer. O envio é sempre manual, só quando você toca.</p>';
   }
   html+='<div id="loc-bank" style="margin-top:16px"></div>';
-  setTimeout(function(){locBankCarregar(loc.id)},0);
-  return html+'</div>';
+  return html+'</div>'+(autorizado?"":locRecTradicionalHTML());
 }
 /* ---------- Alerta Pay: carteira do dono (2026-12-28) ----------
    Situação real da conta, saldo, extrato e saque Pix para a chave
@@ -15195,7 +15296,7 @@ function locRecDetalheHTML(loc){
 var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false,chaveAberta:false};
 function locBankCarregar(locId,forcar){
   if(!forcar&&locBankState.locId===locId&&(locBankState.bank||locBankState.carregando)){locBankRender();return}
-  locBankState={locId:locId,bank:null,carregando:true,erro:"",busy:false,formAberto:false,chaveAberta:false};
+  locBankState={locId:locId,bank:locBankState.bank||null,carregando:true,erro:"",busy:false,formAberto:false,chaveAberta:false};
   locBankRender();
   locCall({action:"bank_status"}).then(function(data){
     if(locBankState.locId!==locId)return;
@@ -15327,6 +15428,7 @@ function locPayMenu(mostrar){
   if(nav)nav.hidden=!mostrar;
 }
 var payCadastroAberto=false;
+var payCadastroOrigemLocacao=false;
 var payCadastroEtapa="inicio";
 var payCadastroValores={};
 var payCadastroPergunta=0;
@@ -15567,8 +15669,9 @@ function locPayCadastroFocar(){
   var titulo=document.querySelector("#pay-cadastro-root h1");
   if(titulo)titulo.focus({preventScroll:true});
 }
-function locPayCadastroAbrir(){
+function locPayCadastroAbrir(origemLocacao){
   if(locLocked())return;
+  payCadastroOrigemLocacao=!!origemLocacao;
   var page=document.getElementById("pay-cadastro-page");
   if(!page)return;
   payCadastroAberto=true;
@@ -16041,6 +16144,7 @@ function locPayDocAvisoHTML(bank){
     locPayDocUploadHTML(bank)+'</div>';
 }
 function locBankRender(){
+  locRecBankSync();
   var el=document.querySelector(".app-tab.active #bank-app-root, .app-tab.active #loc-bank")||
     document.getElementById("bank-app-root")||document.getElementById("loc-bank");
   if(!el)return;
@@ -16238,11 +16342,25 @@ function locBankAbrirDocumento(janela,tentativas){
 }
 function locBankAcao(acao){
   if(acao==="bank-recarregar"){locBankCarregar(locBankState.locId||"app",true);return true}
-  if(acao==="bank-abrir-form"){locPayCadastroAbrir();return true}
+  if(acao==="bank-abrir-app"){showTab("alerta-bank");return true}
+  if(acao==="bank-abrir-form"){
+    locPayCadastroAbrir(!!document.querySelector("#tab-controle-locacao.active"));
+    return true;
+  }
   if(acao==="bank-cadastro-preencher"){locPayCadastroPreencher();return true}
   if(acao==="bank-cadastro-proxima"){locPayCadastroProxima();return true}
   if(acao==="bank-cadastro-doc-atualizar"){locPayCadastroDocumentoAtualizar(2);return true}
-  if(acao==="bank-cadastro-documento-fechar"){locPayCadastroFechar();locBankRender();return true}
+  if(acao==="bank-cadastro-documento-fechar"){
+    var voltarLocacaoDoc=payCadastroOrigemLocacao;
+    locPayCadastroFechar(false);
+    if(voltarLocacaoDoc){
+      showTab("controle-locacao");
+      locState.recBankKey="";
+      locRender();
+      locBankCarregar(locState.view==="nova"?"nova":(locState.atual&&locState.atual.id)||"nova",true);
+    }else locBankRender();
+    return true;
+  }
   if(acao==="bank-cadastro-anterior"){
     if(locBankState.busy)return true;
     locPayCadastroCapturar();payCadastroErro="";
@@ -16253,9 +16371,17 @@ function locBankAcao(acao){
   if(acao==="bank-cadastro-fechar"){
     if(locBankState.busy)return true;
     locPayCadastroCapturar();
+    var voltarLocacao=payCadastroOrigemLocacao;
     locPayCadastroFechar(false);
-    showTab("alerta-bank");
-    locBankRender();
+    if(voltarLocacao){
+      showTab("controle-locacao");
+      locState.recBankKey="";
+      locRender();
+      locBankCarregar(locState.view==="nova"?"nova":(locState.atual&&locState.atual.id)||"nova",true);
+    }else{
+      showTab("alerta-bank");
+      locBankRender();
+    }
     return true;
   }
   if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
@@ -16743,7 +16869,7 @@ function locDemoAcao(demo,body){
     }
     var whats=locWhatsDigitos(body.locatario_whatsapp);
     var emailDemo=String(body.locatario_email||"").trim();
-    var recLigadoDemo=!!body.recebimento_automatico;
+    var recLigadoDemo=!!body.recebimento_automatico&&!!demo.bank&&demo.bank.status==="aprovada";
     if(recLigadoDemo&&!whats)
       throw locDemoErro("Com o Recebimento Automático ligado, o WhatsApp do locatário é obrigatório.","DADOS_INVALIDOS");
     if(whats&&(whats.length<10||whats.length>11))
@@ -16930,10 +17056,18 @@ function locDemoAcao(demo,body){
     }
     return {ok:true,bank:demo.bank};
   }
-  if(acao==="gerar_link_recebimento"){
+  if(acao==="gerar_link_recebimento"||acao==="ligar_recebimento"){
     var lr=achar(body.id);
-    if(!lr.recebimento||!lr.recebimento.ligado)
+    if(!demo.bank||demo.bank.status!=="aprovada")
+      throw locDemoErro("O Recebimento Automático só libera com sua conta Alerta Pay aprovada. Enquanto isso, receba da maneira tradicional.","BANK_PENDENTE");
+    if(acao==="gerar_link_recebimento"&&(!lr.recebimento||!lr.recebimento.ligado))
       throw locDemoErro("O Recebimento Automático não está ligado nesta locação.","DADOS_INVALIDOS");
+    if(!lr.recebimento.ligado){
+      if(!lr.locatario.whatsapp||!lr.locatario.email)
+        throw locDemoErro("Para ligar o Recebimento Automático, a locação precisa do WhatsApp e do e-mail do locatário.","DADOS_INVALIDOS");
+      lr.recebimento.ligado=true;
+      lr.recebimento.status="aguardando_autorizacao";
+    }
     lr._recToken="demo-autorizacao-"+(++demo.seq);
     if(lr.recebimento.status==="cancelado")
       lr.recebimento.status="aguardando_autorizacao";
@@ -18052,7 +18186,7 @@ function locCriar(){
     return erro("Escreva o nome completo de quem alugou o carro.","loc-n-nome");
   var whats=locWhatsDigitos(d.whatsapp);
   var email=String(d.email||"").trim();
-  var recLigado=!!d.recebimento;
+  var recLigado=!!d.recebimento&&locRecAprovado();
   if(recLigado&&!whats)
     return erro("Com o Recebimento Automático ligado, o WhatsApp do locatário é obrigatório. Escreva o WhatsApp dele com DDD, como (11) 91234-5678.","loc-n-whats");
   if(whats&&(whats.length<10||whats.length>11))
@@ -18130,11 +18264,17 @@ function locCriar(){
 }
 /* gerar um link novo de autorização (o anterior para de valer);
    o envio continua manual, pelos botões da seção */
-function locRecGerarLink(){
+function locRecGerarLink(ligar){
   var loc=locState.atual;
   if(!loc||locState.recBusy)return;
+  if(!locRecAprovado()){
+    locState.recErro="O Recebimento Automático só libera com sua conta Alerta Pay aprovada. Enquanto isso, receba da maneira tradicional.";
+    locState.recBankKey="";locRender();
+    locBankCarregar(loc.id,true);
+    return;
+  }
   locState.recBusy=true;locState.recErro="";locRender();
-  locCall({action:"gerar_link_recebimento",id:loc.id}).then(function(data){
+  locCall({action:ligar?"ligar_recebimento":"gerar_link_recebimento",id:loc.id}).then(function(data){
     locState.recBusy=false;locState.recCopiado=false;
     locAtualizarAtual(data);
     locState.recToken=(data&&data.recebimento_token)||null;
@@ -18145,7 +18285,9 @@ function locRecGerarLink(){
   }).catch(function(err){
     locState.recBusy=false;
     if(locTratarErro(err))return;
-    locState.recErro=locErroMsg(err);locRender();
+    locState.recErro=locErroMsg(err);
+    if(err&&err.code==="BANK_PENDENTE")locBankCarregar(loc.id,true);
+    locRender();
   });
 }
 function locSalvarCnh(dataUrl){
@@ -19053,6 +19195,7 @@ document.addEventListener("click",function(e){
   }
   var recToggle=e.target.closest("[data-loc-rec-toggle]");
   if(recToggle){
+    if(!locRecAprovado()){locState.nova.recebimento=false;locRender();return}
     locState.nova.recebimento=!locState.nova.recebimento;
     locRender();
     var novoToggle=document.querySelector("[data-loc-rec-toggle]");
@@ -19145,7 +19288,8 @@ document.addEventListener("click",function(e){
       window.scrollTo({top:0,behavior:"smooth"});
     }
   }
-  else if(act==="rec-gerar-link")locRecGerarLink();
+  else if(act==="rec-gerar-link")locRecGerarLink(false);
+  else if(act==="rec-ligar")locRecGerarLink(true);
   else if(act==="rec-ver-locacao"){
     locState.view="detalhe";locRender();
     window.scrollTo({top:0,behavior:"smooth"});
@@ -24989,7 +25133,7 @@ function clearSessionUI(){
   if(typeof cprState!=="undefined"){cprState.result=null;cprState.cpf="";cprState.error=""}
   if(typeof ppState!=="undefined"){ppState.view="inicio";ppState.plate="";ppState.veiculo=null;ppState.categorias=[];ppState.categoria=null;ppState.pecas=[];ppState.cache={};ppState.error=""}
   if(typeof vtState!=="undefined"){vtState.view="inicio";vtState.plate="";vtState.veiculo=null;vtState.id=null;vtState.step=0;vtState.fotos={};vtState.checklist=vtChecklistVazio();vtState.historico=[];vtState.histCarregado=false;vtState.error=""}
-  if(typeof locState!=="undefined"){locState.view="inicio";locState.carregado=false;locState.locacoes=[];locState.veiculosCarteira=[];locState.veiculosDisponiveis=[];locState.resumo=null;locState.atual=null;locState.dashboard=null;locState.nova=locNovaDraft();locState.recToken=null;locState.recTokenLocId=null;locState.error=""}
+  if(typeof locState!=="undefined"){locState.view="inicio";locState.carregado=false;locState.locacoes=[];locState.veiculosCarteira=[];locState.veiculosDisponiveis=[];locState.resumo=null;locState.atual=null;locState.dashboard=null;locState.nova=locNovaDraft();locState.recToken=null;locState.recTokenLocId=null;locState.recBankKey="";locState.error=""}if(typeof locBankState!=="undefined")locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false,chaveAberta:false};
   if(typeof locCnhPdfCache!=="undefined"){locCnhPdfCache.nova=null;locCnhPdfCache.detalhe=null}
   if(typeof finState!=="undefined"){finState.loaded=false;finState.vehicles=[];finState.totals=null;finState.custosResumo=null;finState.view="home";finState.vehicleId=null;finState.draft={};finState.calcResult=null;finState.ajustes=null;finState.error=""}
   if(typeof finLocalStore!=="undefined")finLocalStore={};
