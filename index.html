@@ -3675,6 +3675,9 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .painel-ads-track::-webkit-scrollbar{display:none}
 .painel-ads .painel-pay-card{flex:0 0 100%;box-sizing:border-box;margin:0;min-height:214px;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
 .painel-ads .painel-pay-card p{flex:1}
+.painel-ads-dots{display:flex;justify-content:center;gap:5px;margin-top:6px}
+.painel-ads-dot{width:4px;height:4px;border:0;border-radius:999px;padding:0;background:#c9d4e4;opacity:.75;cursor:pointer;transition:width .25s,background .25s,opacity .25s}
+.painel-ads-dot.on{width:12px;background:#0a2a5e;opacity:1}
 .pay-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .pay-card h3{margin:0 0 16px;font-size:19px;font-weight:900;color:var(--brand-ink)}
 .pay-passo{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16.5px;color:var(--ink2);font-weight:600}
@@ -7816,7 +7819,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1013";
+const APP_VERSION = "2026-12-28-1014";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -23289,16 +23292,21 @@ function painelPayObservar(box){
 var painelAdsTimer=null,painelAdsPauseUntil=0;
 function painelAdsSetup(box){
   var track=box.querySelector(".painel-ads-track");if(!track)return;
+  var dots=box.querySelectorAll("[data-ad-dot]");
   function idx(){return Math.round(track.scrollLeft/Math.max(1,track.clientWidth))}
+  function paint(){var i=idx();dots.forEach(function(d,n){d.classList.toggle("on",n===i)})}
   function go(i){track.scrollTo({left:i*track.clientWidth,behavior:"smooth"})}
-  ["pointerdown","touchstart","wheel"].forEach(function(ev){track.addEventListener(ev,function(){painelAdsPauseUntil=Date.now()+10000},{passive:true})});
+  track.addEventListener("scroll",paint,{passive:true});
+  ["pointerdown","touchstart","wheel"].forEach(function(ev){track.addEventListener(ev,function(){painelAdsPauseUntil=Date.now()+15000},{passive:true})});
+  dots.forEach(function(d){d.addEventListener("click",function(){painelAdsPauseUntil=Date.now()+15000;go(+d.getAttribute("data-ad-dot"))})});
   if(painelAdsTimer)clearInterval(painelAdsTimer);
   painelAdsTimer=setInterval(function(){
     if(!document.contains(track)||document.hidden||Date.now()<painelAdsPauseUntil)return;
     var r=track.getBoundingClientRect();
     if(r.bottom<0||r.top>window.innerHeight)return;
     go(idx()>=track.children.length-1?0:idx()+1);
-  },5000);
+  },10000);
+  paint();
 }
 function renderPainelAlertaPay(force){
   var box=document.getElementById("painel-alerta-pay");
@@ -23345,7 +23353,7 @@ function renderPainelAlertaPay(force){
     '<div class="painel-pay-top"><span class="painel-pay-brand">🎁 Indique <em>e ganhe</em></span><span class="pay-pill">10%</span></div>'+
     '<h2>Ganhe 10% recorrente indicando.</h2><p>Você ganha 10% do lucro da operação todo mês, enquanto a pessoa indicada permanecer — no plano e a cada aluguel que ela receber pelo Alerta Pay.</p>'+
     '<button class="painel-pay-btn" data-tab="afiliados" type="button">Quero indicar \u2192</button></div>'+
-    '</div></div>';
+    '</div><div class="painel-ads-dots"><button class="painel-ads-dot on" data-ad-dot="0" type="button" aria-label="Anúncio 1"></button><button class="painel-ads-dot" data-ad-dot="1" type="button" aria-label="Anúncio 2"></button></div></div>';
   var btn=box.querySelector("[data-pay-abrir-conta]");
   if(btn)btn.addEventListener("click",function(){window.__payAbrirForm=true});
   painelAdsSetup(box);
