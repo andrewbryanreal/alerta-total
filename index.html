@@ -3701,6 +3701,15 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pay-skel-tarifa:first-of-type{border-top:0;padding-top:2px}
 .pay-skel-tarifa .skel{height:16px}
 .pay-skel-btn{height:63px;border-radius:18px;margin-bottom:16px}
+/* Cadastro Alerta Pay em página separada (Andrew, 2026-12-28):
+   só o cadastro, sem cabeçalho do app nem menu */
+.pay-cadastro-page{position:fixed;inset:0;z-index:75;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pay-cadastro-page[hidden]{display:none}
+.pay-cadastro-in{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px))}
+.pay-cadastro-brand{display:flex;align-items:center;font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);margin:6px 0 18px}
+.pay-cadastro-brand b{color:#d99a00}
+.pay-cadastro-in h1{font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);line-height:1.18;margin:0 0 10px}
+.pay-cadastro-sub{color:var(--ink2);font-size:16.5px;line-height:1.55;font-weight:600;margin:0 0 20px}
 .loc-bank-campo{display:block;margin:12px 0}
 .loc-bank-campo span{display:block;font-weight:800;font-size:14.5px;margin-bottom:6px}
 .loc-bank-campo input{width:100%;box-sizing:border-box;padding:14px;border:2px solid var(--line2);border-radius:14px;font-size:16px;background:var(--card);color:inherit}
@@ -7057,6 +7066,10 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       </form>
     </section>
   </div>
+  <!-- CADASTRO ALERTA PAY: página separada, sem cabeçalho/menu -->
+  <div id="pay-cadastro-page" class="pay-cadastro-page" hidden role="dialog" aria-modal="true" aria-label="Cadastro do Alerta Pay">
+    <div class="pay-cadastro-in" id="pay-cadastro-root"></div>
+  </div>
 </div>
 
 <!-- ================= CONSULTA AVULSA ================= -->
@@ -7556,7 +7569,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0839";
+const APP_VERSION = "2026-12-28-0842";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8038,7 +8051,8 @@ function routeFromHash(){
     if(appSub==="pecas-por-placa")return "aplicacoes/pecas-por-placa";
     if(appSub==="vistoria")return "aplicacoes/vistoria";
     if(appSub==="controle-locacao")return "aplicacoes/controle-locacao";
-    if(appSub==="alerta-bank"||appSub==="alerta-pay")return "aplicacoes/alerta-pay";
+    if(appSub==="alerta-bank"||appSub==="alerta-pay")
+      return (parts[2]||"").toLowerCase()==="cadastro"?"aplicacoes/alerta-pay/cadastro":"aplicacoes/alerta-pay";
     if(appSub==="editar-menu")return "aplicacoes/editar-menu";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
@@ -8099,6 +8113,7 @@ function hasSessionHint(){
   return false;
 }
 function tabRoute(tab){
+  if(typeof payCadastroAberto!=="undefined"&&payCadastroAberto)return "aplicacoes/alerta-pay/cadastro";
   if(tab==="veiculo"&&selectedVehiclePlate)return "veiculo/"+selectedVehiclePlate;
   if(tab==="capivara"&&selectedCapivaraId)return "capivara/relatorio/"+selectedCapivaraId;
   if(tab==="configuracoes"&&configSection)return "configuracoes/"+configSection;
@@ -8201,6 +8216,7 @@ function showView(name,opts){
     else if(name!=="app"&&ctPdf.target.wrap==="ct-pdf-wrap")ctPdfDestroy();
   }
   if(name!=="assinar"&&typeof stopPsCamera==="function")stopPsCamera();
+  if(name!=="app"&&typeof payCadastroAberto!=="undefined"&&payCadastroAberto&&typeof locPayCadastroFechar==="function")locPayCadastroFechar(false);
   currentView=name;
   ["landing","login","app","consulta","legal","vigia","excluir-conta","conta-excluida","assinar","recebimento"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
@@ -9206,7 +9222,7 @@ function showTab(tab,opts){
   else if(tab==="pecas-por-placa"&&typeof onPecasTab==="function")onPecasTab();
   else if(tab==="vistoria"&&typeof onVistoriaTab==="function")onVistoriaTab();
   else if(tab==="controle-locacao"&&typeof onControleLocacaoTab==="function")onControleLocacaoTab();
-  else if(tab==="alerta-bank"&&typeof onAlertaBankTab==="function")onAlertaBankTab();
+  else if(tab==="alerta-bank"&&typeof onAlertaBankTab==="function")onAlertaBankTab(opts);
   else if(tab==="afiliados"&&typeof onAfiliadosTab==="function")onAfiliadosTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes"){maybeRefreshDashboard();if(tab==="painel"&&typeof renderPainelAlertaPay==="function")renderPainelAlertaPay(true)}
@@ -9245,9 +9261,11 @@ function applyRoute(route,opts){
       if(def.tab==="ajuda")tabOpts.helpSection=HELP_SECTIONS[sub]?sub:null;
       if(def.tab==="contratos")tabOpts.contratosSection=sub==="novo"?"novo":null;
       if(route.indexOf("aplicacoes/financeiro")===0)finRoutePlate=route.split("/")[2]||null;
+      tabOpts.payCadastro=route==="aplicacoes/alerta-pay/cadastro";
+      if(!tabOpts.payCadastro&&typeof payCadastroAberto!=="undefined"&&payCadastroAberto&&typeof locPayCadastroFechar==="function")locPayCadastroFechar(false);
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))))));
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay"||route==="aplicacoes/alerta-pay/cadastro")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -14971,6 +14989,68 @@ function locPayLocBtn(mostrar){
   var btn=document.querySelector("#tab-alerta-bank .pay-loc-btn");
   if(btn)btn.hidden=!mostrar;
 }
+var payCadastroAberto=false;
+function locPayCadastroHTML(){
+  var voltar='<button class="sub-back" data-loc-action="bank-cadastro-fechar" type="button"'+
+    (locBankState.busy?' disabled aria-busy="true"':"")+'>← Voltar</button>';
+  var marca='<div class="pay-cadastro-brand">'+payLogo(40)+'Alerta&nbsp;<b>Pay</b></div>';
+  if(locBankState.carregando&&!locBankState.bank){
+    return voltar+marca+'<h1 tabindex="-1">Abrir minha conta</h1>'+locBankSkeletonHTML();
+  }
+  if(!locBankState.bank&&locBankState.erro){
+    return voltar+marca+'<h1 tabindex="-1">Abrir minha conta</h1>'+
+      '<div class="pay-card" role="alert"><p class="loc-rec-nota">'+loadingDataHTML()+'</p>'+
+      '<p class="loc-rec-nota">Não conseguimos buscar os dados da sua conta agora. Toque para tentar de novo.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-recarregar" type="button" style="padding:16px;font-size:16.5px">Tentar de novo</button></div>';
+  }
+  return voltar+marca+
+    '<h1 tabindex="-1">Abrir minha conta</h1>'+
+    '<p class="pay-cadastro-sub">Seu aluguel cai na conta. Sem cobrança manual. Preencha seus dados para ativar.</p>'+
+    locPayAtivacaoHTML({status:"nao_ativado"})+
+    '<div class="pay-card">'+locBankFormHTML()+'</div>'+
+    locPayTarifasHTML();
+}
+function locPayCadastroRender(){
+  if(!payCadastroAberto)return;
+  var root=document.getElementById("pay-cadastro-root");
+  if(!root)return;
+  /* redesenhar (ativando/erro) não apaga o que a pessoa já digitou */
+  var valores={};
+  root.querySelectorAll("input[id]").forEach(function(campo){valores[campo.id]=campo.value});
+  var cepStatus=root.querySelector("#bank-cep-status");
+  var cepTexto=cepStatus?cepStatus.textContent:"";
+  root.innerHTML=locPayCadastroHTML();
+  Object.keys(valores).forEach(function(id){
+    var campo=root.querySelector("#"+id);
+    if(campo&&valores[id])campo.value=valores[id];
+  });
+  var novoCep=root.querySelector("#bank-cep-status");
+  if(novoCep&&cepTexto)novoCep.textContent=cepTexto;
+}
+function locPayCadastroAbrir(){
+  if(locLocked())return;
+  var page=document.getElementById("pay-cadastro-page");
+  if(!page)return;
+  payCadastroAberto=true;
+  page.hidden=false;
+  document.documentElement.style.overflow="hidden";
+  locPayCadastroRender();
+  page.scrollTop=0;
+  var titulo=page.querySelector("h1");
+  if(titulo)titulo.focus({preventScroll:true});
+  syncHash();
+}
+function locPayCadastroFechar(sincronizar){
+  if(!payCadastroAberto)return;
+  payCadastroAberto=false;
+  var page=document.getElementById("pay-cadastro-page");
+  if(page)page.hidden=true;
+  document.documentElement.style.overflow="";
+  if(sincronizar!==false)syncHash();
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&payCadastroAberto&&!locBankState.busy)locPayCadastroFechar();
+});
 function locBankRender(){
   var el=document.querySelector(".app-tab.active #bank-app-root, .app-tab.active #loc-bank")||
     document.getElementById("bank-app-root")||document.getElementById("loc-bank");
@@ -14981,6 +15061,7 @@ function locBankRender(){
   if(locBankState.carregando&&!bank){
     if(isApp){el.setAttribute("aria-busy","true");el.innerHTML=locPaySkeletonHTML();locPayLocBtn(false)}
     else el.innerHTML=html+locBankSkeletonHTML();
+    locPayCadastroRender();
     return;
   }
   if(isApp){el.removeAttribute("aria-busy");locPayLocBtn(true)}
@@ -14991,15 +15072,16 @@ function locBankRender(){
     el.innerHTML=isApp
       ?'<div class="pay-card" role="alert"><h3>'+payLogo(28)+'Alerta Pay</h3>'+erroCorpo+'</div>'+locPayTarifasHTML()
       :html+erroCorpo;
+    locPayCadastroRender();
     return;
   }
   if(!bank||bank.status==="nao_ativado"){
     var corpo='<p class="loc-rec-nota">A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
-      (locBankState.formAberto?locBankFormHTML()
-        :'<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="padding:16px;font-size:16.5px">'+payLogo(24)+'Ativar meu Alerta Pay</button>');
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="padding:16px;font-size:16.5px">'+payLogo(24)+'Ativar meu Alerta Pay</button>';
     el.innerHTML=isApp
       ?locPayHeroHTML(bank)+locPayAtivacaoHTML(bank)+locPayTarifasHTML()+'<div class="pay-card">'+corpo+'</div>'
       :html+corpo;
+    locPayCadastroRender();
     return;
   }
   var situacao=bank.status==="aprovada"?"✅ Conta aprovada"
@@ -15055,6 +15137,7 @@ function locBankRender(){
     ?locPayHeroHTML(bank)+locPayAtivacaoHTML(bank)+locPayTarifasHTML()+
       (corpo2?'<div class="pay-card">'+corpo2+'</div>':"")
     :html+corpo2;
+  if(payCadastroAberto)locPayCadastroFechar();
 }
 
 /* CEP -> rua/bairro/cidade/UF (ViaCEP, grátis) — Andrew 2026-12-28 */
@@ -15102,10 +15185,11 @@ function locBankValor(id){
   var el=document.querySelector(".app-tab.active #"+id)||document.getElementById(id);
   return el?String(el.value||"").trim():"";
 }
-function onAlertaBankTab(){
+function onAlertaBankTab(opts){
   locState.local=!BACKEND_READY||demoExtraActive();
   var root=document.getElementById("bank-app-root");
   if(locLocked()){
+    locPayCadastroFechar(false);
     locPayLocBtn(true);
     if(root){root.removeAttribute("aria-busy");root.innerHTML='<div class="pay-card"><p class="loc-rec-nota">🔒 O Alerta Pay faz parte dos planos pagos. Com ele, o Pix da locação cai direto na sua carteira aqui no app e você saca quando quiser.</p>'+
       '<button class="btn btn-accent btn-block" data-open-plano type="button" style="padding:16px;font-size:16.5px">Ver planos</button></div>'}
@@ -15113,7 +15197,10 @@ function onAlertaBankTab(){
   }
   if(root){root.setAttribute("aria-busy","true");root.innerHTML=locPaySkeletonHTML();locPayLocBtn(false)}
   locBankCarregar("app",true);
-  if(window.__payAbrirForm){window.__payAbrirForm=false;locBankState.formAberto=true}
+  if(window.__payAbrirForm||(opts&&opts.payCadastro)){
+    window.__payAbrirForm=false;
+    locPayCadastroAbrir();
+  }
 }
 /* Cadastro Alerta Pay (Andrew, 2026-12-28): ativou, já abre o
    envio de CNH/RG + selfie. A aba é pré-aberta no toque (senão o
@@ -15149,7 +15236,8 @@ function locBankAbrirDocumento(janela,tentativas){
 }
 function locBankAcao(acao){
   if(acao==="bank-recarregar"){locBankCarregar(locBankState.locId||"app",true);return true}
-  if(acao==="bank-abrir-form"){locBankState.formAberto=true;locBankRender();return true}
+  if(acao==="bank-abrir-form"){locPayCadastroAbrir();return true}
+  if(acao==="bank-cadastro-fechar"){if(!locBankState.busy)locPayCadastroFechar();return true}
   if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
   if(locBankState.busy)return true;
   if(acao==="bank-ativar"){
