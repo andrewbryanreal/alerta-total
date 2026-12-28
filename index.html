@@ -7485,7 +7485,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0735";
+const APP_VERSION = "2026-12-28-0742";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14825,6 +14825,13 @@ function locBankRender(){
     :bank.status==="recusada"?"🔴 Cadastro recusado — confira seus dados e fale com o suporte"
     :"⏳ Conta em ativação — conferindo seus dados";
   html+='<div class="cp-row"><span>Situação</span><b>'+esc(situacao)+'</b></div>';
+  if(bank.status!=="aprovada"&&bank.status!=="recusada"){
+    html+='<div class="vt-aviso" role="status">⏳ <b>Sua conta está em análise.</b><br><br>'+
+      'Estamos conferindo seus dados.<br><br>'+
+      '🕐 Leva de <b>alguns minutos até 1 dia útil</b>.<br><br>'+
+      '✅ <b>Você não precisa fazer nada agora.</b><br><br>'+
+      'Quando aprovar, aqui muda para <b>“Conta aprovada”</b> e você já pode receber e sacar o dinheiro nesta tela.</div>';
+  }
   if(bank.status==="aprovada"){
     html+='<div class="cp-row"><span>Saldo na carteira</span><b>'+
       esc(bank.saldo===null||bank.saldo===undefined?"Carregando dados…":fmtMoney(bank.saldo))+'</b></div>'+
