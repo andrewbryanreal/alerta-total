@@ -6796,6 +6796,20 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div id="aff-root"><div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div></div>
       </section>
 
+      <!-- RECEBER MEU DINHEIRO (#/indique-e-ganhe/receber — Andrew
+           2026-12-28): aba separada, menos poluída. Comissão só cai
+           no Alerta Pay aprovado; sem conta, abre a conta. -->
+      <section class="app-tab" id="tab-afiliados-receber">
+        <button class="sub-back" data-tab="afiliados" type="button">← Voltar para Indique e ganhe</button>
+        <div class="page-head">
+          <div>
+            <h1>💸 Receber meu dinheiro</h1>
+            <p>Sua comissão cai direto no saldo do seu Alerta Pay.</p>
+          </div>
+        </div>
+        <div id="aff-receber-root"><div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div></div>
+      </section>
+
       <!-- SEU MENU (#/aplicacoes/editar-menu): a pessoa escolhe os
            2 aplicativos dos dois últimos lugares do menu -->
       <section class="app-tab" id="tab-editar-menu">
@@ -7795,7 +7809,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1008";
+const APP_VERSION = "2026-12-28-1009";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8150,7 +8164,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",afiliados:"indique-e-ganhe",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","alerta-bank":"aplicacoes/alerta-pay","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",afiliados:"indique-e-ganhe","afiliados-receber":"indique-e-ganhe/receber",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","alerta-bank":"aplicacoes/alerta-pay","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -8220,7 +8234,7 @@ function menuNavTab(tab){
     return (typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes";
   if(menuApp(tab))return menuSlots.indexOf(tab)>=0?tab:"aplicacoes";
   if(tab==="editar-menu")return "aplicacoes";
-  if(tab==="afiliados")return "configuracoes";
+  if(tab==="afiliados"||tab==="afiliados-receber")return "configuracoes";
   return tab;
 }
 function renderMenuSlots(){
@@ -9474,6 +9488,7 @@ function showTab(tab,opts){
   else if(tab==="controle-locacao"&&typeof onControleLocacaoTab==="function")onControleLocacaoTab();
   else if(tab==="alerta-bank"&&typeof onAlertaBankTab==="function")onAlertaBankTab(opts);
   else if(tab==="afiliados"&&typeof onAfiliadosTab==="function")onAfiliadosTab();
+  else if(tab==="afiliados-receber"&&typeof onAfiliadosReceberTab==="function")onAfiliadosReceberTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes"){maybeRefreshDashboard();if(tab==="painel"&&typeof renderPainelAlertaPay==="function")renderPainelAlertaPay(true)}
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
@@ -9515,7 +9530,7 @@ function applyRoute(route,opts){
       if(!tabOpts.payCadastro&&typeof payCadastroAberto!=="undefined"&&payCadastroAberto&&typeof locPayCadastroFechar==="function")locPayCadastroFechar(false);
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay"||route==="aplicacoes/alerta-pay/cadastro")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))))));
+      var routeTab=route==="indique-e-ganhe/receber"?"afiliados-receber":(route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay"||route==="aplicacoes/alerta-pay/cadastro")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab))))))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -29874,28 +29889,10 @@ function renderAfiliados(d,demo){
   }
   h+='</div>';
 
-  var net=d.payout_net||{};
-  var payOk=!!(d.alerta_pay&&d.alerta_pay.disponivel);
-  h+='<div class="sec-title" style="margin-top:20px"><h2>💸 Receber seu dinheiro</h2></div><div class="card">'+
-    '<p style="margin:0 0 14px;line-height:1.6"><b>Para receber sua comissão, é obrigatório ter uma conta Alerta Pay aprovada.</b> Não pagamos comissão direto na chave Pix. Quando o saldo chegar a <b>'+esc(fmtMoney(d.min_payout))+'</b>, o valor cai direto no saldo do seu <b>Alerta Pay</b>. <b>Sem taxa nossa de R$ 20 no saque da comissão</b> — a comissão já é líquida, só com as taxas da instituição embutidas.</p>'+
-    '<div class="aff-row"><div><b>Saldo líquido para receber</b><small>No Alerta Pay cai integral: '+esc(fmtMoney(net.alerta_pay_credit!=null?net.alerta_pay_credit:sum.balance))+'. Ao sacar do Alerta Pay para sua chave Pix, a instituição pode cobrar até '+esc(fmtMoney(net.pix_withdraw_fee_max!=null?net.pix_withdraw_fee_max:2))+' depois da franquia mensal — líquido mínimo de '+esc(fmtMoney(net.pix_withdraw_net_min!=null?net.pix_withdraw_net_min:Math.max(0,(Number(sum.balance)||0)-2)))+'.</small></div><div class="aff-amount">'+esc(fmtMoney(sum.balance))+'</div></div>'+
-    (payOk?'':'<p style="margin:0 0 14px;line-height:1.6">Seu Alerta Pay ainda não está aprovado. <b>Crie e aprove sua conta para poder receber a comissão.</b></p>'+
-      '<button class="btn btn-accent btn-block" id="aff-open-pay" type="button" style="margin-bottom:11px">Criar minha conta Alerta Pay</button>')+
-    '<button class="btn btn-brand btn-block" id="aff-request-payout-pay" type="button"'+(payOk?'':' disabled')+'>Receber '+esc(fmtMoney(sum.balance))+' no meu Alerta Pay</button>'+
+  h+='<div class="sec-title" style="margin-top:20px"><h2>💸 Receber seu dinheiro</h2></div><div class="card">' +
+    '<div class="aff-row"><div><b>Saldo para receber</b><small>Cai direto no saldo do seu Alerta Pay.</small></div><div class="aff-amount">'+esc(fmtMoney(sum.balance))+'</div></div>' +
+    '<button class="btn btn-brand btn-block" id="aff-receber-open" type="button">Receber o meu dinheiro</button>' +
     '</div>';
-
-  h+='<div class="sec-title" style="margin-top:20px"><h2>📜 Histórico de saques</h2></div><div class="card">';
-  if((d.payouts||[]).length){
-    h+=d.payouts.map(function(p){
-      return '<div class="aff-row"><div><b>'+esc(fmtMoney(p.amount))+(p.payout_method==="alerta_pay"?' · Alerta Pay':' · Pix')+'</b><small>Solicitado em '+esc(fmtDateBR(p.requested_at))+
-        (p.decided_at?' · decidido em '+esc(fmtDateBR(p.decided_at)):"")+
-        (p.status==="recusado"&&p.reject_reason?'<br>'+esc(p.reject_reason):"")+'</small></div>'+
-        '<div class="aff-amount">'+affPayoutChip(p.status)+'</div></div>';
-    }).join("");
-  }else{
-    h+='<p class="adm-empty">Nenhum saque solicitado ainda.</p>';
-  }
-  h+='</div>';
   root.innerHTML=h;
 
   function copyText(text,msg){
@@ -29913,6 +29910,42 @@ function renderAfiliados(d,demo){
     var text="Conhece o Alerta Total? Ele vigia se o banco está procurando seu carro financiado e avisa no WhatsApp antes do guincho. Cria sua conta pelo meu link: "+d.link;
     window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
   });
+  var receberOpen=document.getElementById("aff-receber-open");
+  if(receberOpen)receberOpen.addEventListener("click",function(){showTab("afiliados-receber")});
+  renderAffReceber(d,demo);
+}
+function onAfiliadosReceberTab(){
+  if(affState.loaded&&affState.data){renderAffReceber(affState.data);return}
+  loadAfiliados();
+}
+function renderAffReceber(d,demo){
+  var root=document.getElementById("aff-receber-root");
+  if(!root||!d)return;
+  var sum=d.summary||{};
+  var net=d.payout_net||{};
+  var payOk=!!(d.alerta_pay&&d.alerta_pay.disponivel);
+  var h="";
+  h+='<div class="card">' +
+    '<p style="margin:0 0 14px;line-height:1.6"><b>Para receber sua comissão, é obrigatório ter uma conta Alerta Pay aprovada.</b> Não pagamos comissão direto na chave Pix. Quando o saldo chegar a <b>'+esc(fmtMoney(d.min_payout))+'</b>, é só tocar no botão que o valor cai <b>automático</b> no saldo do seu <b>Alerta Pay</b>. <b>Sem taxa nossa de R$ 20 no saque da comissão</b> — a comissão já é líquida, só com as taxas da instituição embutidas.</p>' +
+    '<div class="aff-row"><div><b>Saldo líquido para receber</b><small>No Alerta Pay cai integral: '+esc(fmtMoney(net.alerta_pay_credit!=null?net.alerta_pay_credit:sum.balance))+'. Ao sacar do Alerta Pay para sua chave Pix, a instituição pode cobrar até '+esc(fmtMoney(net.pix_withdraw_fee_max!=null?net.pix_withdraw_fee_max:2))+' depois da franquia mensal — líquido mínimo de '+esc(fmtMoney(net.pix_withdraw_net_min!=null?net.pix_withdraw_net_min:Math.max(0,(Number(sum.balance)||0)-2)))+'.</small></div><div class="aff-amount">'+esc(fmtMoney(sum.balance))+'</div></div>' +
+    (payOk
+      ? '<button class="btn btn-brand btn-block" id="aff-request-payout-pay" type="button">Sacar meu saldo no Alerta Pay</button>'
+      : '<p style="margin:0 0 14px;line-height:1.6">Você ainda não tem o Alerta Pay aprovado. <b>Abra sua conta para poder receber a comissão</b> — é rapidinho, com seus dados e documento.</p>' +
+        '<button class="btn btn-accent btn-block" id="aff-open-pay" type="button">Abrir conta no Alerta Pay</button>') +
+    '</div>';
+  h+='<div class="sec-title" style="margin-top:20px"><h2>📜 Histórico de saques</h2></div><div class="card">';
+  if((d.payouts||[]).length){
+    h+=d.payouts.map(function(p){
+      return '<div class="aff-row"><div><b>'+esc(fmtMoney(p.amount))+(p.payout_method==="alerta_pay"?' · Alerta Pay':' · Pix')+'</b><small>Solicitado em '+esc(fmtDateBR(p.requested_at))+
+        (p.decided_at?' · decidido em '+esc(fmtDateBR(p.decided_at)):"")+
+        (p.status==="recusado"&&p.reject_reason?'<br>'+esc(p.reject_reason):"")+'</small></div>'+
+        '<div class="aff-amount">'+affPayoutChip(p.status)+'</div></div>';
+    }).join("");
+  }else{
+    h+='<p class="adm-empty">Nenhum saque solicitado ainda.</p>';
+  }
+  h+='</div>';
+  root.innerHTML=h;
   var openPay=document.getElementById("aff-open-pay");
   if(openPay)openPay.addEventListener("click",function(){showTab("alerta-bank")});
   var reqPayBtn=document.getElementById("aff-request-payout-pay");
@@ -29920,10 +29953,10 @@ function renderAfiliados(d,demo){
     if(!BACKEND_READY){toast("Demonstração: comissão creditada no Alerta Pay.");return}
     reqPayBtn.disabled=true;reqPayBtn.textContent="Creditando no seu Alerta Pay…";
     invokeFn("affiliate",{action:"request_payout",method:"alerta_pay"}).then(function(){
-      toast("Pronto! Sua comissão caiu no saldo do seu Alerta Pay. 💸");
+      toast("Pronto! Sua comissão caiu automático no saldo do seu Alerta Pay. 💸");
       affState.loaded=false;loadAfiliados(true);
     }).catch(function(err){
-      reqPayBtn.disabled=false;reqPayBtn.textContent="Receber no meu Alerta Pay";
+      reqPayBtn.disabled=false;reqPayBtn.textContent="Sacar meu saldo no Alerta Pay";
       toast(err.message);
     });
   });
