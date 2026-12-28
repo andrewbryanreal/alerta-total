@@ -3759,6 +3759,31 @@ body.pay-app-ativo .app-shell{grid-template-columns:1fr}
 .pay-doc-btns.sem-pdf{grid-template-columns:1fr 1fr}
 .pay-doc-btns .btn{padding:14px 4px;font-size:14.5px;line-height:1.3;text-align:center;border-radius:15px;cursor:pointer}
 .pay-doc-trocar{margin-top:10px;font-size:14.5px;color:#6b7280;text-align:center}
+/* Tela de documento igual aos prints do Andrew (2026-12-28) */
+.pay-doc-tela{text-align:left}
+.pay-doc-titulo{font-size:32px;line-height:1.18;letter-spacing:-.02em;color:#0a2a5e;margin:6px 0 10px;font-weight:900}
+.pay-doc-sub{font-size:17.5px;color:#5b6b82;margin:0 0 22px}
+.pay-doc-item{background:#fff;border:1.5px solid #dbe3ef;border-radius:24px;padding:20px;margin:0 0 16px}
+.pay-doc-item.selecionado{border:2px solid #15803d}
+.pay-doc-item-top{display:flex;align-items:center;gap:16px}
+.pay-doc-item-icone{flex:none;width:64px;height:64px;border-radius:18px;background:#e8effa;color:#0a2a5e;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pay-doc-item.selecionado .pay-doc-item-icone{background:#dcf2e3;color:#15803d}
+.pay-doc-item-icone svg{width:34px;height:34px}
+.pay-doc-item-icone img{width:100%;height:100%;object-fit:cover;display:block}
+.pay-doc-item-texto{flex:1;min-width:0}
+.pay-doc-item-texto h3{font-size:21px;color:#0a2a5e;margin:0 0 4px}
+.pay-doc-item-texto p{font-size:16px;line-height:1.4;color:#5b6b82;margin:0}
+.pay-doc-pill{flex:none;border:0;border-radius:999px;background:#e8effa;color:#0a2a5e;font:inherit;font-size:16.5px;font-weight:900;padding:13px 22px;cursor:pointer}
+.pay-doc-item.selecionado .pay-doc-pill{background:#dcf2e3;color:#15803d}
+.pay-doc-opcoes{margin-top:16px;border-top:1.5px solid #eceef1;padding-top:16px}
+.pay-doc-opcoes[hidden]{display:none}
+.pay-doc-opcoes .pay-doc-previa{margin-bottom:12px}
+.pay-doc-cta{margin-top:6px}
+.pay-doc-cta[disabled]{background:#dbe3ef;color:#5b6b82;box-shadow:none;cursor:not-allowed}
+.pay-doc-rodape{text-align:center;font-size:16px;line-height:1.55;color:#5b6b82;margin:20px 0 0}
+.pay-doc-rodape b{color:#0a2a5e}
+.pay-doc-rodape a{color:#0a2a5e}
+
 
 /* Alerta Pay branco/cinza (Andrew, 2026-12-28): identidade propria,
    diferente do azul/amarelo do Alerta Total — branco, cinza e grafite */
@@ -7744,7 +7769,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0915";
+const APP_VERSION = "2026-12-28-0918";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15368,22 +15393,21 @@ function locPayCadastroQuizHTML(){
 function locPayCadastroDocumentoHTML(){
   var bank=locBankState.bank||{},url=locBankDocUrl(bank);
   var rejeitado=!!bank.documento_rejeitado;
+  if(!url&&bank.documento_pendente&&locPayDocUploadHTML(bank)){
+    return locPayCadastroTopoHTML()+
+      (rejeitado?'<div class="vt-aviso">O documento enviado não foi aceito. Envie de novo, por favor.</div>':"")+
+      locPayDocUploadHTML(bank)+
+      '<button class="btn btn-ghost btn-block pay-doc-secundario" data-loc-action="bank-cadastro-documento-fechar" type="button" style="padding:16px;font-size:16.5px">Ver minha conta</button>';
+  }
   return locPayCadastroTopoHTML()+
     '<div class="pay-doc-icone" aria-hidden="true">🪪</div>'+
     '<h1 tabindex="-1">Agora só falta<br>seu documento.</h1>'+
     '<p class="pay-cadastro-sub">'+(rejeitado?"O documento enviado não foi aceito. Envie de novo, com calma: leva 2 minutinhos.":"Seus dados já foram enviados. Falta confirmar que é você mesmo: leva 2 minutinhos.")+'</p>'+
-    '<div class="pay-card pay-doc-card">'+
-      '<div class="pay-doc-passo"><span class="pay-doc-num" aria-hidden="true">1</span><div><h2>Foto da CNH ou RG</h2><p>Documento inteiro na foto, sem cortar, sem reflexo e com as letras legíveis. Se pedir frente e verso, envie os dois.</p></div></div>'+
-      '<div class="pay-doc-passo"><span class="pay-doc-num" aria-hidden="true">2</span><div><h2>Selfie do seu rosto</h2><p>Rosto inteiro, em lugar claro, sem óculos escuros e sem boné. Olhe direto para a câmera.</p></div></div>'+
-      '<div class="pay-doc-passo"><span class="pay-doc-num" aria-hidden="true">✓</span><div><h2>Depois é só aguardar</h2><p>A análise leva de alguns minutos até 1 dia útil. Quando aprovar, sua conta fica pronta para receber.</p></div></div>'+
-    '</div>'+
     (url
       ?'<a class="pay-cadastro-cta pay-doc-link" data-pay-doc-link href="'+esc(url)+'" rel="noopener">Enviar documento →</a>'+
        '<p class="loc-rec-nota" style="text-align:center;margin-top:12px">Abre nesta mesma aba. Ao terminar, você volta direto para o Alerta Pay.</p>'
-      :(bank.documento_pendente&&locPayDocUploadHTML(bank)
-        ?'<div class="pay-card">'+locPayDocUploadHTML(bank)+'</div>'
-        :'<p class="pay-quiz-erro" role="status">Preparando a página segura de envio…</p>'+
-         '<button class="pay-cadastro-cta pay-quiz-cta" data-loc-action="bank-cadastro-doc-atualizar" type="button">Tentar de novo →</button>'))+
+      :'<p class="pay-quiz-erro" role="status">Preparando a página segura de envio…</p>'+
+       '<button class="pay-cadastro-cta pay-quiz-cta" data-loc-action="bank-cadastro-doc-atualizar" type="button">Tentar de novo →</button>')+
     '<button class="btn btn-ghost btn-block pay-doc-secundario" data-loc-action="bank-cadastro-documento-fechar" type="button" style="padding:16px;font-size:16.5px">Ver minha conta</button>';
 }
 function locPayCadastroHTML(){
@@ -15532,14 +15556,14 @@ function locPayDocRotulo(g){
   return "📄 "+esc((g&&g.description)||"Documento");
 }
 var locPayDocEscolhidos={};
+function locPayDocIconeSVG(selfie){
+  return selfie
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M5.5 17c.6-1.6 1.5-2.4 2.5-2.4s1.9.8 2.5 2.4M14.5 9.5h4M14.5 13h4"/></svg>';
+}
 function locPayDocPreviaHTML(g){
   var esc0=locPayDocEscolhidos[g.id];
-  if(!esc0){
-    var selfie=g.type==="IDENTIFICATION_SELFIE";
-    return '<div class="pay-doc-previa" data-pay-doc-previa="'+esc(g.id)+'">'+
-      '<span class="pay-doc-previa-icone" aria-hidden="true">'+(selfie?"🤳":"🪪")+'</span>'+
-      '<span>'+(selfie?"Sua selfie aparece aqui":"A foto do documento aparece aqui")+'</span></div>';
-  }
+  if(!esc0)return "";
   if(esc0.pdf){
     return '<div class="pay-doc-previa tem-arquivo" data-pay-doc-previa="'+esc(g.id)+'">'+
       '<span class="pay-doc-previa-icone" aria-hidden="true">📄</span>'+
@@ -15553,28 +15577,64 @@ function locPayDocPreviaHTML(g){
 function locPayDocUploadHTML(bank){
   var grupos=(bank&&bank.documento_grupos||[]).filter(function(g){return g&&g.id&&!g.onboarding_url});
   if(!grupos.length)return "";
-  return grupos.map(function(g,i){
-    var selfie=g.type==="IDENTIFICATION_SELFIE";
-    var base="bank-doc-"+i+"-";
-    var escolhido=!!locPayDocEscolhidos[g.id];
-    return '<div class="pay-doc-upload" data-pay-doc-grupo="'+esc(g.id)+'">'+
-      '<p class="pay-doc-upload-titulo">'+locPayDocRotulo(g)+'</p>'+
-      locPayDocPreviaHTML(g)+
-      '<div class="vt-foto-btns pay-doc-btns'+(selfie?" sem-pdf":"")+'">'+
-        '<label class="btn btn-accent" for="'+base+'cam">📸 '+(selfie?"Tirar selfie":"Tirar foto")+'</label>'+
-        '<label class="btn btn-ghost" for="'+base+'gal">🖼️ Galeria</label>'+
-        (selfie?"":'<label class="btn btn-ghost" for="'+base+'pdf">📄 PDF</label>')+
-      '</div>'+
-      (escolhido?'<p class="pay-doc-trocar">Quer trocar? Toque em um dos botões de novo.</p>':"")+
-      '<input id="'+base+'cam" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" capture="'+(selfie?"user":"environment")+'" hidden>'+
-      '<input id="'+base+'gal" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" hidden>'+
-      (selfie?"":'<input id="'+base+'pdf" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="application/pdf,.pdf" hidden>')+
-    '</div>';
-  }).join("")+
-  '<button class="btn btn-accent btn-block" data-loc-action="bank-documento-enviar" type="button" style="padding:16px;font-size:16.5px;margin-top:6px" '+
-  (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
-  (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Enviando…</span>':"📄 Enviar documento")+'</button>';
+  var total=grupos.length;
+  var prontos=grupos.filter(function(g){return !!locPayDocEscolhidos[g.id]}).length;
+  var tudoPronto=prontos===total;
+  var titulo=total===1?"Falta só 1 foto para liberar sua conta."
+    :"Faltam só "+total+" fotos para liberar sua conta.";
+  return '<div class="pay-doc-tela">'+
+    '<h2 class="pay-doc-titulo">'+titulo+'</h2>'+
+    '<p class="pay-doc-sub">Leva uns 2 minutos, direto do celular.</p>'+
+    grupos.map(function(g,i){
+      var selfie=g.type==="IDENTIFICATION_SELFIE";
+      var escolhido=locPayDocEscolhidos[g.id];
+      var base="bank-doc-"+i+"-";
+      var nome=selfie?"Selfie":(g.type==="IDENTIFICATION"?"CNH ou RG":esc(g.description||"Documento"));
+      var desc=escolhido
+        ?(escolhido.pdf?"PDF escolhido ✓":"Foto escolhida ✓")
+        :(selfie?"Em lugar claro, sem óculos nem boné."
+          :"Foto ou PDF, sem reflexo e com tudo legível.");
+      var pill=escolhido?"Trocar":(selfie?"Tirar":"Enviar");
+      var icone=(escolhido&&!escolhido.pdf)
+        ?'<img src="'+esc(escolhido.url)+'" alt="">'
+        :locPayDocIconeSVG(selfie);
+      return '<div class="pay-doc-item'+(escolhido?" selecionado":"")+'" data-pay-doc-grupo="'+esc(g.id)+'">'+
+        '<div class="pay-doc-item-top">'+
+          '<span class="pay-doc-item-icone" aria-hidden="true">'+icone+'</span>'+
+          '<div class="pay-doc-item-texto"><h3>'+nome+'</h3><p>'+desc+'</p></div>'+
+          '<button class="pay-doc-pill" type="button" data-pay-doc-abrir="'+esc(g.id)+'">'+pill+'</button>'+
+        '</div>'+
+        '<div class="pay-doc-opcoes" data-pay-doc-opcoes="'+esc(g.id)+'" hidden>'+
+          locPayDocPreviaHTML(g)+
+          '<div class="vt-foto-btns pay-doc-btns'+(selfie?" sem-pdf":"")+'">'+
+            '<label class="btn btn-accent" for="'+base+'cam">📸 '+(selfie?"Tirar selfie":"Tirar foto")+'</label>'+
+            '<label class="btn btn-ghost" for="'+base+'gal">🖼️ Galeria</label>'+
+            (selfie?"":'<label class="btn btn-ghost" for="'+base+'pdf">📄 PDF</label>')+
+          '</div>'+
+        '</div>'+
+        '<input id="'+base+'cam" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" capture="'+(selfie?"user":"environment")+'" hidden>'+
+        '<input id="'+base+'gal" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" hidden>'+
+        (selfie?"":'<input id="'+base+'pdf" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="application/pdf,.pdf" hidden>')+
+      '</div>';
+    }).join("")+
+    '<button class="pay-cadastro-cta pay-doc-cta" data-loc-action="bank-documento-enviar" type="button" '+
+    ((!tudoPronto||locBankState.busy)?'disabled ':"")+
+    (locBankState.busy?'aria-busy="true"':"")+'>'+
+    (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Enviando…</span>'
+      :tudoPronto?"Enviar para análise →"
+      :(total===1?"Envie a foto para continuar":"Envie as "+total+" fotos para continuar"))+'</button>'+
+    '<p class="pay-doc-rodape">A análise leva de <b>alguns minutos a 1 dia útil</b>.</p>'+
+    '<p class="pay-doc-rodape">Usamos as fotos para confirmar sua identidade.<br>'+
+    '<a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p>'+
+  '</div>';
 }
+document.addEventListener("click",function(e){
+  var pill=e.target&&e.target.closest?e.target.closest("[data-pay-doc-abrir]"):null;
+  if(!pill)return;
+  var card=pill.closest("[data-pay-doc-grupo]");
+  var opcoes=card?card.querySelector("[data-pay-doc-opcoes]"):null;
+  if(opcoes)opcoes.hidden=!opcoes.hidden;
+});
 document.addEventListener("change",function(e){
   var input=e.target;
   if(!input||!input.classList||!input.classList.contains("bank-doc-file"))return;
@@ -15590,28 +15650,22 @@ document.addEventListener("change",function(e){
   if(anterior&&anterior.url)URL.revokeObjectURL(anterior.url);
   locPayDocEscolhidos[grupoId]={file:file,nome:file.name||"documento",pdf:pdf,
     url:pdf?"":URL.createObjectURL(file)};
-  var grupos=(locBankState.bank&&locBankState.bank.documento_grupos)||[];
-  var g=null;
-  for(var i=0;i<grupos.length;i++)if(grupos[i].id===grupoId)g=grupos[i];
-  if(!g)g={id:grupoId};
-  var previas=document.querySelectorAll('[data-pay-doc-previa="'+grupoId+'"]');
-  for(var j=0;j<previas.length;j++){
-    var tmp=document.createElement("div");
-    tmp.innerHTML=locPayDocPreviaHTML(g);
-    previas[j].replaceWith(tmp.firstChild);
-  }
-  toast(pdf?"✅ PDF escolhido. Agora toque em Enviar documento.":"✅ Foto escolhida. Confira a prévia e toque em Enviar documento.");
+  locBankRender();locPayCadastroRender();
+  toast(pdf?"✅ PDF escolhido.":"✅ Foto escolhida.");
 });
 function locPayDocAvisoHTML(bank){
   if(!bank||!bank.documento_pendente)return "";
   var url=locBankDocUrl(bank);
-  return '<div class="vt-aviso" id="bank-doc-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
-    (bank.documento_rejeitado?'O documento enviado não foi aceito. Envie de novo, por favor.<br><br>':'')+
-    'Para liberar sua conta, envie uma foto da sua <b>CNH ou RG</b> e tire uma <b>selfie</b>. Leva 2 minutinhos.<br><br>'+
-    (url
-      ?'<a class="btn btn-accent btn-block" id="bank-doc-enviar" data-pay-doc-link href="'+esc(url)+'" rel="noopener" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'
-      :locPayDocUploadHTML(bank))+
-    '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
+  if(url){
+    return '<div class="vt-aviso" id="bank-doc-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
+      (bank.documento_rejeitado?'O documento enviado não foi aceito. Envie de novo, por favor.<br><br>':'')+
+      'Para liberar sua conta, envie uma foto da sua <b>CNH ou RG</b> (foto ou PDF) e tire uma <b>selfie</b>. Leva 2 minutinhos.<br><br>'+
+      '<a class="btn btn-accent btn-block" id="bank-doc-enviar" data-pay-doc-link href="'+esc(url)+'" rel="noopener" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'+
+      '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
+  }
+  return '<div id="bank-doc-aviso" role="status">'+
+    (bank.documento_rejeitado?'<div class="vt-aviso">O documento enviado não foi aceito. Envie de novo, por favor.</div>':"")+
+    locPayDocUploadHTML(bank)+'</div>';
 }
 function locBankRender(){
   var el=document.querySelector(".app-tab.active #bank-app-root, .app-tab.active #loc-bank")||
