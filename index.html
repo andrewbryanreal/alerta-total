@@ -3843,6 +3843,20 @@ body.pay-app-ativo .btn-brand{background:#0a2a5e;color:#fff;border-color:#0a2a5e
 .grade-principal{background:#ffc400;color:#0a2a5e}
 .grade-card.destaque .app-state.is-free,.app-card.destaque .app-state.is-free{background:#ffc400;color:#0a2a5e}
 .pay-app-nav button[aria-current="true"]{background:#fff3c4;color:#0a2a5e}
+/* Fora do Alerta Pay volta o azul anterior: card do dashboard e destaque
+   da grade; cores novas branco/cinza so dentro do Pay (Andrew, 2026-12-28) */
+.pay-app-nav[hidden]{display:none}
+.painel-pay-card{background:linear-gradient(135deg,#0a2a5e,#123f86);border:0;color:#fff}
+.painel-pay-brand{color:#fff}.painel-pay-brand em{color:#ffc400}
+.painel-pay-card h2{color:#fff}.painel-pay-card p{color:#d7e4f7}
+.painel-pay-top .pay-pill.vazado{background:transparent;border:1.5px solid #ffc400;color:#ffc400}
+.grade-card.destaque,.app-card.destaque{background:linear-gradient(155deg,var(--brand),#081f42);border-color:var(--brand);color:#fff}
+.grade-card.destaque:hover{border-color:var(--accent)}
+.grade-card.destaque .grade-ic,.app-card.destaque .app-ic{background:rgba(255,255,255,.13)}
+.grade-card.destaque .grade-desc,.app-card.destaque p{color:#c9dcfa}
+.grade-card.destaque .grade-go,.app-card.destaque .app-go{color:var(--accent)}
+.grade-card.destaque .grade-lock-cta{color:var(--accent)}
+
 
 
 
@@ -6841,7 +6855,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <span class="pay-app-brand"><svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg>Alerta&nbsp;<b>Pay</b></span>
         </header>
         <div class="pay-app-backrow"><button class="pay-app-back" data-tab="aplicacoes" type="button">← Voltar para Alerta Total</button></div>
-        <nav class="pay-app-nav" aria-label="Menu do Alerta Pay">
+        <nav class="pay-app-nav" aria-label="Menu do Alerta Pay" hidden>
           <button type="button" data-pay-nav="inicio" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 10v9.5h12V10" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</button>
           <button type="button" data-pay-nav="extrato" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4L10 20l-2-1.4L6 20Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Extrato</button>
           <button type="button" data-pay-nav="sacar" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5v3A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Sacar</button>
@@ -7715,7 +7729,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0907";
+const APP_VERSION = "2026-12-28-0909";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15154,6 +15168,11 @@ function locPayLocBtn(mostrar){
   var btn=document.querySelector("#tab-alerta-bank .pay-loc-btn");
   if(btn)btn.hidden=!mostrar;
 }
+/* Menu inferior do Alerta Pay so depois da conta criada (Andrew, 2026-12-28) */
+function locPayMenu(mostrar){
+  var nav=document.querySelector("#tab-alerta-bank .pay-app-nav");
+  if(nav)nav.hidden=!mostrar;
+}
 var payCadastroAberto=false;
 var payCadastroEtapa="inicio";
 var payCadastroValores={};
@@ -15496,6 +15515,7 @@ function locBankRender(){
   if(!el)return;
   var isApp=el.id==="bank-app-root";
   var bank=locBankState.bank;
+  locPayMenu(!!bank&&bank.status!=="nao_ativado");
   var html=isApp?"":'<h3 class="vt-sec-titulo" style="margin-top:0">'+payLogo(28)+'Alerta Pay</h3>';
   if(locBankState.carregando&&!bank){
     if(isApp){el.setAttribute("aria-busy","true");el.innerHTML=locPaySkeletonHTML();locPayLocBtn(false)}
