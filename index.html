@@ -7485,7 +7485,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0733";
+const APP_VERSION = "2026-12-28-0735";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14801,6 +14801,8 @@ function locBankFormHTML(){
     locBankCampo("bank-cidade","Cidade",'autocomplete="address-level2"')+
     locBankCampo("bank-uf","UF (estado)",'autocomplete="address-level1" maxlength="2" style="text-transform:uppercase"')+
     locBankCampo("bank-chave","Sua chave Pix de saque","")+
+    locBankCampo("bank-chave-confirma","Repita a chave Pix de saque (igualzinha)","")+
+    '<p class="loc-rec-nota" id="bank-chave-erro" role="alert" style="margin:-4px 0 10px;color:#b91c1c;font-weight:700"></p>'+
     (locBankState.erro?'<div class="cp-error" role="alert">'+esc(locBankState.erro)+'</div>':"")+
     '<button class="btn btn-accent btn-block" data-loc-action="bank-ativar" type="button" style="padding:16px;font-size:16.5px" '+
     (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
@@ -14830,6 +14832,8 @@ function locBankRender(){
       (locBankState.chaveAberta
         ?'<label class="loc-bank-campo"><span>Nova chave Pix de saque</span>'+
          '<input id="bank-chave-nova" autocomplete="off" placeholder="CPF, CNPJ, e-mail, celular ou aleatória"></label>'+
+         '<label class="loc-bank-campo"><span>Repita a chave Pix de saque (igualzinha)</span>'+
+         '<input id="bank-chave-nova-confirma" autocomplete="off" placeholder="Digite a mesma chave de novo"></label>'+
          '<button class="btn btn-accent btn-block" data-loc-action="bank-chave-salvar" type="button" style="padding:14px;font-size:16px;margin-bottom:10px" '+
          (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
          (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Salvando…</span>':"💾 Salvar chave Pix")+'</button>'
@@ -14884,6 +14888,14 @@ document.addEventListener("input",function(e){
     if(status)status.textContent="Não consegui buscar o CEP agora — preencha o endereço na mão.";
   });
 });
+
+function locBankChaveIgual(a,b){
+  a=String(a||"").trim();b=String(b||"").trim();
+  if(!a||!b)return false;
+  if(a.toLowerCase()===b.toLowerCase())return true;
+  var da=a.replace(/\D/g,""),db=b.replace(/\D/g,"");
+  return da.length>=10&&da===db&&!/[@a-zA-Z]/.test(a+b);
+}
 function locBankValor(id){
   var el=document.querySelector(".app-tab.active #"+id)||document.getElementById(id);
   return el?String(el.value||"").trim():"";
@@ -14903,6 +14915,13 @@ function locBankAcao(acao){
   if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
   if(locBankState.busy)return true;
   if(acao==="bank-ativar"){
+    if(!locBankChaveIgual(locBankValor("bank-chave"),locBankValor("bank-chave-confirma"))){
+      var erroChave=document.querySelector(".app-tab.active #bank-chave-erro")||document.getElementById("bank-chave-erro");
+      if(erroChave)erroChave.textContent="⚠️ As duas chaves Pix não estão iguais. Confira e digite a mesma chave nos dois campos.";
+      var campoConfirma=document.querySelector(".app-tab.active #bank-chave-confirma")||document.getElementById("bank-chave-confirma");
+      if(campoConfirma)campoConfirma.focus();
+      return true;
+    }
     var dadosBank={action:"bank_ativar",
       nome:locBankValor("bank-nome"),cpf_cnpj:locBankValor("bank-cpf"),
       data_nascimento:locBankValor("bank-nasc"),email:locBankValor("bank-email"),
@@ -14919,8 +14938,15 @@ function locBankAcao(acao){
     return true;
   }
   if(acao==="bank-chave-salvar"){
+    var chaveNova=locBankValor("bank-chave-nova");
+    if(!locBankChaveIgual(chaveNova,locBankValor("bank-chave-nova-confirma"))){
+      toast("⚠️ As duas chaves Pix não estão iguais. Digite a mesma chave nos dois campos.");
+      var campoNovaConfirma=document.querySelector(".app-tab.active #bank-chave-nova-confirma")||document.getElementById("bank-chave-nova-confirma");
+      if(campoNovaConfirma)campoNovaConfirma.focus();
+      return true;
+    }
     locBankState.busy=true;locBankState.erro="";locBankRender();
-    locCall({action:"bank_chave",chave_pix:locBankValor("bank-chave-nova")})
+    locCall({action:"bank_chave",chave_pix:chaveNova})
     .then(function(data){locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;locBankState.chaveAberta=false;locBankRender();toast("✅ Chave Pix salva!")},
       function(err){locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender()});
     return true;
