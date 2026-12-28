@@ -7729,7 +7729,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0909";
+const APP_VERSION = "2026-12-28-0912";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15365,8 +15365,10 @@ function locPayCadastroDocumentoHTML(){
     (url
       ?'<a class="pay-cadastro-cta pay-doc-link" data-pay-doc-link href="'+esc(url)+'" rel="noopener">Enviar documento →</a>'+
        '<p class="loc-rec-nota" style="text-align:center;margin-top:12px">Abre nesta mesma aba. Ao terminar, você volta direto para o Alerta Pay.</p>'
-      :'<p class="pay-quiz-erro" role="status">Preparando a página segura de envio…</p>'+
-       '<button class="pay-cadastro-cta pay-quiz-cta" data-loc-action="bank-cadastro-doc-atualizar" type="button">Tentar de novo →</button>')+
+      :(bank.documento_pendente&&locPayDocUploadHTML(bank)
+        ?'<div class="pay-card">'+locPayDocUploadHTML(bank)+'</div>'
+        :'<p class="pay-quiz-erro" role="status">Preparando a página segura de envio…</p>'+
+         '<button class="pay-cadastro-cta pay-quiz-cta" data-loc-action="bank-cadastro-doc-atualizar" type="button">Tentar de novo →</button>'))+
     '<button class="btn btn-ghost btn-block pay-doc-secundario" data-loc-action="bank-cadastro-documento-fechar" type="button" style="padding:16px;font-size:16.5px">Ver minha conta</button>';
 }
 function locPayCadastroHTML(){
@@ -15477,11 +15479,11 @@ window.addEventListener("pageshow",function(e){
   if(e.persisted)locPayDocumentoRetornou();
 });
 function locPayCadastroDocumentoAtualizar(tentativas){
-  if(locState.local||locBankDocUrl(locBankState.bank)){locPayCadastroRender();return}
+  if(locState.local||locBankDocUrl(locBankState.bank)||(locBankState.bank&&locBankState.bank.documento_pendente)){locPayCadastroRender();return}
   locCall({action:"bank_status"}).then(function(data){
     if(data&&data.bank)locBankState.bank=data.bank;
     if(payCadastroEtapa==="documento")locPayCadastroRender();
-    if(!locBankDocUrl(locBankState.bank)&&tentativas>0)
+    if(!locBankDocUrl(locBankState.bank)&&!(locBankState.bank&&locBankState.bank.documento_pendente)&&tentativas>0)
       setTimeout(function(){locPayCadastroDocumentoAtualizar(tentativas-1)},2000);
   },function(){
     if(tentativas>0)setTimeout(function(){locPayCadastroDocumentoAtualizar(tentativas-1)},2000);
@@ -15509,6 +15511,35 @@ document.addEventListener("keydown",function(e){
   }
   if(e.key==="Escape"&&payCadastroAberto&&!locBankState.busy)locPayCadastroFechar();
 });
+function locPayDocRotulo(g){
+  if(g&&g.type==="IDENTIFICATION")return "📄 Foto da CNH ou RG";
+  if(g&&g.type==="IDENTIFICATION_SELFIE")return "🤳 Selfie do seu rosto";
+  return "📄 "+esc((g&&g.description)||"Documento");
+}
+function locPayDocUploadHTML(bank){
+  var grupos=(bank&&bank.documento_grupos||[]).filter(function(g){return g&&g.id&&!g.onboarding_url});
+  if(!grupos.length)return "";
+  return grupos.map(function(g,i){
+    var selfie=g.type==="IDENTIFICATION_SELFIE";
+    return '<label class="loc-bank-campo" style="display:block;margin:12px 0"><span>'+locPayDocRotulo(g)+'</span>'+
+      '<input type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*,application/pdf"'+
+      (selfie?' capture="user"':'')+' style="display:block;width:100%;margin-top:8px"></label>';
+  }).join("")+
+  '<button class="btn btn-accent btn-block" data-loc-action="bank-documento-enviar" type="button" style="padding:16px;font-size:16.5px" '+
+  (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
+  (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Enviando…</span>':"📄 Enviar documento")+'</button>';
+}
+function locPayDocAvisoHTML(bank){
+  if(!bank||!bank.documento_pendente)return "";
+  var url=locBankDocUrl(bank);
+  return '<div class="vt-aviso" id="bank-doc-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
+    (bank.documento_rejeitado?'O documento enviado não foi aceito. Envie de novo, por favor.<br><br>':'')+
+    'Para liberar sua conta, envie uma foto da sua <b>CNH ou RG</b> e tire uma <b>selfie</b>. Leva 2 minutinhos.<br><br>'+
+    (url
+      ?'<a class="btn btn-accent btn-block" id="bank-doc-enviar" data-pay-doc-link href="'+esc(url)+'" rel="noopener" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'
+      :locPayDocUploadHTML(bank))+
+    '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
+}
 function locBankRender(){
   var el=document.querySelector(".app-tab.active #bank-app-root, .app-tab.active #loc-bank")||
     document.getElementById("bank-app-root")||document.getElementById("loc-bank");
@@ -15548,14 +15579,9 @@ function locBankRender(){
     :"⏳ Conta em ativação — conferindo seus dados";
   var corpo2="";
   if(!isApp)corpo2+='<div class="cp-row"><span>Situação</span><b>'+esc(situacao)+'</b></div>';
-  var docPendente=bank.documento_pendente&&bank.documento_url&&/^https:\/\//.test(bank.documento_url);
-  if(docPendente){
-    corpo2+='<div class="vt-aviso" id="bank-doc-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
-      (bank.documento_rejeitado?'O documento enviado não foi aceito. Envie de novo, por favor.<br><br>':'')+
-      'Para liberar sua conta, envie uma foto da sua <b>CNH ou RG</b> e tire uma <b>selfie</b> na página segura que abre no botão abaixo. Leva 2 minutinhos.<br><br>'+
-      '<a class="btn btn-accent btn-block" id="bank-doc-enviar" data-pay-doc-link href="'+esc(bank.documento_url)+'" rel="noopener" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'+
-      '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
-  }else if(bank.status==="recusada"&&isApp){
+  var docPendente=!!bank.documento_pendente;
+  var corpoDoc=locPayDocAvisoHTML(bank);
+  if(!docPendente&&bank.status==="recusada"&&isApp){
     corpo2+='<div class="vt-aviso" role="status">🔴 <b>Cadastro recusado.</b> Confira seus dados e fale com o suporte.</div>';
   }
   if(!docPendente&&bank.status!=="aprovada"&&bank.status!=="recusada"){
@@ -15593,9 +15619,10 @@ function locBankRender(){
     }).join("");
   }
   el.innerHTML=isApp
-    ?locPayHeroHTML(bank)+locPayAtivacaoHTML(bank)+locPayTarifasHTML()+
+    ?locPayHeroHTML(bank)+(corpoDoc?'<div class="pay-card">'+corpoDoc+'</div>':"")+
+      locPayAtivacaoHTML(bank)+locPayTarifasHTML()+
       (corpo2?'<div class="pay-card">'+corpo2+'</div>':"")
-    :html+corpo2;
+    :html+corpoDoc+corpo2;
   if(payCadastroAberto&&payCadastroEtapa!=="documento")locPayCadastroFechar();
 }
 
@@ -15757,6 +15784,49 @@ function locBankAcao(acao){
         payCadastroEtapa="dados";
         locBankRender();locPayCadastroRender();locPayCadastroFocar();
       });
+    return true;
+  }
+  if(acao==="bank-documento-enviar"){
+    var inputs=Array.prototype.slice.call(document.querySelectorAll(".bank-doc-file"));
+    if(!inputs.length){toast("⚠️ Escolha a foto do documento.");return true}
+    for(var di=0;di<inputs.length;di++){
+      if(!inputs[di].files||!inputs[di].files[0]){
+        toast("⚠️ Falta escolher: "+inputs[di].closest("label").querySelector("span").textContent);
+        inputs[di].focus();return true;
+      }
+      if(inputs[di].files[0].size>8000000){toast("⚠️ Foto muito grande. Envie até 8 MB.");return true}
+    }
+    locBankState.busy=true;locBankState.erro="";locBankRender();locPayCadastroRender();
+    var fila=inputs.slice();
+    (function enviarProximo(){
+      var input=fila.shift();
+      if(!input){
+        locBankState.busy=false;locBankRender();locPayCadastroRender();
+        toast(locBankState.bank&&locBankState.bank.documento_pendente
+          ?"✅ Documento enviado. Se faltar outro, envie aqui."
+          :"✅ Documento enviado! Agora é só aguardar a análise.");
+        return;
+      }
+      var file=input.files[0],reader=new FileReader();
+      reader.onload=function(){
+        locCall({action:"bank_documento",grupo_id:input.getAttribute("data-grupo-id"),
+          nome:file.name,mime:file.type||"image/jpeg",
+          arquivo_base64:String(reader.result||"").split(",")[1]||""})
+        .then(function(data){
+          if(data&&data.bank)locBankState.bank=data.bank;
+          enviarProximo();
+        },function(err){
+          locBankState.busy=false;locBankState.erro=locErroMsg(err);
+          locBankRender();locPayCadastroRender();
+          toast("⚠️ "+locBankState.erro);
+        });
+      };
+      reader.onerror=function(){
+        locBankState.busy=false;locBankRender();locPayCadastroRender();
+        toast("⚠️ Não consegui ler o arquivo. Tente de novo.");
+      };
+      reader.readAsDataURL(file);
+    })();
     return true;
   }
   if(acao==="bank-chave-salvar"){
@@ -22730,6 +22800,11 @@ function renderPainelAlertaPay(force){
     titulo="Confira seus dados do Alerta Pay";
     texto="Seu cadastro foi recusado na conferência. Abra o Alerta Pay para ver o que fazer.";
     botao="Ver meu Alerta Pay \u2192";
+  }else if(painelPayState.docPendente){
+    pill='<span class="pay-pill">Falta documento</span>';
+    titulo="Falta enviar seu documento";
+    texto="Sua conta Alerta Pay só libera depois da foto da CNH ou RG + selfie. Leva 2 minutinhos.";
+    botao="Enviar documento \u2192";
   }else if(st&&st!=="nao_ativado"&&st!=="erro"&&st!=="desconhecido"){
     pill='<span class="pay-pill">Em ativação</span>';
     titulo="Sua conta Alerta Pay está em ativação";
@@ -22756,6 +22831,7 @@ function renderPainelAlertaPay(force){
     locCall({action:"bank_status"}).then(function(data){
       painelPayState.checking=false;
       painelPayState.status=(data&&data.bank&&data.bank.status)||"desconhecido";
+      painelPayState.docPendente=!!(data&&data.bank&&data.bank.documento_pendente);
       renderPainelAlertaPay();
     },function(){
       painelPayState.checking=false;
