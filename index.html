@@ -7569,7 +7569,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0842";
+const APP_VERSION = "2026-12-28-0846";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -22201,13 +22201,47 @@ function renderPainelCarousel(alertBox,ordered){
 /* Cartão de propaganda do Alerta Pay no Painel (Andrew, 2026-12-28):
    retangular azul, logo Alerta Pay, logo abaixo do "Olá" e do
    subtítulo. Aparece com plano ativo em qualquer situação da conta,
-   com a chamada certa: abrir conta, acompanhar a ativação ou entrar. */
+   com a chamada certa: abrir conta, acompanhar a ativação ou entrar.
+   Rolou o Painel e o cartão saiu da tela por cima, ele some de vez:
+   não volta ao rolar pra cima nem trocando de aba — só atualizando
+   a página (a marca vive só na memória, nada é salvo). */
 var painelPayState={status:null,checking:false,lastTry:0,who:null};
+var painelPaySumiu=false;
+var painelPayVista=false;
+var painelPayObserver=null;
+function painelPayObservar(box){
+  if(painelPayObserver){painelPayObserver.disconnect();painelPayObserver=null}
+  if(painelPaySumiu||!("IntersectionObserver" in window))return;
+  var el=box.querySelector(".painel-pay-card");
+  if(!el)return;
+  painelPayObserver=new IntersectionObserver(function(entries){
+    var e=entries[0];
+    if(!e||!document.contains(el))return;
+    if(e.isIntersecting){painelPayVista=true;return}
+    /* só some depois de ter aparecido e saído por cima (rolando pra
+       baixo); aba escondida / Painel fora da tela não conta */
+    if(!painelPayVista||e.boundingClientRect.bottom>0)return;
+    if(!el.getClientRects().length)return;
+    painelPaySumiu=true;
+    if(painelPayObserver){painelPayObserver.disconnect();painelPayObserver=null}
+    var prox=box.nextElementSibling;
+    var topoAntes=prox?prox.getBoundingClientRect().top:null;
+    box.innerHTML="";
+    /* compensa a altura retirada pra tela não pular (se o navegador
+       já compensou sozinho, a diferença é zero) */
+    if(prox&&topoAntes!==null){
+      var delta=topoAntes-prox.getBoundingClientRect().top;
+      if(delta>0)window.scrollTo({top:Math.max(0,window.scrollY-delta),behavior:"instant"});
+    }
+  },{threshold:0});
+  painelPayObserver.observe(el);
+}
 function renderPainelAlertaPay(force){
   var box=document.getElementById("painel-alerta-pay");
   if(!box)return;
   var who=(state.profile&&state.profile.id)||state.userName||"";
   if(painelPayState.who!==who){painelPayState={status:null,checking:false,lastTry:0,who:who}}
+  if(painelPaySumiu){box.innerHTML="";return}
   if(!state.logged||!planActiveNow()){box.innerHTML="";return}
   var st=painelPayState.status;
   var pill,titulo,texto,botao,abrirForm=false;
@@ -22239,6 +22273,7 @@ function renderPainelAlertaPay(force){
     '<button class="painel-pay-btn" data-tab="alerta-bank"'+(abrirForm?' data-pay-abrir-conta':'')+' type="button">'+botao+'</button></div>';
   var btn=box.querySelector("[data-pay-abrir-conta]");
   if(btn)btn.addEventListener("click",function(){window.__payAbrirForm=true});
+  painelPayObservar(box);
   var stale=Date.now()-painelPayState.lastTry>30000;
   if(!painelPayState.checking&&(painelPayState.status===null||(force&&stale))){
     painelPayState.checking=true;painelPayState.lastTry=Date.now();
