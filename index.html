@@ -6782,7 +6782,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="page-head">
           <div>
             <h1 class="apps-h1"><span class="apps-h1-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg></span>Nossas aplicações</h1>
-            <p>Assinatura de contratos, radar e calculadora — tudo num lugar só, direto do celular.</p>
+            <p>Alerta Pay, contratos, locação, indique e ganhe e mais — tudo num lugar só, direto do celular.</p>
           </div>
         </div>
         <div class="apps-grid" id="apps-grid"></div>
@@ -6796,7 +6796,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
            sobre o que sobra do lucro da operação; custo interno não
            aparece nesta tela. -->
       <section class="app-tab" id="tab-afiliados">
-        <button class="sub-back" data-tab="configuracoes" type="button">← Voltar para Sua conta</button>
+        <button class="sub-back" id="aff-back" data-tab="aplicacoes" type="button">← Voltar para Aplicações</button>
         <div class="page-head">
           <div>
             <h1>🎁 Indique e ganhe</h1>
@@ -7819,7 +7819,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1010";
+const APP_VERSION = "2026-12-28-1012";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8174,7 +8174,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",afiliados:"indique-e-ganhe","afiliados-receber":"indique-e-ganhe/receber",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","alerta-bank":"aplicacoes/alerta-pay","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",afiliados:"aplicacoes/indique-e-ganhe","afiliados-receber":"aplicacoes/indique-e-ganhe/receber",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","alerta-bank":"aplicacoes/alerta-pay","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -8202,6 +8202,7 @@ var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-pl
    (functions/_shared/menu-slots.ts), senão salvar a escolha falha. */
 var MENU_APPS=[
   {id:"alerta-bank",icone:"",curto:"Alerta Pay",nome:"Alerta Pay"},
+  {id:"afiliados",icone:"🎁",curto:"Indique",nome:"Indique e ganhe"},
   {id:"contratos",icone:"📝",curto:"Contratos",nome:"Assinatura de contratos"},
   {id:"financeiro",icone:"💰",curto:"Financeiro",nome:"Financeiro da frota"},
   {id:"consulta-placa",icone:"🔍",curto:"Placa",nome:"Consulta de placa"},
@@ -8242,9 +8243,9 @@ function menuNavTab(tab){
   if(tab==="avisos")return "alertas";
   if(tab==="carro-extra")
     return (typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes";
+  if(tab==="afiliados-receber")return menuSlots.indexOf("afiliados")>=0?"afiliados":"aplicacoes";
   if(menuApp(tab))return menuSlots.indexOf(tab)>=0?tab:"aplicacoes";
   if(tab==="editar-menu")return "aplicacoes";
-  if(tab==="afiliados"||tab==="afiliados-receber")return "configuracoes";
   return tab;
 }
 function renderMenuSlots(){
@@ -8308,6 +8309,8 @@ function routeFromHash(){
     if(appSub==="controle-locacao")return "aplicacoes/controle-locacao";
     if(appSub==="alerta-bank"||appSub==="alerta-pay")
       return (parts[2]||"").toLowerCase()==="cadastro"?"aplicacoes/alerta-pay/cadastro":"aplicacoes/alerta-pay";
+    if(appSub==="indique-e-ganhe")
+      return (parts[2]||"").toLowerCase()==="receber"?"aplicacoes/indique-e-ganhe/receber":"aplicacoes/indique-e-ganhe";
     if(appSub==="editar-menu")return "aplicacoes/editar-menu";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
@@ -9435,6 +9438,14 @@ document.addEventListener("click",function(ev){
 });
 function showTab(tab,opts){
   opts=opts||{};
+  if(tab==="afiliados"&&currentTab!=="afiliados-receber"){
+    var affBack=document.getElementById("aff-back");
+    if(affBack){
+      var affFromConta=currentTab==="configuracoes";
+      affBack.dataset.tab=affFromConta?"configuracoes":"aplicacoes";
+      affBack.textContent=affFromConta?"← Voltar para Sua conta":"← Voltar para Aplicações";
+    }
+  }
   if(tab==="planos"||tab==="plano"){openPlano(opts);return}
   if(!document.getElementById("tab-"+tab))tab="painel";
   if(tab==="configuracoes"){
@@ -9540,7 +9551,7 @@ function applyRoute(route,opts){
       if(!tabOpts.payCadastro&&typeof payCadastroAberto!=="undefined"&&payCadastroAberto&&typeof locPayCadastroFechar==="function")locPayCadastroFechar(false);
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="indique-e-ganhe/receber"?"afiliados-receber":(route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay"||route==="aplicacoes/alerta-pay/cadastro")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab))))))))));
+      var routeTab=(route==="indique-e-ganhe/receber"||route==="aplicacoes/indique-e-ganhe/receber")?"afiliados-receber":(route==="aplicacoes/indique-e-ganhe"?"afiliados":(route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay"||route==="aplicacoes/alerta-pay/cadastro")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -11682,6 +11693,9 @@ var APLICACOES=[
   {id:"controle-locacao",icone:"🔑",nome:"Controle de locação",
    descricao:"Alugou seu carro? Controle pagamentos, fotos e devolução.",
    tab:"controle-locacao",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
+  {id:"afiliados",icone:"🎁",nome:"Indique e ganhe",
+   descricao:"Ganhe 10% recorrente do lucro enquanto a pessoa indicada permanecer.",
+   tab:"afiliados",estado:"Grátis",estadoClasse:"is-free",seloNovo:true},
   {id:"radar",icone:"🎯",nome:"Radar de tag",
    descricao:"Encontre a tag escondida no seu carro.",
    tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
