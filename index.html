@@ -3756,7 +3756,7 @@ body.pay-app-ativo .app-shell{grid-template-columns:1fr}
 .pay-doc-previa.tem-arquivo{border-style:solid;border-color:#22c55e;background:#f0fdf4;color:#166534}
 .pay-doc-previa-nome{word-break:break-all;font-size:14px}
 .pay-doc-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pay-doc-btns.sem-pdf{grid-template-columns:1fr 1fr}
+.pay-doc-btns.sem-pdf{grid-template-columns:1fr}
 .pay-doc-btns .btn{padding:14px 4px;font-size:14.5px;line-height:1.3;text-align:center;border-radius:15px;cursor:pointer}
 .pay-doc-trocar{margin-top:10px;font-size:14.5px;color:#6b7280;text-align:center}
 /* Tela de documento igual aos prints do Andrew (2026-12-28) */
@@ -3796,8 +3796,7 @@ body.pay-app-ativo .app-shell{grid-template-columns:1fr}
 .pay-selfie-fechar{border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#0a2a5e;font:inherit;font-weight:900;padding:11px 18px;cursor:pointer}
 .pay-selfie-instrucao{position:absolute;left:16px;right:16px;bottom:26px;text-align:center;color:#fff;font-size:21px;font-weight:900;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 .pay-selfie-contagem{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);color:#fff;font-size:92px;font-weight:900;text-shadow:0 2px 18px rgba(0,0,0,.8);pointer-events:none}
-.pay-selfie-rodape{padding:16px;background:#000;display:flex;gap:12px}
-.pay-selfie-rodape .btn{flex:1;padding:16px;font-size:16.5px;border-radius:16px}
+.pay-selfie-rodape{padding:14px 16px;background:#000;color:#fff;text-align:center;font-size:15.5px;font-weight:800}
 
 
 
@@ -7796,7 +7795,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0939";
+const APP_VERSION = "2026-12-28-0946";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15620,7 +15619,7 @@ function locPayDocUploadHTML(bank){
       var nome=selfie?"Selfie":(g.type==="IDENTIFICATION"?"CNH ou RG":esc(g.description||"Documento"));
       var desc=escolhido
         ?(escolhido.pdf?"PDF escolhido ✓":"Foto escolhida ✓")
-        :(selfie?"Em lugar claro, sem óculos nem boné."
+        :(selfie?"Só câmera ao vivo, em lugar claro, sem óculos nem boné."
           :"Foto ou PDF, sem reflexo e com tudo legível.");
       var pill=escolhido?"Trocar":(selfie?"Tirar":"Enviar");
       var icone=(escolhido&&!escolhido.pdf)
@@ -15638,12 +15637,12 @@ function locPayDocUploadHTML(bank){
             (selfie
               ?'<button class="btn btn-accent" type="button" data-pay-selfie-cam="'+esc(g.id)+'">📸 Abrir câmera</button>'
               :'<label class="btn btn-accent" for="'+base+'cam">📸 Tirar foto</label>')+
-            '<label class="btn btn-ghost" for="'+base+'gal">🖼️ Galeria</label>'+
+            (selfie?"":'<label class="btn btn-ghost" for="'+base+'gal">🖼️ Galeria</label>')+
             (selfie?"":'<label class="btn btn-ghost" for="'+base+'pdf">📄 PDF</label>')+
           '</div>'+
         '</div>'+
-        '<input id="'+base+'cam" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" capture="'+(selfie?"user":"environment")+'" hidden>'+
-        '<input id="'+base+'gal" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" hidden>'+
+        (selfie?"":'<input id="'+base+'cam" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" capture="environment" hidden>'+
+        '<input id="'+base+'gal" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" hidden>')+
         (selfie?"":'<input id="'+base+'pdf" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="application/pdf,.pdf" hidden>')+
       '</div>';
     }).join("")+
@@ -15715,7 +15714,7 @@ function locPaySelfieCapturar(){
 }
 function locPaySelfieCamera(grupoId){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    toast("⚠️ Câmera não disponível aqui. Envie a selfie pela galeria.");
+    toast("⚠️ Câmera não disponível aqui. A selfie precisa ser tirada ao vivo, pela câmera do celular.");
     return;
   }
   locPaySelfieFechar();
@@ -15732,9 +15731,7 @@ function locPaySelfieCamera(grupoId){
     '<div class="pay-selfie-contagem" id="pay-selfie-contagem" aria-hidden="true"></div>'+
     '<p class="pay-selfie-instrucao" id="pay-selfie-instrucao" role="status">Coloque o rosto dentro da moldura</p>'+
     '</div>'+
-    '<div class="pay-selfie-rodape">'+
-    '<button class="btn btn-accent" type="button" data-pay-selfie-tirar>📸 Tirar agora</button>'+
-    '</div>';
+    '<div class="pay-selfie-rodape">A foto é tirada automaticamente quando seu rosto estiver certo na moldura.</div>';
   document.body.appendChild(ov);
   navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false})
   .then(function(stream){
@@ -15760,7 +15757,7 @@ function locPaySelfieCamera(grupoId){
       if(!video.videoWidth||locPaySelfieCapturando)return;
       var agora=Date.now();
       if(!detector){
-        avaliar("espera","Posicione o rosto dentro da moldura e toque em \u201cTirar agora\u201d");
+        avaliar("fora","Este navegador não reconhece o rosto na moldura. Abra no Chrome do celular para tirar a selfie ao vivo.");
         return;
       }
       if(detectando)return;
@@ -15774,7 +15771,7 @@ function locPaySelfieCamera(grupoId){
         }
         if(!avisou30&&agora-inicio>30000){
           avisou30=true;
-          toast("Ainda não deu? Deixe o rosto dentro da moldura, em lugar claro, ou toque em Tirar agora.");
+          toast("Ainda não deu? Deixe o rosto dentro da moldura, em lugar claro e segure firme.");
         }
         if(!rostos||!rostos.length){avaliar("fora","Não estou vendo seu rosto. Coloque o rosto dentro da moldura");return}
         if(rostos.length>1){avaliar("fora","Deixe só o seu rosto dentro da moldura");return}
@@ -15814,7 +15811,7 @@ function locPaySelfieCamera(grupoId){
     },350);
   },function(){
     locPaySelfieFechar();
-    toast("⚠️ Não consegui abrir a câmera. Permita a câmera ou envie a selfie pela galeria.");
+    toast("⚠️ Não consegui abrir a câmera. Permita a câmera para tirar a selfie ao vivo.");
   });
 }
 document.addEventListener("click",function(e){
@@ -15822,7 +15819,6 @@ document.addEventListener("click",function(e){
   var abrir=e.target.closest("[data-pay-selfie-cam]");
   if(abrir){locPaySelfieCamera(abrir.getAttribute("data-pay-selfie-cam"));return}
   if(e.target.closest("[data-pay-selfie-fechar]")){locPaySelfieFechar();return}
-  if(e.target.closest("[data-pay-selfie-tirar]")){locPaySelfieCapturar();return}
 });
 function locPayDocAvisoHTML(bank){
   if(!bank||!bank.documento_pendente)return "";
