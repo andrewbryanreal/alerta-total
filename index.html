@@ -7819,7 +7819,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1009";
+const APP_VERSION = "2026-12-28-1010";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -23337,7 +23337,7 @@ function renderPainelAlertaPay(force){
     '<button class="painel-pay-btn" data-tab="alerta-bank"'+(abrirForm?' data-pay-abrir-conta':'')+' type="button">'+botao+'</button></div>'+
     '<div class="painel-pay-card">'+
     '<div class="painel-pay-top"><span class="painel-pay-brand">🎁 Indique <em>e ganhe</em></span><span class="pay-pill">10%</span></div>'+
-    '<h2>Indique e ganhe 10% todo mês.</h2><p>Você ganha 10% do lucro todo mês que a pessoa indicada pagar o plano — e também a cada aluguel que ela receber pelo Alerta Pay.</p>'+
+    '<h2>Ganhe 10% recorrente indicando.</h2><p>Você ganha 10% do lucro da operação todo mês, enquanto a pessoa indicada permanecer — no plano e a cada aluguel que ela receber pelo Alerta Pay.</p>'+
     '<button class="painel-pay-btn" data-tab="afiliados" type="button">Quero indicar \u2192</button></div>'+
     '</div><div class="painel-ads-dots"><button class="painel-ads-dot on" data-ad-dot="0" type="button" aria-label="Anúncio 1"></button><button class="painel-ads-dot" data-ad-dot="1" type="button" aria-label="Anúncio 2"></button></div></div>';
   var btn=box.querySelector("[data-pay-abrir-conta]");
