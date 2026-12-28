@@ -3746,6 +3746,20 @@ body.pay-app-ativo .app-shell{grid-template-columns:1fr}
 .pay-quiz-progresso{margin:0 0 26px}.pay-quiz-progresso-top{display:flex;justify-content:space-between;gap:14px;color:var(--ink2);font-size:15px;font-weight:800;margin-bottom:10px}.pay-quiz-barra{height:9px;border-radius:999px;background:var(--line);overflow:hidden}.pay-quiz-barra i{display:block;height:100%;border-radius:inherit;background:#ffc400;transition:width .25s ease}
 .pay-quiz-card{padding:30px 26px;border-radius:28px}.pay-quiz-card h2{font-size:29px;line-height:1.2;letter-spacing:-.025em;color:var(--brand-ink);margin:0 0 10px}.pay-quiz-ajuda{font-size:17.5px;line-height:1.5;color:var(--ink2);margin:0 0 24px}.pay-quiz-card .loc-bank-campo{margin:0}.pay-quiz-card .loc-bank-campo span{font-size:16px;margin-bottom:9px}.pay-quiz-card .loc-bank-campo input{padding:18px 16px;border-radius:16px;font-size:18px}.pay-quiz-erro{min-height:24px;color:#b91c1c;font-weight:800;font-size:15.5px;line-height:1.45;margin:12px 0 0}.pay-quiz-cta{margin-top:18px}.pay-quiz-cta[disabled]{opacity:.65;cursor:wait}.pay-quiz-acoes{display:flex;gap:12px;margin-top:18px;align-items:stretch}.pay-quiz-acoes .pay-quiz-cta{flex:1 1 auto;width:auto;margin-top:0;padding:20px 14px;font-size:19px}.pay-quiz-voltar{flex:0 0 auto;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--brand-ink);padding:20px 18px;font:inherit;font-size:18px;font-weight:900;cursor:pointer}.pay-quiz-voltar:active{transform:translateY(1px)}.pay-quiz-voltar:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}.pay-quiz-voltar[disabled]{opacity:.65;cursor:wait}
 .pay-doc-icone{width:76px;height:76px;border-radius:24px;background:#fff3c4;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:24px}.pay-doc-card{padding:28px 26px;border-radius:28px}.pay-doc-passo{display:flex;gap:16px;padding:17px 0;border-top:1.5px solid var(--line)}.pay-doc-passo:first-child{border-top:0;padding-top:2px}.pay-doc-passo:last-child{padding-bottom:2px}.pay-doc-num{flex:none;width:42px;height:42px;border-radius:50%;background:#ffc400;color:#0a2a5e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}.pay-doc-passo h2{font-size:20px;color:var(--brand-ink);margin:2px 0 6px}.pay-doc-passo p{font-size:16.5px;line-height:1.5;color:var(--ink2);margin:0}.pay-doc-link{display:block;text-align:center;text-decoration:none;box-sizing:border-box}.pay-doc-secundario{margin-top:12px}
+/* Upload de documento do Alerta Pay (Andrew, 2026-12-28): botoes
+   bonitos camera/galeria/PDF com previa, sem input cru */
+.pay-doc-upload{margin:14px 0;text-align:left}
+.pay-doc-upload-titulo{font-weight:900;font-size:17px;color:var(--brand-ink);margin:0 0 10px}
+.pay-doc-previa{border:2px dashed #c9ced6;border-radius:18px;background:#f7f8fa;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;color:#6b7280;font-size:15px;font-weight:700;margin-bottom:12px;overflow:hidden}
+.pay-doc-previa .pay-doc-previa-icone{font-size:36px;line-height:1}
+.pay-doc-previa img{max-width:100%;max-height:240px;border-radius:12px;display:block}
+.pay-doc-previa.tem-arquivo{border-style:solid;border-color:#22c55e;background:#f0fdf4;color:#166534}
+.pay-doc-previa-nome{word-break:break-all;font-size:14px}
+.pay-doc-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay-doc-btns.sem-pdf{grid-template-columns:1fr 1fr}
+.pay-doc-btns .btn{padding:14px 4px;font-size:14.5px;line-height:1.3;text-align:center;border-radius:15px;cursor:pointer}
+.pay-doc-trocar{margin-top:10px;font-size:14.5px;color:#6b7280;text-align:center}
+
 /* Alerta Pay branco/cinza (Andrew, 2026-12-28): identidade propria,
    diferente do azul/amarelo do Alerta Total — branco, cinza e grafite */
 body.pay-app-ativo{background:#f4f5f7}
@@ -15517,19 +15531,77 @@ function locPayDocRotulo(g){
   if(g&&g.type==="IDENTIFICATION_SELFIE")return "🤳 Selfie do seu rosto";
   return "📄 "+esc((g&&g.description)||"Documento");
 }
+var locPayDocEscolhidos={};
+function locPayDocPreviaHTML(g){
+  var esc0=locPayDocEscolhidos[g.id];
+  if(!esc0){
+    var selfie=g.type==="IDENTIFICATION_SELFIE";
+    return '<div class="pay-doc-previa" data-pay-doc-previa="'+esc(g.id)+'">'+
+      '<span class="pay-doc-previa-icone" aria-hidden="true">'+(selfie?"🤳":"🪪")+'</span>'+
+      '<span>'+(selfie?"Sua selfie aparece aqui":"A foto do documento aparece aqui")+'</span></div>';
+  }
+  if(esc0.pdf){
+    return '<div class="pay-doc-previa tem-arquivo" data-pay-doc-previa="'+esc(g.id)+'">'+
+      '<span class="pay-doc-previa-icone" aria-hidden="true">📄</span>'+
+      '<span>✅ PDF escolhido</span>'+
+      '<span class="pay-doc-previa-nome">'+esc(esc0.nome)+'</span></div>';
+  }
+  return '<div class="pay-doc-previa tem-arquivo" data-pay-doc-previa="'+esc(g.id)+'">'+
+    '<img src="'+esc(esc0.url)+'" alt="Prévia do arquivo escolhido">'+
+    '<span>✅ Foto escolhida — confira se está legível</span></div>';
+}
 function locPayDocUploadHTML(bank){
   var grupos=(bank&&bank.documento_grupos||[]).filter(function(g){return g&&g.id&&!g.onboarding_url});
   if(!grupos.length)return "";
   return grupos.map(function(g,i){
     var selfie=g.type==="IDENTIFICATION_SELFIE";
-    return '<label class="loc-bank-campo" style="display:block;margin:12px 0"><span>'+locPayDocRotulo(g)+'</span>'+
-      '<input type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*,application/pdf"'+
-      (selfie?' capture="user"':'')+' style="display:block;width:100%;margin-top:8px"></label>';
+    var base="bank-doc-"+i+"-";
+    var escolhido=!!locPayDocEscolhidos[g.id];
+    return '<div class="pay-doc-upload" data-pay-doc-grupo="'+esc(g.id)+'">'+
+      '<p class="pay-doc-upload-titulo">'+locPayDocRotulo(g)+'</p>'+
+      locPayDocPreviaHTML(g)+
+      '<div class="vt-foto-btns pay-doc-btns'+(selfie?" sem-pdf":"")+'">'+
+        '<label class="btn btn-accent" for="'+base+'cam">📸 '+(selfie?"Tirar selfie":"Tirar foto")+'</label>'+
+        '<label class="btn btn-ghost" for="'+base+'gal">🖼️ Galeria</label>'+
+        (selfie?"":'<label class="btn btn-ghost" for="'+base+'pdf">📄 PDF</label>')+
+      '</div>'+
+      (escolhido?'<p class="pay-doc-trocar">Quer trocar? Toque em um dos botões de novo.</p>':"")+
+      '<input id="'+base+'cam" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" capture="'+(selfie?"user":"environment")+'" hidden>'+
+      '<input id="'+base+'gal" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="image/*" hidden>'+
+      (selfie?"":'<input id="'+base+'pdf" type="file" class="bank-doc-file" data-grupo-id="'+esc(g.id)+'" accept="application/pdf,.pdf" hidden>')+
+    '</div>';
   }).join("")+
-  '<button class="btn btn-accent btn-block" data-loc-action="bank-documento-enviar" type="button" style="padding:16px;font-size:16.5px" '+
+  '<button class="btn btn-accent btn-block" data-loc-action="bank-documento-enviar" type="button" style="padding:16px;font-size:16.5px;margin-top:6px" '+
   (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
   (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Enviando…</span>':"📄 Enviar documento")+'</button>';
 }
+document.addEventListener("change",function(e){
+  var input=e.target;
+  if(!input||!input.classList||!input.classList.contains("bank-doc-file"))return;
+  var file=input.files&&input.files[0];
+  if(!file)return;
+  var grupoId=input.getAttribute("data-grupo-id");
+  if(file.size>8000000){toast("⚠️ Arquivo muito grande. Envie até 8 MB.");input.value="";return}
+  var pdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
+  if(!pdf&&file.type&&file.type.indexOf("image/")!==0){
+    toast("⚠️ Envie uma foto ou o PDF do documento.");input.value="";return;
+  }
+  var anterior=locPayDocEscolhidos[grupoId];
+  if(anterior&&anterior.url)URL.revokeObjectURL(anterior.url);
+  locPayDocEscolhidos[grupoId]={file:file,nome:file.name||"documento",pdf:pdf,
+    url:pdf?"":URL.createObjectURL(file)};
+  var grupos=(locBankState.bank&&locBankState.bank.documento_grupos)||[];
+  var g=null;
+  for(var i=0;i<grupos.length;i++)if(grupos[i].id===grupoId)g=grupos[i];
+  if(!g)g={id:grupoId};
+  var previas=document.querySelectorAll('[data-pay-doc-previa="'+grupoId+'"]');
+  for(var j=0;j<previas.length;j++){
+    var tmp=document.createElement("div");
+    tmp.innerHTML=locPayDocPreviaHTML(g);
+    previas[j].replaceWith(tmp.firstChild);
+  }
+  toast(pdf?"✅ PDF escolhido. Agora toque em Enviar documento.":"✅ Foto escolhida. Confira a prévia e toque em Enviar documento.");
+});
 function locPayDocAvisoHTML(bank){
   if(!bank||!bank.documento_pendente)return "";
   var url=locBankDocUrl(bank);
@@ -15788,29 +15860,33 @@ function locBankAcao(acao){
     return true;
   }
   if(acao==="bank-documento-enviar"){
-    var inputs=Array.prototype.slice.call(document.querySelectorAll(".bank-doc-file"));
-    if(!inputs.length){toast("⚠️ Escolha a foto do documento.");return true}
-    for(var di=0;di<inputs.length;di++){
-      if(!inputs[di].files||!inputs[di].files[0]){
-        toast("⚠️ Falta escolher: "+inputs[di].closest("label").querySelector("span").textContent);
-        inputs[di].focus();return true;
+    var gruposDoc=((locBankState.bank&&locBankState.bank.documento_grupos)||[])
+      .filter(function(g){return g&&g.id&&!g.onboarding_url});
+    if(!gruposDoc.length){toast("⚠️ Escolha a foto do documento.");return true}
+    for(var di=0;di<gruposDoc.length;di++){
+      if(!locPayDocEscolhidos[gruposDoc[di].id]){
+        toast("⚠️ Falta escolher: "+locPayDocRotulo(gruposDoc[di]).replace(/<[^>]+>/g,""));
+        var alvo=document.querySelector('[data-pay-doc-grupo="'+gruposDoc[di].id+'"]');
+        if(alvo)alvo.scrollIntoView({behavior:"smooth",block:"center"});
+        return true;
       }
-      if(inputs[di].files[0].size>8000000){toast("⚠️ Foto muito grande. Envie até 8 MB.");return true}
     }
     locBankState.busy=true;locBankState.erro="";locBankRender();locPayCadastroRender();
-    var fila=inputs.slice();
+    var fila=gruposDoc.slice();
     (function enviarProximo(){
-      var input=fila.shift();
-      if(!input){
-        locBankState.busy=false;locBankRender();locPayCadastroRender();
+      var grupo=fila.shift();
+      if(!grupo){
+        locBankState.busy=false;locPayDocEscolhidos={};
+        locBankRender();locPayCadastroRender();
         toast(locBankState.bank&&locBankState.bank.documento_pendente
           ?"✅ Documento enviado. Se faltar outro, envie aqui."
           :"✅ Documento enviado! Agora é só aguardar a análise.");
         return;
       }
-      var file=input.files[0],reader=new FileReader();
+      var escolhido=locPayDocEscolhidos[grupo.id];
+      var file=escolhido.file,reader=new FileReader();
       reader.onload=function(){
-        locCall({action:"bank_documento",grupo_id:input.getAttribute("data-grupo-id"),
+        locCall({action:"bank_documento",grupo_id:grupo.id,
           nome:file.name,mime:file.type||"image/jpeg",
           arquivo_base64:String(reader.result||"").split(",")[1]||""})
         .then(function(data){
