@@ -7592,7 +7592,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0852";
+const APP_VERSION = "2026-12-28-0854";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15060,22 +15060,113 @@ function locPayCadastroCampos(){
   );
   return campos;
 }
+function locPayCpfValido(d){
+  if(!/^\d{11}$/.test(d)||/^(\d)\1{10}$/.test(d))return false;
+  for(var t=9;t<11;t++){
+    var soma=0;for(var i=0;i<t;i++)soma+=Number(d[i])*(t+1-i);
+    if(((soma*10)%11)%10!==Number(d[t]))return false;
+  }
+  return true;
+}
+function locPayCnpjValido(d){
+  if(!/^\d{14}$/.test(d)||/^(\d)\1{13}$/.test(d))return false;
+  for(var t=12;t<14;t++){
+    var soma=0;for(var i=0;i<t;i++){var peso=t+1-i;if(peso>9)peso-=8;soma+=Number(d[i])*peso}
+    var resto=soma%11,digito=resto<2?0:11-resto;
+    if(digito!==Number(d[t]))return false;
+  }
+  return true;
+}
+function locPayEmailValido(v){
+  if(v.length>254||/\s|\.\.|^\.|\.$/.test(v))return false;
+  var partes=v.split("@");if(partes.length!==2)return false;
+  var local=partes[0],dominio=partes[1];
+  if(!local||local.length>64||!/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+$/.test(local))return false;
+  var rotulos=dominio.split(".");
+  if(rotulos.length<2||rotulos.some(function(r){return !/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(r)}))return false;
+  return /^[A-Za-z]{2,}$/.test(rotulos[rotulos.length-1]);
+}
+function locPayCelularValido(d){
+  if(d.length===13&&d.indexOf("55")===0)d=d.slice(2);
+  if(!/^\d{11}$/.test(d))return false;
+  var ddd=Number(d.slice(0,2));
+  return ddd>=11&&ddd<=99&&d[2]==="9";
+}
+function locPayChavePixValida(v){
+  var digitos=v.replace(/\D/g,"");
+  if(locPayEmailValido(v))return true;
+  if(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(v))return true;
+  if(digitos.length===11&&(locPayCpfValido(digitos)||locPayCelularValido(digitos)))return true;
+  if(digitos.length===13&&locPayCelularValido(digitos))return true;
+  if(digitos.length===14&&locPayCnpjValido(digitos))return true;
+  return false;
+}
+var payCadastroCepInvalido="";
+function locPayCadastroNormalizar(campo,valor){
+  valor=String(valor||"").trim().replace(/\s+/g," ");
+  var digitos=valor.replace(/\D/g,"");
+  if(campo.id==="bank-cpf")return digitos;
+  if(campo.id==="bank-email")return valor.toLowerCase();
+  if(campo.id==="bank-celular"){
+    var d=digitos.length===13&&digitos.indexOf("55")===0?digitos.slice(2):digitos;
+    return d.length===11?"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7):valor;
+  }
+  if(campo.id==="bank-cep")return digitos.length===8?digitos.slice(0,5)+"-"+digitos.slice(5):valor;
+  if(campo.id==="bank-uf")return valor.toUpperCase();
+  if(campo.id==="bank-renda"){
+    var n=Number(valor.replace(/[^\d.,]/g,"").replace(/\./g,"").replace(",","."));
+    return isFinite(n)?n.toFixed(2).replace(".",","):valor;
+  }
+  return valor;
+}
 function locPayCadastroValidar(campo,valor){
   valor=String(valor||"").trim();
   if(!valor)return "Preencha este campo para continuar.";
   var digitos=valor.replace(/\D/g,"");
-  if(campo.id==="bank-nome"&&valor.split(/\s+/).length<2)return "Digite seu nome e sobrenome.";
-  if(campo.id==="bank-cpf"&&digitos.length!==11&&digitos.length!==14)return "Digite um CPF com 11 números ou um CNPJ com 14 números.";
-  if(campo.id==="bank-nasc"){
-    var nasc=new Date(valor+"T12:00:00"),hoje=new Date();
-    if(isNaN(nasc)||nasc>hoje)return "Confira a data de nascimento.";
+  if(campo.id==="bank-nome"){
+    var partes=valor.split(/\s+/);
+    if(valor.length<5||valor.length>100||partes.length<2||partes.some(function(x){return x.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,"").length<2})||/\d/.test(valor))
+      return "Digite seu nome completo, com nome e sobrenome, igual ao documento.";
   }
-  if(campo.id==="bank-email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor))return "Digite um e-mail válido.";
-  if(campo.id==="bank-celular"&&(digitos.length<10||digitos.length>11))return "Digite o celular com DDD.";
-  if(campo.id==="bank-renda"&&!(Number(valor.replace(/\./g,"").replace(",","."))>0))return "Digite uma renda maior que zero.";
-  if(campo.id==="bank-cep"&&digitos.length!==8)return "Digite o CEP com 8 números.";
-  if(campo.id==="bank-uf"&&!/^[A-Za-z]{2}$/.test(valor))return "Digite a UF com 2 letras. Ex.: SP.";
-  if(campo.id==="bank-chave-confirma"&&!locBankChaveIgual(payCadastroValores["bank-chave"],valor))return "As duas chaves Pix não estão iguais. Confira e digite a mesma chave.";
+  if(campo.id==="bank-cpf"){
+    if(digitos.length===11&&!locPayCpfValido(digitos))return "Esse CPF não é válido. Confira os números.";
+    if(digitos.length===14&&!locPayCnpjValido(digitos))return "Esse CNPJ não é válido. Confira os números.";
+    if(digitos.length!==11&&digitos.length!==14)return "Digite um CPF com 11 números ou um CNPJ com 14 números.";
+  }
+  if(campo.id==="bank-nasc"){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
+    if(!m)return "Confira a data de nascimento.";
+    var nasc=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),12),hoje=new Date();
+    if(nasc.getFullYear()!==Number(m[1])||nasc.getMonth()!==Number(m[2])-1||nasc.getDate()!==Number(m[3])||nasc>hoje)
+      return "Confira a data de nascimento.";
+    var idade=hoje.getFullYear()-nasc.getFullYear();
+    if(hoje.getMonth()<nasc.getMonth()||(hoje.getMonth()===nasc.getMonth()&&hoje.getDate()<nasc.getDate()))idade--;
+    if(idade<18)return "Para abrir a conta, você precisa ter 18 anos ou mais.";
+    if(idade>110)return "Confira o ano de nascimento.";
+  }
+  if(campo.id==="bank-email"&&!locPayEmailValido(valor))return "Digite um e-mail válido. Ex.: voce@email.com.";
+  if(campo.id==="bank-celular"&&!locPayCelularValido(digitos))return "Digite um celular válido com DDD. Ex.: (11) 99999-9999.";
+  if(campo.id==="bank-renda"){
+    if(!/^\d{1,3}(\.\d{3})*(,\d{1,2})?$|^\d+(,\d{1,2})?$/.test(valor.replace(/^R\$\s*/,"")))return "Digite a renda só com números. Ex.: 3000 ou 3.000,00.";
+    var renda=Number(valor.replace(/[^\d.,]/g,"").replace(/\./g,"").replace(",","."));
+    if(!(renda>0)||renda>10000000)return "Digite uma renda mensal maior que zero.";
+  }
+  if(campo.id==="bank-cep"){
+    if(digitos.length!==8||/^(\d)\1{7}$/.test(digitos))return "Digite um CEP válido com 8 números.";
+    if(payCadastroCepInvalido===digitos)return "Esse CEP não foi encontrado. Confira os números.";
+  }
+  if(campo.id==="bank-endereco"&&(valor.length<5||!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(valor)))return "Digite a rua ou avenida completa.";
+  if(campo.id==="bank-numero"&&!/^(s\/n|\d{1,7}[A-Za-z]?)$/i.test(valor))return "Digite o número do endereço ou S/N.";
+  if((campo.id==="bank-bairro"||campo.id==="bank-cidade")&&(valor.length<2||/\d/.test(valor)||!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(valor)))
+    return campo.id==="bank-bairro"?"Digite o bairro completo.":"Digite a cidade completa.";
+  if(campo.id==="bank-uf"&&["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"].indexOf(valor.toUpperCase())<0)
+    return "Digite uma UF válida. Ex.: SP, RJ ou MG.";
+  if(campo.id==="bank-chave"&&!locPayChavePixValida(valor))
+    return "Digite uma chave Pix válida: CPF, CNPJ, e-mail, celular com DDD ou chave aleatória.";
+  if(campo.id==="bank-chave-confirma"){
+    if(!locPayChavePixValida(valor))return "Digite uma chave Pix válida, igual à anterior.";
+    if(!locBankChaveIgual(payCadastroValores["bank-chave"],valor))return "As duas chaves Pix não estão iguais. Confira e digite a mesma chave.";
+  }
   return "";
 }
 function locPayCadastroQuizHTML(){
@@ -15109,7 +15200,8 @@ function locPayCadastroDocumentoHTML(){
       '<div class="pay-doc-passo"><span class="pay-doc-num" aria-hidden="true">✓</span><div><h2>Depois é só aguardar</h2><p>A análise leva de alguns minutos até 1 dia útil. Quando aprovar, sua conta fica pronta para receber.</p></div></div>'+
     '</div>'+
     (url
-      ?'<a class="pay-cadastro-cta pay-doc-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Enviar documento →</a>'
+      ?'<a class="pay-cadastro-cta pay-doc-link" data-pay-doc-link href="'+esc(url)+'" rel="noopener">Enviar documento →</a>'+
+       '<p class="loc-rec-nota" style="text-align:center;margin-top:12px">Abre nesta mesma aba. Ao terminar, você volta direto para o Alerta Pay.</p>'
       :'<p class="pay-quiz-erro" role="status">Preparando a página segura de envio…</p>'+
        '<button class="pay-cadastro-cta pay-quiz-cta" data-loc-action="bank-cadastro-doc-atualizar" type="button">Tentar de novo →</button>')+
     '<button class="btn btn-ghost btn-block pay-doc-secundario" data-loc-action="bank-cadastro-documento-fechar" type="button" style="padding:16px;font-size:16.5px">Ver minha conta</button>';
@@ -15184,10 +15276,43 @@ function locPayCadastroProxima(){
   var campos=locPayCadastroCampos(),campo=campos[payCadastroPergunta];
   payCadastroErro=locPayCadastroValidar(campo,payCadastroValores[campo.id]);
   if(payCadastroErro){locPayCadastroRender();locPayCadastroFocar();return}
+  payCadastroValores[campo.id]=locPayCadastroNormalizar(campo,payCadastroValores[campo.id]);
   if(payCadastroPergunta<campos.length-1)payCadastroPergunta++;
   locPayCadastroRender();
   locPayCadastroFocar();
 }
+function locPayDocumentoMarcarRetorno(){
+  try{
+    sessionStorage.setItem("alerta_pay_doc_retorno",String(Date.now()));
+    sessionStorage.setItem("alerta_last_route","aplicacoes/alerta-pay");
+  }catch(e){}
+}
+function locPayDocumentoRetornoPendente(){
+  try{
+    var quando=Number(sessionStorage.getItem("alerta_pay_doc_retorno")||0);
+    if(quando&&Date.now()-quando<2*60*60*1000)return true;
+    if(quando)sessionStorage.removeItem("alerta_pay_doc_retorno");
+  }catch(e){}
+  return false;
+}
+function locPayDocumentoRetornou(){
+  if(!locPayDocumentoRetornoPendente())return false;
+  try{sessionStorage.removeItem("alerta_pay_doc_retorno")}catch(e){}
+  if(payCadastroAberto)locPayCadastroFechar(false);
+  if(window.location.hash!=="#/aplicacoes/alerta-pay")
+    history.replaceState(null,"","#/aplicacoes/alerta-pay");
+  locState.local=!BACKEND_READY||demoExtraActive();
+  locBankCarregar("app",true);
+  setTimeout(function(){toast("✅ Você voltou para o Alerta Pay. Estamos conferindo a situação da sua conta.")},350);
+  return true;
+}
+document.addEventListener("click",function(e){
+  var link=e.target&&e.target.closest?e.target.closest("[data-pay-doc-link]"):null;
+  if(link)locPayDocumentoMarcarRetorno();
+});
+window.addEventListener("pageshow",function(e){
+  if(e.persisted)locPayDocumentoRetornou();
+});
 function locPayCadastroDocumentoAtualizar(tentativas){
   if(locState.local||locBankDocUrl(locBankState.bank)){locPayCadastroRender();return}
   locCall({action:"bank_status"}).then(function(data){
@@ -15264,7 +15389,7 @@ function locBankRender(){
     corpo2+='<div class="vt-aviso" id="bank-doc-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
       (bank.documento_rejeitado?'O documento enviado não foi aceito. Envie de novo, por favor.<br><br>':'')+
       'Para liberar sua conta, envie uma foto da sua <b>CNH ou RG</b> e tire uma <b>selfie</b> na página segura que abre no botão abaixo. Leva 2 minutinhos.<br><br>'+
-      '<a class="btn btn-accent btn-block" id="bank-doc-enviar" href="'+esc(bank.documento_url)+'" target="_blank" rel="noopener noreferrer" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'+
+      '<a class="btn btn-accent btn-block" id="bank-doc-enviar" data-pay-doc-link href="'+esc(bank.documento_url)+'" rel="noopener" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'+
       '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
   }else if(bank.status==="recusada"&&isApp){
     corpo2+='<div class="vt-aviso" role="status">🔴 <b>Cadastro recusado.</b> Confira seus dados e fale com o suporte.</div>';
@@ -15319,13 +15444,14 @@ document.addEventListener("input",function(e){
   el.value=digitos.length>5?digitos.slice(0,5)+"-"+digitos.slice(5):digitos;
   var form=el.closest?el.closest(".loc-bank-form"):null;
   var status=form?form.querySelector("#bank-cep-status"):null;
-  if(digitos.length<8){locBankCepBuscado="";if(status)status.textContent="";return}
+  if(digitos.length<8){locBankCepBuscado="";payCadastroCepInvalido="";if(status)status.textContent="";return}
   if(digitos===locBankCepBuscado)return;
   locBankCepBuscado=digitos;
   if(status)status.textContent="🔎 Buscando o endereço pelo CEP…";
   fetch("https://viacep.com.br/ws/"+digitos+"/json/").then(function(r){return r.json()}).then(function(d){
     if(locBankCepBuscado!==digitos)return;
-    if(!d||d.erro){if(status)status.textContent="CEP não encontrado — preencha o endereço na mão.";return}
+    if(!d||d.erro){payCadastroCepInvalido=digitos;if(status)status.textContent="⚠️ CEP não encontrado. Confira os números para continuar.";return}
+    payCadastroCepInvalido="";
     function preencher(id,valor){
       if(!valor)return;
       payCadastroValores[id]=valor;
@@ -15369,6 +15495,7 @@ function onAlertaBankTab(opts){
     return;
   }
   if(root){root.setAttribute("aria-busy","true");root.innerHTML=locPaySkeletonHTML();locPayLocBtn(false)}
+  if(locPayDocumentoRetornou()){window.__payAbrirForm=false;return}
   locBankCarregar("app",true);
   if(window.__payAbrirForm||(opts&&opts.payCadastro)){
     window.__payAbrirForm=false;
@@ -15432,6 +15559,7 @@ function locBankAcao(acao){
     var camposQuiz=locPayCadastroCampos();
     for(var qi=0;qi<camposQuiz.length;qi++){
       var erroQuiz=locPayCadastroValidar(camposQuiz[qi],payCadastroValores[camposQuiz[qi].id]);
+      if(!erroQuiz)payCadastroValores[camposQuiz[qi].id]=locPayCadastroNormalizar(camposQuiz[qi],payCadastroValores[camposQuiz[qi].id]);
       if(erroQuiz){
         payCadastroEtapa="dados";payCadastroPergunta=qi;payCadastroErro=erroQuiz;
         locPayCadastroRender();locPayCadastroFocar();return true;
