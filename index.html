@@ -3789,6 +3789,9 @@ body.pay-app-ativo .app-shell{grid-template-columns:1fr}
 .pay-selfie-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .pay-selfie-moldura{position:absolute;left:50%;top:46%;width:min(72vw,330px);aspect-ratio:3/4;transform:translate(-50%,-50%);border:4px solid #ffc400;border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,.55);pointer-events:none;transition:border-color .25s}
 .pay-selfie-moldura.ok{border-color:#22c55e}
+.pay-selfie-moldura.fora{border-color:#ef4444}
+.pay-selfie-progresso{position:absolute;left:16px;right:16px;bottom:84px;height:9px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+.pay-selfie-progresso-fill{height:100%;width:0;background:#22c55e;border-radius:999px;transition:width .35s linear}
 .pay-selfie-topo{position:absolute;top:0;left:0;right:0;padding:18px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:900;font-size:18px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .pay-selfie-fechar{border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#0a2a5e;font:inherit;font-weight:900;padding:11px 18px;cursor:pointer}
 .pay-selfie-instrucao{position:absolute;left:16px;right:16px;bottom:26px;text-align:center;color:#fff;font-size:21px;font-weight:900;text-shadow:0 1px 10px rgba(0,0,0,.75)}
@@ -7793,7 +7796,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0928";
+const APP_VERSION = "2026-12-28-0932";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15680,17 +15683,18 @@ document.addEventListener("change",function(e){
   locBankRender();locPayCadastroRender();
   toast(pdf?"✅ PDF escolhido.":"✅ Foto escolhida.");
 });
-var locPaySelfieStream=null,locPaySelfieTimer=null,locPaySelfieGrupo=null,locPaySelfieContagem=0;
+var locPaySelfieStream=null,locPaySelfieTimer=null,locPaySelfieGrupo=null,locPaySelfieCapturando=false;
 function locPaySelfieFechar(){
   if(locPaySelfieTimer){clearInterval(locPaySelfieTimer);locPaySelfieTimer=null}
   if(locPaySelfieStream){locPaySelfieStream.getTracks().forEach(function(t){t.stop()});locPaySelfieStream=null}
   var ov=document.getElementById("pay-selfie-overlay");
   if(ov)ov.remove();
-  locPaySelfieGrupo=null;locPaySelfieContagem=0;
+  locPaySelfieGrupo=null;locPaySelfieCapturando=false;
 }
 function locPaySelfieCapturar(){
   var video=document.getElementById("pay-selfie-video");
-  if(!video||!video.videoWidth||!locPaySelfieGrupo)return;
+  if(!video||!video.videoWidth||!locPaySelfieGrupo||locPaySelfieCapturando)return;
+  locPaySelfieCapturando=true;
   var lado=Math.min(video.videoWidth,video.videoHeight);
   var canvas=document.createElement("canvas");
   canvas.width=lado;canvas.height=Math.round(lado*4/3)>video.videoHeight?video.videoHeight:Math.round(lado*4/3);
@@ -15724,6 +15728,7 @@ function locPaySelfieCamera(grupoId){
     '<div class="pay-selfie-moldura" id="pay-selfie-moldura" aria-hidden="true"></div>'+
     '<div class="pay-selfie-topo"><span>🤳 Selfie</span>'+
     '<button class="pay-selfie-fechar" type="button" data-pay-selfie-fechar>✕ Fechar</button></div>'+
+     '<div class="pay-selfie-progresso" aria-hidden="true"><div class="pay-selfie-progresso-fill" id="pay-selfie-progresso-fill"></div></div>'+
     '<div class="pay-selfie-contagem" id="pay-selfie-contagem" aria-hidden="true"></div>'+
     '<p class="pay-selfie-instrucao" id="pay-selfie-instrucao" role="status">Coloque o rosto dentro da moldura</p>'+
     '</div>'+
@@ -15741,40 +15746,72 @@ function locPaySelfieCamera(grupoId){
     var moldura=document.getElementById("pay-selfie-moldura");
     var contagemEl=document.getElementById("pay-selfie-contagem");
     var detector=null;
-    try{if("FaceDetector" in window)detector=new FaceDetector({fastMode:true,maxDetectedFaces:1})}catch(e){detector=null}
-    var semDetectorSegundos=0;
+    try{if("FaceDetector" in window)detector=new FaceDetector({fastMode:true,maxDetectedFaces:2})}catch(e){detector=null}
+    var progresso=document.getElementById("pay-selfie-progresso-fill");
+    var inicio=Date.now(),estavelDesde=0,ultimoRosto=null,detectando=false,avisou30=false;
+    var ESPERA_POSICIONAR=2500,ESTAVEL_MS=4500;
+    function avaliar(estado,texto){
+      instrucao.textContent=texto;
+      moldura.classList.toggle("ok",estado==="ok");
+      moldura.classList.toggle("fora",estado==="fora");
+      if(estado!=="ok"){estavelDesde=0;ultimoRosto=null;contagemEl.textContent="";if(progresso)progresso.style.width="0%"}
+    }
     locPaySelfieTimer=setInterval(function(){
-      if(!video.videoWidth)return;
-      function avaliar(estado,texto){
-        instrucao.textContent=texto;
-        moldura.classList.toggle("ok",estado==="ok");
-        if(estado==="ok"){
-          locPaySelfieContagem++;
-          contagemEl.textContent=locPaySelfieContagem>=2?String(4-locPaySelfieContagem):"";
-          if(locPaySelfieContagem>=4)locPaySelfieCapturar();
-        }else{
-          locPaySelfieContagem=0;contagemEl.textContent="";
-        }
-      }
+      if(!video.videoWidth||locPaySelfieCapturando)return;
+      var agora=Date.now();
       if(!detector){
-        semDetectorSegundos++;
-        if(semDetectorSegundos<3)avaliar("espera","Coloque o rosto dentro da moldura, em lugar claro");
-        else avaliar("ok","Segure firme… tirando a selfie");
+        avaliar("espera","Posicione o rosto dentro da moldura e toque em \u201cTirar agora\u201d");
         return;
       }
+      if(detectando)return;
+      detectando=true;
       detector.detect(video).then(function(rostos){
-        if(!document.getElementById("pay-selfie-overlay"))return;
-        if(!rostos||!rostos.length){avaliar("sem","Coloque o rosto dentro da moldura");return}
+        detectando=false;
+        if(!document.getElementById("pay-selfie-overlay")||locPaySelfieCapturando)return;
+        if(agora-inicio<ESPERA_POSICIONAR){
+          avaliar("espera","Com calma: coloque o rosto dentro da moldura");
+          return;
+        }
+        if(!avisou30&&agora-inicio>30000){
+          avisou30=true;
+          toast("Ainda não deu? Deixe o rosto dentro da moldura, em lugar claro, ou toque em Tirar agora.");
+        }
+        if(!rostos||!rostos.length){avaliar("fora","Não estou vendo seu rosto. Coloque o rosto dentro da moldura");return}
+        if(rostos.length>1){avaliar("fora","Deixe só o seu rosto dentro da moldura");return}
         var caixa=rostos[0].boundingBox;
-        var larguraRel=caixa.width/video.videoWidth;
-        var centroX=(caixa.x+caixa.width/2)/video.videoWidth;
-        var centroY=(caixa.y+caixa.height/2)/video.videoHeight;
-        if(larguraRel<0.34)avaliar("longe","Aproxime o rosto da câmera");
-        else if(larguraRel>0.72)avaliar("perto","Afaste um pouco o rosto");
-        else if(Math.abs(centroX-0.5)>0.16||Math.abs(centroY-0.46)>0.18)avaliar("centro","Centralize o rosto na moldura");
-        else avaliar("ok","Perfeito! Segure firme…");
-      },function(){detector=null});
-    },650);
+        var wrap=video.parentElement.getBoundingClientRect();
+        var mold=moldura.getBoundingClientRect();
+        var escala=Math.max(wrap.width/video.videoWidth,wrap.height/video.videoHeight);
+        var offX=(wrap.width-video.videoWidth*escala)/2,offY=(wrap.height-video.videoHeight*escala)/2;
+        var fx=wrap.left+offX+(video.videoWidth-caixa.x-caixa.width)*escala;
+        var fy=wrap.top+offY+caixa.y*escala;
+        var fw=caixa.width*escala,fh=caixa.height*escala;
+        var cx=fx+fw/2,cy=fy+fh/2;
+        var larguraRel=fw/mold.width;
+        if(larguraRel<0.52){avaliar("fora","Aproxime o rosto da câmera, dentro da moldura");return}
+        if(larguraRel>0.98){avaliar("fora","Afaste um pouco o rosto, dentro da moldura");return}
+        var dentro=cx>mold.left+mold.width*0.18&&cx<mold.right-mold.width*0.18
+          &&cy>mold.top+mold.height*0.15&&cy<mold.bottom-mold.height*0.15
+          &&fx>mold.left-mold.width*0.08&&fx+fw<mold.right+mold.width*0.08
+          &&fy>mold.top-mold.height*0.05&&fy+fh<mold.bottom+mold.height*0.08;
+        if(!dentro){avaliar("fora","Seu rosto está fora da moldura. Centralize o rosto");return}
+        var centroRel={x:(cx-mold.left)/mold.width,y:(cy-mold.top)/mold.height,l:larguraRel};
+        if(ultimoRosto&&(Math.abs(centroRel.x-ultimoRosto.x)>0.045
+            ||Math.abs(centroRel.y-ultimoRosto.y)>0.045
+            ||Math.abs(centroRel.l-ultimoRosto.l)>0.09)){
+          estavelDesde=0;
+        }
+        ultimoRosto=centroRel;
+        if(!estavelDesde)estavelDesde=agora;
+        var estavel=agora-estavelDesde;
+        moldura.classList.add("ok");moldura.classList.remove("fora");
+        instrucao.textContent="Perfeito! Segure firme, sem mexer a cabeça…";
+        if(progresso)progresso.style.width=Math.min(100,Math.round(estavel/ESTAVEL_MS*100))+"%";
+        var falta=ESTAVEL_MS-estavel;
+        contagemEl.textContent=falta<=3000&&falta>0?String(Math.ceil(falta/1000)):"";
+        if(estavel>=ESTAVEL_MS)locPaySelfieCapturar();
+      },function(){detectando=false;detector=null});
+    },350);
   },function(){
     locPaySelfieFechar();
     toast("⚠️ Não consegui abrir a câmera. Permita a câmera ou envie a selfie pela galeria.");
