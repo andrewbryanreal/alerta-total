@@ -7795,7 +7795,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0957";
+const APP_VERSION = "2026-12-28-0959";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8172,8 +8172,12 @@ var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-pl
    #/aplicacoes/editar-menu. A escolha salva vem no dashboard
    (profile.menu_slots) e é gravada em account/save_menu_slots.
    Antes do perfil carregar, na demonstração e ao sair da conta,
-   vale o padrão Radar + Capivara. */
+   vale o padrão Radar + Capivara.
+   REGRA (Andrew, 28/12/2026): TODA aplicação nova entra aqui no
+   editar menu na mesma entrega — e também na lista do servidor
+   (functions/_shared/menu-slots.ts), senão salvar a escolha falha. */
 var MENU_APPS=[
+  {id:"alerta-bank",icone:"",curto:"Alerta Pay",nome:"Alerta Pay"},
   {id:"contratos",icone:"📝",curto:"Contratos",nome:"Assinatura de contratos"},
   {id:"financeiro",icone:"💰",curto:"Financeiro",nome:"Financeiro da frota"},
   {id:"consulta-placa",icone:"🔍",curto:"Placa",nome:"Consulta de placa"},
@@ -8202,6 +8206,7 @@ function menuAppIcon(app,side){
   if(app.id==="radar")
     return '<svg width="'+(side?20:22)+'" height="'+(side?20:22)+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
   if(app.id==="capivara")return '<span class="capy-ic" aria-hidden="true">🦫</span>';
+  if(app.id==="alerta-bank")return payLogo(side?20:22);
   return '<span class="menu-app-ic" aria-hidden="true">'+app.icone+'</span>';
 }
 /* quem acende no menu para cada tela: aplicativo que está num dos
@@ -8214,7 +8219,7 @@ function menuNavTab(tab){
   if(tab==="carro-extra")
     return (typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes";
   if(menuApp(tab))return menuSlots.indexOf(tab)>=0?tab:"aplicacoes";
-  if(tab==="editar-menu"||tab==="alerta-bank")return "aplicacoes";
+  if(tab==="editar-menu")return "aplicacoes";
   if(tab==="afiliados")return "configuracoes";
   return tab;
 }
@@ -11636,6 +11641,9 @@ function payLogo(size){
   size=size||34;
   return '<span class="pay-mark" aria-hidden="true"><svg width="'+size+'" height="'+size+'" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>';
 }
+/* REGRA (Andrew, 28/12/2026): aplicação nova nesta grade entra
+   também no editar menu (MENU_APPS, neste arquivo) e na lista do
+   servidor (functions/_shared/menu-slots.ts), na mesma entrega. */
 var APLICACOES=[
   {id:"alerta-bank",icone:"",iconeHtml:payLogo(52),nome:"Alerta Pay",
    descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
@@ -11761,7 +11769,7 @@ function renderMenuEdit(){
     var app=menuApp(id);
     return '<button class="menu-slot'+(i===sel?" is-sel":"")+'" data-menu-edit-slot="'+i+'" type="button" aria-pressed="'+(i===sel)+'" aria-label="Lugar '+(i+1)+' do menu: '+esc(app.nome)+(i===sel?". Escolhendo agora":". Toque para escolher")+'">'+
       '<span class="menu-slot-lbl">Lugar '+(i+1)+'</span>'+
-      '<span class="menu-slot-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      '<span class="menu-slot-ic" aria-hidden="true">'+(app.id==="alerta-bank"?payLogo(26):esc(app.icone))+'</span>'+
       '<span class="menu-slot-nome">'+esc(app.nome)+'</span>'+
       '<span class="menu-slot-state">'+(i===sel?"👇 Escolhendo agora":"Toque para escolher")+'</span>'+
       '</button>';
@@ -11769,7 +11777,7 @@ function renderMenuEdit(){
   var lista=MENU_APPS.map(function(app){
     var lugar=menuEditSlots.indexOf(app.id);
     return '<button class="menu-app-row'+(lugar>=0?" is-in":"")+'" data-menu-edit-app="'+esc(app.id)+'" type="button" aria-label="Colocar '+esc(app.nome)+' no lugar '+(sel+1)+' do menu">'+
-      '<span class="ma-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      '<span class="ma-ic" aria-hidden="true">'+(app.id==="alerta-bank"?payLogo(24):esc(app.icone))+'</span>'+
       '<span class="ma-nome">'+esc(app.nome)+'</span>'+
       (lugar>=0
         ?'<span class="ma-badge">✅ No lugar '+(lugar+1)+'</span>'
