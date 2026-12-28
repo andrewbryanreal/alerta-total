@@ -7852,7 +7852,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1044";
+const APP_VERSION = "2026-12-28-1046";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11729,6 +11729,9 @@ var APLICACOES=[
   {id:"alerta-bank",icone:"",iconeHtml:payLogo(52),nome:"Alerta Pay",
    descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
    tab:"alerta-bank",precisaPlano:true,destaque:true,seloGrade:"Sem mensalidade"},
+  {id:"afiliados",icone:"🎁",nome:"Indique e ganhe",
+   descricao:"Ganhe 10% recorrente do lucro enquanto a pessoa indicada permanecer.",
+   tab:"afiliados",estado:"Grátis",estadoClasse:"is-free",destaque:true},
   {id:"contratos",icone:"📝",nome:"Assinatura de contratos",
    descricao:"Assine contratos com validade jurídica pelo celular.",
    tab:"contratos",precisaPlano:true},
@@ -11738,9 +11741,6 @@ var APLICACOES=[
   {id:"controle-locacao",icone:"🔑",nome:"Controle de locação",
    descricao:"Alugou seu carro? Controle pagamentos, fotos e devolução.",
    tab:"controle-locacao",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
-  {id:"afiliados",icone:"🎁",nome:"Indique e ganhe",
-   descricao:"Ganhe 10% recorrente do lucro enquanto a pessoa indicada permanecer.",
-   tab:"afiliados",estado:"Grátis",estadoClasse:"is-free",seloNovo:true},
   {id:"radar",icone:"🎯",nome:"Radar de tag",
    descricao:"Encontre a tag escondida no seu carro.",
    tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
