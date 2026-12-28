@@ -516,8 +516,10 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .vigia-phone::before,.vigia-phone::after{content:"";position:absolute;right:-3px;width:3px;border-radius:3px;background:#263238}
 .vigia-phone::before{top:150px;height:64px}
 .vigia-phone::after{top:228px;height:96px}
-.vigia-phone.buzz{animation:vigiaBuzz .5s ease}
-@keyframes vigiaBuzz{0%,100%{transform:none}15%{transform:translateX(-3px) rotate(-.5deg)}30%{transform:translateX(3px) rotate(.5deg)}45%{transform:translateX(-3px)}60%{transform:translateX(3px)}75%{transform:translateX(-2px)}90%{transform:translateX(2px)}}
+/* vibração bem mais forte do celularzinho (Andrew, 2026-12-28):
+   balanço maior e mais longo a cada alerta que chega */
+.vigia-phone.buzz{animation:vigiaBuzz .75s ease}
+@keyframes vigiaBuzz{0%,100%{transform:none}10%{transform:translate(-7px,1px) rotate(-1.4deg)}22%{transform:translate(7px,-1px) rotate(1.4deg)}34%{transform:translate(-6px,1px) rotate(-1.1deg)}46%{transform:translate(6px,-1px) rotate(1.1deg)}58%{transform:translate(-5px,0) rotate(-.8deg)}70%{transform:translate(5px,0) rotate(.8deg)}82%{transform:translate(-3px,0) rotate(-.4deg)}92%{transform:translate(3px,0) rotate(.4deg)}}
 .vigia-screen{position:relative;border-radius:36px;overflow:hidden;background:#ece5dd}
 .vigia-status{display:flex;align-items:center;justify-content:space-between;background:#075e54;color:#fff;padding:9px 20px 4px;font-size:13.5px;font-weight:800}
 .vigia-status .vigia-clock{font-variant-numeric:tabular-nums}
@@ -4571,7 +4573,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       phone.classList.remove("buzz");
       void phone.offsetWidth;
       phone.classList.add("buzz");
-      try{if(interacted&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(i===2?[70,50,70]:60)}catch(e){}
+      try{if(interacted&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(i===2?[200,80,200,80,250]:[120,60,120])}catch(e){}
       if(i===steps.length-1){
         /* última mensagem é a mais longa: tempo de leitura antes da chamada */
         later(function(){
@@ -7438,7 +7440,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0648";
+const APP_VERSION = "2026-12-28-0702";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
