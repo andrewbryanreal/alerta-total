@@ -6622,6 +6622,25 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="cp-wrap" id="loc-root"></div>
       </section>
 
+      <!-- ALERTA BANK (#/aplicacoes/alerta-bank — Andrew, 2026-12-28):
+           conta do dono dentro do Alerta Total: ativar, saldo,
+           extrato, chave Pix de saque e saque. Mesmo back da seção
+           na locação (locacao/bank_*), sem app de banco. -->
+      <section class="app-tab" id="tab-alerta-bank">
+        <button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>
+        <div class="page-head">
+          <div>
+            <h1>🏦 Alerta Bank</h1>
+            <p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>
+          </div>
+        </div>
+        <div class="cp-wrap">
+          <div class="cp-card"><div id="bank-app-root"></div></div>
+          <button class="btn btn-ghost btn-block" data-tab="controle-locacao" type="button" style="padding:16px;font-size:16.5px">🔑 Ir para minhas locações</button>
+          <p class="loc-rec-nota" style="text-align:center">Nossa taxa: <b>R$ 20 por pagamento recebido</b> — sem mensalidade. O aviso de vencimento no WhatsApp e no e-mail já está incluído.</p>
+        </div>
+      </section>
+
       <section class="app-tab" id="tab-adm">
         <div class="page-head">
           <div>
@@ -7402,7 +7421,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       return;
     }
     var view="landing",tab=null;
-    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora";if((route==="aplicacoes"||route==="ferramentas")&&sub==="editar-menu")tab="editar-menu";if((route==="aplicacoes"||route==="ferramentas")&&sub==="pecas-por-placa")tab="pecas-por-placa";if((route==="aplicacoes"||route==="ferramentas")&&sub==="controle-locacao")tab="controle-locacao"}
+    if(route&&tabs[route]){view=hint?"app":"login";tab=tabs[route];if((route==="aplicacoes"||route==="ferramentas")&&sub==="calculadora")tab="calculadora";if((route==="aplicacoes"||route==="ferramentas")&&sub==="editar-menu")tab="editar-menu";if((route==="aplicacoes"||route==="ferramentas")&&sub==="pecas-por-placa")tab="pecas-por-placa";if((route==="aplicacoes"||route==="ferramentas")&&sub==="controle-locacao")tab="controle-locacao";if((route==="aplicacoes"||route==="ferramentas")&&sub==="alerta-bank")tab="alerta-bank"}
     else if(route==="entrar"||route==="cadastro"){view=hint?"app":"login";tab=hint?"painel":null}
     else if(route==="consulta")view="consulta";
     else if(route==="vigia-em-acao")view="vigia";
@@ -7419,6 +7438,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       if(!route&&last&&last==="aplicacoes/pecas-por-placa")tab="pecas-por-placa";
       if(!route&&last&&last==="aplicacoes/vistoria")tab="vistoria";
       if(!route&&last&&last==="aplicacoes/controle-locacao")tab="controle-locacao";
+      if(!route&&last&&last==="aplicacoes/alerta-bank")tab="alerta-bank";
     }
     ["landing","login","app","consulta","legal","vigia","excluir-conta","assinar","recebimento"].forEach(function(v){
       var el=document.getElementById("view-"+v);
@@ -7465,12 +7485,12 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0719";
+const APP_VERSION = "2026-12-28-0727";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
 const SUPABASE_URL = "https://xoyngackvjzzljqumntp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhveW5nYWNrdmp6emxqcXVtbnRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDA5NTQsImV4cCI6MjExMjc3Njk1NH0.V4jB98fPUC7byTEwO5F19YdbBfnWmPvFP_pwcTVpkCQ";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YhFrudv0DmKZnuKWqbNOQA_Hed7rlVu";
 var BACKEND_READY = SUPABASE_URL.indexOf("__")!==0 && SUPABASE_PUBLISHABLE_KEY.indexOf("__")!==0;
 var sb = null;
 /* Auditoria 2026-12-24 (3ª análise): link de recuperação de senha abre
@@ -7820,7 +7840,7 @@ var ROUTES={
   sucesso:{view:"app",tab:"sucesso"},
   adm:{view:"app",tab:"adm"}
 };
-var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",afiliados:"indique-e-ganhe",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
+var TAB_ROUTE={painel:"painel",garagem:"carteira",capivara:"capivara",adicionar:"adicionar-carro",veiculo:"veiculo",alertas:"alertas",avisos:"alertas/avisos",radar:"radar",configuracoes:"configuracoes",ajuda:"ajuda",contrato:"contrato",contratos:"contratos",aplicacoes:"aplicacoes",afiliados:"indique-e-ganhe",calculadora:"aplicacoes/calculadora",financeiro:"aplicacoes/financeiro","consulta-placa":"aplicacoes/consulta-placa","consulta-processos":"aplicacoes/consulta-processos","pecas-por-placa":"aplicacoes/pecas-por-placa",vistoria:"aplicacoes/vistoria","controle-locacao":"aplicacoes/controle-locacao","alerta-bank":"aplicacoes/alerta-bank","editar-menu":"aplicacoes/editar-menu",pagamento:"pagamento","carro-extra":"carro-extra",sucesso:"sucesso",adm:"adm"};
 var lastView="landing";
 var currentView="landing",currentTab="painel",currentLegal="privacidade",currentAuth="entrar";
 var pendingRoute=null,bootRoute=null,authBootDone=false,profileLoaded=false;
@@ -7884,7 +7904,7 @@ function menuNavTab(tab){
   if(tab==="carro-extra")
     return (typeof extraCars!=="undefined"&&extraCars&&extraCars.returnTo==="carteira")?"garagem":"configuracoes";
   if(menuApp(tab))return menuSlots.indexOf(tab)>=0?tab:"aplicacoes";
-  if(tab==="editar-menu")return "aplicacoes";
+  if(tab==="editar-menu"||tab==="alerta-bank")return "aplicacoes";
   if(tab==="afiliados")return "configuracoes";
   return tab;
 }
@@ -7947,6 +7967,7 @@ function routeFromHash(){
     if(appSub==="pecas-por-placa")return "aplicacoes/pecas-por-placa";
     if(appSub==="vistoria")return "aplicacoes/vistoria";
     if(appSub==="controle-locacao")return "aplicacoes/controle-locacao";
+    if(appSub==="alerta-bank")return "aplicacoes/alerta-bank";
     if(appSub==="editar-menu")return "aplicacoes/editar-menu";
     if(appSub==="financeiro"){
       var finPlate=plateKey(parts[2]||"");
@@ -9114,6 +9135,7 @@ function showTab(tab,opts){
   else if(tab==="pecas-por-placa"&&typeof onPecasTab==="function")onPecasTab();
   else if(tab==="vistoria"&&typeof onVistoriaTab==="function")onVistoriaTab();
   else if(tab==="controle-locacao"&&typeof onControleLocacaoTab==="function")onControleLocacaoTab();
+  else if(tab==="alerta-bank"&&typeof onAlertaBankTab==="function")onAlertaBankTab();
   else if(tab==="afiliados"&&typeof onAfiliadosTab==="function")onAfiliadosTab();
   else if(tab==="capivara")onCapivaraTab();
   else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
@@ -9154,7 +9176,7 @@ function applyRoute(route,opts){
       if(route.indexOf("aplicacoes/financeiro")===0)finRoutePlate=route.split("/")[2]||null;
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab))))))));
+      var routeTab=route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":(route==="aplicacoes/alerta-bank"?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -11298,6 +11320,9 @@ var APLICACOES=[
   {id:"controle-locacao",icone:"🔑",nome:"Controle de locação",
    descricao:"Alugou seu carro? Controle pagamentos, fotos e devolução.",
    tab:"controle-locacao",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
+  {id:"alerta-bank",icone:"🏦",nome:"Alerta Bank",
+   descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
+   tab:"alerta-bank",precisaPlano:true,seloNovo:true,seloGrade:"R$ 20 por pagamento"},
   {id:"consulta-processos",icone:"⚖️",nome:"Consulta de processos",
    descricao:"Cível ou Criminal",
    tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
@@ -11320,7 +11345,7 @@ function renderAplicacoesLista(grid,locked){
       return '<div class="app-card locked'+(app.destaque?" destaque":"")+'">'+head+
         '<span class="app-lock-actions">'+
         '<span class="app-state is-locked">🔒 Disponível nos planos pagos</span>'+
-        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':(app.id==="pecas-por-placa"?'<button class="btn btn-accent btn-sm" data-tab="pecas-por-placa" type="button">Ver Peças por placa</button>':(app.id==="controle-locacao"?'<button class="btn btn-accent btn-sm" data-tab="controle-locacao" type="button">Ver o Controle de locação</button>':(app.id==="vistoria"?'<button class="btn btn-accent btn-sm" data-tab="vistoria" type="button">Ver a Vistoria</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>'))))))+
+        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':(app.id==="pecas-por-placa"?'<button class="btn btn-accent btn-sm" data-tab="pecas-por-placa" type="button">Ver Peças por placa</button>':(app.id==="controle-locacao"?'<button class="btn btn-accent btn-sm" data-tab="controle-locacao" type="button">Ver o Controle de locação</button>':(app.id==="alerta-bank"?'<button class="btn btn-accent btn-sm" data-tab="alerta-bank" type="button">Ver o Alerta Bank</button>':(app.id==="vistoria"?'<button class="btn btn-accent btn-sm" data-tab="vistoria" type="button">Ver a Vistoria</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>')))))))+
         '</span></span></div>';
     }
     var estado=app.seloGrade||(app.precisaPlano?"Grátis no seu plano":app.estado);
@@ -11342,7 +11367,7 @@ function renderAplicacoesGrade(grid,locked){
       '<span class="grade-nome">'+esc(app.nome)+'</span>'+
       '<span class="grade-desc">'+esc(app.descricao)+'</span>';
     if(app.precisaPlano&&locked){
-      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':(app.id==="pecas-por-placa"?' data-tab="pecas-por-placa"':(app.id==="vistoria"?' data-tab="vistoria"':(app.id==="controle-locacao"?' data-tab="controle-locacao"':' data-open-plano'))))))+' type="button">'+topo+
+      return '<button class="grade-card locked'+(app.destaque?" destaque":"")+'"'+(app.id==="financeiro"?' data-tab="financeiro"':(app.id==="consulta-placa"?' data-tab="consulta-placa"':(app.id==="consulta-processos"?' data-tab="consulta-processos"':(app.id==="pecas-por-placa"?' data-tab="pecas-por-placa"':(app.id==="vistoria"?' data-tab="vistoria"':(app.id==="controle-locacao"?' data-tab="controle-locacao"':(app.id==="alerta-bank"?' data-tab="alerta-bank"':' data-open-plano')))))))+' type="button">'+topo+
         '<span class="grade-foot"><span class="app-state is-locked">🔒 Planos pagos</span></span>'+
         '<span class="grade-lock-cta">Ver planos →</span></button>';
     }
@@ -14743,10 +14768,10 @@ function locRecDetalheHTML(loc){
 /* ---------- Alerta Bank: carteira do dono (2026-12-28) ----------
    Situação real da conta, saldo, extrato e saque Pix para a chave
    cadastrada — tudo dentro do Alerta Total, sem app de banco. */
-var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false};
-function locBankCarregar(locId){
-  if(locBankState.locId===locId&&(locBankState.bank||locBankState.carregando)){locBankRender();return}
-  locBankState={locId:locId,bank:null,carregando:true,erro:"",busy:false,formAberto:false};
+var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false,chaveAberta:false};
+function locBankCarregar(locId,forcar){
+  if(!forcar&&locBankState.locId===locId&&(locBankState.bank||locBankState.carregando)){locBankRender();return}
+  locBankState={locId:locId,bank:null,carregando:true,erro:"",busy:false,formAberto:false,chaveAberta:false};
   locCall({action:"bank_status"}).then(function(data){
     if(locBankState.locId!==locId)return;
     locBankState.carregando=false;locBankState.bank=(data&&data.bank)||null;locBankRender();
@@ -14779,10 +14804,11 @@ function locBankFormHTML(){
     (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Ativando…</span>':"🏦 Ativar meu Alerta Bank")+'</button></div>';
 }
 function locBankRender(){
-  var el=document.getElementById("loc-bank");
+  var el=document.querySelector(".app-tab.active #bank-app-root, .app-tab.active #loc-bank")||
+    document.getElementById("bank-app-root")||document.getElementById("loc-bank");
   if(!el)return;
   var bank=locBankState.bank;
-  var html='<h3 class="vt-sec-titulo" style="margin-top:0">🏦 Alerta Bank</h3>';
+  var html=el.id==="bank-app-root"?"":'<h3 class="vt-sec-titulo" style="margin-top:0">🏦 Alerta Bank</h3>';
   if(locBankState.carregando&&!bank){el.innerHTML=html+'<div class="cp-loading" role="status">'+loadingDataHTML()+'</div>';return}
   if(!bank||bank.status==="nao_ativado"){
     html+='<p class="loc-rec-nota">A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>';
@@ -14798,6 +14824,14 @@ function locBankRender(){
     html+='<div class="cp-row"><span>Saldo na carteira</span><b>'+
       esc(bank.saldo===null||bank.saldo===undefined?"Carregando dados…":fmtMoney(bank.saldo))+'</b></div>'+
       '<div class="cp-row"><span>Chave Pix de saque</span><b>'+esc(bank.chave_pix_mascarada||"—")+'</b></div>'+
+      (locBankState.chaveAberta
+        ?'<label class="loc-bank-campo"><span>Nova chave Pix de saque</span>'+
+         '<input id="bank-chave-nova" autocomplete="off" placeholder="CPF, CNPJ, e-mail, celular ou aleatória"></label>'+
+         '<button class="btn btn-accent btn-block" data-loc-action="bank-chave-salvar" type="button" style="padding:14px;font-size:16px;margin-bottom:10px" '+
+         (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
+         (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Salvando…</span>':"💾 Salvar chave Pix")+'</button>'
+        :'<button class="btn btn-ghost btn-block" data-loc-action="bank-chave-abrir" type="button" style="padding:12px;font-size:15px;margin-bottom:10px">'+
+         (bank.chave_pix_mascarada?"🔑 Trocar chave Pix de saque":"🔑 Cadastrar chave Pix de saque")+'</button>')+
       '<label class="loc-bank-campo"><span>Valor do saque (R$)</span>'+
       '<input id="bank-saque-valor" inputmode="decimal" placeholder="0,00"></label>'+
       (locBankState.erro?'<div class="cp-error" role="alert">'+esc(locBankState.erro)+'</div>':"")+
@@ -14814,11 +14848,22 @@ function locBankRender(){
   el.innerHTML=html;
 }
 function locBankValor(id){
-  var el=document.getElementById(id);
+  var el=document.querySelector(".app-tab.active #"+id)||document.getElementById(id);
   return el?String(el.value||"").trim():"";
+}
+function onAlertaBankTab(){
+  locState.local=!BACKEND_READY||demoExtraActive();
+  var root=document.getElementById("bank-app-root");
+  if(locLocked()){
+    if(root)root.innerHTML='<p class="loc-rec-nota">🔒 O Alerta Bank faz parte dos planos pagos. Com ele, o Pix da locação cai direto na sua carteira aqui no app e você saca quando quiser.</p>'+
+      '<button class="btn btn-accent btn-block" data-open-plano type="button" style="padding:16px;font-size:16.5px">Ver planos</button>';
+    return;
+  }
+  locBankCarregar("app",true);
 }
 function locBankAcao(acao){
   if(acao==="bank-abrir-form"){locBankState.formAberto=true;locBankRender();return true}
+  if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
   if(locBankState.busy)return true;
   if(acao==="bank-ativar"){
     locBankState.busy=true;locBankState.erro="";locBankRender();
@@ -14831,6 +14876,13 @@ function locBankAcao(acao){
       bairro:locBankValor("bank-bairro"),cep:locBankValor("bank-cep"),
       chave_pix:locBankValor("bank-chave")})
     .then(function(data){locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;locBankState.formAberto=false;locBankRender()},
+      function(err){locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender()});
+    return true;
+  }
+  if(acao==="bank-chave-salvar"){
+    locBankState.busy=true;locBankState.erro="";locBankRender();
+    locCall({action:"bank_chave",chave_pix:locBankValor("bank-chave-nova")})
+    .then(function(data){locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;locBankState.chaveAberta=false;locBankRender();toast("✅ Chave Pix salva!")},
       function(err){locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender()});
     return true;
   }
@@ -15362,7 +15414,17 @@ function locDemoAcao(demo,body){
     return {ok:true,excluida:true};
   }
   if(acao==="bank_status"||acao==="bank_ativar"||acao==="bank_saque"||acao==="bank_chave"){
-    return {ok:true,bank:{status:"nao_ativado",saldo:0,extrato:[],saques:[],chave_pix_mascarada:null}};
+    if(!demo.bank)demo.bank={status:"nao_ativado",saldo:0,extrato:[],saques:[],chave_pix_mascarada:null};
+    if(acao==="bank_ativar"){
+      demo.bank.status="aprovada";
+      demo.bank.chave_pix_mascarada=body.chave_pix?"chave cadastrada":null;
+    }
+    if(acao==="bank_chave")demo.bank.chave_pix_mascarada="chave cadastrada";
+    if(acao==="bank_saque"&&Number(body.valor)>0&&Number(body.valor)<=demo.bank.saldo){
+      demo.bank.saldo=Math.round((demo.bank.saldo-Number(body.valor))*100)/100;
+      demo.bank.extrato.unshift({descricao:"Saque via Pix (demonstração)",valor:-Number(body.valor),criado_em:new Date().toISOString()});
+    }
+    return {ok:true,bank:demo.bank};
   }
   if(acao==="gerar_link_recebimento"){
     var lr=achar(body.id);
