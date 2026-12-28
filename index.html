@@ -3639,6 +3639,10 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    com botão deslizante no fim da Nova locação, tela de passos com
    envio manual do link, seção no detalhe e página pública de
    autorização do locatário (#/recebimento/TOKEN). */
+.loc-bank-campo{display:block;margin:12px 0}
+.loc-bank-campo span{display:block;font-weight:800;font-size:14.5px;margin-bottom:6px}
+.loc-bank-campo input{width:100%;box-sizing:border-box;padding:14px;border:2px solid var(--line2);border-radius:14px;font-size:16px;background:var(--card);color:inherit}
+.loc-bank-extrato-titulo{margin:18px 0 6px;font-size:16px;font-weight:900}
 .loc-rec-card{background:var(--card);border:2px solid var(--line2);border-radius:21px;padding:18px;box-shadow:var(--shadow);margin:22px 0 16px}
 .loc-rec-card.on{border-color:var(--ok);background:var(--ok-bg)}
 .loc-rec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
@@ -7461,12 +7465,12 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0709";
+const APP_VERSION = "2026-12-28-0719";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
 const SUPABASE_URL = "https://xoyngackvjzzljqumntp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YhFrudv0DmKZnuKWqbNOQA_Hed7rlVu";
+const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhveW5nYWNrdmp6emxqcXVtbnRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDA5NTQsImV4cCI6MjExMjc3Njk1NH0.V4jB98fPUC7byTEwO5F19YdbBfnWmPvFP_pwcTVpkCQ";
 var BACKEND_READY = SUPABASE_URL.indexOf("__")!==0 && SUPABASE_PUBLISHABLE_KEY.indexOf("__")!==0;
 var sb = null;
 /* Auditoria 2026-12-24 (3ª análise): link de recuperação de senha abre
@@ -14617,6 +14621,11 @@ function locRecExemploTexto(valorRaw){
 }
 function locRecStatusTexto(rec){
   if(!rec||!rec.ligado)return "⚪ Desligado";
+  if(rec.status==="ativo")
+    return "✅ Débito automático ativo"+
+      (rec.autorizado_em?" desde "+locDataBR(rec.autorizado_em):"");
+  if(rec.status==="aguardando_pagamento")
+    return "⏳ Aguardando o locatário pagar o primeiro Pix e autorizar no banco dele";
   if(rec.status==="autorizacao_registrada")
     return "✅ Autorização registrada"+
       (rec.autorizado_em?" em "+locDataBR(rec.autorizado_em):"");
@@ -14631,7 +14640,7 @@ function locRecCardHTML(d){
     '<div class="loc-rec-head"><h2>💸 Alerta Bank</h2>'+
     '<button class="switch" role="switch" aria-checked="'+on+'" '+
     'aria-label="Ligar o Recebimento Automático" data-loc-rec-toggle type="button"></button></div>'+
-    '<p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só.</p>'+
+    '<p>A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
     '<p><b>Nossa taxa: R$ 20 por pagamento recebido.</b> Se o locatário não pagar, você não paga nada.</p>'+
     '<p>📲 A gente avisa seu locatário no WhatsApp e no e-mail antes de vencer e também cobramos o pagamento dele — já incluído.</p>'+
     '<p class="loc-rec-exemplo" id="loc-rec-exemplo">'+esc(locRecExemploTexto(d.valor))+'</p>'+
@@ -14692,7 +14701,7 @@ function locRecPassosHTML(){
     '<h2>O débito cai automático na data combinada</h2>'+
     '<p>Todo período o Pix é debitado direto da conta do locatário e cai na sua conta, menos nossa taxa de <b>R$ 20</b> por pagamento recebido. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer — já incluído.</p>'+
     '</div></div>'+
-    '<div class="vt-aviso">⏳ <b>Estamos concluindo a ativação do débito automático.</b> A autorização do locatário já fica registrada e a gente te avisa quando o primeiro débito for programado. Até lá, combine o pagamento do jeito de sempre.</div>'+
+    '<div class="vt-aviso">🏦 <b>Ative seu Alerta Bank na locação</b> para o dinheiro cair na sua carteira aqui no app. O locatário paga o primeiro Pix pelo link e autoriza os próximos no banco dele, uma vez só.</div>'+
     '<button class="btn btn-accent btn-block cp-btn" data-loc-checklist="entrega" type="button">📸 Seguir para o checklist de início da locação</button>'+
     '<button class="btn btn-ghost btn-block" data-loc-action="rec-ver-locacao" type="button" style="margin-top:10px;padding:16px;font-size:16.5px">Ver a locação</button>'+
     '<p class="cp-count">Se precisar enviar o link de novo, ele fica na locação, em Recebimento Automático.</p>';
@@ -14710,7 +14719,7 @@ function locRecDetalheHTML(loc){
   /* já autorizado (Andrew, 2026-12-26): sem aviso de ativação,
      sem botão de gerar novo link e sem texto explicativo —
      só Situação e Nossa taxa */
-  var autorizado=rec.status==="autorizacao_registrada";
+  var autorizado=rec.status==="autorizacao_registrada"||rec.status==="ativo";
   if(!autorizado&&!encerrada)
     html+='<p class="loc-rec-nota">Envie o link de autorização pro locatário: ele autoriza uma vez só e o débito cai automático na data combinada. A gente avisa o vencimento no WhatsApp e no e-mail antes de vencer.</p>';
   if(locState.recErro)
@@ -14727,7 +14736,113 @@ function locRecDetalheHTML(loc){
       '</button>'+
       '<p class="loc-rec-nota" style="margin-bottom:0">Gerar um link novo faz o link anterior parar de valer. O envio é sempre manual, só quando você toca.</p>';
   }
+  html+='<div id="loc-bank" style="margin-top:16px"></div>';
+  setTimeout(function(){locBankCarregar(loc.id)},0);
   return html+'</div>';
+}
+/* ---------- Alerta Bank: carteira do dono (2026-12-28) ----------
+   Situação real da conta, saldo, extrato e saque Pix para a chave
+   cadastrada — tudo dentro do Alerta Total, sem app de banco. */
+var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false};
+function locBankCarregar(locId){
+  if(locBankState.locId===locId&&(locBankState.bank||locBankState.carregando)){locBankRender();return}
+  locBankState={locId:locId,bank:null,carregando:true,erro:"",busy:false,formAberto:false};
+  locCall({action:"bank_status"}).then(function(data){
+    if(locBankState.locId!==locId)return;
+    locBankState.carregando=false;locBankState.bank=(data&&data.bank)||null;locBankRender();
+  },function(err){
+    if(locBankState.locId!==locId)return;
+    locBankState.carregando=false;locBankState.erro=locErroMsg(err);locBankRender();
+  });
+}
+function locBankCampo(id,label,attrs){
+  return '<label class="loc-bank-campo"><span>'+esc(label)+'</span>'+
+    '<input id="'+id+'" '+(attrs||"")+'></label>';
+}
+function locBankFormHTML(){
+  return '<div class="loc-bank-form">'+
+    '<p class="loc-rec-nota">Para receber na sua carteira, confirme seus dados. A conta é sua, no seu nome, e o dinheiro fica separado. Nossa taxa continua <b>R$ 20 por pagamento recebido</b> — sem mensalidade.</p>'+
+    locBankCampo("bank-nome","Nome completo",'autocomplete="name"')+
+    locBankCampo("bank-cpf","CPF ou CNPJ",'inputmode="numeric" autocomplete="off"')+
+    locBankCampo("bank-nasc","Data de nascimento (só CPF)",'type="date"')+
+    locBankCampo("bank-email","E-mail",'type="email" autocomplete="email"')+
+    locBankCampo("bank-celular","Celular com DDD",'inputmode="tel" autocomplete="tel"')+
+    locBankCampo("bank-renda","Renda mensal aproximada (R$)",'inputmode="decimal"')+
+    locBankCampo("bank-endereco","Endereço (rua/avenida)",'autocomplete="street-address"')+
+    locBankCampo("bank-numero","Número",'inputmode="numeric"')+
+    locBankCampo("bank-bairro","Bairro","")+
+    locBankCampo("bank-cep","CEP",'inputmode="numeric" autocomplete="postal-code"')+
+    locBankCampo("bank-chave","Sua chave Pix de saque","")+
+    (locBankState.erro?'<div class="cp-error" role="alert">'+esc(locBankState.erro)+'</div>':"")+
+    '<button class="btn btn-accent btn-block" data-loc-action="bank-ativar" type="button" style="padding:16px;font-size:16.5px" '+
+    (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
+    (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Ativando…</span>':"🏦 Ativar meu Alerta Bank")+'</button></div>';
+}
+function locBankRender(){
+  var el=document.getElementById("loc-bank");
+  if(!el)return;
+  var bank=locBankState.bank;
+  var html='<h3 class="vt-sec-titulo" style="margin-top:0">🏦 Alerta Bank</h3>';
+  if(locBankState.carregando&&!bank){el.innerHTML=html+'<div class="cp-loading" role="status">'+loadingDataHTML()+'</div>';return}
+  if(!bank||bank.status==="nao_ativado"){
+    html+='<p class="loc-rec-nota">A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>';
+    html+=locBankState.formAberto?locBankFormHTML()
+      :'<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="padding:16px;font-size:16.5px">🏦 Ativar meu Alerta Bank</button>';
+    el.innerHTML=html;return;
+  }
+  var situacao=bank.status==="aprovada"?"✅ Conta aprovada"
+    :bank.status==="recusada"?"🔴 Cadastro recusado — confira seus dados e fale com o suporte"
+    :"⏳ Conta em ativação — conferindo seus dados";
+  html+='<div class="cp-row"><span>Situação</span><b>'+esc(situacao)+'</b></div>';
+  if(bank.status==="aprovada"){
+    html+='<div class="cp-row"><span>Saldo na carteira</span><b>'+
+      esc(bank.saldo===null||bank.saldo===undefined?"Carregando dados…":fmtMoney(bank.saldo))+'</b></div>'+
+      '<div class="cp-row"><span>Chave Pix de saque</span><b>'+esc(bank.chave_pix_mascarada||"—")+'</b></div>'+
+      '<label class="loc-bank-campo"><span>Valor do saque (R$)</span>'+
+      '<input id="bank-saque-valor" inputmode="decimal" placeholder="0,00"></label>'+
+      (locBankState.erro?'<div class="cp-error" role="alert">'+esc(locBankState.erro)+'</div>':"")+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-sacar" type="button" style="padding:16px;font-size:16.5px" '+
+      (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
+      (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Sacando…</span>':"💸 Sacar via Pix")+'</button>';
+  }
+  if(bank.extrato&&bank.extrato.length){
+    html+='<h4 class="loc-bank-extrato-titulo">Extrato</h4>'+bank.extrato.map(function(e){
+      return '<div class="cp-row"><span>'+esc(e.descricao)+'<br><small>'+esc(locDataBR(e.criado_em))+'</small></span><b>'+
+        esc((e.valor<0?"− ":"")+fmtMoney(Math.abs(e.valor)))+'</b></div>';
+    }).join("");
+  }
+  el.innerHTML=html;
+}
+function locBankValor(id){
+  var el=document.getElementById(id);
+  return el?String(el.value||"").trim():"";
+}
+function locBankAcao(acao){
+  if(acao==="bank-abrir-form"){locBankState.formAberto=true;locBankRender();return true}
+  if(locBankState.busy)return true;
+  if(acao==="bank-ativar"){
+    locBankState.busy=true;locBankState.erro="";locBankRender();
+    locCall({action:"bank_ativar",
+      nome:locBankValor("bank-nome"),cpf_cnpj:locBankValor("bank-cpf"),
+      data_nascimento:locBankValor("bank-nasc"),email:locBankValor("bank-email"),
+      celular:locBankValor("bank-celular"),
+      renda_mensal:Number(locBankValor("bank-renda").replace(/\./g,"").replace(",",".")),
+      endereco:locBankValor("bank-endereco"),numero:locBankValor("bank-numero"),
+      bairro:locBankValor("bank-bairro"),cep:locBankValor("bank-cep"),
+      chave_pix:locBankValor("bank-chave")})
+    .then(function(data){locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;locBankState.formAberto=false;locBankRender()},
+      function(err){locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender()});
+    return true;
+  }
+  if(acao==="bank-sacar"){
+    locBankState.busy=true;locBankState.erro="";locBankRender();
+    locCall({action:"bank_saque",
+      valor:Number(locBankValor("bank-saque-valor").replace(/\./g,"").replace(",","."))})
+    .then(function(data){locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;locBankRender()},
+      function(err){locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender()});
+    return true;
+  }
+  return false;
 }
 function locCall(body){
   if(locState.local)return locLocalCall(body);
@@ -15245,6 +15360,9 @@ function locDemoAcao(demo,body){
     achar(body.id);
     demo.locacoes=demo.locacoes.filter(function(l){return l.id!==body.id});
     return {ok:true,excluida:true};
+  }
+  if(acao==="bank_status"||acao==="bank_ativar"||acao==="bank_saque"||acao==="bank_chave"){
+    return {ok:true,bank:{status:"nao_ativado",saldo:0,extrato:[],saques:[],chave_pix_mascarada:null}};
   }
   if(acao==="gerar_link_recebimento"){
     var lr=achar(body.id);
@@ -17386,6 +17504,7 @@ document.addEventListener("click",function(e){
   var btn=e.target.closest("[data-loc-action]");
   if(!btn)return;
   var act=btn.getAttribute("data-loc-action");
+  if(act.indexOf("bank-")===0){locBankAcao(act);return}
   if(act==="nova"){
     locState.nova=locNovaDraft();locState.novaError="";
     locState.view="nova";locRender();
@@ -17506,11 +17625,24 @@ function recPubRender(){
   var info=recPubState.info;
   var root=document.getElementById("rec-root");
   if(!info||!root)return;
-  if(recPubState.sucesso||info.status==="autorizacao_registrada"){
+  if(recPubState.qr){
+    root.innerHTML='<div class="card ct-success">'+
+      '<span class="ct-success-ic" aria-hidden="true">📲</span>'+
+      '<h2>Falta só pagar o primeiro Pix</h2>'+
+      '<p>Escaneie o código abaixo no app do seu banco e pague <b>'+esc(fmtMoney(info.valor))+'</b>. Pagando, você autoriza os próximos débitos automáticos na data combinada — uma vez só. A gente avisa você no WhatsApp e no e-mail antes de cada vencimento.</p>'+
+      (recPubState.qrBase64?'<img alt="Código Pix para pagar e autorizar" style="width:min(280px,80vw);height:auto;margin:8px auto;display:block" src="data:image/png;base64,'+recPubState.qrBase64+'">':"")+
+      '<input class="ct-send-link" readonly value="'+esc(recPubState.qr)+'" aria-label="Pix copia e cola" style="margin:8px 0">'+
+      '<button class="btn btn-accent btn-block" id="rec-copiar-qr" type="button" style="padding:16px;font-size:16.5px">📋 Copiar Pix copia e cola</button>'+
+      '<p style="margin-bottom:0">🚗 '+esc(info.veiculo_modelo||"Carro")+
+      (info.veiculo_placa?" · placa "+esc(info.veiculo_placa):"")+
+      ' · '+esc(recPubDiaTexto(info).toLowerCase())+'</p></div>';
+    return;
+  }
+  if(recPubState.sucesso||info.status==="autorizacao_registrada"||info.status==="ativo"){
     root.innerHTML='<div class="card ct-success">'+
       '<span class="ct-success-ic" aria-hidden="true">✅</span>'+
       '<h2>Autorização registrada!</h2>'+
-      '<p>Autorização registrada. O débito começa quando a ativação for concluída; você será avisado antes do primeiro débito.</p>'+
+      '<p>Pronto! O Pix cai automático na data combinada e a gente avisa você antes de cada vencimento. Se mudar de ideia, cancele a autorização no seu banco quando quiser.</p>'+
       '<p style="margin-bottom:0">🚗 '+esc(info.veiculo_modelo||"Carro")+
       (info.veiculo_placa?" · placa "+esc(info.veiculo_placa):"")+
       ' · <b>'+esc(fmtMoney(info.valor))+' '+esc(info.periodo_label||"")+
@@ -17611,8 +17743,10 @@ function openPublicRecebimento(token,opts){
 function recPubConfirmar(){
   if(recPubState.confirmando||!recPubState.aceite)return;
   recPubState.confirmando=true;recPubState.erro="";recPubRender();
-  function ok(info){
+  function ok(data){
+    var info=data&&data.autorizacao?data.autorizacao:data;
     recPubState.confirmando=false;recPubState.sucesso=true;
+    if(data&&data.qr_code){recPubState.qr=data.qr_code;recPubState.qrBase64=data.qr_code_base64||""}
     if(info)recPubState.info=info;
     publicRecToken="";recPubState.token="";
     scrubPublicToken("recebimento");
@@ -17639,7 +17773,7 @@ function recPubConfirmar(){
   }
   invokeFn("locacao",{action:"autorizacao_confirmar",
     token:recPubState.token,aceite:true})
-  .then(function(data){ok(data&&data.autorizacao)},falhou);
+  .then(function(data){ok(data)},falhou);
 }
 document.addEventListener("change",function(e){
   if(e.target&&e.target.id==="rec-aceite"){
@@ -17651,6 +17785,10 @@ document.addEventListener("change",function(e){
 document.addEventListener("click",function(e){
   if(e.target&&e.target.closest&&e.target.closest("#rec-confirmar"))
     recPubConfirmar();
+  if(e.target&&e.target.closest&&e.target.closest("#rec-copiar-qr")&&recPubState.qr)
+    ctCopyText(recPubState.qr).then(function(okc){
+      toast(okc?"✅ Pix copiado! Cole no app do seu banco.":"Toque no código, segure e copie.");
+    });
 });
 
 /* ---------- Manutenção: só na locação (frota) ----------
