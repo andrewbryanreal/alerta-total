@@ -356,6 +356,8 @@ button.renajud-seal:hover{background:#b42318;border-color:#b42318}
 .plan .price{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1}
 .plan .price small{font-size:16px;color:var(--muted);font-weight:800;letter-spacing:0}
 .plan .per{color:var(--muted);font-size:13.5px;font-weight:700;margin:7px 0 20px}
+/* quantidade de carros em destaque (Andrew, 2026-12-28), igual à página inicial */
+.plan .plan-slots{display:block;color:var(--brand-ink);font-size:19px;font-weight:900;line-height:1.25;margin-bottom:4px}
 .plan ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.45;flex:1}
 .plan li{display:flex;gap:9px}
 .plan li svg{flex:none;margin-top:2px}
@@ -628,7 +630,9 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .plan-row .p-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .plan-row .p-info{flex:1;min-width:0}
 .plan-row .p-info b{display:block;font-size:20px;line-height:1.2;font-weight:900}
-.plan-row .p-info span{display:block;color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:3px}
+/* quantidade de carros em destaque (Andrew, 2026-12-28): grande e
+   em negrito azul, para entender de relance quantos carros o plano vigia */
+.plan-row .p-info span{display:block;color:var(--brand-ink);font-size:19px;font-weight:900;line-height:1.25;margin-top:4px}
 .plan-row .p-price{flex:none;text-align:right;font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);line-height:1.1;white-space:nowrap}
 .plan-row .p-price .p-cur{font-size:15px;font-weight:900;letter-spacing:0}
 .plan-row .p-price .p-per{font-size:15px;font-weight:900;letter-spacing:0}
@@ -2270,7 +2274,7 @@ img,svg{max-width:100%}
   .plan-row.main{padding-top:22px}
   .plan-row .p-top{gap:10px}
   .plan-row .p-info b{font-size:18px}
-  .plan-row .p-info span{font-size:13.5px}
+  .plan-row .p-info span{font-size:17px}
   .plan-row .p-price{font-size:23px}
   .plan-row .p-price .p-cur,.plan-row .p-price .p-per{font-size:13.5px}
   .plan-row .p-price small{font-size:12px}
@@ -4235,6 +4239,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📡 <b>Radar de tag grátis</b> — encontre a tag escondida no seu carro</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🧮 <b>Calculadora de quitação grátis</b> — descubra quanto pode custar quitar seu financiamento</span>
             </span>
             <span class="p-go">Vigiar meu carro</span>
           </button>
@@ -4255,6 +4261,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📡 <b>Radar de tag grátis</b> — encontre a tag escondida no seu carro</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🧮 <b>Calculadora de quitação grátis</b> — descubra quanto pode custar quitar seu financiamento</span>
             </span>
             <span class="p-go">Vigiar meus carros</span>
           </button>
@@ -4274,6 +4282,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📡 <b>Radar de tag grátis</b> — encontre a tag escondida no seu carro</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🧮 <b>Calculadora de quitação grátis</b> — descubra quanto pode custar quitar seu financiamento</span>
             </span>
             <span class="p-go">Proteger a frota</span>
           </button>
@@ -4292,6 +4302,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <span class="p-benefit"><span class="p-check">✓</span> 📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 📊 <b>Aplicativo controle financeiro</b></span>
             <span class="p-benefit"><span class="p-check">✓</span> 🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 📡 <b>Radar de tag grátis</b> — encontre a tag escondida no seu carro</span>
+            <span class="p-benefit"><span class="p-check">✓</span> 🧮 <b>Calculadora de quitação grátis</b> — descubra quanto pode custar quitar seu financiamento</span>
             </span>
             <span class="p-go">Proteger a operação</span>
           </button>
@@ -7425,7 +7437,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0616";
+const APP_VERSION = "2026-12-28-0646";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -10432,12 +10444,14 @@ function planCard(p,inApp){
     "<li>"+checkSvg()+"<span>🔩 <b>2 pesquisas de peças por placa grátis por mês</b> — saiba as peças do seu carro pela placa, com PDF para baixar</span></li>"+
     "<li>"+checkSvg()+"<span>📝 <b>Aplicativo de assinatura de contratos ilimitada</b></span></li>"+
     "<li>"+checkSvg()+"<span>📊 <b>Aplicativo controle financeiro</b></span></li>"+
-    "<li>"+checkSvg()+"<span>🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span></li>";
+    "<li>"+checkSvg()+"<span>🔑 <b>Controle de locação</b> — alugue seu carro com checklist de fotos, pagamentos e devolução, com PDF para baixar</span></li>"+
+    "<li>"+checkSvg()+"<span>📡 <b>Radar de tag grátis</b> — encontre a tag escondida no seu carro</span></li>"+
+    "<li>"+checkSvg()+"<span>🧮 <b>Calculadora de quitação grátis</b> — descubra quanto pode custar quitar seu financiamento</span></li>";
   return '<article class="plan'+(p.featured?" featured":"")+'">'+
     (p.featured?'<span class="flag">MAIS ESCOLHIDO</span>':"")+
     "<h3>"+p.name+"</h3><p class=\"for\">"+p.forText+"</p>"+
     '<div class="price"><small>R$</small> '+p.price+'<small>/mês</small></div>'+
-    '<p class="per">'+slotsText+" · R$ "+p.perVehicle+" por veículo/mês · sem fidelidade</p><ul>"+
+    '<p class="per"><span class="plan-slots">'+slotsText+"</span>R$ "+p.perVehicle+" por veículo/mês · sem fidelidade</p><ul>"+
     "<li>"+checkSvg()+"<span><b>"+slotsText+"</b> na sua carteira, vigiado até quitar</span></li>"+
     "<li>"+checkSvg()+"<span>🛡️ <b>Vigilância diária</b> — aviso no WhatsApp quando o caso andar</span></li>"+
     "<li>"+checkSvg()+"<span>✨ <b>Preenchimento inteligente</b> — cadastre o veículo com um clique: nós descobrimos o gravame e os dados dele para você</span></li>"+extraLis+benefitLis+
