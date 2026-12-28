@@ -3680,6 +3680,27 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pay-tarifa:first-of-type{border-top:0;padding-top:2px}
 .pay-tarifa b{color:var(--brand-ink);font-weight:900;text-align:right}
 .pay-loc-btn{padding:19px;font-size:17.5px;font-weight:900;border-radius:18px;display:flex;align-items:center;justify-content:space-between}
+/* Alerta Pay carregando (Andrew, 2026-12-28): skeleton no formato
+   da tela profissional — nunca tela vazia com botão solto */
+.pay-loc-btn[hidden]{display:none}
+.pay-skel-status{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:800;font-size:15px;margin:0 0 14px}
+.pay-skel-hero .skel{background:rgba(255,255,255,.18)}
+.pay-skel-pill{width:104px;height:32px;border-radius:999px;flex:none}
+.pay-skel-label{width:152px;height:16px;margin:30px 0 12px}
+.pay-skel-valor{width:min(220px,70%);height:48px;border-radius:14px}
+.pay-skel-sub{width:78%;height:15px;margin-top:16px}
+.pay-skel-sub2{width:52%;height:15px;margin-top:9px}
+.pay-skel-titulo{width:92%;height:27px;border-radius:10px}
+.pay-skel-titulo2{width:64%;height:27px;border-radius:10px;margin:9px 0 12px}
+.pay-skel-linha{width:86%;height:16px;margin-bottom:20px}
+.pay-skel-h3{width:168px;height:20px;margin-bottom:18px}
+.pay-skel-passo{display:flex;align-items:center;gap:14px;padding:9px 0}
+.pay-skel-ic{width:34px;height:34px;border-radius:50%;flex:none}
+.pay-skel-passo .skel{height:16px}
+.pay-skel-tarifa{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1.5px solid var(--line)}
+.pay-skel-tarifa:first-of-type{border-top:0;padding-top:2px}
+.pay-skel-tarifa .skel{height:16px}
+.pay-skel-btn{height:63px;border-radius:18px;margin-bottom:16px}
 .loc-bank-campo{display:block;margin:12px 0}
 .loc-bank-campo span{display:block;font-weight:800;font-size:14.5px;margin-bottom:6px}
 .loc-bank-campo input{width:100%;box-sizing:border-box;padding:14px;border:2px solid var(--line2);border-radius:14px;font-size:16px;background:var(--card);color:inherit}
@@ -6670,8 +6691,24 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       <section class="app-tab" id="tab-alerta-bank">
         <button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>
         <div class="cp-wrap">
-          <div id="bank-app-root"></div>
-          <button class="btn btn-brand btn-block pay-loc-btn" data-tab="controle-locacao" type="button">Ver minhas locações <span aria-hidden="true">→</span></button>
+          <div id="bank-app-root" aria-busy="true"><div class="pay-skel" role="status" aria-label="Carregando dados">
+            <p class="pay-skel-status"><span class="skel-dot" aria-hidden="true"></span>Carregando dados…</p>
+            <div class="pay-hero pay-skel-hero"><div class="pay-hero-top"><span class="pay-logo"><span class="pay-mark" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta&nbsp;<b>Pay</b></span><span class="skel pay-skel-pill" aria-hidden="true"></span></div>
+            <div class="skel pay-skel-label" aria-hidden="true"></div><div class="skel pay-skel-valor" aria-hidden="true"></div>
+            <div class="skel pay-skel-sub" aria-hidden="true"></div><div class="skel pay-skel-sub2" aria-hidden="true"></div></div>
+            <div class="skel pay-skel-titulo" aria-hidden="true"></div><div class="skel pay-skel-titulo2" aria-hidden="true"></div>
+            <div class="skel pay-skel-linha" aria-hidden="true"></div>
+            <div class="pay-card"><div class="skel pay-skel-h3" aria-hidden="true"></div>
+            <div class="pay-skel-passo"><span class="skel pay-skel-ic" aria-hidden="true"></span><span class="skel" style="width:46%" aria-hidden="true"></span></div>
+            <div class="pay-skel-passo"><span class="skel pay-skel-ic" aria-hidden="true"></span><span class="skel" style="width:58%" aria-hidden="true"></span></div>
+            <div class="pay-skel-passo"><span class="skel pay-skel-ic" aria-hidden="true"></span><span class="skel" style="width:52%" aria-hidden="true"></span></div></div>
+            <div class="pay-card"><div class="skel pay-skel-h3" aria-hidden="true"></div>
+            <div class="pay-skel-tarifa"><span class="skel" style="width:44%" aria-hidden="true"></span><span class="skel" style="width:30%" aria-hidden="true"></span></div>
+            <div class="pay-skel-tarifa"><span class="skel" style="width:52%" aria-hidden="true"></span><span class="skel" style="width:22%" aria-hidden="true"></span></div>
+            <div class="pay-skel-tarifa"><span class="skel" style="width:58%" aria-hidden="true"></span><span class="skel" style="width:20%" aria-hidden="true"></span></div></div>
+            <div class="skel pay-skel-btn" aria-hidden="true"></div>
+          </div></div>
+          <button class="btn btn-brand btn-block pay-loc-btn" data-tab="controle-locacao" type="button" hidden>Ver minhas locações <span aria-hidden="true">→</span></button>
         </div>
       </section>
 
@@ -7519,7 +7556,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0836";
+const APP_VERSION = "2026-12-28-0839";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14810,6 +14847,7 @@ var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formA
 function locBankCarregar(locId,forcar){
   if(!forcar&&locBankState.locId===locId&&(locBankState.bank||locBankState.carregando)){locBankRender();return}
   locBankState={locId:locId,bank:null,carregando:true,erro:"",busy:false,formAberto:false,chaveAberta:false};
+  locBankRender();
   locCall({action:"bank_status"}).then(function(data){
     if(locBankState.locId!==locId)return;
     locBankState.carregando=false;locBankState.bank=(data&&data.bank)||null;locBankRender();
@@ -14895,6 +14933,44 @@ function locPayTarifasHTML(){
     '<div class="pay-tarifa"><span>Por pagamento recebido</span><b>R$ 20,00</b></div>'+
     '<div class="pay-tarifa"><span>Aviso no WhatsApp e e-mail</span><b>Incluído</b></div></div>';
 }
+function locPaySkeletonHTML(){
+  return '<div class="pay-skel" role="status" aria-label="Carregando dados">'+
+    '<p class="pay-skel-status"><span class="skel-dot" aria-hidden="true"></span>Carregando dados…</p>'+
+    '<div class="pay-hero pay-skel-hero"><div class="pay-hero-top">'+
+    '<span class="pay-logo">'+payLogo(36)+'Alerta&nbsp;<b>Pay</b></span>'+
+    '<span class="skel pay-skel-pill" aria-hidden="true"></span></div>'+
+    '<div class="skel pay-skel-label" aria-hidden="true"></div>'+
+    '<div class="skel pay-skel-valor" aria-hidden="true"></div>'+
+    '<div class="skel pay-skel-sub" aria-hidden="true"></div>'+
+    '<div class="skel pay-skel-sub2" aria-hidden="true"></div></div>'+
+    '<div class="skel pay-skel-titulo" aria-hidden="true"></div>'+
+    '<div class="skel pay-skel-titulo2" aria-hidden="true"></div>'+
+    '<div class="skel pay-skel-linha" aria-hidden="true"></div>'+
+    '<div class="pay-card"><div class="skel pay-skel-h3" aria-hidden="true"></div>'+
+    [46,58,52].map(function(w){
+      return '<div class="pay-skel-passo"><span class="skel pay-skel-ic" aria-hidden="true"></span>'+
+        '<span class="skel" style="width:'+w+'%" aria-hidden="true"></span></div>';
+    }).join("")+'</div>'+
+    '<div class="pay-card"><div class="skel pay-skel-h3" aria-hidden="true"></div>'+
+    [[44,30],[52,22],[58,20]].map(function(w){
+      return '<div class="pay-skel-tarifa"><span class="skel" style="width:'+w[0]+'%" aria-hidden="true"></span>'+
+        '<span class="skel" style="width:'+w[1]+'%" aria-hidden="true"></span></div>';
+    }).join("")+'</div>'+
+    '<div class="skel pay-skel-btn" aria-hidden="true"></div></div>';
+}
+function locBankSkeletonHTML(){
+  return '<div class="pay-skel" role="status" aria-label="Carregando dados">'+
+    '<p class="pay-skel-status"><span class="skel-dot" aria-hidden="true"></span>Carregando dados…</p>'+
+    '<div class="pay-card"><div class="skel pay-skel-h3" aria-hidden="true"></div>'+
+    [[52,26],[44,20],[58,24]].map(function(w){
+      return '<div class="pay-skel-tarifa"><span class="skel" style="width:'+w[0]+'%" aria-hidden="true"></span>'+
+        '<span class="skel" style="width:'+w[1]+'%" aria-hidden="true"></span></div>';
+    }).join("")+'</div></div>';
+}
+function locPayLocBtn(mostrar){
+  var btn=document.querySelector("#tab-alerta-bank .pay-loc-btn");
+  if(btn)btn.hidden=!mostrar;
+}
 function locBankRender(){
   var el=document.querySelector(".app-tab.active #bank-app-root, .app-tab.active #loc-bank")||
     document.getElementById("bank-app-root")||document.getElementById("loc-bank");
@@ -14903,7 +14979,19 @@ function locBankRender(){
   var bank=locBankState.bank;
   var html=isApp?"":'<h3 class="vt-sec-titulo" style="margin-top:0">'+payLogo(28)+'Alerta Pay</h3>';
   if(locBankState.carregando&&!bank){
-    el.innerHTML=(isApp?locPayHeroHTML(null):html)+'<div class="cp-loading" role="status">'+loadingDataHTML()+'</div>';return;
+    if(isApp){el.setAttribute("aria-busy","true");el.innerHTML=locPaySkeletonHTML();locPayLocBtn(false)}
+    else el.innerHTML=html+locBankSkeletonHTML();
+    return;
+  }
+  if(isApp){el.removeAttribute("aria-busy");locPayLocBtn(true)}
+  if(!bank&&locBankState.erro){
+    var erroCorpo='<p class="loc-rec-nota">'+loadingDataHTML()+'</p>'+
+      '<p class="loc-rec-nota">Não conseguimos buscar os dados da sua conta agora. Toque para tentar de novo.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-recarregar" type="button" style="padding:16px;font-size:16.5px">Tentar de novo</button>';
+    el.innerHTML=isApp
+      ?'<div class="pay-card" role="alert"><h3>'+payLogo(28)+'Alerta Pay</h3>'+erroCorpo+'</div>'+locPayTarifasHTML()
+      :html+erroCorpo;
+    return;
   }
   if(!bank||bank.status==="nao_ativado"){
     var corpo='<p class="loc-rec-nota">A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
@@ -15018,10 +15106,12 @@ function onAlertaBankTab(){
   locState.local=!BACKEND_READY||demoExtraActive();
   var root=document.getElementById("bank-app-root");
   if(locLocked()){
-    if(root)root.innerHTML='<div class="pay-card"><p class="loc-rec-nota">🔒 O Alerta Pay faz parte dos planos pagos. Com ele, o Pix da locação cai direto na sua carteira aqui no app e você saca quando quiser.</p>'+
-      '<button class="btn btn-accent btn-block" data-open-plano type="button" style="padding:16px;font-size:16.5px">Ver planos</button>';
+    locPayLocBtn(true);
+    if(root){root.removeAttribute("aria-busy");root.innerHTML='<div class="pay-card"><p class="loc-rec-nota">🔒 O Alerta Pay faz parte dos planos pagos. Com ele, o Pix da locação cai direto na sua carteira aqui no app e você saca quando quiser.</p>'+
+      '<button class="btn btn-accent btn-block" data-open-plano type="button" style="padding:16px;font-size:16.5px">Ver planos</button></div>'}
     return;
   }
+  if(root){root.setAttribute("aria-busy","true");root.innerHTML=locPaySkeletonHTML();locPayLocBtn(false)}
   locBankCarregar("app",true);
   if(window.__payAbrirForm){window.__payAbrirForm=false;locBankState.formAberto=true}
 }
@@ -15058,6 +15148,7 @@ function locBankAbrirDocumento(janela,tentativas){
   if(janela&&!janela.closed){try{janela.close()}catch(e){}}
 }
 function locBankAcao(acao){
+  if(acao==="bank-recarregar"){locBankCarregar(locBankState.locId||"app",true);return true}
   if(acao==="bank-abrir-form"){locBankState.formAberto=true;locBankRender();return true}
   if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
   if(locBankState.busy)return true;
