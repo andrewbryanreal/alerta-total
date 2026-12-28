@@ -1870,6 +1870,25 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .aff-hero{background:linear-gradient(135deg,var(--brand),#123f7d);color:#fff;border-radius:22px;padding:22px;margin-bottom:16px}
 .aff-hero h2{margin:0 0 8px;font-size:24px;line-height:1.2}
 .aff-hero p{margin:0;line-height:1.55;opacity:.94}
+/* Hero igual ao print do Andrew (2026-12-28): título grande, card azul,
+   % amarelo e botão que desce para a parte do link */
+.aff-print-label{font-size:17px;font-weight:900;color:#0a2a5e;margin:4px 0 10px}
+.aff-print-title{font-size:36px;line-height:1.16;font-weight:900;color:#0a2a5e;margin:0 0 20px;letter-spacing:-.5px}
+.aff-print-card{background:linear-gradient(160deg,#0a2a5e,#123f7d);color:#fff;border-radius:28px;padding:26px 22px;margin-bottom:18px;box-shadow:0 14px 30px rgba(10,42,94,.22)}
+.aff-print-top{display:flex;align-items:center;gap:18px}
+.aff-print-pct{font-size:64px;line-height:1;font-weight:900;color:#ffc400;letter-spacing:-2px;white-space:nowrap}
+.aff-print-top p{margin:0;font-size:19px;line-height:1.35;font-weight:800}
+.aff-print-div{border:0;border-top:1px solid rgba(255,255,255,.28);margin:22px 0}
+.aff-print-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.aff-print-row .aff-print-ico{font-size:30px;line-height:1.1;flex:0 0 38px;text-align:center}
+.aff-print-row b{display:block;font-size:19px;margin-bottom:4px}
+.aff-print-row span{display:block;font-size:16.5px;line-height:1.45;color:#c9d8f2}
+.aff-print-btn{display:block;width:100%;border:0;border-radius:18px;background:#ffc400;color:#0a2a5e;font-size:18px;font-weight:900;padding:18px 14px;cursor:pointer;margin-top:4px}
+.aff-print-btn:active{transform:scale(.99)}
+.aff-print-conta{font-size:16px;line-height:1.55;color:#5b6b82;margin:0 2px 20px}
+.aff-print-conta b{color:#0a2a5e}
+#aff-link-sec{scroll-margin-top:84px}
+@media(max-width:380px){.aff-print-title{font-size:31px}.aff-print-pct{font-size:54px}.aff-print-top p{font-size:17px}}
 .aff-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
 .aff-stat{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
 .aff-stat small{display:block;color:var(--muted);font-weight:800;margin-bottom:5px}
@@ -6797,12 +6816,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
            aparece nesta tela. -->
       <section class="app-tab" id="tab-afiliados">
         <button class="sub-back" id="aff-back" data-tab="aplicacoes" type="button">← Voltar para Aplicações</button>
-        <div class="page-head">
-          <div>
-            <h1>🎁 Indique e ganhe</h1>
-            <p>Indique o Alerta Total e ganhe todo mês que a pessoa indicada pagar o plano — e também a cada aluguel que ela receber pelo Alerta Pay.</p>
-          </div>
-        </div>
+        <p class="aff-print-label">🎁 Indique e ganhe</p>
+        <h1 class="aff-print-title">Indique uma vez.<br>Ganhe todo mês<br>que a pessoa pagar.</h1>
         <div id="aff-root"><div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div></div>
       </section>
 
@@ -7819,7 +7834,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1017";
+const APP_VERSION = "2026-12-28-1020";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -23351,7 +23366,7 @@ function renderPainelAlertaPay(force){
     '<button class="painel-pay-btn" data-tab="alerta-bank"'+(abrirForm?' data-pay-abrir-conta':'')+' type="button">'+botao+'</button></div>'+
     '<div class="painel-pay-card">'+
     '<div class="painel-pay-top"><span class="painel-pay-brand">🎁 Indique <em>e ganhe</em></span><span class="pay-pill">10%</span></div>'+
-    '<h2>Ganhe 10% recorrente indicando.</h2><p>Você ganha 10% do lucro da operação todo mês, enquanto a pessoa indicada permanecer — no plano e a cada aluguel que ela receber pelo Alerta Pay.</p>'+
+    '<h2>Ganhe 10% recorrente indicando.</h2><p>Você ganha 10% do lucro da operação todo mês, enquanto a pessoa indicada permanecer pagando o plano mensal.</p>'+
     '<button class="painel-pay-btn" data-tab="afiliados" type="button">Quero indicar \u2192</button></div>'+
     '</div><div class="painel-ads-dots"><button class="painel-ads-dot on" data-ad-dot="0" type="button" aria-label="Anúncio 1"></button><button class="painel-ads-dot" data-ad-dot="1" type="button" aria-label="Anúncio 2"></button></div></div>';
   var btn=box.querySelector("[data-pay-abrir-conta]");
@@ -29869,7 +29884,7 @@ function loadAfiliados(force){
         {name:"João",plan_name:null,active:false,since:new Date().toISOString()}],
       summary:{balance:42.5,pending:6.2,inPayout:0,paidOut:35,earnedThisMonth:18.7,earnedTotal:83.7},
       missed_this_month:2.4,
-      commissions:[{id:"d0",kind:"comissao",source:"alerta_pay",origin_name:"Alerta Pay",plan_name:"Assinatura",pct:10,amount:1.89,status:"disponivel",in_payout:false,created_at:new Date().toISOString()},{id:"d1",kind:"comissao",source:"assinatura",origin_name:"Assinatura",plan_name:"Plus",pct:10,amount:12.5,status:"disponivel",in_payout:false,created_at:new Date().toISOString()},
+      commissions:[{id:"d1",kind:"comissao",source:"assinatura",origin_name:"Assinatura",plan_name:"Plus",pct:10,amount:12.5,status:"disponivel",in_payout:false,created_at:new Date().toISOString()},
         {id:"d2",kind:"comissao",plan_name:"Essencial",pct:10,amount:6.2,status:"pendente",in_payout:false,created_at:new Date().toISOString()}],
       payouts:[{id:"p1",amount:35,status:"pago",requested_at:new Date().toISOString(),decided_at:new Date().toISOString()}]
     },true);
@@ -29894,8 +29909,14 @@ function renderAfiliados(d,demo){
   var sum=d.summary||{};
   var pct=affPctLabel(d.pct);
   var h="";
-  h+='<div class="aff-hero"><h2>🎁 Você ganha '+esc(pct)+' do que sobra do lucro</h2>'+
-    '<p>Compartilhe seu link. Todo mês que a pessoa indicada pagar o plano, você ganha <b>'+esc(pct)+'</b> em cima do que sobra do lucro da operação — esse valor pode variar conforme os custos do mês. E a cada aluguel que ela receber pelo <b>Alerta Pay</b>, você ganha os mesmos <b>'+esc(pct)+'</b> sobre o lucro da taxa de recebimento. A comissão já nasce líquida das taxas da instituição. Quanto mais gente indicada pagando, mais você ganha, mês após mês.</p></div>';
+  h+='<div class="aff-print-card">'+
+    '<div class="aff-print-top"><div class="aff-print-pct">'+esc(pct)+'</div><p>do nosso lucro com o plano de cada indicado</p></div>'+
+    '<hr class="aff-print-div">'+
+    '<div class="aff-print-row"><div class="aff-print-ico">📲</div><div><b>Compartilhe seu link</b><span>Mande para quem tem carro financiado.</span></div></div>'+
+    '<div class="aff-print-row"><div class="aff-print-ico">💰</div><div><b>Ganhe todo mês</b><span>Enquanto a pessoa pagar o plano, você recebe.</span></div></div>'+
+    '<button class="aff-print-btn" id="aff-hero-share" type="button">Compartilhar meu link →</button>'+
+    '</div>'+
+    '<p class="aff-print-conta"><b>Como é a conta:</b> os '+esc(pct)+' são sobre o lucro, ou seja, o que sobra do valor do plano depois dos custos e das taxas da instituição. Por isso, o valor pode variar de um mês para o outro.</p>';
   if(demo)h+='<div class="sub-alert info"><div style="flex:1"><b>Demonstração</b><span>Dados fictícios para ver a tela.</span></div></div>';
   h+='<div class="aff-stats">'+
     '<div class="aff-stat"><small>💰 Saldo para sacar</small><b>'+esc(fmtMoney(sum.balance))+'</b><span>Saque a partir de '+esc(fmtMoney(d.min_payout))+'</span></div>'+
@@ -29907,7 +29928,7 @@ function renderAfiliados(d,demo){
   if(Number(sum.pending)>0)h+='<div class="sub-alert info"><div style="flex:1"><b>⏳ '+esc(fmtMoney(sum.pending))+' em conferência</b><span>Comissão nova fica alguns dias em conferência e depois vira saldo para saque.</span></div></div>';
   if(Number(sum.inPayout)>0)h+='<div class="sub-alert info"><div style="flex:1"><b>💸 '+esc(fmtMoney(sum.inPayout))+' em saque</b><span>Seu saque foi solicitado e está aguardando o pagamento.</span></div></div>';
 
-  h+='<div class="sec-title"><h2>🔗 Seu link de indicação</h2></div><div class="card">'+
+  h+='<div class="sec-title" id="aff-link-sec"><h2>🔗 Seu link de indicação</h2></div><div class="card">'+
     '<p style="margin:0;line-height:1.6">Mande este link para quem tem carro financiado. A pessoa cria a conta por ele e fica ligada a você.</p>'+
     '<div class="aff-link-box"><input id="aff-link" readonly value="'+esc(d.link)+'" aria-label="Seu link de indicação">'+
     '<button class="btn btn-accent" id="aff-copy-link" type="button">Copiar link</button></div>'+
@@ -29935,7 +29956,7 @@ function renderAfiliados(d,demo){
         '<div class="aff-amount">'+esc(fmtMoney(c.amount))+'</div></div>';
     }).join("");
   }else{
-    h+='<p class="adm-empty">Nenhuma comissão ainda. Ela aparece aqui quando um indicado pagar a mensalidade ou receber um aluguel pelo Alerta Pay.</p>';
+    h+='<p class="adm-empty">Nenhuma comissão ainda. Ela aparece aqui quando um indicado pagar a mensalidade do plano.</p>';
   }
   h+='</div>';
 
@@ -29951,6 +29972,11 @@ function renderAfiliados(d,demo){
       navigator.clipboard.writeText(text).then(done,function(){toast("Copie manualmente: "+text)});
     }else toast("Copie manualmente: "+text);
   }
+  var heroShare=document.getElementById("aff-hero-share");
+  if(heroShare)heroShare.addEventListener("click",function(){
+    var sec=document.getElementById("aff-link-sec");
+    if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+  });
   var copyLink=document.getElementById("aff-copy-link");
   if(copyLink)copyLink.addEventListener("click",function(){copyText(d.link,"Link copiado! É só mandar para quem você quer indicar. 🎁")});
   var copyCode=document.getElementById("aff-copy-code");
