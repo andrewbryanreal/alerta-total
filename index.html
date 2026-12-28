@@ -3668,6 +3668,16 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .painel-pay-card p{font-size:15px;line-height:1.5;font-weight:600;color:#d7e4f7;margin:0 0 14px}
 .painel-pay-btn{display:block;width:100%;background:#ffc400;color:#0a2a5e;border:0;border-radius:16px;padding:14px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
 .painel-pay-btn:active{transform:translateY(1px)}
+/* Carrossel de anúncios do Painel (Andrew, 2026-12-28): Alerta Pay e
+   Indique e ganhe no mesmo tamanho padrão; novos anúncios entram aqui */
+.painel-ads{margin:0 0 14px}
+.painel-ads-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:22px}
+.painel-ads-track::-webkit-scrollbar{display:none}
+.painel-ads .painel-pay-card{flex:0 0 100%;box-sizing:border-box;margin:0;min-height:214px;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
+.painel-ads .painel-pay-card p{flex:1}
+.painel-ads-dots{display:flex;justify-content:center;gap:7px;margin-top:9px}
+.painel-ads-dot{width:8px;height:8px;border:0;border-radius:999px;padding:0;background:#c3cede;cursor:pointer;transition:width .25s,background .25s}
+.painel-ads-dot.on{width:24px;background:#0a2a5e}
 .pay-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .pay-card h3{margin:0 0 16px;font-size:19px;font-weight:900;color:var(--brand-ink)}
 .pay-passo{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16.5px;color:var(--ink2);font-weight:600}
@@ -23241,7 +23251,7 @@ var painelPayObserver=null;
 function painelPayObservar(box){
   if(painelPayObserver){painelPayObserver.disconnect();painelPayObserver=null}
   if(painelPaySumiu||!("IntersectionObserver" in window))return;
-  var el=box.querySelector(".painel-pay-card");
+  var el=box.querySelector(".painel-ads")||box.querySelector(".painel-pay-card");
   if(!el)return;
   painelPayObserver=new IntersectionObserver(function(entries){
     var e=entries[0];
@@ -23264,6 +23274,25 @@ function painelPayObservar(box){
     }
   },{threshold:0});
   painelPayObserver.observe(el);
+}
+var painelAdsTimer=null,painelAdsPauseUntil=0;
+function painelAdsSetup(box){
+  var track=box.querySelector(".painel-ads-track");if(!track)return;
+  var dots=box.querySelectorAll("[data-ad-dot]");
+  function idx(){return Math.round(track.scrollLeft/Math.max(1,track.clientWidth))}
+  function paint(){var i=idx();dots.forEach(function(d,n){d.classList.toggle("on",n===i)})}
+  function go(i){track.scrollTo({left:i*track.clientWidth,behavior:"smooth"})}
+  track.addEventListener("scroll",paint,{passive:true});
+  ["pointerdown","touchstart","wheel"].forEach(function(ev){track.addEventListener(ev,function(){painelAdsPauseUntil=Date.now()+10000},{passive:true})});
+  dots.forEach(function(d){d.addEventListener("click",function(){painelAdsPauseUntil=Date.now()+10000;go(+d.getAttribute("data-ad-dot"))})});
+  if(painelAdsTimer)clearInterval(painelAdsTimer);
+  painelAdsTimer=setInterval(function(){
+    if(!document.contains(track)||document.hidden||Date.now()<painelAdsPauseUntil)return;
+    var r=track.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight)return;
+    go(idx()>=dots.length-1?0:idx()+1);
+  },5000);
+  paint();
 }
 function renderPainelAlertaPay(force){
   var box=document.getElementById("painel-alerta-pay");
@@ -23301,12 +23330,19 @@ function renderPainelAlertaPay(force){
     botao="Abrir minha conta \u2192";
     abrirForm=true;
   }
-  box.innerHTML='<div class="painel-pay-card">'+
+  box.innerHTML='<div class="painel-ads"><div class="painel-ads-track">'+
+    '<div class="painel-pay-card">'+
     '<div class="painel-pay-top"><span class="painel-pay-brand">'+payLogo(30)+'Alerta<em>Pay</em></span>'+pill+'</div>'+
     '<h2>'+titulo+'</h2><p>'+texto+'</p>'+
-    '<button class="painel-pay-btn" data-tab="alerta-bank"'+(abrirForm?' data-pay-abrir-conta':'')+' type="button">'+botao+'</button></div>';
+    '<button class="painel-pay-btn" data-tab="alerta-bank"'+(abrirForm?' data-pay-abrir-conta':'')+' type="button">'+botao+'</button></div>'+
+    '<div class="painel-pay-card">'+
+    '<div class="painel-pay-top"><span class="painel-pay-brand">🎁 Indique <em>e ganhe</em></span><span class="pay-pill">10%</span></div>'+
+    '<h2>Indique e ganhe 10% todo mês.</h2><p>Você ganha 10% do lucro todo mês que a pessoa indicada pagar o plano — e também a cada aluguel que ela receber pelo Alerta Pay.</p>'+
+    '<button class="painel-pay-btn" data-tab="afiliados" type="button">Quero indicar \u2192</button></div>'+
+    '</div><div class="painel-ads-dots"><button class="painel-ads-dot on" data-ad-dot="0" type="button" aria-label="Anúncio 1"></button><button class="painel-ads-dot" data-ad-dot="1" type="button" aria-label="Anúncio 2"></button></div></div>';
   var btn=box.querySelector("[data-pay-abrir-conta]");
   if(btn)btn.addEventListener("click",function(){window.__payAbrirForm=true});
+  painelAdsSetup(box);
   painelPayObservar(box);
   var stale=Date.now()-painelPayState.lastTry>30000;
   if(!painelPayState.checking&&(painelPayState.status===null||(force&&stale))){
