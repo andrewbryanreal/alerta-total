@@ -14825,6 +14825,7 @@ function locBankCampo(id,label,attrs){
 function locBankFormHTML(){
   return '<div class="loc-bank-form">'+
     '<p class="loc-rec-nota">Para receber na sua carteira, confirme seus dados. A conta é sua, no seu nome, e o dinheiro fica separado. Nossa taxa continua <b>R$ 20 por pagamento recebido</b> — sem mensalidade.</p>'+
+    '<p class="loc-rec-nota">🪪 <b>Logo depois de ativar, já abre a página segura para enviar foto da sua CNH ou RG e tirar uma selfie.</b> Tenha o documento na mão — leva 2 minutinhos e faz parte do cadastro.</p>'+
     locBankCampo("bank-nome","Nome completo",'autocomplete="name"')+
     locBankCampo("bank-cpf","CPF ou CNPJ",'inputmode="numeric" autocomplete="off"')+
     locBankCampo("bank-nasc","Data de nascimento (só CPF)",'type="date"')+
@@ -14844,7 +14845,7 @@ function locBankFormHTML(){
     (locBankState.erro?'<div class="cp-error" role="alert">'+esc(locBankState.erro)+'</div>':"")+
     '<button class="btn btn-accent btn-block" data-loc-action="bank-ativar" type="button" style="padding:16px;font-size:16.5px" '+
     (locBankState.busy?'disabled aria-busy="true"':"")+'>'+
-    (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Ativando…</span>':payLogo(24)+'Ativar meu Alerta Pay')+'</button></div>';
+    (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Ativando…</span>':payLogo(24)+'Ativar e enviar documento')+'</button></div>';
 }
 function locPayRecebidoMes(bank){
   if(!bank||!bank.extrato)return 0;
@@ -14876,11 +14877,12 @@ function locPayHeroHTML(bank){
 function locPayAtivacaoHTML(bank){
   var st=bank?bank.status:"nao_ativado";
   if(st==="aprovada")return "";
+  var faltaDoc=!!(bank&&bank.documento_pendente);
   var passos=st==="nao_ativado"
-    ?[["","Dados enviados"],["","Conferindo seus dados"],["","Pronta para receber"]]
+    ?[["","Preencher seus dados"],["","Enviar CNH ou RG + selfie"],["","Pronta para receber"]]
     :st==="recusada"
     ?[["feito","Dados enviados"],["feito","Conferindo seus dados"],["","Pronta para receber"]]
-    :[["feito","Dados enviados"],["atual","Conferindo seus dados"],["","Pronta para receber"]];
+    :[["feito","Dados enviados"],["atual",faltaDoc?"Enviar CNH ou RG + selfie":"Conferindo seus dados"],["","Pronta para receber"]];
   return '<div class="pay-card"><h3>Ativação da conta</h3>'+
     passos.map(function(p){
       return '<div class="pay-passo '+p[0]+'"><span class="pay-passo-ic" aria-hidden="true">'+
@@ -14919,10 +14921,10 @@ function locBankRender(){
   if(!isApp)corpo2+='<div class="cp-row"><span>Situação</span><b>'+esc(situacao)+'</b></div>';
   var docPendente=bank.documento_pendente&&bank.documento_url&&/^https:\/\//.test(bank.documento_url);
   if(docPendente){
-    corpo2+='<div class="vt-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
+    corpo2+='<div class="vt-aviso" id="bank-doc-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
       (bank.documento_rejeitado?'O documento enviado não foi aceito. Envie de novo, por favor.<br><br>':'')+
       'Para liberar sua conta, envie uma foto da sua <b>CNH ou RG</b> e tire uma <b>selfie</b> na página segura que abre no botão abaixo. Leva 2 minutinhos.<br><br>'+
-      '<a class="btn btn-accent btn-block" href="'+esc(bank.documento_url)+'" target="_blank" rel="noopener noreferrer" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento</a>'+
+      '<a class="btn btn-accent btn-block" id="bank-doc-enviar" href="'+esc(bank.documento_url)+'" target="_blank" rel="noopener noreferrer" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'+
       '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
   }else if(bank.status==="recusada"&&isApp){
     corpo2+='<div class="vt-aviso" role="status">🔴 <b>Cadastro recusado.</b> Confira seus dados e fale com o suporte.</div>';
@@ -15023,6 +15025,38 @@ function onAlertaBankTab(){
   locBankCarregar("app",true);
   if(window.__payAbrirForm){window.__payAbrirForm=false;locBankState.formAberto=true}
 }
+/* Cadastro Alerta Pay (Andrew, 2026-12-28): ativou, já abre o
+   envio de CNH/RG + selfie. A aba é pré-aberta no toque (senão o
+   navegador bloqueia a abertura depois da resposta do servidor) e
+   navega pro link seguro quando ele chega. Se o link ainda não
+   veio, confere o status mais 2x. Bloqueou a aba: rola até o
+   botão "Enviar documento" e avisa. */
+function locBankDocUrl(bank){
+  return bank&&bank.documento_pendente&&bank.documento_url&&/^https:\/\//.test(bank.documento_url)
+    ?bank.documento_url:"";
+}
+function locBankAbrirDocumento(janela,tentativas){
+  var url=locBankDocUrl(locBankState.bank);
+  if(url){
+    if(janela&&!janela.closed){try{janela.location.href=url;return}catch(e){}}
+    locBankRender();
+    var aviso=document.getElementById("bank-doc-aviso");
+    if(aviso&&aviso.scrollIntoView)aviso.scrollIntoView({behavior:"smooth",block:"center"});
+    toast("🪪 Falta só enviar sua CNH ou RG + selfie. Toque em Enviar documento.");
+    return;
+  }
+  var st=locBankState.bank&&locBankState.bank.status;
+  if(!locState.local&&st&&st!=="aprovada"&&st!=="recusada"&&tentativas>0){
+    setTimeout(function(){
+      locCall({action:"bank_status"}).then(function(data){
+        if(data&&data.bank)locBankState.bank=data.bank;
+        locBankRender();locBankAbrirDocumento(janela,tentativas-1);
+      },function(){locBankAbrirDocumento(janela,0)});
+    },2000);
+    return;
+  }
+  if(janela&&!janela.closed){try{janela.close()}catch(e){}}
+}
 function locBankAcao(acao){
   if(acao==="bank-abrir-form"){locBankState.formAberto=true;locBankRender();return true}
   if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
@@ -15044,10 +15078,31 @@ function locBankAcao(acao){
       bairro:locBankValor("bank-bairro"),cidade:locBankValor("bank-cidade"),
       uf:locBankValor("bank-uf"),cep:locBankValor("bank-cep"),
       chave_pix:locBankValor("bank-chave")};
+    /* pré-abre a aba do documento ainda no toque do botão */
+    var janelaDoc=null;
+    if(!locState.local){
+      try{janelaDoc=window.open("about:blank","_blank")}catch(e){janelaDoc=null}
+      if(janelaDoc){
+        try{
+          janelaDoc.document.write('<meta name="viewport" content="width=device-width,initial-scale=1">'+
+            '<title>Alerta Pay</title><body style="font-family:system-ui,sans-serif;padding:32px 20px;text-align:center;color:#123">'+
+            '<h2>🪪 Preparando o envio do seu documento…</h2>'+
+            '<p>Não feche esta página. Já já abre aqui o envio da foto da sua CNH ou RG e da selfie.</p></body>');
+          janelaDoc.document.close();
+        }catch(e){}
+      }
+    }
     locBankState.busy=true;locBankState.erro="";locBankRender();
     locCall(dadosBank)
-    .then(function(data){locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;locBankState.formAberto=false;locBankRender()},
-      function(err){locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender()});
+    .then(function(data){
+        locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;
+        locBankState.formAberto=false;locBankRender();
+        locBankAbrirDocumento(janelaDoc,2);
+      },
+      function(err){
+        if(janelaDoc&&!janelaDoc.closed){try{janelaDoc.close()}catch(e){}}
+        locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender();
+      });
     return true;
   }
   if(acao==="bank-chave-salvar"){
