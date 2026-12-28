@@ -557,6 +557,14 @@ details p{margin:0 2px 18px;color:var(--muted);font-size:15.5px;line-height:1.65
 .vigia-home .vigia-cta{opacity:1;transform:none;pointer-events:auto;margin-top:26px}
 .vigia-home .vigia-note{margin-top:18px}
 @media(max-width:560px){.section.vigia-home{padding:40px 0 46px}}
+.vsl-wrap{position:relative;max-width:860px;margin:0 auto 28px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 70px -25px rgba(0,0,0,.75)}
+.vsl-wrap video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vsl-play{position:absolute;inset:0;width:100%;border:0;background:rgba(3,10,28,.18);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vsl-play span{width:84px;height:84px;border-radius:50%;background:var(--accent);color:#081a3a;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(0,0,0,.45);padding-left:6px}
+.vsl-wrap.playing .vsl-play{display:none}
+.vsl-progress{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.28);pointer-events:none}
+.vsl-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+
 @media(max-width:560px){
   .vigia-page{padding:34px 0 54px}
   .vigia-phone{border-radius:38px;padding:9px}
@@ -4162,6 +4170,21 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
   <section class="section vigia-home" id="vigia-em-acao-home">
     <div class="wrap">
       <h1>Veja nosso sistema de <em>vigia em ação</em></h1>
+            <div class="vsl-wrap" id="vsl-wrap">
+        <video id="vsl-video" preload="none" playsinline poster="https://xoyngackvjzzljqumntp.supabase.co/storage/v1/object/public/vsl/vsl-poster.jpg" src="https://xoyngackvjzzljqumntp.supabase.co/storage/v1/object/public/vsl/vsl-alerta-total-v2.mp4"></video>
+        <button class="vsl-play" id="vsl-play" type="button" aria-label="Assistir ao vídeo"><span>▶</span></button>
+        <div class="vsl-progress" aria-hidden="true"><i id="vsl-progress-fill"></i></div>
+      </div>
+      <script>
+      (function(){var w=document.getElementById('vsl-wrap'),v=document.getElementById('vsl-video'),b=document.getElementById('vsl-play'),f=document.getElementById('vsl-progress-fill');if(!w||!v)return;
+      function toggle(){if(v.paused){v.play();}else{v.pause();}}
+      b.addEventListener('click',toggle);v.addEventListener('click',toggle);
+      v.addEventListener('play',function(){w.classList.add('playing');});
+      v.addEventListener('pause',function(){w.classList.remove('playing');});
+      v.addEventListener('ended',function(){w.classList.remove('playing');f.style.width='100%';});
+      v.addEventListener('timeupdate',function(){if(!v.duration)return;var t=Math.min(1,v.currentTime/v.duration);f.style.width=(Math.pow(t,0.42)*100)+'%';});
+      })();
+      </script>
       <div class="vigia-stage" id="vigia-stage-home"></div>
       <div class="vigia-cta">
         <button class="btn btn-accent" data-scroll="mensal" type="button">Não quero perder meu carro — vigiar a partir de R$ 69,86/mês</button>
@@ -7238,7 +7261,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-27-1502";
+const APP_VERSION = "2026-12-28-0259";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
