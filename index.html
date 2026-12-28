@@ -3705,11 +3705,31 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    só o cadastro, sem cabeçalho do app nem menu */
 .pay-cadastro-page{position:fixed;inset:0;z-index:75;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pay-cadastro-page[hidden]{display:none}
-.pay-cadastro-in{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px))}
-.pay-cadastro-brand{display:flex;align-items:center;font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);margin:6px 0 18px}
+.pay-cadastro-in{max-width:640px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(40px + env(safe-area-inset-bottom,0px))}
+.pay-cadastro-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:34px}
+.pay-cadastro-top .sub-back{background:transparent;border:0;border-radius:0;padding:8px 0;margin:0;min-height:44px;font-size:19px}
+.pay-cadastro-top .sub-back:hover{background:transparent;border-color:transparent}
+.pay-cadastro-brand{display:flex;align-items:center;flex:none;font-size:29px;font-weight:900;letter-spacing:-.025em;color:var(--brand-ink)}
+.pay-cadastro-brand .pay-mark{margin-right:10px;vertical-align:0}
 .pay-cadastro-brand b{color:#d99a00}
-.pay-cadastro-in h1{font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);line-height:1.18;margin:0 0 10px}
-.pay-cadastro-sub{color:var(--ink2);font-size:16.5px;line-height:1.55;font-weight:600;margin:0 0 20px}
+.pay-cadastro-in h1{font-size:clamp(38px,10.5vw,46px);font-weight:900;letter-spacing:-.035em;color:var(--brand-ink);line-height:1.13;margin:0 0 18px}
+.pay-cadastro-sub{color:var(--ink2);font-size:20px;line-height:1.5;font-weight:500;margin:0 0 30px}
+.pay-cadastro-passos{padding:30px 28px 26px;border-radius:28px}
+.pay-cadastro-passo{position:relative;display:flex;gap:20px;padding:0 0 30px}
+.pay-cadastro-passo:last-child{padding-bottom:2px}
+.pay-cadastro-passo::before{content:"";position:absolute;left:25px;top:54px;bottom:2px;width:2px;background:var(--line2)}
+.pay-cadastro-passo:last-child::before{display:none}
+.pay-cadastro-num{position:relative;z-index:1;flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--line2);background:var(--card);color:var(--brand-ink);font-size:21px;font-weight:900}
+.pay-cadastro-num.ativo{background:#ffc400;border-color:#ffc400;color:#0a2a5e}
+.pay-cadastro-passo h2{font-size:22px;line-height:1.25;letter-spacing:-.02em;color:var(--brand-ink);margin:5px 0 7px}
+.pay-cadastro-passo p{font-size:18.5px;line-height:1.42;color:var(--ink2);margin:0}
+.pay-cadastro-tarifas{padding:8px 28px;border-radius:28px}
+.pay-cadastro-tarifas .pay-tarifa{font-size:18.5px;padding:22px 0}
+.pay-cadastro-tarifas .pay-tarifa:first-of-type{padding-top:22px}
+.pay-cadastro-cta{display:block;width:100%;border:0;border-radius:22px;background:#ffc400;color:#0a2a5e;padding:23px 18px;font:inherit;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(245,179,1,.24)}
+.pay-cadastro-cta:active{transform:translateY(1px)}
+.pay-cadastro-cta:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}
+@media(max-width:420px){.pay-cadastro-in{padding-left:18px;padding-right:18px}.pay-cadastro-brand{font-size:25px}.pay-cadastro-top .sub-back{font-size:17px}.pay-cadastro-sub{font-size:18.5px}.pay-cadastro-passos{padding:26px 22px 22px}.pay-cadastro-passo{gap:16px}.pay-cadastro-passo h2{font-size:20px}.pay-cadastro-passo p{font-size:17px}.pay-cadastro-tarifas{padding:6px 22px}.pay-cadastro-tarifas .pay-tarifa{font-size:17px}}
 .loc-bank-campo{display:block;margin:12px 0}
 .loc-bank-campo span{display:block;font-weight:800;font-size:14.5px;margin-bottom:6px}
 .loc-bank-campo input{width:100%;box-sizing:border-box;padding:14px;border:2px solid var(--line2);border-radius:14px;font-size:16px;background:var(--card);color:inherit}
@@ -7569,7 +7589,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0846";
+const APP_VERSION = "2026-12-28-0851";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14990,23 +15010,44 @@ function locPayLocBtn(mostrar){
   if(btn)btn.hidden=!mostrar;
 }
 var payCadastroAberto=false;
-function locPayCadastroHTML(){
+var payCadastroEtapa="inicio";
+var payCadastroValores={};
+function locPayCadastroTopoHTML(){
   var voltar='<button class="sub-back" data-loc-action="bank-cadastro-fechar" type="button"'+
     (locBankState.busy?' disabled aria-busy="true"':"")+'>← Voltar</button>';
-  var marca='<div class="pay-cadastro-brand">'+payLogo(40)+'Alerta&nbsp;<b>Pay</b></div>';
+  var marca='<div class="pay-cadastro-brand">'+payLogo(46)+'Alerta&nbsp;<b>Pay</b></div>';
+  return '<div class="pay-cadastro-top">'+voltar+marca+'</div>';
+}
+function locPayCadastroInicioHTML(){
+  return locPayCadastroTopoHTML()+
+    '<h1 tabindex="-1">Abra sua conta<br>em 2 passos.</h1>'+
+    '<p class="pay-cadastro-sub">Depois é só o locatário autorizar o Pix, e o aluguel cai na sua conta.</p>'+
+    '<div class="pay-card pay-cadastro-passos">'+
+      '<div class="pay-cadastro-passo"><span class="pay-cadastro-num ativo" aria-hidden="true">1</span><div><h2>Preencha seus dados</h2><p>A conta é sua, no seu nome.</p></div></div>'+
+      '<div class="pay-cadastro-passo"><span class="pay-cadastro-num" aria-hidden="true">2</span><div><h2>Envie CNH ou RG e uma selfie</h2><p>É para confirmar que é você mesmo.</p></div></div>'+
+      '<div class="pay-cadastro-passo"><span class="pay-cadastro-num" aria-hidden="true">✓</span><div><h2>Conta pronta para receber</h2><p>Assim que seus dados forem aprovados.</p></div></div>'+
+    '</div>'+
+    '<div class="pay-card pay-cadastro-tarifas">'+
+      '<div class="pay-tarifa"><span>Mensalidade</span><b>Sem mensalidade</b></div>'+
+      '<div class="pay-tarifa"><span>Por pagamento recebido</span><b>R$ 20,00</b></div>'+
+    '</div>'+
+    '<button class="pay-cadastro-cta" data-loc-action="bank-cadastro-preencher" type="button">Preencher meus dados →</button>';
+}
+function locPayCadastroHTML(){
+  var topo=locPayCadastroTopoHTML();
   if(locBankState.carregando&&!locBankState.bank){
-    return voltar+marca+'<h1 tabindex="-1">Abrir minha conta</h1>'+locBankSkeletonHTML();
+    return topo+'<h1 tabindex="-1">Abra sua conta<br>em 2 passos.</h1>'+locBankSkeletonHTML();
   }
-  if(!locBankState.bank&&locBankState.erro){
-    return voltar+marca+'<h1 tabindex="-1">Abrir minha conta</h1>'+
+  if(!locBankState.bank&&locBankState.erro&&payCadastroEtapa!=="dados"){
+    return topo+'<h1 tabindex="-1">Abra sua conta<br>em 2 passos.</h1>'+
       '<div class="pay-card" role="alert"><p class="loc-rec-nota">'+loadingDataHTML()+'</p>'+
       '<p class="loc-rec-nota">Não conseguimos buscar os dados da sua conta agora. Toque para tentar de novo.</p>'+
       '<button class="btn btn-accent btn-block" data-loc-action="bank-recarregar" type="button" style="padding:16px;font-size:16.5px">Tentar de novo</button></div>';
   }
-  return voltar+marca+
-    '<h1 tabindex="-1">Abrir minha conta</h1>'+
-    '<p class="pay-cadastro-sub">Seu aluguel cai na conta. Sem cobrança manual. Preencha seus dados para ativar.</p>'+
-    locPayAtivacaoHTML({status:"nao_ativado"})+
+  if(payCadastroEtapa!=="dados")return locPayCadastroInicioHTML();
+  return topo+
+    '<h1 tabindex="-1">Preencha seus dados</h1>'+
+    '<p class="pay-cadastro-sub">A conta é sua, no seu nome. Depois você envia a CNH ou RG e uma selfie.</p>'+
     '<div class="pay-card">'+locBankFormHTML()+'</div>'+
     locPayTarifasHTML();
 }
@@ -15014,15 +15055,14 @@ function locPayCadastroRender(){
   if(!payCadastroAberto)return;
   var root=document.getElementById("pay-cadastro-root");
   if(!root)return;
-  /* redesenhar (ativando/erro) não apaga o que a pessoa já digitou */
-  var valores={};
-  root.querySelectorAll("input[id]").forEach(function(campo){valores[campo.id]=campo.value});
+  /* redesenhar (ativando/erro/voltar) não apaga o que a pessoa já digitou */
+  root.querySelectorAll("input[id]").forEach(function(campo){payCadastroValores[campo.id]=campo.value});
   var cepStatus=root.querySelector("#bank-cep-status");
   var cepTexto=cepStatus?cepStatus.textContent:"";
   root.innerHTML=locPayCadastroHTML();
-  Object.keys(valores).forEach(function(id){
+  Object.keys(payCadastroValores).forEach(function(id){
     var campo=root.querySelector("#"+id);
-    if(campo&&valores[id])campo.value=valores[id];
+    if(campo&&payCadastroValores[id])campo.value=payCadastroValores[id];
   });
   var novoCep=root.querySelector("#bank-cep-status");
   if(novoCep&&cepTexto)novoCep.textContent=cepTexto;
@@ -15032,6 +15072,7 @@ function locPayCadastroAbrir(){
   var page=document.getElementById("pay-cadastro-page");
   if(!page)return;
   payCadastroAberto=true;
+  payCadastroEtapa="inicio";
   page.hidden=false;
   document.documentElement.style.overflow="hidden";
   locPayCadastroRender();
@@ -15040,9 +15081,18 @@ function locPayCadastroAbrir(){
   if(titulo)titulo.focus({preventScroll:true});
   syncHash();
 }
+function locPayCadastroPreencher(){
+  payCadastroEtapa="dados";
+  locPayCadastroRender();
+  var page=document.getElementById("pay-cadastro-page");
+  if(page)page.scrollTop=0;
+  var primeiro=document.querySelector("#pay-cadastro-root #bank-nome");
+  if(primeiro)primeiro.focus({preventScroll:true});
+}
 function locPayCadastroFechar(sincronizar){
   if(!payCadastroAberto)return;
   payCadastroAberto=false;
+  payCadastroEtapa="inicio";
   var page=document.getElementById("pay-cadastro-page");
   if(page)page.hidden=true;
   document.documentElement.style.overflow="";
@@ -15237,7 +15287,13 @@ function locBankAbrirDocumento(janela,tentativas){
 function locBankAcao(acao){
   if(acao==="bank-recarregar"){locBankCarregar(locBankState.locId||"app",true);return true}
   if(acao==="bank-abrir-form"){locPayCadastroAbrir();return true}
-  if(acao==="bank-cadastro-fechar"){if(!locBankState.busy)locPayCadastroFechar();return true}
+  if(acao==="bank-cadastro-preencher"){locPayCadastroPreencher();return true}
+  if(acao==="bank-cadastro-fechar"){
+    if(locBankState.busy)return true;
+    if(payCadastroEtapa==="dados"){payCadastroEtapa="inicio";locPayCadastroRender();var pagina=document.getElementById("pay-cadastro-page");if(pagina)pagina.scrollTop=0}
+    else locPayCadastroFechar();
+    return true;
+  }
   if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
   if(locBankState.busy)return true;
   if(acao==="bank-ativar"){
