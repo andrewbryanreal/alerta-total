@@ -7843,7 +7843,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1032";
+const APP_VERSION = "2026-12-28-1041";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8262,10 +8262,10 @@ function validMenuSlots(slots){
   if(!menuApp(out[0])||!menuApp(out[1])||out[0]===out[1])return null;
   return [out[0],out[1]];
 }
-function menuAppIcon(app,side){
+function menuAppIcon(app,side,size){
   if(app.id==="radar")
     return '<svg width="'+(side?20:22)+'" height="'+(side?20:22)+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
-  if(app.id==="capivara")return '<svg class="capy-menu-ic" width="'+(side?20:22)+'" height="'+(side?20:22)+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.2" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><circle cx="17.8" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><path d="M5 10.2c0-2.6 3.1-4.7 7-4.7s7 2.1 7 4.7v4.3c0 3.1-3.1 5.5-7 5.5s-7-2.4-7-5.5v-4.3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8.6" cy="10.6" r="1.05" fill="currentColor"/><circle cx="15.4" cy="10.6" r="1.05" fill="currentColor"/><path d="M8.4 14.2h7.2M12 14.2v3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+  if(app.id==="capivara")return '<svg class="capy-menu-ic" width="'+(size||(side?20:22))+'" height="'+(size||(side?20:22))+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.2" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><circle cx="17.8" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><path d="M5 10.2c0-2.6 3.1-4.7 7-4.7s7 2.1 7 4.7v4.3c0 3.1-3.1 5.5-7 5.5s-7-2.4-7-5.5v-4.3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8.6" cy="10.6" r="1.05" fill="currentColor"/><circle cx="15.4" cy="10.6" r="1.05" fill="currentColor"/><path d="M8.4 14.2h7.2M12 14.2v3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
   return '<span class="menu-app-ic" aria-hidden="true">'+app.icone+'</span>';
 }
 /* quem acende no menu para cada tela: aplicativo que está num dos
@@ -11735,6 +11735,9 @@ var APLICACOES=[
   {id:"radar",icone:"🎯",nome:"Radar de tag",
    descricao:"Encontre a tag escondida no seu carro.",
    tab:"radar",estado:"Grátis",estadoClasse:"is-free"},
+  {id:"capivara",icone:"🦫",nome:"Capivara",
+   descricao:"A história do carro só pela placa: gravame, Renajud, roubo e mais.",
+   tab:"capivara",estado:"A partir de R$ 11,90",estadoClasse:"is-paid"},
   {id:"calculadora",icone:"🧮",nome:"Calculadora de quitação",
    descricao:"Descubra quanto pode custar quitar seu financiamento.",
    tab:"calculadora",estado:"Grátis",estadoClasse:"is-free"},
@@ -11844,7 +11847,7 @@ function renderMenuEdit(){
     var app=menuApp(id);
     return '<button class="menu-slot'+(i===sel?" is-sel":"")+'" data-menu-edit-slot="'+i+'" type="button" aria-pressed="'+(i===sel)+'" aria-label="Lugar '+(i+1)+' do menu: '+esc(app.nome)+(i===sel?". Escolhendo agora":". Toque para escolher")+'">'+
       '<span class="menu-slot-lbl">Lugar '+(i+1)+'</span>'+
-      '<span class="menu-slot-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      '<span class="menu-slot-ic" aria-hidden="true">'+(app.id==="capivara"?menuAppIcon(app,false,32):esc(app.icone))+'</span>'+
       '<span class="menu-slot-nome">'+esc(app.nome)+'</span>'+
       '<span class="menu-slot-state">'+(i===sel?"👇 Escolhendo agora":"Toque para escolher")+'</span>'+
       '</button>';
@@ -11852,7 +11855,7 @@ function renderMenuEdit(){
   var lista=MENU_APPS.map(function(app){
     var lugar=menuEditSlots.indexOf(app.id);
     return '<button class="menu-app-row'+(lugar>=0?" is-in":"")+'" data-menu-edit-app="'+esc(app.id)+'" type="button" aria-label="Colocar '+esc(app.nome)+' no lugar '+(sel+1)+' do menu">'+
-      '<span class="ma-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
+      '<span class="ma-ic" aria-hidden="true">'+(app.id==="capivara"?menuAppIcon(app,false,28):esc(app.icone))+'</span>'+
       '<span class="ma-nome">'+esc(app.nome)+'</span>'+
       (lugar>=0
         ?'<span class="ma-badge">✅ No lugar '+(lugar+1)+'</span>'
