@@ -7793,7 +7793,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0923";
+const APP_VERSION = "2026-12-28-0928";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15138,6 +15138,7 @@ function locBankFormHTML(){
     locBankCampo("bank-bairro","Bairro","")+
     locBankCampo("bank-cidade","Cidade",'autocomplete="address-level2"')+
     locBankCampo("bank-uf","UF (estado)",'autocomplete="address-level1" maxlength="2" style="text-transform:uppercase"')+
+    '<p class="loc-rec-nota" role="note">⚠️ <b>Use uma chave Pix sua, no seu nome.</b> O saque só vai para a sua própria conta — não dá para sacar nem transferir para outra pessoa.</p>'+
     locBankCampo("bank-chave","Sua chave Pix de saque","")+
     locBankCampo("bank-chave-confirma","Repita a chave Pix de saque (igualzinha)","")+
     '<p class="loc-rec-nota" id="bank-chave-erro" role="alert" style="margin:-4px 0 10px;color:#b91c1c;font-weight:700"></p>'+
@@ -15280,8 +15281,8 @@ function locPayCadastroCampos(){
     {id:"bank-bairro",titulo:"Qual é o bairro?",ajuda:"Confira se o CEP preencheu certinho.",label:"Bairro",attrs:'autocomplete="address-level3"'},
     {id:"bank-cidade",titulo:"Qual é a cidade?",ajuda:"Confira se o CEP preencheu certinho.",label:"Cidade",attrs:'autocomplete="address-level2"'},
     {id:"bank-uf",titulo:"Qual é o estado (UF)?",ajuda:"Digite só as 2 letras. Ex.: SP.",label:"UF (estado)",attrs:'autocomplete="address-level1" maxlength="2" style="text-transform:uppercase" placeholder="SP"'},
-    {id:"bank-chave",titulo:"Qual chave Pix vai receber seus saques?",ajuda:"Pode ser CPF, CNPJ, e-mail, celular ou chave aleatória.",label:"Sua chave Pix de saque",attrs:'autocomplete="off" placeholder="Digite sua chave Pix"'},
-    {id:"bank-chave-confirma",titulo:"Repita a chave Pix, igualzinha.",ajuda:"É para não cair dinheiro na chave errada.",label:"Repita a chave Pix de saque",attrs:'autocomplete="off" placeholder="Digite a mesma chave de novo"'}
+    {id:"bank-chave",titulo:"Qual chave Pix vai receber seus saques?",ajuda:"⚠️ USE UMA CHAVE PIX SUA, NO SEU NOME. O saque só vai para a sua própria conta — não dá para sacar nem transferir para outra pessoa. Pode ser CPF, CNPJ, e-mail, celular ou chave aleatória.",label:"Sua chave Pix de saque",attrs:'autocomplete="off" placeholder="Digite sua chave Pix"'},
+    {id:"bank-chave-confirma",titulo:"Repita a chave Pix, igualzinha.",ajuda:"É para não cair dinheiro na chave errada. Lembre: tem que ser uma chave sua, no seu nome.",label:"Repita a chave Pix de saque",attrs:'autocomplete="off" placeholder="Digite a mesma chave de novo"'}
   );
   return campos;
 }
@@ -15856,7 +15857,8 @@ function locBankRender(){
       esc(bank.saldo===null||bank.saldo===undefined?"Carregando dados…":fmtMoney(bank.saldo))+'</b></div>'+
       '<div class="cp-row"><span>Chave Pix de saque</span><b>'+esc(bank.chave_pix_mascarada||"—")+'</b></div>'+
       (locBankState.chaveAberta
-        ?'<label class="loc-bank-campo"><span>Nova chave Pix de saque</span>'+
+        ?'<div class="vt-aviso" role="note">⚠️ <b>Use uma chave Pix sua, no seu nome.</b> O saque só vai para a sua própria conta — não dá para sacar nem transferir para outra pessoa.</div>'+
+         '<label class="loc-bank-campo"><span>Nova chave Pix de saque</span>'+
          '<input id="bank-chave-nova" autocomplete="off" placeholder="CPF, CNPJ, e-mail, celular ou aleatória"></label>'+
          '<label class="loc-bank-campo"><span>Repita a chave Pix de saque (igualzinha)</span>'+
          '<input id="bank-chave-nova-confirma" autocomplete="off" placeholder="Digite a mesma chave de novo"></label>'+
@@ -15865,6 +15867,7 @@ function locBankRender(){
          (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Salvando…</span>':"💾 Salvar chave Pix")+'</button>'
         :'<button class="btn btn-ghost btn-block" data-loc-action="bank-chave-abrir" type="button" style="padding:12px;font-size:15px;margin-bottom:10px">'+
          (bank.chave_pix_mascarada?"🔑 Trocar chave Pix de saque":"🔑 Cadastrar chave Pix de saque")+'</button>')+
+      '<div class="vt-aviso" role="note">⚠️ <b>O saque vai só para a sua chave Pix cadastrada, na sua conta.</b> Não dá para sacar nem transferir para outra pessoa.</div>'+
       '<label class="loc-bank-campo"><span>Valor do saque (R$)</span>'+
       '<input id="bank-saque-valor" inputmode="decimal" placeholder="0,00"></label>'+
       (locBankState.erro?'<div class="cp-error" role="alert">'+esc(locBankState.erro)+'</div>':"")+
