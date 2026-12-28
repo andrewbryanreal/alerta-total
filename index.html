@@ -3825,6 +3825,25 @@ body.pay-app-ativo .btn-accent,body.pay-app-ativo .btn-brand,.pay-cadastro-page 
 .pay-quiz-voltar{background:#ffc400;border-color:#ffc400;color:#0a2a5e}
 .pay-cadastro-top .sub-back{background:#ffc400;color:#0a2a5e;border-radius:999px;padding:10px 16px;font-weight:900}
 .pay-cadastro-top .sub-back:hover{background:#ffc400;border-color:#ffc400}
+/* Alerta Pay: branco/cinza so fundo e construcao; botoes e avisos nas
+   cores normais amarelo/azul (Andrew, 2026-12-28) */
+.painel-pay-btn{background:#ffc400;color:#0a2a5e}
+.pay-pill{background:#ffc400;color:#0a2a5e}
+.pay-pill.ok{background:#16a34a;color:#fff}.pay-pill.erro{background:#dc2626;color:#fff}
+.painel-pay-top .pay-pill.vazado{background:#ffc400;border-color:#ffc400;color:#0a2a5e}
+.pay-passo.atual .pay-passo-ic{border-color:#ffc400}
+.pay-passo.atual .pay-passo-ic::after{background:#ffc400}
+.pay-cadastro-num.ativo{background:#ffc400;border-color:#ffc400;color:#0a2a5e}
+.pay-cadastro-cta{background:#ffc400;color:#0a2a5e;box-shadow:0 10px 24px rgba(245,179,1,.24)}
+.pay-quiz-barra i{background:#ffc400}
+.pay-doc-icone{background:#fff3c4}
+.pay-doc-num{background:#ffc400;color:#0a2a5e}
+body.pay-app-ativo .btn-accent,.pay-cadastro-page .btn-accent{background:#ffc400;color:#0a2a5e;border-color:#ffc400}
+body.pay-app-ativo .btn-brand{background:#0a2a5e;color:#fff;border-color:#0a2a5e}
+.grade-principal{background:#ffc400;color:#0a2a5e}
+.grade-card.destaque .app-state.is-free,.app-card.destaque .app-state.is-free{background:#ffc400;color:#0a2a5e}
+.pay-app-nav button[aria-current="true"]{background:#fff3c4;color:#0a2a5e}
+
 
 
 
@@ -6844,9 +6863,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <div class="pay-skel-tarifa"><span class="skel" style="width:44%" aria-hidden="true"></span><span class="skel" style="width:30%" aria-hidden="true"></span></div>
             <div class="pay-skel-tarifa"><span class="skel" style="width:52%" aria-hidden="true"></span><span class="skel" style="width:22%" aria-hidden="true"></span></div>
             <div class="pay-skel-tarifa"><span class="skel" style="width:58%" aria-hidden="true"></span><span class="skel" style="width:20%" aria-hidden="true"></span></div></div>
-            <div class="skel pay-skel-btn" aria-hidden="true"></div>
-          </div></div>
-          <button class="btn btn-brand btn-block pay-loc-btn" data-tab="controle-locacao" type="button" hidden>Ver minhas locações <span aria-hidden="true">→</span></button>
+                      </div></div>
         </div>
       </section>
 
@@ -7698,7 +7715,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0906";
+const APP_VERSION = "2026-12-28-0907";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15122,7 +15139,7 @@ function locPaySkeletonHTML(){
       return '<div class="pay-skel-tarifa"><span class="skel" style="width:'+w[0]+'%" aria-hidden="true"></span>'+
         '<span class="skel" style="width:'+w[1]+'%" aria-hidden="true"></span></div>';
     }).join("")+'</div>'+
-    '<div class="skel pay-skel-btn" aria-hidden="true"></div></div>';
+    '</div>';
 }
 function locBankSkeletonHTML(){
   return '<div class="pay-skel" role="status" aria-label="Carregando dados">'+
