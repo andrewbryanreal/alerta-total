@@ -4515,8 +4515,27 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
      html:'<h3>🚨 Veículo encontrado</h3><p>O oficial encontrou o carro e volta com autorização do juiz para apreender.</p><span class="veh">🚗 Onix · placa ABC1D23</span><p>🚨 <b>O oficial volta com autorização para apreender. Resolva hoje — depois da apreensão fica muito mais caro e difícil.</b></p><p>👀 Aqui você não é pego de surpresa: você fica sabendo na hora e ganha tempo para resolver.</p><p>📡 Use o Radar dentro do nosso sistema para verificar se há algum tipo de tag grudada no seu veículo.</p>'}
   ];
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var interacted=false;
-  document.addEventListener("pointerdown",function(){interacted=true},{once:true});
+  /* Chrome Android só libera navigator.vibrate depois de um TOQUE de
+     verdade (tap/clique/tecla) — rolar a tela NÃO conta. Se o alerta
+     chegar antes disso, guarda a vibração e dispara no primeiro toque
+     (até 20s depois), em vez de perder calado. */
+  var tocou=false,buzzPendente=null;
+  function buzz(padrao){
+    if(document.hidden||!navigator.vibrate)return false;
+    try{return navigator.vibrate(padrao)}catch(e){return false}
+  }
+  function marcarToque(){
+    tocou=true;
+    if(buzzPendente&&Date.now()-buzzPendente.quando<20000)buzz(buzzPendente.padrao);
+    buzzPendente=null;
+  }
+  document.addEventListener("pointerup",marcarToque,true);
+  document.addEventListener("click",marcarToque,true);
+  document.addEventListener("keydown",marcarToque,true);
+  function buzzAlerta(padrao){
+    if(tocou||(navigator.userActivation&&navigator.userActivation.hasBeenActive)){tocou=true;buzz(padrao)}
+    else buzzPendente={padrao:padrao,quando:Date.now()};
+  }
   /* uma simulação por palco: a página "vigia em ação" e a embutida na home */
   function initVigia(stage,cta){
     if(!stage)return null;
@@ -4573,7 +4592,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       phone.classList.remove("buzz");
       void phone.offsetWidth;
       phone.classList.add("buzz");
-      try{if(navigator.vibrate)navigator.vibrate(i===2?[250,80,250,80,250,80,300]:[180,70,180,70,180])}catch(e){}
+      buzzAlerta(i===2?[350,90,350,90,350,90,450]:[280,90,280,90,280])
       if(i===steps.length-1){
         /* última mensagem é a mais longa: tempo de leitura antes da chamada */
         later(function(){
@@ -4616,7 +4635,9 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       });
     }
     var replay=stage.querySelector(".btn-vigia-replay");
-    if(replay)replay.addEventListener("click",function(){try{if(navigator.vibrate)navigator.vibrate([180,70,180])}catch(e){}play()});
+    if(replay)replay.addEventListener("click",function(){tocou=true;buzz([300,90,300,90,400]);play()});
+    /* tocar no celularzinho vibra na hora (teste direto no aparelho) */
+    if(phone)phone.addEventListener("click",function(){tocou=true;buzz([300,90,300,90,400])});
     reset();
     return {play:play,stop:stop,isPlaying:function(){return playing}};
   }
@@ -7440,7 +7461,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0705";
+const APP_VERSION = "2026-12-28-0709";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
