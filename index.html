@@ -3657,13 +3657,15 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pay-hero-sub{margin:8px 0 0;color:#c7d7f2;font-size:15.5px;line-height:1.5;font-weight:600;max-width:34ch}
 .pay-titulo{font-size:27px;font-weight:900;color:var(--brand-ink);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px}
 .pay-sub{color:var(--ink2);font-size:16.5px;line-height:1.55;font-weight:600;margin:0 0 20px}
-.painel-pay-card{background:linear-gradient(135deg,#0a2a5e,#123f86);border-radius:20px;padding:22px 20px;margin:0 0 18px;color:#fff;box-shadow:var(--shadow)}
-.painel-pay-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.painel-pay-brand{display:inline-flex;align-items:center;font-size:23px;font-weight:900;letter-spacing:-.02em}
+.painel-pay-card{background:linear-gradient(135deg,#0a2a5e,#123f86);border-radius:18px;padding:16px 16px 14px;margin:0 0 14px;color:#fff;box-shadow:var(--shadow)}
+.painel-pay-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px}
+.painel-pay-brand{display:inline-flex;align-items:center;flex:none;white-space:nowrap;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.painel-pay-brand .pay-mark{margin-right:7px}
+.painel-pay-top .pay-pill{flex:none;font-size:12px;padding:6px 11px}
 .painel-pay-brand em{font-style:normal;color:#ffc400}
-.painel-pay-card h2{font-size:25px;font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:12px 0 8px;color:#fff}
-.painel-pay-card p{font-size:16px;line-height:1.55;font-weight:600;color:#d7e4f7;margin:0 0 16px}
-.painel-pay-btn{display:block;width:100%;background:#ffc400;color:#1a1a1a;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+.painel-pay-card h2{font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-.02em;margin:10px 0 6px;color:#fff}
+.painel-pay-card p{font-size:14.5px;line-height:1.45;font-weight:600;color:#d7e4f7;margin:0 0 12px}
+.painel-pay-btn{display:block;width:100%;background:#ffc400;color:#1a1a1a;border:0;border-radius:14px;padding:12px;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer}
 .painel-pay-btn:active{transform:translateY(1px)}
 .pay-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .pay-card h3{margin:0 0 16px;font-size:19px;font-weight:900;color:var(--brand-ink)}
@@ -7519,7 +7521,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0758";
+const APP_VERSION = "2026-12-28-0801";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -11339,7 +11341,7 @@ function payLogo(size){
 var APLICACOES=[
   {id:"alerta-bank",icone:"",iconeHtml:payLogo(52),nome:"Alerta Pay",
    descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
-   tab:"alerta-bank",precisaPlano:true,seloNovo:true,seloGrade:"R$ 20 por pagamento"},
+   tab:"alerta-bank",precisaPlano:true,destaque:true,seloGrade:"R$ 20 por pagamento"},
   {id:"contratos",icone:"📝",nome:"Assinatura de contratos",
    descricao:"Assine contratos com validade jurídica pelo celular.",
    tab:"contratos",precisaPlano:true},
@@ -21992,7 +21994,7 @@ function renderPainelAlertaPay(force){
     abrirForm=true;
   }
   box.innerHTML='<div class="painel-pay-card">'+
-    '<div class="painel-pay-top"><span class="painel-pay-brand">'+payLogo(34)+'Alerta <em>Pay</em></span>'+pill+'</div>'+
+    '<div class="painel-pay-top"><span class="painel-pay-brand">'+payLogo(28)+'Alerta <em>Pay</em></span>'+pill+'</div>'+
     '<h2>'+titulo+'</h2><p>'+texto+'</p>'+
     '<button class="painel-pay-btn" data-tab="alerta-bank"'+(abrirForm?' data-pay-abrir-conta':'')+' type="button">'+botao+'</button></div>';
   var btn=box.querySelector("[data-pay-abrir-conta]");
