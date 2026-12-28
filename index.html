@@ -1204,6 +1204,7 @@ label.f{display:block;font-weight:800;font-size:14.5px;margin:0 0 7px}
    disabled) — toque em botão disabled some sem resposta no celular e a
    pessoa precisa tocar de novo; tocável, o primeiro toque explica o erro */
 .pl-btn[disabled],.pl-btn[aria-disabled="true"]{opacity:.45}
+.pl-btn[aria-busy="true"]{opacity:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;pointer-events:none}
 #btn-cap-go,#btn-consult-go,[data-add-upsell],[data-cap-correct]{touch-action:manipulation}
 .pl-status{display:none;gap:11px;align-items:flex-start;border-radius:14px;padding:13px 15px;margin-top:14px;font-size:14.5px;line-height:1.55}
 .pl-status.show{display:flex}
@@ -7437,7 +7438,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0646";
+const APP_VERSION = "2026-12-28-0648";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -22263,12 +22264,13 @@ function wirePlateLookup(opts){
       setStatus("notfound","<span><b>Confira a placa.</b> Ela tem 7 caracteres, no formato ABC1D23 (Mercosul) ou ABC1234 (antiga).</span>");
       return;
     }
-    searching=true;btn.setAttribute("aria-disabled","true");
-    var oldLabel=btn.textContent;btn.textContent="Buscando…";
+    searching=true;btn.setAttribute("aria-disabled","true");btn.setAttribute("aria-busy","true");
+    var oldLabel=btn.textContent;
+    btn.innerHTML='<span class="btn-spinner" aria-hidden="true"></span><span>Aguardando os dados…</span>';
     summary.className="autofill-summary";summary.innerHTML="";
-    setStatus("searching",loadingDataHTML());
+    setStatus("searching",loadingDataHTML()+'<span class="loading-data-note">Buscando os dados da placa '+esc(plate)+' — não precisa tocar de novo.</span>');
     lookupPlate(plate).then(function(res){
-      searching=false;btn.textContent=oldLabel;syncBtn();
+      searching=false;btn.removeAttribute("aria-busy");btn.textContent=oldLabel;syncBtn();
       if(res.kind==="found"){
         var data=res.data;
         searchedPlate=plate;
@@ -22294,7 +22296,7 @@ function wirePlateLookup(opts){
         if(opts.onNotFound)opts.onNotFound(plate);
       }
     }).catch(function(err){
-      searching=false;btn.textContent=oldLabel;syncBtn();
+      searching=false;btn.removeAttribute("aria-busy");btn.textContent=oldLabel;syncBtn();
       searchedPlate="";
       setStatus("searching",opts.failedHTML?opts.failedHTML(plate):loadingDataHTML()+'<span class="loading-data-note">Você pode tocar em buscar de novo em instantes — ou preencher na mão, o cadastro não trava.</span>');
       if(opts.onNotFound)opts.onNotFound(plate);
@@ -22303,7 +22305,19 @@ function wirePlateLookup(opts){
   /* um toque só busca — ver bindOneTap. Antes de buscar, acerta o
      valor do campo (último caractere pode ter ficado só na composição
      do teclado) para a busca sair com a placa completa já no 1º toque */
-  bindOneTap(btn,function(){syncBtn();runSearch()});
+  /* um toque só: a busca já começa ao encostar o dedo (pointerdown),
+     com a rodelinha girando no botão — sem esperar levantar o dedo nem
+     precisar tocar de novo se a tela pular com o teclado fechando.
+     O clique do mesmo toque é ignorado; Enter/Espaço seguem pelo clique. */
+  var lastPlateTap=0;
+  btn.addEventListener("pointerdown",function(e){
+    if(e.button>0)return;
+    e.preventDefault();lastPlateTap=Date.now();syncBtn();runSearch();
+  });
+  btn.addEventListener("click",function(){
+    if(Date.now()-lastPlateTap<1000)return;
+    syncBtn();runSearch();
+  });
   return {
     setPlate:function(p){input.value=cleanPlate(p);input.classList.remove("err");syncBtn();if(input.value.length===7)btn.click()},
     reset:function(){searchedPlate="";input.value="";status.className="pl-status";status.innerHTML="";summary.className="autofill-summary";summary.innerHTML="";btn.setAttribute("aria-disabled","true")}
