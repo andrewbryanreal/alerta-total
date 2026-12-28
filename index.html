@@ -3046,25 +3046,28 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 .grade-card.destaque .grade-lock-badge{border-color:#0a2650}
 @media(max-width:380px){.grade-card{padding:15px 13px 13px}.grade-ic{width:46px;height:46px;border-radius:15px;font-size:25px}.grade-principal{padding:4px 7px;font-size:10px}.grade-nome{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.grade-card{transition:none}.grade-card:active{transform:none}}
-/* Menu editável (Andrew, 22/12/2026): os dois últimos lugares do
-   menu (inferior e lateral) são escolhidos pela pessoa em
-   #/aplicacoes/editar-menu; Painel, Carteira, Alertas e Aplicações
-   ficam fixos. Ícone em emoji dos aplicativos no menu + tela
-   "Seu menu" com prévia, os dois lugares e a lista dos 7. */
+/* Menu (Andrew, 22 e 28/12/2026): Painel, Carteira, Alertas,
+   Aplicações e Alerta Pay ficam fixos — o Alerta Pay sempre antes
+   do Radar/lugares editáveis e fora do editar menu. Os dois
+   últimos lugares são escolhidos pela pessoa em
+   #/aplicacoes/editar-menu. Ícone em emoji dos aplicativos no
+   menu + tela "Seu menu" com prévia e os dois lugares. */
 .menu-app-ic{font-size:20px;line-height:1}
 .side-nav .menu-app-ic{width:20px;text-align:center;flex:none;font-size:18px}
 .bottom-nav button{min-width:0}
+.bottom-nav .menu-pay-fixed{font-size:9.5px;letter-spacing:-.2px}
+.bottom-nav .menu-pay-fixed .pay-mark{line-height:0}
 @media(max-width:860px){.bottom-nav .menu-app-ic{font-size:19px}}
 .menu-edit-hint{margin:20px 6px 0;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.45}
 .menu-edit-open{margin-top:10px;padding:16px;font-size:16.5px}
 .menu-edit-wrap{max-width:620px}
 .menu-preview{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 10px 10px;margin-bottom:16px}
 .menu-preview-lbl{margin:0 4px 10px;font-size:15px;font-weight:900;color:var(--brand-ink)}
-.menu-preview-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
-.menu-preview-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;font-size:10px;font-weight:900;color:var(--muted);line-height:1.15;text-align:center;min-width:0;letter-spacing:-.01em}
+.menu-preview-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.menu-preview-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;font-size:9.5px;font-weight:900;color:var(--muted);line-height:1.15;text-align:center;min-width:0;letter-spacing:-.01em}
 .menu-preview-item .mpi-ic{font-size:19px;line-height:1;height:22px;display:grid;place-items:center}
 .menu-preview-item svg{width:20px;height:20px}
-button.menu-preview-item{background:none;border:2px solid transparent;font:inherit;font-size:10px;font-weight:900;cursor:pointer;min-height:56px}
+button.menu-preview-item{background:none;border:2px solid transparent;font:inherit;font-size:9.5px;font-weight:900;cursor:pointer;min-height:56px}
 button.menu-preview-item.is-slot{color:var(--brand-ink);background:var(--blue-bg)}
 button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn-bg)}
 .menu-slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -5278,6 +5281,9 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <button data-tab="garagem" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Minha carteira</button>
         <button data-tab="alertas" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Alertas e histórico</button>
         <button data-tab="aplicacoes" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg>Nossas aplicações</button>
+        <!-- Alerta Pay fixo (Andrew, 28/12/2026): sempre antes do Radar,
+             sem entrar no editar menu -->
+        <button data-tab="alerta-bank" data-menu-fixed="alerta-pay" aria-current="false" type="button"><span class="pay-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta Pay</button>
         <!-- dois últimos lugares do menu: a pessoa escolhe o aplicativo
              de cada um em #/aplicacoes/editar-menu (padrão Radar + Capivara) -->
         <button data-tab="radar" data-menu-slot="0" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
@@ -7302,6 +7308,9 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     <button data-tab="garagem" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span>Carteira</button>
     <button data-tab="alertas" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span class="menu-lock" data-plan-lock hidden aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2.6"/></svg></span><span class="badge" id="alerts-badge" aria-hidden="true" hidden></span>Alertas</button>
     <button data-tab="aplicacoes" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg>Aplicações</button>
+    <!-- Alerta Pay fixo (Andrew, 28/12/2026): sempre antes do Radar,
+         sem entrar no editar menu -->
+    <button class="menu-pay-fixed" data-tab="alerta-bank" data-menu-fixed="alerta-pay" aria-current="false" type="button"><span class="pay-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta Pay</button>
     <!-- dois últimos lugares do menu: editáveis em #/aplicacoes/editar-menu -->
     <button data-tab="radar" data-menu-slot="0" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="capivara" data-menu-slot="1" aria-current="false" type="button"><span class="capy-ic" aria-hidden="true">🦫</span>Capivara</button>
@@ -7834,7 +7843,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1023";
+const APP_VERSION = "2026-12-28-1026";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8205,18 +8214,20 @@ var CONFIG_SECTIONS={plano:1,imagem:1,senha:1,whatsapp:1,excluir:1,"excluir-emai
    sem ter segurado cai no menu de Sua conta. */
 var deleteFlowUnlocked=false;
 var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,reembolso:1,whatsapp:1};
-/* Menu editável (Andrew, 22/12/2026): Painel, Carteira, Alertas e
-   Aplicações são fixos; os dois últimos lugares do menu (inferior
-   no celular e lateral no desktop) a pessoa escolhe em
+/* Menu editável (Andrew, 22/12/2026): Painel, Carteira, Alertas,
+   Aplicações e Alerta Pay são fixos; o Alerta Pay fica sempre
+   antes do Radar/lugares editáveis e NÃO entra no editar menu
+   (Andrew, 28/12/2026). Os dois últimos lugares do menu
+   (inferior no celular e lateral no desktop) a pessoa escolhe em
    #/aplicacoes/editar-menu. A escolha salva vem no dashboard
    (profile.menu_slots) e é gravada em account/save_menu_slots.
    Antes do perfil carregar, na demonstração e ao sair da conta,
    vale o padrão Radar + Capivara.
    REGRA (Andrew, 28/12/2026): TODA aplicação nova entra aqui no
    editar menu na mesma entrega — e também na lista do servidor
-   (functions/_shared/menu-slots.ts), senão salvar a escolha falha. */
+   (functions/_shared/menu-slots.ts), senão salvar a escolha falha.
+   Exceção: o Alerta Pay, fixo no menu. */
 var MENU_APPS=[
-  {id:"alerta-bank",icone:"",curto:"Alerta Pay",nome:"Alerta Pay"},
   {id:"afiliados",icone:"🎁",curto:"Indique",nome:"Indique e ganhe"},
   {id:"contratos",icone:"📝",curto:"Contratos",nome:"Assinatura de contratos"},
   {id:"financeiro",icone:"💰",curto:"Financeiro",nome:"Financeiro da frota"},
@@ -8239,14 +8250,22 @@ function menuApp(id){
    (sem perfil, resposta antiga, dado estranho) volta ao padrão */
 function validMenuSlots(slots){
   if(!Array.isArray(slots)||slots.length!==2)return null;
-  if(!menuApp(slots[0])||!menuApp(slots[1])||slots[0]===slots[1])return null;
-  return [slots[0],slots[1]];
+  /* escolha antiga com o Alerta Pay num lugar editável: ele agora é
+     fixo antes do Radar, então o lugar volta ao padrão sem duplicar */
+  var out=slots.map(function(id,i){
+    if(id!=="alerta-bank")return id;
+    var other=slots[1-i];
+    return MENU_SLOTS_PADRAO.indexOf(other)>=0
+      ?MENU_SLOTS_PADRAO[1-MENU_SLOTS_PADRAO.indexOf(other)]
+      :MENU_SLOTS_PADRAO[i];
+  });
+  if(!menuApp(out[0])||!menuApp(out[1])||out[0]===out[1])return null;
+  return [out[0],out[1]];
 }
 function menuAppIcon(app,side){
   if(app.id==="radar")
     return '<svg width="'+(side?20:22)+'" height="'+(side?20:22)+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
   if(app.id==="capivara")return '<span class="capy-ic" aria-hidden="true">🦫</span>';
-  if(app.id==="alerta-bank")return payLogo(side?20:22);
   return '<span class="menu-app-ic" aria-hidden="true">'+app.icone+'</span>';
 }
 /* quem acende no menu para cada tela: aplicativo que está num dos
@@ -8254,6 +8273,7 @@ function menuAppIcon(app,side){
    Aplicações. Cadastro/detalhe acendem Carteira, avisos acendem
    Alertas, como sempre. */
 function menuNavTab(tab){
+  if(tab==="alerta-bank")return "alerta-bank";
   if(tab==="adicionar"||tab==="veiculo")return "garagem";
   if(tab==="avisos")return "alertas";
   if(tab==="carro-extra")
@@ -11694,7 +11714,8 @@ function payLogo(size){
 }
 /* REGRA (Andrew, 28/12/2026): aplicação nova nesta grade entra
    também no editar menu (MENU_APPS, neste arquivo) e na lista do
-   servidor (functions/_shared/menu-slots.ts), na mesma entrega. */
+   servidor (functions/_shared/menu-slots.ts), na mesma entrega.
+   Exceção: o Alerta Pay, fixo no menu antes do Radar. */
 var APLICACOES=[
   {id:"alerta-bank",icone:"",iconeHtml:payLogo(52),nome:"Alerta Pay",
    descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
@@ -11813,7 +11834,8 @@ function renderMenuEdit(){
     '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.1"/></svg></span>Painel</span>'+
     '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Carteira</span>'+
     '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>Alertas</span>'+
-    '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg></span>Aplicações</span>';
+    '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg></span>Aplicações</span>'+
+    '<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true">'+payLogo(20)+'</span>Alerta Pay</span>';
   var previa=menuEditSlots.map(function(id,i){
     var app=menuApp(id);
     return '<button class="menu-preview-item is-slot'+(i===sel?" is-sel":"")+'" data-menu-edit-slot="'+i+'" type="button" aria-pressed="'+(i===sel)+'" aria-label="Prévia do menu, lugar '+(i+1)+': '+esc(app.nome)+(i===sel?". Escolhendo agora":". Toque para escolher")+'">'+
@@ -11823,7 +11845,7 @@ function renderMenuEdit(){
     var app=menuApp(id);
     return '<button class="menu-slot'+(i===sel?" is-sel":"")+'" data-menu-edit-slot="'+i+'" type="button" aria-pressed="'+(i===sel)+'" aria-label="Lugar '+(i+1)+' do menu: '+esc(app.nome)+(i===sel?". Escolhendo agora":". Toque para escolher")+'">'+
       '<span class="menu-slot-lbl">Lugar '+(i+1)+'</span>'+
-      '<span class="menu-slot-ic" aria-hidden="true">'+(app.id==="alerta-bank"?payLogo(26):esc(app.icone))+'</span>'+
+      '<span class="menu-slot-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
       '<span class="menu-slot-nome">'+esc(app.nome)+'</span>'+
       '<span class="menu-slot-state">'+(i===sel?"👇 Escolhendo agora":"Toque para escolher")+'</span>'+
       '</button>';
@@ -11831,7 +11853,7 @@ function renderMenuEdit(){
   var lista=MENU_APPS.map(function(app){
     var lugar=menuEditSlots.indexOf(app.id);
     return '<button class="menu-app-row'+(lugar>=0?" is-in":"")+'" data-menu-edit-app="'+esc(app.id)+'" type="button" aria-label="Colocar '+esc(app.nome)+' no lugar '+(sel+1)+' do menu">'+
-      '<span class="ma-ic" aria-hidden="true">'+(app.id==="alerta-bank"?payLogo(24):esc(app.icone))+'</span>'+
+      '<span class="ma-ic" aria-hidden="true">'+esc(app.icone)+'</span>'+
       '<span class="ma-nome">'+esc(app.nome)+'</span>'+
       (lugar>=0
         ?'<span class="ma-badge">✅ No lugar '+(lugar+1)+'</span>'
