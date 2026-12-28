@@ -3705,6 +3705,20 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
    só o cadastro, sem cabeçalho do app nem menu */
 .pay-cadastro-page{position:fixed;inset:0;z-index:75;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pay-cadastro-page[hidden]{display:none}
+/* Alerta Pay como app proprio (Andrew, 2026-12-28): dois apps em um —
+   topo e menu dele, sem cabecalho/menu geral; voltar sempre visivel */
+body.pay-app-ativo .app-topbar,body.pay-app-ativo .sidebar,body.pay-app-ativo .bottom-nav,body.pay-app-ativo .support-fab,body.pay-app-ativo .coupon-days-tag{display:none!important}
+body.pay-app-ativo .app-shell{grid-template-columns:1fr}
+#tab-alerta-bank{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.pay-app-top{position:sticky;top:0;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(120deg,#0a2a5e,#123a7d);color:#fff;margin:-18px -18px 20px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 14px;border-radius:0 0 22px 22px;box-shadow:0 10px 26px rgba(10,42,94,.28)}
+.pay-app-back{flex:none;border:0;border-radius:999px;background:#ffc400;color:#0a2a5e;font:inherit;font-size:15px;font-weight:900;padding:10px 16px;min-height:44px;cursor:pointer}
+.pay-app-brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:900;letter-spacing:-.02em;color:#fff}
+.pay-app-brand b{color:#ffc400}
+.pay-app-nav{position:fixed;left:0;right:0;bottom:0;z-index:46;display:grid;grid-template-columns:repeat(4,1fr);background:#0a2a5e;border-top:1px solid rgba(255,255,255,.16);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 26px rgba(10,42,94,.30)}
+.pay-app-nav button{border:0;background:transparent;color:#cfe0ff;font:inherit;font-size:13px;font-weight:800;padding:8px 2px;min-height:52px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pay-app-nav button span{font-size:20px;line-height:1}
+.pay-app-nav button[aria-current="true"]{background:rgba(255,196,0,.18);color:#ffc400}
+
 .pay-cadastro-in{max-width:640px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(40px + env(safe-area-inset-bottom,0px))}
 .pay-cadastro-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:34px}
 .pay-cadastro-top .sub-back{background:transparent;border:0;border-radius:0;padding:8px 0;margin:0;min-height:44px;font-size:19px}
@@ -6721,7 +6735,16 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
            extrato, chave Pix de saque e saque. Mesmo back da seção
            na locação (locacao/bank_*), sem app de banco. -->
       <section class="app-tab" id="tab-alerta-bank">
-        <button class="sub-back" data-tab="aplicacoes" type="button">← Voltar às aplicações</button>
+        <header class="pay-app-top">
+          <button class="pay-app-back" data-tab="aplicacoes" type="button">← Alerta Total</button>
+          <span class="pay-app-brand"><svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#ffffff"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#0a2a5e"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg>Alerta&nbsp;<b>Pay</b></span>
+        </header>
+        <nav class="pay-app-nav" aria-label="Menu do Alerta Pay">
+          <button type="button" data-pay-nav="inicio" aria-current="true"><span aria-hidden="true">🏠</span>Início</button>
+          <button type="button" data-pay-nav="extrato" aria-current="false"><span aria-hidden="true">🧾</span>Extrato</button>
+          <button type="button" data-pay-nav="sacar" aria-current="false"><span aria-hidden="true">💸</span>Sacar</button>
+          <button type="button" data-pay-nav="locacoes" aria-current="false"><span aria-hidden="true">🚗</span>Locações</button>
+        </nav>
         <div class="cp-wrap">
           <div id="bank-app-root" aria-busy="true"><div class="pay-skel" role="status" aria-label="Carregando dados">
             <p class="pay-skel-status"><span class="skel-dot" aria-hidden="true"></span>Carregando dados…</p>
@@ -7592,7 +7615,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0854";
+const APP_VERSION = "2026-12-28-0858";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8241,6 +8264,7 @@ function showView(name,opts){
   if(name!=="assinar"&&typeof stopPsCamera==="function")stopPsCamera();
   if(name!=="app"&&typeof payCadastroAberto!=="undefined"&&payCadastroAberto&&typeof locPayCadastroFechar==="function")locPayCadastroFechar(false);
   currentView=name;
+  if(name!=="app")document.body.classList.remove("pay-app-ativo");
   ["landing","login","app","consulta","legal","vigia","excluir-conta","conta-excluida","assinar","recebimento"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active",v===name);
   });
@@ -9183,6 +9207,23 @@ document.getElementById("support-form").addEventListener("submit",function(e){
   input.value="";
   supSendQuestion(text);
 });
+/* Menu proprio do Alerta Pay: rola ate a secao dele */
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("[data-pay-nav]"):null;
+  if(!b)return;
+  document.querySelectorAll("[data-pay-nav]").forEach(function(x){x.setAttribute("aria-current",x===b?"true":"false")});
+  var alvo=b.dataset.payNav;
+  if(alvo==="locacoes"){showTab("controle-locacao");return}
+  if(alvo==="inicio"){window.scrollTo({top:0,behavior:"smooth"});return}
+  var el=null;
+  if(alvo==="extrato")el=document.getElementById("bank-extrato-titulo");
+  if(alvo==="sacar"){
+    var cands=document.querySelectorAll("#bank-app-root .pay-card,#bank-app-root button");
+    for(var i=0;i<cands.length;i++){if(/sacar|saque/i.test(cands[i].textContent||"")){el=cands[i].closest(".pay-card")||cands[i];break}}
+  }
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  else window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+});
 function showTab(tab,opts){
   opts=opts||{};
   if(tab==="planos"||tab==="plano"){openPlano(opts);return}
@@ -9219,6 +9260,7 @@ function showTab(tab,opts){
     opts={replace:true,instant:opts.instant};
   }
   currentTab=tab;
+  document.body.classList.toggle("pay-app-ativo",tab==="alerta-bank");
   if(!state.logged&&authBootDone&&currentView!=="app"){
     /* tela do app pedida sem login: guarda para voltar depois de entrar */
     setPendingRoute(tabRoute(tab));
