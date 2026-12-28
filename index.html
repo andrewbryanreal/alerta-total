@@ -7485,7 +7485,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0727";
+const APP_VERSION = "2026-12-28-0733";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14793,10 +14793,13 @@ function locBankFormHTML(){
     locBankCampo("bank-email","E-mail",'type="email" autocomplete="email"')+
     locBankCampo("bank-celular","Celular com DDD",'inputmode="tel" autocomplete="tel"')+
     locBankCampo("bank-renda","Renda mensal aproximada (R$)",'inputmode="decimal"')+
+    locBankCampo("bank-cep","CEP (preenche o endereço)",'inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"')+
+    '<p class="loc-rec-nota" id="bank-cep-status" role="status" style="margin:-4px 0 10px"></p>'+
     locBankCampo("bank-endereco","Endereço (rua/avenida)",'autocomplete="street-address"')+
     locBankCampo("bank-numero","Número",'inputmode="numeric"')+
     locBankCampo("bank-bairro","Bairro","")+
-    locBankCampo("bank-cep","CEP",'inputmode="numeric" autocomplete="postal-code"')+
+    locBankCampo("bank-cidade","Cidade",'autocomplete="address-level2"')+
+    locBankCampo("bank-uf","UF (estado)",'autocomplete="address-level1" maxlength="2" style="text-transform:uppercase"')+
     locBankCampo("bank-chave","Sua chave Pix de saque","")+
     (locBankState.erro?'<div class="cp-error" role="alert">'+esc(locBankState.erro)+'</div>':"")+
     '<button class="btn btn-accent btn-block" data-loc-action="bank-ativar" type="button" style="padding:16px;font-size:16.5px" '+
@@ -14847,6 +14850,40 @@ function locBankRender(){
   }
   el.innerHTML=html;
 }
+
+/* CEP -> rua/bairro/cidade/UF (ViaCEP, grátis) — Andrew 2026-12-28 */
+var locBankCepBuscado="";
+document.addEventListener("input",function(e){
+  var el=e.target;
+  if(!el||el.id!=="bank-cep")return;
+  var digitos=String(el.value||"").replace(/\D/g,"").slice(0,8);
+  el.value=digitos.length>5?digitos.slice(0,5)+"-"+digitos.slice(5):digitos;
+  var form=el.closest?el.closest(".loc-bank-form"):null;
+  var status=form?form.querySelector("#bank-cep-status"):null;
+  if(digitos.length<8){locBankCepBuscado="";if(status)status.textContent="";return}
+  if(digitos===locBankCepBuscado)return;
+  locBankCepBuscado=digitos;
+  if(status)status.textContent="🔎 Buscando o endereço pelo CEP…";
+  fetch("https://viacep.com.br/ws/"+digitos+"/json/").then(function(r){return r.json()}).then(function(d){
+    if(locBankCepBuscado!==digitos)return;
+    if(!d||d.erro){if(status)status.textContent="CEP não encontrado — preencha o endereço na mão.";return}
+    function preencher(id,valor){
+      var campo=form?form.querySelector("#"+id):document.getElementById(id);
+      if(campo&&valor)campo.value=valor;
+    }
+    preencher("bank-endereco",d.logradouro);
+    preencher("bank-bairro",d.bairro);
+    preencher("bank-cidade",d.localidade);
+    preencher("bank-uf",d.uf);
+    if(status)status.textContent="✅ Endereço preenchido pelo CEP. Confira e coloque o número.";
+    var numero=form?form.querySelector("#bank-numero"):null;
+    if(numero&&!numero.value)numero.focus();
+  }).catch(function(){
+    if(locBankCepBuscado!==digitos)return;
+    locBankCepBuscado="";
+    if(status)status.textContent="Não consegui buscar o CEP agora — preencha o endereço na mão.";
+  });
+});
 function locBankValor(id){
   var el=document.querySelector(".app-tab.active #"+id)||document.getElementById(id);
   return el?String(el.value||"").trim():"";
@@ -14866,15 +14903,17 @@ function locBankAcao(acao){
   if(acao==="bank-chave-abrir"){locBankState.chaveAberta=true;locBankState.erro="";locBankRender();return true}
   if(locBankState.busy)return true;
   if(acao==="bank-ativar"){
-    locBankState.busy=true;locBankState.erro="";locBankRender();
-    locCall({action:"bank_ativar",
+    var dadosBank={action:"bank_ativar",
       nome:locBankValor("bank-nome"),cpf_cnpj:locBankValor("bank-cpf"),
       data_nascimento:locBankValor("bank-nasc"),email:locBankValor("bank-email"),
       celular:locBankValor("bank-celular"),
       renda_mensal:Number(locBankValor("bank-renda").replace(/\./g,"").replace(",",".")),
       endereco:locBankValor("bank-endereco"),numero:locBankValor("bank-numero"),
-      bairro:locBankValor("bank-bairro"),cep:locBankValor("bank-cep"),
-      chave_pix:locBankValor("bank-chave")})
+      bairro:locBankValor("bank-bairro"),cidade:locBankValor("bank-cidade"),
+      uf:locBankValor("bank-uf"),cep:locBankValor("bank-cep"),
+      chave_pix:locBankValor("bank-chave")};
+    locBankState.busy=true;locBankState.erro="";locBankRender();
+    locCall(dadosBank)
     .then(function(data){locBankState.busy=false;locBankState.bank=(data&&data.bank)||null;locBankState.formAberto=false;locBankRender()},
       function(err){locBankState.busy=false;locBankState.erro=locErroMsg(err);locBankRender()});
     return true;
