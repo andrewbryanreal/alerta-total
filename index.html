@@ -3818,6 +3818,14 @@ body.pay-app-ativo .btn-accent,body.pay-app-ativo .btn-brand,.pay-cadastro-page 
    so a logo; o front segue branco/cinza */
 .pay-logo b,.pay-app-brand b,.pay-cadastro-brand b,.painel-pay-brand em{color:#d99a00}
 .pay-mark svg{box-shadow:0 4px 14px rgba(10,42,94,.28)}
+/* Menu Alerta Pay icones profissionais monocromaticos estilo Total e
+   botoes voltar amarelos (Andrew, 2026-12-28) */
+.pay-app-nav button svg{display:block;flex:none}
+.pay-app-back{background:#ffc400;color:#0a2a5e}
+.pay-quiz-voltar{background:#ffc400;border-color:#ffc400;color:#0a2a5e}
+.pay-cadastro-top .sub-back{background:#ffc400;color:#0a2a5e;border-radius:999px;padding:10px 16px;font-weight:900}
+.pay-cadastro-top .sub-back:hover{background:#ffc400;border-color:#ffc400}
+
 
 
 
@@ -6815,10 +6823,10 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         </header>
         <div class="pay-app-backrow"><button class="pay-app-back" data-tab="aplicacoes" type="button">← Voltar para Alerta Total</button></div>
         <nav class="pay-app-nav" aria-label="Menu do Alerta Pay">
-          <button type="button" data-pay-nav="inicio" aria-current="true"><span aria-hidden="true">🏠</span>Início</button>
-          <button type="button" data-pay-nav="extrato" aria-current="false"><span aria-hidden="true">🧾</span>Extrato</button>
-          <button type="button" data-pay-nav="sacar" aria-current="false"><span aria-hidden="true">💸</span>Sacar</button>
-          <button type="button" data-pay-nav="locacoes" aria-current="false"><span aria-hidden="true">🚗</span>Locações</button>
+          <button type="button" data-pay-nav="inicio" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 10v9.5h12V10" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</button>
+          <button type="button" data-pay-nav="extrato" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4L10 20l-2-1.4L6 20Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Extrato</button>
+          <button type="button" data-pay-nav="sacar" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5v3A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Sacar</button>
+          <button type="button" data-pay-nav="locacoes" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Locações</button>
         </nav>
         <div class="cp-wrap">
           <div id="bank-app-root" aria-busy="true"><div class="pay-skel" role="status" aria-label="Carregando dados">
@@ -7690,7 +7698,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0904";
+const APP_VERSION = "2026-12-28-0906";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
