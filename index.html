@@ -7522,7 +7522,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0804";
+const APP_VERSION = "2026-12-28-0834";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -14920,9 +14920,17 @@ function locBankRender(){
     :"⏳ Conta em ativação — conferindo seus dados";
   var corpo2="";
   if(!isApp)corpo2+='<div class="cp-row"><span>Situação</span><b>'+esc(situacao)+'</b></div>';
-  if(bank.status==="recusada"&&isApp)
+  var docPendente=bank.documento_pendente&&bank.documento_url&&/^https:\/\//.test(bank.documento_url);
+  if(docPendente){
+    corpo2+='<div class="vt-aviso" role="status">🪪 <b>Falta enviar seu documento.</b><br><br>'+
+      (bank.documento_rejeitado?'O documento enviado não foi aceito. Envie de novo, por favor.<br><br>':'')+
+      'Para liberar sua conta, envie uma foto da sua <b>CNH ou RG</b> e tire uma <b>selfie</b> na página segura que abre no botão abaixo. Leva 2 minutinhos.<br><br>'+
+      '<a class="btn btn-accent btn-block" href="'+esc(bank.documento_url)+'" target="_blank" rel="noopener noreferrer" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento</a>'+
+      '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
+  }else if(bank.status==="recusada"&&isApp){
     corpo2+='<div class="vt-aviso" role="status">🔴 <b>Cadastro recusado.</b> Confira seus dados e fale com o suporte.</div>';
-  if(bank.status!=="aprovada"&&bank.status!=="recusada"){
+  }
+  if(!docPendente&&bank.status!=="aprovada"&&bank.status!=="recusada"){
     corpo2+='<div class="vt-aviso" role="status">⏳ <b>Sua conta está em análise.</b><br><br>'+
       'Estamos conferindo seus dados.<br><br>'+
       '🕐 Leva de <b>alguns minutos até 1 dia útil</b>.<br><br>'+
