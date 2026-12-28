@@ -5340,7 +5340,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <button class="adm-entry-card" data-tab="adm" data-admin-only data-adm-card type="button" hidden>
           <span class="adm-entry-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.4-2.9 7.9-7 9.5C7.9 18.9 5 15.4 5 11V5.6L12 3Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.01" stroke="#f5b301" stroke-width="2.3" stroke-linecap="round"/></svg></span>
           <span class="adm-entry-txt"><b id="adm-entry-title">Área restrita</b><span id="adm-entry-sub">Acesso da equipe.</span></span>
-          <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
+          <span class="badge" data-adm-badge hidden aria-label="Aviso da área restrita">!</span>
           <span class="adm-entry-arrow" aria-hidden="true">→</span>
         </button>
 
@@ -5646,8 +5646,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </button>
             <button class="acct-item" data-tab="adm" data-admin-only type="button" hidden>
               <span class="ai-ic" aria-hidden="true">🛡️</span>
-              <span class="ai-txt"><b>Painel ADM</b><span id="adm-acct-sub">Saldos das fontes, clientes, pagamentos e varreduras</span></span>
-              <span class="badge" data-adm-badge hidden aria-label="Saldo de créditos precisando de recarga">!</span>
+              <span class="ai-txt"><b>Painel ADM</b><span id="adm-acct-sub">Acesso da equipe.</span></span>
+              <span class="badge" data-adm-badge hidden aria-label="Aviso da área restrita">!</span>
               <span class="ai-arrow" aria-hidden="true">›</span>
             </button>
             <button class="acct-item danger" id="btn-logout-config" type="button">
@@ -7005,7 +7005,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="page-head">
           <div>
             <h1>Área restrita</h1>
-            <p>Tudo separadinho em abas: créditos das APIs, usuários, chamados, negociações e cupons — cada assunto no seu lugar.</p>
+            <p>Acesso da equipe.</p>
             <span class="chip chip-warn adm-demo-chip" id="adm-demo-chip" hidden>DEMONSTRAÇÃO · dados fictícios</span>
           </div>
           <button class="btn btn-ghost btn-sm" id="btn-adm-refresh" type="button">Atualizar</button>
@@ -7021,7 +7021,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="adm-tabs-wrap">
           <div class="adm-tabs" role="tablist" aria-label="Seções do Painel ADM">
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-geral" aria-selected="true" aria-controls="adm-panel-geral" data-adm-tab="geral" type="button">🏠 Visão geral</button>
-            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-apis" aria-selected="false" aria-controls="adm-panel-apis" data-adm-tab="apis" type="button">🔌 APIs<span class="adm-tab-badge" id="adm-tab-badge-apis" hidden aria-label="API precisando de recarga">!</span></button>
+            <button class="adm-tab-btn" role="tab" id="adm-tabbtn-apis" aria-selected="false" aria-controls="adm-panel-apis" data-adm-tab="apis" type="button">🔌 Serviços<span class="adm-tab-badge" id="adm-tab-badge-apis" hidden aria-label="Serviço precisando de atenção">!</span></button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-usuarios" aria-selected="false" aria-controls="adm-panel-usuarios" data-adm-tab="usuarios" type="button">👥 Usuários</button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-chamados" aria-selected="false" aria-controls="adm-panel-chamados" data-adm-tab="chamados" type="button">🎫 Chamados<span class="adm-tab-badge" id="adm-tab-badge-chamados" hidden></span></button>
             <button class="adm-tab-btn" role="tab" id="adm-tabbtn-negociacoes" aria-selected="false" aria-controls="adm-panel-negociacoes" data-adm-tab="negociacoes" type="button">🤝 Negociações<span class="adm-tab-badge" id="adm-tab-badge-negociacoes" hidden></span></button>
@@ -7081,8 +7081,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 
         <!-- ===== APIs ===== -->
         <div class="adm-panel" role="tabpanel" id="adm-panel-apis" aria-labelledby="adm-tabbtn-apis" data-adm-panel="apis" hidden>
-          <div class="sec-title"><h2>APIs e créditos</h2></div>
-          <div class="adm-balances" id="adm-balances" aria-label="Créditos disponíveis — não deixe faltar"></div>
+          <div class="sec-title"><h2>Serviços</h2></div>
+          <div class="adm-balances" id="adm-balances" aria-label="Serviços"></div>
 
           <div class="sec-title"><h2>Últimas varreduras</h2></div>
           <div class="card"><ul class="adm-list" id="adm-sweeps"></ul></div>
@@ -7852,7 +7852,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1046";
+const APP_VERSION = "2026-12-28-1748";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15946,13 +15946,10 @@ function locPaySelfieCamera(grupoId){
     var inicio=Date.now(),detectando=false,avisou30=false;
     var ESPERA_POSICIONAR=2500,ESTAVEL_MS=4500;
     /* Prova de vida (Andrew, 2026-12-28): centro -> direita -> esquerda ->
-       piscar 2x -> parado na moldura com contagem -> foto automatica.
+       parado na moldura com contagem -> foto automatica.
        Sem botao manual e sem galeria: so camera viva. */
     var etapa="centro",etapaDesde=Date.now(),centroDesde=0,giroDesde=0;
-    var piscadas=0,olhoFechadoDesde=0,olhoAbertoDesde=0,ultimaPiscada=0;
-    var baseEscuro=0,baseAbertura=0;
     var estavelDesde=0,ultimoRosto=null;
-    var amostra=document.createElement("canvas");
     function barra(pct){if(progresso)progresso.style.width=Math.max(0,Math.min(100,pct))+"%"}
     function mostrar(estado,texto,pct){
       instrucao.textContent=texto;
@@ -15963,24 +15960,19 @@ function locPaySelfieCamera(grupoId){
     }
     function irPara(nova){
       etapa=nova;etapaDesde=Date.now();centroDesde=0;giroDesde=0;
-      olhoFechadoDesde=0;olhoAbertoDesde=0;estavelDesde=0;ultimoRosto=null;
+      estavelDesde=0;ultimoRosto=null;
     }
     function mediaPontos(pontos){
       var x=0,y=0;pontos.forEach(function(p){x+=p.x;y+=p.y});
       return {x:x/pontos.length,y:y/pontos.length};
     }
     function marcos(rosto){
-      var olhos=[],nariz=null,abertura=0;
+      var olhos=[],nariz=null;
       (rosto.landmarks||[]).forEach(function(lm){
         var locs=(lm.locations||[]).filter(function(p){return p&&isFinite(p.x)&&isFinite(p.y)});
         if(!locs.length)return;
-        if(lm.type==="eye"){
-          if(locs.length>1){
-            var ys=locs.map(function(p){return p.y});
-            abertura=Math.max(abertura,Math.max.apply(null,ys)-Math.min.apply(null,ys));
-          }
-          olhos.push(mediaPontos(locs));
-        }else if(lm.type==="nose"){nariz=mediaPontos(locs)}
+        if(lm.type==="eye"){olhos.push(mediaPontos(locs))}
+        else if(lm.type==="nose"){nariz=mediaPontos(locs)}
       });
       var caixa=rosto.boundingBox;
       if(olhos.length<2){
@@ -15992,28 +15984,7 @@ function locPaySelfieCamera(grupoId){
       /* x espelhado = como a pessoa se ve na tela */
       var meioTela=video.videoWidth-(olhos[0].x+olhos[1].x)/2;
       var narizTela=video.videoWidth-nariz.x;
-      return {olhos:olhos,dist:dist,giro:(narizTela-meioTela)/dist,
-        abertura:abertura?abertura/dist:0,temOlhos:(rosto.landmarks||[]).some(function(lm){return lm.type==="eye"})};
-    }
-    function escuroOlhos(m){
-      try{
-        var larg=320,alt=Math.round(320*video.videoHeight/video.videoWidth);
-        if(amostra.width!==larg||amostra.height!==alt){amostra.width=larg;amostra.height=alt}
-        var ctx=amostra.getContext("2d",{willReadFrequently:true});
-        ctx.drawImage(video,0,0,larg,alt);
-        var esc=larg/video.videoWidth,total=0,escuros=0;
-        m.olhos.forEach(function(olho){
-          var rx=Math.max(3,m.dist*0.17*esc),ry=Math.max(2,m.dist*0.11*esc);
-          var x0=Math.max(0,Math.floor(olho.x*esc-rx)),x1=Math.min(larg-1,Math.ceil(olho.x*esc+rx));
-          var y0=Math.max(0,Math.floor(olho.y*esc-ry)),y1=Math.min(alt-1,Math.ceil(olho.y*esc+ry));
-          var dados=ctx.getImageData(x0,y0,x1-x0+1,y1-y0+1).data;
-          for(var i=0;i<dados.length;i+=8){
-            var lum=0.299*dados[i]+0.587*dados[i+1]+0.114*dados[i+2];
-            total++;if(lum<95)escuros++;
-          }
-        });
-        return total?escuros/total:0;
-      }catch(e){return 0}
+      return {giro:(narizTela-meioTela)/dist};
     }
     locPaySelfieTimer=setInterval(function(){
       if(!video.videoWidth||locPaySelfieCapturando)return;
@@ -16033,9 +16004,7 @@ function locPaySelfieCamera(grupoId){
         }
         if(!avisou30&&agora-inicio>30000){
           avisou30=true;
-          toast(etapa==="piscar"
-            ?"Ainda não deu? Olhe para a câmera e pisque forte, 2 vezes."
-            :"Ainda não deu? Deixe o rosto dentro da moldura, em lugar claro, e siga os passos.");
+          toast("Ainda não deu? Deixe o rosto dentro da moldura, em lugar claro, e siga os passos.");
         }
         if(!rostos||!rostos.length){mostrar("fora","Não estou vendo seu rosto. Coloque o rosto dentro da moldura");centroDesde=0;giroDesde=0;return}
         if(rostos.length>1){mostrar("fora","Deixe só o seu rosto dentro da moldura");return}
@@ -16069,49 +16038,22 @@ function locPaySelfieCamera(grupoId){
         if(etapa==="direita"||etapa==="esquerda"){
           var direita=etapa==="direita";
           var texto=direita?"Vire o rosto para a direita →":"← Vire o rosto para a esquerda";
-          var pct=direita?24:44;
+          var pct=direita?30:56;
           if(!perto){mostrar("fora","Volte o rosto para dentro da moldura",pct);giroDesde=0;return}
           var girou=direita?m.giro>0.20:m.giro<-0.20;
           if(!girou){mostrar("espera",texto,pct);giroDesde=0;return}
           if(!giroDesde)giroDesde=agora;
-          mostrar("ok",direita?"Isso! Segure virado para a direita…":"Isso! Segure virado para a esquerda…",pct+8);
-          if(agora-giroDesde>=450)irPara(direita?"esquerda":"piscar");
-          return;
-        }
-        if(etapa==="piscar"){
-          var pctP=54+piscadas*13;
-          if(!perto||Math.abs(m.giro)>0.20){
-            mostrar("espera","Volte o rosto para o centro e pisque 2 vezes ("+piscadas+"/2)",pctP);
-            olhoFechadoDesde=0;return;
+          mostrar("ok",direita?"Isso! Segure virado para a direita…":"Isso! Segure virado para a esquerda…",pct+10);
+          if(agora-giroDesde>=450){
+            irPara(direita?"esquerda":"parado");
+            if(!direita)mostrar("ok","Perfeito! Agora fique parado dentro da moldura…",72);
           }
-          var escuro=escuroOlhos(m);
-          if(!olhoFechadoDesde){
-            baseEscuro=Math.max(escuro,baseEscuro*0.995);
-            baseAbertura=Math.max(m.abertura,baseAbertura*0.995);
-          }
-          var fechado=(baseEscuro>0.035&&escuro<baseEscuro*0.62)
-            ||(baseAbertura>0.02&&m.abertura>0&&m.abertura<baseAbertura*0.55);
-          if(fechado){
-            if(!olhoFechadoDesde)olhoFechadoDesde=agora;
-            olhoAbertoDesde=0;
-            mostrar("espera","Pisque 2 vezes ("+piscadas+"/2)",pctP);
-            return;
-          }
-          if(olhoFechadoDesde){
-            var duracao=agora-olhoFechadoDesde;
-            olhoFechadoDesde=0;
-            if(duracao>=60&&duracao<=900&&agora-ultimaPiscada>=500){
-              piscadas++;ultimaPiscada=agora;
-              if(piscadas>=2){irPara("parado");mostrar("ok","Perfeito! Agora fique parado dentro da moldura…",82);return}
-            }
-          }
-          mostrar("espera","Pisque 2 vezes ("+piscadas+"/2)",pctP);
           return;
         }
         /* parado: contagem e foto automatica */
-        if(larguraRel<0.52){mostrar("fora","Aproxime o rosto da câmera, dentro da moldura",82);estavelDesde=0;ultimoRosto=null;return}
-        if(larguraRel>0.98){mostrar("fora","Afaste um pouco o rosto, dentro da moldura",82);estavelDesde=0;ultimoRosto=null;return}
-        if(!dentro){mostrar("fora","Seu rosto está fora da moldura. Centralize o rosto",82);estavelDesde=0;ultimoRosto=null;return}
+        if(larguraRel<0.52){mostrar("fora","Aproxime o rosto da câmera, dentro da moldura",72);estavelDesde=0;ultimoRosto=null;return}
+        if(larguraRel>0.98){mostrar("fora","Afaste um pouco o rosto, dentro da moldura",72);estavelDesde=0;ultimoRosto=null;return}
+        if(!dentro){mostrar("fora","Seu rosto está fora da moldura. Centralize o rosto",72);estavelDesde=0;ultimoRosto=null;return}
         var centroRel={x:(cx-mold.left)/mold.width,y:(cy-mold.top)/mold.height,l:larguraRel};
         if(ultimoRosto&&(Math.abs(centroRel.x-ultimoRosto.x)>0.045
             ||Math.abs(centroRel.y-ultimoRosto.y)>0.045
@@ -16121,7 +16063,7 @@ function locPaySelfieCamera(grupoId){
         ultimoRosto=centroRel;
         if(!estavelDesde)estavelDesde=agora;
         var estavel=agora-estavelDesde;
-        mostrar("ok","Perfeito! Fique parado, sem mexer a cabeça…",82+Math.min(18,Math.round(estavel/ESTAVEL_MS*18)));
+        mostrar("ok","Perfeito! Fique parado, sem mexer a cabeça…",72+Math.min(28,Math.round(estavel/ESTAVEL_MS*28)));
         var falta=ESTAVEL_MS-estavel;
         contagemEl.textContent=falta<=3000&&falta>0?String(Math.ceil(falta/1000)):"";
         if(estavel>=ESTAVEL_MS)locPaySelfieCapturar();
@@ -29137,7 +29079,7 @@ function updateAdminVisibility(){
   var entrySub=document.getElementById("adm-entry-sub");
   if(entrySub)entrySub.textContent=moderator?"Edite usuários, bloqueie contas e responda os chamados.":"Acesso da equipe.";
   var acctSub=document.getElementById("adm-acct-sub");
-  if(acctSub)acctSub.textContent=moderator?"Usuários e chamados":"Saldos das fontes, clientes, pagamentos e varreduras";
+  if(acctSub)acctSub.textContent=moderator?"Usuários e chamados":"Acesso da equipe.";
   applyAdmRoleTabs();
   var flagItem=document.getElementById("adm-flag-item");
   if(flagItem)flagItem.hidden=!isAdmin;
@@ -31003,7 +30945,7 @@ function admPlanOptions(current){
   }).join("");
 }
 function admRoleOptions(current){
-  var opts=[["user","Usuário"],["moderator","🔧 Moderador — usuários e chamados, sem APIs"],["admin","🛡️ Admin — acesso total, inclusive APIs"]];
+  var opts=[["user","Usuário"],["moderator","🔧 Moderador — usuários e chamados, sem serviços"],["admin","🛡️ Admin — acesso total, inclusive serviços"]];
   return opts.map(function(o){
     return '<option value="'+o[0]+'"'+(o[0]===current?" selected":"")+'>'+o[1]+'</option>';
   }).join("");
@@ -31046,7 +30988,7 @@ function openAdmCreateUser(){
     '<div class="field wide"><label class="f" for="adm-new-pass">Senha (opcional)</label><input id="adm-new-pass" type="password" maxlength="72" placeholder="Vazio = gera uma senha e mostra aqui" autocomplete="new-password" autocapitalize="none" spellcheck="false">'+
     '<p class="hint">Se deixar vazio, o sistema gera a senha e você copia para passar para a pessoa.</p></div>'+
     (admin?'<div class="field wide"><label class="f" for="adm-new-role">Cargo</label><select id="adm-new-role">'+admRoleOptions("user")+'</select>'+
-    '<p class="hint">Moderador só mexe em usuários e chamados — <b>sem acesso às APIs</b>. Admin vê tudo. Ninguém, nem admin, pode excluir a sua conta de dono. 👑</p></div>':"")+
+    '<p class="hint">Moderador só mexe em usuários e chamados — <b>sem acesso aos serviços</b>. Admin vê tudo. Ninguém, nem admin, pode excluir a sua conta de dono. 👑</p></div>':"")+
     '<div class="field"><label class="f" for="adm-new-plan">Plano</label><select id="adm-new-plan">'+admPlanOptions("free")+'</select></div>'+
     '<div class="field"><label class="f" for="adm-new-cars">Carros permitidos</label><input id="adm-new-cars" inputmode="numeric" placeholder="Ex.: 3" autocomplete="off">'+
     '<p class="hint">Vazio = 1 carro na conta liberada / vagas do plano.</p></div>'+
@@ -31216,7 +31158,7 @@ function openAdmUserAccess(u){
 function openAdmUserRole(u){
   var name=u.full_name||u.email||"usuário";
   openModal('<h2 id="modal-title">Cargo da equipe</h2>'+
-    '<p class="sub">Cargo de <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'). Moderador só mexe em <b>usuários e chamados</b> — sem APIs. Admin vê tudo. Ninguém pode excluir a sua conta de dono. 👑</p>'+
+    '<p class="sub">Cargo de <b>'+esc(name)+'</b> ('+esc(u.email||"—")+'). Moderador só mexe em <b>usuários e chamados</b> — sem serviços. Admin vê tudo. Ninguém pode excluir a sua conta de dono. 👑</p>'+
     '<form id="form-adm-role" novalidate>'+
     '<div class="field"><label class="f" for="adm-role-role">Cargo</label><select id="adm-role-role">'+admRoleOptions(admUserRole(u))+'</select></div>'+
     '<p class="hint" id="adm-role-hint"></p>'+
