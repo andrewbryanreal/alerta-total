@@ -3651,6 +3651,13 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pay-hero-sub{margin:8px 0 0;color:#c7d7f2;font-size:15.5px;line-height:1.5;font-weight:600;max-width:34ch}
 .pay-titulo{font-size:27px;font-weight:900;color:var(--brand-ink);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px}
 .pay-sub{color:var(--ink2);font-size:16.5px;line-height:1.55;font-weight:600;margin:0 0 20px}
+.painel-pay-card{background:linear-gradient(135deg,#0a2a5e,#123f86);border-radius:24px;padding:22px 20px;margin:16px 0;color:#fff;box-shadow:var(--shadow)}
+.painel-pay-brand{font-size:21px;font-weight:900;letter-spacing:-.02em}
+.painel-pay-brand em{font-style:normal;color:#ffc400}
+.painel-pay-card h2{font-size:25px;font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:12px 0 8px;color:#fff}
+.painel-pay-card p{font-size:16px;line-height:1.55;font-weight:600;color:#d7e4f7;margin:0 0 16px}
+.painel-pay-btn{display:block;width:100%;background:#ffc400;color:#1a1a1a;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+.painel-pay-btn:active{transform:translateY(1px)}
 .pay-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .pay-card h3{margin:0 0 16px;font-size:19px;font-weight:900;color:var(--brand-ink)}
 .pay-passo{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16.5px;color:var(--ink2);font-weight:600}
@@ -5052,6 +5059,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         </div>
 
         <div id="painel-alert"></div>
+
+        <div id="painel-alerta-pay"></div>
 
         <div class="sec-title painel-tools-head"><h2>Nossas aplicações</h2><button class="link-btn" data-tab="aplicacoes" type="button">Ver todas →</button></div>
         <div class="painel-shortcuts" role="group" aria-label="Nossas aplicações">
@@ -7502,7 +7511,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-0744";
+const APP_VERSION = "2026-12-28-0747";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9155,7 +9164,7 @@ function showTab(tab,opts){
   else if(tab==="alerta-bank"&&typeof onAlertaBankTab==="function")onAlertaBankTab();
   else if(tab==="afiliados"&&typeof onAfiliadosTab==="function")onAfiliadosTab();
   else if(tab==="capivara")onCapivaraTab();
-  else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes")maybeRefreshDashboard();
+  else if(tab==="painel"||tab==="garagem"||tab==="veiculo"||tab==="alertas"||tab==="avisos"||tab==="configuracoes"){maybeRefreshDashboard();if(tab==="painel"&&typeof renderPainelAlertaPay==="function")renderPainelAlertaPay(true)}
   /* entrou nos Alertas: a bolinha de não lidos some na hora */
   if(tab==="alertas")markAlertsRead();
   if(tab==="configuracoes"){renderConfigView();renderConfig()}
@@ -11316,6 +11325,9 @@ function pollCardSubscription(){
    vê o cartão bloqueado, com botão para ver os planos); sem isso,
    estado/estadoClasse dizem o selo (grátis, paga por consulta...). */
 var APLICACOES=[
+  {id:"alerta-bank",icone:"💸",nome:"Alerta Pay",
+   descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
+   tab:"alerta-bank",precisaPlano:true,seloNovo:true,seloGrade:"R$ 20 por pagamento"},
   {id:"contratos",icone:"📝",nome:"Assinatura de contratos",
    descricao:"Assine contratos com validade jurídica pelo celular.",
    tab:"contratos",precisaPlano:true},
@@ -11337,9 +11349,6 @@ var APLICACOES=[
   {id:"controle-locacao",icone:"🔑",nome:"Controle de locação",
    descricao:"Alugou seu carro? Controle pagamentos, fotos e devolução.",
    tab:"controle-locacao",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
-  {id:"alerta-bank",icone:"💸",nome:"Alerta Pay",
-   descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
-   tab:"alerta-bank",precisaPlano:true,seloNovo:true,seloGrade:"R$ 20 por pagamento"},
   {id:"consulta-processos",icone:"⚖️",nome:"Consulta de processos",
    descricao:"Cível ou Criminal",
    tab:"consulta-processos",precisaPlano:true,seloNovo:true,seloGrade:"Grátis no seu plano"},
@@ -14992,6 +15001,7 @@ function onAlertaBankTab(){
     return;
   }
   locBankCarregar("app",true);
+  if(window.__payAbrirForm){window.__payAbrirForm=false;locBankState.formAberto=true}
 }
 function locBankAcao(acao){
   if(acao==="bank-abrir-form"){locBankState.formAberto=true;locBankRender();return true}
@@ -21934,9 +21944,44 @@ function renderPainelCarousel(alertBox,ordered){
   if(next)next.addEventListener("click",function(){goTo(index+1);pauseThenResume()});
   schedule(6000);
 }
+/* Card do Alerta Pay no Painel: só aparece com plano ativo e conta
+   ainda não ativada; tocar abre direto o formulário de abertura. */
+var painelPayState={status:null,checking:false,lastTry:0,who:null};
+function renderPainelAlertaPay(force){
+  var box=document.getElementById("painel-alerta-pay");
+  if(!box)return;
+  var who=(state.profile&&state.profile.id)||state.userName||"";
+  if(painelPayState.who!==who){painelPayState={status:null,checking:false,lastTry:0,who:who}}
+  if(!state.logged||!planActiveNow()){box.innerHTML="";return}
+  if(painelPayState.status==="nao_ativado"){
+    box.innerHTML='<div class="painel-pay-card">'+
+      '<div class="painel-pay-brand">Alerta <em>Pay</em></div>'+
+      '<h2>Abra sua conta e receba o aluguel no automático</h2>'+
+      '<p>Seu aluguel cai na conta. Sem cobrança manual. O locatário autoriza o Pix uma vez e depois o débito é automático todo mês.</p>'+
+      '<button class="painel-pay-btn" data-tab="alerta-bank" data-pay-abrir-conta type="button">Abrir minha conta \u2192</button></div>';
+    var btn=box.querySelector("[data-pay-abrir-conta]");
+    if(btn)btn.addEventListener("click",function(){window.__payAbrirForm=true});
+  }else{
+    box.innerHTML="";
+  }
+  var stale=Date.now()-painelPayState.lastTry>30000;
+  if(!painelPayState.checking&&(painelPayState.status===null||(force&&stale))){
+    painelPayState.checking=true;painelPayState.lastTry=Date.now();
+    locState.local=!BACKEND_READY||demoExtraActive();
+    locCall({action:"bank_status"}).then(function(data){
+      painelPayState.checking=false;
+      painelPayState.status=(data&&data.bank&&data.bank.status)||"desconhecido";
+      renderPainelAlertaPay();
+    },function(){
+      painelPayState.checking=false;
+      if(painelPayState.status===null)painelPayState.status="erro";
+    });
+  }
+}
 function renderPainel(){
   renderTransferBanners();
   renderAdminMessage();
+  renderPainelAlertaPay();
   var vs=state.vehicles,ups=state.updates;
   document.getElementById("stat-alerts").textContent=String(ups.length);
   document.getElementById("stat-alerts-sub").textContent=ups.length?"Registradas na sua carteira":"Nenhuma atualização ainda";
