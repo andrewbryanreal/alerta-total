@@ -7852,7 +7852,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-0230";
+const APP_VERSION = "2026-12-29-0330";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15634,8 +15634,10 @@ function locPayCadastroDocumentoHTML(){
     (url
       ?'<a class="pay-cadastro-cta pay-doc-link" data-pay-doc-link href="'+esc(url)+'" rel="noopener">Enviar documento →</a>'+
        '<p class="loc-rec-nota" style="text-align:center;margin-top:12px">Abre nesta mesma aba. Ao terminar, você volta direto para o Alerta Pay.</p>'
-      :'<p class="pay-quiz-erro" role="status">Preparando a página segura de envio…</p>'+
-       '<button class="pay-cadastro-cta pay-quiz-cta" data-loc-action="bank-cadastro-doc-atualizar" type="button">Tentar de novo →</button>')+
+      :'<p class="pay-quiz-erro" role="status">'+(bank.documento_aguardando_link
+        ?"O envio do documento ainda está sendo liberado. Você não precisa enviar de novo agora."
+        :"Preparando a página segura de envio…")+'</p>'+
+       '<button class="pay-cadastro-cta pay-quiz-cta" data-loc-action="bank-cadastro-doc-atualizar" type="button">Conferir de novo →</button>')+
     '<button class="btn btn-ghost btn-block pay-doc-secundario" data-loc-action="bank-cadastro-documento-fechar" type="button" style="padding:16px;font-size:16.5px">Ver minha conta</button>';
 }
 function locPayCadastroHTML(){
@@ -15804,7 +15806,7 @@ function locPayDocPreviaHTML(g){
     '<span>✅ Foto escolhida — confira se está legível</span></div>';
 }
 function locPayDocUploadHTML(bank){
-  var grupos=(bank&&bank.documento_grupos||[]).filter(function(g){return g&&g.id&&!g.onboarding_url});
+  var grupos=(bank&&bank.documento_grupos||[]).filter(function(g){return g&&g.id&&!g.onboarding_url&&g.envio_api!==false});
   if(!grupos.length)return "";
   var total=grupos.length;
   var prontos=grupos.filter(function(g){return !!locPayDocEscolhidos[g.id]}).length;
@@ -16094,8 +16096,14 @@ function locPayDocAvisoHTML(bank){
       '<a class="btn btn-accent btn-block" id="bank-doc-enviar" data-pay-doc-link href="'+esc(url)+'" rel="noopener" style="padding:16px;font-size:16.5px;text-decoration:none;text-align:center">📄 Enviar documento (CNH/RG + selfie)</a>'+
       '<br>Depois de enviar, a análise leva de <b>alguns minutos até 1 dia útil</b>. Quando aprovar, aqui muda para <b>“Conta aprovada”</b>.</div>';
   }
+  var aguardando=bank.documento_aguardando_link||(bank.documento_grupos||[]).some(function(g){return g&&!g.onboarding_url&&g.envio_api===false});
   return '<div id="bank-doc-aviso" role="status">'+
     (bank.documento_rejeitado?'<div class="vt-aviso">O documento enviado não foi aceito. Envie de novo, por favor.</div>':"")+
+    (aguardando?'<div class="vt-aviso">🪪 <b>Falta enviar seu documento.</b><br><br>'+
+      'O envio da <b>CNH ou RG + selfie</b> ainda está sendo liberado para a sua conta. '+
+      '<b>Você não precisa enviar de novo agora</b> e a sua conta continua guardada.<br><br>'+
+      'Quando liberar, aqui aparece o botão para enviar. Toque em conferir para ver se já liberou.'+
+      '<button class="btn btn-ghost btn-block" data-loc-action="bank-recarregar" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Conferir de novo</button></div>':"")+
     locPayDocUploadHTML(bank)+'</div>';
 }
 function locBankRender(){
@@ -16385,7 +16393,7 @@ function locBankAcao(acao){
   }
   if(acao==="bank-documento-enviar"){
     var gruposDoc=((locBankState.bank&&locBankState.bank.documento_grupos)||[])
-      .filter(function(g){return g&&g.id&&!g.onboarding_url});
+      .filter(function(g){return g&&g.id&&!g.onboarding_url&&g.envio_api!==false});
     if(!gruposDoc.length){toast("⚠️ Escolha a foto do documento.");return true}
     for(var di=0;di<gruposDoc.length;di++){
       if(!locPayDocEscolhidos[gruposDoc[di].id]){
