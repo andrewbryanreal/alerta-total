@@ -1888,7 +1888,7 @@ html[data-theme="dark"] .hunt-card-title .hl{color:#8ab6f2}
 .aff-print-conta{font-size:14.5px;line-height:1.5;color:#5b6b82;margin:0 2px 16px}
 .aff-print-conta b{color:#0a2a5e}
 #aff-link-sec{scroll-margin-top:84px} .aff-vsl-wrap{margin:0 0 16px} .aff-vsl-player{border-color:rgba(10,42,94,.18);box-shadow:0 18px 38px -20px rgba(10,42,94,.55)} .aff-vsl-note{text-align:center;font-size:14px;font-weight:800;color:#5b6b82;margin:9px 0 0}
-.pay-vsl-wrap{margin:0 0 18px}.pay-vsl-player{border-color:rgba(10,42,94,.18);box-shadow:0 18px 38px -20px rgba(10,42,94,.55)}.pay-vsl-note{text-align:center;font-size:14px;font-weight:800;color:#5b6b82;margin:9px 0 0}
+.pay-vsl-wrap{margin:0 0 18px;width:100%}.pay-vsl-player{width:100%;aspect-ratio:16/9;min-height:180px;border-color:rgba(10,42,94,.18);box-shadow:0 18px 38px -20px rgba(10,42,94,.55)}.pay-vsl-player video{position:absolute;inset:0}.pay-vsl-note{text-align:center;font-size:14px;font-weight:800;color:#5b6b82;margin:9px 0 0}#pay-vsl-slot-cadastro{margin:0 0 18px}#pay-vsl-slot-cadastro .pay-vsl-wrap{margin:0}
 @media(max-width:380px){.aff-print-title{font-size:24px}.aff-print-pct{font-size:40px}.aff-print-top p{font-size:15px}}
 .aff-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
 .aff-stat{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
@@ -7946,7 +7946,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1212";
+const APP_VERSION = "2026-12-29-1246";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15565,9 +15565,11 @@ function locPayCadastroInicioHTML(){
   if(!locPayCriacaoLiberada())
     return locPayCadastroTopoHTML()+
       '<h1 tabindex="-1">Antes de abrir<br>sua conta.</h1>'+
+      '<div id="pay-vsl-slot-cadastro"></div>'+
       '<div class="pay-card" role="alert">'+locPaySemUsoPaganteHTML()+'</div>';
   return locPayCadastroTopoHTML()+
     '<h1 tabindex="-1">Abra sua conta<br>em 2 passos.</h1>'+
+    '<div id="pay-vsl-slot-cadastro"></div>'+
     '<p class="pay-cadastro-sub">Depois é só o locatário autorizar o Pix, e o aluguel cai na sua conta.</p>'+
     '<div class="pay-card pay-cadastro-passos">'+
       '<div class="pay-cadastro-passo"><span class="pay-cadastro-num ativo" aria-hidden="true">1</span><div><h2>Preencha seus dados</h2><p>A conta é sua, no seu nome.</p></div></div>'+
@@ -15782,6 +15784,7 @@ function locPayCadastroRender(){
   var cepStatus=root.querySelector("#bank-cep-status");
   var cepTexto=cepStatus?cepStatus.textContent:"";
   root.innerHTML=locPayCadastroHTML();
+  if(window.locPayVslPosicionar)window.locPayVslPosicionar();
   Object.keys(payCadastroValores).forEach(function(id){
     var campo=root.querySelector("#"+id);
     if(campo&&payCadastroValores[id])campo.value=payCadastroValores[id];
@@ -15883,6 +15886,7 @@ function locPayCadastroFechar(sincronizar){
   var page=document.getElementById("pay-cadastro-page");
   if(page)page.hidden=true;
   document.documentElement.style.overflow="";
+  if(window.locPayVslPosicionar)window.locPayVslPosicionar();
   if(sincronizar!==false)syncHash();
 }
 document.addEventListener("keydown",function(e){
@@ -36096,6 +36100,34 @@ restoreConsult();
   var box=document.getElementById("pay-vsl-player");
   var fill=document.getElementById("pay-vsl-bar-fill");
   var tentouAutoplay=false,manual=false,visivel=false;
+  var wrap=box?box.closest(".pay-vsl-wrap"):null;
+  var casa=wrap?wrap.parentNode:null;
+  var casaProximo=wrap?wrap.nextSibling:null;
+  /* a tela de cadastro cobre a inicial: player atras dela nao pode tocar */
+  function coberto(){
+    return typeof payCadastroAberto!=="undefined"&&payCadastroAberto&&
+      !(box&&box.closest("#pay-cadastro-page"));
+  }
+  window.locPayVslPosicionar=function(){
+    if(!wrap)return;
+    var slot=document.getElementById("pay-vsl-slot-cadastro");
+    var cadastro=(typeof payCadastroAberto!=="undefined"&&payCadastroAberto);
+    if(cadastro&&slot){
+      if(wrap.parentNode!==slot){
+        slot.appendChild(wrap);
+        tentouAutoplay=false;visivel=false;
+        setTimeout(function(){
+          var r=box.getBoundingClientRect();
+          visivel=r.width>0&&r.bottom>0&&r.top<window.innerHeight;
+          autoplay();
+        },60);
+      }
+    }else{
+      if(casa&&wrap.parentNode!==casa)casa.insertBefore(wrap,casaProximo);
+      if(cadastro&&!v.paused)v.pause();
+    }
+    sync();
+  };
   function sync(){
     if(btn)btn.hidden=!v.paused&&!v.ended;
     if(sound)sound.hidden=!(v.muted&&!v.paused&&!v.ended);
@@ -36108,6 +36140,7 @@ restoreConsult();
     sync();
   }
   function autoplay(){
+    if(coberto()){if(!v.paused)v.pause();return}
     if(tentouAutoplay||manual||v.ended||!v.paused||!visivel)return;
     tentouAutoplay=true;
     if(v.error)v.load();
@@ -36177,7 +36210,8 @@ restoreConsult();
     new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         visivel=en.isIntersecting&&en.intersectionRatio>=0.35;
-        if(visivel)autoplay();
+        if(coberto()){if(!v.paused)v.pause()}
+        else if(visivel)autoplay();
         else if(!v.paused&&!emTelaCheia())v.pause();
       });
     },{threshold:[0,0.35]}).observe(box||v);
