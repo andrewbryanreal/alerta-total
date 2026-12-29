@@ -4511,6 +4511,37 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 #tab-painel .painel-pay-btn{padding:11px;font-size:15px;border-radius:14px}
 @media(min-width:761px){#tab-painel .painel-ads{margin:0 -34px}#tab-painel .painel-ads .painel-pay-card{padding:16px 34px}}
 </style>
+
+<style id="dash-grade8-2026-12-29">
+/* Andrew 2026-12-29: só espaçamento grade 8 na dashboard; anúncio/Indique do topo intactos. */
+#tab-painel .noplan-banner{margin:0 0 24px;padding:24px}
+#tab-painel .np-top{margin:0 0 16px;gap:8px}
+#tab-painel .np-lines{gap:8px;margin:16px 0}
+#tab-painel .np-btn{margin:0 0 8px;padding:16px}
+#tab-painel .adm-entry-card{margin:0 0 24px;padding:16px;gap:16px}
+#tab-painel .stat-grid{gap:16px;margin:0 0 24px}
+#tab-painel .stat{padding:16px}
+#tab-painel .stat .lbl{margin:0 0 8px}
+#tab-painel .stat b{margin:0 0 8px}
+#tab-painel #painel-alert:not(:empty){margin:0 0 24px}
+#tab-painel .sec-title{margin:0 0 16px;gap:16px}
+#tab-painel .painel-tools-head{margin:0 0 16px}
+#tab-painel .painel-shortcuts{gap:16px;margin:0 0 24px}
+#tab-painel .painel-shortcuts button{padding:16px;gap:8px}
+#tab-painel #painel-vehicles{display:grid;gap:16px;margin:0 0 24px}
+#tab-painel #painel-vehicles .card,#tab-painel #painel-vehicles .vehicle-card{padding:16px;margin:0}
+#tab-painel .painel-neg-card{margin:0;padding:24px}
+#tab-painel .painel-neg-seal{margin:0 0 16px;padding:8px 16px}
+#tab-painel .painel-neg-title{margin:0 0 8px}
+#tab-painel .painel-neg-resolve{margin:0 0 8px}
+#tab-painel .painel-neg-text{margin:0 0 16px}
+#tab-painel .painel-neg-btn{padding:16px 24px}
+@media(max-width:640px){
+#tab-painel .stat-grid{gap:8px}
+#tab-painel .painel-shortcuts{gap:8px}
+#tab-painel .noplan-banner,#tab-painel .painel-neg-card{padding:16px}
+}
+</style>
 </head>
 <body>
 
@@ -7963,7 +7994,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1356";
+const APP_VERSION = "2026-12-29-1400";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
