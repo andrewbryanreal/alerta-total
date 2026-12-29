@@ -5568,7 +5568,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             </div>
             <div class="pref-row">
               <div><b>Resumo de verificação limpa</b><span>Mensagem curta confirmando que o carro segue limpo nos tribunais.</span></div>
-              <button class="switch" role="switch" aria-checked="false" aria-label="Resumo de verificação limpa" data-pref="Resumo de verificação limpa" data-pref-key="clean_summary" type="button"></button>
+              <button class="switch" role="switch" aria-checked="true" aria-label="Resumo de verificação limpa" data-pref="Resumo de verificação limpa" data-pref-key="clean_summary" type="button"></button>
             </div>
           </div>
         </div>
@@ -7946,7 +7946,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1424";
+const APP_VERSION = "2026-12-29-1436";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -25002,9 +25002,13 @@ function applyDashboard(data){
   renderUserAvatar();
   document.querySelectorAll(".switch[data-pref-key]").forEach(function(sw){
     var key=sw.dataset.prefKey;
-    if(state.profile&&typeof state.profile[key]==="boolean"){
-      sw.setAttribute("aria-checked",state.profile[key]?"true":"false");
-    }
+    /* quem já tocou no interruptor antes do perfil carregar manda:
+       o perfil velho não apaga o toque (toast x switch do print) */
+    if(sw.dataset.prefDirty)return;
+    /* padrão ATIVADO (Andrew, 2026-12-29): preferência ausente = ligado;
+       só o false salvo desliga */
+    var val=state.profile?state.profile[key]:undefined;
+    sw.setAttribute("aria-checked",val===false?"false":"true");
   });
   profileLoaded=true;
   /* menu editável: aplica os dois lugares salvos da pessoa */
@@ -26651,6 +26655,7 @@ document.querySelectorAll("[data-filter]").forEach(function(b){
 document.querySelectorAll(".switch[data-pref-key]").forEach(function(sw){
   sw.addEventListener("click",function(){
     var on=sw.getAttribute("aria-checked")!=="true";
+    sw.dataset.prefDirty="1";
     sw.setAttribute("aria-checked",on?"true":"false");
     var prefs={};
     document.querySelectorAll(".switch[data-pref-key]").forEach(function(x){
