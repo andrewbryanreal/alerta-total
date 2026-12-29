@@ -4494,6 +4494,58 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 .ct-error.ps-error-highlight{font-size:17px;border-width:2.5px;padding:18px}
 @media(max-width:560px){.ct-pdf-wrap{height:50vh}.ct-item-actions .btn{flex:1}.ct-filters-row{grid-template-columns:minmax(0,1fr)}}
 </style>
+
+<style id="dash-teste-2026-12-29">
+/* TESTE dashboard (Andrew, 2026-12-29) — padrão do vídeo:
+   1 número que importa primeiro · 2 grade de 8 · 3 só 4 tamanhos
+   de fonte (13/16/20/48) · 4 imagem ponta a ponta · 5 vidro em
+   camadas · 6 luz ambiente dia/noite. Só #tab-painel. */
+#tab-painel{position:relative;isolation:isolate}
+#tab-painel.active{display:flex;flex-direction:column;gap:16px}
+#tab-painel::before{content:"";position:absolute;inset:-16px -16px auto;height:320px;z-index:-1;pointer-events:none;background:radial-gradient(120% 100% at 50% 0%,rgba(245,179,1,.28),rgba(29,91,191,.16) 45%,transparent 72%)}
+#tab-painel[data-luz="noite"]::before{background:radial-gradient(120% 100% at 50% 0%,rgba(11,42,91,.5),rgba(29,91,191,.28) 48%,transparent 74%)}
+#tab-painel .page-head{order:1;margin:0}
+#tab-painel .noplan-banner{order:2;margin:0}
+#tab-painel .painel-stats{order:3;margin:0}
+#tab-painel #painel-alerta-pay{order:4}
+#tab-painel #painel-transfers{order:5}
+#tab-painel #painel-admin-msg{order:6}
+#tab-painel .adm-entry-card{order:7}
+#tab-painel #painel-alert{order:8}
+#tab-painel .painel-tools-head{order:9;margin:8px 0 0}
+#tab-painel .painel-shortcuts{order:10;margin:0}
+#tab-painel .sec-title{order:11;margin:8px 0 0}
+#tab-painel #painel-vehicles{order:12}
+#tab-painel .painel-neg-card{order:13}
+/* 3 — só 4 tamanhos: 13 / 16 / 20 / 48 */
+#tab-painel .page-head h1{font-size:20px;margin:0 0 8px}
+#tab-painel .page-head p,#tab-painel .sec-title h2,#tab-painel .painel-pay-brand{font-size:16px}
+#tab-painel .sec-title h2{font-size:20px}
+#tab-painel .stat .lbl,#tab-painel .stat span,#tab-painel .link-btn{font-size:13px}
+#tab-painel .stat b,#stat-situation{font-size:20px}
+#tab-painel .painel-shortcuts button,#tab-painel .painel-pay-card p,#tab-painel .painel-pay-btn{font-size:16px}
+/* 1 — o número que importa primeiro, gigante */
+#tab-painel .painel-stats{gap:8px}
+#tab-painel .stat{padding:16px;border-radius:16px}
+#tab-painel .stat:first-child{grid-column:1/-1;padding:24px;background:linear-gradient(135deg,#0b2a5b,#1d5bbf);border:0;color:#fff;box-shadow:0 24px 48px -24px rgba(11,42,91,.55)}
+#tab-painel[data-luz="noite"] .stat:first-child{background:linear-gradient(135deg,#061a3d,#0b2a5b)}
+#tab-painel .stat:first-child .lbl{color:#ffd34d}
+#tab-painel .stat:first-child b{font-size:48px;line-height:1;margin:8px 0}
+#tab-painel .stat:first-child span{color:#d7e4f7}
+/* 5 — vidro em camadas */
+#tab-painel .stat:not(:first-child),#tab-painel .painel-shortcuts button,#tab-painel #painel-vehicles>*{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 16px 32px -20px rgba(11,42,91,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+#tab-painel[data-luz="noite"] .stat:not(:first-child),#tab-painel[data-luz="noite"] .painel-shortcuts button,#tab-painel[data-luz="noite"] #painel-vehicles>*{background:rgba(231,238,250,.78)}
+#tab-painel .painel-shortcuts{gap:8px}
+#tab-painel .painel-shortcuts button{border-radius:16px;padding:16px 8px}
+/* 4 — anúncio ponta a ponta */
+#tab-painel .painel-ads{margin:0 -16px}
+#tab-painel .painel-ads-track{border-radius:0}
+#tab-painel .painel-ads .painel-pay-card{border-radius:0;min-height:248px;padding:24px 16px}
+@media(min-width:761px){#tab-painel .painel-ads{margin:0 -34px}#tab-painel .painel-ads .painel-pay-card{padding:24px 34px}}
+</style>
+<script id="dash-teste-luz-2026-12-29">
+(function(){function luz(){var t=document.getElementById('tab-painel');if(!t)return;var hr=new Date().getHours();t.dataset.luz=(hr>=18||hr<6)?'noite':'dia';}luz();setInterval(luz,600000);document.addEventListener('DOMContentLoaded',luz);})();
+</script>
 </head>
 <body>
 
@@ -7946,7 +7998,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1253";
+const APP_VERSION = "2026-12-29-1332";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
