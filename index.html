@@ -4542,6 +4542,12 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 #tab-painel .painel-ads-track{border-radius:0}
 #tab-painel .painel-ads .painel-pay-card{border-radius:0;min-height:248px;padding:24px 16px}
 @media(min-width:761px){#tab-painel .painel-ads{margin:0 -34px}#tab-painel .painel-ads .painel-pay-card{padding:24px 34px}}
+/* anúncio um pouco menor (Andrew, 2026-12-29) */
+#tab-painel .painel-ads .painel-pay-card{min-height:198px;padding:16px}
+#tab-painel .painel-pay-card h2{font-size:20px;line-height:1.15;margin:8px 0 6px}
+#tab-painel .painel-pay-card p{font-size:15px;line-height:1.4;margin:0 0 10px}
+#tab-painel .painel-pay-btn{padding:11px;font-size:15px;border-radius:14px}
+@media(min-width:761px){#tab-painel .painel-ads .painel-pay-card{padding:16px 34px}}
 </style>
 <script id="dash-teste-luz-2026-12-29">
 (function(){function luz(){var t=document.getElementById('tab-painel');if(!t)return;var hr=new Date().getHours();t.dataset.luz=(hr>=18||hr<6)?'noite':'dia';}luz();setInterval(luz,600000);document.addEventListener('DOMContentLoaded',luz);})();
@@ -7998,7 +8004,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1337";
+const APP_VERSION = "2026-12-29-1344";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
