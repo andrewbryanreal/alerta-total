@@ -7852,7 +7852,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-28-1748";
+const APP_VERSION = "2026-12-29-0225";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -15130,10 +15130,14 @@ function locRecStatusContaHTML(){
     return '<p>'+loadingDataHTML()+'</p>'+
       '<p>Conferindo a situação da sua conta Alerta Pay…</p>';
   }
-  if(bank.status==="nao_ativado")
+  if(bank.status==="nao_ativado"){
+    if(bank.criacao&&!bank.criacao.liberada)
+      return '<p><b>Você ainda não tem conta Alerta Pay.</b> Para abrir sua conta, primeiro cadastre uma locação ativa no Controle de locação, com WhatsApp e e-mail do locatário. Depois volte aqui e ative sua conta para receber o aluguel no automático, menos nossa taxa de <b>R$ 20 por pagamento recebido</b> — sem mensalidade.</p>'+
+        '<p class="loc-rec-estado">Enquanto isso, receba da maneira tradicional, combinando direto com o locatário.</p>';
     return '<p><b>Você ainda não tem conta Alerta Pay.</b> Crie a sua conta aqui mesmo para liberar o Recebimento Automático: o locatário autoriza o Pix uma vez só e o aluguel cai na sua conta, menos nossa taxa de <b>R$ 20 por pagamento recebido</b> — sem mensalidade.</p>'+
       '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">'+payLogo(24)+'Criar minha conta Alerta Pay</button>'+
       '<p class="loc-rec-estado">Depois que a conta for aprovada, a flag do Recebimento Automático aparece aqui.</p>';
+  }
   if(bank.status==="recusada")
     return '<p><b>Seu cadastro do Alerta Pay foi recusado.</b> Confira seus dados e tente de novo em Aplicações &gt; Alerta Pay. Se continuar recusado, abra um chamado em Ajuda.</p>'+
       '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-app" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Ver meu Alerta Pay</button>';
@@ -16121,8 +16125,12 @@ function locBankRender(){
     return;
   }
   if(!bank||bank.status==="nao_ativado"){
-    var corpo='<p class="loc-rec-nota">A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
-      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="padding:16px;font-size:16.5px">'+payLogo(24)+'Ativar meu Alerta Pay</button>';
+    var bloqueada=!!(bank&&bank.criacao&&!bank.criacao.liberada);
+    var corpo=bloqueada
+      ?'<p class="loc-rec-nota"><b>Para abrir sua conta Alerta Pay, primeiro cadastre uma locação ativa</b> no Controle de locação, com WhatsApp e e-mail do locatário. Depois volte aqui e ative sua conta para receber o aluguel no automático.</p>'+
+        '<button class="btn btn-accent btn-block" data-loc-action="bank-ir-locacao" type="button" style="padding:16px;font-size:16.5px">Cadastrar minha locação</button>'
+      :'<p class="loc-rec-nota">A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
+        '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="padding:16px;font-size:16.5px">'+payLogo(24)+'Ativar meu Alerta Pay</button>';
     el.innerHTML=isApp
       ?locPayHeroHTML(bank)+locPayAtivacaoHTML(bank)+locPayTarifasHTML()+'<div class="pay-card">'+corpo+'</div>'
       :html+corpo;
@@ -16294,6 +16302,7 @@ function locBankAbrirDocumento(janela,tentativas){
 function locBankAcao(acao){
   if(acao==="bank-recarregar"){locBankCarregar(locBankState.locId||"app",true);return true}
   if(acao==="bank-abrir-app"){showTab("alerta-bank");return true}
+  if(acao==="bank-ir-locacao"){showTab("controle-locacao");return true}
   if(acao==="bank-abrir-form"){
     locPayCadastroAbrir(!!document.querySelector("#tab-controle-locacao.active"));
     return true;
@@ -16995,7 +17004,7 @@ function locDemoAcao(demo,body){
     return {ok:true,excluida:true};
   }
   if(acao==="bank_status"||acao==="bank_ativar"||acao==="bank_saque"||acao==="bank_chave"){
-    if(!demo.bank)demo.bank={status:"nao_ativado",saldo:0,extrato:[],saques:[],chave_pix_mascarada:null};
+    if(!demo.bank)demo.bank={status:"nao_ativado",saldo:0,extrato:[],saques:[],chave_pix_mascarada:null,criacao:{liberada:true,motivo:"locacao_pronta"}};
     if(acao==="bank_ativar"){
       demo.bank.status="aprovada";
       demo.bank.chave_pix_mascarada=body.chave_pix?"chave cadastrada":null;
