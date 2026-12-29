@@ -5639,6 +5639,11 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
               <span class="ai-txt"><b id="install-app-title">Instalar aplicativo</b><span id="install-app-sub">Colocar o Alerta Total na tela inicial do celular, sem loja de aplicativos</span></span>
               <span class="ai-arrow" id="install-app-arrow" aria-hidden="true">›</span>
             </button>
+            <button class="acct-item" data-config-go="privacidade" type="button">
+              <span class="ai-ic" aria-hidden="true">🔐</span>
+              <span class="ai-txt"><b>Meus dados e privacidade</b><span>Baixar seus dados ou pedir correção</span></span>
+              <span class="ai-arrow" aria-hidden="true">›</span>
+            </button>
             <button class="acct-item" data-config-go="senha" type="button">
               <span class="ai-ic" aria-hidden="true">🔒</span>
               <span class="ai-txt"><b>Trocar senha</b><span>Mudar a senha da sua conta</span></span>
@@ -5817,6 +5822,44 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
             <button class="btn btn-brand" id="btn-change-pass" type="submit" style="padding:15px 26px">Trocar senha</button>
           </form>
           </div>
+        </div>
+
+
+        <div class="config-view acct-narrow" data-config-view="privacidade" hidden>
+          <button class="sub-back" data-config-back type="button">← Voltar</button>
+          <div class="page-head">
+            <div>
+              <h1>Meus dados e privacidade</h1>
+              <p>Baixe uma cópia dos seus dados ou peça a correção de um dado errado.</p>
+            </div>
+          </div>
+          <div class="card config-card">
+            <h2 style="margin:0 0 8px;font-size:19px">Baixar meus dados</h2>
+            <p class="config-sec-sub">O arquivo vem em JSON, com os dados da sua conta e das aplicações que você usa. Senha, chave, token e custo interno não entram no arquivo.</p>
+            <button class="btn btn-brand btn-block" id="btn-lgpd-export" type="button" style="padding:15px 26px">⬇️ Baixar meus dados</button>
+            <p class="hint" id="lgpd-export-hint" role="status" hidden></p>
+          </div>
+          <div class="card config-card" style="margin-top:16px">
+            <h2 style="margin:0 0 8px;font-size:19px">Corrigir um dado errado</h2>
+            <p class="config-sec-sub">Conte qual dado está errado e qual é o correto. O pedido fica registrado e respondemos em até 15 dias.</p>
+            <form id="form-lgpd-correction" novalidate>
+              <div class="field">
+                <label class="f" for="lgpd-campo">Qual dado está errado?</label>
+                <input id="lgpd-campo" type="text" maxlength="120" placeholder="Ex.: WhatsApp, nome do locatário, placa">
+              </div>
+              <div class="field">
+                <label class="f" for="lgpd-descricao">Explique o erro</label>
+                <textarea id="lgpd-descricao" maxlength="1000" rows="4" placeholder="Ex.: o número cadastrado é antigo e não recebe os alertas"></textarea>
+              </div>
+              <div class="field">
+                <label class="f" for="lgpd-valor">Qual é o dado correto?</label>
+                <input id="lgpd-valor" type="text" maxlength="500" placeholder="Digite o dado correto">
+              </div>
+              <p class="hint error" id="lgpd-correction-hint" role="alert" hidden></p>
+              <button class="btn btn-brand btn-block" id="btn-lgpd-correction" type="submit" style="padding:15px 26px">Enviar pedido de correção</button>
+            </form>
+          </div>
+          <p class="hint" style="text-align:center;margin-top:16px">Encarregado de privacidade: <a href="mailto:suporte@alertatotal.app?subject=Privacidade%2FLGPD">suporte@alertatotal.app</a> · assunto Privacidade/LGPD<br><button class="link-btn" data-nav="legal" data-legal="privacidade" type="button">Política de privacidade</button> · <button class="link-btn" data-nav="legal" data-legal="termos" type="button">Termos de uso</button></p>
         </div>
 
         <!-- EXCLUIR CONTA: telas próprias, só depois de segurar o botão
@@ -7485,68 +7528,107 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     </div>
 
     <div class="card legal-body" id="legal-privacidade" style="padding:30px 28px">
-      <p class="legal-updated">Última atualização: 20 de dezembro de 2026</p>
-      <h2>Quem somos</h2>
-      <p>O Alerta Total é um serviço da Facilita Ltda, CNPJ 62.952.059/0001-37, R. Princesa Isabel, 124 — Jardim Belval, Barueri/SP, CEP 06420-450, empresa do Grupo Valoriza. Contato sobre privacidade: <a href="mailto:suporte@alertatotal.app">suporte@alertatotal.app</a>.</p>
-      <h2>O que o Alerta Total faz</h2>
-      <p>Vigia veículos com financiamento ativo e avisa sobre movimentações em processos de busca e apreensão em alienação fiduciária, além de consultas veiculares avulsas (Capivara) e radar de tags Bluetooth (Radar). Utiliza informações de fontes públicas e bases de dados de veículos e processos.</p>
-      <h2>Dados que coletamos</h2>
-      <ul>
-        <li><b>Conta:</b> nome, e-mail, senha (armazenada de forma protegida pelo provedor de autenticação; nós não vemos sua senha), WhatsApp confirmado por código, foto de perfil se você enviar.</li>
-        <li><b>Veículo e titular:</b> placa e CPF do titular informados por você; dados obtidos de bases de dados veiculares e processuais (identificação do veículo, FIPE, instituição do gravame, bloqueio Renajud, roubo/furto e, nas consultas completas, débitos, sinistro e leilão); informações de processos de busca e apreensão (número, tribunal, movimentações, estágio).</li>
-        <li><b>Pagamento:</b> processado por provedores de pagamento. Não armazenamos número de cartão; guardamos o registro da compra para entregar o serviço e cumprir obrigações fiscais e contábeis.</li>
-        <li><b>Uso e suporte:</b> alertas, relatórios, histórico de veículos, preferências, mensagens de atendimento e imagens enviadas em chamados; registros técnicos mínimos de funcionamento, sem finalidade publicitária.</li>
-        <li><b>Radar:</b> lê sinais Bluetooth no seu dispositivo para estimar a proximidade de tags. Não coletamos localização por GPS para o Radar e não usamos os sinais para identificar pessoas.</li>
-      </ul>
-      <h2>Para que usamos</h2>
-      <p>Criar e manter sua conta, confirmar seu WhatsApp, vigiar o veículo e enviar alertas, gerar consultas e relatórios comprados, processar pagamentos e reembolsos cabíveis, atender no suporte, cumprir obrigações legais e prevenir fraude. Não vendemos seus dados pessoais e não usamos para publicidade de terceiros.</p>
-      <h2>Com quem compartilhamos</h2>
-      <p>Apenas o necessário para o serviço funcionar — provedores de infraestrutura e autenticação; fontes públicas e bases de dados de veículos e processos consultadas para gerar seus relatórios (recebem apenas os dados necessários para cada consulta); provedores de pagamento (para processar pagamentos, assinaturas e estornos); WhatsApp Business Platform (Meta) e provedor de e-mail; provedor de inteligência artificial do atendimento e da análise de movimentações; e a Facilita (negociação) somente se você pedir contato para negociar. Também compartilhamos quando exigido por lei ou ordem de autoridade.</p>
-      <h2>Por quanto tempo guardamos</h2>
-      <p>Dados da conta e dos veículos enquanto a conta estiver ativa; relatórios e alertas para seu histórico; registros de pagamento pelo prazo da legislação fiscal e contábil. Ao excluir a conta, apagamos os dados pessoais associados, ressalvados os registros que a lei obriga a manter.</p>
-      <h2>Seus direitos (LGPD)</h2>
-      <p>Pelo e-mail <a href="mailto:suporte@alertatotal.app">suporte@alertatotal.app</a> você pode pedir confirmação e acesso aos seus dados, correção, exclusão, informação sobre compartilhamentos e revogação de consentimentos. A exclusão da conta também pode ser feita dentro do aplicativo e do site, em Sua conta.</p>
-      <h2>Segurança</h2>
-      <p>Criptografia em trânsito (HTTPS), controle de acesso por conta e registro de operações administrativas. Se ocorrer incidente relevante com dados pessoais, comunicaremos os afetados e a autoridade competente conforme a LGPD.</p>
-      <h2>Crianças e adolescentes</h2>
-      <p>O Alerta Total é um serviço para maiores de 18 anos. Não coletamos intencionalmente dados de crianças.</p>
-      <h2>Mudanças nesta política</h2>
-      <p>Publicaremos a nova versão nesta página, com a data de atualização. Mudanças relevantes serão avisadas no aplicativo ou por e-mail.</p>
+<p class="legal-updated">Última atualização: 29 de dezembro de 2026</p>
+<h2>Quem somos e quem responde pela privacidade</h2>
+<p>O Alerta Total é um serviço da <strong>Facilita Ltda</strong>, CNPJ 62.952.059/0001-37, R. Princesa Isabel, 124 — Jardim Belval, Barueri/SP, CEP 06420-450, empresa do Grupo Valoriza. A Facilita é a controladora dos dados pessoais tratados no Alerta Total.</p>
+<p><strong>Encarregado de Proteção de Dados:</strong> canal <a href="mailto:suporte@alertatotal.app?subject=Privacidade%2FLGPD">suporte@alertatotal.app</a>, com o assunto <strong>Privacidade/LGPD</strong>. Respondemos pedidos de direitos em até <strong>15 dias</strong>, depois de confirmar a identidade de quem pediu.</p>
+<h2>O que o Alerta Total faz</h2>
+<p>Vigia veículos financiados e avisa sobre sinais e movimentações de busca e apreensão em alienação fiduciária. Também oferece consulta única, Capivara, Radar de tags, assinatura de contratos, vistoria, Controle de locação, Alerta Pay, Financeiro, Consulta de placa, Consulta de processos, Peças por placa, Calculadora de quitação e Indique e ganhe. Usamos informações de fontes públicas e bases de dados de veículos e processos.</p>
+<h2>Dados que tratamos</h2>
+<ul>
+<li><strong>Conta:</strong> nome, e-mail, senha protegida pelo provedor de autenticação (não vemos sua senha), WhatsApp confirmado por código, foto/avatar opcional, plano, preferências e código de usuário.</li>
+<li><strong>Veículo e titular:</strong> placa, apelido, CPF e nome do titular informados por você; identificação do veículo, FIPE, instituição do gravame, Renajud, roubo/furto e, nas consultas completas, débitos, sinistro e leilão; processos de busca e apreensão, tribunal, movimentações, estágio e endereço constante do mandado quando publicado.</li>
+<li><strong>Consultas e aplicações:</strong> placa ou CPF consultado de forma mascarada/hash, resultado, relatório/PDF, cotas de uso e histórico das consultas de placa, processos e peças; dados do Financeiro e da manutenção que você cadastra.</li>
+<li><strong>Capivara:</strong> placa, CPF/nome do titular quando a consulta os trouxer, resultado da ficha e foto pública do modelo quando exibida.</li>
+<li><strong>Contratos:</strong> PDF enviado, nome e CPF mascarado do assinante, contato do assinante, assinatura desenhada, selfie de confirmação quando usada, código de confirmação, IP, navegador/aparelho, datas e página de provas do PDF assinado.</li>
+<li><strong>Vistoria:</strong> placa, dados do veículo, checklist, apontamentos e fotos que você envia.</li>
+<li><strong>Controle de locação:</strong> veículo, nome, WhatsApp, e-mail, CPF e CNH do locatário quando você cadastra, valor, período, caução, pagamentos, checklist/fotos de entrega e devolução, assinatura opcional e avisos de cobrança enviados.</li>
+<li><strong>Alerta Pay:</strong> nome, CPF/CNPJ, nascimento quando exigido, celular, e-mail, endereço/CEP, renda declarada, chave Pix de saque, situação da conta, saldo, extrato, recebimentos, saques e declaração de rendimentos. Documento de identidade e selfie de verificação são enviados pela página segura da instituição de pagamento parceira quando ela libera esse envio; a instituição guarda esses dados conforme as regras dela e da lei.</li>
+<li><strong>Indique e ganhe:</strong> código/link de indicação, vínculo entre quem indicou e quem entrou, plano do indicado, comissão calculada, saldo a receber e situação do recebimento pelo Alerta Pay.</li>
+<li><strong>Pagamento:</strong> produto, valor, status, datas e identificador da transação. Não guardamos número completo de cartão.</li>
+<li><strong>Suporte e uso:</strong> mensagens com o atendimento automatizado, chamados, imagens/print enviados, alertas, relatórios, preferências e registros técnicos e de segurança mínimos.</li>
+<li><strong>Radar:</strong> sinais Bluetooth lidos no seu aparelho para estimar proximidade de tags. Não coletamos localização por GPS para o Radar e não usamos os sinais para identificar pessoas.</li>
+</ul>
+<h2>Finalidade e base legal</h2>
+<ul>
+<li><strong>Execução de contrato:</strong> criar a conta, confirmar WhatsApp, vigiar veículos, enviar alertas, entregar consultas/relatórios/aplicações, processar pagamentos, operar locação, contratos, vistoria, Financeiro, Alerta Pay e Indique e ganhe.</li>
+<li><strong>Legítimo interesse:</strong> consultar placa/CPF de titular, locatário, assinante ou indicado quando você declara ter relação legítima com o veículo/contrato/locação; prevenir fraude, abuso e vazamento de dados; manter segurança, registros técnicos e caches temporários para não repetir consulta paga sem necessidade. Você deve cadastrar somente dados de terceiros quando tiver relação legítima e deve avisá-los quando a lei ou a relação entre vocês exigir.</li>
+<li><strong>Obrigação legal ou regulatória:</strong> registros fiscais, contábeis, financeiros, de pagamento, de assinatura e de prevenção a fraude/lavagem de dinheiro exigidos por lei ou autoridade.</li>
+<li><strong>Consentimento:</strong> foto/avatar opcional, selfie de assinatura quando apresentada como confirmação, contato de negociação quando você pede, e outras coletas opcionais claramente indicadas. Você pode revogar o consentimento, sem apagar tratamentos já feitos com outra base legal.</li>
+<li><strong>Exercício de direitos:</strong> guardar provas necessárias para responder reclamações, cobranças, disputas e pedidos de titulares.</li>
+</ul>
+<p>Não vendemos dados pessoais e não usamos seus dados para publicidade de terceiros.</p>
+<h2>Com quem compartilhamos</h2>
+<p>Somente o necessário para o serviço funcionar, com categorias de parceiros: infraestrutura, autenticação e armazenamento; fontes públicas e bases de dados de veículos e processos; provedores de pagamento e instituição de pagamento parceira do Alerta Pay; envio de WhatsApp e e-mail; inteligência artificial de atendimento e análise; e equipe de negociação da Facilita somente se você pedir contato. Também compartilhamos quando exigido por lei ou ordem de autoridade competente.</p>
+<p>Alguns provedores podem processar ou armazenar dados fora do Brasil. Nesses casos, exigimos medidas contratuais e de segurança compatíveis com a LGPD e compartilhamos apenas os dados necessários para aquela função.</p>
+<h2>Por quanto tempo guardamos</h2>
+<ul>
+<li><strong>Conta e dados do produto:</strong> enquanto a conta estiver ativa. Se você cancelar o plano sem excluir a conta, mantemos o histórico por até <strong>24 meses</strong> para reativação, suporte e disputas; depois apagamos ou anonimizamos, salvo obrigação legal.</li>
+<li><strong>Exclusão da conta:</strong> apagamos conta, veículos, alertas, relatórios, locações, contratos, vistorias, fotos, suporte e vínculos locais. Registros fiscais/financeiros anonimizados ou exigidos por lei podem ficar por até <strong>5 anos</strong>, ou prazo maior quando a lei mandar.</li>
+<li><strong>Alerta Pay:</strong> saldo ou saque aberto precisa ser resolvido antes da exclusão. Sem saldo, registramos o pedido de fechamento na instituição parceira; ela pode manter dados financeiros pelo prazo legal dela.</li>
+<li><strong>Contratos:</strong> PDF assinado, selfie e provas ficam enquanto a conta estiver ativa ou até você apagar o contrato, salvo retenção legal. Contrato não assinado/expirado segue a regra de expiração mostrada na tela.</li>
+<li><strong>Locação e vistoria:</strong> CNH, fotos e checklists ficam enquanto a conta/locação estiver ativa e são apagados na exclusão da conta, salvo disputa ou obrigação legal.</li>
+<li><strong>Suporte:</strong> perguntas ao atendimento automatizado por até <strong>12 meses</strong>; chamados e imagens por até <strong>2 anos</strong> depois do fechamento.</li>
+<li><strong>Negociação:</strong> pedidos fechados por até <strong>12 meses</strong>.</li>
+<li><strong>Registros técnicos e de segurança:</strong> até <strong>12 meses</strong>, salvo investigação de incidente/fraude.</li>
+<li><strong>Caches temporários compartilhados:</strong> nome ligado a hash de CPF por até <strong>180 dias</strong>; processos por CPF, Renajud e componentes da Capivara por até <strong>30 dias</strong>; gravame por até <strong>120 dias</strong>; consulta de placa/peças por até <strong>90 dias</strong>; identidade do veículo por placa por até <strong>365 dias</strong> e FIPE renovada a cada <strong>30 dias</strong>. Caches ficam em área só do servidor e expiram automaticamente.</li>
+<li><strong>Códigos de verificação:</strong> códigos vencidos e registros de limite de tentativas são expurgados em até <strong>30 dias</strong> depois do vencimento.</li>
+</ul>
+<h2>Seus direitos e como exercer</h2>
+<p>Você pode pedir confirmação de tratamento, acesso, cópia/exportação, correção, anonimização, bloqueio, exclusão, informação sobre compartilhamentos, portabilidade quando aplicável e revogação de consentimento.</p>
+<ul>
+<li><strong>Baixar seus dados:</strong> entre na conta e vá em <strong>Sua conta &gt; Meus dados e privacidade &gt; Baixar meus dados</strong>. O arquivo é JSON e não traz senha, chave, token, código ou custo interno; CPF de terceiros aparece mascarado quando disponível.</li>
+<li><strong>Corrigir dado errado:</strong> na mesma tela, informe qual dado está errado, explique e diga o dado correto. O pedido fica registrado e respondemos em até <strong>15 dias</strong>. Dado vindo de tribunal/fonte pública pode depender de correção na origem; nesse caso explicamos o caminho.</li>
+<li><strong>Excluir:</strong> em <strong>Sua conta &gt; Excluir minha conta</strong>, com confirmação por código no e-mail. Sem acesso, peça pelo e-mail da conta para <strong>suporte@alertatotal.app</strong>; concluímos em até <strong>15 dias</strong>.</li>
+<li><strong>Outros pedidos:</strong> e-mail para o Encarregado, assunto <strong>Privacidade/LGPD</strong>. Podemos pedir confirmação de identidade para não entregar dado à pessoa errada.</li>
+</ul>
+<h2>Segurança</h2>
+<p>Usamos HTTPS, controle de acesso por conta, áreas sensíveis só no servidor, regras de acesso no banco, arquivos privados quando aplicável e registro de operações administrativas. Nenhum sistema é totalmente imune; incidente relevante será comunicado aos afetados e à autoridade competente conforme a LGPD.</p>
+<h2>Crianças e adolescentes</h2>
+<p>O Alerta Total é para maiores de 18 anos. Não coletamos intencionalmente dados de crianças.</p>
+<h2>Mudanças nesta política</h2>
+<p>Publicaremos a nova versão nesta página com a data de atualização. Mudanças relevantes serão avisadas no aplicativo ou por e-mail.</p>
     </div>
 
     <div class="card legal-body" id="legal-termos" style="padding:30px 28px" hidden>
-      <h2>1. O serviço</h2>
-      <p>O Alerta Total oferece (a) a <b>consulta avulsa por CPF</b> do titular do financiamento, que mostra em que etapa está a procura pelo veículo e, como adicional opcional de R$ 70,88 com a placa informada, também a situação do carro (documento, Renajud, gravame, sinistro e leilão, conforme as bases consultadas no momento), e (b) o <b>monitoramento recorrente</b> dos sinais de localização de cada carro da sua carteira, com tag de cor da busca e apreensão e alertas no WhatsApp e por e-mail, enquanto você aguarda a quitação.</p>
-      <h2>2. Cobertura e limites — leia com atenção</h2>
-      <ul>
-        <li>A busca é <b>somente pelo CPF</b> do titular do financiamento. Não fazemos busca por nome.</li>
-        <li>A cobertura é <b>nacional: varredura nos tribunais estaduais e federais de todo o Brasil, de norte a sul</b>.</li>
-        <li>A situação de cada carro é montada a partir das <b>movimentações já publicadas pelo tribunal</b>. Movimentação ainda não publicada ainda não aparece, e o alerta sai assim que a movimentação for publicada e detectada na varredura (nos planos, a varredura se repete em varreduras frequentes). O selo <b>RENAJUD</b> acende quando essas movimentações indicam o ofício ao Detran para inserção de restrição judicial (bloqueio do veículo no Detran).</li>
-        <li>A busca/apreensão extrajudicial (Lei 14.711/2023), feita direto em cartório sem processo na Justiça, não gera registro judicial e não aparece no monitoramento. Processo em segredo de justiça sai da consulta pública. Por isso o relatório diz “Limpo nos tribunais”, nunca “você está seguro”.</li>
-        <li>O serviço <b>informa e alerta; não impede a apreensão, não garante resultado</b> nem substitui orientação jurídica.</li>
-      </ul>
-      <h2>3. Planos e valores</h2>
-      <ul>
-        <li><b>Consulta avulsa por CPF:</b> R$ 18,90, uma única vez, paga no Pix. <b>Situação completa do veículo</b> (pela placa): adicional opcional de R$ 70,88 — total de R$ 89,78 quando os dois são comprados juntos.</li>
-        <li><b>Essencial:</b> R$ 69,86/mês, 1 veículo monitorado.</li>
-        <li><b>Plus:</b> R$ 159,99/mês, até 5 veículos monitorados.</li>
-        <li><b>Frota:</b> R$ 249,99/mês, até 10 veículos monitorados.</li>
-        <li><b>Operação:</b> R$ 794,23/mês, até 50 veículos monitorados.</li>
-        <li><b>Carro extra (todos os planos pagos):</b> R$ 24,90/mês por carro além dos inclusos no plano, adicionado em Meu plano; o valor entra na mensalidade da assinatura e pode ser cancelado quando quiser.</li>
-      </ul>
-      <p>Os planos são mensais, sem fidelidade, com aceite do contrato dentro do sistema. A mensalidade é cobrada no <b>Pix Automático</b> (após a sua autorização no app do seu banco) ou no <b>cartão de crédito recorrente</b> cadastrado; a consulta avulsa é paga uma única vez no Pix. Se um pagamento falhar, avisamos você para trocar a forma de pagamento. Você pode trocar de plano ou cancelar quando quiser — ao cancelar, as próximas cobranças param e o monitoramento continua até o fim do período já pago.</p>
-      <h2>4. Suas responsabilidades</h2>
-      <ul>
-        <li>Informar o CPF correto de quem assinou o financiamento de cada carro cadastrado;</li>
-        <li>Manter seu WhatsApp e e-mail atualizados para receber os alertas;</li>
-        <li>Usar as informações do sistema para agir a tempo — por exemplo, acelerar a negociação da quitação quando a urgência subir.</li>
-      </ul>
-      <h2>5. Ponte para a negociação da quitação</h2>
-      <p>Ao detectar um processo, você pode acionar o atendimento pelo sistema para avaliar a negociação e a quitação com o banco. A negociação depende de análise e acordo com a instituição financeira, sem garantia de resultado.</p>
-      <h2>6. Conta e cancelamento</h2>
-      <p>Você é responsável pelo acesso à sua conta. Ao cancelar, os alertas param ao fim do período pago e o histórico deixa de ser atualizado.</p>
-      <h2>7. Alterações destes termos</h2>
-      <p>A versão vigente destes termos será sempre a publicada nesta página.</p>
+<p class="legal-updated">Última atualização: 29 de dezembro de 2026</p>
+<h2>1. O serviço</h2>
+<p>O Alerta Total, da Facilita Ltda, CNPJ 62.952.059/0001-37, oferece vigilância de sinais de busca e apreensão de veículos financiados, consulta única por CPF, Capivara pela placa e aplicações de apoio: Alerta Pay, Indique e ganhe, assinatura de contratos, vistoria, Controle de locação, Radar, Calculadora de quitação, Financeiro, Consulta de placa, Consulta de processos e Peças por placa. As aplicações incluídas, cotas e limites aparecem na tela de cada plano/aplicação.</p>
+<h2>2. Cobertura e limites</h2>
+<ul>
+<li>A vigilância usa o CPF do titular do financiamento e informações de fontes públicas e bases de dados de veículos e processos.</li>
+<li>A situação é montada a partir de movimentações e registros disponíveis nas fontes consultadas. Registro ainda não publicado ou ainda não atualizado na fonte pode não aparecer na hora.</li>
+<li>Procedimento extrajudicial em cartório e processo em segredo de justiça podem não aparecer na consulta pública.</li>
+<li>O serviço informa e alerta; não impede apreensão, não garante resultado e não substitui advogado.</li>
+<li>Consulta de processos das aplicações não inclui busca e apreensão quando a tela disser isso; Capivara é consulta pela placa e não promete etapa de busca e apreensão.</li>
+</ul>
+<h2>3. Planos e valores</h2>
+<ul>
+<li><strong>Consulta única por CPF:</strong> R$ 18,90. Adicional opcional da situação completa do veículo pela placa: R$ 70,88; total de R$ 89,78 quando comprados juntos.</li>
+<li><strong>Capivara:</strong> a partir de R$ 11,90, com níveis de R$ 11,90, R$ 24,90 e R$ 54,90 conforme a tela.</li>
+<li><strong>Essencial:</strong> R$ 69,86/mês, 1 veículo. <strong>Plus:</strong> R$ 159,99/mês, até 5 veículos. <strong>Frota:</strong> R$ 249,99/mês, até 10 veículos. <strong>Operação:</strong> R$ 794,23/mês, até 50 veículos.</li>
+<li><strong>Carro extra:</strong> R$ 24,90/mês por carro além dos inclusos, em todos os planos pagos, conforme as regras mostradas em Meu plano.</li>
+<li><strong>Alerta Pay:</strong> sem mensalidade; R$ 20 por pagamento de locação recebido pelo Recebimento Automático, salvo condição diferente mostrada antes da ativação. A conta depende de aprovação e verificação da instituição de pagamento parceira.</li>
+<li><strong>Indique e ganhe:</strong> comissão padrão de 10% do lucro do plano mensal do indicado enquanto ele pagar, conforme regras da tela; recebimento pelo Alerta Pay aprovado e mínimo de R$ 20.</li>
+</ul>
+<p>Planos são mensais e sem fidelidade. Pagamento por Pix, Pix Automático ou cartão recorrente quando essas opções estiverem disponíveis na tela. Cancelar para as próximas cobranças e mantém o acesso até o fim do período já pago, salvo regra diferente mostrada no cancelamento.</p>
+<h2>4. Reembolso</h2>
+<p>Consulta única e plano já entregues/ativados não têm reembolso por arrependimento depois da entrega, salvo direito legal aplicável ou falha comprovada do serviço. Capivara com erro comprovado pode ser analisada por chamado com print, conforme a tela de Ajuda.</p>
+<h2>5. Suas responsabilidades</h2>
+<ul>
+<li>Cadastrar somente veículo, CPF e dados de terceiros quando tiver relação legítima, como titular, comprador, locador, contratante ou responsável autorizado.</li>
+<li>Informar dados corretos e manter WhatsApp/e-mail atualizados para alertas, códigos e cobranças.</li>
+<li>Não usar o serviço para perseguir, expor ou prejudicar terceiros, nem tentar acessar conta/dado de outra pessoa.</li>
+<li>Guardar sua senha e avisar o suporte se suspeitar de acesso indevido.</li>
+</ul>
+<h2>6. Locação, contratos e Alerta Pay</h2>
+<p>No Controle de locação, você é responsável pelos dados do locatário e pelos avisos de cobrança configurados. Na assinatura de contratos, você é responsável pelo documento e pelo contato do assinante. No Alerta Pay, saque e recebimento seguem as regras de segurança e aprovação da instituição parceira; saldo, extrato e declaração aparecem no aplicativo quando a conta estiver aprovada.</p>
+<h2>7. Negociação de quitação</h2>
+<p>A ponte para negociação com a Facilita é opcional. Qualquer desconto ou acordo depende de análise e aprovação do banco, sem garantia de resultado.</p>
+<h2>8. Conta, suspensão e exclusão</h2>
+<p>Podemos limitar ou suspender conta em caso de fraude, abuso, tentativa de invasão, uso sem relação legítima ou descumprimento destes termos. Você pode baixar seus dados, pedir correção e excluir a conta em Sua conta &gt; Meus dados e privacidade e no fim de Sua conta, conforme a Política de Privacidade.</p>
+<h2>9. Contato e alterações</h2>
+<p>Suporte e privacidade: <a href="mailto:suporte@alertatotal.app">suporte@alertatotal.app</a>. A versão vigente destes termos é a publicada nesta página, com a data de atualização.</p>
     </div>
   </main>
 </div>
@@ -7852,7 +7934,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-0330";
+const APP_VERSION = "2026-12-29-1126";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8217,7 +8299,7 @@ var finRoutePlate=null; /* placa da ficha aberta (#/aplicacoes/financeiro/PLACA)
 var configSection=null; /* subtela de Sua conta (#/configuracoes/plano etc.); null = menu */
 var helpSection=null; /* subtela da Ajuda (#/ajuda/whatsapp etc.); null = lista */
 var contratosSection=null; /* criação de contrato (#/contratos/novo); null = lista */
-var CONFIG_SECTIONS={plano:1,imagem:1,senha:1,whatsapp:1,excluir:1,"excluir-email":1,"excluir-codigo":1};
+var CONFIG_SECTIONS={plano:1,imagem:1,senha:1,whatsapp:1,privacidade:1,excluir:1,"excluir-email":1,"excluir-codigo":1};
 /* Telas de exclusão só abrem depois de segurar o botão discreto em
    Sua conta: link direto, atualizar a página ou voltar do histórico
    sem ter segurado cai no menu de Sua conta. */
@@ -25529,6 +25611,58 @@ function doLogout(){
 }
 document.getElementById("btn-logout").addEventListener("click",doLogout);
 document.getElementById("btn-logout-config").addEventListener("click",doLogout);
+
+
+/* LGPD: baixar dados e pedir correção em Sua conta. */
+(function(){
+  var exportBtn=document.getElementById("btn-lgpd-export");
+  var exportHint=document.getElementById("lgpd-export-hint");
+  function setHint(el,msg,error){
+    if(!el)return;el.textContent=msg||"";el.hidden=!msg;
+    el.classList.toggle("error",!!error);
+  }
+  if(exportBtn)exportBtn.addEventListener("click",function(){
+    if(exportBtn.disabled)return;
+    exportBtn.disabled=true;exportBtn.textContent="Preparando seus dados…";setHint(exportHint,"",false);
+    var req=BACKEND_READY?invokeFn("account",{action:"export_data"}):Promise.resolve({ok:true,demonstracao:true,dados:{conta:{email:state.userEmail||null}}});
+    req.then(function(data){
+      var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;a.download="meus-dados-alerta-total.json";document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},1000);
+      setHint(exportHint,"Pronto! O arquivo com seus dados foi baixado.",false);
+    }).catch(function(err){
+      setHint(exportHint,(err&&err.message)||"Não consegui preparar seus dados agora. Tente de novo.",true);
+    }).finally(function(){
+      exportBtn.disabled=false;exportBtn.textContent="⬇️ Baixar meus dados";
+    });
+  });
+  var form=document.getElementById("form-lgpd-correction");
+  if(form)form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var btn=document.getElementById("btn-lgpd-correction");
+    var hint=document.getElementById("lgpd-correction-hint");
+    var campo=document.getElementById("lgpd-campo").value.trim();
+    var descricao=document.getElementById("lgpd-descricao").value.trim();
+    var valor=document.getElementById("lgpd-valor").value.trim();
+    if(campo.length<3||descricao.length<10||valor.length<2){
+      setHint(hint,"Preencha qual dado está errado, explique o erro e informe o dado correto.",true);return;
+    }
+    if(btn.disabled)return;
+    btn.disabled=true;btn.textContent="Enviando pedido…";setHint(hint,"",false);
+    var req=BACKEND_READY?invokeFn("account",{action:"privacy_correction_request",campo:campo,descricao:descricao,valor_correto:valor}):Promise.resolve({ok:true});
+    req.then(function(){
+      form.reset();
+      setHint(hint,"Pedido registrado! Respondemos em até 15 dias.",false);
+      toast("Pedido de correção registrado. Prazo: até 15 dias.");
+    }).catch(function(err){
+      setHint(hint,(err&&err.message)||"Não consegui registrar o pedido. Tente de novo.",true);
+    }).finally(function(){
+      btn.disabled=false;btn.textContent="Enviar pedido de correção";
+    });
+  });
+})();
 
 /* Exclusão da conta (discreta, no fim de Sua conta): o botão pequeno
    só avança pressionando e segurando até encher (~2s; soltou antes,
