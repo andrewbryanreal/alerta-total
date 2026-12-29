@@ -4524,16 +4524,16 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 #tab-painel .stat .lbl,#tab-painel .stat span,#tab-painel .link-btn{font-size:13px}
 #tab-painel .stat b,#stat-situation{font-size:20px}
 #tab-painel .painel-shortcuts button,#tab-painel .painel-pay-card p,#tab-painel .painel-pay-btn{font-size:16px}
-/* 1 — o número que importa primeiro, gigante */
+/* cartão de veículos branco e número como antes (Andrew, 2026-12-29) */
 #tab-painel .painel-stats{gap:8px}
 #tab-painel .stat{padding:16px;border-radius:16px}
-#tab-painel .stat:first-child{grid-column:1/-1;padding:24px;background:linear-gradient(135deg,#0b2a5b,#1d5bbf);border:0;color:#fff;box-shadow:0 24px 48px -24px rgba(11,42,91,.55)}
-#tab-painel[data-luz="noite"] .stat:first-child{background:linear-gradient(135deg,#061a3d,#0b2a5b)}
-#tab-painel .stat:first-child .lbl{color:#ffd34d}
-#tab-painel .stat:first-child b{font-size:48px;line-height:1;margin:8px 0}
-#tab-painel .stat:first-child span{color:#d7e4f7}
+#tab-painel .stat:first-child{background:#fff;color:inherit}
+#tab-painel .stat:first-child .lbl{color:var(--muted)}
+#tab-painel .stat:first-child b{font-size:27px;line-height:1.15;margin:6px 0 2px}
+#tab-painel .stat:first-child span{color:var(--muted)}
 /* 5 — vidro em camadas */
-#tab-painel .stat:not(:first-child),#tab-painel .painel-shortcuts button,#tab-painel #painel-vehicles>*{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 16px 32px -20px rgba(11,42,91,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+#tab-painel .stat,#tab-painel .painel-shortcuts button,#tab-painel #painel-vehicles>*{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 16px 32px -20px rgba(11,42,91,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+#tab-painel .stat:first-child{background:#fff}
 #tab-painel[data-luz="noite"] .stat:not(:first-child),#tab-painel[data-luz="noite"] .painel-shortcuts button,#tab-painel[data-luz="noite"] #painel-vehicles>*{background:rgba(231,238,250,.78)}
 #tab-painel .painel-shortcuts{gap:8px}
 #tab-painel .painel-shortcuts button{border-radius:16px;padding:16px 8px}
@@ -7998,7 +7998,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1336";
+const APP_VERSION = "2026-12-29-1337";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
