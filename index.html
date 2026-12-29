@@ -7021,6 +7021,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <nav class="pay-app-nav" aria-label="Menu do Alerta Pay" hidden>
           <button type="button" data-pay-nav="inicio" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 10v9.5h12V10" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</button>
           <button type="button" data-pay-nav="extrato" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4L10 20l-2-1.4L6 20Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Extrato</button>
+          <button type="button" data-pay-nav="depositar" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5v3A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Depositar</button>
           <button type="button" data-pay-nav="sacar" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5v3A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Sacar</button>
           <button type="button" data-pay-nav="locacoes" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Locações</button>
         </nav>
@@ -7608,7 +7609,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <li><strong>Capivara:</strong> a partir de R$ 11,90, com níveis de R$ 11,90, R$ 24,90 e R$ 54,90 conforme a tela.</li>
 <li><strong>Essencial:</strong> R$ 69,86/mês, 1 veículo. <strong>Plus:</strong> R$ 159,99/mês, até 5 veículos. <strong>Frota:</strong> R$ 249,99/mês, até 10 veículos. <strong>Operação:</strong> R$ 794,23/mês, até 50 veículos.</li>
 <li><strong>Carro extra:</strong> R$ 24,90/mês por carro além dos inclusos, em todos os planos pagos, conforme as regras mostradas em Meu plano.</li>
-<li><strong>Alerta Pay:</strong> sem mensalidade; R$ 20 por pagamento de locação recebido pelo Recebimento Automático, salvo condição diferente mostrada antes da ativação. A conta depende de aprovação e verificação da instituição de pagamento parceira.</li>
+<li><strong>Alerta Pay:</strong> sem mensalidade; R$ 20 por pagamento de locação recebido pelo Recebimento Automático, salvo condição diferente mostrada antes da ativação. Depósito por boleto, quando disponível para conta aprovada, tem taxa mostrada na tela antes de gerar e descontada do valor depositado, sem a taxa de R$ 20; boleto não é instantâneo: pago até 13h29, pode cair no mesmo dia a partir das 17h, e pago depois, no dia seguinte a partir das 3h. A conta depende de aprovação e verificação da instituição de pagamento parceira.</li>
 <li><strong>Indique e ganhe:</strong> comissão padrão de 10% do lucro do plano mensal do indicado enquanto ele pagar, conforme regras da tela; recebimento pelo Alerta Pay aprovado e mínimo de R$ 20.</li>
 </ul>
 <p>Planos são mensais e sem fidelidade. Pagamento por Pix, Pix Automático ou cartão recorrente quando essas opções estiverem disponíveis na tela. Cancelar para as próximas cobranças e mantém o acesso até o fim do período já pago, salvo regra diferente mostrada no cancelamento.</p>
@@ -7934,7 +7935,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1134";
+const APP_VERSION = "2026-12-29-1209";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -9555,6 +9556,7 @@ document.addEventListener("click",function(ev){
   if(alvo==="inicio"){window.scrollTo({top:0,behavior:"smooth"});return}
   var el=null;
   if(alvo==="extrato")el=document.getElementById("bank-extrato-titulo");
+  if(alvo==="depositar"){el=document.getElementById("bank-deposito");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(alvo==="sacar"){
     var cands=document.querySelectorAll("#bank-app-root .pay-card,#bank-app-root button");
     for(var i=0;i<cands.length;i++){if(/sacar|saque/i.test(cands[i].textContent||"")){el=cands[i].closest(".pay-card")||cands[i];break}}
@@ -15388,7 +15390,7 @@ function locRecDetalheHTML(loc){
 /* ---------- Alerta Pay: carteira do dono (2026-12-28) ----------
    Situação real da conta, saldo, extrato e saque Pix para a chave
    cadastrada — tudo dentro do Alerta Total, sem app de banco. */
-var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false,chaveAberta:false};
+var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false,chaveAberta:false,depositoAberto:false,depositoInfo:null,depositoBoleto:null,depositoValor:"",depositoErro:""};
 /* Trava de criação fail-closed (Andrew, 2026-12-29): sem prova
    do servidor de uso pagante, cadastro NÃO abre. Bank nulo,
    carregando, erro ou criacao ausente = fechado. */
@@ -15405,7 +15407,7 @@ function locPaySemUsoPaganteHTML(){
 }
 function locBankCarregar(locId,forcar){
   if(!forcar&&locBankState.locId===locId&&(locBankState.bank||locBankState.carregando)){locBankRender();return}
-  locBankState={locId:locId,bank:locBankState.bank||null,carregando:true,erro:"",busy:false,formAberto:false,chaveAberta:false};
+  locBankState={locId:locId,bank:locBankState.bank||null,carregando:true,erro:"",busy:false,formAberto:false,chaveAberta:false,depositoAberto:locBankState.depositoAberto||false,depositoInfo:locBankState.depositoInfo||null,depositoBoleto:locBankState.depositoBoleto||null,depositoValor:locBankState.depositoValor||"",depositoErro:""};
   locBankRender();
   locCall({action:"bank_status"}).then(function(data){
     if(locBankState.locId!==locId)return;
@@ -16207,6 +16209,43 @@ function locPayDocAvisoHTML(bank){
       '<button class="btn btn-ghost btn-block" data-loc-action="bank-recarregar" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Conferir de novo</button></div>':"")+
     locPayDocUploadHTML(bank)+'</div>';
 }
+
+function locPayDepositoHTML(bank){
+  var info=locBankState.depositoInfo, bol=locBankState.depositoBoleto;
+  var html='<div id="bank-deposito"><h4 class="loc-bank-extrato-titulo">Depositar</h4>';
+  if(!locBankState.depositoAberto&&!bol){
+    return html+'<p class="loc-rec-nota">Tem dinheiro vivo? Gere um boleto e pague na lotérica, banco ou correspondente.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-deposito-abrir" type="button" style="padding:16px;font-size:16.5px;margin-bottom:10px">🧾 Depositar por boleto</button></div>';
+  }
+  html+='<p class="loc-rec-nota"><b>Boleto não é instantâneo igual Pix.</b> Pago até <b>13h29</b>, pode cair no mesmo dia a partir das <b>17h</b>. Pago depois das 13h29, cai no <b>dia seguinte a partir das 3h</b>.</p>';
+  if(bol){
+    html+='<div class="vt-aviso" role="status">✅ <b>Boleto gerado!</b><br><br>Você paga <b>'+esc(fmtMoney(bol.valor))+'</b> e cai <b>'+esc(fmtMoney(bol.liquido_previsto))+'</b> no seu saldo (taxa do boleto de '+esc(fmtMoney(bol.taxa))+').'+
+      (bol.vencimento?'<br>Vencimento: <b>'+esc(locDataBR(bol.vencimento+"T12:00:00"))+'</b>':'')+'</div>';
+    if(bol.linha_digitavel){
+      html+='<label class="loc-bank-campo"><span>Código de barras (linha digitável)</span>'+
+        '<input id="bank-deposito-codigo" readonly value="'+esc(bol.linha_digitavel)+'"></label>'+
+        '<button class="btn btn-accent btn-block" data-loc-action="bank-deposito-copiar" type="button" style="padding:16px;font-size:16.5px;margin-bottom:10px">📋 Copiar código de barras</button>';
+    }
+    if(bol.boleto_url&&/^https:\/\//.test(bol.boleto_url)){
+      html+='<a class="btn btn-ghost btn-block" href="'+esc(bol.boleto_url)+'" target="_blank" rel="noopener" style="padding:14px;font-size:15.5px;margin-bottom:10px;text-align:center">📄 Baixar boleto em PDF</a>';
+    }
+    html+='<button class="btn btn-ghost btn-block" data-loc-action="bank-deposito-novo" type="button" style="padding:12px;font-size:15px;margin-bottom:10px">Gerar outro boleto</button></div>';
+    return html;
+  }
+  if(!info){
+    html+='<p class="loc-rec-nota">'+loadingDataHTML()+'</p><p class="loc-rec-nota">Confirmando a taxa do boleto…</p>';
+  }else{
+    html+='<label class="loc-bank-campo"><span>Valor do depósito (R$)</span>'+
+      '<input id="bank-deposito-valor" inputmode="decimal" placeholder="100,00" value="'+esc(locBankState.depositoValor||"")+'"></label>'+
+      '<div class="cp-row"><span>Taxa do boleto</span><b>'+esc(fmtMoney(info.taxa))+'</b></div>'+
+      '<p class="loc-rec-nota">A taxa é descontada do depósito. Exemplo: depositando R$ 100,00, cai '+esc(fmtMoney(Math.max(0,100-Number(info.taxa||0))))+' no saldo. Depósito a partir de '+esc(fmtMoney(info.minimo||10))+'.</p>'+
+      (info.limite_restante!==null&&info.limite_restante!==undefined?'<p class="loc-rec-nota">Neste começo, você ainda pode depositar até <b>'+esc(fmtMoney(info.limite_restante))+'</b> por boleto.</p>':"")+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-deposito-gerar" type="button" style="padding:16px;font-size:16.5px;margin-bottom:10px" '+(locBankState.busy?'disabled aria-busy="true"':"")+'>'+
+      (locBankState.busy?'<span class="btn-spinner" aria-hidden="true"></span><span>Gerando boleto…</span>':"🧾 Gerar boleto")+'</button>';
+  }
+  if(locBankState.depositoErro)html+='<div class="cp-error" role="alert">'+esc(locBankState.depositoErro)+'</div>';
+  return html+'</div>';
+}
 function locBankRender(){
   locRecBankSync();
   var el=document.querySelector(".app-tab.active #bank-app-root, .app-tab.active #loc-bank")||
@@ -16266,6 +16305,7 @@ function locBankRender(){
     corpo2+='<div class="cp-row"><span>Saldo na carteira</span><b>'+
       esc(bank.saldo===null||bank.saldo===undefined?"Carregando dados…":fmtMoney(bank.saldo))+'</b></div>'+
       '<div class="cp-row"><span>Chave Pix de saque</span><b>'+esc(bank.chave_pix_mascarada||"—")+'</b></div>'+
+      locPayDepositoHTML(bank)+
       (locBankState.chaveAberta
         ?'<div class="vt-aviso" role="note">⚠️ <b>Use uma chave Pix sua, no seu nome.</b> O saque só vai para a sua própria conta — não dá para sacar nem transferir para outra pessoa.</div>'+
          '<label class="loc-bank-campo"><span>Nova chave Pix de saque</span>'+
@@ -16554,6 +16594,55 @@ function locBankAcao(acao){
     return true;
   }
   if(acao==="bank-declaracao"){locBankDeclaracaoPdf();return true}
+
+  if(acao==="bank-deposito-abrir"){
+    locBankState.depositoAberto=true;locBankState.depositoErro="";locBankRender();
+    locCall({action:"bank_deposito_info"}).then(function(data){
+      locBankState.depositoInfo=(data&&data.deposito)||null;locBankRender();
+      var campo=document.getElementById("bank-deposito-valor");if(campo)campo.focus();
+    },function(err){locBankState.depositoErro=locErroMsg(err);locBankRender()});
+    return true;
+  }
+  if(acao==="bank-deposito-novo"){
+    locBankState.depositoBoleto=null;locBankState.depositoValor="";locBankState.depositoAberto=true;locBankRender();
+    return true;
+  }
+  if(acao==="bank-deposito-copiar"){
+    var codigo=locBankValor("bank-deposito-codigo");
+    function copiado(){toast("✅ Código de barras copiado!")}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(codigo).then(copiado,function(){
+        var campo=document.getElementById("bank-deposito-codigo");
+        if(campo){campo.focus();campo.select();try{document.execCommand("copy")}catch(e){}}
+        copiado();
+      });
+    }else{
+      var campo2=document.getElementById("bank-deposito-codigo");
+      if(campo2){campo2.focus();campo2.select();try{document.execCommand("copy")}catch(e){}}
+      copiado();
+    }
+    return true;
+  }
+  if(acao==="bank-deposito-gerar"){
+    var valorTexto=locBankValor("bank-deposito-valor");
+    locBankState.depositoValor=valorTexto;
+    var valorDeposito=Number(valorTexto.replace(/\./g,"").replace(",","."));
+    if(!valorDeposito||valorDeposito<10){toast("⚠️ O depósito por boleto é a partir de R$ 10,00.");return true}
+    locBankState.busy=true;locBankState.depositoErro="";locBankRender();
+    var requestId="dep-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+    locCall({action:"bank_deposito_boleto",valor:valorDeposito,
+      taxa_confirmada:locBankState.depositoInfo?locBankState.depositoInfo.taxa:null,
+      request_id:requestId})
+    .then(function(data){
+      locBankState.busy=false;locBankState.depositoBoleto=(data&&data.deposito_boleto)||null;
+      locBankRender();toast("✅ Boleto gerado!");
+    },function(err){
+      locBankState.busy=false;
+      if(err&&err.deposito)locBankState.depositoInfo=err.deposito;
+      locBankState.depositoErro=locErroMsg(err);locBankRender();
+    });
+    return true;
+  }
   if(acao==="bank-sacar"){
     locBankState.busy=true;locBankState.erro="";locBankRender();
     locCall({action:"bank_saque",
@@ -17111,6 +17200,13 @@ function locDemoAcao(demo,body){
     achar(body.id);
     demo.locacoes=demo.locacoes.filter(function(l){return l.id!==body.id});
     return {ok:true,excluida:true};
+  }
+  if(acao==="bank_deposito_info"){
+    return {ok:true,deposito:{taxa:1.08,minimo:10,limite_restante:2000,prazo_aviso:"Boleto não é instantâneo igual Pix."}};
+  }
+  if(acao==="bank_deposito_boleto"){
+    var vd=Math.round(Number(body.valor)*100)/100;
+    return {ok:true,deposito_boleto:{valor:vd,taxa:1.08,liquido_previsto:Math.round((vd-1.08)*100)/100,status:"pendente",linha_digitavel:"00000.00000 00000.000000 00000.000000 0 00000000000000",boleto_url:null,vencimento:new Date(Date.now()+3*86400000).toISOString().slice(0,10)}};
   }
   if(acao==="bank_status"||acao==="bank_ativar"||acao==="bank_saque"||acao==="bank_chave"){
     if(!demo.bank)demo.bank={status:"nao_ativado",saldo:0,extrato:[],saques:[],chave_pix_mascarada:null,criacao:{liberada:true,motivo:"locacao_pronta"}};
