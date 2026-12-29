@@ -3697,9 +3697,9 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .painel-ads-track::-webkit-scrollbar{display:none}
 .painel-ads .painel-pay-card{flex:0 0 100%;box-sizing:border-box;margin:0;min-height:214px;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
 .painel-ads .painel-pay-card p{flex:1}
-.painel-ads-dots{display:flex;justify-content:center;gap:5px;margin-top:6px}
-.painel-ads-dot{width:4px;height:4px;border:0;border-radius:999px;padding:0;background:#c9d4e4;opacity:.75;cursor:pointer;transition:width .25s,background .25s,opacity .25s}
-.painel-ads-dot.on{width:12px;background:#0a2a5e;opacity:1}
+.painel-ads-dots{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:5px}
+.painel-ads-dot{width:4px;height:4px;min-height:4px;flex:none;border:0;border-radius:999px;padding:0;background:#c9d4e4;opacity:.6;cursor:pointer;transition:width .25s,background .25s,opacity .25s}
+.painel-ads-dot.on{width:10px;background:#0a2a5e;opacity:1}
 .pay-card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .pay-card h3{margin:0 0 16px;font-size:19px;font-weight:900;color:var(--brand-ink)}
 .pay-passo{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16.5px;color:var(--ink2);font-weight:600}
@@ -7852,7 +7852,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-0225";
+const APP_VERSION = "2026-12-29-0230";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
