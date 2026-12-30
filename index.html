@@ -7621,7 +7621,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <li><strong>Essencial:</strong> R$ 69,86/mês, 1 veículo. <strong>Plus:</strong> R$ 159,99/mês, até 5 veículos. <strong>Frota:</strong> R$ 249,99/mês, até 10 veículos. <strong>Operação:</strong> R$ 794,23/mês, até 50 veículos.</li>
 <li><strong>Carro extra:</strong> R$ 24,90/mês por carro além dos inclusos, em todos os planos pagos, conforme as regras mostradas em Meu plano.</li>
 <li><strong>Alerta Pay:</strong> sem mensalidade; R$ 20 por pagamento de locação recebido pelo Recebimento Automático, salvo condição diferente mostrada antes da ativação. Depósito por boleto, quando disponível para conta aprovada, tem taxa mostrada na tela antes de gerar e descontada do valor depositado, sem a taxa de R$ 20; boleto não é instantâneo: pago até 13h29, pode cair no mesmo dia a partir das 17h, e pago depois, no dia seguinte a partir das 3h. A conta depende de aprovação e verificação da instituição de pagamento parceira.</li>
-<li><strong>Indique e ganhe:</strong> comissão padrão de 10% do lucro do plano mensal do indicado enquanto ele pagar, conforme regras da tela; recebimento pelo Alerta Pay aprovado e mínimo de R$ 20.</li>
+<li><strong>Indique e ganhe:</strong> comissão padrão de 10%, apurada conforme as regras e o valor mostrados na tela Indique e ganhe, enquanto o indicado pagar o plano mensal; recebimento pelo Alerta Pay aprovado e mínimo de R$ 20.</li>
 </ul>
 <p>Planos são mensais e sem fidelidade. Pagamento por Pix, Pix Automático ou cartão recorrente quando essas opções estiverem disponíveis na tela. Cancelar para as próximas cobranças e mantém o acesso até o fim do período já pago, salvo regra diferente mostrada no cancelamento.</p>
 <h2>4. Reembolso</h2>
@@ -7946,7 +7946,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2026-12-29-1436";
+const APP_VERSION = "2026-12-30-1502";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -23727,7 +23727,7 @@ function renderPainelAlertaPay(force){
     '<button class="painel-pay-btn" data-tab="alerta-bank"'+(abrirForm?' data-pay-abrir-conta':'')+' type="button">'+botao+'</button></div>'+
     '<div class="painel-pay-card">'+
     '<div class="painel-pay-top"><span class="painel-pay-brand">🎁 Indique <em>e ganhe</em></span><span class="pay-pill">10%</span></div>'+
-    '<h2>Ganhe 10% recorrente indicando.</h2><p>Você ganha 10% do lucro da operação todo mês, enquanto a pessoa indicada permanecer pagando o plano mensal.</p>'+
+    '<h2>Ganhe 10% recorrente indicando.</h2><p>Você ganha 10% todo mês, conforme o valor mostrado nesta tela, enquanto a pessoa indicada permanecer pagando o plano mensal.</p>'+
     '<button class="painel-pay-btn" data-tab="afiliados" type="button">Quero indicar \u2192</button></div>'+
     '</div><div class="painel-ads-dots"><button class="painel-ads-dot on" data-ad-dot="0" type="button" aria-label="Anúncio 1"></button><button class="painel-ads-dot" data-ad-dot="1" type="button" aria-label="Anúncio 2"></button></div></div>';
   var btn=box.querySelector("[data-pay-abrir-conta]");
