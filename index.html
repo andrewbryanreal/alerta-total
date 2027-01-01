@@ -3048,7 +3048,7 @@ button.app-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px
 @media(max-width:380px){.grade-card{padding:15px 13px 13px}.grade-ic{width:46px;height:46px;border-radius:15px;font-size:25px}.grade-principal{padding:4px 7px;font-size:10px}.grade-nome{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.grade-card{transition:none}.grade-card:active{transform:none}}
 /* Menu (Andrew, 22 e 28/12/2026): Painel, Carteira, Alertas,
-   Aplicações e Alerta Pay ficam fixos — o Alerta Pay sempre antes
+   Aplicações e Alerta Pix ficam fixos — o Alerta Pix sempre antes
    do Radar/lugares editáveis e fora do editar menu. Os dois
    últimos lugares são escolhidos pela pessoa em
    #/aplicacoes/editar-menu. Ícone em emoji dos aplicativos no
@@ -3666,7 +3666,7 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pay-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pay-logo{font-size:27px;font-weight:900;letter-spacing:-.02em}
 .pay-logo b{color:#ffc400}
-/* Logo Alerta Pay (Andrew, 2026-12-28): A branco + barra amarela no azul-marinho */
+/* Logo Alerta Pix (Andrew, 2026-12-28): A branco + barra amarela no azul-marinho */
 .pay-mark{display:inline-flex;flex:none;vertical-align:-7px;margin-right:9px}
 .pay-mark svg{display:block;border-radius:24%;box-shadow:0 4px 14px rgba(10,42,94,.28)}
 .grade-ic .pay-mark,.app-ic .pay-mark{margin:0;vertical-align:0}
@@ -3691,7 +3691,7 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .painel-pay-card p{font-size:15px;line-height:1.5;font-weight:600;color:#d7e4f7;margin:0 0 14px}
 .painel-pay-btn{display:block;width:100%;background:#ffc400;color:#0a2a5e;border:0;border-radius:16px;padding:14px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
 .painel-pay-btn:active{transform:translateY(1px)}
-/* Carrossel de anúncios do Painel (Andrew, 2026-12-28): Alerta Pay e
+/* Carrossel de anúncios do Painel (Andrew, 2026-12-28): Alerta Pix e
    Indique e ganhe no mesmo tamanho padrão; novos anúncios entram aqui */
 .painel-ads{margin:0 0 14px}
 .painel-ads-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:22px}
@@ -3713,7 +3713,7 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pay-tarifa:first-of-type{border-top:0;padding-top:2px}
 .pay-tarifa b{color:var(--brand-ink);font-weight:900;text-align:right}
 .pay-loc-btn{padding:19px;font-size:17.5px;font-weight:900;border-radius:18px;display:flex;align-items:center;justify-content:space-between}
-/* Alerta Pay carregando (Andrew, 2026-12-28): skeleton no formato
+/* Alerta Pix carregando (Andrew, 2026-12-28): skeleton no formato
    da tela profissional — nunca tela vazia com botão solto */
 .pay-loc-btn[hidden]{display:none}
 .pay-skel-status{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:800;font-size:15px;margin:0 0 14px}
@@ -3734,11 +3734,11 @@ button.menu-preview-item.is-sel{border-color:var(--accent);background:var(--warn
 .pay-skel-tarifa:first-of-type{border-top:0;padding-top:2px}
 .pay-skel-tarifa .skel{height:16px}
 .pay-skel-btn{height:63px;border-radius:18px;margin-bottom:16px}
-/* Cadastro Alerta Pay em página separada (Andrew, 2026-12-28):
+/* Cadastro Alerta Pix em página separada (Andrew, 2026-12-28):
    só o cadastro, sem cabeçalho do app nem menu */
 .pay-cadastro-page{position:fixed;inset:0;z-index:75;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pay-cadastro-page[hidden]{display:none}
-/* Alerta Pay como app proprio (Andrew, 2026-12-28): dois apps em um —
+/* Alerta Pix como app proprio (Andrew, 2026-12-28): dois apps em um —
    topo e menu dele, sem cabecalho/menu geral; voltar sempre visivel */
 body.pay-app-ativo .app-topbar,body.pay-app-ativo .sidebar,body.pay-app-ativo .bottom-nav,body.pay-app-ativo .support-fab,body.pay-app-ativo .coupon-days-tag{display:none!important}
 body.pay-app-ativo .app-shell{grid-template-columns:1fr}
@@ -3779,7 +3779,7 @@ body.pay-app-ativo .app-shell{grid-template-columns:1fr}
 .pay-quiz-progresso{margin:0 0 26px}.pay-quiz-progresso-top{display:flex;justify-content:space-between;gap:14px;color:var(--ink2);font-size:15px;font-weight:800;margin-bottom:10px}.pay-quiz-barra{height:9px;border-radius:999px;background:var(--line);overflow:hidden}.pay-quiz-barra i{display:block;height:100%;border-radius:inherit;background:#ffc400;transition:width .25s ease}
 .pay-quiz-card{padding:30px 26px;border-radius:28px}.pay-quiz-card h2{font-size:29px;line-height:1.2;letter-spacing:-.025em;color:var(--brand-ink);margin:0 0 10px}.pay-quiz-ajuda{font-size:17.5px;line-height:1.5;color:var(--ink2);margin:0 0 24px}.pay-quiz-card .loc-bank-campo{margin:0}.pay-quiz-card .loc-bank-campo span{font-size:16px;margin-bottom:9px}.pay-quiz-card .loc-bank-campo input{padding:18px 16px;border-radius:16px;font-size:18px}.pay-quiz-erro{min-height:24px;color:#b91c1c;font-weight:800;font-size:15.5px;line-height:1.45;margin:12px 0 0}.pay-quiz-cta{margin-top:18px}.pay-quiz-cta[disabled]{opacity:.65;cursor:wait}.pay-quiz-acoes{display:flex;gap:12px;margin-top:18px;align-items:stretch}.pay-quiz-acoes .pay-quiz-cta{flex:1 1 auto;width:auto;margin-top:0;padding:20px 14px;font-size:19px}.pay-quiz-voltar{flex:0 0 auto;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--brand-ink);padding:20px 18px;font:inherit;font-size:18px;font-weight:900;cursor:pointer}.pay-quiz-voltar:active{transform:translateY(1px)}.pay-quiz-voltar:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}.pay-quiz-voltar[disabled]{opacity:.65;cursor:wait}
 .pay-doc-icone{width:76px;height:76px;border-radius:24px;background:#fff3c4;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:24px}.pay-doc-card{padding:28px 26px;border-radius:28px}.pay-doc-passo{display:flex;gap:16px;padding:17px 0;border-top:1.5px solid var(--line)}.pay-doc-passo:first-child{border-top:0;padding-top:2px}.pay-doc-passo:last-child{padding-bottom:2px}.pay-doc-num{flex:none;width:42px;height:42px;border-radius:50%;background:#ffc400;color:#0a2a5e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}.pay-doc-passo h2{font-size:20px;color:var(--brand-ink);margin:2px 0 6px}.pay-doc-passo p{font-size:16.5px;line-height:1.5;color:var(--ink2);margin:0}.pay-doc-link{display:block;text-align:center;text-decoration:none;box-sizing:border-box}.pay-doc-secundario{margin-top:12px}
-/* Upload de documento do Alerta Pay (Andrew, 2026-12-28): botoes
+/* Upload de documento do Alerta Pix (Andrew, 2026-12-28): botoes
    bonitos camera/galeria/PDF com previa, sem input cru */
 .pay-doc-upload{margin:14px 0;text-align:left}
 .pay-doc-upload-titulo{font-weight:900;font-size:17px;color:var(--brand-ink);margin:0 0 10px}
@@ -3833,7 +3833,7 @@ body.pay-app-ativo .app-shell{grid-template-columns:1fr}
 
 
 
-/* Alerta Pay branco/cinza (Andrew, 2026-12-28): identidade propria,
+/* Alerta Pix branco/cinza (Andrew, 2026-12-28): identidade propria,
    diferente do azul/amarelo do Alerta Total — branco, cinza e grafite */
 body.pay-app-ativo{background:#f4f5f7}
 .pay-hero{background:#fff;border:1.5px solid #e5e7eb;color:#20242c;box-shadow:0 10px 30px rgba(32,36,44,.07)}
@@ -3889,7 +3889,7 @@ body.pay-app-ativo .btn-accent,body.pay-app-ativo .btn-brand,.pay-cadastro-page 
 .grade-card.destaque .app-state.is-free,.app-card.destaque .app-state.is-free{background:#eceef1;color:#20242c}
 .grade-card.destaque .grade-lock-badge{border-color:#fff}
 .grade-principal{background:#23272f;color:#fff}
-/* Alerta Pay topo/menu responsivo (Andrew, 2026-12-28): sem margem
+/* Alerta Pix topo/menu responsivo (Andrew, 2026-12-28): sem margem
    negativa (cortava logo no mobile), voltar abaixo do topo antes do
    titulo, menu com respiro da barra de gestos */
 .pay-app-top{margin:0 0 12px;padding:14px 16px;border-radius:20px;justify-content:flex-start;box-sizing:border-box;max-width:100%}
@@ -3901,18 +3901,18 @@ body.pay-app-ativo .btn-accent,body.pay-app-ativo .btn-brand,.pay-cadastro-page 
 .pay-app-nav button{min-width:0;min-height:56px;font-size:12.5px;white-space:nowrap;overflow:hidden}
 #tab-alerta-bank{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(max-width:420px){.pay-app-brand{font-size:21px}.pay-app-back{font-size:14px;padding:10px 14px}}
-/* Logo Alerta Pay nas cores iniciais azul/amarelo (Andrew, 2026-12-28):
+/* Logo Alerta Pix nas cores iniciais azul/amarelo (Andrew, 2026-12-28):
    so a logo; o front segue branco/cinza */
 .pay-logo b,.pay-app-brand b,.pay-cadastro-brand b,.painel-pay-brand em{color:#d99a00}
 .pay-mark svg{box-shadow:0 4px 14px rgba(10,42,94,.28)}
-/* Menu Alerta Pay icones profissionais monocromaticos estilo Total e
+/* Menu Alerta Pix icones profissionais monocromaticos estilo Total e
    botoes voltar amarelos (Andrew, 2026-12-28) */
 .pay-app-nav button svg{display:block;flex:none}
 .pay-app-back{background:#ffc400;color:#0a2a5e}
 .pay-quiz-voltar{background:#ffc400;border-color:#ffc400;color:#0a2a5e}
 .pay-cadastro-top .sub-back{background:#ffc400;color:#0a2a5e;border-radius:999px;padding:10px 16px;font-weight:900}
 .pay-cadastro-top .sub-back:hover{background:#ffc400;border-color:#ffc400}
-/* Alerta Pay: branco/cinza so fundo e construcao; botoes e avisos nas
+/* Alerta Pix: branco/cinza so fundo e construcao; botoes e avisos nas
    cores normais amarelo/azul (Andrew, 2026-12-28) */
 .painel-pay-btn{background:#ffc400;color:#0a2a5e}
 .pay-pill{background:#ffc400;color:#0a2a5e}
@@ -3931,7 +3931,7 @@ body.pay-app-ativo .btn-brand{background:#0a2a5e;color:#fff;border-color:#0a2a5e
 .grade-card.destaque .app-state.is-free,.app-card.destaque .app-state.is-free{background:#ffc400;color:#0a2a5e}
 .pay-app-nav button[aria-current="true"]{background:#fff3c4;color:#0a2a5e}
 .pay-app-nav button svg{color:#0a2a5e}
-/* Fora do Alerta Pay volta o azul anterior: card do dashboard e destaque
+/* Fora do Alerta Pix volta o azul anterior: card do dashboard e destaque
    da grade; cores novas branco/cinza so dentro do Pay (Andrew, 2026-12-28) */
 .pay-app-nav[hidden]{display:none}
 .painel-pay-card{background:linear-gradient(135deg,#0a2a5e,#123f86);border:0;color:#fff}
@@ -3944,7 +3944,7 @@ body.pay-app-ativo .btn-brand{background:#0a2a5e;color:#fff;border-color:#0a2a5e
 .grade-card.destaque .grade-desc,.app-card.destaque p{color:#c9dcfa}
 .grade-card.destaque .grade-go,.app-card.destaque .app-go{color:var(--accent)}
 .grade-card.destaque .grade-lock-cta{color:var(--accent)}
-/* Card de saldo Alerta Pay azul anterior, simulando cartao com chip
+/* Card de saldo Alerta Pix azul anterior, simulando cartao com chip
    antes do valor; Pay junto de Alerta no topo (Andrew, 2026-12-28) */
 .pay-app-brand{gap:8px}
 .pay-app-brand>span{white-space:nowrap}
@@ -5286,9 +5286,9 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
              de cada um em #/aplicacoes/editar-menu (padrão Radar + Capivara) -->
         <button data-tab="radar" data-menu-slot="0" aria-current="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar de tag<span class="badge" style="background:var(--accent);color:var(--accent-ink)">NOVO</span></button>
         <button data-tab="capivara" data-menu-slot="1" aria-current="false" type="button"><svg class="capy-menu-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.2" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><circle cx="17.8" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><path d="M5 10.2c0-2.6 3.1-4.7 7-4.7s7 2.1 7 4.7v4.3c0 3.1-3.1 5.5-7 5.5s-7-2.4-7-5.5v-4.3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8.6" cy="10.6" r="1.05" fill="currentColor"/><circle cx="15.4" cy="10.6" r="1.05" fill="currentColor"/><path d="M8.4 14.2h7.2M12 14.2v3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Capivara</button>
-        <!-- Alerta Pay fixo (Andrew, 28/12/2026): último do menu, depois da Capivara,
+        <!-- Alerta Pix fixo (Andrew, 28/12/2026): último do menu, depois da Capivara,
              sem entrar no editar menu -->
-        <button data-tab="alerta-bank" data-menu-fixed="alerta-pay" aria-current="false" type="button"><span class="pay-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta Pay</button>
+        <button data-tab="alerta-bank" data-menu-fixed="alerta-pay" aria-current="false" type="button"><span class="pay-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 64 64" role="img" aria-label="Alerta Pix"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta Pix</button>
       </nav>
       <div class="side-plan">
         <span class="lbl">Plano atual</span>
@@ -6851,7 +6851,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="page-head">
           <div>
             <h1 class="apps-h1"><span class="apps-h1-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="3.6" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="9.8" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="3.6" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="9.8" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/><rect x="16" y="16" width="4.4" height="4.4" rx="1.3" fill="currentColor"/></svg></span>Nossas aplicações</h1>
-            <p>Alerta Pay, contratos, locação, indique e ganhe e mais — tudo num lugar só, direto do celular.</p>
+            <p>Alerta Pix, contratos, locação, indique e ganhe e mais — tudo num lugar só, direto do celular.</p>
           </div>
         </div>
         <div class="apps-grid" id="apps-grid"></div>
@@ -6882,13 +6882,13 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 
       <!-- RECEBER MEU DINHEIRO (#/indique-e-ganhe/receber — Andrew
            2026-12-28): aba separada, menos poluída. Comissão só cai
-           no Alerta Pay aprovado; sem conta, abre a conta. -->
+           no Alerta Pix aprovado; sem conta, abre a conta. -->
       <section class="app-tab" id="tab-afiliados-receber">
         <button class="sub-back" data-tab="afiliados" type="button">← Voltar para Indique e ganhe</button>
         <div class="page-head">
           <div>
             <h1>💸 Receber meu dinheiro</h1>
-            <p>Sua comissão cai direto no saldo do seu Alerta Pay.</p>
+            <p>Sua comissão cai direto no saldo do seu Alerta Pix.</p>
           </div>
         </div>
         <div id="aff-receber-root"><div class="card"><p class="adm-empty"><span class="loading-data" role="status"><svg class="loading-data-lupa" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Carregando dados…</span></span></p></div></div>
@@ -7010,16 +7010,16 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
         <div class="cp-wrap" id="loc-root"></div>
       </section>
 
-      <!-- ALERTA PAY (#/aplicacoes/alerta-bank — Andrew, 2026-12-28):
+      <!-- ALERTA PIX (#/aplicacoes/alerta-bank — Andrew, 2026-12-28):
            conta do dono dentro do Alerta Total: ativar, saldo,
            extrato, chave Pix de saque e saque. Mesmo back da seção
            na locação (locacao/bank_*), sem app de banco. -->
       <section class="app-tab" id="tab-alerta-bank">
         <header class="pay-app-top">
-          <span class="pay-app-brand"><svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg><span>Alerta&nbsp;<b>Pay</b></span></span>
+          <span class="pay-app-brand"><svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="Alerta Pix"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg><span>Alerta&nbsp;<b>Pix</b></span></span>
         </header>
         <div class="pay-app-backrow"><button class="pay-app-back" data-tab="aplicacoes" type="button">← Voltar para Alerta Total</button></div>
-        <nav class="pay-app-nav" aria-label="Menu do Alerta Pay" hidden>
+        <nav class="pay-app-nav" aria-label="Menu do Alerta Pix" hidden>
           <button type="button" data-pay-nav="inicio" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 10v9.5h12V10" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Início</button>
           <button type="button" data-pay-nav="extrato" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4L10 20l-2-1.4L6 20Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Extrato</button>
           <button type="button" data-pay-nav="depositar" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5v3A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Depositar</button>
@@ -7027,19 +7027,19 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
           <button type="button" data-pay-nav="locacoes" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17l1.6-5.2A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.8L19 17M5 17h14M5 17v2.5M19 17v2.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Locações</button>
         </nav>
         <div class="cp-wrap">
-          <div class="pay-vsl-wrap">
+          <div class="pay-vsl-wrap" style="display:none" aria-hidden="true">
             <div class="vsl-player pay-vsl-player" id="pay-vsl-player">
               <video id="pay-vsl-video" src="https://xoyngackvjzzljqumntp.supabase.co/storage/v1/object/public/vsl/vsl-alerta-pay-v2.mp4" poster="https://xoyngackvjzzljqumntp.supabase.co/storage/v1/object/public/vsl/vsl-alerta-pay-poster.jpg" preload="metadata" playsinline></video>
-              <button class="vsl-play" id="pay-vsl-play" type="button" aria-label="Assistir ao vídeo: como funciona o Alerta Pay"><span class="disc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#3a2a00"/></svg></span></button>
+              <button class="vsl-play" id="pay-vsl-play" type="button" aria-label="Assistir ao vídeo: como funciona o Alerta Pix"><span class="disc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#3a2a00"/></svg></span></button>
               <button class="vsl-sound" id="pay-vsl-sound" type="button" hidden aria-label="Ativar o som do vídeo">🔊 Ativar o som</button>
               <button class="vsl-fs" id="pay-vsl-fs" type="button" aria-label="Ver o vídeo em tela cheia"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
               <div class="vsl-bar" aria-hidden="true"><i id="pay-vsl-bar-fill"></i></div>
             </div>
-            <p class="pay-vsl-note">▶️ Veja como funciona o Alerta Pay</p>
+            <p class="pay-vsl-note">▶️ Veja como funciona o Alerta Pix</p>
           </div>
           <div id="bank-app-root" aria-busy="true"><div class="pay-skel" role="status" aria-label="Carregando dados">
             <p class="pay-skel-status"><span class="skel-dot" aria-hidden="true"></span>Carregando dados…</p>
-            <div class="pay-hero pay-skel-hero"><div class="pay-hero-top"><span class="pay-logo"><span class="pay-mark" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta&nbsp;<b>Pay</b></span><span class="skel pay-skel-pill" aria-hidden="true"></span></div>
+            <div class="pay-hero pay-skel-hero"><div class="pay-hero-top"><span class="pay-logo"><span class="pay-mark" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 64 64" role="img" aria-label="Alerta Pix"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta&nbsp;<b>Pix</b></span><span class="skel pay-skel-pill" aria-hidden="true"></span></div>
             <div class="skel pay-skel-label" aria-hidden="true"></div><div class="pay-hero-valor-row"><span class="skel pay-skel-chip" aria-hidden="true"></span><div class="skel pay-skel-valor" aria-hidden="true"></div></div>
             <div class="skel pay-skel-sub" aria-hidden="true"></div><div class="skel pay-skel-sub2" aria-hidden="true"></div></div>
             <div class="skel pay-skel-titulo" aria-hidden="true"></div><div class="skel pay-skel-titulo2" aria-hidden="true"></div>
@@ -7142,9 +7142,9 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     <!-- dois últimos lugares do menu: editáveis em #/aplicacoes/editar-menu -->
     <button data-tab="radar" data-menu-slot="0" aria-current="false" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l6.5-6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Radar</button>
     <button data-tab="capivara" data-menu-slot="1" aria-current="false" type="button"><svg class="capy-menu-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.2" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><circle cx="17.8" cy="6.2" r="2" stroke="currentColor" stroke-width="2.1"/><path d="M5 10.2c0-2.6 3.1-4.7 7-4.7s7 2.1 7 4.7v4.3c0 3.1-3.1 5.5-7 5.5s-7-2.4-7-5.5v-4.3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8.6" cy="10.6" r="1.05" fill="currentColor"/><circle cx="15.4" cy="10.6" r="1.05" fill="currentColor"/><path d="M8.4 14.2h7.2M12 14.2v3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>Capivara</button>
-    <!-- Alerta Pay fixo (Andrew, 28/12/2026): último do menu, depois da Capivara,
+    <!-- Alerta Pix fixo (Andrew, 28/12/2026): último do menu, depois da Capivara,
          sem entrar no editar menu -->
-    <button class="menu-pay-fixed" data-tab="alerta-bank" data-menu-fixed="alerta-pay" aria-current="false" type="button"><span class="pay-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta Pay</button>
+    <button class="menu-pay-fixed" data-tab="alerta-bank" data-menu-fixed="alerta-pay" aria-current="false" type="button"><span class="pay-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64" role="img" aria-label="Alerta Pix"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>Alerta Pix</button>
   </nav>
 
   <!-- SUPORTE GUIADO: balãozinho flutuante discreto (só o ícone, sem
@@ -7171,8 +7171,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
       </form>
     </section>
   </div>
-  <!-- CADASTRO ALERTA PAY: página separada, sem cabeçalho/menu -->
-  <div id="pay-cadastro-page" class="pay-cadastro-page" hidden role="dialog" aria-modal="true" aria-label="Cadastro do Alerta Pay">
+  <!-- CADASTRO ALERTA PIX: página separada, sem cabeçalho/menu -->
+  <div id="pay-cadastro-page" class="pay-cadastro-page" hidden role="dialog" aria-modal="true" aria-label="Cadastro do Alerta Pix">
     <div class="pay-cadastro-in" id="pay-cadastro-root"></div>
   </div>
 </div>
@@ -7312,7 +7312,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <p>O Alerta Total é um serviço da <strong>Facilita Ltda</strong>, CNPJ 62.952.059/0001-37, R. Princesa Isabel, 124 — Jardim Belval, Barueri/SP, CEP 06420-450, empresa do Grupo Valoriza. A Facilita é a controladora dos dados pessoais tratados no Alerta Total.</p>
 <p><strong>Encarregado de Proteção de Dados:</strong> canal <a href="mailto:suporte@alertatotal.app?subject=Privacidade%2FLGPD">suporte@alertatotal.app</a>, com o assunto <strong>Privacidade/LGPD</strong>. Respondemos pedidos de direitos em até <strong>15 dias</strong>, depois de confirmar a identidade de quem pediu.</p>
 <h2>O que o Alerta Total faz</h2>
-<p>Vigia veículos financiados e avisa sobre sinais e movimentações de busca e apreensão em alienação fiduciária. Também oferece consulta única, Capivara, Radar de tags, assinatura de contratos, vistoria, Controle de locação, Alerta Pay, Financeiro, Consulta de placa, Consulta de processos, Peças por placa, Calculadora de quitação e Indique e ganhe. Usamos informações de fontes públicas e bases de dados de veículos e processos.</p>
+<p>Vigia veículos financiados e avisa sobre sinais e movimentações de busca e apreensão em alienação fiduciária. Também oferece consulta única, Capivara, Radar de tags, assinatura de contratos, vistoria, Controle de locação, Alerta Pix, Financeiro, Consulta de placa, Consulta de processos, Peças por placa, Calculadora de quitação e Indique e ganhe. Usamos informações de fontes públicas e bases de dados de veículos e processos.</p>
 <h2>Dados que tratamos</h2>
 <ul>
 <li><strong>Conta:</strong> nome, e-mail, senha protegida pelo provedor de autenticação (não vemos sua senha), WhatsApp confirmado por código, foto/avatar opcional, plano, preferências e código de usuário.</li>
@@ -7322,15 +7322,15 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <li><strong>Contratos:</strong> PDF enviado, nome e CPF mascarado do assinante, contato do assinante, assinatura desenhada, selfie de confirmação quando usada, código de confirmação, IP, navegador/aparelho, datas e página de provas do PDF assinado.</li>
 <li><strong>Vistoria:</strong> placa, dados do veículo, checklist, apontamentos e fotos que você envia.</li>
 <li><strong>Controle de locação:</strong> veículo, nome, WhatsApp, e-mail, CPF e CNH do locatário quando você cadastra, valor, período, caução, pagamentos, checklist/fotos de entrega e devolução, assinatura opcional e avisos de cobrança enviados.</li>
-<li><strong>Alerta Pay:</strong> nome, CPF/CNPJ, nascimento quando exigido, celular, e-mail, endereço/CEP, renda declarada, chave Pix de saque, situação da conta, saldo, extrato, recebimentos, saques e declaração de rendimentos. Documento de identidade e selfie de verificação são enviados pela página segura da instituição de pagamento parceira quando ela libera esse envio; a instituição guarda esses dados conforme as regras dela e da lei.</li>
-<li><strong>Indique e ganhe:</strong> código/link de indicação, vínculo entre quem indicou e quem entrou, plano do indicado, comissão calculada, saldo a receber e situação do recebimento pelo Alerta Pay.</li>
+<li><strong>Alerta Pix:</strong> nome, CPF/CNPJ, nascimento quando exigido, celular, e-mail, endereço/CEP, renda declarada, chave Pix de saque, situação da conta, saldo, extrato, recebimentos, saques e declaração de rendimentos. Documento de identidade e selfie de verificação são enviados pela página segura da instituição de pagamento parceira quando ela libera esse envio; a instituição guarda esses dados conforme as regras dela e da lei.</li>
+<li><strong>Indique e ganhe:</strong> código/link de indicação, vínculo entre quem indicou e quem entrou, plano do indicado, comissão calculada, saldo a receber e situação do recebimento pelo Alerta Pix.</li>
 <li><strong>Pagamento:</strong> produto, valor, status, datas e identificador da transação. Não guardamos número completo de cartão.</li>
 <li><strong>Suporte e uso:</strong> mensagens com o atendimento automatizado, chamados, imagens/print enviados, alertas, relatórios, preferências e registros técnicos e de segurança mínimos.</li>
 <li><strong>Radar:</strong> sinais Bluetooth lidos no seu aparelho para estimar proximidade de tags. Não coletamos localização por GPS para o Radar e não usamos os sinais para identificar pessoas.</li>
 </ul>
 <h2>Finalidade e base legal</h2>
 <ul>
-<li><strong>Execução de contrato:</strong> criar a conta, confirmar WhatsApp, vigiar veículos, enviar alertas, entregar consultas/relatórios/aplicações, processar pagamentos, operar locação, contratos, vistoria, Financeiro, Alerta Pay e Indique e ganhe.</li>
+<li><strong>Execução de contrato:</strong> criar a conta, confirmar WhatsApp, vigiar veículos, enviar alertas, entregar consultas/relatórios/aplicações, processar pagamentos, operar locação, contratos, vistoria, Financeiro, Alerta Pix e Indique e ganhe.</li>
 <li><strong>Legítimo interesse:</strong> consultar placa/CPF de titular, locatário, assinante ou indicado quando você declara ter relação legítima com o veículo/contrato/locação; prevenir fraude, abuso e vazamento de dados; manter segurança, registros técnicos e caches temporários para não repetir consulta paga sem necessidade. Você deve cadastrar somente dados de terceiros quando tiver relação legítima e deve avisá-los quando a lei ou a relação entre vocês exigir.</li>
 <li><strong>Obrigação legal ou regulatória:</strong> registros fiscais, contábeis, financeiros, de pagamento, de assinatura e de prevenção a fraude/lavagem de dinheiro exigidos por lei ou autoridade.</li>
 <li><strong>Consentimento:</strong> foto/avatar opcional, selfie de assinatura quando apresentada como confirmação, contato de negociação quando você pede, e outras coletas opcionais claramente indicadas. Você pode revogar o consentimento, sem apagar tratamentos já feitos com outra base legal.</li>
@@ -7338,13 +7338,13 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 </ul>
 <p>Não vendemos dados pessoais e não usamos seus dados para publicidade de terceiros.</p>
 <h2>Com quem compartilhamos</h2>
-<p>Somente o necessário para o serviço funcionar, com categorias de parceiros: infraestrutura, autenticação e armazenamento; fontes públicas e bases de dados de veículos e processos; provedores de pagamento e instituição de pagamento parceira do Alerta Pay; envio de WhatsApp e e-mail; inteligência artificial de atendimento e análise; e equipe de negociação da Facilita somente se você pedir contato. Também compartilhamos quando exigido por lei ou ordem de autoridade competente.</p>
+<p>Somente o necessário para o serviço funcionar, com categorias de parceiros: infraestrutura, autenticação e armazenamento; fontes públicas e bases de dados de veículos e processos; provedores de pagamento e instituição de pagamento parceira do Alerta Pix; envio de WhatsApp e e-mail; inteligência artificial de atendimento e análise; e equipe de negociação da Facilita somente se você pedir contato. Também compartilhamos quando exigido por lei ou ordem de autoridade competente.</p>
 <p>Alguns provedores podem processar ou armazenar dados fora do Brasil. Nesses casos, exigimos medidas contratuais e de segurança compatíveis com a LGPD e compartilhamos apenas os dados necessários para aquela função.</p>
 <h2>Por quanto tempo guardamos</h2>
 <ul>
 <li><strong>Conta e dados do produto:</strong> enquanto a conta estiver ativa. Se você cancelar o plano sem excluir a conta, mantemos o histórico por até <strong>24 meses</strong> para reativação, suporte e disputas; depois apagamos ou anonimizamos, salvo obrigação legal.</li>
 <li><strong>Exclusão da conta:</strong> apagamos conta, veículos, alertas, relatórios, locações, contratos, vistorias, fotos, suporte e vínculos locais. Registros fiscais/financeiros anonimizados ou exigidos por lei podem ficar por até <strong>5 anos</strong>, ou prazo maior quando a lei mandar.</li>
-<li><strong>Alerta Pay:</strong> saldo ou saque aberto precisa ser resolvido antes da exclusão. Sem saldo, registramos o pedido de fechamento na instituição parceira; ela pode manter dados financeiros pelo prazo legal dela.</li>
+<li><strong>Alerta Pix:</strong> saldo ou saque aberto precisa ser resolvido antes da exclusão. Sem saldo, registramos o pedido de fechamento na instituição parceira; ela pode manter dados financeiros pelo prazo legal dela.</li>
 <li><strong>Contratos:</strong> PDF assinado, selfie e provas ficam enquanto a conta estiver ativa ou até você apagar o contrato, salvo retenção legal. Contrato não assinado/expirado segue a regra de expiração mostrada na tela.</li>
 <li><strong>Locação e vistoria:</strong> CNH, fotos e checklists ficam enquanto a conta/locação estiver ativa e são apagados na exclusão da conta, salvo disputa ou obrigação legal.</li>
 <li><strong>Suporte:</strong> perguntas ao atendimento automatizado por até <strong>12 meses</strong>; chamados e imagens por até <strong>2 anos</strong> depois do fechamento.</li>
@@ -7372,7 +7372,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
     <div class="card legal-body" id="legal-termos" style="padding:30px 28px" hidden>
 <p class="legal-updated">Última atualização: 29 de dezembro de 2026</p>
 <h2>1. O serviço</h2>
-<p>O Alerta Total, da Facilita Ltda, CNPJ 62.952.059/0001-37, oferece vigilância de sinais de busca e apreensão de veículos financiados, consulta única por CPF, Capivara pela placa e aplicações de apoio: Alerta Pay, Indique e ganhe, assinatura de contratos, vistoria, Controle de locação, Radar, Calculadora de quitação, Financeiro, Consulta de placa, Consulta de processos e Peças por placa. As aplicações incluídas, cotas e limites aparecem na tela de cada plano/aplicação.</p>
+<p>O Alerta Total, da Facilita Ltda, CNPJ 62.952.059/0001-37, oferece vigilância de sinais de busca e apreensão de veículos financiados, consulta única por CPF, Capivara pela placa e aplicações de apoio: Alerta Pix, Indique e ganhe, assinatura de contratos, vistoria, Controle de locação, Radar, Calculadora de quitação, Financeiro, Consulta de placa, Consulta de processos e Peças por placa. As aplicações incluídas, cotas e limites aparecem na tela de cada plano/aplicação.</p>
 <h2>2. Cobertura e limites</h2>
 <ul>
 <li>A vigilância usa o CPF do titular do financiamento e informações de fontes públicas e bases de dados de veículos e processos.</li>
@@ -7387,8 +7387,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <li><strong>Capivara:</strong> a partir de R$ 11,90, com níveis de R$ 11,90, R$ 24,90 e R$ 54,90 conforme a tela.</li>
 <li><strong>Essencial:</strong> R$ 69,86/mês, 1 veículo. <strong>Plus:</strong> R$ 159,99/mês, até 5 veículos. <strong>Frota:</strong> R$ 249,99/mês, até 10 veículos. <strong>Operação:</strong> R$ 794,23/mês, até 50 veículos.</li>
 <li><strong>Carro extra:</strong> R$ 24,90/mês por carro além dos inclusos, em todos os planos pagos, conforme as regras mostradas em Meu plano.</li>
-<li><strong>Alerta Pay:</strong> sem mensalidade; R$ 20 por pagamento de locação recebido pelo Recebimento Automático, salvo condição diferente mostrada antes da ativação. Depósito por boleto, quando disponível para conta aprovada, tem taxa mostrada na tela antes de gerar e descontada do valor depositado, sem a taxa de R$ 20; boleto não é instantâneo: pago até 13h29, pode cair no mesmo dia a partir das 17h, e pago depois, no dia seguinte a partir das 3h. A conta depende de aprovação e verificação da instituição de pagamento parceira.</li>
-<li><strong>Indique e ganhe:</strong> comissão padrão de 10%, apurada conforme as regras e o valor mostrados na tela Indique e ganhe, enquanto o indicado pagar o plano mensal; recebimento pelo Alerta Pay aprovado e mínimo de R$ 20.</li>
+<li><strong>Alerta Pix:</strong> sem mensalidade; R$ 20 por pagamento de locação recebido pelo Recebimento Automático, salvo condição diferente mostrada antes da ativação. Depósito por boleto, quando disponível para conta aprovada, tem taxa mostrada na tela antes de gerar e descontada do valor depositado, sem a taxa de R$ 20; boleto não é instantâneo: pago até 13h29, pode cair no mesmo dia a partir das 17h, e pago depois, no dia seguinte a partir das 3h. A conta depende de aprovação e verificação da instituição de pagamento parceira.</li>
+<li><strong>Indique e ganhe:</strong> comissão padrão de 10%, apurada conforme as regras e o valor mostrados na tela Indique e ganhe, enquanto o indicado pagar o plano mensal; recebimento pelo Alerta Pix aprovado e mínimo de R$ 20.</li>
 </ul>
 <p>Planos são mensais e sem fidelidade. Pagamento por Pix, Pix Automático ou cartão recorrente quando essas opções estiverem disponíveis na tela. Cancelar para as próximas cobranças e mantém o acesso até o fim do período já pago, salvo regra diferente mostrada no cancelamento.</p>
 <h2>4. Reembolso</h2>
@@ -7400,8 +7400,8 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 <li>Não usar o serviço para perseguir, expor ou prejudicar terceiros, nem tentar acessar conta/dado de outra pessoa.</li>
 <li>Guardar sua senha e avisar o suporte se suspeitar de acesso indevido.</li>
 </ul>
-<h2>6. Locação, contratos e Alerta Pay</h2>
-<p>No Controle de locação, você é responsável pelos dados do locatário e pelos avisos de cobrança configurados. Na assinatura de contratos, você é responsável pelo documento e pelo contato do assinante. No Alerta Pay, saque e recebimento seguem as regras de segurança e aprovação da instituição parceira; saldo, extrato e declaração aparecem no aplicativo quando a conta estiver aprovada.</p>
+<h2>6. Locação, contratos e Alerta Pix</h2>
+<p>No Controle de locação, você é responsável pelos dados do locatário e pelos avisos de cobrança configurados. Na assinatura de contratos, você é responsável pelo documento e pelo contato do assinante. No Alerta Pix, saque e recebimento seguem as regras de segurança e aprovação da instituição parceira; saldo, extrato e declaração aparecem no aplicativo quando a conta estiver aprovada.</p>
 <p>Os serviços financeiros e de pagamentos disponibilizados por meio desta plataforma, incluindo abertura e manutenção de conta de pagamento, processamento de transações, emissão de boletos, transferências, pagamentos e demais movimentações de valores, são prestados pelo ASAAS GESTÃO FINANCEIRA INSTITUIÇÃO DE PAGAMENTOS S.A., instituição de pagamento autorizada a funcionar pelo Banco Central do Brasil. A Facilita Ltda atua exclusivamente como integradora tecnológica e distribuidora da experiência do produto, não sendo instituição financeira ou de pagamento, nem realizando intermediação financeira em nome próprio. O valor de R$ 20 por pagamento de locação recebido é remuneração da plataforma Alerta Total pelo serviço de recebimento automático, e não tarifa de serviço financeiro. Suporte sobre operações financeiras: 0800 009 0037 ou contato@asaas.com.br.</p>
 <h2>7. Negociação de quitação</h2>
 <p>A ponte para negociação com a Facilita é opcional. Qualquer desconto ou acordo depende de análise e aprovação do banco, sem garantia de resultado.</p>
@@ -7714,7 +7714,7 @@ html[data-theme="dark"] .calc-facilita .calc-facilita-group a{color:#8ab6f2}
 (function(){
 "use strict";
 /* Versão do programa exibida no rodapé (home e telas do app) */
-const APP_VERSION = "2027-01-01-1338";
+const APP_VERSION = "2027-01-01-1404";
 document.querySelectorAll(".app-version").forEach(function(el){ el.textContent = APP_VERSION; });
 /* ===== Integração com o back real (Supabase) =====
    Os placeholders abaixo são substituídos na publicação. */
@@ -8086,7 +8086,7 @@ var CONFIG_SECTIONS={plano:1,imagem:1,senha:1,whatsapp:1,privacidade:1,excluir:1
 var deleteFlowUnlocked=false;
 var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-plano":1,relatorio:1,radar:1,capivara:1,reembolso:1,whatsapp:1};
 /* Menu editável (Andrew, 22/12/2026): Painel, Carteira, Alertas,
-   Aplicações e Alerta Pay são fixos; o Alerta Pay fica sempre
+   Aplicações e Alerta Pix são fixos; o Alerta Pix fica sempre
    último do menu, depois da Capivara, e NÃO entra no editar menu
    (Andrew, 28/12/2026). Os dois últimos lugares do menu
    (inferior no celular e lateral no desktop) a pessoa escolhe em
@@ -8097,7 +8097,7 @@ var HELP_SECTIONS={vigilancia:1,quitado:1,alerta:1,"trocar-carro":1,"cancelar-pl
    REGRA (Andrew, 28/12/2026): TODA aplicação nova entra aqui no
    editar menu na mesma entrega — e também na lista do servidor
    (functions/_shared/menu-slots.ts), senão salvar a escolha falha.
-   Exceção: o Alerta Pay, fixo no menu. */
+   Exceção: o Alerta Pix, fixo no menu. */
 var MENU_APPS=[
   {id:"afiliados",icone:"🎁",curto:"Indique",nome:"Indique e ganhe"},
   {id:"contratos",icone:"📝",curto:"Contratos",nome:"Assinatura de contratos"},
@@ -8121,7 +8121,7 @@ function menuApp(id){
    (sem perfil, resposta antiga, dado estranho) volta ao padrão */
 function validMenuSlots(slots){
   if(!Array.isArray(slots)||slots.length!==2)return null;
-  /* escolha antiga com o Alerta Pay num lugar editável: ele agora é
+  /* escolha antiga com o Alerta Pix num lugar editável: ele agora é
      fixo último do menu, então o lugar volta ao padrão sem duplicar */
   var out=slots.map(function(id,i){
     if(id!=="alerta-bank")return id;
@@ -9325,7 +9325,7 @@ document.getElementById("support-form").addEventListener("submit",function(e){
   input.value="";
   supSendQuestion(text);
 });
-/* Menu proprio do Alerta Pay: rola ate a secao dele */
+/* Menu proprio do Alerta Pix: rola ate a secao dele */
 document.addEventListener("click",function(ev){
   var b=ev.target.closest?ev.target.closest("[data-pay-nav]"):null;
   if(!b)return;
@@ -9458,7 +9458,7 @@ function applyRoute(route,opts){
       if(!tabOpts.payCadastro&&typeof payCadastroAberto!=="undefined"&&payCadastroAberto&&typeof locPayCadastroFechar==="function")locPayCadastroFechar(false);
       if(routeBase(route)==="planos"||routeBase(route)==="plano")tabOpts.replace=true;
       /* #/alertas/avisos é a página própria dos interruptores de aviso */
-      var routeTab=(route==="indique-e-ganhe/receber"||route==="aplicacoes/indique-e-ganhe/receber")?"afiliados-receber":(route==="aplicacoes/indique-e-ganhe"?"afiliados":(route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay"||route==="aplicacoes/alerta-pay/cadastro")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))))))));
+      var routeTab=(route==="indique-e-ganhe/receber"||route==="aplicacoes/indique-e-ganhe/receber")?"afiliados-receber":(route==="aplicacoes/indique-e-ganhe"?"afiliados":(route==="alertas/avisos"?"avisos":(route==="aplicacoes/calculadora"?"calculadora":(route==="aplicacoes/consulta-placa"?"consulta-placa":(route==="aplicacoes/consulta-processos"?"consulta-processos":(route==="aplicacoes/pecas-por-placa"?"pecas-por-placa":(route==="aplicacoes/vistoria"?"vistoria":(route==="aplicacoes/controle-locacao"?"controle-locacao":((route==="aplicacoes/alerta-bank"||route==="aplicacoes/alerta-pay"||route==="aplicacoes/alerta-pix"||route==="aplicacoes/alerta-pay/cadastro"||route==="aplicacoes/alerta-pix/cadastro")?"alerta-bank":(route==="aplicacoes/editar-menu"?"editar-menu":(route.indexOf("aplicacoes/financeiro")===0?"financeiro":def.tab)))))))))));
       showView("app",tabOpts);showTab(routeTab,tabOpts);
       if(def.tab==="veiculo")renderVehicleDetail();
       return;
@@ -11552,14 +11552,14 @@ function pollCardSubscription(){
    estado/estadoClasse dizem o selo (grátis, paga por consulta...). */
 function payLogo(size){
   size=size||34;
-  return '<span class="pay-mark" aria-hidden="true"><svg width="'+size+'" height="'+size+'" viewBox="0 0 64 64" role="img" aria-label="Alerta Pay"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>';
+  return '<span class="pay-mark" aria-hidden="true"><svg width="'+size+'" height="'+size+'" viewBox="0 0 64 64" role="img" aria-label="Alerta Pix"><rect width="64" height="64" rx="16" fill="#0a2a5e"/><path d="M32 11 L49 47 H40 L32 27.5 L24 47 H15 Z" fill="#ffffff"/><rect x="23" y="38.5" width="18" height="5.5" rx="2.75" fill="#ffc400"/></svg></span>';
 }
 /* REGRA (Andrew, 28/12/2026): aplicação nova nesta grade entra
    também no editar menu (MENU_APPS, neste arquivo) e na lista do
    servidor (functions/_shared/menu-slots.ts), na mesma entrega.
-   Exceção: o Alerta Pay, fixo último no menu, depois da Capivara. */
+   Exceção: o Alerta Pix, fixo último no menu, depois da Capivara. */
 var APLICACOES=[
-  {id:"alerta-bank",icone:"",iconeHtml:payLogo(52),nome:"Alerta Pay",
+  {id:"alerta-bank",icone:"",iconeHtml:payLogo(52),nome:"Alerta Pix",
    descricao:"Saldo, extrato e saque Pix do dinheiro das suas locações.",
    tab:"alerta-bank",precisaPlano:true,destaque:true,seloGrade:"Sem mensalidade"},
   {id:"afiliados",icone:"🎁",nome:"Indique e ganhe",
@@ -11611,7 +11611,7 @@ function renderAplicacoesLista(grid,locked){
       return '<div class="app-card locked'+(app.destaque?" destaque":"")+'">'+head+
         '<span class="app-lock-actions">'+
         '<span class="app-state is-locked">🔒 Disponível nos planos pagos</span>'+
-        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':(app.id==="pecas-por-placa"?'<button class="btn btn-accent btn-sm" data-tab="pecas-por-placa" type="button">Ver Peças por placa</button>':(app.id==="controle-locacao"?'<button class="btn btn-accent btn-sm" data-tab="controle-locacao" type="button">Ver o Controle de locação</button>':(app.id==="alerta-bank"?'<button class="btn btn-accent btn-sm" data-tab="alerta-bank" type="button">Ver o Alerta Pay</button>':(app.id==="vistoria"?'<button class="btn btn-accent btn-sm" data-tab="vistoria" type="button">Ver a Vistoria</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>')))))))+
+        (app.id==="financeiro"?'<button class="btn btn-accent btn-sm" data-tab="financeiro" type="button">Ver o Financeiro</button>':(app.id==="consulta-placa"?'<button class="btn btn-accent btn-sm" data-tab="consulta-placa" type="button">Ver a Consulta de placa</button>':(app.id==="consulta-processos"?'<button class="btn btn-accent btn-sm" data-tab="consulta-processos" type="button">Ver a Consulta de processos</button>':(app.id==="pecas-por-placa"?'<button class="btn btn-accent btn-sm" data-tab="pecas-por-placa" type="button">Ver Peças por placa</button>':(app.id==="controle-locacao"?'<button class="btn btn-accent btn-sm" data-tab="controle-locacao" type="button">Ver o Controle de locação</button>':(app.id==="alerta-bank"?'<button class="btn btn-accent btn-sm" data-tab="alerta-bank" type="button">Ver o Alerta Pix</button>':(app.id==="vistoria"?'<button class="btn btn-accent btn-sm" data-tab="vistoria" type="button">Ver a Vistoria</button>':'<button class="btn btn-accent btn-sm" data-open-plano type="button">Ver planos</button>')))))))+
         '</span></span></div>';
     }
     var estado=app.seloGrade||(app.precisaPlano?"Grátis no seu plano":app.estado);
@@ -11706,7 +11706,7 @@ function renderMenuEdit(){
   }).join("");
   root.innerHTML=
     '<div class="menu-preview"><p class="menu-preview-lbl">Seu menu fica assim:</p>'+
-    '<div class="menu-preview-bar">'+fixos+previa+'<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true">'+payLogo(20)+'</span>Alerta Pay</span></div></div>'+
+    '<div class="menu-preview-bar">'+fixos+previa+'<span class="menu-preview-item"><span class="mpi-ic" aria-hidden="true">'+payLogo(20)+'</span>Alerta Pix</span></div></div>'+
     '<div class="menu-slots">'+lugares+'</div>'+
     '<p class="menu-edit-step">👆 Toque num aplicativo abaixo para colocar no <b>lugar '+(sel+1)+'</b> do menu.</p>'+
     '<div class="menu-app-list">'+lista+'</div>'+
@@ -14924,7 +14924,7 @@ function locRecStatusTexto(rec){
     return "⚪ Autorização cancelada pelo locatário";
   return "⏳ Aguardando o locatário autorizar";
 }
-/* Flag/opcoes do Recebimento Automatico so com Alerta Pay aprovado
+/* Flag/opcoes do Recebimento Automatico so com Alerta Pix aprovado
    (Andrew, 2026-12-28): sem conta, criar a conta dentro do card;
    em analise/falta documento, mostrar o status; embaixo, sempre o
    recebimento da maneira tradicional. */
@@ -14958,27 +14958,27 @@ function locRecStatusContaHTML(){
   if(!bank){
     if(locBankState.erro)
       return '<p>'+loadingDataHTML()+'</p>'+
-        '<p>Não conseguimos buscar os dados da sua conta Alerta Pay agora.</p>'+
+        '<p>Não conseguimos buscar os dados da sua conta Alerta Pix agora.</p>'+
         '<button class="btn btn-accent btn-block" data-loc-action="bank-recarregar" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Tentar de novo</button>';
     return '<p>'+loadingDataHTML()+'</p>'+
-      '<p>Conferindo a situação da sua conta Alerta Pay…</p>';
+      '<p>Conferindo a situação da sua conta Alerta Pix…</p>';
   }
   if(bank.status==="nao_ativado"){
     if(!locPayCriacaoLiberada())
-      return '<p><b>Você ainda não tem conta Alerta Pay.</b></p>'+locPaySemUsoPaganteHTML()+
+      return '<p><b>Você ainda não tem conta Alerta Pix.</b></p>'+locPaySemUsoPaganteHTML()+
         '<p class="loc-rec-estado">Enquanto isso, receba da maneira tradicional, combinando direto com o locatário.</p>';
-    return '<p><b>Você ainda não tem conta Alerta Pay.</b> Crie a sua conta aqui mesmo para liberar o Recebimento Automático: o locatário autoriza o Pix uma vez só e o aluguel cai na sua conta, menos nossa taxa de <b>R$ 20 por pagamento recebido</b> — sem mensalidade.</p>'+
-      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">'+payLogo(24)+'Criar minha conta Alerta Pay</button>'+
+    return '<p><b>Você ainda não tem conta Alerta Pix.</b> Crie a sua conta aqui mesmo para liberar o Recebimento Automático: o locatário autoriza o Pix uma vez só e o aluguel cai na sua conta, menos nossa taxa de <b>R$ 20 por pagamento recebido</b> — sem mensalidade.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">'+payLogo(24)+'Criar minha conta Alerta Pix</button>'+
       '<p class="loc-rec-estado">Depois que a conta for aprovada, a flag do Recebimento Automático aparece aqui.</p>';
   }
   if(bank.status==="recusada")
-    return '<p><b>Seu cadastro do Alerta Pay foi recusado.</b> Confira seus dados e tente de novo em Aplicações &gt; Alerta Pay. Se continuar recusado, abra um chamado em Ajuda.</p>'+
-      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-app" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Ver meu Alerta Pay</button>';
+    return '<p><b>Seu cadastro do Alerta Pix foi recusado.</b> Confira seus dados e tente de novo em Aplicações &gt; Alerta Pix. Se continuar recusado, abra um chamado em Ajuda.</p>'+
+      '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-app" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Ver meu Alerta Pix</button>';
   if(bank.documento_pendente)
-    return '<p><b>Sua conta Alerta Pay está em análise.</b> Falta enviar seu documento para liberar o Recebimento Automático.</p>'+
+    return '<p><b>Sua conta Alerta Pix está em análise.</b> Falta enviar seu documento para liberar o Recebimento Automático.</p>'+
       '<div style="margin-top:14px">'+locPayDocAvisoHTML(bank)+'</div>'+
       '<p class="loc-rec-estado">Quando a conta for aprovada, a flag e o link de autorização aparecem aqui.</p>';
-  return '<p><b>Sua conta Alerta Pay está em análise.</b> Estamos conferindo seus dados — leva de alguns minutos até 1 dia útil.</p>'+
+  return '<p><b>Sua conta Alerta Pix está em análise.</b> Estamos conferindo seus dados — leva de alguns minutos até 1 dia útil.</p>'+
     '<p>Você não precisa fazer nada agora. Quando a conta for aprovada, a flag e o link de autorização do Recebimento Automático aparecem aqui.</p>'+
     '<button class="btn btn-ghost btn-block" data-loc-action="bank-recarregar" type="button" style="margin-top:14px;padding:16px;font-size:16.5px">Conferir de novo</button>';
 }
@@ -14992,7 +14992,7 @@ function locRecPillHTML(){
   return '<span class="pay-pill">Em análise</span>';
 }
 /* card no fim da Nova locacao (antes do botao Criar): flag so com
-   Alerta Pay aprovado; senao status/criar conta dentro do card e
+   Alerta Pix aprovado; senao status/criar conta dentro do card e
    recebimento tradicional embaixo */
 function locRecCardHTML(d){
   setTimeout(function(){locBankCarregar("nova")},0);
@@ -15000,7 +15000,7 @@ function locRecCardHTML(d){
   if(!aprovado)d.recebimento=false;
   var on=aprovado&&!!d.recebimento;
   var html='<div class="loc-rec-card'+(on?" on":"")+'">'+
-    '<div class="loc-rec-head"><h2>'+payLogo(30)+'Alerta Pay</h2>'+
+    '<div class="loc-rec-head"><h2>'+payLogo(30)+'Alerta Pix</h2>'+
     (aprovado
       ?'<button class="switch" role="switch" aria-checked="'+on+'" '+
        'aria-label="Ligar o Recebimento Automático" data-loc-rec-toggle type="button"></button>'
@@ -15049,7 +15049,7 @@ function locRecEnvioHTML(loc,token){
     (locState.recCopiado?"✅ Link copiado!":"📋 Copiar link")+'</button></div>';
   return html;
 }
-/* tela logo depois de criar: passos/link so com Alerta Pay
+/* tela logo depois de criar: passos/link so com Alerta Pix
    aprovado; senao status da conta + tradicional embaixo */
 function locRecPassosHTML(){
   var loc=locState.atual;
@@ -15061,10 +15061,10 @@ function locRecPassosHTML(){
     '<button class="btn btn-ghost btn-block" data-loc-action="rec-ver-locacao" type="button" style="margin-top:10px;padding:16px;font-size:16.5px">Ver a locação</button>';
   if(!locRecAprovado()){
     return topo+
-      '<div class="cp-head"><h1>'+payLogo(34)+'Alerta Pay</h1>'+
-      '<p>Locação criada! ✅ O Recebimento Automático libera quando sua conta Alerta Pay estiver aprovada.</p></div>'+
+      '<div class="cp-head"><h1>'+payLogo(34)+'Alerta Pix</h1>'+
+      '<p>Locação criada! ✅ O Recebimento Automático libera quando sua conta Alerta Pix estiver aprovada.</p></div>'+
       '<div class="loc-rec-card" style="margin-top:0">'+
-      '<div class="loc-rec-head"><h2>'+payLogo(30)+'Alerta Pay</h2>'+locRecPillHTML()+'</div>'+
+      '<div class="loc-rec-head"><h2>'+payLogo(30)+'Alerta Pix</h2>'+locRecPillHTML()+'</div>'+
       locRecStatusContaHTML()+'</div>'+
       locRecTradicionalHTML()+botoes;
   }
@@ -15087,7 +15087,7 @@ function locRecPassosHTML(){
     locRecTradicionalHTML()+botoes+
     '<p class="cp-count">Se precisar enviar o link de novo, ele fica na locação, em Recebimento Automático.</p>';
 }
-/* secao do Alerta Pay no detalhe: opcoes do automatico so com
+/* secao do Alerta Pix no detalhe: opcoes do automatico so com
    conta aprovada; senao status/criar conta + tradicional embaixo */
 function locRecDetalheHTML(loc){
   var rec=loc.recebimento||{ligado:false,status:"desligado",taxa:LOC_REC_TAXA};
@@ -15098,7 +15098,7 @@ function locRecDetalheHTML(loc){
   var autorizado=rec.status==="autorizacao_registrada"||rec.status==="ativo";
   var temLink=!!(locState.recToken&&locState.recTokenLocId===loc.id);
   var html='<h2 class="vt-sec-titulo">💸 Recebimento Automático</h2><div class="cp-card">'+
-    '<div class="loc-rec-head"><h2 style="font-size:19px">'+payLogo(28)+'Alerta Pay</h2>'+locRecPillHTML()+'</div>';
+    '<div class="loc-rec-head"><h2 style="font-size:19px">'+payLogo(28)+'Alerta Pix</h2>'+locRecPillHTML()+'</div>';
   if(!aprovado){
     html+=locRecStatusContaHTML();
     if(locState.recErro)
@@ -15109,7 +15109,7 @@ function locRecDetalheHTML(loc){
     '<div class="cp-row"><span>Nossa taxa</span><b>'+
     esc(fmtMoney(rec.taxa||LOC_REC_TAXA))+' por pagamento recebido</b></div>';
   if(!rec.ligado){
-    html+='<p class="loc-rec-nota">Sua conta Alerta Pay está aprovada. Ligue o Recebimento Automático para o locatário autorizar o Pix uma vez só e o aluguel cair direto na sua conta. O WhatsApp e o e-mail do locatário precisam estar cadastrados na locação.</p>';
+    html+='<p class="loc-rec-nota">Sua conta Alerta Pix está aprovada. Ligue o Recebimento Automático para o locatário autorizar o Pix uma vez só e o aluguel cair direto na sua conta. O WhatsApp e o e-mail do locatário precisam estar cadastrados na locação.</p>';
     if(locState.recErro)
       html+='<div class="cp-error" role="alert" style="margin:12px 0 0">'+esc(locState.recErro)+'</div>';
     html+='<button class="btn btn-accent btn-block'+(locState.recBusy?" is-waiting":"")+
@@ -15136,7 +15136,7 @@ function locRecDetalheHTML(loc){
   html+='<div id="loc-bank" style="margin-top:16px"></div>';
   return html+'</div>'+(autorizado?"":locRecTradicionalHTML());
 }
-/* ---------- Alerta Pay: carteira do dono (2026-12-28) ----------
+/* ---------- Alerta Pix: carteira do dono (2026-12-28) ----------
    Situação real da conta, saldo, extrato e saque Pix para a chave
    cadastrada — tudo dentro do Alerta Total, sem app de banco. */
 var locBankState={locId:null,bank:null,carregando:false,erro:"",busy:false,formAberto:false,chaveAberta:false,depositoAberto:false,depositoInfo:null,depositoBoleto:null,depositoValor:"",depositoErro:""};
@@ -15150,7 +15150,7 @@ function locPayCriacaoLiberada(){
   return !!(b.criacao&&b.criacao.liberada===true);
 }
 function locPaySemUsoPaganteHTML(){
-  return '<p class="loc-rec-nota" role="alert">⚠️ <b>Para abrir sua conta Alerta Pay, você precisa de uma locação ativa pronta para receber</b> — com valor, WhatsApp e e-mail do locatário — <b>ou de comissão do Indique e ganhe de pelo menos R$ 20,00 a receber</b>.</p>'+
+  return '<p class="loc-rec-nota" role="alert">⚠️ <b>Para abrir sua conta Alerta Pix, você precisa de uma locação ativa pronta para receber</b> — com valor, WhatsApp e e-mail do locatário — <b>ou de comissão do Indique e ganhe de pelo menos R$ 20,00 a receber</b>.</p>'+
     '<p class="loc-rec-nota">Sem uma dessas duas coisas, o cadastro fica fechado. Cadastre uma locação ativa primeiro e depois volte aqui para ativar sua conta.</p>'+
     '<button class="btn btn-accent btn-block" data-loc-action="bank-ir-locacao" type="button" style="padding:16px;font-size:16.5px">Cadastrar minha locação</button>';
 }
@@ -15216,7 +15216,7 @@ function locPayHeroHTML(bank){
     :st==="nao_ativado"?"Ative para o aluguel cair aqui depois da ativação."
     :"Seus recebimentos aparecem aqui após a ativação.";
   return '<div class="pay-hero"><div class="pay-hero-top">'+
-    '<span class="pay-logo">'+payLogo(36)+'Alerta&nbsp;<b>Pay</b></span>'+pill+'</div>'+
+    '<span class="pay-logo">'+payLogo(36)+'Alerta&nbsp;<b>Pix</b></span>'+pill+'</div>'+
     '<p class="pay-hero-label">Recebido este mês</p>'+
     '<div class="pay-hero-valor-row"><span class="pay-chip" aria-hidden="true"></span><div class="pay-hero-valor">'+esc(fmtMoney(locPayRecebidoMes(bank)))+'</div></div>'+
     '<p class="pay-hero-sub">'+esc(sub)+'</p></div>'+
@@ -15248,7 +15248,7 @@ function locPaySkeletonHTML(){
   return '<div class="pay-skel" role="status" aria-label="Carregando dados">'+
     '<p class="pay-skel-status"><span class="skel-dot" aria-hidden="true"></span>Carregando dados…</p>'+
     '<div class="pay-hero pay-skel-hero"><div class="pay-hero-top">'+
-    '<span class="pay-logo">'+payLogo(36)+'Alerta&nbsp;<b>Pay</b></span>'+
+    '<span class="pay-logo">'+payLogo(36)+'Alerta&nbsp;<b>Pix</b></span>'+
     '<span class="skel pay-skel-pill" aria-hidden="true"></span></div>'+
     '<div class="skel pay-skel-label" aria-hidden="true"></div>'+
     '<div class="pay-hero-valor-row"><span class="skel pay-skel-chip" aria-hidden="true"></span><div class="skel pay-skel-valor" aria-hidden="true"></div></div>'+
@@ -15282,7 +15282,7 @@ function locPayLocBtn(mostrar){
   var btn=document.querySelector("#tab-alerta-bank .pay-loc-btn");
   if(btn)btn.hidden=!mostrar;
 }
-/* Menu inferior do Alerta Pay so depois da conta criada (Andrew, 2026-12-28) */
+/* Menu inferior do Alerta Pix so depois da conta criada (Andrew, 2026-12-28) */
 function locPayMenu(mostrar){
   var nav=document.querySelector("#tab-alerta-bank .pay-app-nav");
   if(nav)nav.hidden=!mostrar;
@@ -15295,20 +15295,20 @@ var payCadastroPergunta=0;
 var payCadastroErro="";
 function locPayCadastroTopoHTML(){
   var voltar='<button class="sub-back" data-loc-action="bank-cadastro-fechar" type="button"'+
-    (locBankState.busy?' disabled aria-busy="true"':"")+'>← Voltar página inicial Alerta Pay</button>';
-  var marca='<div class="pay-cadastro-brand">'+payLogo(46)+'Alerta&nbsp;<b>Pay</b></div>';
+    (locBankState.busy?' disabled aria-busy="true"':"")+'>← Voltar página inicial Alerta Pix</button>';
+  var marca='<div class="pay-cadastro-brand">'+payLogo(46)+'Alerta&nbsp;<b>Pix</b></div>';
   return '<div class="pay-cadastro-top">'+marca+voltar+'</div>';
 }
 function locPayCadastroVslHTML(){
-  return '<div class="pay-vsl-wrap pay-vsl-cadastro-wrap" data-pay-vsl-cadastro="1">'+
+  return '<div class="pay-vsl-wrap pay-vsl-cadastro-wrap" data-pay-vsl-cadastro="1" style="display:none" aria-hidden="true">'+
     '<div class="vsl-player pay-vsl-player" data-pay-vsl-player="cadastro">'+
       '<video data-pay-vsl-video src="https://xoyngackvjzzljqumntp.supabase.co/storage/v1/object/public/vsl/vsl-alerta-pay-v2.mp4" poster="https://xoyngackvjzzljqumntp.supabase.co/storage/v1/object/public/vsl/vsl-alerta-pay-poster.jpg" preload="metadata" playsinline></video>'+
-      '<button class="vsl-play" data-pay-vsl-play type="button" aria-label="Assistir ao vídeo: como funciona o Alerta Pay"><span class="disc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#3a2a00"/></svg></span></button>'+
+      '<button class="vsl-play" data-pay-vsl-play type="button" aria-label="Assistir ao vídeo: como funciona o Alerta Pix"><span class="disc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#3a2a00"/></svg></span></button>'+
       '<button class="vsl-sound" data-pay-vsl-sound type="button" hidden aria-label="Ativar o som do vídeo">🔊 Ativar o som</button>'+
       '<button class="vsl-fs" data-pay-vsl-fs type="button" aria-label="Ver o vídeo em tela cheia"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>'+
       '<div class="vsl-bar" aria-hidden="true"><i data-pay-vsl-bar-fill></i></div>'+
     '</div>'+
-    '<p class="pay-vsl-note">▶️ Veja como funciona o Alerta Pay</p>'+
+    '<p class="pay-vsl-note">▶️ Veja como funciona o Alerta Pix</p>'+
   '</div>';
 }
 function locPayCadastroInicioHTML(){
@@ -15498,7 +15498,7 @@ function locPayCadastroDocumentoHTML(){
     '<p class="pay-cadastro-sub">'+(rejeitado?"O documento enviado não foi aceito. Envie de novo, com calma: leva 2 minutinhos.":"Seus dados já foram enviados. Falta confirmar que é você mesmo: leva 2 minutinhos.")+'</p>'+
     (url
       ?'<a class="pay-cadastro-cta pay-doc-link" data-pay-doc-link href="'+esc(url)+'" rel="noopener">Enviar documento →</a>'+
-       '<p class="loc-rec-nota" style="text-align:center;margin-top:12px">Abre nesta mesma aba. Ao terminar, você volta direto para o Alerta Pay.</p>'
+       '<p class="loc-rec-nota" style="text-align:center;margin-top:12px">Abre nesta mesma aba. Ao terminar, você volta direto para o Alerta Pix.</p>'
       :'<p class="pay-quiz-erro" role="status">'+(bank.documento_aguardando_link
         ?"O envio do documento ainda está sendo liberado. Você não precisa enviar de novo agora."
         :"Preparando a página segura de envio…")+'</p>'+
@@ -15606,7 +15606,7 @@ function locPayDocumentoRetornou(){
     history.replaceState(null,"","#/aplicacoes/alerta-pay");
   locState.local=!BACKEND_READY||demoExtraActive();
   locBankCarregar("app",true);
-  setTimeout(function(){toast("✅ Você voltou para o Alerta Pay. Estamos conferindo a situação da sua conta.")},350);
+  setTimeout(function(){toast("✅ Você voltou para o Alerta Pix. Estamos conferindo a situação da sua conta.")},350);
   return true;
 }
 document.addEventListener("click",function(e){
@@ -16020,7 +16020,7 @@ function locBankRender(){
   var isApp=el.id==="bank-app-root";
   var bank=locBankState.bank;
   locPayMenu(!!bank&&bank.status!=="nao_ativado");
-  var html=isApp?"":'<h3 class="vt-sec-titulo" style="margin-top:0">'+payLogo(28)+'Alerta Pay</h3>';
+  var html=isApp?"":'<h3 class="vt-sec-titulo" style="margin-top:0">'+payLogo(28)+'Alerta Pix</h3>';
   if(locBankState.carregando&&!bank){
     if(isApp){el.setAttribute("aria-busy","true");el.innerHTML=locPaySkeletonHTML();locPayLocBtn(false)}
     else el.innerHTML=html+locBankSkeletonHTML();
@@ -16033,7 +16033,7 @@ function locBankRender(){
       '<p class="loc-rec-nota">Não conseguimos buscar os dados da sua conta agora. Toque para tentar de novo.</p>'+
       '<button class="btn btn-accent btn-block" data-loc-action="bank-recarregar" type="button" style="padding:16px;font-size:16.5px">Tentar de novo</button>';
     el.innerHTML=isApp
-      ?'<div class="pay-card" role="alert"><h3>'+payLogo(28)+'Alerta Pay</h3>'+erroCorpo+'</div>'+locPayTarifasHTML()
+      ?'<div class="pay-card" role="alert"><h3>'+payLogo(28)+'Alerta Pix</h3>'+erroCorpo+'</div>'+locPayTarifasHTML()
       :html+erroCorpo;
     locPayCadastroRender();
     return;
@@ -16043,7 +16043,7 @@ function locBankRender(){
     var corpo=bloqueada
       ?locPaySemUsoPaganteHTML()
       :'<p class="loc-rec-nota">A gente debita o Pix direto da conta do locatário todo mês e o dinheiro cai na sua conta. O débito é automático — o locatário autoriza uma vez só, e depois é só cair.</p>'+
-        '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="padding:16px;font-size:16.5px">'+payLogo(24)+'Ativar meu Alerta Pay</button>';
+        '<button class="btn btn-accent btn-block" data-loc-action="bank-abrir-form" type="button" style="padding:16px;font-size:16.5px">'+payLogo(24)+'Ativar meu Alerta Pix</button>';
     el.innerHTML=isApp
       ?locPayHeroHTML(bank)+locPayAtivacaoHTML(bank)+locPayTarifasHTML()+'<div class="pay-card">'+corpo+'</div>'
       :html+corpo;
@@ -16096,7 +16096,7 @@ function locBankRender(){
     var opcoesAno="";
     for(var ai=anoAtualDecl;ai>=anoAtualDecl-4;ai--)opcoesAno+='<option value="'+ai+'">'+ai+'</option>';
     corpo2+='<h4 class="loc-bank-extrato-titulo">Declaração de rendimentos</h4>'+
-      '<p class="loc-rec-nota">Baixe o resumo do ano dos recebimentos de <b>locação de veículo</b> pelo Alerta Pay, para declarar na Receita Federal. Sem placa de carro.</p>'+
+      '<p class="loc-rec-nota">Baixe o resumo do ano dos recebimentos de <b>locação de veículo</b> pelo Alerta Pix, para declarar na Receita Federal. Sem placa de carro.</p>'+
       '<label class="loc-bank-campo"><span>Ano</span><select id="bank-declaracao-ano">'+opcoesAno+'</select></label>'+
       '<button class="btn btn-ghost btn-block" data-loc-action="bank-declaracao" type="button" style="padding:14px;font-size:15.5px;margin-bottom:10px">📄 Baixar declaração em PDF</button>';
   }
@@ -16169,7 +16169,7 @@ function onAlertaBankTab(opts){
   if(locLocked()){
     locPayCadastroFechar(false);
     locPayLocBtn(true);
-    if(root){root.removeAttribute("aria-busy");root.innerHTML='<div class="pay-card"><p class="loc-rec-nota">🔒 O Alerta Pay faz parte dos planos pagos. Com ele, o Pix da locação cai direto na sua carteira aqui no app e você saca quando quiser.</p>'+
+    if(root){root.removeAttribute("aria-busy");root.innerHTML='<div class="pay-card"><p class="loc-rec-nota">🔒 O Alerta Pix faz parte dos planos pagos. Com ele, o Pix da locação cai direto na sua carteira aqui no app e você saca quando quiser.</p>'+
       '<button class="btn btn-accent btn-block" data-open-plano type="button" style="padding:16px;font-size:16.5px">Ver planos</button></div>'}
     return;
   }
@@ -16181,7 +16181,7 @@ function onAlertaBankTab(opts){
     locPayCadastroAbrir();
   }
 }
-/* Cadastro Alerta Pay (Andrew, 2026-12-28): ativou, já abre o
+/* Cadastro Alerta Pix (Andrew, 2026-12-28): ativou, já abre o
    envio de CNH/RG + selfie. A aba é pré-aberta no toque (senão o
    navegador bloqueia a abertura depois da resposta do servidor) e
    navega pro link seguro quando ele chega. Se o link ainda não
@@ -16433,19 +16433,19 @@ function locBankDeclaracaoPdf(){
     var linhas=d.meses.map(function(m){
       return '<div class="cp-row"><span>'+mesesNome[m.mes-1]+(m.pagamentos?' · '+m.pagamentos+' pagamento(s)':'')+'</span><b>'+esc(fmtMoney(m.bruto))+'</b></div>';
     }).join("");
-    var html='<div class="cap-p-head"><span class="cap-p-logo"><span>Alerta <em>Pay</em><small>Recebimentos de locação</small></span></span>'+
+    var html='<div class="cap-p-head"><span class="cap-p-logo"><span>Alerta <em>Pix</em><small>Recebimentos de locação</small></span></span>'+
       '<span class="cap-p-doc"><span class="cap-p-cap">🧾 Declaração de rendimentos</span><br>'+
       '<span class="cap-p-level">Locação de veículo · Ano '+esc(d.ano)+'</span>'+
       '<span class="cap-p-date">Gerado em '+esc(new Date().toLocaleDateString("pt-BR"))+'</span></span></div>'+
       (d.titular?'<div class="cp-row"><span>Titular da conta</span><b>'+esc(d.titular)+'</b></div>':"")+
       '<div class="cp-row"><span>Pagamentos recebidos no ano</span><b>'+esc(d.pagamentos)+'</b></div>'+
       '<div class="cp-row"><span><b>Total bruto recebido (locação de veículo)</b></span><b>'+esc(fmtMoney(d.bruto))+'</b></div>'+
-      '<div class="cp-row"><span>Taxa Alerta Pay (R$ 20 por pagamento)</span><b>− '+esc(fmtMoney(d.taxa))+'</b></div>'+
+      '<div class="cp-row"><span>Taxa Alerta Pix (R$ 20 por pagamento)</span><b>− '+esc(fmtMoney(d.taxa))+'</b></div>'+
       (d.estornos?'<div class="cp-row"><span>Estornos no ano</span><b>− '+esc(fmtMoney(d.estornos))+'</b></div>':"")+
       '<div class="cp-row"><span><b>Total líquido creditado na conta</b></span><b>'+esc(fmtMoney(d.liquido))+'</b></div>'+
       '<div class="cp-row"><span>Saques para a sua chave Pix no ano</span><b>'+esc(fmtMoney(d.saques))+'</b></div>'+
       '<h4 class="loc-bank-extrato-titulo">Recebido mês a mês (bruto)</h4>'+linhas+
-      '<p class="loc-rec-nota">Documento gerado pelo Alerta Pay com os recebimentos de locação de veículo processados na sua conta no ano de '+esc(d.ano)+'. Confira os valores e, em caso de dúvida sobre como declarar, fale com seu contador.</p>'+
+      '<p class="loc-rec-nota">Documento gerado pelo Alerta Pix com os recebimentos de locação de veículo processados na sua conta no ano de '+esc(d.ano)+'. Confira os valores e, em caso de dúvida sobre como declarar, fale com seu contador.</p>'+
       '<div class="cap-p-foot"><p>Alerta Total · <a href="https://alertatotal.app">alertatotal.app</a> · Grupo Valoriza · CNPJ 62.952.059/0001-37</p></div>';
     generatePdfDownload("declaracao-rendimentos-locacao-"+d.ano+".pdf",html,btn);
   },function(err){toast(locErroMsg(err))});
@@ -16990,7 +16990,7 @@ function locDemoAcao(demo,body){
   if(acao==="gerar_link_recebimento"||acao==="ligar_recebimento"){
     var lr=achar(body.id);
     if(!demo.bank||demo.bank.status!=="aprovada")
-      throw locDemoErro("O Recebimento Automático só libera com sua conta Alerta Pay aprovada. Enquanto isso, receba da maneira tradicional.","BANK_PENDENTE");
+      throw locDemoErro("O Recebimento Automático só libera com sua conta Alerta Pix aprovada. Enquanto isso, receba da maneira tradicional.","BANK_PENDENTE");
     if(acao==="gerar_link_recebimento"&&(!lr.recebimento||!lr.recebimento.ligado))
       throw locDemoErro("O Recebimento Automático não está ligado nesta locação.","DADOS_INVALIDOS");
     if(!lr.recebimento.ligado){
@@ -18199,7 +18199,7 @@ function locRecGerarLink(ligar){
   var loc=locState.atual;
   if(!loc||locState.recBusy)return;
   if(!locRecAprovado()){
-    locState.recErro="O Recebimento Automático só libera com sua conta Alerta Pay aprovada. Enquanto isso, receba da maneira tradicional.";
+    locState.recErro="O Recebimento Automático só libera com sua conta Alerta Pix aprovada. Enquanto isso, receba da maneira tradicional.";
     locState.recBankKey="";locRender();
     locBankCarregar(loc.id,true);
     return;
@@ -23365,8 +23365,8 @@ function renderPainelCarousel(alertBox,ordered){
   if(next)next.addEventListener("click",function(){goTo(index+1);pauseThenResume()});
   schedule(6000);
 }
-/* Cartão de propaganda do Alerta Pay no Painel (Andrew, 2026-12-28):
-   retangular azul, logo Alerta Pay, logo abaixo do "Olá" e do
+/* Cartão de propaganda do Alerta Pix no Painel (Andrew, 2026-12-28):
+   retangular azul, logo Alerta Pix, logo abaixo do "Olá" e do
    subtítulo. Aparece com plano ativo em qualquer situação da conta,
    com a chamada certa: abrir conta, acompanhar a ativação ou entrar.
    Rolou o Painel e o cartão saiu da tela por cima, ele some de vez:
@@ -23435,20 +23435,20 @@ function renderPainelAlertaPay(force){
     pill='<span class="pay-pill ok">Conta aprovada</span>';
     titulo="Seu aluguel cai na conta. Sem cobrança manual.";
     texto="Receba o Pix da locação no automático, veja o saldo e saque quando quiser, tudo aqui no Alerta Total.";
-    botao="Abrir meu Alerta Pay \u2192";
+    botao="Abrir meu Alerta Pix \u2192";
   }else if(st==="recusada"){
     pill='<span class="pay-pill erro">Cadastro recusado</span>';
-    titulo="Confira seus dados do Alerta Pay";
-    texto="Seu cadastro foi recusado na conferência. Abra o Alerta Pay para ver o que fazer.";
-    botao="Ver meu Alerta Pay \u2192";
+    titulo="Confira seus dados do Alerta Pix";
+    texto="Seu cadastro foi recusado na conferência. Abra o Alerta Pix para ver o que fazer.";
+    botao="Ver meu Alerta Pix \u2192";
   }else if(painelPayState.docPendente){
     pill='<span class="pay-pill">Falta documento</span>';
     titulo="Falta enviar seu documento";
-    texto="Sua conta Alerta Pay só libera depois da foto da CNH ou RG + selfie. Leva 2 minutinhos.";
+    texto="Sua conta Alerta Pix só libera depois da foto da CNH ou RG + selfie. Leva 2 minutinhos.";
     botao="Enviar documento \u2192";
   }else if(st&&st!=="nao_ativado"&&st!=="erro"&&st!=="desconhecido"){
     pill='<span class="pay-pill">Em ativação</span>';
-    titulo="Sua conta Alerta Pay está em ativação";
+    titulo="Sua conta Alerta Pix está em ativação";
     texto="Estamos conferindo seus dados: leva de alguns minutos até 1 dia útil. Você não precisa fazer nada agora.";
     botao="Acompanhar ativação \u2192";
   }else{
@@ -28769,7 +28769,7 @@ function renderAfiliados(d,demo){
   h+='<div class="sec-title" style="margin-top:20px"><h2>🧾 Suas comissões</h2></div><div class="card">';
   if((d.commissions||[]).length){
     h+=d.commissions.map(function(c){
-      return '<div class="aff-row"><div><b>'+esc(fmtDateBR(c.created_at))+' · '+(c.source==="alerta_pay"?'💸 Alerta Pay':'Plano '+esc(c.plan_name))+'</b>'+
+      return '<div class="aff-row"><div><b>'+esc(fmtDateBR(c.created_at))+' · '+(c.source==="alerta_pay"?'💸 Alerta Pix':'Plano '+esc(c.plan_name))+'</b>'+
         '<small>Sua parte: '+esc(affPctLabel(c.pct))+' do que sobrou do lucro</small>'+affStatusChip(c)+'</div>'+
         '<div class="aff-amount">'+esc(fmtMoney(c.amount))+'</div></div>';
     }).join("");
@@ -28779,7 +28779,7 @@ function renderAfiliados(d,demo){
   h+='</div>';
 
   h+='<div class="sec-title" style="margin-top:20px"><h2>💸 Receber seu dinheiro</h2></div><div class="card">' +
-    '<div class="aff-row"><div><b>Saldo para receber</b><small>Cai direto no saldo do seu Alerta Pay.</small></div><div class="aff-amount">'+esc(fmtMoney(sum.balance))+'</div></div>' +
+    '<div class="aff-row"><div><b>Saldo para receber</b><small>Cai direto no saldo do seu Alerta Pix.</small></div><div class="aff-amount">'+esc(fmtMoney(sum.balance))+'</div></div>' +
     '<button class="btn btn-brand btn-block" id="aff-receber-open" type="button">Receber o meu dinheiro</button>' +
     '</div>';
   root.innerHTML=h;
@@ -28821,22 +28821,22 @@ function renderAffReceber(d,demo){
   var h="";
   var canReceive=payOk&&(Number(sum.balance)||0)>=(Number(d.min_payout)||20);
   h+='<div class="card" style="border-radius:24px;padding:22px 20px">' +
-    '<p style="margin:0 0 18px;font-size:17px;line-height:1.5;color:#17233b"><b>Para receber sua comissão, é obrigatório ter uma conta Alerta Pay aprovada.</b> Não pagamos comissão direto na chave Pix.</p>' +
-    '<p style="margin:0 0 20px;font-size:17px;line-height:1.5;color:#17233b">Quando o saldo chegar a <b>'+esc(fmtMoney(d.min_payout))+'</b>, o valor cai direto no saldo do seu <b>Alerta Pay</b>.</p>' +
+    '<p style="margin:0 0 18px;font-size:17px;line-height:1.5;color:#17233b"><b>Para receber sua comissão, é obrigatório ter uma conta Alerta Pix aprovada.</b> Não pagamos comissão direto na chave Pix.</p>' +
+    '<p style="margin:0 0 20px;font-size:17px;line-height:1.5;color:#17233b">Quando o saldo chegar a <b>'+esc(fmtMoney(d.min_payout))+'</b>, o valor cai direto no saldo do seu <b>Alerta Pix</b>.</p>' +
     '<div style="background:#edf3ff;border-radius:18px;padding:18px;margin:0 0 22px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:14px"><b style="font-size:18px;color:#0a2a5e">Saldo para receber</b><b style="font-size:24px;color:#0a2a5e;white-space:nowrap">'+esc(fmtMoney(sum.balance))+'</b></div>' +
-      '<p style="margin:14px 0 0;font-size:15px;line-height:1.5;color:#5b6b82">Ao sacar do Alerta Pay para sua chave Pix, a instituição pode cobrar até '+esc(fmtMoney(net.pix_withdraw_fee_max!=null?net.pix_withdraw_fee_max:2))+' depois da franquia mensal.</p>' +
+      '<p style="margin:14px 0 0;font-size:15px;line-height:1.5;color:#5b6b82">Ao sacar do Alerta Pix para sua chave Pix, a instituição pode cobrar até '+esc(fmtMoney(net.pix_withdraw_fee_max!=null?net.pix_withdraw_fee_max:2))+' depois da franquia mensal.</p>' +
     '</div>' +
     (payOk
-      ? '<p style="margin:0 0 18px;font-size:17px;line-height:1.5;color:#17233b">Seu Alerta Pay está aprovado. <b>Toque abaixo para receber sua comissão.</b></p>'
-      : '<p style="margin:0 0 18px;font-size:17px;line-height:1.5;color:#17233b">Seu Alerta Pay ainda não está aprovado. <b>Crie e aprove sua conta para poder receber a comissão.</b></p>' +
-        '<button class="btn btn-accent btn-block" id="aff-open-pay" type="button" style="min-height:64px;border-radius:18px;font-size:18px;margin-bottom:14px">Criar minha conta Alerta Pay</button>') +
-    '<button class="btn btn-block" id="aff-request-payout-pay" type="button" '+(canReceive?'':'disabled ')+'style="min-height:64px;border-radius:18px;font-size:18px;'+(canReceive?'background:#ffc400;color:#0a2a5e':'background:#dbe4f2;color:#718096;cursor:not-allowed;box-shadow:none')+'">Receber no meu Alerta Pay</button>' +
+      ? '<p style="margin:0 0 18px;font-size:17px;line-height:1.5;color:#17233b">Seu Alerta Pix está aprovado. <b>Toque abaixo para receber sua comissão.</b></p>'
+      : '<p style="margin:0 0 18px;font-size:17px;line-height:1.5;color:#17233b">Seu Alerta Pix ainda não está aprovado. <b>Crie e aprove sua conta para poder receber a comissão.</b></p>' +
+        '<button class="btn btn-accent btn-block" id="aff-open-pay" type="button" style="min-height:64px;border-radius:18px;font-size:18px;margin-bottom:14px">Criar minha conta Alerta Pix</button>') +
+    '<button class="btn btn-block" id="aff-request-payout-pay" type="button" '+(canReceive?'':'disabled ')+'style="min-height:64px;border-radius:18px;font-size:18px;'+(canReceive?'background:#ffc400;color:#0a2a5e':'background:#dbe4f2;color:#718096;cursor:not-allowed;box-shadow:none')+'">Receber no meu Alerta Pix</button>' +
     '</div>';
   h+='<div class="sec-title" style="margin-top:20px"><h2>📜 Histórico de saques</h2></div><div class="card">';
   if((d.payouts||[]).length){
     h+=d.payouts.map(function(p){
-      return '<div class="aff-row"><div><b>'+esc(fmtMoney(p.amount))+(p.payout_method==="alerta_pay"?' · Alerta Pay':' · Pix')+'</b><small>Solicitado em '+esc(fmtDateBR(p.requested_at))+
+      return '<div class="aff-row"><div><b>'+esc(fmtMoney(p.amount))+(p.payout_method==="alerta_pay"?' · Alerta Pix':' · Pix')+'</b><small>Solicitado em '+esc(fmtDateBR(p.requested_at))+
         (p.decided_at?' · decidido em '+esc(fmtDateBR(p.decided_at)):"")+
         (p.status==="recusado"&&p.reject_reason?'<br>'+esc(p.reject_reason):"")+'</small></div>'+
         '<div class="aff-amount">'+affPayoutChip(p.status)+'</div></div>';
@@ -28850,13 +28850,13 @@ function renderAffReceber(d,demo){
   if(openPay)openPay.addEventListener("click",function(){showTab("alerta-bank")});
   var reqPayBtn=document.getElementById("aff-request-payout-pay");
   if(reqPayBtn)reqPayBtn.addEventListener("click",function(){
-    if(!BACKEND_READY){toast("Demonstração: comissão creditada no Alerta Pay.");return}
-    reqPayBtn.disabled=true;reqPayBtn.textContent="Creditando no seu Alerta Pay…";
+    if(!BACKEND_READY){toast("Demonstração: comissão creditada no Alerta Pix.");return}
+    reqPayBtn.disabled=true;reqPayBtn.textContent="Creditando no seu Alerta Pix…";
     invokeFn("affiliate",{action:"request_payout",method:"alerta_pay"}).then(function(){
-      toast("Pronto! Sua comissão caiu automático no saldo do seu Alerta Pay. 💸");
+      toast("Pronto! Sua comissão caiu automático no saldo do seu Alerta Pix. 💸");
       affState.loaded=false;loadAfiliados(true);
     }).catch(function(err){
-      reqPayBtn.disabled=false;reqPayBtn.textContent="Receber no meu Alerta Pay";
+      reqPayBtn.disabled=false;reqPayBtn.textContent="Receber no meu Alerta Pix";
       toast(err.message);
     });
   });
@@ -33376,7 +33376,7 @@ restoreConsult();
 })();
 </script>
 <script>
-/* VSL do Alerta Pay (Andrew, 2026-12-29): player próprio na página
+/* VSL do Alerta Pix (Andrew, 2026-12-29): player próprio na página
    inicial e outro renderizado direto dentro do cadastro. Nada de
    mover o mesmo player entre telas: o cadastro é uma camada fixa e
    o estado dele é lido do DOM visível, não de variável de outro
